@@ -1,6 +1,6 @@
 # Analisi firmware OS 2.02
 
-**Stato:** parser implementato e verificato con test sintetici. Non è ancora disponibile un report generato direttamente dall'archivio originale: il download è stato bloccato nell'ambiente in cui è stato preparato il progetto.
+**Stato aggiornato:** il parser ha superato i test sintetici e il [workflow GitHub Actions del 12/11/2026](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43317639549) ha scaricato e analizzato con successo l'archivio originale. Vedi i [risultati misurati](observed-firmware-v2.02.md).
 
 ## Cosa fa l'analizzatore
 
