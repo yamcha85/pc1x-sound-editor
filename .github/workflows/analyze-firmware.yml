@@ -1,0 +1,26 @@
+name: Analyze PC1X firmware
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Download official firmware and analyze MIDI/SysEx
+        run: python tools/analyze_firmware.py --download --output reports/official-firmware.json
+      - name: Publish report (not proprietary firmware)
+        uses: actions/upload-artifact@v4
+        with:
+          name: pc1x-firmware-analysis
+          path: reports/official-firmware.json
