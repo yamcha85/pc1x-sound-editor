@@ -33,6 +33,7 @@ Lo script legge lo ZIP senza estrarlo su disco, conta i file MIDI, ricostruisce 
 - [Fonti](docs/sources.md)
 - [Hardware](docs/hardware.md)
 - [Analisi firmware: metodologia e limiti](docs/firmware-analysis.md)
+- [Primi risultati verificati OS 2.02](docs/observed-firmware-v2.02.md)
 - [Roadmap](docs/roadmap.md)
 
 **Importante:** il firmware OS aggiornabile NON coincide con i campioni nella Sound ROM. La decodifica del payload SysEx e del codice macchina 68k richiede ulteriori studi. Non importare firmware, dump o schemi proprietari nei commit senza permesso/licenza.
