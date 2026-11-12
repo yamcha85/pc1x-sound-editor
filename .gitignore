@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+# Scaricati/generati: file proprietari mai in Git
+firmware/
+reports/
+rom_dumps/
+user_dumps/
+proprietary_docs/
+*.syx
+*.bin
+*.rom
+*.zip
