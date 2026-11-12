@@ -5,9 +5,9 @@
 - [x] Identificare manuale e schema Engine Board
 - [x] Creare analizzatore ZIP/MIDI/SysEx **solo lettura**
 - [x] Testare l'analizzatore su MIDI sintetici
-- [ ] Scaricare il firmware ufficiale in un ambiente con accesso HTTPS
-- [ ] Eseguire l'analizzatore sui veri file .MID e salvare il report
-- [ ] Catalogare struttura, lunghezza e checksum dei segmenti
+- [x] Scaricare il firmware ufficiale su runner GitHub Actions
+- [x] Eseguire l'analizzatore sul file .MID ufficiale e pubblicare il report Actions
+- [x] Catalogare struttura, lunghezza e SHA-256 dei segmenti nel report
 
 ## B. Decodifica
 - [ ] Individuare formato header/footer e vendor ID
