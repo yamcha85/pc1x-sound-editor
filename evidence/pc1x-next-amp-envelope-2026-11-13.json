@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "report_title": "Solar Lead PC2 amplitude envelope experiments",
+  "report_date": "2026-11-13",
+  "provenance": {
+    "source": "README.md uploaded by project owner; research performed by PC1X Next collaborator",
+    "method": "PC2 Manager 1.1, Solar Lead PC2, layer 1, Single Layer Edit, isolated Wine container without network, simulated MIDI",
+    "raw_body_files_available_in_research_repo": false,
+    "variant_manifest_available_in_research_repo": false,
+    "screenshots_available_in_research_repo": false,
+    "hashes_independently_verified_by_research_agent": false,
+    "source_verifier": "python tools/verify_pc2_amp_envelope.py in PC1X Next local project; verification reported in supplied README",
+    "pc1x_midi_or_firmware_write_performed": false
+  },
+  "corpora": {
+    "pc2_extracted_body_bytes": 1096,
+    "pc2_natural_on_reference_sha256": "4a72cf7805b310af8e596bc4a1d2b73eb54b0a96d83f155f39c6d17f2e701efa",
+    "pc2_natural_off_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+    "natural_toggle_pc2_extracted_offset": 266,
+    "natural_toggle": {
+      "before_hex": "01",
+      "after_hex": "00",
+      "changed_byte_count": 1
+    }
+  },
+  "offset_alignment": {
+    "context": "only Solar Lead PC2 Manager extracted body compared against PC1X OS reported 1.01 User001 decoded Program",
+    "pc2_extracted_layer1_base": 194,
+    "pc1x_decoded_layer1_base": 290,
+    "stride": 232,
+    "observed_base_difference": 96,
+    "pc2_body_length": 1096,
+    "pc1x_body_length": 1218,
+    "compared_bytes_per_layer": [
+      232,
+      232,
+      232,
+      206
+    ],
+    "layer1_differing_relative_offsets": [
+      158,
+      159
+    ],
+    "other_compared_bytes": "reported identical; only two first-layer keymap-B bytes differ",
+    "general_conversion_rule_proven": false,
+    "pc1x_os202_compatibility_proven": false
+  },
+  "controlled_editor_params": [
+    {
+      "id": "ampenv_natural",
+      "editor_path": "Ampenv / Natural",
+      "reference": "natural-on.body",
+      "editor_mode": "toggle natural to allow manual segment edits",
+      "pc2_extracted_offset": 266,
+      "pc1x_candidate_offset": 362,
+      "relative_layer_offset": 72,
+      "baseline": {
+        "display": "ON",
+        "byte_hex": "01",
+        "byte_decimal": 1
+      },
+      "variants": [
+        {
+          "display": "OFF",
+          "byte_hex": "00",
+          "byte_decimal": 0
+        }
+      ],
+      "changed_only_this_byte": true,
+      "interpretation": "manual/off selection state, not duration"
+    },
+    {
+      "id": "env_control_attack_adjust",
+      "editor_path": "Env Control / Attack / Adjust",
+      "reference": "natural-on.body",
+      "pc2_extracted_offset": 267,
+      "pc1x_candidate_offset": 363,
+      "relative_layer_offset": 73,
+      "baseline": {
+        "display": "0.090×",
+        "byte_hex": "E6",
+        "byte_decimal": 230
+      },
+      "variants": [
+        {
+          "display": "0.100×",
+          "byte_hex": "E7",
+          "byte_decimal": 231
+        },
+        {
+          "display": "0.250×",
+          "byte_hex": "F1",
+          "byte_decimal": 241
+        },
+        {
+          "display": "0.730×",
+          "byte_hex": "FD",
+          "byte_decimal": 253
+        }
+      ],
+      "changed_only_this_byte": true,
+      "interpretation": "amp envelope speed multiplier; not attack segment duration",
+      "general_numeric_rule": "unknown; not linear in displayed multiplier"
+    },
+    {
+      "id": "env_control_release_adjust",
+      "editor_path": "Env Control / Release / Adjust",
+      "reference": "natural-on.body",
+      "pc2_extracted_offset": 276,
+      "pc1x_candidate_offset": 372,
+      "relative_layer_offset": 82,
+      "baseline": {
+        "display": "3.600×",
+        "byte_hex": "0E",
+        "byte_decimal": 14
+      },
+      "variants": [
+        {
+          "display": "3.300×",
+          "byte_hex": "0D",
+          "byte_decimal": 13
+        },
+        {
+          "display": "2.000×",
+          "byte_hex": "08",
+          "byte_decimal": 8
+        },
+        {
+          "display": "1.100×",
+          "byte_hex": "01",
+          "byte_decimal": 1
+        }
+      ],
+      "changed_only_this_byte": true,
+      "interpretation": "amp envelope speed multiplier; not release segment duration",
+      "general_numeric_rule": "unknown; not linear in displayed multiplier"
+    },
+    {
+      "id": "ampenv_attack1_time",
+      "editor_path": "Ampenv / Attack 1",
+      "reference": "natural-off.body",
+      "pc2_extracted_offset": 299,
+      "pc1x_candidate_offset": 395,
+      "relative_layer_offset": 105,
+      "baseline": {
+        "display_seconds": 0.44,
+        "byte_hex": "19",
+        "byte_decimal": 25
+      },
+      "variants": [
+        {
+          "display_seconds": 0.46,
+          "byte_hex": "1A",
+          "byte_decimal": 26
+        },
+        {
+          "display_seconds": 0.54,
+          "byte_hex": "1E",
+          "byte_decimal": 30
+        },
+        {
+          "display_seconds": 0.78,
+          "byte_hex": "2A",
+          "byte_decimal": 42
+        }
+      ],
+      "changed_only_this_byte": true,
+      "observed_formula": "seconds = 0.02 * (byte - 3) for sampled 25/26/30/42 values only",
+      "general_numeric_rule": "unknown outside sampled range"
+    },
+    {
+      "id": "ampenv_release1_time",
+      "editor_path": "Ampenv / Release 1",
+      "reference": "natural-off.body",
+      "pc2_extracted_offset": 307,
+      "pc1x_candidate_offset": 403,
+      "relative_layer_offset": 113,
+      "baseline": {
+        "display_seconds": 0.58,
+        "byte_hex": "20",
+        "byte_decimal": 32
+      },
+      "variants": [
+        {
+          "display_seconds": 0.6,
+          "byte_hex": "21",
+          "byte_decimal": 33
+        },
+        {
+          "display_seconds": 0.68,
+          "byte_hex": "25",
+          "byte_decimal": 37
+        },
+        {
+          "display_seconds": 0.92,
+          "byte_hex": "31",
+          "byte_decimal": 49
+        }
+      ],
+      "changed_only_this_byte": true,
+      "observed_formula": "seconds = 0.02 * (byte - 3) for sampled 32/33/37/49 values only",
+      "general_numeric_rule": "unknown outside sampled range"
+    }
+  ],
+  "control_conditions": {
+    "attack1_release1_variants_require_natural_off": true,
+    "adjustment_variants_use_natural_on": true,
+    "attack1_unchanged_in_release1_tests": true,
+    "release1_unchanged_in_attack1_tests": true,
+    "number_of_single_parameter_variants": 12,
+    "natural_off_baseline_differs_from_natural_on_in_only_one_byte": true
+  },
+  "validation_tiers": {
+    "STAT_PC2": "independent official PC2 corpus distribution to be computed separately",
+    "EDITOR_PC2": "12 isolated editor changes and Natural switch reported from local source",
+    "DEVICE_PC1X": "no writes or echo tests on these 5 envelope fields; only cross-device byte comparison of reference layer blocks"
+  },
+  "limits": [
+    "No device-side proof of audio behavior, acceptable values or writes for these five fields",
+    "No complete ADSR four-field representation has been established",
+    "The measured times are editor labels, not PC1X waveform measurements",
+    "PC2 extracted body offsets must not be conflated with full PC2 SysEx object offsets",
+    "Reported alignment PC2 base194 to PC1X base290 is a specific observed dataset, not a universal plus96 rule"
+  ]
+}
