@@ -27,6 +27,18 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Mappatura LFO1/LFO2 — milestone 13/11/2026
+
+- [x] Ricevere e registrare 10 controlli LFO × 3 varianti isolate PC2 Manager (30 test), più 10 reset accettati
+- [x] Conservare l'anomalia del primo reset LFO2 Phase `03` invece di `00` **esclusa dal campione validato**, poi superata con nuova prova
+- [x] Mappare i dieci byte relativi **48–52** e **56–60**, candidati PC1X primo layer **338–342** e **346–350**; 8 byte di distanza fra gruppi omologhi
+- [x] Verificare aritmeticamente i campioni Phase **0/90/180/270°** e i due segmenti locali della codifica Hz, **senza estenderli fuori campione**
+- [x] Aggiornare atlas v0.7 e lettore Program read-only, con tabelle enum solo per i valori effettivamente osservati
+- [x] Profilare i dieci campi nei 293 layer ufficiali PC2 GM; LFO2 Rate Control e Max Rate entrambi `00` in **245** casi, due eccezioni con Rate Control OFF e Max nonzero
+- [ ] Ricostruire intervalli e breakpoint completi di LFO Rate, senza assumere una sola formula per tutti i codici
+- [ ] Identificare **sorgenti, profondità, destinazioni e routing della modulazione** nell'editor, anziché presumere che Depth/Sync manchino ovunque
+- [ ] Non chiedere nuovi dump hardware PC1X per ripetere le prove già effettuate; non equiparare OS 1.01 a OS 2.02
+
 ## Nuovo handoff Ampenv Loop/Count (13/11/2026)
 
 - [x] Identificare in PC2 Manager un byte condiviso per **Loop selector e Loop Counter**, relativo **103**, candidato PC1X primo layer **393**
