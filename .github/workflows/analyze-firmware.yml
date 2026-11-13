@@ -51,6 +51,7 @@ on:
       - tools/inspect_pc1x_program_layers.py
       - tests/test_inspect_pc1x_program_layers.py
       - tests/test_layer_field_atlas_contract.py
+      - tests/test_layer_field_atlas_v02.py
       - tools/profile_pc2_stereo_keymap_pairs.py
       - tests/test_profile_pc2_stereo_keymap_pairs.py
       - schemas/pc1x-layer-field-atlas-v0.2.json
