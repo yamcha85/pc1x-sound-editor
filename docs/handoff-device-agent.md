@@ -4,6 +4,16 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Nuovo handoff: inviluppo ampiezza (nessun test PC1X necessario per registrare i dati)
+
+PC1X Next ha fornito un resoconto di **12 esperimenti di modifica isolata in PC2 Manager** sui campi `Ampenv` (durate di Attack 1 e Release 1) e `Env Control` (moltiplicatori Attack/Release Adjust). Natural ON/OFF è un campo distinto. I dati suggeriscono i cinque **offset candidati del primo layer PC1X OS 1.01**: **362, 363, 372, 395, 403** (relativi 72, 73, 82, 105, 113).
+
+Per gli otto valori testati di Attack 1 e Release 1, la visualizzazione del PC2 Manager segue `0.02*(byte-3)` secondi; **non** applicare questa formula agli Adjust (moltiplicatori di velocità, non secondi) né a valori non testati. Le modifiche ai segmenti sono state isolate **con Natural OFF**; quelle agli Adjust con **Natural ON**.
+
+Il confronto binario riferito dall'agente hardware fra base PC2 Manager estratta **194** e base PC1X **290** ha coperto **902 byte** (232/232/232/206) con soltanto due differenze nel primo layer, relative **158–159** (seconda keymap). È una forte evidenza di compatibilità dei layout in quel confronto, **non una verifica di installazione dei cinque nuovi parametri sulla tastiera**. Non richiedere nuovamente i tre dump già validati.
+
+[Rapporto completo](pc1x-amplitude-envelope-handoff-2026-11-13.md) · [Schema v0.4](../schemas/pc1x-layer-field-atlas-v0.4.json) · [Evidenze](../evidence/pc1x-next-amp-envelope-2026-11-13.json).
+
 ## Nuovo handoff editor PC2: octave filter e bit stereo 0x20
 
 La ricerca ha ricevuto nuovi risultati **EDITOR_PC2**, non nuovi test sulla tastiera:
