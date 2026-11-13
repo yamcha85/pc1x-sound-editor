@@ -50,6 +50,8 @@ on:
       - tools/verify_pc2_16bit_keymaps.py
       - tools/inspect_pc1x_program_layers.py
       - tests/test_inspect_pc1x_program_layers.py
+      - tests/test_layer_field_atlas_contract.py
+      - schemas/pc1x-layer-field-atlas-v0.1.json
       - tests/test_verify_pc2_16bit_keymaps.py
       - tools/correlate_pc1x_next_pc2_fields.py
       - tests/test_correlate_pc1x_next_pc2_fields.py
