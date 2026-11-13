@@ -1,6 +1,26 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.8.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 13 novembre 2026 — atlante v0.9.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Source 2: quartetti Depth selector, Min, Max e Source 2 (v0.9)
+
+**EDITOR_PC2:** nuovo handoff PC1X Next su Solar Lead, layer 1, Natural OFF, con **12 controlli isolati × 3 varianti = 36 modifiche a byte singolo**, più **12 ripristini esatti** riferiti. Nessun riferimento intermedio necessario, anche quando Amp Source2 era OFF. Riferimento identico a `manual-off.body` SHA-256 `397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b`. Nessun test audio o scrittura PC1X.
+
+| Blocco | Depth selector | Min Depth | Max Depth | Source 2 |
+|---|---:|---:|---:|---:|
+| Pitch, relativi 174–177 | **464** | **465** | **466** | **467** |
+| Filter 2POLE LOWPASS DSP1, relativi 190–193 | **480** | **481** | **482** | **483** |
+| Amp FINAL AMP, relativi 222–225 | **512** | **513** | **514** | **515** |
+
+Gli offset riportati sono **candidati PC1X primo layer**. Il campo **Depth nella riga Source 2 è un selettore di sorgente**, non la Depth **numerica** della Source 1 precedentemente isolata. Ordine su disco: **Depth selector → Min → Max → Source2**. Le sorgenti campionate condividono alcuni codici: FUN1 `70`, LFO1 `72`, MWheel `01`; la tabella completa non è provata.
+
+**Scale di misura:** Pitch Min `01` = 1 ct, Filter Min `01` = 2 ct, Amp Min `01` = 1 dB. Pitch Max `23`=50 ct, `24`=55 ct, `27`=70 ct e `2E`=110 ct: **l'ultimo punto rompe l'extrapolazione +5 ct per byte**, che avrebbe previsto 105 ct. Conserviamo il dato originale e non assumiamo linearità generale.
+
+**STAT_PC2 indipendente:** il banco ufficiale **293 layer GM PC2** presenta **Pitch Source2 = LFO1 `72` in 171 layer**; Filter Source2 `00` in **221**, Amp Source2 `00` in **142**. Esistono **1 layer Filter e 3 Amp** con Source2 `00` ma un altro campo del quartetto non nullo: conservazione dati non significa effetto audio. I nuovi 12 campi portano a **52** le voci dell'atlante strutturato.
+
+**Allineamento:** relativo layer PC2 194 → candidato PC1X OS dichiarato 1.01 base290 soltanto nel confronto Solar Lead. I relativi Amp 222–225 del **quarto layer** sono fuori dalla porzione precedente di 206 byte direttamente confrontata e sono proiezioni. OS 2.02 non verificato e nessun DEVICE_PC1X per questi campi.
+
+[Rapporto Source2 completo](pc1x-source2-pitch-filter-amp-handoff-2026-11-13.md) · [Schema v0.9](../schemas/pc1x-layer-field-atlas-v0.9.json) · [Inspector offline](../tools/inspect_source2_fields.py) · [Evidenza JSON](../evidence/pc1x-next-source2-pitch-filter-amp-2026-11-13.json).
 
 ## Routing: Filter LFO1, Pitch/Amp Source1 e FUN1 (v0.8)
 
