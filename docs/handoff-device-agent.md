@@ -1,0 +1,35 @@
+# Handoff tra agente firmware (offline) e agente PC1X (hardware)
+
+**Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
+
+## Stato delle evidenze da trasferire
+
+| Campo | Stato | Note |
+|---|---|---|
+| Pacchetto OS 2.02 contiene Preset Objects | **Confermato dal README ufficiale** | Sono combinati con l'Operating System |
+| Segmenti SysEx e loro lunghezza | **Misurati** | 35 data frame, 31 distinti |
+| Decodifica MSB-first 7→8 bit | **Ipotesi** | 65.536 byte per frame, 5 bit residui da spiegare |
+| Record per layer PC2 da 232 byte | **Ipotesi forte** | Delta 232 del campo bytes 10–11 in 128 Program GM PC2 |
+| Formato User Program PC1X | **Sconosciuto** | Non confondere con il firmware update |
+| Oscillatori/filtri/inviluppi/algoritmi serializzabili | **Sconosciuto** | Nessun offset validato sul PC1X |
+| Trasferimento di Program PC2 → PC1X | **Non verificato** | Il manuale cita trasferimento di oggetti verso altri modelli compatibili, non garantisce equivalenza |
+| Nuove waveform via SysEx standard | **Non dimostrato** | Le ROM campioni sono risorse separate |
+
+## Se l'agente hardware produce dump
+
+Usare **soltanto copie di uno slot User Program di prova** e backup già acquisiti dall'agente responsabile.
+
+Fornire al repository di ricerca:
+1. due **file SysEx ricevuti dal PC1X** con un solo parametro modificato fra i due;
+2. tipo di oggetto, banco/slot, versione OS, Device ID e nome controllore modificato (senza identificativi personali);
+3. valori prima e dopo, nome del Program e presenza della ROM Classic Keys;
+4. il test di import separato, solo dopo il superamento del roundtrip byte-identico e la conferma della checksum;
+5. eventuale diagnostica di esito dal PC1X.
+
+Il reverse engineering dovrà verificare il protocollo senza ricopiare ciecamente i file PC2. Lo script [diff_program_sysex.py](../tools/diff_program_sysex.py) opera su file già acquisiti e **non trasmette niente**.
+
+## Vincolo di sicurezza inter-agente
+
+L'agente di ricerca **non** può segnare un oggetto come \`validated_program_sysex\` finché non sono dimostrati: formato Program PC1X, mapping esatto dei parametri, checksum, ricostruzione byte-identica, import in uno slot di prova e dipendenze ROM soddisfatte. È vietato interpretare un aggiornamento Boot Block/FlashROM come un normale Program SysEx.
+
+Ulteriori dettagli: [rapporto offline](offline-research-2026-11-13.md) e [sound recipe schema](../schemas/sound-recipe-schema.json).
