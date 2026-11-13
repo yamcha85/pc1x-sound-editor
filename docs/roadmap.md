@@ -27,6 +27,21 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Nuova milestone DSP1: codice isolato e persistenza, rollback parziale (13/11/2026)
+
+- [x] PC1X Next ha normalizzato `Internal.pc2`: `A0=A1` byte per byte (**82752 byte**), chiusura e riapertura corrette
+- [x] Selezione GUI **2POLE LOWPASS `02` → BANDPASS FILT `03`**, con **un solo byte A1→B** al relativo DSP1 **183**, corpo PC2 **377**, offset file **50751**, e B riaperto con funzione persistente
+- [x] L'atlante **v0.10** contiene ora **53 campi candidati**, incluso DSP1 Function (PC1X OS dichiarato 1.01, primo layer offset candidato **473**); nessuna verifica dispositivo
+- [x] Verificata aritmetica offset: corpo Solar Lead parte nel file normalizzato da 50374, layer da 194, quindi offset file 50751 e 50795
+- [x] Documentato il rollback **non byte-identico**: `B→C` cambia relativo **183** `03→02` e relativo **227** `05→01`; `A1→C` conserva un'unica differenza a 227
+- [x] C ripristina nell'interfaccia **2POLE LOWPASS** e **Clipping Medium**, ma **227 resta senza nome** e non viene attribuito al controllo Clipping senza campione isolato
+- [ ] **Prossima priorità:** da A1 stabile variare **solo Clipping Medium→None**, salvare/reopen e diff binario, poi provare ritorno esatto; se 227 cambia, verificare ripetibilità prima di assegnare campo
+- [ ] **Poi:** isolare un terzo codice DSP1 dal menu con A/B e possibile effetto automatico su altri campi; ancora non assegnare i restanti 19 valori del corpus senza prove GUI
+- [ ] Distinguere gli ulteriori record DSP e la possibile funzione al relativo 199, non ancora validata nell'editor
+- [ ] Nessuna PC1X reale, nessun firmware flash o patch binaria arbitraria
+
+[Rapporto DSP1 con hash e delta](pc2-manager-dsp1-ab-c-2026-11-13.md).
+
 ## PC2 Manager DSP: selezione possibile, A/B ancora non valido (13/11/2026)
 
 - [x] Ricevuto il nuovo resoconto PC1X Next con **selettore DSP nell'interfaccia PC2 Manager 1.1**: Solar Lead, layer 1, **2POLE LOWPASS → BANDPASS FILT** modifica il nome funzione nella pagina dell'editor, **non ancora provato su file persistente né audio PC1X**
