@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "source_file_name": "agent-handoff-filter-stereo-2026-11-13.md",
+  "provenance": {
+    "source": "PC1X Next collaborator report attached by user on 2026-11-13",
+    "research_agent_access_to_raw_pc1x_dump": false,
+    "research_agent_access_to_raw_pc2_editor_comparisons": false,
+    "results_source": "Reported controlled PC2 editor experiments and local read-only PC1X backup inspection",
+    "verification_status": "Reported by collaborator; quantitative claims are not directly recomputed from source binary here"
+  },
+  "field_offset_conventions": {
+    "pc2_extracted_body_offsets": "Indices reported by PC1X Next for its PC2 editor extraction; size varies by Program",
+    "pc1x_candidate_decoded_body_offsets": "Indices mapped by PC1X Next to 1218-byte PC1X OS 1.01 Solar Lead decoded Program",
+    "observed_delta_in_examples": 96,
+    "warning": "Offset +96 is an observed alignment in the supplied experiments, not a universal PC2/PC1X conversion rule"
+  },
+  "filter_coarse": {
+    "program": "Solar Lead",
+    "editor": "isolated PC2 editor",
+    "layer": 1,
+    "pc2_extracted_offset": 378,
+    "pc1x_candidate_decoded_offset": 474,
+    "pc2_extracted_body_bytes": 1096,
+    "control_values": [
+      {
+        "label": "C2",
+        "encoded_byte_hex": "E8",
+        "u8": 232,
+        "s8": -24
+      },
+      {
+        "label": "C3",
+        "encoded_byte_hex": "F4",
+        "u8": 244,
+        "s8": -12,
+        "baseline": true
+      },
+      {
+        "label": "C4",
+        "encoded_byte_hex": "00",
+        "u8": 0,
+        "s8": 0
+      },
+      {
+        "label": "C5",
+        "encoded_byte_hex": "0C",
+        "u8": 12,
+        "s8": 12
+      },
+      {
+        "label": "C#3",
+        "encoded_byte_hex": "F5",
+        "u8": 245,
+        "s8": -11,
+        "source": "earlier observation as cited in handoff"
+      }
+    ],
+    "tested_octave_rule": "12*(octave-4) for C2..C5; C#3 = C3 +1 consistent",
+    "tested_scales_only": "these five editor-display values, not an exhaustive parameter codec",
+    "descriptor_16_bytes_changed_positions_one_based": [
+      3
+    ],
+    "only_one_decoded_byte_changed_from_baseline_each_octave_case": true,
+    "source_notes_path": "research/pc2-filter-coarse-octaves-2026-11-13/README.md",
+    "pc1x_hardware_status": "offset 474 F4→00 previously echoed and rolled back on reported OS 1.01; editor mapping and unit conversion on PC1X not measured",
+    "hz_mapping": "not established"
+  },
+  "stereo_grand": {
+    "editor": "isolated PC2 editor",
+    "program": "Stereo Grand",
+    "layer": 1,
+    "stereo_initially": true,
+    "pc2_extracted_body_bytes": 864,
+    "initial_selectors": {
+      "A": {
+        "display": "Piano mp Left",
+        "id": 5,
+        "encoded_16bit_hex": "0005",
+        "pc1x_candidate_pair": [
+          452,
+          453
+        ]
+      },
+      "B": {
+        "display": "Piano mp Right",
+        "id": 6,
+        "encoded_16bit_hex": "0006",
+        "pc1x_candidate_pair": [
+          448,
+          449
+        ]
+      }
+    },
+    "experiments": [
+      {
+        "control": "A",
+        "target_display": "Piano mp Right",
+        "target_id": 6,
+        "pc2_extracted_body_offset": 357,
+        "pc1x_candidate_decoded_offset": 453,
+        "changed_byte_before_hex": "05",
+        "changed_byte_after_hex": "06",
+        "other_selector_stays": "0006",
+        "total_changed_bytes": 1
+      },
+      {
+        "control": "B",
+        "target_display": "Piano 3Vel L",
+        "target_id": 7,
+        "pc2_extracted_body_offset": 353,
+        "pc1x_candidate_decoded_offset": 449,
+        "changed_byte_before_hex": "06",
+        "changed_byte_after_hex": "07",
+        "other_selector_stays": "0005",
+        "total_changed_bytes": 1
+      }
+    ],
+    "orientation_interpretation": "In this specific original Stereo Grand PC2, A selects the Left-named sample and B Right-named sample, but both selectors can choose a Left-named sample",
+    "physical_output_channel_mapping": "not established",
+    "pc1x_device_testing_of_B": "not performed",
+    "source_notes_path": "research/pc2-editor-stereo-keymaps-2026-11-12/README.md"
+  },
+  "stereo_bit": {
+    "editor": "isolated PC2 editor",
+    "program": "Solar Lead",
+    "mask_hex": "20",
+    "experiments": [
+      {
+        "layer": 1,
+        "pc2_extracted_offset": 201,
+        "pc1x_candidate_decoded_offset": 297,
+        "before_hex": "02",
+        "after_hex": "22",
+        "delta_xor_hex": "20",
+        "changed_bytes": 1,
+        "pc2_second_keymap_display": "Silence",
+        "pc2_second_keymap_id": 999,
+        "pc1x_backup_second_keymap_candidate_id": 0,
+        "notes_path": "research/pc2-editor-solar-stereo-mode-2026-11-12/README.md"
+      },
+      {
+        "layer": 3,
+        "pc2_extracted_offset": 665,
+        "pc1x_candidate_decoded_offset": 761,
+        "before_hex": "06",
+        "after_hex": "26",
+        "delta_xor_hex": "20",
+        "changed_bytes": 1,
+        "pc2_second_keymap_display": "Take6 Ooh Loop",
+        "pc2_second_keymap_candidate_id": 124,
+        "pc1x_backup_candidate_source_id": 124,
+        "notes_path": "research/pc2-editor-solar-layer3-stereo-2026-11-12/README.md"
+      }
+    ],
+    "candidate_pc1x_relative_layer_offset": 7,
+    "candidate_absolute_offsets_for_four_layers": [
+      297,
+      529,
+      761,
+      993
+    ],
+    "confidence": "Controlled PC2 editor correlation for 0x20 bit; no PC1X hardware stereo test",
+    "pc1x_os202_status": "unknown"
+  },
+  "pc1x_os101_backup": {
+    "program": "Solar Lead Bank 1 User 001",
+    "read_offline": true,
+    "candidate_second_keymap_first_layer_pair_offsets": [
+      448,
+      449
+    ],
+    "candidate_second_keymap_first_layer_bytes_hex": "00 00",
+    "candidate_second_keymap_id": 0,
+    "device_test_of_second_keymap": "not performed",
+    "device_test_of_stereo_toggle": "not performed",
+    "reason_not_tested": "ADB did not enumerate the Android tablet; no hardware session started",
+    "no_device_or_firmware_writes_performed": true
+  },
+  "limitations": [
+    "Do not use numeric conversion from the PC2 editor as a measured PC1X Hz scale",
+    "C3/C4 are editor note labels; signed semitone steps are consistent with PC2 observations but not validated for all notes",
+    "A/B selectors are separate from sample names and physical output sides",
+    "The PC1X has not been tested with the B keymap field or with the candidate 0x20 stereo toggle",
+    "PC1X OS 1.01 is not assumed identical to OS 2.02"
+  ]
+}
