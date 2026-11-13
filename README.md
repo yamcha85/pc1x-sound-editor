@@ -13,6 +13,16 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Aggiornamento: 13 campi Ampenv isolati (13/11/2026)
+
+Il nuovo resoconto **PC1X Next** descrive **39 modifiche isolate** (3 per ognuno di 13 campi `Ampenv`) in **PC2 Manager 1.1**, su Solar Lead layer 1 con **Natural OFF**. Sono state riferite come verificate localmente anche 39 immagini e 9 ripristini esatti; gli originali non sono disponibili in questo repository.
+
+I candidati **PC1X OS 1.01, primo layer, byte zero-based** sono **394–405 e 407**, con byte **406 ancora non attribuito**. I controlli comprendono Attack 1/2/3 (livelli e durate), Decay 3 (livello e durata), Release 1/2 (livelli e durate) e Release 3 (sola durata). Nessun Sustain esplicito e nessun Release 3 level separato sono stati identificati. I controlli Loop non sono stati modificati.
+
+La corrispondenza percentuale/byte e la relazione locale `secondi = 0.02 * (byte - 3)` sono supportate **solo dai punti campionati nell'editor PC2**. Il codice `00` è esplicitamente visualizzato `0.000 s` in diversi segmenti, mentre `01–03` non sono stati provati: **nessuna conversione generalizzata**. Tutti i nuovi campi sono **EDITOR_PC2**, con allineamento a un backup PC1X, **non prove DEVICE_PC1X di scrittura o audio**.
+
+[Rapporto dettagliato](docs/pc1x-ampenv-segments-2026-11-13.md) · [Atlante JSON v0.5](schemas/pc1x-layer-field-atlas-v0.5.json) · [Metadati delle 39 varianti](evidence/pc1x-next-ampenv-full-segments-2026-11-13.json) · [Lettore offline](tools/inspect_pc1x_program_layers.py).
+
 ## Nuova scoperta: Ampenv e Env Control (13/11/2026)
 
 Dal resoconto di **12 cambi isolati in PC2 Manager su Solar Lead**, emerge una nuova mappa candidata dell'inviluppo nel Program PC1X OS riportato 1.01:
