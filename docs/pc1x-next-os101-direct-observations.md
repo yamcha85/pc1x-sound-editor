@@ -82,6 +82,18 @@ Quindi, nel layout candidato PC1X Next, l'ID keymap sarebbe in **452–453**, no
 
 [Analisi dettagliata, cautela sui limiti](pc1x-layer-field-atlas.md).
 
+## Validatore confermato dal collaboratore e prove PC2 controllate
+
+Il progetto **PC1X Next ha eseguito con esito positivo** il validatore del repository sui **tre dump reali locali**, verificando checksum candidato, hash e singole differenze **453** e **474**. Quindi non sono più semplici hash non controllati nel progetto hardware; rimangono **non indipendentemente verificati in questo repository**, che non contiene i file raw.
+
+L'editor PC2 isolato ha prodotto inoltre due **modifiche controllate con un solo parametro alla volta**:
+- modificando **Filter Coarse da C3 a C4** sul Solar Lead cambia **solo il byte corrispondente a 474**; il **descrittore originale di 16 byte** è stato riferito identico a quello del dump PC1X, senza condividerne i byte;
+- i **due selettori keymap** cambiano campi distinti: **448–449** e **452–453** nel primo layer. Il PC1X Next ha testato **453**, non **448–449**. L'assegnazione Left/Right e il controllo di attivazione stereo **non sono noti**.
+
+Questi dati alzano la confidenza nella funzione **Filter Coarse dell'editor PC2** e nell'esistenza di **due selettori keymap PC2**, ma non dimostrano la conversione in Hz/semitoni, l'esecuzione del DSP PC1X o l'equivalenza con OS 2.02.
+
+[Atlante a tre livelli](pc1x-layer-field-atlas.md) · [Evidenze strutturate](../evidence/pc1x-next-cross-editor-2026-11-13.json).
+
 ## Verifica locale senza accesso alla tastiera
 
 Usare lo strumento [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py) sulle copie dei tre dump quando saranno disponibili nello stesso ambiente del repository. Il validatore misura SHA-256, checksum, dimensioni, variazioni puntuali e possibili valori omologhi per quattro layer. Non trasmette MIDI, non emette dati di Program e non aggiorna il firmware.
