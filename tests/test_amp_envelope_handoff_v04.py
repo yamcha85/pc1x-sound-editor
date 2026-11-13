@@ -2,10 +2,13 @@ import json
 from pathlib import Path
 import unittest
 
+ROOT=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT / "tools"))
+
 from tools.inspect_pc1x_program_layers import inspect_decoded_body
 from tools.profile_pc2_amp_envelope_fields import extract_layers, summarize
 
-ROOT=Path(__file__).resolve().parents[1]
 EVIDENCE=json.loads((ROOT/"evidence"/"pc1x-next-amp-envelope-2026-11-13.json").read_text(encoding="utf-8"))
 ATLAS=json.loads((ROOT/"schemas"/"pc1x-layer-field-atlas-v0.4.json").read_text(encoding="utf-8"))
 
