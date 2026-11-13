@@ -37,6 +37,18 @@ Il validatore [`tools/verify_pc2_dsp_eight_handoff.py`](../tools/verify_pc2_dsp_
 
 La pipeline genera `reports/pc2-dsp-eight-handoff-integrity.json`. Può verificare l'integrità **senza** avere copia dei dump locali dell'altro agente. L'eventuale SHA-256 del pacchetto ZIP è analizzato **separatamente** dalla verifica di frame e corpo: due ZIP potrebbero contenere lo stesso `GMRAM.mid` anche se sono stati ricompressi diversamente.
 
+## Esito della verifica indipendente: 8/8 confermati
+
+La pipeline [GitHub Actions n. 43513457497](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43513457497) ha **superato tutti i test** e verificato sul banco ufficiale Kurzweil `GMRAM.zip`:
+
+- l'hash SHA-256 **dell'intero ZIP**, identico a quello riferito da PC1X Next (`51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10`);
+- gli hash integrali dei **sette Program distinti** (frame SysEx e corpo decodificato);
+- tutti i **34 byte delle otto finestre**, inclusi gli offset 183 e 199 dei relativi layer.
+
+**Esito: 8/8 campioni confermati, 0 discrepanze**. Il doppio campione Elec Piano 2 layer 1/2 condivide legittimamente hash del medesimo Program. Il primo confronto automatico aveva evidenziato una differenza per Bottle Blow dovuta esclusivamente a **un errore di trascrizione dell'hash nel registro di ricerca**, non nel rapporto dell'altro agente; l'hash è stato corretto e tutte le verifiche sono poi passate.
+
+Il report JSON `pc2-dsp-eight-handoff-integrity.json` è incluso negli artefatti del workflow. Questo conferma i **dati binari**, non l'identificazione di un algoritmo DSP.
+
 ## Cosa manca per capire gli algoritmi
 
 Il rapporto **non** ha acquisito nomi delle funzioni DSP e parametri mostrati da PC2 Manager, e **non** ha verificato se PC2 Manager possa sostituire una funzione DSP già associata al Program. Quindi **183/199 restano byte candidati di classificazione, non identificativi di algoritmo provati**.
