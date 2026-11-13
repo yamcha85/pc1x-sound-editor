@@ -33,6 +33,8 @@ Per Solar Lead di PC1X Next (OS indicato come 1.01) gli offset candidati del pri
 
 [Atlante campi e fonti](docs/pc1x-layer-field-atlas.md) · [Schema JSON per l'altro agente](schemas/pc1x-layer-field-atlas-v0.1.json) · [Lettore offline dei layer](tools/inspect_pc1x_program_layers.py).
 
+**Analisi DSP:** nei 293 layer PC2 il relativo 182 è sempre `0x50`, il 183 assume 19 valori diversi e il 184 (candidato byte PC1X 474) ne assume 88. Le statistiche suggeriscono una regione strutturata ma non confermano la semantica di Filter Coarse; [rapporto e script](docs/pc1x-layer-field-atlas.md#analisi-statistica-del-contesto-dsp-nuovo-risultato-offline).
+
 ## Ricerca approfondita del motore sonoro
 
 **Risultato principale aggiornato:** il README ufficiale OS 2.02 conferma che il pacchetto PC1X include **Operating System + Preset Objects**. In parallelo, il parser sperimentale ha ricostruito con successo **138/138 Program SysEx PC2** (128 bitstream 7-bit, 10 nibble) e ha individuato il modello dimensionale `290 + 232×N` per 128 programmi GM. **Aggiornamento:** l'agente PC1X Next riferisce roundtrip su una PC1X reale con OS indicato come 1.01; non è una verifica indipendente dei file né una prova per OS 2.02.
