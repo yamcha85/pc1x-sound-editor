@@ -13,6 +13,16 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## DSP PC2 Manager: menu di scelta confermato, salvataggio ancora da validare (13/11/2026)
+
+PC1X Next ha documentato che la pagina **Solar Lead / Internal.pc2** in **PC2 Manager 1.1** consente di scegliere **BANDPASS FILT** al posto di **2POLE LOWPASS**. È una capacità **GUI** dell'editor, diversa dall'editor del pannello PC2, ma **il tentativo A/B non ha prodotto una variante persistente e un rollback verificabili**: file iniziali identici, successiva normalizzazione e stato **Clipping None** al ritorno invece di **Medium**.
+
+L'import diretto di `GMRAM.mid` è bloccato perché i comandi **Open** e **Import** filtrano altri formati e l'attuale dispositivo MIDI virtuale è solo un sink di output. Per i **7 Program e 8 layer GM** l'integrità binaria è già verificata; **mancano i nomi delle funzioni DSP associati ai loro byte 183/199**.
+
+La prossima attività prioritaria è **stabilizzare un salvataggio A0/A1 da GUI su una copia di Internal.pc2**, poi un solo A/B/C reversibile con schermate dopo riapertura e differenze complete fra i Program. **Non dedurre ID DSP dalle prove attuali.** Nessuna nuova scrittura sulla PC1X.
+
+[Protocollo esperimento DSP A/B/C](docs/pc2-manager-dsp-gui-ab-protocol-2026-11-13.md) · [Metadati e ostacoli](evidence/pc2-manager-dsp-gui-persistence-blocker-2026-11-13.json).
+
 ## Verifica otto Program/layer DSP ufficiali: 8/8 integrità confermata
 
 Il nuovo handoff di PC1X Next contiene **otto finestre da 34 byte** (sette Program GM PC2 distinti) e gli hash completi di ogni frame/body. Il controllo [GitHub Actions](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43513457497) ha **ricalcolato e confermato tutti gli 8/8 campioni**, gli SHA-256 di sette Program distinti e anche **lo SHA-256 dell'archivio ZIP ufficiale**, identico a quello del collaboratore. Un'iniziale discrepanza per Bottle Blow era un errore di trascrizione nel registro di ricerca, ora corretto; non nel dump dell'altro agente.
