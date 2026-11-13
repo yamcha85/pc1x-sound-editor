@@ -59,6 +59,7 @@ def inspect_layer_source2(body:bytes,layer_index:int,reference:dict|None=None)->
             "unit_or_kind":ctrl["kind"],
         })
     for key,entries in groups.items():
+        entries.sort(key=lambda x:x["relative_layer_offset"])
         if tuple(x["relative_layer_offset"] for x in entries)!=GROUPS[key]:
             raise ValueError(f"Unexpected {key} quartet order")
     return {
