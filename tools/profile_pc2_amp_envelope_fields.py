@@ -72,6 +72,19 @@ def summarize(rows: list[dict]) -> dict:
                                       for v,n in histogram.most_common(14)],
         }
     natural_counts=Counter(row["fields"]["natural"] for row in rows)
+    by_natural_mode={}
+    for natural_value in (0,1):
+        subset=[row for row in rows if row["fields"]["natural"]==natural_value]
+        by_natural_mode[str(natural_value)]={
+            "layers":len(subset),
+            "fields":{
+                key:{
+                    "zero_count":sum(row["fields"][key]==0 for row in subset),
+                    "nonzero_count":sum(row["fields"][key]!=0 for row in subset),
+                    "distinct_values":len(set(row["fields"][key] for row in subset))
+                } for key in AMPENV_RELATIVE_OFFSETS if key!="natural"
+            }
+        }
     examples=[{
         "program":row["program"],"layer":row["layer"],
         "raw_envelope_fields":row["fields"]
@@ -83,6 +96,7 @@ def summarize(rows: list[dict]) -> dict:
         "prefix_bytes":PREFIX,"stride_bytes":STRIDE,
         "scope":"Descriptive statistics at relative offsets established via PC2 Manager Solar Lead experiment",
         "fields":fields,
+        "by_natural_raw_value":by_natural_mode,
         "natural_raw_value_distribution":[{"raw_value":v,"count":n}
                                           for v,n in sorted(natural_counts.items())],
         "selected_program_examples":examples,
