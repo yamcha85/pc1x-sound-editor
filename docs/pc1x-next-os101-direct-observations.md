@@ -1,0 +1,77 @@
+# PC1X Next → PC1X Research: evidenze dirette OS 1.01
+
+**Ricevuto il 13 novembre 2026. Provenienza:** resoconto del progetto PC1X Next, trasmesso dall'utente. **Verifica indipendente dei file:** non ancora effettuata, perché i dump .syx originali sono locali e non sono stati pubblicati.
+
+Questa documentazione non sostiene che abbiamo esaminato personalmente i tre dump. Le osservazioni si riferiscono a un PC1X con **OS indicato come 1.01** e non provano il comportamento dell'aggiornamento **2.02** studiato nel nostro repository.
+
+## Ambiente delle prove
+
+Kurzweil PC1X, Device ID 0. Tablet Android collegato direttamente tramite CME C2MIDI Pro. Program di prova: copia di Solar Lead nello slot Bank 1 User 001. Dump e prova di rollback eseguiti nel progetto PC1X Next.
+
+## Backup
+
+| Campo | Valore riferito |
+|---|---|
+| SysEx Program | **1.419 byte** |
+| SHA-256 | 44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893 |
+| Corpo decodificato | **1.218 byte** |
+| Struttura compatibile | **290 + 4 × 232** |
+| Trasporto su corpus provato | MSB-first 7-bit e somma dei byte dati MIDI codificati modulo 128 |
+| Dump di ritorno | Identico al frame originale, secondo il resoconto |
+
+**Conseguenza aritmetica:** 1.218 byte decodificati diventano esattamente 1.392 byte MIDI con codifica MSB 7-bit. Se il messaggio contiene un solo checksum prima di F7, i 1.419 byte totali lasciano **25 byte iniziali** per l'intestazione. Questa deduzione può essere controllata offline senza conoscere ancora tutti i campi dell'header PC1X.
+
+## Modifica isolata candidata keymap: offset decodificato 453
+
+- Prima **174**, dopo **177** (offset zero-based del corpo, non del SysEx grezzo).
+- Sequenza dei quattro campi omologhi, ipotizzando layer a passo 232: **174 / 174 / 177 / 177 → 177 / 174 / 177 / 177**.
+- SHA-256 del messaggio di ritorno modificato: **e0e5e021e428c035a88b80452d1b9d3b2172923d89e2c85a313db030800c1626**.
+- Il PC1X ha restituito il frame modificato identico; dopo il rollback, il backup originale identico.
+- **Interpretazione semantica:** possibile ID di keymap, sulla base dei confronti PC2; effetto sonoro della prova giudicato poco chiaro. Non è dimostrato che il motore abbia utilizzato la nuova keymap.
+
+## Modifica isolata candidata filtro: offset decodificato 474
+
+- Prima **F4 (244)**, dopo **00 (0)**.
+- SHA-256 del messaggio di ritorno: **ee43422a839917bbbc5a23136abfb0901e26998fb19ab54f7097e66ad8ec6566**.
+- Anche qui, frame restituito identico e backup recuperato integralmente dopo rollback.
+- Differenza uditiva inizialmente poco chiara; riferita come avvertibile tornando al suono originale, ma **nessuna registrazione o misurazione**.
+- **Interpretazione semantica:** possibile Filter Coarse dal confronto PC2. La relazione con Hz e range effettivi è sconosciuta.
+
+## Modifiche multiple
+
+Varianti con **3** e **8** byte modificati congiuntamente sono state restituite identiche e ripristinate. L'inventario locale del 12 novembre riporta **11 offset distinti e 13 coppie offset/valore**, ma non è stato condiviso l'elenco completo: non viene inventato in questo progetto.
+
+## Convergenza con i Program PC2
+
+I Program GM PC2 studiati prima rispettano la formula dimensionale **290 + N×232**. I due byte modificati sul PC1X coincidono con posizioni relative precedentemente riscontrate molto variabili nel corpus PC2:
+
+| Posizione | Calcolo | Ipotesi di disposizione |
+|---:|---|---|
+| 453 | 290 + 163 | Layer 1, campo relativo 163 |
+| 474 | 290 + 184 | Layer 1, campo relativo 184 |
+| 685 | 290 + 232 + 163 | Layer 2, possibile campo omologo |
+| 917 | 290 + 2×232 + 163 | Layer 3, possibile campo omologo |
+| 1149 | 290 + 3×232 + 163 | Layer 4, possibile campo omologo |
+
+Questa è una **correlazione strutturale forte**. Non conferma che tali byte siano keymap o filtro né che il PC1X accetti qualunque altro campo Program PC2.
+
+## Verifica locale senza accesso alla tastiera
+
+Usare lo strumento [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py) sulle copie dei tre dump quando saranno disponibili nello stesso ambiente del repository. Il validatore misura SHA-256, checksum, dimensioni, variazioni puntuali e possibili valori omologhi per quattro layer. Non trasmette MIDI, non emette dati di Program e non aggiorna il firmware.
+
+Esempio di comando da eseguire **solo sul computer contenente i file locali**:
+
+    python tools/validate_pc1x_next_os101.py --baseline backup.syx --keymap keymap-returned.syx --filter filter-returned.syx --output reports/pc1x-next-os101-validation.json
+
+I test CI del validatore utilizzano **soltanto file SysEx sintetici**; il CI non può certificare gli hash reali finché i file non vengono forniti.
+
+## Quattro livelli di prova distinti
+
+1. **Packing + checksum:** confermati nel corpus di test secondo l'agente hardware; indipendentemente verificabili solo con i file.
+2. **Conservazione e rilettura dal dispositivo:** confermata per le varianti riferite.
+3. **Effetto sul segnale audio:** non dimostrato per la keymap, qualitativo ma non misurato per il filtro.
+4. **Semantica musicale e compatibilità generale:** ancora aperte, inclusi gli altri campi, valori arbitrari, Program di altri modelli e OS 2.02.
+
+**Consegna all'altro agente:** nessuna generalizzazione automatica; ogni futura ricetta deve riportare versione OS, dump di origine, offset, valore, checksum, evidenza di import/rollback, eventuale risultato audio e grado di fiducia.
+
+Registro strutturato: [evidence/pc1x-next-os101-solar-lead.json](../evidence/pc1x-next-os101-solar-lead.json).
