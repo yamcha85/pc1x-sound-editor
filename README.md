@@ -25,6 +25,8 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 
 Il futuro agente di installazione è **separato**: riceverà solo Program e specifiche verificati, non firmware o ipotesi da flashare.
 
+[**Milestone: checksum Program PC2 verificato e frame Flash PC1X confrontati**](docs/sysex-checksum-and-flash-milestone-2026-11-13.md).
+
 ## Analizzare il firmware ufficiale
 
 Gli script base richiedono Python 3.9+. Il disassemblaggio diagnostico opzionale usa `capstone>=5,<6`; nessuno degli strumenti trasmette MIDI.
@@ -53,7 +55,7 @@ python tools/profile_pc2_parameter_candidates.py --output reports/pc2-candidate-
 python tools/match_pc1x_pc2_fingerprints.py firmware/PC1X_COMB202.zip --output reports/cross-model-fingerprints.json
 ~~~
 
-Sono metadati e statistiche relativi a Program ufficiali PC2; non producono Program PC1X pronti da inviare. Il byte di controllo finale non è stato ancora verificato.
+Sono metadati e statistiche relativi a Program ufficiali PC2; non producono Program PC1X pronti da inviare. Il checksum `xsum = sum(byte MIDI codificati) & 0x7F` e la rigenerazione byte-identica del payload sono stati verificati sui **138 Program PC2**. **Non** è una specifica installabile sul PC1X.
 
 ## Materiali e metodologia
 
