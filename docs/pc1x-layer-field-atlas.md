@@ -1,6 +1,26 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.6.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 13 novembre 2026 — atlante v0.7.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Nuovo: LFO 1 e LFO 2, dieci campi separati (v0.7)
+
+**EDITOR_PC2:** il collaboratore PC1X Next ha isolato in Solar Lead PC2 Manager **10 controlli × 3 varianti**, con **30 differenze a byte singolo** e **10 ripristini esatti** riferiti validati localmente. Un primo reset di LFO2 Phase, con byte `03` al posto di `00`, è stato **escluso** e ripetuto correttamente; nessuna causa inventata.
+
+| Controllo | Relativo layer LFO1 | PC1X layer 1 candidato | Relativo LFO2 | PC1X layer 1 candidato |
+|---|---:|---:|---:|---:|
+| Rate Control | 48 | **338** | 56 | **346** |
+| Min Rate | 49 | **339** | 57 | **347** |
+| Max Rate | 50 | **340** | 58 | **348** |
+| Phase | 51 | **341** | 59 | **349** |
+| Shape | 52 | **342** | 60 | **350** |
+
+Ogni gruppo è largo **5 byte**, con distanza di **8 byte** fra i corrispondenti controlli. Nell'editor, **Phase raw `00..03`** corrisponde ai campioni **0/90/180/270 gradi**. I dati **Hz** campionati ammettono due regole **locali**: `(byte−26)/10` in 2,00–6,90 Hz e `byte/100` in 0,00–0,11 Hz. **Non** abbiamo determinato i punti di transizione né una codifica completa. Rate Control/Shape restano tabelle parziali.
+
+**STAT_PC2 indipendente:** su **293 layer PC2 GM**, Phase LFO1 vale `00` in **279**, Phase LFO2 in **288**. LFO2 Rate Control e Max Rate sono entrambi `00` in **245 layer**, ma esistono due eccezioni con controller `00` e Max Rate nonzero. I codici di frequenza/Shape non campionati non hanno significato determinato da queste statistiche.
+
+**DEVICE_PC1X:** nessun controllo LFO è stato variato sulla tastiera; le coppie **338–342** e **346–350** sono candidati basati sull'allineamento *Solar Lead* di PC2 Manager con un backup PC1X OS indicato 1.01. OS 2.02 e comportamento DSP non verificati. Non è visibile una manopola Depth o Sync nel riquadro LFO studiato; non sappiamo se funzioni analoghe esistano altrove.
+
+[Rapporto LFO completo](pc1x-lfo1-lfo2-handoff-2026-11-13.md) · [Schema JSON v0.7](../schemas/pc1x-layer-field-atlas-v0.7.json) · [Lettore offline](../tools/inspect_lfo_fields.py).
 
 ## Loop e contatore: unico byte condiviso (v0.6)
 
