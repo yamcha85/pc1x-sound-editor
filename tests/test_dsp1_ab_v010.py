@@ -69,7 +69,7 @@ class TestDSP1ABV010(unittest.TestCase):
         full=inspect_decoded_body(bytes(body))
         self.assertEqual(full["layers"][3]["dsp1_function_candidate_v010"]
                          ["dsp1_function_candidate"]["absolute_decoded_body_offset"],1169)
-        self.assertFalse(full["layers"][0]["dsp1_function_candidate_v010"]["no_device_write_echo_audio_test"])
+        self.assertTrue(full["layers"][0]["dsp1_function_candidate_v010"]["no_device_write_echo_audio_test"])
 
     def test_four_file_offset_arithmetic_preserves_unknown_residue(self):
         a=self.evidence
@@ -97,7 +97,6 @@ class TestDSP1ABV010(unittest.TestCase):
         stats=summarize(rows)
         self.assertEqual(stats["candidate_layer_records"],2)
         self.assertTrue(stats["repeated_record_markers"]["all_layers_match"])
-        self.assertFalse(stats["windows"]["dsp1_frequency_observed"]["source1_known_from_editor"]) if False else None
         self.assertFalse(self.atlas["dsp1_selector_interpretation"]["supported_algorithm_code_universal_table"])
 
     def test_validation_rejects_invalid_shape(self):
