@@ -9,7 +9,9 @@
 | Pacchetto OS 2.02 contiene Preset Objects | **Confermato dal README ufficiale** | Sono combinati con l'Operating System |
 | Segmenti SysEx e loro lunghezza | **Misurati** | 35 data frame, 31 distinti |
 | Decodifica MSB-first 7→8 bit | **Ipotesi** | 65.536 byte per frame, 5 bit residui da spiegare |
-| Record per layer PC2 da 232 byte | **Ipotesi forte** | Delta 232 del campo bytes 10–11 in 128 Program GM PC2 |
+| Program PC2 ricostruiti (138) | **Framing/packing verificati offline** | 128 form=1 (7bit MSB), 10 form=0 (nibble), dimensioni esatte |
+| Record per layer PC2 da 232 byte | **Ipotesi forte** | Tutti i 128 Program GM rispettano `290 + 232×N`; 293 record ipotizzati |
+| Checksum finale PC2 | **Non identificata** | Un byte di controllo prima di F7; le somme semplici non lo spiegano |
 | Formato User Program PC1X | **Sconosciuto** | Non confondere con il firmware update |
 | Oscillatori/filtri/inviluppi/algoritmi serializzabili | **Sconosciuto** | Nessun offset validato sul PC1X |
 | Trasferimento di Program PC2 → PC1X | **Non verificato** | Il manuale cita trasferimento di oggetti verso altri modelli compatibili, non garantisce equivalenza |
@@ -32,4 +34,4 @@ Il reverse engineering dovrà verificare il protocollo senza ricopiare ciecament
 
 L'agente di ricerca **non** può segnare un oggetto come \`validated_program_sysex\` finché non sono dimostrati: formato Program PC1X, mapping esatto dei parametri, checksum, ricostruzione byte-identica, import in uno slot di prova e dipendenze ROM soddisfatte. È vietato interpretare un aggiornamento Boot Block/FlashROM come un normale Program SysEx.
 
-Ulteriori dettagli: [rapporto offline](offline-research-2026-11-13.md) e [sound recipe schema](../schemas/sound-recipe-schema.json).
+Ulteriori dettagli: [rapporto dei Program PC2 decodificati](pc2-object-codec-and-layer-analysis.md), [rapporto firmware PC1X](offline-research-2026-11-13.md) e [sound recipe schema](../schemas/sound-recipe-schema.json).
