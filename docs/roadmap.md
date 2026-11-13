@@ -33,7 +33,8 @@
 - [x] Verificare la distribuzione del byte alto su 293 layer (0:186, 1:106, 3:1) e lo zero del byte successivo rel. 164
 - [x] Produrre atlante JSON con offset ipotizzati PC1X OS 1.01 per 4 layer e parser **read-only** su file .syx
 - [ ] Confermare sui dump originali PC1X Next che byte 452 è la parte alta dell'ID keymap
-- [ ] Correlare il candidato filtro rel. 184 con parametri DSP documentati, senza assumere Hz o semitoni
+- [x] Profilare i byte DSP adiacenti 178–190 su 293 layer PC2: 182 fisso 0x50; 183 ha 19 valori; 184 ha 88
+- [ ] Identificare con prove indipendenti se 183 è un selettore DSP e se 184 è un parametro filtro, senza assumere Hz o semitoni
 - [ ] Verificare eventuali differenze tra layout Program OS 1.01 e OS 2.02
 - [x] Implementare un primo confronto offline di quattro ipotesi di packing 7→8 bit (non ancora verificato)
 - [x] Scansionare staticamente tutti i 35 segmenti e verificare i candidati opcode 68k con Capstone (nessuna routine ancora confermata)
