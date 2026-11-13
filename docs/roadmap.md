@@ -33,7 +33,7 @@
 - [x] Mappare 6 campi Attack (livelli/durate 1/2/3), 2 Decay 3, 4 Release 1/2 e Release 3 time nel layer: relative **104–115, 117**
 - [x] Aggiornare atlante JSON v0.5 e lettore offline PC1X; nessuna conversione per byte non osservati
 - [x] Confermare per i punti PC2 campionati la percentuale = byte e la relazione locale `0.02*(byte-3)` sulle durate positive, distinguendo `00` e codici `01–03` sconosciuti
-- [ ] Verificare in offline le distribuzioni dei 13 campi sul corpus ufficiale PC2 GM; separare Natural ON/OFF
+- [x] Profilare separatamente Natural ON/OFF e tutti i 13 campi sui 293 layer GM PC2; relativo 116 costante 00 in tutti, Release 2 level 00 in 290/293 e Release 3 time 00 in 255/293. Non attribuire semantica al 116
 - [ ] Indagare byte relativo **116** (candidato PC1X **406**): **non** attribuire etichetta Release 3 level senza prova
 - [ ] Identificare controlli **Loop** e contatore, non variati nell'ultimo esperimento
 - [ ] Nessun Sustain esplicito osservato: non rinominare *Decay 3 level*
