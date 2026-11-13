@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
+import math
 from pathlib import Path
 import statistics
 import zipfile
@@ -37,14 +38,35 @@ def contrast(data:bytes,start:int,width:int=228)->dict:
         "delta_over_231_233":round(scores[232]-(scores[231]+scores[233])/2,4),
     }
 
+def motif_quality(block: bytes) -> dict:
+    """Report how much information a candidate 232-byte record contains."""
+    if not block:
+        raise ValueError("Empty record")
+    counts=Counter(block)
+    probs=[count/len(block) for count in counts.values()]
+    return {
+        "distinct_bytes":len(counts),
+        "entropy_bits_per_byte":round(-sum(p*math.log2(p) for p in probs),3),
+        "dominant_byte_fraction":round(max(probs),4),
+    }
+
+def diverse_enough(q:dict)->bool:
+    """Exclude trivial alternating patterns and long almost-constant padding."""
+    return (q["distinct_bytes"]>=12 and
+            q["entropy_bits_per_byte"]>=2.5 and
+            q["dominant_byte_fraction"]<=0.60)
+
+
 def calibrate()->dict:
     program_objects=[parse_program(m) for m in get_messages(download(PC2_GMRAM))]
     observations=[]
+    qualities=[]
     for item in program_objects:
         n=(item["size"]-290)//232
         if item["size"]!=290+n*232 or n<2: continue
         for i in range(n-1):
             observations.append(contrast(item["data"],290+i*232))
+            qualities.append(motif_quality(item["data"][290+i*232:290+(i+1)*232]))
     deltas=[r["delta_over_231_233"] for r in observations]
     strengths=[r["same_byte_fraction_at_232"] for r in observations]
     return {"programs":len(program_objects),
@@ -53,6 +75,9 @@ def calibrate()->dict:
             "median_delta_vs_neighbor_strides":round(statistics.median(deltas),4),
             "maximum_delta":round(max(deltas),4),
             "fraction_with_delta_gt_0_10":round(sum(d>0.10 for d in deltas)/len(deltas),4),
+            "median_distinct_bytes_in_candidate_layer":statistics.median(q["distinct_bytes"] for q in qualities),
+            "median_entropy_bits":statistics.median(q["entropy_bits_per_byte"] for q in qualities),
+            "fraction_passing_motif_diversity":round(sum(diverse_enough(q) for q in qualities)/len(qualities),4),
             "warning":"Calibration assumes candidate layer area begins at 290, not fully proven."}
 
 def scan_pc1x(path:Path, step:int=32, top:int=20)->dict:
@@ -62,6 +87,7 @@ def scan_pc1x(path:Path, step:int=32, top:int=20)->dict:
     seen=set()
     candidates=[]
     samples=0
+    low_information_skipped=0
     for i,msg in enumerate(messages):
         if len(msg)!=74919: continue
         digest=__import__("hashlib").sha256(msg).hexdigest()
@@ -70,20 +96,26 @@ def scan_pc1x(path:Path, step:int=32, top:int=20)->dict:
         raw,_,_=decode_stream(msg[19:-1],"msb")
         # Avoid scanning across 64-KiB frame boundaries until layout is proven.
         for offset in range(0,len(raw)-2*RECORD_BYTES,step):
-            strength=contrast(raw,offset)
             samples+=1
+            quality=motif_quality(raw[offset:offset+RECORD_BYTES])
+            if not diverse_enough(quality):
+                low_information_skipped+=1
+                continue
+            strength=contrast(raw,offset)
             if strength["delta_over_231_233"]>0.12 and strength["same_byte_fraction_at_232"]>0.30:
                 candidates.append({"firmware_message_index":i,
                                    "decoded_offset":offset,
-                                   **strength})
+                                   **strength,**quality})
     candidates.sort(key=lambda x:(-x["delta_over_231_233"],-x["same_byte_fraction_at_232"]))
     return {
         "unique_frames":len(seen),
         "sample_step_bytes":step,
         "positions_examined":samples,
-        "high_contrast_232_positions":len(candidates),
+        "low_information_positions_rejected":low_information_skipped,
+        "positions_after_diversity_filter":samples-low_information_skipped,
+        "high_contrast_232_positions_after_filter":len(candidates),
         "top_candidates":candidates[:top],
-        "warning":"Position peaks can arise from lookup tables, zero runs, or unrelated regular byte structures."
+        "warning":"Even high-entropy 232-byte peaks can arise from lookup tables or unrelated byte structures; verify actual Program objects independently."
     }
 
 def main():
