@@ -1,5 +1,5 @@
 import unittest
-from tools.scan_pc1x_layer_periodicity import contrast, pair_similarity
+from tools.scan_pc1x_layer_periodicity import contrast, pair_similarity, motif_quality, diverse_enough
 
 class TestLayerPeriodicity(unittest.TestCase):
     def test_232_stride_stronger_than_neighbors(self):
@@ -9,6 +9,12 @@ class TestLayerPeriodicity(unittest.TestCase):
         observed=contrast(obj,290)
         self.assertEqual(observed["same_byte_fraction_at_232"],1)
         self.assertGreater(observed["delta_over_231_233"],0.9)
+
+    def test_alternating_values_rejected_as_false_positive(self):
+        pattern=bytes([0x80,0x22])*116
+        self.assertFalse(diverse_enough(motif_quality(pattern)))
+        complex_record=bytes(range(232))
+        self.assertTrue(diverse_enough(motif_quality(complex_record)))
 
     def test_short_payload_rejected(self):
         with self.assertRaises(ValueError):
