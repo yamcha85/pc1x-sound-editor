@@ -25,6 +25,14 @@ Il progetto PC1X Next riferisce un dump **Solar Lead / Bank 1 User 001** da **1.
 
 [Rapporto PC1X Next](docs/pc1x-next-os101-direct-observations.md) · [Metadati e hash senza dump](evidence/pc1x-next-os101-solar-lead.json) · [Validatore offline locale](tools/validate_pc1x_next_os101.py).
 
+## Nuova scoperta: keymap a 16 bit
+
+La posizione **relativa 162–163** di ciascun layer PC2 si comporta come un **ID keymap big-endian a 16 bit**. In 293 layer ufficiali produce ID documentati da Kurzweil, tra cui **174 = Sawtooth Wave**, **177 = Saw Wave Dullest**, **274 = Marimba**, **280 = Layer Vibes** e **999 = Silence**. Il byte alto è 0, 1 o 3; con ID 999 si conferma che non è sufficiente il solo byte basso.
+
+Per Solar Lead di PC1X Next (OS indicato come 1.01) gli offset candidati del primo layer diventano **452–453** per la keymap e **474** per un parametro di filtro *ancora non identificato*. La restituzione hardware del byte 453 modificato è riferita dall'agente PC1X Next; il byte alto 452 e il comportamento sonoro non sono verificati indipendentemente in questo repository.
+
+[Atlante campi e fonti](docs/pc1x-layer-field-atlas.md) · [Schema JSON per l'altro agente](schemas/pc1x-layer-field-atlas-v0.1.json) · [Lettore offline dei layer](tools/inspect_pc1x_program_layers.py).
+
 ## Ricerca approfondita del motore sonoro
 
 **Risultato principale aggiornato:** il README ufficiale OS 2.02 conferma che il pacchetto PC1X include **Operating System + Preset Objects**. In parallelo, il parser sperimentale ha ricostruito con successo **138/138 Program SysEx PC2** (128 bitstream 7-bit, 10 nibble) e ha individuato il modello dimensionale `290 + 232×N` per 128 programmi GM. **Aggiornamento:** l'agente PC1X Next riferisce roundtrip su una PC1X reale con OS indicato come 1.01; non è una verifica indipendente dei file né una prova per OS 2.02.
