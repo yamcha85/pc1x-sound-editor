@@ -22,6 +22,35 @@ URLS = {
     "PC2 electric piano": "https://kurzweil.com/wp-content/uploads/2019/10/PC2Ep.zip",
 }
 
+
+def cluster_sizes(sizes: list[int], max_gap: int = 40) -> list[dict]:
+    """Purely descriptive clusters of SysEx wire lengths; not layer counts."""
+    if not sizes:
+        return []
+    groups = [[min(sizes)]]
+    for size in sorted(sizes)[1:]:
+        if size - groups[-1][-1] > max_gap:
+            groups.append([size])
+        else:
+            groups[-1].append(size)
+    return [
+        {"min": min(group), "max": max(group), "count": len(group),
+         "median": statistics.median(group)}
+        for group in groups
+    ]
+
+
+def stable_header_bytes(messages: list[bytes], length: int = 20) -> list[dict]:
+    """Values constant at specific offsets, for describing object framing."""
+    if not messages:
+        return []
+    size = min(length, *(len(m) for m in messages))
+    return [
+        {"offset": i, "hex": f"{messages[0][i]:02x}"}
+        for i in range(size)
+        if all(m[i] == messages[0][i] for m in messages)
+    ]
+
 def summarize_messages(messages: list[bytes]) -> dict:
     sizes=[len(x) for x in messages]
     prefix = Counter(m[1:9].hex(" ") for m in messages)
@@ -31,6 +60,8 @@ def summarize_messages(messages: list[bytes]) -> dict:
                  "median":statistics.median(sizes) if sizes else None,
                  "max":max(sizes) if sizes else None},
         "common_sizes":Counter(sizes).most_common(12),
+        "size_clusters":cluster_sizes(sizes),
+        "constant_header_offsets":stable_header_bytes(messages),
         "prefix_8_bytes_counts":prefix.most_common(12),
         "all_midi_safe":all(m[0]==0xf0 and m[-1]==0xf7 and
                             all(v<0x80 for v in m[1:-1]) for m in messages),
