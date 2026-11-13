@@ -26,6 +26,13 @@ class TestDSPStructuralWindows(unittest.TestCase):
         data=bytearray(290+4*232)
         for i in range(4):
             base=290+i*232
+            # Stable ASCII-like record markers visible in the actual PC2 GM corpus.
+            data[base+182]=0x50
+            data[base+198]=0x51
+            data[base+214]=0x52
+            data[base+215]=0x01
+            data[base+183]=2+i
+            data[base+199]=15+i
             # Distinct known and hypothetical Source1-like positions.
             for rel in (172,188,204,220):
                 data[base+rel]=112+i
@@ -37,6 +44,14 @@ class TestDSPStructuralWindows(unittest.TestCase):
         self.assertEqual(len(rows),4)
         report=summarize(rows)
         self.assertEqual(report["candidate_layer_records"],4)
+        self.assertTrue(report["repeated_record_markers"]["all_layers_match"])
+        self.assertEqual(report["repeated_record_markers"]["raw_hex"],["50","51","52"])
+        self.assertEqual(report["repeated_record_markers"]["distinct_codes_183"],4)
+        self.assertEqual(report["repeated_record_markers"]["distinct_codes_199"],4)
+        reps=report["candidate_program_layer_examples_for_supervised_dsp_name_match"]
+        self.assertEqual(len(reps),4)
+        self.assertEqual({x["program"] for x in reps},{"Synthetic"})
+        self.assertEqual({x["layer_number"] for x in reps},{1,2,3,4})
         self.assertEqual(set(report["windows"]),set(WINDOWS))
         self.assertEqual(report["windows"]["dsp2_hypothetical"]["anchor_source1_relative_candidate"],204)
         self.assertFalse(report["windows"]["dsp2_hypothetical"]["source1_known_from_editor"])
