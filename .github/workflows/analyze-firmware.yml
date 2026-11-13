@@ -51,6 +51,8 @@ on:
       - tools/inspect_pc1x_program_layers.py
       - tests/test_inspect_pc1x_program_layers.py
       - tests/test_layer_field_atlas_contract.py
+      - tools/profile_pc2_dsp_neighbors.py
+      - tests/test_profile_pc2_dsp_neighbors.py
       - schemas/pc1x-layer-field-atlas-v0.1.json
       - tests/test_verify_pc2_16bit_keymaps.py
       - tools/correlate_pc1x_next_pc2_fields.py
@@ -118,6 +120,8 @@ jobs:
         run: python tools/profile_pc2_keymap_field.py --output reports/pc2-keymap-field-profile.json
       - name: Test 16-bit keymap ID layout and official ID 999
         run: python tools/verify_pc2_16bit_keymaps.py --output reports/pc2-16bit-keymap-ids.json
+      - name: Profile PC2 DSP-adjacent bytes near candidate filter field
+        run: python tools/profile_pc2_dsp_neighbors.py --output reports/pc2-dsp-neighborhood.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
