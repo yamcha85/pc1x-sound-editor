@@ -4,6 +4,16 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Nuovo handoff LFO1/LFO2, solo editor PC2
+
+PC1X Next ha eseguito **30 modifiche isolate, 10 reset accettati** in PC2 Manager 1.1 su Solar Lead Natural OFF. Un primo reset LFO2 Phase non identico (`03` anziché `00`) è stato escluso e sostituito da una nuova prova riuscita. I campi sono LFO1 **relativi 48–52**, candidato PC1X layer1 **338–342**; LFO2 **relativi 56–60**, candidato PC1X **346–350**.
+
+Rate Control, Min Rate, Max Rate, Phase, Shape occupano ciascuno un byte nel campione editor PC2. Phase=0/90/180/270° corrisponde a codici 00/01/02/03; il rate mostra due formule locali Hz che **non sono un codec completo**. Le destinazioni di modulazione, Depth/Sync e i breakpoint della frequenza restano **aperti**.
+
+**STAT_PC2 indipendente:** 293 layer PC2 GM profilati, 245 con LFO2 Rate Control/Max Rate entrambi zero. **DEVICE_PC1X:** nessuna scrittura/eco né test audio dei nuovi campi, e nessuna verifica OS 2.02. Non richiedere di ripetere i 30 campioni.
+
+[Rapporto LFO](pc1x-lfo1-lfo2-handoff-2026-11-13.md) · [Schema v0.7](../schemas/pc1x-layer-field-atlas-v0.7.json) · [Evidenza JSON](../evidence/pc1x-next-lfo1-lfo2-2026-11-13.json).
+
 ## Handoff Ampenv Loop/Count (13/11/2026)
 
 Un'altra serie di esperimenti **EDITOR_PC2**, solo PC2 Manager/Wine, ha identificato il campo relativo **103** del layer (PC2 estratto **297**, candidato PC1X **393**) come **un byte unico** per Loop e il relativo contatore. Selettore Loop: `00/01/02/03/05/06/07` con maschera `07` e significato `04` sconosciuto; Count Inf/1x/2x/3x: `00/08/10/18`. Prova combinata **Seg3F + 2x → 13**, un solo byte modificato. Verifica locale riferita di **13 campioni**, inclusi **3 reset**, senza pubblicare i corpi o manifest.
