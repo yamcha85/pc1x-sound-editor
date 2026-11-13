@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0",
+  "source": "User-uploaded README (3).md, titled PC2 Solar Lead — LFO 1 e LFO 2, 13 novembre 2026",
+  "provenance": {
+    "experimenter": "PC1X Next collaborator",
+    "experiment_application": "PC2 Manager 1.1",
+    "environment": "isolated Wine container, simulated MIDI; Solar Lead, layer 1, Single Layer Edit, Natural OFF",
+    "real_pc1x_connected": false,
+    "sysex_firmware_written": false,
+    "local_validator_reported": "python tools/verify_pc2_lfo.py in collaborator's project: 30 isolated changes, 10 exact reference returns and screenshots/manifest hashes verified",
+    "raw_pc2_body_files_screenshots_and_manifest_accessible_to_research_agent": false,
+    "this_repository_validation": "check reported numerical facts and offsets; do not claim independently recomputed SHA-256 or full-body diffs"
+  },
+  "baseline": {
+    "file": "manual-off.body",
+    "extracted_body_length_bytes": 1096,
+    "sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b"
+  },
+  "alignment": {
+    "pc2_manager_extracted_layer1_base": 194,
+    "pc1x_os101_solar_lead_first_layer_base": 290,
+    "candidate_stride_bytes": 232,
+    "pc2_to_pc1x_delta_in_this_comparison": 96,
+    "compared_bytes_per_layer": [
+      232,
+      232,
+      232,
+      206
+    ],
+    "general_offset_conversion_proven": false,
+    "os202_layout_or_hardware_compatibility_proven": false
+  },
+  "controls": [
+    {
+      "id": "lfo1_rate_control",
+      "label": "LFO 1 / Rate Control",
+      "kind": "enum",
+      "pc2_manager_body_offset": 242,
+      "relative_layer_offset": 48,
+      "pc1x_os101_candidate_first_layer_offset": 338,
+      "reference": {
+        "display": "FUN1",
+        "raw": 112,
+        "hex": "70"
+      },
+      "variants": [
+        {
+          "display": "FUN2",
+          "raw": 113,
+          "hex": "71"
+        },
+        {
+          "display": "LFO1",
+          "raw": 114,
+          "hex": "72"
+        },
+        {
+          "display": "LFO1ph",
+          "raw": 115,
+          "hex": "73"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo1_min_rate",
+      "label": "LFO 1 / Min Rate",
+      "kind": "hz",
+      "pc2_manager_body_offset": 243,
+      "relative_layer_offset": 49,
+      "pc1x_os101_candidate_first_layer_offset": 339,
+      "reference": {
+        "display": 4.7,
+        "raw": 73,
+        "hex": "49"
+      },
+      "variants": [
+        {
+          "display": 4.8,
+          "raw": 74,
+          "hex": "4A"
+        },
+        {
+          "display": 5.1,
+          "raw": 77,
+          "hex": "4D"
+        },
+        {
+          "display": 5.8,
+          "raw": 84,
+          "hex": "54"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo1_max_rate",
+      "label": "LFO 1 / Max Rate",
+      "kind": "hz",
+      "pc2_manager_body_offset": 244,
+      "relative_layer_offset": 50,
+      "pc1x_os101_candidate_first_layer_offset": 340,
+      "reference": {
+        "display": 5.8,
+        "raw": 84,
+        "hex": "54"
+      },
+      "variants": [
+        {
+          "display": 5.9,
+          "raw": 85,
+          "hex": "55"
+        },
+        {
+          "display": 6.2,
+          "raw": 88,
+          "hex": "58"
+        },
+        {
+          "display": 6.9,
+          "raw": 95,
+          "hex": "5F"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo1_phase",
+      "label": "LFO 1 / Phase",
+      "kind": "degrees",
+      "pc2_manager_body_offset": 245,
+      "relative_layer_offset": 51,
+      "pc1x_os101_candidate_first_layer_offset": 341,
+      "reference": {
+        "display": 0,
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": 90,
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "display": 180,
+          "raw": 2,
+          "hex": "02"
+        },
+        {
+          "display": 270,
+          "raw": 3,
+          "hex": "03"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo1_shape",
+      "label": "LFO 1 / Shape",
+      "kind": "enum",
+      "pc2_manager_body_offset": 246,
+      "relative_layer_offset": 52,
+      "pc1x_os101_candidate_first_layer_offset": 342,
+      "reference": {
+        "display": "Triangle",
+        "raw": 20,
+        "hex": "14"
+      },
+      "variants": [
+        {
+          "display": "1/4 +Tri",
+          "raw": 21,
+          "hex": "15"
+        },
+        {
+          "display": "1/2 +Tri",
+          "raw": 22,
+          "hex": "16"
+        },
+        {
+          "display": "3/4 +Tri",
+          "raw": 23,
+          "hex": "17"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo2_rate_control",
+      "label": "LFO 2 / Rate Control",
+      "kind": "enum",
+      "pc2_manager_body_offset": 250,
+      "relative_layer_offset": 56,
+      "pc1x_os101_candidate_first_layer_offset": 346,
+      "reference": {
+        "display": "OFF",
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": "MWheel",
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "display": "Breath",
+          "raw": 2,
+          "hex": "02"
+        },
+        {
+          "display": "MIDI03",
+          "raw": 3,
+          "hex": "03"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo2_min_rate",
+      "label": "LFO 2 / Min Rate",
+      "kind": "hz",
+      "pc2_manager_body_offset": 251,
+      "relative_layer_offset": 57,
+      "pc1x_os101_candidate_first_layer_offset": 347,
+      "reference": {
+        "display": 2,
+        "raw": 46,
+        "hex": "2E"
+      },
+      "variants": [
+        {
+          "display": 2.1,
+          "raw": 47,
+          "hex": "2F"
+        },
+        {
+          "display": 2.4,
+          "raw": 50,
+          "hex": "32"
+        },
+        {
+          "display": 3.1,
+          "raw": 57,
+          "hex": "39"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo2_max_rate",
+      "label": "LFO 2 / Max Rate",
+      "kind": "hz",
+      "pc2_manager_body_offset": 252,
+      "relative_layer_offset": 58,
+      "pc1x_os101_candidate_first_layer_offset": 348,
+      "reference": {
+        "display": 0,
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": 0.01,
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "display": 0.04,
+          "raw": 4,
+          "hex": "04"
+        },
+        {
+          "display": 0.11,
+          "raw": 11,
+          "hex": "0B"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo2_phase",
+      "label": "LFO 2 / Phase",
+      "kind": "degrees",
+      "pc2_manager_body_offset": 253,
+      "relative_layer_offset": 59,
+      "pc1x_os101_candidate_first_layer_offset": 349,
+      "reference": {
+        "display": 0,
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": 90,
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "display": 180,
+          "raw": 2,
+          "hex": "02"
+        },
+        {
+          "display": 270,
+          "raw": 3,
+          "hex": "03"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    },
+    {
+      "id": "lfo2_shape",
+      "label": "LFO 2 / Shape",
+      "kind": "enum",
+      "pc2_manager_body_offset": 254,
+      "relative_layer_offset": 60,
+      "pc1x_os101_candidate_first_layer_offset": 350,
+      "reference": {
+        "display": "Sine",
+        "raw": 4,
+        "hex": "04"
+      },
+      "variants": [
+        {
+          "display": "1/4 +Sine",
+          "raw": 5,
+          "hex": "05"
+        },
+        {
+          "display": "1/2 +Sine",
+          "raw": 6,
+          "hex": "06"
+        },
+        {
+          "display": "3/4 +Sine",
+          "raw": 7,
+          "hex": "07"
+        }
+      ],
+      "each_variant_isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_or_audio_tested": false
+    }
+  ],
+  "sampled_rules": {
+    "phase": "For both LFOs, codes 00,01,02,03 match 0,90,180,270 degrees; no higher codes characterized",
+    "mid_rate": "For sampled PC2 editor values from 2.00 through 6.90 Hz, Hz=(raw-26)/10",
+    "low_rate": "For sampled values 0.00,0.01,0.04,0.11 Hz, Hz=raw/100",
+    "rate_codec_complete": false,
+    "rate_breakpoints_or_interpolation_known": false,
+    "shape_full_enum_known": false,
+    "rate_control_full_enum_known": false,
+    "width_of_each_field_in_observed_tests_bytes": 1
+  },
+  "dependencies": {
+    "reference_lfo1_min_hz": 4.7,
+    "reference_lfo1_max_hz": 5.8,
+    "reference_lfo2_min_hz": 2,
+    "reference_lfo2_max_hz": 0,
+    "reference_lfo2_rate_control": "OFF",
+    "one_control_changes_other_bytes": false,
+    "effect_of_reversed_min_max_or_rate_control_off": "unknown",
+    "dedicated_depth_control_visible_in_lfo_editor_pane": false,
+    "dedicated_sync_control_visible_in_lfo_editor_pane": false,
+    "modulation_destinations_not_tested": true
+  },
+  "validation": {
+    "accepted_isolated_variants": 30,
+    "accepted_exact_reference_resets": 10,
+    "accepted_total_body_files": 40,
+    "sha256_manifest": "ef20a98e987ee2448fefbb98158ab9a22f4807df8fb253007910614aff647198",
+    "excluded_ambiguous_reset": {
+      "context": "first LFO2 Phase reset attempt",
+      "pc2_manager_body_byte_offset": 253,
+      "expected_reference_hex": "00",
+      "observed_hex": "03",
+      "included_in_accepted_files": false,
+      "subsequent_isolated_180_degree_edit_and_reset_passed": true,
+      "explanation": "unresolved; no causal explanation inferred"
+    }
+  },
+  "evidence_tiers": {
+    "STAT_PC2": "official GM Program corpus comparison can be computed independently",
+    "EDITOR_PC2": "30 isolated edits with one-byte diffs each and 10 exact resets reported by PC1X Next",
+    "DEVICE_PC1X": "no PC1X writing, echo or audible testing of any LFO field; only Solar Lead baseline layer alignment"
+  },
+  "limits": [
+    "No PC1X OS 1.01 hardware test of 338-342 or 346-350",
+    "No PC1X OS 2.02 Program compatibility proven",
+    "Screenshot Hz/Phase labels are not oscilloscope or audible LFO measurements",
+    "No evidence of Depth, Sync, routings or destinations from this specific editor pane",
+    "Do not generalize the two sampled Hz conversion formulas to all raw codes",
+    "The 30 accepted isolated variants do not include the excluded failed LFO2 Phase reset"
+  ]
+}
