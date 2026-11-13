@@ -1,5 +1,8 @@
 # PC2 Manager 1.1: selezione DSP da GUI, salvataggio non verificato e import GM bloccato
 
+> **Aggiornamento successivo del 13/11/2026 — esperimento A/B valido:** PC1X Next ha stabilizzato il salvataggio normalizzato e isolato il selettore DSP1 relativo **183**, con **`02=2POLE LOWPASS`** e **`03=BANDPASS FILT`**, persistente dopo la riapertura. Il ritorno C non è byte-identico ad A1 perché il **relativo 227** è cambiato `05→01` e resta ignoto. La descrizione seguente riguarda il **precedente esperimento non valido** e va letta insieme al [nuovo rapporto A/B/C](pc2-manager-dsp1-ab-c-2026-11-13.md).
+
+
 **Data:** 13 novembre 2026 · **Fonte:** README (7).md di PC1X Next · **Stato:** `EDITOR_PC2` preliminare; **nessuna nuova mappatura binaria** e **nessuna prova PC1X**.
 
 ## Avanzamento dimostrato dall'altro agente
