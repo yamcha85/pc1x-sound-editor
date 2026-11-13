@@ -12,6 +12,8 @@ on:
       - tools/probe_sound_engine.py
       - tests/test_probe_sound_engine.py
       - tools/inspect_engine_layout.py
+      - tools/scan_68k_candidates.py
+      - tests/test_scan_68k_candidates.py
       - .github/workflows/analyze-firmware.yml
 
 permissions:
@@ -36,6 +38,8 @@ jobs:
         run: python tools/probe_sound_engine.py firmware/PC1X_COMB202.zip --limit 3 --output reports/codec-probe.json
       - name: Inspect all 35 decoded block candidates
         run: python tools/inspect_engine_layout.py firmware/PC1X_COMB202.zip --output reports/engine-layout.json
+      - name: Scan possible 68k opcodes in all decoded blocks
+        run: python tools/scan_68k_candidates.py firmware/PC1X_COMB202.zip --output reports/68k-candidates.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
