@@ -1,0 +1,545 @@
+{
+  "schema_version": "1.0",
+  "title": "PC2 Solar Lead — Source 2 Depth selector, Min/Max and Source2 in Pitch/Filter/Amp",
+  "reported_date": "2026-11-13",
+  "source": "User-provided PC1X Next README (5).md",
+  "provenance": {
+    "performer": "PC1X Next",
+    "editor": "PC2 Manager 1.1",
+    "environment": "isolated Wine, MIDI simulated; Solar Lead layer1 Single Layer Edit, Natural OFF",
+    "reference": "manual-off.body",
+    "reference_pc2_body_length": 1096,
+    "reference_pc2_body_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+    "raw_body_manifest_and_screenshots_in_this_repository": false,
+    "local_verifier_reported": "python tools/verify_pc2_source2.py (collaborator only)",
+    "local_reported_manifest_sha256": "76ee3a64d702f44722f322f1ba61ebb9d8f9e89502649de509e3f55e1c9bd43f",
+    "locally_validated_variants": 36,
+    "locally_validated_reference_resets": 12,
+    "locally_validated_screenshots": 48,
+    "each_variant_differs_one_byte_from_original": true,
+    "all_controls_editable_while_amp_source2_off": true,
+    "no_intermediate_reference_needed": true,
+    "pc1x_hardware_connected": false,
+    "pc1x_firmware_modified": false
+  },
+  "alignment": {
+    "pc2_manager_extracted_layer_base": 194,
+    "pc1x_os101_candidate_layer_base": 290,
+    "layer_stride": 232,
+    "previous_baseline_compare_bytes": [
+      232,
+      232,
+      232,
+      206
+    ],
+    "universal_plus96_mapping_proven": false,
+    "pc1x_os202_compatibility_proven": false,
+    "amp_source2_fourth_layer_relative_222_to_225_directly_compared_in_baseline": false
+  },
+  "controls": [
+    {
+      "id": "pitch_source2",
+      "editor_page": "Pitch",
+      "editor_control": "Source 2",
+      "kind": "selector",
+      "pc2_extracted_offset": 371,
+      "relative_layer_offset": 177,
+      "pc1x_os101_candidate_layer1_offset": 467,
+      "baseline": {
+        "display": "LFO1",
+        "raw": 114,
+        "hex": "72"
+      },
+      "variants": [
+        {
+          "display": "FUN1",
+          "raw": 112,
+          "hex": "70"
+        },
+        {
+          "display": "LFO1ph",
+          "raw": 115,
+          "hex": "73"
+        },
+        {
+          "display": "MWheel",
+          "raw": 1,
+          "hex": "01"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "pitch_depth_source_selector",
+      "editor_page": "Pitch",
+      "editor_control": "Depth (source selector)",
+      "kind": "selector",
+      "pc2_extracted_offset": 368,
+      "relative_layer_offset": 174,
+      "pc1x_os101_candidate_layer1_offset": 464,
+      "baseline": {
+        "display": "FUN1",
+        "raw": 112,
+        "hex": "70"
+      },
+      "variants": [
+        {
+          "display": "LFO1",
+          "raw": 114,
+          "hex": "72"
+        },
+        {
+          "display": "LFO1ph",
+          "raw": 115,
+          "hex": "73"
+        },
+        {
+          "display": "MWheel",
+          "raw": 1,
+          "hex": "01"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "filter_source2",
+      "editor_page": "Frequency 2POLE LOWPASS DSP1",
+      "editor_control": "Source 2",
+      "kind": "selector",
+      "pc2_extracted_offset": 387,
+      "relative_layer_offset": 193,
+      "pc1x_os101_candidate_layer1_offset": 483,
+      "baseline": {
+        "display": "ON",
+        "raw": 127,
+        "hex": "7F"
+      },
+      "variants": [
+        {
+          "display": "FUN1",
+          "raw": 112,
+          "hex": "70"
+        },
+        {
+          "display": "LFO1",
+          "raw": 114,
+          "hex": "72"
+        },
+        {
+          "display": "MWheel",
+          "raw": 1,
+          "hex": "01"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "filter_depth_source_selector",
+      "editor_page": "Frequency 2POLE LOWPASS DSP1",
+      "editor_control": "Depth (source selector)",
+      "kind": "selector",
+      "pc2_extracted_offset": 384,
+      "relative_layer_offset": 190,
+      "pc1x_os101_candidate_layer1_offset": 480,
+      "baseline": {
+        "display": "Data",
+        "raw": 6,
+        "hex": "06"
+      },
+      "variants": [
+        {
+          "display": "FUN1",
+          "raw": 112,
+          "hex": "70"
+        },
+        {
+          "display": "LFO1",
+          "raw": 114,
+          "hex": "72"
+        },
+        {
+          "display": "MWheel",
+          "raw": 1,
+          "hex": "01"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "amp_source2",
+      "editor_page": "Amplification FINAL AMP",
+      "editor_control": "Source 2",
+      "kind": "selector",
+      "pc2_extracted_offset": 419,
+      "relative_layer_offset": 225,
+      "pc1x_os101_candidate_layer1_offset": 515,
+      "baseline": {
+        "display": "OFF",
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": "FUN1",
+          "raw": 112,
+          "hex": "70"
+        },
+        {
+          "display": "LFO1",
+          "raw": 114,
+          "hex": "72"
+        },
+        {
+          "display": "MWheel",
+          "raw": 1,
+          "hex": "01"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "amp_depth_source_selector",
+      "editor_page": "Amplification FINAL AMP",
+      "editor_control": "Depth (source selector)",
+      "kind": "selector",
+      "pc2_extracted_offset": 416,
+      "relative_layer_offset": 222,
+      "pc1x_os101_candidate_layer1_offset": 512,
+      "baseline": {
+        "display": "OFF",
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": "FUN1",
+          "raw": 112,
+          "hex": "70"
+        },
+        {
+          "display": "LFO1",
+          "raw": 114,
+          "hex": "72"
+        },
+        {
+          "display": "MWheel",
+          "raw": 1,
+          "hex": "01"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "pitch_min_depth",
+      "editor_page": "Pitch",
+      "editor_control": "Min Depth",
+      "kind": "ct",
+      "pc2_extracted_offset": 369,
+      "relative_layer_offset": 175,
+      "pc1x_os101_candidate_layer1_offset": 465,
+      "baseline": {
+        "display": 0,
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": 1,
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "display": 4,
+          "raw": 4,
+          "hex": "04"
+        },
+        {
+          "display": 11,
+          "raw": 11,
+          "hex": "0B"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "pitch_max_depth",
+      "editor_page": "Pitch",
+      "editor_control": "Max Depth",
+      "kind": "ct",
+      "pc2_extracted_offset": 370,
+      "relative_layer_offset": 176,
+      "pc1x_os101_candidate_layer1_offset": 466,
+      "baseline": {
+        "display": 50,
+        "raw": 35,
+        "hex": "23"
+      },
+      "variants": [
+        {
+          "display": 55,
+          "raw": 36,
+          "hex": "24"
+        },
+        {
+          "display": 70,
+          "raw": 39,
+          "hex": "27"
+        },
+        {
+          "display": 110,
+          "raw": 46,
+          "hex": "2E"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "filter_min_depth",
+      "editor_page": "Frequency 2POLE LOWPASS DSP1",
+      "editor_control": "Min Depth",
+      "kind": "ct",
+      "pc2_extracted_offset": 385,
+      "relative_layer_offset": 191,
+      "pc1x_os101_candidate_layer1_offset": 481,
+      "baseline": {
+        "display": 0,
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": 2,
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "display": 8,
+          "raw": 4,
+          "hex": "04"
+        },
+        {
+          "display": 22,
+          "raw": 11,
+          "hex": "0B"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "filter_max_depth",
+      "editor_page": "Frequency 2POLE LOWPASS DSP1",
+      "editor_control": "Max Depth",
+      "kind": "ct",
+      "pc2_extracted_offset": 386,
+      "relative_layer_offset": 192,
+      "pc1x_os101_candidate_layer1_offset": 482,
+      "baseline": {
+        "display": 7200,
+        "raw": 100,
+        "hex": "64"
+      },
+      "variants": [
+        {
+          "display": 7100,
+          "raw": 99,
+          "hex": "63"
+        },
+        {
+          "display": 6800,
+          "raw": 96,
+          "hex": "60"
+        },
+        {
+          "display": 6100,
+          "raw": 89,
+          "hex": "59"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "amp_min_depth",
+      "editor_page": "Amplification FINAL AMP",
+      "editor_control": "Min Depth",
+      "kind": "db",
+      "pc2_extracted_offset": 417,
+      "relative_layer_offset": 223,
+      "pc1x_os101_candidate_layer1_offset": 513,
+      "baseline": {
+        "display": 0,
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": 1,
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "display": 4,
+          "raw": 4,
+          "hex": "04"
+        },
+        {
+          "display": 11,
+          "raw": 11,
+          "hex": "0B"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    },
+    {
+      "id": "amp_max_depth",
+      "editor_page": "Amplification FINAL AMP",
+      "editor_control": "Max Depth",
+      "kind": "db",
+      "pc2_extracted_offset": 418,
+      "relative_layer_offset": 224,
+      "pc1x_os101_candidate_layer1_offset": 514,
+      "baseline": {
+        "display": 0,
+        "raw": 0,
+        "hex": "00"
+      },
+      "variants": [
+        {
+          "display": 1,
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "display": 4,
+          "raw": 4,
+          "hex": "04"
+        },
+        {
+          "display": 11,
+          "raw": 11,
+          "hex": "0B"
+        }
+      ],
+      "baseline_context": "manual-off.body original; no intermediate",
+      "isolated_full_body_diff_bytes": 1,
+      "actual_pc1x_write_echo_or_audio_tested": false
+    }
+  ],
+  "layout_by_editor_page": [
+    {
+      "group": "Pitch",
+      "relative": [
+        174,
+        175,
+        176,
+        177
+      ],
+      "pc2_extracted": [
+        368,
+        369,
+        370,
+        371
+      ],
+      "pc1x_layer1": [
+        464,
+        465,
+        466,
+        467
+      ]
+    },
+    {
+      "group": "Filter",
+      "relative": [
+        190,
+        191,
+        192,
+        193
+      ],
+      "pc2_extracted": [
+        384,
+        385,
+        386,
+        387
+      ],
+      "pc1x_layer1": [
+        480,
+        481,
+        482,
+        483
+      ]
+    },
+    {
+      "group": "Amp",
+      "relative": [
+        222,
+        223,
+        224,
+        225
+      ],
+      "pc2_extracted": [
+        416,
+        417,
+        418,
+        419
+      ],
+      "pc1x_layer1": [
+        512,
+        513,
+        514,
+        515
+      ]
+    }
+  ],
+  "interpretation": {
+    "source2_row_Depth_is_source_selector_not_source1_numeric_depth": true,
+    "same_sampled_source_ids": {
+      "FUN1": 112,
+      "LFO1": 114,
+      "MWheel": 1,
+      "LFO1ph": 115
+    },
+    "source_enum_universal_table_proven": false,
+    "pitch_min_cents": "0,1,4,11 raw match 0,1,4,11 cents only at samples",
+    "pitch_max_cents": "raw 35,36,39,46 => display 50,55,70,110; no single 5ct-per-code linear rule across all 4 points; 46 would yield 105 by extrapolation from 35",
+    "filter_min_cents": "raw 0,1,4,11 => 0,2,8,22 ct; only sampled points",
+    "filter_max_cents": "raw 100,99,96,89 => 7200,7100,6800,6100 ct; local -100 ct per byte only at samples",
+    "amp_min_and_max_db": "raw 0,1,4,11 => 0,1,4,11 dB, only sampled points",
+    "no_audio_behavior_when_source2_off_proven": true,
+    "min_above_max_behavior_unknown": true,
+    "all_four_fields_independently_editable_and_each_one_byte_in_editor": true,
+    "source2_depth_selector_not_always_equal_to_source2_code": true
+  },
+  "evidence_levels": {
+    "STAT_PC2": "independent official 128 GM Program / 293-layer corpus profile pending",
+    "EDITOR_PC2": "12 controls × 3 single-byte variants and 12 exact returns locally validated, as reported",
+    "DEVICE_PC1X": "none for these 12 fields; baseline cross-model Solar Lead alignment only"
+  },
+  "limits": [
+    "No raw files here to independently verify hashes or the original 1096-byte diffs",
+    "All field semantics derive from PC2 editor, not PC1X sound engine measurement",
+    "Pitch Max values 35->50,36->55,39->70,46->110 contradict a globally constant +5 cents per byte",
+    "Only first three PC1X layers and first 206 bytes of layer4 directly compared previously; amp source2 layout in layer4 is projection",
+    "Source2 OFF still permits editor changes, but audible effect unknown"
+  ]
+}
