@@ -13,6 +13,16 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Handoff successivo: scala di Filter Coarse e bit Stereo (13/11/2026)
+
+La prova controllata PC2 di *Solar Lead* ha ricostruito una corrispondenza **C2=E8(−24), C3=F4(−12), C4=00(0), C5=0C(+12)**, compatibile con passi di semitono rispetto a C4 nell'editor PC2. **Non è una misura in Hz sulla PC1X**.
+
+La modalità **Stereo OFF→ON** nell'editor PC2 cambia soltanto il **bit 0x20** del byte relativo **7** del layer: candidato PC1X **297, 529, 761, 993**. Una verifica indipendente su 293 layer PC2 ufficiali ha trovato **17 con il bit ON**, tutti con Keymap B diversa da 0/999, e **276 OFF**, di cui 34 con una Keymap B comunque diversa da 0/999. Lo stato stereo è quindi distinto dalla selezione della seconda keymap.
+
+Il backup PC1X OS 1.01 contiene **448–449 = 00 00** nel primo layer, ma **nessuna scrittura/eco del campo B o del bit stereo è stata eseguita**. Questa evidenza è di livello editor-PC2/statistico; i dump hardware confermati rimangono solo gli offset 453 e 474. Non assumere compatibilità OS 2.02 o canali fisici Left/Right.
+
+[Rapporto dell'ultimo handoff](docs/pc1x-filter-stereo-handoff-2026-11-13.md) · [Atlante v0.3](docs/pc1x-layer-field-atlas.md) · [Schema JSON v0.3](schemas/pc1x-layer-field-atlas-v0.3.json) · [Analisi bit PC2](tools/profile_pc2_stereo_bit_0x20.py).
+
 ## Aggiornamento: editor PC2 controllato e verifica reale PC1X
 
 Il collaboratore PC1X Next ha eseguito **con successo il validatore sui tre file .syx reali**: SHA-256, checksum candidato e differenze isolate **453:174→177** e **474:F4→00** coincidono con i rapporti. I dump restano locali e non sono stati letti direttamente in questo repository.
