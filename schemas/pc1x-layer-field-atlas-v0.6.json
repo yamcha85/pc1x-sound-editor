@@ -2049,7 +2049,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Official PC2 GM corpus profile at relative byte 103 pending; statistics will not prove semantics"
+          "result": "Independent 293-layer official PC2 GM scan: relative 103 = raw 00 in ALL 293 layers, both Natural=0 (238) and Natural=1 (55). Thus corpus provides NO variation to corroborate nonzero Loop/Count codes."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2061,7 +2061,20 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "pc2_gm_independent_statistics": {
+        "source": "Official 128 PC2 GM Program objects, 293 candidate layers",
+        "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43438327455",
+        "all_293_raw_hex": "00",
+        "raw_hex_00_occurrences": 293,
+        "raw_nonzero_occurrences": 0,
+        "natural_off_hex00": 238,
+        "natural_on_hex00": 55,
+        "selector_code_04_occurrences": 0,
+        "upper_count_code_over3_occurrences": 0,
+        "unassigned_relative116_nonzero_occurrences": 0,
+        "interpretation": "Official GM corpus provides NO variation or independent validation for nonzero Loop/Count codes; only PC2 Manager isolated edits establish these. Zero may reflect no configured Ampenv looping in sampled factory Programs, not proof of device behavior or sample looping."
+      }
     }
   ],
   "mandatory_interpretation_rules": [
@@ -2328,6 +2341,8 @@
     "loop_candidate_first_layer_offset": 393,
     "loop_code_04": "unobserved and unknown",
     "loop_count_high_codes": "unobserved; do not extrapolate beyond Inf/1x/2x/3x",
-    "unassigned_byte_116_during_loop_tests": "PC2 extracted offset 310 (PC1X candidate 406) stayed 00 across all 13 loop samples and earlier 39 Ampenv variants; meaning unknown"
+    "unassigned_byte_116_during_loop_tests": "PC2 extracted offset 310 (PC1X candidate 406) stayed 00 across all 13 loop samples and earlier 39 Ampenv variants; meaning unknown",
+    "loop_off_all_official_gm_corpus": true,
+    "loop_editor_vs_corpus": "Loop/Count edits are documented only in controlled PC2 Manager; GM corpus all raw00 so provides a fixed baseline but not independent nonzero code validation"
   }
 }
