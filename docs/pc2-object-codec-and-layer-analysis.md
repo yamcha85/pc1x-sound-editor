@@ -68,9 +68,13 @@ Le posizioni assolute **453, 506, 508, 509, 517** ricorrono spesso tra le differ
 
 **Non dedurre la funzione di un campo soltanto confrontando due nomi di strumenti diversi.** Oggetti differenti possono condividere molte parti della definizione per ragioni tecniche non ovvie.
 
-### Byte finale di controllo
+### Byte finale di controllo — aggiornamento verificato
 
-Nessuna delle semplici ipotesi esaminate (somma dei byte raw, somma dei byte wire, XOR, complementi modulo 128) ricostruisce in modo generale il byte prima di F7. Finché questo byte non viene identificato e verificato, **non esiste un compilatore SysEx affidabile** e non devono essere prodotti messaggi da inviare.
+Il checksum ora è **stato identificato e verificato su 138/138 Program PC2**. La regola pubblicata nella documentazione Kurzweil K2600/KSP8 è `xsum = sum(encoded MIDI data) & 0x7F` (il campo dati MIDI codificati **senza header**). Si applica nei nostri esempi sia a `form=1` sia a `form=0`.
+
+Il test `decode → re-encode` ricostruisce **138/138 messaggi identici byte per byte**, conservando l'header originale. È prova della rappresentazione del *payload* e del checksum per Program PC2 invariati, non prova di modifiche arbitrarie né compatibilità PC1X.
+
+Vedi [rapporto verificato](sysex-checksum-and-flash-milestone-2026-11-13.md), [script checksum](../tools/verify_pc2_program_checksum.py) e [script roundtrip](../tools/verify_pc2_program_roundtrip.py).
 
 ## Confronto diretto col firmware PC1X
 
