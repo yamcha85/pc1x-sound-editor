@@ -1,6 +1,27 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.7.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 13 novembre 2026 — atlante v0.8.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Routing: Filter LFO1, Pitch/Amp Source1 e FUN1 (v0.8)
+
+**EDITOR_PC2, Solar Lead / Natural OFF:** PC1X Next ha isolato **9 controlli × 3 varianti** (27 cambi di un solo byte, nove ripristini esatti riferiti) in tre blocchi Pitch, Frequency DSP1 2POLE LOWPASS, Amplification FINAL AMP e in FUN 1. Candidati del primo layer PC1X OS indicato 1.01:
+
+| Blocco | Relativi layer | PC1X candidato layer 1 | Campi |
+|---|---|---|---|
+| FUN1 | 39–41 | **329–331** | Function, Input a, Input b |
+| Pitch | 172–173 | **462–463** | Source 1 e Depth numerica |
+| Frequency (2POLE LOWPASS DSP1) | 188–189 | **478–479** | Source 1 e Depth numerica |
+| Amplification (FINAL AMP) | 220–221 | **510–511** | Source 1 e Depth numerica |
+
+**Collegamento trovato nell'editor:** il codice `72` indica LFO1 in Filter Source 1 (byte PC2 estratto 382, candidato PC1X 478); il suo Depth numerico occupa il byte successivo 383 (candidato 479) nella pagina Frequency / 2POLE LOWPASS DSP1. L'editor associa quindi sorgente, intensità e **contesto del blocco destinazione**, ma **non è stato isolato un identificativo binario universale della destinazione né una modifica sonora PC1X**.
+
+**Baseline corretta:** il riferimento originale aveva Filter Source 1 **ENV2 `79`**, SHA-256 `397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b`; il test Filter Depth ha prima selezionato LFO1 `72`, generando un riferimento intermedio SHA-256 `dd5d8850a9330cf715c66f6e8262b7ab969b0667334b28f746ecd9f7fdd11086`. Le tre varianti Depth cambiano **un byte rispetto all'intermedio** ma **due rispetto all'originale**. Non confondere Source1 Depth numerica con Source2 Depth **selettore**.
+
+**STAT_PC2 indipendente:** nei **293 layer GM ufficiali**, Filter Source 1 ha **18 valori** e il codice LFO1 `72` compare in **3 layer**; le Depth di questi sono `E9` (due) e `30` (uno), **senza una conversione cents verificata**. FUN1 Function ha 15 valori distinti. Ulteriori frequenze e coppie non provano il funzionamento del motore. Amp Depth mostra una compatibilità signed8 soltanto sui quattro campioni `FB/FC/FF/06`; per Filter Depth i quattro campioni `D3/D4/D7/DE` non definiscono una codifica generale.
+
+**DEVICE_PC1X:** nessun test di write/echo/audio sui nove campi. **Offset del quarto layer 1206–1207** (Amp) sono solo proiettati con lo stride, poiché la porzione confrontata del quarto layer comprendeva 206 byte e i campi Amp sono ai relativi 220/221.
+
+[Rapporto completo](pc1x-modulation-routing-handoff-2026-11-13.md) · [Schema v0.8](../schemas/pc1x-layer-field-atlas-v0.8.json) · [Lettore offline](../tools/inspect_modulation_fields.py) · [Evidenza JSON](../evidence/pc1x-next-modulation-routing-2026-11-13.json).
 
 ## Nuovo: LFO 1 e LFO 2, dieci campi separati (v0.7)
 
