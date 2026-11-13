@@ -71,7 +71,7 @@
       "byte_window_hex": "50 0F 1F 00 00 35 00 00 00 00 00 00 03 00 00 00 51 22 03 00 00 04 00 00 00 00 00 00 01 00 00 00 52 01",
       "byte183_hex": "0F",
       "byte199_hex": "22",
-      "frame_sha256": "64b6a08b5e2839f43f4ebf0201322c548214a889e519265bbaa53d0c037220",
+      "frame_sha256": "64b6a08b5e2839f43f4ebf0201322c548214a889e519265bbaa53d3b0c037220",
       "decoded_program_body_sha256": "30381e36a1620f62ccf3f121bfba22d6e44f078b5c457cb58bc6aab74ab2d60a",
       "dsp_editor_labels_collected": false,
       "pc2_manager_dsp_replacement_tested": false
