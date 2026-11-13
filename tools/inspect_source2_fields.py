@@ -20,7 +20,7 @@ GROUPS={
  "Filter DSP1":(190,191,192,193),
  "Final Amp":(222,223,224,225)
 }
-EXPECTED=set(sum((list(v) for v in GROUPS.values()),[])
+EXPECTED={offset for offsets in GROUPS.values() for offset in offsets}
 
 
 def load_reference(path:Path=REFERENCE)->dict:
