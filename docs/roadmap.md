@@ -27,6 +27,15 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Handoff DSP: controllo integrità dei casi GM PC2 (13/11/2026)
+
+- [x] Ricevuti **otto** esempi Program/layer da PC1X Next, con finestra di **34 byte a relativi 182–215**, SHA-256 dell'intero frame e Program
+- [x] Verificati **8/8** i campioni, **7** oggetti Program distinti, i relativi hash frame/corpo e **l'intero ZIP** originale del banco GM PC2 tramite [GitHub Actions](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43513457497)
+- [x] Corretto un errore di trascrizione nel registro del corpo `Bottle Blow` (rapporto originale corretto); evitare di chiedere ulteriori estrazioni/hashing al collaboratore
+- [ ] **Rimane da acquisire:** verificare se PC2 Manager 1.1 offre un comando che sostituisce la funzione DSP e registrare con screenshot i nomi delle funzioni **DSP1/DSP2 e dei parametri** per gli otto Program/layer già identificati
+- [ ] Correlare nomi verificati dell'editor con i byte **183 e 199** e verificare collisioni/ambiguità, senza assegnare ID a priori
+- [ ] Non effettuare editing cieco dei raw, test sulla PC1X o modifica firmware; distinguere PC2 Manager da Editor sul pannello PC2
+
 ## Studio offline struttura DSP: 16 byte e confronto con nomi del PC2 (13/11/2026)
 
 - [x] Profilato il corpus PC2 GM ufficiale (128 Program, **293 layer**) in finestre da 16 byte affiancate a Pitch, DSP1 e Amp
