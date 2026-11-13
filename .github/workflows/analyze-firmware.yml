@@ -67,6 +67,8 @@ on:
       - tools/inspect_source2_fields.py
       - tools/profile_pc2_source2_fields.py
       - tests/test_source2_handoff_v09.py
+      - tools/profile_pc2_dsp_structural_windows.py
+      - tests/test_pc2_dsp_structural_windows.py
       - schemas/pc1x-layer-field-atlas-v0.9.json
       - evidence/pc1x-next-source2-pitch-filter-amp-2026-11-13.json
       - schemas/pc1x-layer-field-atlas-v0.8.json
@@ -177,6 +179,8 @@ jobs:
         run: python tools/profile_pc2_modulation_fields.py --output reports/pc2-modulation-source1-depth-fun1.json
       - name: Profile Source2 quartets in official PC2 GM Program corpus
         run: python tools/profile_pc2_source2_fields.py --output reports/pc2-source2-quartet-stats.json
+      - name: Scan 16-byte DSP-adjacent windows and putative untested DSP2 slot
+        run: python tools/profile_pc2_dsp_structural_windows.py --output reports/pc2-dsp-16-byte-windows.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
