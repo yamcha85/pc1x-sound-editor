@@ -54,6 +54,24 @@ Il dump riferito per Solar Lead (OS indicato 1.01) ha 1.218 byte decodificati, p
 
 **Nota cruciale:** PC1X Next ha modificato **solo il byte basso 453**, 174→177; il validatore eseguito dal collaboratore sui file locali ha confermato l'isolamento della modifica. Il campo **448–449** è stato individuato con un secondo controllo isolato dell'**editor PC2**, non è stato ancora testato sulla PC1X. Le etichette A/B sono **neutre**: non sappiamo quale sia sinistra o destra, né dove sia il flag di attivazione stereo.
 
+### Seconda coppia keymap: confronto indipendente su 293 layer PC2
+
+L'analizzatore [profile_pc2_stereo_keymap_pairs.py](../tools/profile_pc2_stereo_keymap_pairs.py) interpreta il relativo **158–159** come un possibile ID a 16 bit, separato da quello relativo **162–163**. I risultati sul banco GM ufficiale sono:
+
+| Misura | Keymap A (162–163) | Keymap B (158–159) |
+|---|---:|---:|
+| ID distinti | **119** | **20** |
+| ID 0 | 0 layer | **56 layer** |
+| ID 999 (*Silence*) | raro | **186 layer** |
+
+Le due coppie sono **differenti in 284 layer su 293**; coincidono soltanto in 9. Nel Program PC2 *Grand Piano* compaiono coppie A/B **5/6, 3/4 e 1/2** nei primi tre layer: una disposizione coerente con campioni associati ma distinti, come potrebbe avvenire in una rappresentazione stereo.
+
+**Non confondere questa correlazione con l'attivazione stereo:** il valore 999 potrebbe fungere da risorsa silenziosa o da segnaposto, ma l'assenza di utilizzo e il significato di 0 non sono dimostrati. Non sappiamo quale campo sia sinistro o destro e non abbiamo identificato un flag o un algoritmo di attivazione.
+
+L'editor PC2 isolato è una seconda prova, indipendente dal corpus: i due selettori keymap producono modifiche in **due campi distinti**, corrispondenti al **448–449** e al **452–453** del primo layer. Sul PC1X Next, soltanto **453** è stato modificato e restituito con esito positivo.
+
+[Workflow dell'analisi PC2](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43412201023), rapporto `pc2-stereo-selector-pairs.json`.
+
 ### Identificativi keymap 174 e 177
 
 - 174 = **Sawtooth Wave**, dente di sega.
@@ -103,7 +121,7 @@ Esempio estratto dalla decodifica **PC2** del Program *5th Saw Wave*, layer 1:
 | Campo | Statistica PC2 | Controllo editor PC2 | Roundtrip su PC1X 1.01 |
 |---|---|---|---|
 | Keymap A, relativi 162–163 (452–453 layer 1) | ID a 16 bit compatibili con tabella ufficiale, incluso 999 | Cambia con un selettore keymap | **Sì, sul byte basso 453** (174→177), validatore locale passato |
-| Keymap B, relativi 158–159 (448–449 layer 1) | Da approfondire nel corpus PC2 | Cambia con un altro selettore keymap | **No**, ancora solo candidato per PC1X |
+| Keymap B, relativi 158–159 (448–449 layer 1) | **20 ID su 293 layer**, spesso 999 Silence (186) o 0 (56) | Cambia con un altro selettore keymap | **No**, ancora solo candidato per PC1X |
 | Filter Coarse, relativo 184 (474 layer 1) | 88 valori; regione DSP strutturata | **Sì:** C3→C4 modifica soltanto 474, descrittore 16 byte originale uguale a PC1X | **Sì**, F4→00 memorizzato/restituito; significato audio e unità ignoti |
 
 **Compatibilità OS 2.02:** nessuna delle prove hardware citate è stata effettuata su quella versione. Gli altri parametri di inviluppo, LFO, oscillatori e modulatori non sono ancora identificati.
