@@ -13,9 +13,19 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Novità: Program PC1X reale, OS 1.01 (fonte PC1X Next)
+
+Il progetto PC1X Next riferisce un dump **Solar Lead / Bank 1 User 001** da **1.419 byte SysEx**, con corpo decodificato **1.218 byte = 290 + 4×232**. Il checksum MSB-first 7-bit e due modifiche isolate sono stati conservati e restituiti byte-identici dal PC1X:
+- **Offset decodificato 453**, valore 174 → 177: candidato **keymap ID**, effetto audio non chiaro.
+- **Offset decodificato 474**, valore F4 → 00: candidato **Filter Coarse**, effetto audio qualitativo non misurato.
+
+**Non abbiamo i file .syx in questo repository**, quindi tutti i dettagli real-device sono registrati come *attestazioni dell'agente hardware*, non come risultati verificati direttamente dal nostro CI. OS **1.01** e firmware di riferimento **2.02** vanno mantenuti separati.
+
+[Rapporto PC1X Next](docs/pc1x-next-os101-direct-observations.md) · [Metadati e hash senza dump](evidence/pc1x-next-os101-solar-lead.json) · [Validatore offline locale](tools/validate_pc1x_next_os101.py).
+
 ## Ricerca approfondita del motore sonoro
 
-**Risultato principale aggiornato:** il README ufficiale OS 2.02 conferma che il pacchetto PC1X include **Operating System + Preset Objects**. In parallelo, il parser sperimentale ha ricostruito con successo **138/138 Program SysEx PC2** (128 bitstream 7-bit, 10 nibble) e ha individuato il modello dimensionale `290 + 232×N` per 128 programmi GM. **Non è ancora stata dimostrata compatibilità del formato con PC1X.**
+**Risultato principale aggiornato:** il README ufficiale OS 2.02 conferma che il pacchetto PC1X include **Operating System + Preset Objects**. In parallelo, il parser sperimentale ha ricostruito con successo **138/138 Program SysEx PC2** (128 bitstream 7-bit, 10 nibble) e ha individuato il modello dimensionale `290 + 232×N` per 128 programmi GM. **Aggiornamento:** l'agente PC1X Next riferisce roundtrip su una PC1X reale con OS indicato come 1.01; non è una verifica indipendente dei file né una prova per OS 2.02.
 
 - [Nuovo rapporto: codec PC2, layer da 232 byte e candidati parametro](docs/pc2-object-codec-and-layer-analysis.md)
 - [Rapporto firmware PC1X](docs/offline-research-2026-11-13.md)
@@ -79,9 +89,15 @@ I 128 Program SysEx ufficiali PC2 mostrano quattro classi dimensionali con campo
 
 Per la riproducibilità: [Program layout probe](tools/probe_program_layout.py), [README inspector](tools/inspect_official_readme.py) e [GitHub Actions](.github/workflows/analyze-firmware.yml).
 
-## Prima prova pratica utile
+## Dump PC1X Next: disponibili solo nel progetto hardware
 
-Serve una **coppia di dump SysEx di Program esportati da un PC1X reale**: A = Program salvato in uno slot utente di prova; B = stesso Program con **un solo** controllo timbrico variato. Il tool `diff_program_sysex.py` rileva offset e bit cambiati; non invia messaggi MIDI. [Procedura dettagliata](docs/deep-sound-findings-2026-11-13.md#4-esperimento-decisivo-ancora-mancante-program-pc1x-ab).
+Non serve ripetere il test A/B già effettuato da PC1X Next. È disponibile il resoconto delle modifiche e degli hash, mentre i file .syx restano locali.
+
+Lo strumento offline può verificare indipendentemente i tre frame quando i file vengono resi accessibili sul computer dell'agente hardware:
+
+    python tools/validate_pc1x_next_os101.py --baseline backup.syx --keymap keymap-returned.syx --filter filter-returned.syx --output reports/validation.json
+
+I test CI sul nostro repository usano **soltanto dati sintetici**, non i tre dump reali. Il comando non invia MIDI.
 
 ## Sicurezza
 
