@@ -63,6 +63,29 @@ La lettura di F4 come un intero **signed 8-bit** produrrebbe **-12**, e 00 produ
 
 **Stato del campo 474:** il PC1X Next ha riferito la conservazione del byte e una differenza sonora qualitativa al rollback; **nessuna identificazione definitiva del tipo di filtro o scala**.
 
+## Analisi statistica del contesto DSP (nuovo risultato offline)
+
+Su **293 layer candidati** dei Program ufficiali PC2 sono stati misurati i byte relativi **178–190** per comprendere la struttura attorno al candidato filtro 184.
+
+| Posizione relativa | Valori distinti | Osservazione |
+|---:|---:|---|
+| 180 | 3 | valori 1/2/3 |
+| 182 | **1** | **50 esadecimale in tutti i 293 layer** |
+| 183 | **19** | 2 (103 layer), 15 (42), 16 (26), 19 (25), altri |
+| 184 | **88** | da 0 a 255, con valori alti e bassi |
+| 185 | 5 | **0 in 286 layer su 293** |
+
+Nei **103 layer** con valore 183 = 2, il valore 184 assume **53 valori distinti**. Nei 12 layer con 183 = 61, il valore 184 è sempre 0. Queste distribuzioni sono **compatibili** con una zona a struttura tipizzata (ad esempio selettore e parametro), ma non ne determinano il significato.
+
+Esempio estratto dalla decodifica **PC2** del Program *5th Saw Wave*, layer 1:
+
+- relativi 180–185: `01 00 50 02 F4 00`.
+- il relativo 184 contiene **F4**, lo stesso valore iniziale riferito dal PC1X Next per il byte assoluto 474.
+
+**Non identificato:** se il byte 183 sia un ID DSP, se 184 sia davvero Filter Coarse, se 0x50 sia un tag oppure una costante, e quali unità siano utilizzate. La sola ripetizione di `50 02 F4` non dimostra che il PC1X esegua quell'operazione.
+
+[Script di analisi indipendente](../tools/profile_pc2_dsp_neighbors.py) e [workflow completato](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43410448385). I report JSON contengono soltanto statistiche e piccoli frammenti, non gli oggetti sonori completi.
+
 ## Livelli di confidenza e responsabilità
 
 | Osservazione | Confidenza | Base |
