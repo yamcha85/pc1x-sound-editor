@@ -1,5 +1,7 @@
 # Roadmap — missione: parametri sonori profondi
 
+**Stato 13/11/2026:** [ricerca offline](offline-research-2026-11-13.md) e [passaggio ad agente hardware](handoff-device-agent.md). Il README ufficiale conferma che OS v2.02 include *Preset Objects*, quindi la ricerca parte dai dati dei preset, non soltanto dal disassemblaggio della CPU.
+
 [Metodo dettagliato](sound-engine-research.md) | [Program SysEx A/B](sysex-a-b-experiments.md) | [Schema per l'agente installatore](../schemas/sound-recipe-schema.json)
 
 **Priorità:** firmware → routine/strutture di synth → definizione completa dei Program → possibilità di installare Program nuovi via SysEx.
@@ -24,7 +26,10 @@
 - [x] Scansionare staticamente tutti i 35 segmenti e verificare i candidati opcode 68k con Capstone (nessuna routine ancora confermata)
 - [x] Esaminare Program SysEx ufficiali PC2 come confronto (NON dichiarati compatibili con PC1X)
 - [x] Creare un diff binario per dump Program PC1X A/B (solo lettura)
-- [ ] Procurare un dump Program reale PC1X e confrontare due stati di un solo parametro
+- [x] Verificare nel README ufficiale che il file OS 2.02 contiene anche Preset Objects
+- [x] Correlare 128 Program PC2 in quattro classi; delta campo oggetto 232 byte (ipotesi record layer)
+- [ ] Localizzare le strutture dei Preset Objects nel contenuto PC1X dell'aggiornamento
+- [ ] Procurare dal secondo agente un dump Program reale PC1X e confrontare due stati di un solo parametro
 - [ ] Individuare routine del firmware che scrivono registri MABEL-2/LISA e gestiscono le voci
 - [ ] Mappare CPU/MABEL-2/LISA/ROM/DAC
 - [ ] Confrontare preset, Program utente e oggetti SysEx
