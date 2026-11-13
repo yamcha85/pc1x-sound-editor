@@ -13,6 +13,16 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Quartetti Source 2 isolati per Pitch, Filter e Amp (13/11/2026)
+
+PC1X Next ha isolato in PC2 Manager 1.1, Solar Lead Natural OFF, **12 campi Source 2** (selettore chiamato Depth, Min Depth, Max Depth, Source 2) con **36 varianti a byte singolo e 12 ripristini**, riferiti validati localmente. Nel Program PC1X OS riportato **1.01**, i candidati per il primo layer sono **Pitch 464–467**, **Filter 480–483**, **Amp 512–515**. L'atlante sale a **52 campi**.
+
+Il dato strutturale rilevante è l'ordine ripetuto `Depth(source selector), Min, Max, Source2`; questa Depth **seleziona una sorgente di controllo**, non è la profondità numerica Source1. Il valore grezzo `01` rappresenta 1 ct in Pitch Min, 2 ct in Filter Min e 1 dB in Amp Min; **non è lecito creare un unico codec globale**. Il campo Pitch Max `2E` visualizza **110 ct**, incompatibili con l'estensione lineare di +5 ct/byte dei primi tre campioni (prevederebbe 105 ct).
+
+Sui **293 layer PC2 GM ufficiali**, Pitch Source2 codice LFO1=`72` compare in **171**, Filter Source2 `00` in **221** e Amp Source2 `00` in **142**. Nessun effetto sonoro, invio/eco o compatibilità OS 2.02 provati per i nuovi campi; gli offset derivano solo dall'allineamento Solar Lead.
+
+[Rapporto tecnico](docs/pc1x-source2-pitch-filter-amp-handoff-2026-11-13.md) · [Atlante v0.9](schemas/pc1x-layer-field-atlas-v0.9.json) · [Metadati delle prove](evidence/pc1x-next-source2-pitch-filter-amp-2026-11-13.json) · [Parser read-only](tools/inspect_source2_fields.py).
+
 ## Primo routing di modulazione individuato nell'editor PC2 (13/11/2026)
 
 PC1X Next ha isolato **nove controlli** con **27 modifiche isolate e nove reset** su PC2 Manager, Solar Lead Natural OFF: **FUN1 Function/Input a/Input b** (candidati PC1X primo layer 329–331), **Pitch Source1/Depth** (462–463), **Filter Source1/Depth** (478–479) e **Amp Source1/Depth** (510–511).
