@@ -13,6 +13,14 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Nuovo studio offline: record DSP ripetuti e scelta Program per calibrazione (13/11/2026)
+
+Sul corpus ufficiale PC2 di **293 layer**, la scansione ha trovato **tre marcatori costanti** ai relativi **182=`50`**, **198=`51`**, **214=`52`**, distanziati di **16 byte**. I byte successivi **183** e **199** assumono rispettivamente **19** e **13** valori distinti: sono buoni punti per correlare l'editor con il formato, **non identificativi di algoritmo già confermati**. È disponibile una shortlist di Program/layer GM ufficiali con valori differenti per una verifica mirata.
+
+**Limite ufficiale importante:** il manuale del **PC2** (pagine 4-10 e 5-2) specifica che l'editor **sul pannello** non consente di sostituire le funzioni DSP assegnate in fabbrica; il comportamento di **PC2 Manager 1.1** va verificato a parte. Prima di chiedere prove di modifica algoritmo all'altro agente, verificare se il software offre tale possibilità. In alternativa usare Program factory differenti e confrontare i nomi DSP con i byte relativi 183/199. Nessuna scrittura PC1X.
+
+[Rapporto strutturale DSP](docs/pc2-dsp-structural-records-2026-11-13.md) · [Script statistico](tools/profile_pc2_dsp_structural_windows.py) · [Evidenza e Program campione](evidence/pc2-dsp-record-structure-2026-11-13.json).
+
 ## Quartetti Source 2 isolati per Pitch, Filter e Amp (13/11/2026)
 
 PC1X Next ha isolato in PC2 Manager 1.1, Solar Lead Natural OFF, **12 campi Source 2** (selettore chiamato Depth, Min Depth, Max Depth, Source 2) con **36 varianti a byte singolo e 12 ripristini**, riferiti validati localmente. Nel Program PC1X OS riportato **1.01**, i candidati per il primo layer sono **Pitch 464–467**, **Filter 480–483**, **Amp 512–515**. L'atlante sale a **52 campi**.
