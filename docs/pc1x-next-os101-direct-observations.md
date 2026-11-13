@@ -55,6 +55,25 @@ I Program GM PC2 studiati prima rispettano la formula dimensionale **290 + N×23
 
 Questa è una **correlazione strutturale forte**. Non conferma che tali byte siano keymap o filtro né che il PC1X accetti qualunque altro campo Program PC2.
 
+## Correlazione indipendente nel corpus PC2
+
+Una nuova analisi offline dei **293 layer candidati** dei 128 Program GM PC2 ha confrontato i valori riferiti da PC1X Next con le **stesse posizioni relative (163 e 184)**.
+
+| Campo relativo nel layer | Valore sperimentato PC1X | Ricorrenze PC2 |
+|---:|---:|---:|
+| 163 (offset assoluto primo layer 453) | 174 (AE) | 18 su 293 |
+| 163 | 177 (B1) | 5 su 293 |
+| 184 (offset assoluto primo layer 474) | 244 (F4) | 3 su 293 |
+| 184 | 0 (00) | 23 su 293 |
+
+Il primo campo presenta **103 valori distinti** nel corpus PC2, il secondo **88**. Sono entrambe posizioni ad alta variabilità.
+
+**Coincidenza particolarmente interessante:** la coppia **(174, F4)** compare in un solo layer PC2, **5th Saw Wave — layer 1**. La coppia **(177, 00)** compare una volta, in **Helicopter — layer 2**. Le altre combinazioni incrociate fra i quattro valori non compaiono nel corpus.
+
+L'analisi non stabilisce che il primo byte sia davvero un ID keymap, il secondo un filtro, o che Solar Lead e 5th Saw Wave abbiano gli stessi campioni. È una correlazione indipendente quantitativa da approfondire con i dati, non una prova di DSP o compatibilità completa.
+
+[Script di correlazione](../tools/correlate_pc1x_next_pc2_fields.py) · [Workflow GitHub Actions completato](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43408165397) · artefatto JSON pc1x-next-pc2-field-correlation.json.
+
 ## Verifica locale senza accesso alla tastiera
 
 Usare lo strumento [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py) sulle copie dei tre dump quando saranno disponibili nello stesso ambiente del repository. Il validatore misura SHA-256, checksum, dimensioni, variazioni puntuali e possibili valori omologhi per quattro layer. Non trasmette MIDI, non emette dati di Program e non aggiorna il firmware.
