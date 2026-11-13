@@ -35,7 +35,7 @@
 - [x] Verificare aritmeticamente otto punti di durata Attack1/Release1 rispetto alla formula locale PC2 `0.02*(byte-3)`
 - [x] Registrare l'allineamento riferito di 232/232/232/206 byte (PC2 base 194 vs PC1X base 290), con sole differenze relative 158–159 nel primo layer
 - [x] Pubblicare atlante v0.4 e lettore offline, senza inventare durate per byte non campionati
-- [ ] Studiare variabilità dei cinque campi nel corpus ufficiale PC2 GM, senza dedurre automaticamente semantica musicale
+- [x] Profilare in modo indipendente 293 layer PC2 GM: Natural 00/01 in 238/55 casi; 33, 32, 27 e 56 valori distinti nei quattro campi restanti. I numerosi zero impediscono di estendere la formula dei secondi a tutti i byte
 - [ ] Mappare gli altri segmenti dell'inviluppo e le modalità dipendenti da Natural; non assumere ADSR di quattro valori
 - [ ] Mappare LFO e altre modulazioni con variazioni isolate nell'editor PC2
 - [ ] Lasciare al progetto PC1X Next eventuali future prove DEVICE_PC1X, senza ripetere gli echo 453 e 474 già verificati
