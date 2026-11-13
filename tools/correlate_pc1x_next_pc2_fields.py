@@ -63,7 +63,10 @@ def profile_programs(programs: list[dict]) -> dict:
         "candidate_layer_records":len(records),
         "fields":summary,
         "observed_pc1x_field_pair_pc2_cooccurrence":[
-            {"relative_163":a,"relative_184":b,"pc2_layer_records":pair_dist[(a,b)]}
+            {"relative_163":a,"relative_184":b,"pc2_layer_records":pair_dist[(a,b)],
+             "matching_programs":[{"name":r["name"],"layer":r["layer_number"]}
+                                  for r in records
+                                  if r["offset_163"]==a and r["offset_184"]==b][:8]}
             for a,b in ((174,0xf4),(177,0xf4),(174,0),(177,0))
         ],
     }
