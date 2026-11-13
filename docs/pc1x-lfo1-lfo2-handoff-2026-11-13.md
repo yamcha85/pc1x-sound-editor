@@ -50,6 +50,29 @@ I due blocchi omologhi sono separati da **8 byte**. I tre byte fra i blocchi e g
 
 Le coppie derivano dalla formula `290+layer_index*232+relative_offset`, applicata al Program Solar Lead decodificato. L'altro agente ha riferito un precedente confronto del baseline su **232/232/232/206 byte** del layout PC2/PC1X. **Non ha effettuato modifiche né eco sulla PC1X** per i campi LFO. La tastiera con OS indicato **1.01** e il firmware **2.02** studiato separatamente non devono essere equiparati.
 
+## Risultato indipendente sui Program PC2 GM ufficiali
+
+La pipeline [GitHub Actions riuscita](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43442368256) ha verificato il formato e analizzato **128 Program GM ufficiali, 293 layer**. Per ciascuno dei dieci offset il corpus mostra queste distribuzioni, separate dalle modifiche isolate di PC2 Manager:
+
+| Campo | Valori raw distinti | Numero di `00` su 293 |
+|---|---:|---:|
+| LFO 1 Rate Control | 8 | 63 |
+| LFO 1 Min Rate | 34 | 13 |
+| LFO 1 Max Rate | 23 | 62 |
+| LFO 1 Phase | 3 | 279 |
+| LFO 1 Shape | 13 | 29 |
+| LFO 2 Rate Control | 5 | 247 |
+| LFO 2 Min Rate | 28 | 99 |
+| LFO 2 Max Rate | 9 | 245 |
+| LFO 2 Phase | 4 | 288 |
+| LFO 2 Shape | 11 | 102 |
+
+**Co-occorrenza:** LFO 2 Rate Control `00` e Max Rate `00` compaiono insieme in **245 layer**; altri **2 layer** hanno Rate Control `00` ma Max Rate non nullo. Non emerge nessun layer con Rate Control diverso da `00` e Max Rate `00`. Questi sono **pattern di valori conservati**, non misure del funzionamento del motore sonoro.
+
+Le frequenze `Min Rate` e `Max Rate` contengono numerosi codici raw non compresi nei punti osservati nell'editor, dunque non esiste ancora un decoder Hz generale. LFO1 Phase contiene 3 codici distinti nel GM, LFO2 Phase ne contiene 4; anche ciò **non** convalida la semantica dei codici non esplorati nell'editor.
+
+**Provenienza:** le etichette Rate Control/Min/Max/Shape/Phase provengono dai test EDITOR_PC2 del collaboratore; il numero di occorrenze è un risultato STAT_PC2 indipendente. Il report JSON `pc2-lfo-ten-fields.json` è contenuto nell'artefatto del workflow.
+
 ## Prossime attività di ricerca
 
 Lo script [inspect_lfo_fields.py](../tools/inspect_lfo_fields.py) è **solo lettura** e riconosce etichette unicamente per i valori esatti campionati; non genera SysEx e non interpola rate/forme sconosciute. Lo script [profile_pc2_lfo_fields.py](../tools/profile_pc2_lfo_fields.py) misura **separatamente** la variabilità di questi offset nei 293 layer dei 128 Program GM PC2 ufficiali; un dato statistico non assegna automaticamente significati musicali.
