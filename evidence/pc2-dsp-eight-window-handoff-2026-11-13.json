@@ -124,7 +124,7 @@
       "byte183_hex": "03",
       "byte199_hex": "3C",
       "frame_sha256": "5bdba06bcac0d6092ab2ef5c146f091ab0fb8825807938c00eff66d9e872fc98",
-      "decoded_program_body_sha256": "b99f477c752a5976e5977e52bda58f653abae7783c705f54244ef782013d43bf",
+      "decoded_program_body_sha256": "b99f477c752a5976e5977e52dba58f653abae7783c705f54244ef782013d43bf",
       "dsp_editor_labels_collected": false,
       "pc2_manager_dsp_replacement_tested": false
     }
