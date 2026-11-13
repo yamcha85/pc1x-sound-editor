@@ -23,6 +23,8 @@ La corrispondenza percentuale/byte e la relazione locale `secondi = 0.02 * (byte
 
 [Rapporto dettagliato](docs/pc1x-ampenv-segments-2026-11-13.md) · [Atlante JSON v0.5](schemas/pc1x-layer-field-atlas-v0.5.json) · [Metadati delle 39 varianti](evidence/pc1x-next-ampenv-full-segments-2026-11-13.json) · [Lettore offline](tools/inspect_pc1x_program_layers.py).
 
+**Verifica statistica indipendente:** nel corpus di 293 layer PC2 ufficiali il byte relativo **116** (PC1X candidato **406**) è `00` in tutti; **Release 2 level** è `00` in 290/293 e **Release 3 time** in 255/293. Queste frequenze **non assegnano automaticamente un significato** al byte 406 né dimostrano l'effetto sul PC1X. [Analisi completa](docs/pc1x-ampenv-segments-2026-11-13.md#risultati-della-verifica-indipendente-sui-program-pc2-ufficiali).
+
 ## Nuova scoperta: Ampenv e Env Control (13/11/2026)
 
 Dal resoconto di **12 cambi isolati in PC2 Manager su Solar Lead**, emerge una nuova mappa candidata dell'inviluppo nel Program PC1X OS riportato 1.01:
