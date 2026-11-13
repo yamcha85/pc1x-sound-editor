@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "provenance": {
+    "source": "PC1X Next collaborator report relayed by project owner, 2026-11-13",
+    "observed_on": "PC1X Next local test environment and isolated PC2 editor",
+    "raw_pc1x_sysex_files_accessible_here": false,
+    "raw_pc2_editor_before_after_files_accessible_here": false,
+    "independent_raw_file_verification_by_this_repository": false,
+    "status": "collaborator-reported reproducible observations"
+  },
+  "experiment_scopes": {
+    "statistical_pc2": "Patterns measured from 128 official PC2 GM Programs; supporting only",
+    "controlled_pc2_editor": "An isolated parameter change in PC2 editor and one-byte resulting payload delta; reported by collaborator",
+    "actual_pc1x_device": "PC1X OS indicated as 1.01, Device ID 0, Solar Lead in Bank 1 User 001, Program SysEx accepted and returned byte-exactly; reported by collaborator"
+  },
+  "locally_completed_validation": {
+    "script": "tools/validate_pc1x_next_os101.py",
+    "performed_by": "PC1X Next collaborator",
+    "status": "passed_on_three_real_local_files",
+    "verifies": [
+      "backup and two returned-variant SHA-256 values",
+      "observed Program checksum candidate",
+      "candidate 1218-byte decoded body",
+      "exactly byte 453: 174 to 177",
+      "exactly byte 474: 0xF4 to 0x00"
+    ],
+    "published_files": "no .syx published",
+    "evidence_record": "evidence/pc1x-next-os101-solar-lead.json",
+    "note": "User reports successful local validation; this repo cannot independently re-run the same verification without the files"
+  },
+  "controlled_editor_observations": [
+    {
+      "id": "pc2_filter_coarse_single_byte",
+      "program": "Solar Lead",
+      "editor": "isolated PC2 editor",
+      "control": "Filter Coarse",
+      "control_before": "C3",
+      "control_after": "C4",
+      "changed_decoded_body_offsets": [
+        474
+      ],
+      "changed_byte_values": "not supplied",
+      "pc1x_body_offset_correspondence": 474,
+      "descriptor_length_bytes": 16,
+      "original_descriptor_matches_pc1x_dump": true,
+      "descriptor_exact_bytes": "not published or provided",
+      "status": "controlled PC2 editor difference, collaborator reported",
+      "pc1x_interpretation": "strong support for Filter Coarse role at 474, but PC1X physical scale and effect not measured"
+    },
+    {
+      "id": "pc2_stereo_keymaps_distinct_selectors",
+      "editor": "isolated PC2 editor",
+      "program": "not specified in report; PC1X offsets refer to Solar Lead 4-layer model",
+      "observed_selectors": 2,
+      "changed_distinct_candidate_fields": [
+        {
+          "pair": "A",
+          "first_layer_offsets": [
+            452,
+            453
+          ],
+          "relative_offsets": [
+            162,
+            163
+          ],
+          "pc1x_echo_evidence": "low byte 453 changed/echoed in prior PC1X test"
+        },
+        {
+          "pair": "B",
+          "first_layer_offsets": [
+            448,
+            449
+          ],
+          "relative_offsets": [
+            158,
+            159
+          ],
+          "pc1x_echo_evidence": "none; no PC1X test reported"
+        }
+      ],
+      "per_selector_changed_values": "not provided",
+      "left_right_assignment": "not established",
+      "stereo_enable_flag": "not located or tested",
+      "status": "PC2 editor isolation; candidate correspondence to PC1X, not device-confirmed for B"
+    }
+  ],
+  "scope_limitations": [
+    "C3 and C4 are editor display labels, not proven encoded-byte values or frequencies",
+    "16-byte descriptor match is reported but no raw descriptor bytes were supplied",
+    "Do not assign Left/Right labels to 448-449 vs 452-453 without editor metadata",
+    "No evidence that stereo enable is configured or accepted by PC1X",
+    "No proof of parameter range, unit conversion or compatibility with PC1X OS 2.02",
+    "A PC1X byte-identical returned dump proves storage/echo, not DSP execution"
+  ]
+}
