@@ -21,6 +21,8 @@ Il progetto PC1X Next riferisce un dump **Solar Lead / Bank 1 User 001** da **1.
 
 **Non abbiamo i file .syx in questo repository**, quindi tutti i dettagli real-device sono registrati come *attestazioni dell'agente hardware*, non come risultati verificati direttamente dal nostro CI. OS **1.01** e firmware di riferimento **2.02** vanno mantenuti separati.
 
+**Confronto indipendente:** in 293 layer PC2 il valore **174** del campo relativo 163 compare 18 volte, **177** compare 5 volte; il valore **F4** del campo relativo 184 compare 3 volte e **00** 23 volte. La coppia **174/F4** compare nel primo layer del Program PC2 *5th Saw Wave*. Questo non dimostra il significato musicale dei byte.
+
 [Rapporto PC1X Next](docs/pc1x-next-os101-direct-observations.md) · [Metadati e hash senza dump](evidence/pc1x-next-os101-solar-lead.json) · [Validatore offline locale](tools/validate_pc1x_next_os101.py).
 
 ## Ricerca approfondita del motore sonoro
