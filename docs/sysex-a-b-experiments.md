@@ -1,5 +1,8 @@
 # Esperimenti A/B sui Program SysEx
 
+
+> **AGGIORNAMENTO POST-TEST PC1X NEXT (13/11/2026):** questo documento contiene una *fase storica* della ricerca. PC1X Next ha già eseguito dump reali e il validatore locale su OS 1.01 (byte 453 e 474, checksum/hash confermati dall'agente hardware). L'editor PC2 ha associato tramite variazioni isolate Filter Coarse al candidato 474 e due selettori keymap ai campi 448–449 e 452–453. **Non chiedere di ripetere i dump come se mancassero.** Per le conclusioni attuali e i tre livelli di prova, usa [l'atlante aggiornato](pc1x-layer-field-atlas.md) e [lo schema JSON v0.2](../schemas/pc1x-layer-field-atlas-v0.2.json). OS 2.02, stereo e scala del filtro restano aperti.
+
 **Obiettivo:** collegare il codice individuato nel firmware OS alle strutture dei Program user-editable. La possibilità di esportare e reimportare oggetti SysEx è documentata sul PC1X. Il contenuto completo dei Program *non* è ancora caratterizzato.
 
 ## Prerequisiti
