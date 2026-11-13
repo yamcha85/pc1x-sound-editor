@@ -27,6 +27,20 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Routing e modulazioni: milestone del 13/11/2026
+
+- [x] Ricevere e registrare **27 varianti isolate, nove reset**, due baseline (originale e intermedia con LFO1 selezionato), verificate localmente da PC1X Next
+- [x] Isolare FUN 1 Function/Input a/Input b ai relativi **39–41**; Pitch Source1/Depth **172–173**, Filter Source1/Depth **188–189**, Amp Source1/Depth **220–221**
+- [x] Documentare la catena editor **LFO1=`72` → Filter Source1 (PC2 estratto 382) → Depth numerica (383) → Frequency / 2POLE LOWPASS DSP1**, senza inventare un ID di destinazione universale
+- [x] Verificare la distinzione fra baseline Filter Depth con LFO1 e originale ENV2: una differenza rispetto alla prima, due rispetto al secondo
+- [x] Rispettare i quattro campioni signed8 Amp dB e i quattro campioni Pitch ct, senza extrapolare formule di conversione
+- [x] Profilare 293 layer ufficiali PC2: Filter Source1=LFO1 `72` compare **3 volte**, Depth `E9`/`30` non decodificabili coi campioni
+- [x] Pubblicare atlante v0.8, inspector offline, profilazione e test GitHub Actions; nessuna scrittura PC1X
+- [ ] **Prossima priorità:** mappare **Source 2** e i relativi **Depth source selector, Min Depth, Max Depth**, con baseline coerenti e un solo controllo variato alla volta
+- [ ] Esplorare FUN 2/FUN 3 ed Env Control Source/Depth; verificare eventuali dipendenze con LFO e blocchi DSP
+- [ ] Identificare altri blocchi DSP e distinguere routing tramite posizione nel record dal campo che seleziona un algoritmo
+- [ ] Validare eventuale funzionamento audio su PC1X soltanto quando l'agente hardware dispone del dispositivo, senza trasferire direttamente semantica PC2 a OS 1.01 o 2.02
+
 ## Mappatura LFO1/LFO2 — milestone 13/11/2026
 
 - [x] Ricevere e registrare 10 controlli LFO × 3 varianti isolate PC2 Manager (30 test), più 10 reset accettati
