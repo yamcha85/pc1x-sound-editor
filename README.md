@@ -13,6 +13,16 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Primo routing di modulazione individuato nell'editor PC2 (13/11/2026)
+
+PC1X Next ha isolato **nove controlli** con **27 modifiche isolate e nove reset** su PC2 Manager, Solar Lead Natural OFF: **FUN1 Function/Input a/Input b** (candidati PC1X primo layer 329–331), **Pitch Source1/Depth** (462–463), **Filter Source1/Depth** (478–479) e **Amp Source1/Depth** (510–511).
+
+**Catena editor osservata:** Filter Source 1=`LFO1` (raw `72`) e Depth numerico nel byte successivo, nella pagina **Frequency, 2POLE LOWPASS DSP1**. Non è stato isolato un identificativo binario universale della destinazione, né un effetto audio sulla PC1X. Per Depth filtro è stato utilizzato un **riferimento intermedio** con LFO1 già selezionato (uno dei byte variati rispetto a tale riferimento, due rispetto all'originale ENV2).
+
+La verifica statistica indipendente nei **293 layer GM ufficiali PC2** trova **3 layer** con Filter Source 1=`72` e Depth `E9` (2) o `30` (1), codici **non convertibili in cents** usando soltanto i quattro punti dell'editor. **Source 2 e relativi controlli Depth source selector / Min/Max, FUN aggiuntive e altri DSP restano aperti.** Nessuna prova hardware PC1X su questi campi; OS 1.01 e 2.02 separati.
+
+[Rapporto tecnico](docs/pc1x-modulation-routing-handoff-2026-11-13.md) · [Atlante v0.8](schemas/pc1x-layer-field-atlas-v0.8.json) · [Evidenza JSON](evidence/pc1x-next-modulation-routing-2026-11-13.json) · [Lettore offline](tools/inspect_modulation_fields.py).
+
 ## Nuova mappa LFO1/LFO2 (13/11/2026)
 
 Nel **PC2 Manager 1.1**, Solar Lead layer 1, Natural OFF, PC1X Next ha isolato **30 varianti** di **10 controlli LFO** (Rate Control, Min/Max Rate, Phase, Shape per ciascuno dei due LFO), con **10 reset accettati**. Un reset iniziale non byte-identico di LFO2 Phase è stato escluso prima della validazione finale. I campi sono **relativi 48–52** per LFO1 e **56–60** per LFO2; nel Program PC1X OS indicato **1.01** gli offset candidati del primo layer sono **338–342** e **346–350**.
