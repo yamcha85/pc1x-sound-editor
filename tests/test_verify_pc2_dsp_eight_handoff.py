@@ -49,7 +49,7 @@ class TestPC2EightDSPHandoff(unittest.TestCase):
                 "byte199_hex":f"{segment[17]:02X}",
             })
         ref={"entries":entries,"source":{"zip_sha256_reported":sha256(b"zip")}}
-        r=verify_programs([p],ref,sha256(b"zip"))
+        r=verify_programs([p],ref,sha256(b"zip"),strict_handoff=False)
         self.assertEqual(r["program_objects_verified"],1)
         self.assertEqual(r["layer_windows_verified"],2)
         self.assertTrue(r["zip_sha256_same_as_collaborator"])
@@ -73,7 +73,7 @@ class TestPC2EightDSPHandoff(unittest.TestCase):
         }
         with self.assertRaises(AssertionError):
             verify_programs([p],{"entries":[entry],
-                                  "source":{"zip_sha256_reported":"0"*64}})
+                                  "source":{"zip_sha256_reported":"0"*64}},strict_handoff=False)
         entry["byte_window_hex"]=segment.hex(" ").upper()
         entry["frame_sha256"]="0"*64
         with self.assertRaises(AssertionError):
@@ -82,7 +82,7 @@ class TestPC2EightDSPHandoff(unittest.TestCase):
         entry["frame_sha256"]=sha256(p["original"])
         entry["byte183_hex"]="FF"
         with self.assertRaises(ValueError):
-            validate_reference({"entries":[entry]})
+            validate_reference({"entries":[entry]},strict_count=False)
 
     def test_genuine_report_does_not_claim_editor_proof(self):
         ref=json.loads(EVIDENCE.read_text(encoding="utf-8"))
