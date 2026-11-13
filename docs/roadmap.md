@@ -27,6 +27,18 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## PC2 Manager DSP: selezione possibile, A/B ancora non valido (13/11/2026)
+
+- [x] Ricevuto il nuovo resoconto PC1X Next con **selettore DSP nell'interfaccia PC2 Manager 1.1**: Solar Lead, layer 1, **2POLE LOWPASS → BANDPASS FILT** modifica il nome funzione nella pagina dell'editor, **non ancora provato su file persistente né audio PC1X**
+- [x] Registrato che la prima prova A/B DSP **non è valida**: copie iniziali identiche, variante successiva normalizzata, rollback distinto non verificato
+- [x] Evidenziata dipendenza GUI: tornando a 2POLE LOWPASS **Clipping None invece di Medium**; va ripristinato esplicitamente nell'A/B prima di poter sostenere reversibilità
+- [x] Documentato l'ostacolo del caricamento del banco GM: `Open` filtra solo `.pc2`, `Import` `.krz/.k25/.k26`, e l'attuale MIDI fittizio non riproduce frame in ingresso; **otto casi GM con hash sono già verificati**
+- [ ] **Priorità immediata:** A/B/C da GUI su **copia** di Internal.pc2, con **A0/A1 normalizzati e riaperti**, cambiamento DSP persistente in B e rollback integrale **2POLE LOWPASS + Clipping Medium** in C, con hash/diff del Program e percorsi verificati
+- [ ] **In seguito:** verificare caricamento/Receive MIDI con vero ingresso SysEx virtuale isolato o import nativo documentato, poi confrontare le etichette DSP dei sette Program GM; nessuna conversione inventata di `.mid` in `.pc2`
+- [ ] Non attribuire a `183/199` un algoritmo senza un test di etichette e differenze coerenti; niente test hardware PC1X o firmware
+
+[Protocollo A/B/C e limiti](pc2-manager-dsp-gui-ab-protocol-2026-11-13.md) · [Evidenza laboratorio GUI](../evidence/pc2-manager-dsp-gui-persistence-blocker-2026-11-13.json).
+
 ## Handoff DSP: controllo integrità dei casi GM PC2 (13/11/2026)
 
 - [x] Ricevuti **otto** esempi Program/layer da PC1X Next, con finestra di **34 byte a relativi 182–215**, SHA-256 dell'intero frame e Program
