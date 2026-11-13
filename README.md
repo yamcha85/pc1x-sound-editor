@@ -27,6 +27,8 @@ Il futuro agente di installazione è **separato**: riceverà solo Program e spec
 
 [**Milestone: checksum Program PC2 verificato e frame Flash PC1X confrontati**](docs/sysex-checksum-and-flash-milestone-2026-11-13.md).
 
+**Ricerca periodica:** uno scan iniziale a 232 byte ha prodotto falsi positivi per pattern di due byte alternati. Dopo filtri sull'entropia e confronto con sette stride concorrenti restano **82 posizioni candidate**, localizzate soprattutto in specifiche regioni dei frame PC1X. **Non sono 82 Program identificati.** [Rapporto con i limiti](docs/pc1x-232-periodicity-research.md).
+
 ## Analizzare il firmware ufficiale
 
 Gli script base richiedono Python 3.9+. Il disassemblaggio diagnostico opzionale usa `capstone>=5,<6`; nessuno degli strumenti trasmette MIDI.
