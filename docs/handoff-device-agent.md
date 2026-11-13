@@ -4,6 +4,14 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Handoff Ampenv Loop/Count (13/11/2026)
+
+Un'altra serie di esperimenti **EDITOR_PC2**, solo PC2 Manager/Wine, ha identificato il campo relativo **103** del layer (PC2 estratto **297**, candidato PC1X **393**) come **un byte unico** per Loop e il relativo contatore. Selettore Loop: `00/01/02/03/05/06/07` con maschera `07` e significato `04` sconosciuto; Count Inf/1x/2x/3x: `00/08/10/18`. Prova combinata **Seg3F + 2x → 13**, un solo byte modificato. Verifica locale riferita di **13 campioni**, inclusi **3 reset**, senza pubblicare i corpi o manifest.
+
+STAT_PC2 indipendente: nei **293 layer GM PC2** il byte è **00 in tutti i record**, quindi **non esiste un confronto con altri valori nel banco ufficiale**. La PC1X OS 1.01 non ha eseguito prove su questi bit. Il byte PC1X candidato **406** resta ignoto.
+
+[Rapporto Loop](pc1x-ampenv-loop-2026-11-13.md) · [Schema v0.6](../schemas/pc1x-layer-field-atlas-v0.6.json) · [Evidenza JSON](../evidence/pc1x-next-ampenv-loop-2026-11-13.json).
+
 ## Aggiornamento Ampenv: 13 campi e 39 prove nell'editor PC2
 
 PC1X Next ha consegnato un rapporto **PC2 Manager / Solar Lead / Natural OFF** con 13 campi Ampenv isolati, tre cambi di un byte ciascuno, 39 screenshot e nove reset validati localmente. I campi relativi **104–115 e 117** si allineano ai candidati PC1X OS 1.01 **394–405 e 407**. Il byte relativo **116** (PC1X **406**) è ancora ignoto: non chiamarlo *Release 3 level*. Nessun Sustain esplicito, Loop non analizzato.
