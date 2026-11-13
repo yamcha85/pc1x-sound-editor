@@ -16,7 +16,8 @@
 - [x] Catalogare struttura, lunghezza e SHA-256 dei segmenti nel report
 
 ## B. Decodifica
-- [ ] Individuare formato header/footer e vendor ID
+- [x] Identificare i tipi di frame PC1X (01/02/00), il campo a tre cifre base128 10–12 con incremento 32 e le quattro ripetizioni finali
+- [ ] Interpretare l'unità del campo a tre cifre (indirizzo/indice/altro), e identificare gli altri byte di header e il controllo di integrità
 - [ ] Ricostruire la codifica binario→7-bit della trasmissione SysEx
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
