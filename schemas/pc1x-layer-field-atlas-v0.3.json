@@ -402,7 +402,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Pending independent frequency/covariation analysis of bit 0x20 in official PC2 GM layer records"
+          "result": "Independent official GM corpus: 17/293 layers with 0x20 set all have B !=0 and !=999; 276 clear-bit layers include B=0 (56), B=999 (186), B=other (34). Grand Piano 0x26 with stereo-associated pairs."
         },
         {
           "tier": "EDITOR_PC2",
@@ -414,7 +414,93 @@
         }
       ],
       "control_scope": "Does not identify physical left/right outputs or stereo signal processing",
-      "installation_ready": false
+      "installation_ready": false,
+      "pc2_corpus_independent_statistics": {
+        "source": "128 official PC2 GM Programs, 293 candidate layer records",
+        "bit_set_layers": 17,
+        "bit_clear_layers": 276,
+        "bit_set_keymap_b": {
+          "zero": 0,
+          "silence_999": 0,
+          "other": 17
+        },
+        "bit_clear_keymap_b": {
+          "zero": 56,
+          "silence_999": 186,
+          "other": 34
+        },
+        "byte7_counts": [
+          {
+            "hex": "00",
+            "count": 2
+          },
+          {
+            "hex": "02",
+            "count": 8
+          },
+          {
+            "hex": "04",
+            "count": 144
+          },
+          {
+            "hex": "06",
+            "count": 121
+          },
+          {
+            "hex": "16",
+            "count": 1
+          },
+          {
+            "hex": "22",
+            "count": 3
+          },
+          {
+            "hex": "26",
+            "count": 14
+          }
+        ],
+        "program_examples": [
+          {
+            "name": "Grand Piano",
+            "layers": 3,
+            "byte7_hex": "26",
+            "keymap_pairs": [
+              [
+                5,
+                6
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "name": "Bright Grand",
+            "layers": 3,
+            "byte7_hex": "26",
+            "keymap_pairs": [
+              [
+                5,
+                6
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        "interpretation": "All set-bit layers have keymap B not 0/999, but 34 clear-bit layers also have non-0/non-999 keymap B; keymap value alone is not an enable flag."
+      }
     }
   ],
   "mandatory_interpretation_rules": [
@@ -458,7 +544,8 @@
     ],
     "pc1x_os101_backup_second_keymap_pair_448_449": "00 00 (ID candidate 0), read offline by PC1X Next",
     "new_handoff_source_file_name": "agent-handoff-filter-stereo-2026-11-13.md",
-    "new_handoff_raw_source_availability": "text report only; referenced research folder files and binary dump not supplied"
+    "new_handoff_raw_source_availability": "text report only; referenced research folder files and binary dump not supplied",
+    "pc2_stereo_bit_profile_workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43415145597"
   },
   "stereo_status": {
     "keymap_selector_fields_correlated": true,
