@@ -1,5 +1,7 @@
 # Handoff tra agente firmware (offline) e agente PC1X (hardware)
 
+**Nuovo corpus PC1X Next (OS dichiarato 1.01):** [resoconto tecnico con SHA-256 e rollback](pc1x-next-os101-direct-observations.md) e [evidenza JSON strutturata](../evidence/pc1x-next-os101-solar-lead.json). Sono testimonianze dell'agente hardware; i dump raw NON sono in questo repository. Non richiedere di rifare i test già conclusi senza una ragione tecnica.
+
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
 ## Stato delle evidenze da trasferire
@@ -12,10 +14,21 @@
 | Program PC2 ricostruiti (138) | **Framing/packing verificati offline** | 128 form=1 (7bit MSB), 10 form=0 (nibble), dimensioni esatte |
 | Record per layer PC2 da 232 byte | **Ipotesi forte** | Tutti i 128 Program GM rispettano `290 + 232×N`; 293 record ipotizzati |
 | Checksum finale PC2 | **Verificato su 138/138 Program** | `sum(encoded MIDI data)&0x7F`, non include l'header |
-| Formatto User Program PC1X | **Sconosciuto** | Non confondere con il firmware update; i 138 roundtrip PC2 non validano il PC1X |
-| Oscillatori/filtri/inviluppi/algoritmi serializzabili | **Sconosciuto** | Nessun offset validato sul PC1X |
+| Program reale PC1X OS 1.01 | **Osservato e restituito secondo agente hardware** | 1.419 SysEx / 1.218 decoded = 290+4×232, MSB-first e xsum, tre hash disponibili |
+| Differenze isolate su PC1X | **Attestate per byte 453 e 474** | Ritorno identico e rollback; funzioni musicali non confermate |
+| Compatibilità Program OS 2.02 | **Non verificata** | Non confondere User Program SysEx con il trasporto firmware aggiornabile |
+| Campi profondi serializzabili | **Prova limitata su OS 1.01** | Byte 453/474 modificati e riesportati; non è provata la semantica filtro/keymap né il comportamento di oscillatori/envelope |
 | Trasferimento di Program PC2 → PC1X | **Non verificato** | Il manuale cita trasferimento di oggetti verso altri modelli compatibili, non garantisce equivalenza |
 | Nuove waveform via SysEx standard | **Non dimostrato** | Le ROM campioni sono risorse separate |
+
+## Risultati già acquisiti (non ripetere inutilmente)
+
+- Bank 1 User 001 / Solar Lead, OS indicato 1.01, Device ID 0;
+- SHA-256 backup 44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893;
+- SHA-256 variante 453: e0e5e021e428c035a88b80452d1b9d3b2172923d89e2c85a313db030800c1626;
+- SHA-256 variante 474: ee43422a839917bbbc5a23136abfb0901e26998fb19ab54f7097e66ad8ec6566.
+
+Questi hash **non sono stati confrontati con i file reali qui**. Per una verifica offline il validatore locale è [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py). Il resto dei 11 offset/13 coppie non è stato trasmesso e non va inferito.
 
 ## Se l'agente hardware produce dump
 
