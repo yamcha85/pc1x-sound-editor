@@ -27,6 +27,17 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Evidenze trasferite dal collaboratore, novembre 2026
+
+- [x] PC1X Next: validatore eseguito sui tre dump reali locali, con hash/checksum e differenze 453/474 confermati; raw non presenti nel repository
+- [x] PC2 editor isolato: Filter Coarse Solar Lead C3→C4 modifica solo offset 474; descrittore originale da 16 byte riportato coincidente con PC1X
+- [x] PC2 editor isolato: secondo selettore keymap corrisponde a 448–449 e primo a 452–453
+- [x] Profilare i due campi su 293 layer PC2: B=999 in 186, B=0 in 56, coppie distinte in 284
+- [x] Pubblicare atlante v0.2 con tre livelli di evidenza STAT_PC2/EDITOR_PC2/DEVICE_PC1X
+- [ ] Individuare il flag stereo e assegnare sinistra/destra **solo con prova**, senza presumere equivalenza PC1X
+- [ ] Identificare trasformazione numerica di Filter Coarse (scala, range, unità e DSP) sul PC1X
+- [ ] Verificare separatamente eventuale layout Program OS 2.02; risultati PC1X Next sono OS 1.01
+
 ## C. Generazione dei suoni
 
 - [x] Identificare nei Program PC2 un campo keymap a 16 bit big-endian (rel. 162–163) e riconciliare gli ID ufficiali 174, 177, 274, 280, 999
