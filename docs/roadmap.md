@@ -36,6 +36,8 @@
 - [x] Verificare il modello dimensionale `290 + 232×N` su 128 Program GM, registrando 293 layer ipotizzati
 - [x] Confrontare programmi PC2 simili e classificare offset dei parametri candidati, senza attribuirne semantica non provata
 - [x] Cercare firme binarie PC2 in sei rappresentazioni candidate del firmware PC1X (28 × 24 byte, nessuna corrispondenza)
+- [x] Ricercare periodicità 232-byte nei 31 frame PC1X, scartare i falsi positivi a due byte e comparare sette stride di controllo
+- [ ] Investigare le regioni candidate nei frame 6 (offset 57.600), 27 (offset 61.376), 14 (offset 4.096) senza assumere struttura Program
 - [ ] Localizzare le strutture dei Preset Objects nel contenuto PC1X dell'aggiornamento
 - [ ] Procurare dal secondo agente un dump Program reale PC1X e confrontare due stati di un solo parametro
 - [ ] Individuare routine del firmware che scrivono registri MABEL-2/LISA e gestiscono le voci
