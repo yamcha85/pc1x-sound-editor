@@ -24,6 +24,8 @@ FIELD_STEREO_KEYMAP_B_LOW = 159
 FIELD_KEYMAP_HIGH = 162
 FIELD_KEYMAP_LOW = 163
 FIELD_FILTER_CANDIDATE = 184
+FIELD_STEREO_MODE_CANDIDATE = 7
+STEREO_MASK_CANDIDATE = 0x20
 
 
 def inspect_decoded_body(data: bytes) -> dict:
@@ -40,8 +42,19 @@ def inspect_decoded_body(data: bytes) -> dict:
         keymap_id = (high<<8) | low
         other_keymap_id = (other_high<<8) | other_low
         candidate = data[start+FIELD_FILTER_CANDIDATE]
+        stereo_header_byte = data[start+FIELD_STEREO_MODE_CANDIDATE]
         fields.append({
             "layer":i+1, "relative_layer_base":start,
+            "stereo_bit_0x20_candidate":{
+                "offset":start+FIELD_STEREO_MODE_CANDIDATE,
+                "raw_u8":stereo_header_byte,
+                "raw_hex":f"{stereo_header_byte:02x}",
+                "bit_0x20_set":bool(stereo_header_byte & STEREO_MASK_CANDIDATE),
+                "other_bits_hex":f"{stereo_header_byte & ~STEREO_MASK_CANDIDATE:02x}",
+                "evidence_tiers":["EDITOR_PC2"],
+                "status":"candidate inferred from isolated PC2 editor Stereo OFF/ON (02->22, 06->26); NOT device-validated on PC1X",
+                "left_right_assignment":"not established"
+            },
             "stereo_keymap_selector_b_candidate":{
                 "high_offset":start+FIELD_STEREO_KEYMAP_B_HIGH,
                 "low_offset":start+FIELD_STEREO_KEYMAP_B_LOW,
@@ -67,7 +80,9 @@ def inspect_decoded_body(data: bytes) -> dict:
                 "offset":start+FIELD_FILTER_CANDIDATE,
                 "raw_u8":candidate,
                 "if_signed_twos_complement":candidate if candidate<128 else candidate-256,
-                "evidence_status":"isolated PC2 Filter Coarse editor change maps here; byte retained by PC1X Next OS 1.01, physical units unverified",
+                "evidence_status":"PC2 editor C2/C3/C4/C5 maps to signed values -24/-12/0/12; byte retained by PC1X OS 1.01, device scale not measured",
+                "pc2_controlled_editor_note_code_if_same_codec":candidate if candidate<128 else candidate-256,
+                "pc2_code_reference":"C4=0, C3=-12, C2=-24, C5=+12; unverified on PC1X",
                 "editor_pc2_display_change":"C3 -> C4",
                 "descriptor_16_bytes_matches_pc1x_original":"reported by PC1X Next, raw descriptor not supplied",
                 "evidence_tiers":["STAT_PC2","EDITOR_PC2","DEVICE_PC1X"]
@@ -82,8 +97,10 @@ def inspect_decoded_body(data: bytes) -> dict:
             "No independent proof that PC1X OS 2.02 uses this layout",
             "The candidate keymap field uses an independently observed PC2 16-bit big-endian model",
             "An accepted Program dump may retain fields that are not used by the DSP",
-            "Signed-byte reading of offset 184 is a numerical hypothesis, not a semitone/Hz scale",
-            "Stereo-keymap selectors A and B cannot be assigned to left/right; no stereo-enable byte found",
+            "For tested PC2 editor notes C2-C5, signed-byte reading matches 12 semitones per octave relative C4; PC1X mapping and Hertz unknown",
+            "The PC2 editor has a candidate Stereo ON bit 0x20 at relative offset 7, but it has not been tested on PC1X",
+            "A/B correspond to left-/right-named samples in one PC2 Stereo Grand example, not proven physical audio outputs",
+            "PC1X Next confirmed original backup keymap B first-layer bytes 448-449 are 00 00, not a hardware write test",
             "Evidence tiers report PC1X Next experiments, not independently verified raw files in this repository"
         ]
     }
