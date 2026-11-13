@@ -29,9 +29,9 @@ def sha256(value:bytes)->str:
     return hashlib.sha256(value).hexdigest()
 
 
-def validate_reference(reference:dict)->None:
+def validate_reference(reference:dict, strict_count:bool=True)->None:
     entries=reference["entries"]
-    if len(entries)!=8:
+    if strict_count and len(entries)!=8:
         raise ValueError("Expected exactly eight Program/layer observations")
     seen=set()
     for entry in entries:
@@ -60,8 +60,8 @@ def validate_reference(reference:dict)->None:
                 raise ValueError("Different whole-Program hashes for different layers of the same Program")
 
 
-def verify_programs(programs:list[dict],reference:dict,zip_sha:str|None=None)->dict:
-    validate_reference(reference)
+def verify_programs(programs:list[dict],reference:dict,zip_sha:str|None=None,strict_handoff:bool=True)->dict:
+    validate_reference(reference,strict_count=strict_handoff)
     byname=defaultdict(list)
     for p in programs:
         byname[p["name"]].append(p)
