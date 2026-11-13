@@ -43,6 +43,7 @@ DOCUMENTED_KEYMAPS = {
     210: "EBass1 Finger",
     214: "EBass2 Finger",
     215: "EBass Slap",
+    999: "Silence",
 }
 FOCUS = (174, 175, 176, 177, 178, 179, 210, 214, 215)
 ANCHOR_PROGRAM_NAMES = (
