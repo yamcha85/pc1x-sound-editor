@@ -27,6 +27,19 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Ampenv: nuovi segmenti e attività residue (13/11/2026)
+
+- [x] Ricevere il resoconto editor PC2 Manager Natural OFF: **13 controlli**, tre varianti singole per ciascuno, 39 corpi e screenshot più nove reset riferiti validati localmente
+- [x] Mappare 6 campi Attack (livelli/durate 1/2/3), 2 Decay 3, 4 Release 1/2 e Release 3 time nel layer: relative **104–115, 117**
+- [x] Aggiornare atlante JSON v0.5 e lettore offline PC1X; nessuna conversione per byte non osservati
+- [x] Confermare per i punti PC2 campionati la percentuale = byte e la relazione locale `0.02*(byte-3)` sulle durate positive, distinguendo `00` e codici `01–03` sconosciuti
+- [ ] Verificare in offline le distribuzioni dei 13 campi sul corpus ufficiale PC2 GM; separare Natural ON/OFF
+- [ ] Indagare byte relativo **116** (candidato PC1X **406**): **non** attribuire etichetta Release 3 level senza prova
+- [ ] Identificare controlli **Loop** e contatore, non variati nell'ultimo esperimento
+- [ ] Nessun Sustain esplicito osservato: non rinominare *Decay 3 level*
+- [ ] Proseguire con modulazioni e LFO tramite prove isolate editor PC2, senza nuovi dump PC1X ripetitivi
+- [ ] Controllare comportamento dei nuovi campi sulla PC1X soltanto con sessioni hardware gestite da PC1X Next; l'OS 2.02 rimane non verificato
+
 ## Handoff nuovo: ampiezza e controllo inviluppi (13/11/2026)
 
 - [x] Ricevere prove PC2 Manager con **12 modifiche isolate**, suddivise in Attack1/Release1 **Natural OFF** e Adjust **Natural ON**
