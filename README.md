@@ -13,6 +13,24 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Nuova scoperta: Ampenv e Env Control (13/11/2026)
+
+Dal resoconto di **12 cambi isolati in PC2 Manager su Solar Lead**, emerge una nuova mappa candidata dell'inviluppo nel Program PC1X OS riportato 1.01:
+
+| Campo | Offset PC1X primo layer | Stato |
+|---|---:|---|
+| Ampenv Natural ON/OFF | **362** | Confronto PC2 Manager / backup PC1X |
+| Env Control Attack Adjust | **363** | Modifiche isolate nell'editor PC2 |
+| Env Control Release Adjust | **372** | Modifiche isolate nell'editor PC2 |
+| Ampenv Attack 1 | **395** | Modifiche isolate nell'editor PC2 |
+| Ampenv Release 1 | **403** | Modifiche isolate nell'editor PC2 |
+
+La formula `secondi = 0.02 × (byte - 3)` coincide con **otto punti campionati** delle durate Attack 1/Release 1 nell'editor PC2 (e **non** con i moltiplicatori di velocità Env Control). L'estratto PC2 di 1.096 byte e il backup PC1X di 1.218 byte sono stati confrontati dal collaboratore nei quattro layer per **232/232/232/206 byte**: il solo disallineamento riportato è la Keymap B del layer 1 (relative 158–159).
+
+**Nessuno di questi cinque nuovi campi è stato modificato sulla tastiera PC1X.** Gli offset sono candidati da evidenza EDITOR_PC2 e allineamento dei corpi di Solar Lead, non codici di installazione validati. OS 1.01 e OS 2.02 rimangono separati.
+
+[Rapporto integrale](docs/pc1x-amplitude-envelope-handoff-2026-11-13.md) · [Atlante campi v0.4](schemas/pc1x-layer-field-atlas-v0.4.json) · [Dati dell'esperimento](evidence/pc1x-next-amp-envelope-2026-11-13.json) · [Lettore offline aggiornato](tools/inspect_pc1x_program_layers.py).
+
 ## Handoff successivo: scala di Filter Coarse e bit Stereo (13/11/2026)
 
 La prova controllata PC2 di *Solar Lead* ha ricostruito una corrispondenza **C2=E8(−24), C3=F4(−12), C4=00(0), C5=0C(+12)**, compatibile con passi di semitono rispetto a C4 nell'editor PC2. **Non è una misura in Hz sulla PC1X**.
