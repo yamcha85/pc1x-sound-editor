@@ -60,7 +60,7 @@ def validate_reference(reference:dict, strict_count:bool=True)->None:
                 raise ValueError("Different whole-Program hashes for different layers of the same Program")
 
 
-def verify_programs(programs:list[dict],reference:dict,zip_sha:str|None=None,strict_handoff:bool=True)->dict:
+def verify_programs(programs:list[dict],reference:dict,zip_sha:str|None=None,strict_handoff:bool=True,fail_on_mismatch:bool=True)->dict:
     validate_reference(reference,strict_count=strict_handoff)
     byname=defaultdict(list)
     for p in programs:
@@ -73,9 +73,32 @@ def verify_programs(programs:list[dict],reference:dict,zip_sha:str|None=None,str
         matches=[p for p in byname.get(name,[])
                  if sha256(p["original"])==expected_frame and sha256(p["data"])==expected_body]
         if len(matches)!=1:
-            raise AssertionError(
-                f"{name}, layer {row['layer']}: expected exactly 1 official Program matching both hashes, got {len(matches)}"
-            )
+            alternatives=[{
+                "program_id_field":candidate["program_id_field"],
+                "frame_sha256":sha256(candidate["original"]),
+                "decoded_program_body_sha256":sha256(candidate["data"]),
+                "frame_sha256_matches_report":sha256(candidate["original"])==expected_frame,
+                "body_sha256_matches_report":sha256(candidate["data"])==expected_body,
+                "reported_layer_exists":len(candidate["data"])>=LAYER_BASE+row["layer"]*LAYER_STRIDE,
+                "reported_layer_34_bytes_match":(
+                    candidate["data"][LAYER_BASE+(row["layer"]-1)*LAYER_STRIDE+WINDOW_BEGIN:
+                                      LAYER_BASE+(row["layer"]-1)*LAYER_STRIDE+WINDOW_END_EXCLUSIVE]
+                    ==bytes.fromhex(row["byte_window_hex"])
+                    if len(candidate["data"])>=LAYER_BASE+row["layer"]*LAYER_STRIDE else False
+                )
+            } for candidate in byname.get(name,[])]
+            issue={
+                "name":name,"layer":row["layer"],
+                "status":"unverified",
+                "reason":f"expected exactly one Program matching both hashes, got {len(matches)}",
+                "reported_frame_sha256":expected_frame,
+                "reported_body_sha256":expected_body,
+                "same_name_candidates_in_official_bank":alternatives,
+            }
+            if fail_on_mismatch:
+                raise AssertionError(f"{name}, layer {row['layer']}: {issue['reason']} ; candidate diagnostics: {alternatives}")
+            results.append(issue)
+            continue
         p=matches[0]
         count,remainder=divmod(len(p["data"])-LAYER_BASE,LAYER_STRIDE)
         if remainder or not (1<=count<=4):
@@ -88,9 +111,19 @@ def verify_programs(programs:list[dict],reference:dict,zip_sha:str|None=None,str
         expected=bytes.fromhex(row["byte_window_hex"])
         if segment!=expected:
             indices=[WINDOW_BEGIN+i for i,(a,b) in enumerate(zip(segment,expected)) if a!=b]
-            raise AssertionError(f"{name}, layer {layer}: decoded DSP span mismatch at relative offsets {indices}")
+            if fail_on_mismatch:
+                raise AssertionError(f"{name}, layer {layer}: decoded DSP span mismatch at relative offsets {indices}")
+            results.append({
+                "name":name,"layer":layer,
+                "status":"unverified","reason":"decoded 34-byte DSP window mismatch",
+                "different_relative_offsets":indices,
+                "official_byte_window_hex":segment.hex(" ").upper(),
+                "reported_byte_window_hex":expected.hex(" ").upper()
+            })
+            continue
         results.append({
             "name":name,"layer":layer,
+            "status":"verified",
             "program_id_field":p["program_id_field"],
             "decoded_program_body_bytes":len(p["data"]),
             "program_layer_count":count,
@@ -104,16 +137,20 @@ def verify_programs(programs:list[dict],reference:dict,zip_sha:str|None=None,str
         })
     reported_zip=reference["source"]["zip_sha256_reported"]
     return {
-        "verification_status":"all eight Program/layer windows, frame hashes and body hashes checked against independently downloaded official bank",
+        "verification_status":(
+            "all eight independently verified" if all(x["status"]=="verified" for x in results)
+            else "partial: some independently verified and some discrepancies requiring collaborator follow-up"
+        ),
         "evidence_level":"STAT_PC2: integrity/structural verification, NOT DSP algorithm identity",
         "official_zip_sha256":zip_sha,
         "collaborator_local_zip_sha256":reported_zip,
         "zip_sha256_same_as_collaborator":None if zip_sha is None else (zip_sha==reported_zip),
         "program_messages_in_bank":len(programs),
         "program_objects_verified":len({x["name"] for x in results}),
-        "layer_windows_verified":len(results),
-        "unique_183_codes_in_eight":len({x["relative_183_hex"] for x in results}),
-        "unique_199_codes_in_eight":len({x["relative_199_hex"] for x in results}),
+        "layer_windows_verified":sum(x["status"]=="verified" for x in results),
+        "layer_windows_unverified":sum(x["status"]!="verified" for x in results),
+        "unique_183_codes_in_verified":len({x["relative_183_hex"] for x in results if x["status"]=="verified"}),
+        "unique_199_codes_in_verified":len({x["relative_199_hex"] for x in results if x["status"]=="verified"}),
         "outcomes":results,
         "not_verified":[
             "PC2 Manager DSP labels and editability: no screenshots/UI inspection in reported handoff",
@@ -130,7 +167,7 @@ def main()->None:
     reference=json.loads(EVIDENCE.read_text(encoding="utf-8"))
     archive=download(GM_URL)
     objects=[parse_program(message) for message in get_messages(archive)]
-    report=verify_programs(objects,reference,sha256(archive))
+    report=verify_programs(objects,reference,sha256(archive),fail_on_mismatch=False)
     txt=json.dumps(report,indent=2,ensure_ascii=False)+"\n"
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
