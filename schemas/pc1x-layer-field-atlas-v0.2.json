@@ -129,7 +129,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "structural candidate from relative positions in 232-byte record; value distribution not yet independently studied"
+          "result": "293 official PC2 candidate layers analyzed: B uses only 20 distinct 16-bit IDs (0 in 56, documented 999 Silence in 186); in Grand Piano layers IDs pair 5/6, 3/4, 1/2. Structural support, not an enable flag."
         },
         {
           "tier": "EDITOR_PC2",
@@ -139,7 +139,39 @@
           "tier": "DEVICE_PC1X",
           "result": "not tested in PC1X Next; no hardware echo evidence"
         }
-      ]
+      ],
+      "pc2_corpus_statistics": {
+        "dataset": "128 PC2 GM Programs / 293 candidate layer records, independently decoded",
+        "distinct_16bit_values": 20,
+        "minimum": 0,
+        "maximum": 999,
+        "value_999_silence_count": 186,
+        "value_0_count": 56,
+        "other_value_count": 51,
+        "examples_with_two_distinct_values": [
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 1,
+            "selector_a": 5,
+            "selector_b": 6
+          },
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 2,
+            "selector_a": 3,
+            "selector_b": 4
+          },
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 3,
+            "selector_a": 1,
+            "selector_b": 2
+          }
+        ],
+        "same_value_as_selector_a_count": 9,
+        "different_value_from_selector_a_count": 284,
+        "caution": "999 Silence or 0 may indicate a dormant/unused second keymap, but this cannot prove stereo activation or channel assignment"
+      }
     },
     {
       "id": "filter_coarse_candidate_unverified",
@@ -282,6 +314,13 @@
     "keymap_selector_fields_correlated": true,
     "orientation_left_vs_right": "unknown",
     "stereo_enable_parameter_offset": "unknown",
-    "pc1x_os101_stereo_mode_acceptance": "not tested"
+    "pc1x_os101_stereo_mode_acceptance": "not tested",
+    "pc2_corpus_pairs": {
+      "total_layer_records": 293,
+      "identical_value_between_two_fields": 9,
+      "different_value_between_two_fields": 284,
+      "second_selector_silence_999": 186,
+      "second_selector_zero": 56
+    }
   }
 }
