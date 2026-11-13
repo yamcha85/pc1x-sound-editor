@@ -40,3 +40,16 @@ Il settimo byte vale 01 per l'header, 02 per i 35 messaggi dati e 00 per il foot
 - Il formato della Sound ROM o la possibilità di aggiungervi campioni.
 
 **Prossima fase:** confermare il packing 7-bit, ricostruire i blocchi binari e cercare tabelle/stringhe/istruzioni Motorola 68k con strumenti statici offline. Nessuna modifica dello strumento.
+
+
+## Triage payload — 13 novembre 2026
+
+[Workflow di analisi](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43380654557) completato con successo. Il file JSON dell'azione contiene i primi tre segmenti analizzati secondo quattro ipotesi di conversione 7→8 bit.
+
+- In ogni segmento da 74.919 byte, escludendo un header ipotetico di **19 byte, incluso F0**, e il terminatore F7, restano **74.899 byte**; una codifica a gruppi di sette byte dati più uno di maschera li trasforma matematicamente in **65.536 byte**.
+- Sono state confrontate maschera all'inizio/alla fine del gruppo e due ordinamenti dei bit. Tutte producono 65.536 byte.
+- La ricodifica non produce ancora un messaggio perfettamente identico all'originale: potrebbero esserci bit non utilizzati nell'ultimo gruppo incompleto o la codifica potrebbe essere differente; va isolato il motivo prima di scegliere il decoder.
+- Le firme elementari di istruzioni Motorola 68k individuate sono poche e non conclusive. Le misure di compressibilità tra i primi tre blocchi sono differenti, suggerendo tipi di contenuto o compressione differenti **senza identificarli**.
+- **Non è ancora corretto chiamare il risultato “codice 68k decodificato”.** Sono ipotesi riproducibili e metadati di trasporto.
+
+Questa fase supporta l'obiettivo finale: ricostruire come i parametri sonori vengono caricati e applicati ai chip di sintesi, e collegare le routine del firmware ai Program SysEx.
