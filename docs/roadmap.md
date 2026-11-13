@@ -27,6 +27,18 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Studio offline struttura DSP: 16 byte e confronto con nomi del PC2 (13/11/2026)
+
+- [x] Profilato il corpus PC2 GM ufficiale (128 Program, **293 layer**) in finestre da 16 byte affiancate a Pitch, DSP1 e Amp
+- [x] Scoperti tre byte **costanti** in tutti i 293 layer: relativi `182=50`, `198=51`, `214=52`, distanziati 16 byte; **non attribuito il significato**
+- [x] I relativi **183** e **199** hanno rispettivamente **19 e 13 raw distinti** e sono candidati per una calibrazione con le etichette DSP di Program ufficiali
+- [x] Relativo **204** compatibile con struttura periodicizzata, ma **non isolato nell'editor**: non chiamarlo automaticamente Source1 DSP2
+- [x] Presa in considerazione la restrizione del manuale ufficiale PC2 (pp. 4-10, 5-2): il Program Editor del pannello **non sostituisce** le funzioni DSP factory; da verificare separatamente PC2 Manager
+- [x] Generata una shortlist di Program/layer reali con diversi byte 183/199 per test di lettura dell'editor senza modifiche: [studio DSP](pc2-dsp-structural-records-2026-11-13.md)
+- [ ] **Prossimo handoff PC1X Next:** verificare rapidamente se PC2 Manager permette davvero di scegliere un'altra funzione DSP; se non permette, **leggere** per 6–8 Program/layer factory le etichette delle due funzioni DSP e dei relativi parametri, assieme ai byte 183/199
+- [ ] Con le etichette del collaboratore, verificare o smentire un mapping deterministico dei raw **183/199** a identità di funzione o parametro; non interpretare la sola correlazione statistica
+- [ ] Nessun editing diretto di byte sconosciuti, né prove hardware PC1X/flash; OS 2.02 resta fuori dall'allineamento testato
+
 ## Source 2 Pitch / Filter / Amp — milestone (13/11/2026)
 
 - [x] Ricevuto il resoconto PC2 Manager di **12 controlli Source2 × 3 varianti**, 36 isolamenti di singoli byte e 12 ripristini esatti riferiti verificati localmente
