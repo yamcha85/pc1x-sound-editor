@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from inspect_ampenv_loop import inspect_layer_loop
 
 REFERENCE = Path(__file__).resolve().parents[1] / "evidence" / "pc1x-next-ampenv-full-segments-2026-11-13.json"
 STRIDE = 232
@@ -68,13 +69,15 @@ def inspect_layer_segments(body: bytes, layer_index: int, reference: dict | None
         },
         "natural_expected_for_pc2_editor_baseline":"OFF",
         "sustain_separately_identified":False,
-        "loop_control_offset_known":False,
+        "loop_control_offset_known":True,
+        "ampenv_loop_counter_shared_byte_v06":inspect_layer_loop(body,layer_index),
         "pc1x_hardware_writes_verified":False,
         "no_auto_interpolation":True,
         "notes":[
             "Displayed values come only from EXACT isolated PC2 Manager samples",
             "Unknown codes, including 01-03 duration bytes, are not converted to seconds",
             "Byte 00 was explicitly shown as 0.000 s in sampled zero-duration segments",
+            "Loop selector and Loop Count share one byte at relative 103 in PC2 Manager; candidate PC1X 393, not device tested",
             "The observed 194->290 offset translation is specific to Solar Lead datasets",
             "OS 1.01 was compared by collaborator; no OS 2.02 Program compatibility confirmed"
         ],
