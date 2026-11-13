@@ -36,7 +36,7 @@ Fra i 293 layer candidati ricostruiti da Program PC2 ufficiali, i valori PC1X Ne
 
 ## Atlante aggiornato dei campi
 
-Dalla correlazione offline su 293 layer PC2, il campo relativo **162–163** corrisponde con elevata probabilità a un ID keymap **a 16 bit big-endian**, con esempi documentati tra cui 174/177 (sawtooth) e 999 (Silence). Sul PC1X Next OS 1.01 il byte **453** è stato modificato/riottenuto; il byte alto **452** non è stato controllato qui. Il candidato byte filtro **474** rimane privo di semantica confermata.
+Dalla correlazione offline su 293 layer PC2, il campo relativo **162–163** corrisponde con elevata probabilità a un ID keymap **a 16 bit big-endian**, con esempi documentati tra cui 174/177 (sawtooth) e 999 (Silence). Sul PC1X Next OS 1.01 il byte **453** è stato modificato/riottenuto; il byte alto **452** non è stato controllato qui. Il candidato byte filtro **474** rimane privo di semantica confermata. Nelle statistiche PC2 il relativo 182 è **0x50** in tutti i 293 layer, il 183 è un campo da 19 valori e il 184 un campo da 88 valori (184 = offset assoluto 474 sul primo layer). Questa è una pista di formato, non prova del significato DSP.
 
 - [Atlante tecnico per lettura umana](pc1x-layer-field-atlas.md)
 - [Contratto JSON solo ricerca per l'agente installatore](../schemas/pc1x-layer-field-atlas-v0.1.json)
