@@ -94,6 +94,14 @@ Questi dati alzano la confidenza nella funzione **Filter Coarse dell'editor PC2*
 
 [Atlante a tre livelli](pc1x-layer-field-atlas.md) · [Evidenze strutturate](../evidence/pc1x-next-cross-editor-2026-11-13.json).
 
+## Secondo handoff PC1X Next: stato delle prove sullo stereo
+
+Il collaboratore ha letto offline il backup PC1X OS 1.01, ottenendo **448–449 = 00 00** (Keymap B candidata ID 0 nel primo layer). Nessuna nuova scrittura MIDI è stata effettuata: il tablet non risultava elencato da ADB.
+
+Le prove successive sono **solo nell'editor PC2**: Filter Coarse C2/C3/C4/C5 si associa a E8/F4/00/0C; Stereo OFF→ON cambia il bit 0x20 ai byte corrispondenti ai candidati PC1X 297 e 761. Due selettori keymap in *Stereo Grand* isolano i campi 448–449 e 452–453. Vedi [handoff completo](pc1x-filter-stereo-handoff-2026-11-13.md).
+
+Questo aggiornamento **non** aggiunge una prova reale di Stereo ON/Keymap B sulla PC1X, né conferma il comportamento OS 2.02.
+
 ## Verifica locale senza accesso alla tastiera
 
 Usare lo strumento [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py) sulle copie dei tre dump quando saranno disponibili nello stesso ambiente del repository. Il validatore misura SHA-256, checksum, dimensioni, variazioni puntuali e possibili valori omologhi per quattro layer. Non trasmette MIDI, non emette dati di Program e non aggiorna il firmware.
