@@ -27,6 +27,10 @@ on:
       - tools/decode_pc2_program_objects.py
       - tools/verify_pc2_program_checksum.py
       - tests/test_verify_pc2_program_checksum.py
+      - tools/verify_pc2_program_roundtrip.py
+      - tests/test_verify_pc2_program_roundtrip.py
+      - tools/probe_pc1x_flash_integrity.py
+      - tests/test_probe_pc1x_flash_integrity.py
       - tests/test_decode_pc2_program_objects.py
       - tools/match_pc1x_pc2_fingerprints.py
       - tests/test_match_pc1x_pc2_fingerprints.py
@@ -83,6 +87,10 @@ jobs:
         run: python tools/verify_pc1x_flash_frame_sequence.py firmware/PC1X_COMB202.zip --output reports/pc1x-frame-indexes.json
       - name: Verify published Kurzweil data-field xsum on genuine PC2 Programs
         run: python tools/verify_pc2_program_checksum.py --output reports/pc2-xsum-verification.json
+      - name: Verify exact PC2 SysEx byte-by-byte roundtrip (offline)
+        run: python tools/verify_pc2_program_roundtrip.py --output reports/pc2-exact-roundtrip.json
+      - name: Investigate PC1X flash frame integrity and bitstream padding
+        run: python tools/probe_pc1x_flash_integrity.py firmware/PC1X_COMB202.zip --output reports/pc1x-flash-integrity.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
