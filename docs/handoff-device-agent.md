@@ -4,6 +4,18 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Nuovo handoff editor PC2: octave filter e bit stereo 0x20
+
+La ricerca ha ricevuto nuovi risultati **EDITOR_PC2**, non nuovi test sulla tastiera:
+
+- **Filter Coarse** Solar Lead PC2: C2/E8(−24), C3/F4(−12), C4/00(0), C5/0C(+12), campioni compatibili con distanza in semitoni rispetto a C4. Offset estratto editor PC2 **378**, candidato PC1X **474**; descrittore 16 byte varia solo al byte 3. Hz e scala PC1X non misurati.
+- **Keymap A/B** nel Program PC2 Stereo Grand: A originale *Piano mp Left* ID 5, B originale *Piano mp Right* ID 6; modifiche isolate ai candidati PC1X **453** e **449**. Le etichette dei campioni non identificano l'uscita fisica.
+- **Stereo ON** nel PC2: unico bit modificato **0x20** al relativo **7** del layer, candidati PC1X **297/529/761/993**. Due esperimenti editor: 02→22 (layer 1), 06→26 (layer 3).
+- **STAT_PC2 indipendente:** su 293 layer, 17 hanno il bit 0x20 ON e nessuno di essi ha B=0/999; fra 276 OFF, 34 hanno B diversa da 0/999. Non confondere il valore B con il bit di abilitazione.
+- **DEVICE_PC1X:** nel backup OS 1.01 B al primo layer 448–449 = 00 00 (lettura offline del collaboratore). Nessun test di modifica/eco di B o di Stereo. I test già conclusi 453/474 non devono essere ripetuti.
+
+[Resoconto consolidato](pc1x-filter-stereo-handoff-2026-11-13.md) · [Atlante v0.3](../schemas/pc1x-layer-field-atlas-v0.3.json) · [Nuova evidenza JSON](../evidence/pc1x-next-filter-stereo-followup-2026-11-13.json).
+
 ## Aggiornamento PC1X Next: tre categorie di prova
 
 Il validatore [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py) è stato eseguito **con successo dal collaboratore sui tre dump reali locali**. SHA-256, checksum e differenze isolate 453/474 coincidono; **i .syx non sono stati pubblicati** e questo agente di ricerca non li ha ispezionati.
