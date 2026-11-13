@@ -27,6 +27,20 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Source 2 Pitch / Filter / Amp — milestone (13/11/2026)
+
+- [x] Ricevuto il resoconto PC2 Manager di **12 controlli Source2 × 3 varianti**, 36 isolamenti di singoli byte e 12 ripristini esatti riferiti verificati localmente
+- [x] Identificati tre quartetti in ordine **Depth source selector → Min Depth → Max Depth → Source 2** a relativi Pitch **174–177**, Filter **190–193**, Amp **222–225**
+- [x] Registrati i candidati PC1X layer1 **464–467, 480–483, 512–515**, e i corrispondenti layer 2–4 come proiezione stride232
+- [x] Separata la Depth *selettore* di Source2 dalla Depth *numerica* di Source1; nessun riferimento intermedio necessario per questi test
+- [x] Evidenziato il non allineamento di Pitch Max `2E→110 ct` rispetto alla formula lineare +5 ct/byte ricavata dai primi tre campioni
+- [x] Profilati i 12 campi sui **293 layer PC2 GM**: Pitch Source2 raw`72` in 171; Filter Source2 `00` in 221; Amp Source2 `00` in 142; 1 Filter e 3 Amp mantengono altri campi nonzero anche con Source2 `00`
+- [x] Pubblicati schema v0.9 (**52 voci**), inspector, corpus profiler, test e report CI
+- [ ] **Priorità successiva:** ricostruire gli **algoritmi DSP**, i selettori dei blocchi e i campi che cambiano quando si passa fra algoritmi, tramite variazioni isolate nell'editor PC2
+- [ ] Esplorare FUN2/FUN3 e Env Control Source/Depth, mantenendo un unico parametro variato per volta
+- [ ] Estendere le codifiche Min/Max in cents/dB solo con nuovi punti campionati, soprattutto Pitch Max
+- [ ] Qualsiasi validazione di risposta sonora/scrittura sul PC1X reale resta separata e da confermare; OS 1.01 non equiparato a OS 2.02
+
 ## Routing e modulazioni: milestone del 13/11/2026
 
 - [x] Ricevere e registrare **27 varianti isolate, nove reset**, due baseline (originale e intermedia con LFO1 selezionato), verificate localmente da PC1X Next
