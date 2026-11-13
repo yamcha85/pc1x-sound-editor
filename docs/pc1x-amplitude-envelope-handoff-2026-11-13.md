@@ -77,6 +77,23 @@ Ciò fornisce una **forte evidenza di layout condiviso**, per le sole aree e ver
 
 Gli offset sono calcolati con `290 + layer_index*232 + relativo`. La corrispondenza dei contenuti è **riferita** per l'estratto 1.096/1.218 byte, non una nuova prova hardware su tutti i layer. I cinque offset del layer 4 rientrano nei 206 byte confrontati.
 
+## Analisi statistica indipendente: 293 layer dei Program ufficiali PC2
+
+Il nostro script [profile_pc2_amp_envelope_fields.py](../tools/profile_pc2_amp_envelope_fields.py) ha decodificato i **128 Program PC2 GM originali**, individuando **293 layer** e leggendo gli stessi **offset relativi** 72, 73, 82, 105 e 113. Questa analisi è **indipendente** dalle modifiche PC2 Manager riferite dal collaboratore e non convalida da sola il significato di un campo.
+
+Il relativo **72** contiene soltanto `00` o `01` nel corpus: **238 layer con 00** e **55 con 01**. È coerente con il selettore Natural individuato dalle prove isolate dell'editor.
+
+| Natural byte | Layer | Attack Adjust nonzero | Release Adjust nonzero | Attack 1 nonzero | Release 1 nonzero |
+|---|---:|---:|---:|---:|---:|
+| **00** | **238** | 52 | 49 | 120 | 156 |
+| **01** | **55** | 8 | 31 | 5 | 16 |
+
+I byte relativi 73, 82, 105 e 113 assumono rispettivamente **33, 32, 27 e 56** valori distinti. Quando Natural=01, ad esempio, Attack 1 è `00` in 50/55 layer. Tuttavia **anche con Natural=00** compaiono molti valori `00` nelle durate.
+
+**Conclusione operativa:** i valori a zero o molto piccoli possono essere riservati, predefiniti o interpretati diversamente a seconda dello stato (non lo sappiamo). La formula campionata `0.02*(byte-3)` per Attack 1 / Release 1 **non può essere applicata a tutti i codici grezzi**: per `00` produrrebbe una durata negativa. Nessuna semantica di questi valori speciali viene inventata.
+
+[GitHub Actions: test e corpus completati](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43423516962). Report JSON: `pc2-amp-envelope-field-statistics.json`.
+
 ## Classificazione e limiti
 
 | Livello | Prova disponibile per i nuovi campi |
