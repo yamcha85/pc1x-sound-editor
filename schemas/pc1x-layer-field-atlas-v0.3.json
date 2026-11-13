@@ -1,0 +1,481 @@
+{
+  "schema_version": "0.3",
+  "purpose": "Research-only PC1X/PC2 field atlas with STAT_PC2, EDITOR_PC2, and DEVICE_PC1X evidence tiers; adds PC2 octave-filter mapping and stereo-bit 0x20",
+  "installation_ready": false,
+  "evidence_scope": {
+    "pc2": "293 candidate layers decoded offline from 128 official GM Programs",
+    "pc1x_os_101": "User-supplied PC1X Next lab report; raw .syx not independently inspected in this repository",
+    "pc1x_os_202": "Firmware update analyzed, but ordinary User Program layout not validated"
+  },
+  "candidate_body_layout": {
+    "common_prefix_bytes": 290,
+    "layer_stride_bytes": 232,
+    "max_layers": 4,
+    "decoded_body_sizes": [
+      522,
+      754,
+      986,
+      1218
+    ],
+    "absolute_offset_formula": "290 + layer_index * 232 + relative_offset; layer_index=0..3"
+  },
+  "fields": [
+    {
+      "id": "keymap_id_candidate",
+      "relative_offset": 162,
+      "width_bytes": 2,
+      "endian": "big",
+      "number_type": "unsigned",
+      "bit_width": 16,
+      "absolute_offsets_per_layer": [
+        [
+          452,
+          453
+        ],
+        [
+          684,
+          685
+        ],
+        [
+          916,
+          917
+        ],
+        [
+          1148,
+          1149
+        ]
+      ],
+      "semantics_pc2": "high-confidence keymap ID: verified against documented IDs 174, 177, 274, 280, 999",
+      "semantics_pc1x_os101": "candidate; low byte offset 453 altered and roundtripped in external hardware test; high byte not checked",
+      "semantics_pc1x_os202": "unknown",
+      "allowed_ids": "not established for PC1X; depend on installed Sound ROM",
+      "examples_pc2": [
+        {
+          "id": 174,
+          "name": "Sawtooth Wave"
+        },
+        {
+          "id": 175,
+          "name": "Saw Wave Dull"
+        },
+        {
+          "id": 176,
+          "name": "Saw Wave Duller"
+        },
+        {
+          "id": 177,
+          "name": "Saw Wave Dullest"
+        },
+        {
+          "id": 274,
+          "name": "Marimba"
+        },
+        {
+          "id": 280,
+          "name": "Layer Vibes"
+        },
+        {
+          "id": 999,
+          "name": "Silence"
+        }
+      ],
+      "reference": "https://kurzweil.com/wp-content/uploads/2019/10/pc2kbd.pdf",
+      "field_role": "stereo keymap selector A; Left/Right assignment unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "two-byte unsigned big-endian keymap IDs consistent with official PC2 keymap table, including ID 999"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Stereo Grand PC2 editor A changes 'Piano mp Left' ID5→'Piano mp Right' ID6 at extracted PC2 357 / PC1X candidate 453 only; B stays ID6."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "low byte 453 changed 174→177, returned byte-identically on OS 1.01; raw bytes locally validated by collaborator; high byte 452 not independently examined here"
+        }
+      ],
+      "pc1x_os101_local_validator_status": "passed_in_external_PC1X_Next_environment",
+      "editor_stereo_grand_example": {
+        "program": "Stereo Grand",
+        "stereo_mode_original": "ON",
+        "editor_selector": "A",
+        "original_sample": "Piano mp Left",
+        "original_keymap_id": 5,
+        "target_sample": "Piano mp Right",
+        "target_keymap_id": 6,
+        "changed_pc2_extracted_byte": 357,
+        "changed_pc1x_candidate_byte": 453,
+        "single_byte_change": "05→06",
+        "other_selector_unchanged": "B=0006",
+        "conclusion": "A is left-named sample in original PC2 Stereo Grand; physical output side not verified and selection may assign samples regardless of name"
+      }
+    },
+    {
+      "id": "stereo_keymap_selector_b_candidate",
+      "field_role": "second stereo keymap selector; no Left/Right assignment",
+      "relative_offset": 158,
+      "width_bytes": 2,
+      "endian": "big",
+      "number_type": "candidate unsigned16",
+      "absolute_offsets_per_layer": [
+        [
+          448,
+          449
+        ],
+        [
+          680,
+          681
+        ],
+        [
+          912,
+          913
+        ],
+        [
+          1144,
+          1145
+        ]
+      ],
+      "semantics_pc2": "controlled PC2 editor change maps to this field, as reported; exact keymap ID values not provided",
+      "semantics_pc1x_os101": "no device experiment for this field; structural candidate only",
+      "semantics_pc1x_os202": "unknown",
+      "stereo_enable_flag": "unknown/unverified",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "293 official PC2 candidate layers analyzed: B uses only 20 distinct 16-bit IDs (0 in 56, documented 999 Silence in 186); in Grand Piano layers IDs pair 5/6, 3/4, 1/2. Structural support, not an enable flag."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC2 Stereo Grand selector B changes 'Piano mp Right' ID6→'Piano 3Vel L' ID7, one byte at PC2 extracted 353 / PC1X candidate 449; A unchanged."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "PC1X OS 1.01 backup was read offline and B pair 448-449 = 00 00; no device write/echo or stereo test."
+        }
+      ],
+      "pc2_corpus_statistics": {
+        "dataset": "128 PC2 GM Programs / 293 candidate layer records, independently decoded",
+        "distinct_16bit_values": 20,
+        "minimum": 0,
+        "maximum": 999,
+        "value_999_silence_count": 186,
+        "value_0_count": 56,
+        "other_value_count": 51,
+        "examples_with_two_distinct_values": [
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 1,
+            "selector_a": 5,
+            "selector_b": 6
+          },
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 2,
+            "selector_a": 3,
+            "selector_b": 4
+          },
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 3,
+            "selector_a": 1,
+            "selector_b": 2
+          }
+        ],
+        "same_value_as_selector_a_count": 9,
+        "different_value_from_selector_a_count": 284,
+        "caution": "999 Silence or 0 may indicate a dormant/unused second keymap, but this cannot prove stereo activation or channel assignment"
+      },
+      "editor_stereo_grand_example": {
+        "program": "Stereo Grand",
+        "stereo_mode_original": "ON",
+        "editor_selector": "B",
+        "original_sample": "Piano mp Right",
+        "original_keymap_id": 6,
+        "target_sample": "Piano 3Vel L",
+        "target_keymap_id": 7,
+        "changed_pc2_extracted_byte": 353,
+        "changed_pc1x_candidate_byte": 449,
+        "single_byte_change": "06→07",
+        "other_selector_unchanged": "A=0005",
+        "conclusion": "B holds right-named sample in original PC2 Stereo Grand; selecting a left-named sample via B confirms sample name is not physical channel assignment"
+      },
+      "pc1x_os101_backup_baseline": {
+        "source": "PC1X Next offline reading of Solar Lead Bank 1 User 001 backup",
+        "bytes_hex": "00 00",
+        "candidate_unsigned16": 0,
+        "modified_on_hardware": false,
+        "conclusion": "Only original baseline bytes reported; does not prove the field's function on PC1X"
+      }
+    },
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "relative_offset": 184,
+      "width_bytes": 1,
+      "number_type": "unknown",
+      "absolute_offsets_per_layer": [
+        [
+          474
+        ],
+        [
+          706
+        ],
+        [
+          938
+        ],
+        [
+          1170
+        ]
+      ],
+      "semantics_pc2": "strong support from isolated PC2 editor: Solar Lead Filter Coarse C3→C4 changes a single byte at decoded offset 474; 16-byte original descriptor reported identical to PC1X dump",
+      "semantics_pc1x_os101": "byte 474 changed F4→00, accepted and returned byte-identically in reported hardware experiment; local validator passed according to collaborator",
+      "signed8_interpretation": "possible, not confirmed: F4 would correspond to -12, 00 to 0",
+      "semitone_or_hz_mapping": "PC2 editor sampled C2/C3/C4/C5 follows signed8 semitone distance from C4; PC1X conversion, absolute cutoff and Hz unknown",
+      "semantics_pc1x_os202": "unknown",
+      "pc2_neighborhood_observations": {
+        "dataset": "293 candidate layers in official PC2 GMRAM Programs",
+        "relative_offset_182": {
+          "unique_values": 1,
+          "constant_hex": "50"
+        },
+        "relative_offset_183": {
+          "unique_values": 19,
+          "most_common": [
+            {
+              "value": 2,
+              "count": 103
+            },
+            {
+              "value": 15,
+              "count": 42
+            },
+            {
+              "value": 16,
+              "count": 26
+            },
+            {
+              "value": 19,
+              "count": 25
+            }
+          ]
+        },
+        "relative_offset_184": {
+          "unique_values": 88,
+          "examples": [
+            {
+              "value_hex": "f4",
+              "occurrences": 3
+            },
+            {
+              "value_hex": "00",
+              "occurrences": 23
+            }
+          ]
+        },
+        "relative_offset_185": {
+          "zeros": 286,
+          "total": 293
+        },
+        "example_pc2": "5th Saw Wave, layer 1: 180..185 = 01 00 50 02 f4 00",
+        "semantic_status": "unknown; selectors/parameters not identified"
+      },
+      "editor_experiment": {
+        "setting": "Filter Coarse",
+        "display_value_before": "C3",
+        "display_value_after": "C4",
+        "changed_decoded_offsets": [
+          474
+        ],
+        "encoded_byte_before_after": "not supplied",
+        "descriptor_comparison": {
+          "size_bytes": 16,
+          "original_equal_to_pc1x_dump": "reported",
+          "raw_bytes_available": false
+        },
+        "interpretation": "supports field identity but not PC1X numeric scale or physical units"
+      },
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "byte relative 184 has 88 values across 293 records and follows structured region at relative 182-183"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC2 Solar Lead editor C2/C3/C4/C5 isolates one byte: E8/F4/00/0C at PC2 extracted offset 378 (candidate PC1X 474); C#3 F5 in previous test; 16-byte descriptor changes in third byte; signed semitone hypothesis relative C4 only for these labels."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "PC1X OS 1.01 Solar Lead byte 474 F4→00 returned byte-identically and rollback, local validator passed by collaborator; conversion/physical unit and audible effect not objectively established."
+        }
+      ],
+      "controlled_pc2_octave_mapping": {
+        "program": "Solar Lead",
+        "pc2_extracted_body_byte_offset": 378,
+        "pc1x_candidate_decoded_body_offset": 474,
+        "pc2_extracted_body_length": 1096,
+        "tested_values": [
+          {
+            "editor_label": "C2",
+            "hex": "E8",
+            "unsigned": 232,
+            "signed8": -24
+          },
+          {
+            "editor_label": "C3",
+            "hex": "F4",
+            "unsigned": 244,
+            "signed8": -12
+          },
+          {
+            "editor_label": "C4",
+            "hex": "00",
+            "unsigned": 0,
+            "signed8": 0
+          },
+          {
+            "editor_label": "C5",
+            "hex": "0C",
+            "unsigned": 12,
+            "signed8": 12
+          },
+          {
+            "editor_label": "C#3",
+            "hex": "F5",
+            "unsigned": 245,
+            "signed8": -11,
+            "earlier_observation": true
+          }
+        ],
+        "hypothesis": "For sampled PC2 editor note labels, signed8 matches semitone interval from C4 (12*(octave-4) for C notes); no general range validated",
+        "changed_descriptor_of_16_bytes_one_based_positions": [
+          3
+        ],
+        "diff_per_C_octave_one_byte": true,
+        "status": "EDITOR_PC2 reported controlled experiment; physical frequency and PC1X numeric scale not proven",
+        "no_raw_pc2_files_in_repository": true
+      }
+    },
+    {
+      "id": "stereo_enable_mask_candidate",
+      "field_role": "bit 0x20 candidate Stereo ON in layer flags; PC2 editor-controlled only",
+      "relative_offset": 7,
+      "width_bytes": 1,
+      "number_type": "bitmask in 8-bit field",
+      "bit_mask_hex": "20",
+      "absolute_offsets_per_layer": [
+        [
+          297
+        ],
+        [
+          529
+        ],
+        [
+          761
+        ],
+        [
+          993
+        ]
+      ],
+      "semantics_pc2": "Isolated PC2 Solar Lead Stereo OFF→ON changes only bit 0x20 in layer header; layer1 02→22, layer3 06→26",
+      "semantics_pc1x_os101": "not written, accepted, or tested; corresponding bytes are candidate mapping only",
+      "semantics_pc1x_os202": "unknown",
+      "pc2_editor_experiments": [
+        {
+          "layer": 1,
+          "pc2_extracted_byte": 201,
+          "pc1x_candidate_byte": 297,
+          "before_hex": "02",
+          "after_hex": "22",
+          "second_keymap_display": "Silence",
+          "second_keymap_id": 999
+        },
+        {
+          "layer": 3,
+          "pc2_extracted_byte": 665,
+          "pc1x_candidate_byte": 761,
+          "before_hex": "06",
+          "after_hex": "26",
+          "second_keymap_display": "Take6 Ooh Loop",
+          "candidate_id": 124
+        }
+      ],
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Pending independent frequency/covariation analysis of bit 0x20 in official PC2 GM layer records"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Two isolated Solar Lead PC2 editor Stereo OFF→ON differences: layer1 02→22, layer3 06→26, one byte each and XOR 0x20"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "not tested; PC1X OS 1.01 currently has only original backup field B=0, not Stereo ON/OFF device echo"
+        }
+      ],
+      "control_scope": "Does not identify physical left/right outputs or stereo signal processing",
+      "installation_ready": false
+    }
+  ],
+  "mandatory_interpretation_rules": [
+    "A roundtripped byte does not prove its audio effect",
+    "PC2 data does not prove PC1X OS 2.02 compatibility",
+    "Do not send compiled programs or firmware patches based on this research-only atlas",
+    "Instrument-specific Sound ROM and version compatibility must be verified independently",
+    "Stereo left/right labels are unknown; A/B are neutral labels only",
+    "C3→C4 are PC2 editor labels and do not establish PC1X Hz/semitones or numeric conversion",
+    "Local validator pass was reported by PC1X Next; the actual .syx files were not accessible to this research agent",
+    "PC2 editor octave experiment supports signed8 semitone offset for tested labels, not PC1X cutoff Hz mapping",
+    "The 0x20 stereo flag is an editor-PC2 observation, not a PC1X device-tested flag",
+    "PC1X backup keymap B pair 448-449 = 00 00 is offline read-only evidence, not a write/echo validation",
+    "PC2 extracted offsets 201/665, 353/357, 378 each map +96 to reported PC1X candidates for these examples; never assume universal +96 offset mapping"
+  ],
+  "evidence_scales": {
+    "statistical_correlation": {
+      "id": "STAT_PC2",
+      "meaning": "Observed frequency / structure in official PC2 Program corpus; cannot assign semantics by itself"
+    },
+    "controlled_pc2_editor": {
+      "id": "EDITOR_PC2",
+      "meaning": "One control changed in an isolated PC2 editor; mapped to a changed decoded-body field, as reported by PC1X Next"
+    },
+    "actual_pc1x_hardware": {
+      "id": "DEVICE_PC1X",
+      "meaning": "Actual PC1X Program sent and returned byte-identically, with rollback; reported by PC1X Next and local validator passed"
+    },
+    "independent_raw_files_available_to_research_agent": false
+  },
+  "evidence_corpus": {
+    "primary_device_version_reported": "PC1X OS 1.01",
+    "firmware_update_analysed_separately": "PC1X OS 2.02",
+    "actual_dump_validation": "reported successful PC1X Next local execution of tools/validate_pc1x_next_os101.py on three real .syx files",
+    "actual_raw_files_in_repository": false,
+    "editor_controlled_source": "PC1X Next report on isolated PC2 editor",
+    "related_files": [
+      "evidence/pc1x-next-os101-solar-lead.json",
+      "evidence/pc1x-next-cross-editor-2026-11-13.json",
+      "evidence/pc1x-next-filter-stereo-followup-2026-11-13.json"
+    ],
+    "pc1x_os101_backup_second_keymap_pair_448_449": "00 00 (ID candidate 0), read offline by PC1X Next",
+    "new_handoff_source_file_name": "agent-handoff-filter-stereo-2026-11-13.md",
+    "new_handoff_raw_source_availability": "text report only; referenced research folder files and binary dump not supplied"
+  },
+  "stereo_status": {
+    "keymap_selector_fields_correlated": true,
+    "orientation_left_vs_right": "PC2 Stereo Grand original editor A=left-named ID5, B=right-named ID6; physical channels and general mapping unknown",
+    "stereo_enable_parameter_offset": "candidate relative7, absolute [297,529,761,993] from PC2 editor; PC1X unverified",
+    "pc1x_os101_stereo_mode_acceptance": "not tested",
+    "pc2_corpus_pairs": {
+      "total_layer_records": 293,
+      "identical_value_between_two_fields": 9,
+      "different_value_between_two_fields": 284,
+      "second_selector_silence_999": 186,
+      "second_selector_zero": 56
+    },
+    "candidate_bit_mask": "0x20",
+    "pc2_editor_samples": [
+      "Solar Lead layer1 02→22",
+      "Solar Lead layer3 06→26"
+    ]
+  }
+}
