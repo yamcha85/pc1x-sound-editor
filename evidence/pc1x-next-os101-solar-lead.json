@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "provenance": {
+    "source": "PC1X Next: laboratory report supplied by collaborating agent via user, 2026-11-13",
+    "independent_file_verification": "not_performed",
+    "source_dump_files_available_in_this_repo": false,
+    "note": "Reported hardware observations; sha256 hashes and bytes have not yet been independently checked against raw .syx in this repository."
+  },
+  "instrument": {
+    "model": "Kurzweil PC1X",
+    "os_version_reported": "1.01",
+    "device_id": 0,
+    "transport": "Android tablet directly connected through CME C2MIDI Pro",
+    "test_program": {
+      "factory_program": "Solar Lead",
+      "copy_location": "Bank 1 User 001"
+    }
+  },
+  "backup": {
+    "sysex_bytes": 1419,
+    "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "decoded_body_bytes": 1218,
+    "size_model": {
+      "common_bytes": 290,
+      "layer_bytes": 232,
+      "candidate_layers": 4
+    },
+    "codec": {
+      "packing": "MSB-first 7-bit data",
+      "checksum": "sum of encoded MIDI data bytes modulo 128",
+      "scope": "observed OS 1.01 Program frames only"
+    },
+    "device_echo": "reported_byte_identical"
+  },
+  "single_byte_experiments": [
+    {
+      "label": "candidate_keymap_453",
+      "decoded_offset": 453,
+      "offset_convention": "zero-based within decoded Program body",
+      "layer_candidate": 1,
+      "relative_layer_offset": 163,
+      "before_decimal": 174,
+      "after_decimal": 177,
+      "candidate_layer_id_sequence_before": [
+        174,
+        174,
+        177,
+        177
+      ],
+      "candidate_layer_id_sequence_after": [
+        177,
+        174,
+        177,
+        177
+      ],
+      "returned_sysex_sha256": "e0e5e021e428c035a88b80452d1b9d3b2172923d89e2c85a313db030800c1626",
+      "device_echo": "reported_byte_identical",
+      "rollback": "reported_backup_byte_identical",
+      "proposed_semantics": "keymap ID",
+      "semantic_status": "suggested_by_PC2_correlations_not_confirmed_by_audio",
+      "audio_outcome": "no clear audible difference reported"
+    },
+    {
+      "label": "candidate_filter_474",
+      "decoded_offset": 474,
+      "offset_convention": "zero-based within decoded Program body",
+      "layer_candidate": 1,
+      "relative_layer_offset": 184,
+      "before_hex": "f4",
+      "after_hex": "00",
+      "returned_sysex_sha256": "ee43422a839917bbbc5a23136abfb0901e26998fb19ab54f7097e66ad8ec6566",
+      "device_echo": "reported_byte_identical",
+      "rollback": "reported_backup_byte_identical",
+      "proposed_semantics": "Filter Coarse",
+      "semantic_status": "PC2_editor_derived_hypothesis_not_measured",
+      "physical_units_status": "Hz mapping not demonstrated",
+      "audio_outcome": "difference noticed when returning to original; no recordings or objective measurements"
+    }
+  ],
+  "multibyte_experiments": {
+    "changed_bytes_counts": [
+      3,
+      8
+    ],
+    "device_echo": "reported_byte_identical",
+    "rollback": "reported_backup_byte_identical",
+    "inference_limit": "does not establish independent semantics or arbitrary value acceptance"
+  },
+  "corpus_summary": {
+    "date": "2026-11-12",
+    "unique_decoded_offsets": 11,
+    "observed_offset_value_pairs": 13,
+    "raw_sysex_storage": "local to PC1X Next, not published"
+  },
+  "compatibility_limits": [
+    "OS 1.01 observation does not prove the same parsing or semantics on OS 2.02",
+    "Program SysEx and OS update SysEx use different message contexts",
+    "A returned byte does not prove a sound engine uses the value",
+    "No evidence for arbitrary oscillators, unlimited values, or programs from other models"
+  ]
+}
