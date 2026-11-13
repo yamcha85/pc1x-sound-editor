@@ -64,7 +64,6 @@ def records_from_programs(programs: list[dict]) -> list[dict]:
             records.append({
                 "name": program["name"],
                 "layer": i+1,
-                "layer": i+1,
                 "byte_162": segment[162],
                 "byte_163": segment[KEYMAP],
                 "byte_164": segment[164],
