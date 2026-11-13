@@ -28,6 +28,10 @@
 - [x] Creare un diff binario per dump Program PC1X A/B (solo lettura)
 - [x] Verificare nel README ufficiale che il file OS 2.02 contiene anche Preset Objects
 - [x] Correlare 128 Program PC2 in quattro classi; delta campo oggetto 232 byte (ipotesi record layer)
+- [x] Decodificare 138/138 Program PC2 ufficiali nelle forme 7-bit MSB e nibble, validando lunghezza dichiarata e framing
+- [x] Verificare il modello dimensionale `290 + 232×N` su 128 Program GM, registrando 293 layer ipotizzati
+- [x] Confrontare programmi PC2 simili e classificare offset dei parametri candidati, senza attribuirne semantica non provata
+- [x] Cercare firme binarie PC2 in sei rappresentazioni candidate del firmware PC1X (28 × 24 byte, nessuna corrispondenza)
 - [ ] Localizzare le strutture dei Preset Objects nel contenuto PC1X dell'aggiornamento
 - [ ] Procurare dal secondo agente un dump Program reale PC1X e confrontare due stati di un solo parametro
 - [ ] Individuare routine del firmware che scrivono registri MABEL-2/LISA e gestiscono le voci
@@ -36,7 +40,10 @@
 - [ ] Documentare capacità e limiti dell'editing senza modifiche firmware
 - [ ] Valutare in seguito un'eventuale Sound ROM aggiuntiva
 
-[Risultati verificati e vincoli](deep-sound-findings-2026-11-13.md)
+[Nuovo rapporto di protocollo PC2](pc2-object-codec-and-layer-analysis.md) · [Risultati precedenti e vincoli](deep-sound-findings-2026-11-13.md)
+- [ ] Identificare l'algoritmo del byte finale di controllo SysEx per i Program PC2 e verificare un roundtrip byte-identico.
+- [ ] Identificare il punto di inizio del record layer nel modello `290 + 232×N` e nominare campi solo con evidenza sperimentale.
+- [ ] Proseguire l'analisi del contenitore PC1X e del packing/endianness dei suoi blocchi.
 
 ## D. Handoff agente 2
 - [x] Creare lo schema JSON preliminare con stato research_only
