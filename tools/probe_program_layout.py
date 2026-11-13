@@ -8,6 +8,8 @@ from __future__ import annotations
 from collections import defaultdict
 import argparse
 import io
+import math
+import statistics
 import json
 from pathlib import Path
 import urllib.request
@@ -43,11 +45,28 @@ def investigate_header_variants(messages: list[bytes], maximum: int = 90) -> dic
             positions.append({"offset":offset, "per_size_group_hex":
                              [f"{values[0]:02x}" for values in distinct_sets]})
     medians=[c["median"] for c in clusters]
+    field_values=[]
+    overheads=[]
+    for group in members:
+        raw_field=[(m[10]<<7) | m[11] for m in group if len(m)>11]
+        field_values.append(sorted(set(raw_field)))
+        overheads.append([len(m)-math.ceil(((m[10]<<7)|m[11])*8/7)
+                          for m in group if len(m)>11])
     return {
         "size_clusters":clusters,
         "successive_median_differences":[round(medians[i+1]-medians[i],2)
                                          for i in range(len(medians)-1)],
         "candidate_positions":positions,
+        "field_10_11_base128_values":field_values,
+        "field_10_11_differences": [
+            field_values[i+1][0]-field_values[i][0]
+            for i in range(len(field_values)-1)
+            if len(field_values[i])==1 and len(field_values[i+1])==1
+        ],
+        "wire_minus_ceil_field_times_8_over_7": [
+            {"min":min(group), "median":statistics.median(group),"max":max(group)}
+            if group else None for group in overheads
+        ],
         "warning":"Length clusters may reflect layer counts but this has not been proven."
     }
 
