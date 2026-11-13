@@ -4,6 +4,12 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Nuovo rapporto DSP: otto Program/layer GM verificati senza immagini UI
+
+L'altro agente ha fornito 8 finestre PC2 GM di 34 byte per 7 Program distinti. La pipeline indipendente [Actions 43513457497](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43513457497) ha confermato **8/8** finestre, tutti i 7 frame/body SHA-256 e l'hash del ZIP di origine. Non servono più hash o esadecimali per questa serie.
+
+**Manca il dato decisivo:** PC2 Manager 1.1 consente o meno la sostituzione di una funzione DSP? Per ciascuno degli stessi 8 Program/layer aprire l'interfaccia e registrare **etichette di funzione e parametri DSP1/DSP2** con screenshot, senza cambiare i byte né usare PC1X fisico. I due byte **183/199** sono ancora solo una categoria di possibili discriminanti, non algoritmi confermati. [Rapporto integrità otto casi](pc2-dsp-eight-window-handoff-2026-11-13.md).
+
 ## Nuovo handoff ricerca DSP (13/11/2026): etichette funzioni dei Program di fabbrica
 
 La nuova indagine STAT_PC2 sui **293 layer PC2 GM** ha trovato marcatori costanti a offset relativi **182=`50`**, **198=`51`**, **214=`52`**, e byte di classificazione possibili **183 (19 codici distinti)** e **199 (13 codici)**. Non sono ancora identificativi di algoritmo confermati.
