@@ -19,6 +19,8 @@ from profile_pc2_keymap_field import DOCUMENTED_KEYMAPS
 
 COMMON = 290
 STRIDE = 232
+FIELD_STEREO_KEYMAP_B_HIGH = 158
+FIELD_STEREO_KEYMAP_B_LOW = 159
 FIELD_KEYMAP_HIGH = 162
 FIELD_KEYMAP_LOW = 163
 FIELD_FILTER_CANDIDATE = 184
@@ -33,24 +35,42 @@ def inspect_decoded_body(data: bytes) -> dict:
     fields = []
     for i in range(layers):
         start = COMMON + i*STRIDE
+        other_high, other_low = data[start+FIELD_STEREO_KEYMAP_B_HIGH:start+FIELD_STEREO_KEYMAP_B_LOW+1]
         high, low = data[start+FIELD_KEYMAP_HIGH:start+FIELD_KEYMAP_LOW+1]
         keymap_id = (high<<8) | low
+        other_keymap_id = (other_high<<8) | other_low
         candidate = data[start+FIELD_FILTER_CANDIDATE]
         fields.append({
             "layer":i+1, "relative_layer_base":start,
+            "stereo_keymap_selector_b_candidate":{
+                "high_offset":start+FIELD_STEREO_KEYMAP_B_HIGH,
+                "low_offset":start+FIELD_STEREO_KEYMAP_B_LOW,
+                "high":other_high,
+                "low":other_low,
+                "value_unsigned16_be_candidate":other_keymap_id,
+                "name_in_official_pc2_manual_subset_if_keymap":DOCUMENTED_KEYMAPS.get(other_keymap_id),
+                "evidence_tiers":["STAT_PC2","EDITOR_PC2"],
+                "device_echo_on_PC1X":"not yet observed for this field",
+                "stereo_activation":"not established",
+                "stereo_channel_orientation":"not established"
+            },
             "keymap_id_candidate":{
                 "high_offset":start+FIELD_KEYMAP_HIGH,
                 "low_offset":start+FIELD_KEYMAP_LOW,
                 "high":high, "low":low,
                 "value_unsigned16_be":keymap_id,
                 "name_in_official_pc2_manual_subset":DOCUMENTED_KEYMAPS.get(keymap_id),
-                "evidence_status":"PC2 reference confirmed, PC1X semantics require validation"
+                "evidence_status":"PC2 keymap reference, controlled PC2 editor, and PC1X Next OS 1.01 low-byte roundtrip",
+                "evidence_tiers":["STAT_PC2","EDITOR_PC2","DEVICE_PC1X"]
             },
             "filter_coarse_candidate":{
                 "offset":start+FIELD_FILTER_CANDIDATE,
                 "raw_u8":candidate,
                 "if_signed_twos_complement":candidate if candidate<128 else candidate-256,
-                "evidence_status":"byte was retained by PC1X Next on OS 1.01; meaning and units unverified"
+                "evidence_status":"isolated PC2 Filter Coarse editor change maps here; byte retained by PC1X Next OS 1.01, physical units unverified",
+                "editor_pc2_display_change":"C3 -> C4",
+                "descriptor_16_bytes_matches_pc1x_original":"reported by PC1X Next, raw descriptor not supplied",
+                "evidence_tiers":["STAT_PC2","EDITOR_PC2","DEVICE_PC1X"]
             }
         })
     return {
@@ -62,7 +82,9 @@ def inspect_decoded_body(data: bytes) -> dict:
             "No independent proof that PC1X OS 2.02 uses this layout",
             "The candidate keymap field uses an independently observed PC2 16-bit big-endian model",
             "An accepted Program dump may retain fields that are not used by the DSP",
-            "Signed-byte reading of offset 184 is a numerical hypothesis, not a semitone/Hz scale"
+            "Signed-byte reading of offset 184 is a numerical hypothesis, not a semitone/Hz scale",
+            "Stereo-keymap selectors A and B cannot be assigned to left/right; no stereo-enable byte found",
+            "Evidence tiers report PC1X Next experiments, not independently verified raw files in this repository"
         ]
     }
 
