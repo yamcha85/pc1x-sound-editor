@@ -52,6 +52,10 @@ on:
       - tests/test_inspect_pc1x_program_layers.py
       - tests/test_layer_field_atlas_contract.py
       - tests/test_layer_field_atlas_v02.py
+      - tools/profile_pc2_stereo_bit_0x20.py
+      - tests/test_profile_pc2_stereo_bit_0x20.py
+      - schemas/pc1x-layer-field-atlas-v0.3.json
+      - evidence/pc1x-next-filter-stereo-followup-2026-11-13.json
       - tools/profile_pc2_stereo_keymap_pairs.py
       - tests/test_profile_pc2_stereo_keymap_pairs.py
       - schemas/pc1x-layer-field-atlas-v0.2.json
@@ -129,6 +133,8 @@ jobs:
         run: python tools/profile_pc2_dsp_neighbors.py --output reports/pc2-dsp-neighborhood.json
       - name: Independently profile both PC2 keymap selectors with neutral stereo semantics
         run: python tools/profile_pc2_stereo_keymap_pairs.py --output reports/pc2-stereo-selector-pairs.json
+      - name: Profile candidate 0x20 stereo flag across all official PC2 GM layers
+        run: python tools/profile_pc2_stereo_bit_0x20.py --output reports/pc2-stereo-bit-20.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
