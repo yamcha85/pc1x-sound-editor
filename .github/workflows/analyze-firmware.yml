@@ -67,6 +67,10 @@ on:
       - tools/inspect_source2_fields.py
       - tools/profile_pc2_source2_fields.py
       - tests/test_source2_handoff_v09.py
+      - tools/inspect_dsp1_function.py
+      - tests/test_dsp1_ab_v010.py
+      - schemas/pc1x-layer-field-atlas-v0.10.json
+      - evidence/pc2-manager-dsp1-ab-c-2026-11-13.json
       - tools/profile_pc2_dsp_structural_windows.py
       - tests/test_pc2_dsp_structural_windows.py
       - tools/verify_pc2_dsp_eight_handoff.py
