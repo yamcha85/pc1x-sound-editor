@@ -17,6 +17,7 @@ from validate_pc1x_next_os101 import (
 )
 from profile_pc2_keymap_field import DOCUMENTED_KEYMAPS
 from inspect_lfo_fields import inspect_layer_lfos
+from inspect_modulation_fields import inspect_layer_modulation
 from inspect_ampenv_segments import inspect_layer_segments
 
 COMMON = 290
@@ -99,6 +100,7 @@ def inspect_decoded_body(data: bytes) -> dict:
         fields.append({
             "layer":i+1, "relative_layer_base":start,
             "lfo1_lfo2_candidates_v07": inspect_layer_lfos(data, i),
+            "modulation_source1_depth_fun1_candidates_v08": inspect_layer_modulation(data, i),
             "amplitude_envelope_candidates": inspect_amp_envelope_candidate(data, start),
             "ampenv_segment_candidates_v05": inspect_layer_segments(data, i),
             "stereo_bit_0x20_candidate":{
@@ -162,6 +164,8 @@ def inspect_decoded_body(data: bytes) -> dict:
             "No independent Sustain/Release 3 level mapping; relative byte 116 is unassigned",
             "LFO1/LFO2 relative bytes 48-52 and 56-60 use exact observed PC2 editor sample labels; general Rate Hz codec and modulation destinations unknown",
             "No PC1X device readback or audio test for LFO fields; OS 2.02 compatibility unknown",
+            "Modulation Source1 numeric Depth is distinct from Source2 Depth selector; destination is PC2 editor page context, no universal destination ID identified",
+            "Filter Depth tests used LFO1-selected intermediate body and show two differences versus original but one versus that intermediate",
             "Evidence tiers report PC1X Next experiments, not independently verified raw files in this repository"
         ]
     }
