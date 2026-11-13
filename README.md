@@ -15,7 +15,7 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 
 ## Ricerca approfondita del motore sonoro
 
-**Rapporto aggiornato: [risultati su sintesi profonda e Program SysEx del 13/11/2026](docs/deep-sound-findings-2026-11-13.md).**
+**Scoperta confermata:** il README nell'aggiornamento ufficiale v2.02 dichiara che il file contiene **Operating System + Preset Objects**. [Rapporto offline aggiornato](docs/offline-research-2026-11-13.md) · [Handoff agente che acquisisce dump](docs/handoff-device-agent.md).
 
 [**Piano firmware → motore sonoro → parametri profondi**](docs/sound-engine-research.md) · [Esperimenti A/B sui Program SysEx](docs/sysex-a-b-experiments.md) · [Schema di handoff fra agenti](schemas/sound-recipe-schema.json).
 
@@ -49,6 +49,12 @@ Lo script legge lo ZIP senza estrarlo su disco, conta i file MIDI, ricostruisce 
 - [Roadmap](docs/roadmap.md)
 
 **Importante:** il firmware OS aggiornabile NON coincide con i campioni nella Sound ROM. E non dimostra che il PC1X supporti oscillatori liberamente configurabili: è una domanda a cui deve rispondere l'analisi. La decodifica del payload SysEx e del codice macchina 68k richiede ulteriori studi. Non importare firmware, dump o schemi proprietari nei commit senza permesso/licenza.
+
+## Indagine interamente offline
+
+I 128 Program SysEx ufficiali PC2 mostrano quattro classi dimensionali con campo 7-bit (offset 10–11) pari a **522/754/986/1218**, cioè uno scarto costante di **232 byte**, compatibile con un record per layer. È una **ipotesi PC2**, non ancora il formato PC1X. [Evidenze e limiti](docs/offline-research-2026-11-13.md).
+
+Per la riproducibilità: [Program layout probe](tools/probe_program_layout.py), [README inspector](tools/inspect_official_readme.py) e [GitHub Actions](.github/workflows/analyze-firmware.yml).
 
 ## Prima prova pratica utile
 
