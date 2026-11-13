@@ -11,5 +11,5 @@ class TestPC1XIntegrity(unittest.TestCase):
     def test_zero_payload_repacketization(self):
         report=integrity_observations([sample_frame(1),sample_frame(2)])
         self.assertEqual(report["unique_frames"],2)
-        self.assertEqual(report["padding_bit_counts"],{"0":2})
+        self.assertEqual(report["padding_bit_counts"],{0:2})
         self.assertTrue(report["repack_only_differs_in_last_packed_byte"])
