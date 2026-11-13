@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "title": "PC2 GM DSP-like record windows in eight Program/layer examples",
+  "source": {
+    "uploaded_report": "README (6).md / PC1X Next, 2026-11-13",
+    "zip_local": "tmp/PC2-GMRAM-reference.zip",
+    "zip_sha256_reported": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+    "member": "GMRAM.mid",
+    "official_bank_url": "https://kurzweil.com/wp-content/uploads/2019/10/GMRAM.zip",
+    "local_report_states": "preliminary: only raw Program/layer windows and full-frame/full-body hashes, no GUI DSP labels"
+  },
+  "properties": {
+    "decoded_program_body_prefix": 290,
+    "layer_stride": 232,
+    "window_offsets_in_layer": [
+      182,
+      215
+    ],
+    "original_16_byte_record_tags": {
+      "relative182": "50",
+      "relative198": "51",
+      "relative214": "52"
+    },
+    "PC1X_offset_translation_for_unrelated_programs_verified": false
+  },
+  "entries": [
+    {
+      "program": "Grand Piano",
+      "layer": 2,
+      "relative_span_start": 182,
+      "relative_span_end_inclusive": 215,
+      "byte_window_hex": "50 05 02 00 00 7F 00 00 00 00 00 00 03 00 00 00 51 3C FC 00 00 00 00 00 00 00 00 00 03 00 00 00 52 01",
+      "byte183_hex": "05",
+      "byte199_hex": "3C",
+      "frame_sha256": "1874165ff064295d30ac7c30b9de84d3b33166580ef3a43278f166c9071ce685",
+      "decoded_program_body_sha256": "02aa9df1e4a17b2e31ce0941c766acd25d3784d0eb927b4290c67e4f7aa7cd56",
+      "dsp_editor_labels_collected": false,
+      "pc2_manager_dsp_replacement_tested": false
+    },
+    {
+      "program": "Elec Piano 2",
+      "layer": 1,
+      "relative_span_start": 182,
+      "relative_span_end_inclusive": 215,
+      "byte_window_hex": "50 10 21 00 00 00 00 00 00 00 00 00 00 00 00 00 51 0F EE 00 00 61 76 D2 00 00 00 00 03 00 00 00 52 01",
+      "byte183_hex": "10",
+      "byte199_hex": "0F",
+      "frame_sha256": "b80948a67b311f0c996d711e49275f3740b7829005cf8f46f4d2176ab8b9a1b8",
+      "decoded_program_body_sha256": "d28162dac28664bdd5a13702d8c810509b2f2dc5851d8cb605d729049dc55e43",
+      "dsp_editor_labels_collected": false,
+      "pc2_manager_dsp_replacement_tested": false
+    },
+    {
+      "program": "Elec Piano 2",
+      "layer": 2,
+      "relative_span_start": 182,
+      "relative_span_end_inclusive": 215,
+      "byte_window_hex": "50 02 05 00 00 00 00 00 00 00 00 00 03 00 00 00 51 0F EC 00 0A 16 00 00 00 00 00 00 03 00 00 00 52 01",
+      "byte183_hex": "02",
+      "byte199_hex": "0F",
+      "frame_sha256": "b80948a67b311f0c996d711e49275f3740b7829005cf8f46f4d2176ab8b9a1b8",
+      "decoded_program_body_sha256": "d28162dac28664bdd5a13702d8c810509b2f2dc5851d8cb605d729049dc55e43",
+      "dsp_editor_labels_collected": false,
+      "pc2_manager_dsp_replacement_tested": false
+    },
+    {
+      "program": "Glockenspiel",
+      "layer": 1,
+      "relative_span_start": 182,
+      "relative_span_end_inclusive": 215,
+      "byte_window_hex": "50 0F 1F 00 00 35 00 00 00 00 00 00 03 00 00 00 51 22 03 00 00 04 00 00 00 00 00 00 01 00 00 00 52 01",
+      "byte183_hex": "0F",
+      "byte199_hex": "22",
+      "frame_sha256": "64b6a08b5e2839f43f4ebf0201322c548214a889e519265bbaa53d0c037220",
+      "decoded_program_body_sha256": "30381e36a1620f62ccf3f121bfba22d6e44f078b5c457cb58bc6aab74ab2d60a",
+      "dsp_editor_labels_collected": false,
+      "pc2_manager_dsp_replacement_tested": false
+    },
+    {
+      "program": "Gtr Harmonics",
+      "layer": 1,
+      "relative_span_start": 182,
+      "relative_span_end_inclusive": 215,
+      "byte_window_hex": "50 02 D0 00 E6 00 79 70 00 00 00 00 03 00 00 00 51 3C 04 00 00 00 00 00 00 00 00 00 03 00 00 00 52 01",
+      "byte183_hex": "02",
+      "byte199_hex": "3C",
+      "frame_sha256": "0cdd29af238de732c471ff9d4cae50865a852b75fac1c35af8fb412caecda03b",
+      "decoded_program_body_sha256": "14e69d84625dfeb0fc80e0d6f5da56df48f8fa3a8f0ff3c0cf81261a8fc5710d",
+      "dsp_editor_labels_collected": false,
+      "pc2_manager_dsp_replacement_tested": false
+    },
+    {
+      "program": "Fretless Bass",
+      "layer": 2,
+      "relative_span_start": 182,
+      "relative_span_end_inclusive": 215,
+      "byte_window_hex": "50 13 03 00 00 24 79 FB 00 3A 00 0D 02 00 00 00 51 0F D0 00 E6 40 79 38 01 00 DE 74 03 00 00 00 52 01",
+      "byte183_hex": "13",
+      "byte199_hex": "0F",
+      "frame_sha256": "258c6bbdb57fca7e6420a4a7fed448f3303d417c04ce02661815961a65eefdd5",
+      "decoded_program_body_sha256": "9e0ff7fb4813b0a4c598d4a5f5674e297bcd78a2b0114ad7e0d71dfb74d4010b",
+      "dsp_editor_labels_collected": false,
+      "pc2_manager_dsp_replacement_tested": false
+    },
+    {
+      "program": "Flute",
+      "layer": 2,
+      "relative_span_start": 182,
+      "relative_span_end_inclusive": 215,
+      "byte_window_hex": "50 3D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 51 3C 00 00 00 00 00 00 00 00 00 00 03 00 00 00 52 01",
+      "byte183_hex": "3D",
+      "byte199_hex": "3C",
+      "frame_sha256": "1ebf9eb179d9fb07e6d7b8f8f7597fecb760f3353d7a57940e72511ac0a2ed76",
+      "decoded_program_body_sha256": "7c057cfb12bdef221b8c1d52b0123d50c4220eaee966f26cc9b04803d91f18ff",
+      "dsp_editor_labels_collected": false,
+      "pc2_manager_dsp_replacement_tested": false
+    },
+    {
+      "program": "Bottle Blow",
+      "layer": 2,
+      "relative_span_start": 182,
+      "relative_span_end_inclusive": 215,
+      "byte_window_hex": "50 03 3A 00 00 00 00 00 00 00 00 00 01 00 00 00 51 3C 41 00 00 00 00 00 00 00 00 00 01 00 00 00 52 01",
+      "byte183_hex": "03",
+      "byte199_hex": "3C",
+      "frame_sha256": "5bdba06bcac0d6092ab2ef5c146f091ab0fb8825807938c00eff66d9e872fc98",
+      "decoded_program_body_sha256": "b99f477c752a5976e5977e52bda58f653abae7783c705f54244ef782013d43bf",
+      "dsp_editor_labels_collected": false,
+      "pc2_manager_dsp_replacement_tested": false
+    }
+  ],
+  "next_required_observation": "Match Program+layer to actual DSP1/DSP2 function labels and page parameter names inside PC2 Manager; first verify whether replacing DSP functions is exposed by PC2 Manager",
+  "evidence_tiers": {
+    "STAT_PC2": "structural code pattern from official corpus; independent integrity re-check pending",
+    "EDITOR_PC2": "NO screenshots, no function label collection, no feasibility check of replacement in this report",
+    "DEVICE_PC1X": "No hardware tests in this report"
+  },
+  "limitations": [
+    "Frame/body SHA-256 values are collaborator-reported and have not yet been independently recomputed",
+    "Elec Piano 2 layers 1 and 2 share one Program frame hash/body hash by design; they are two layer windows of the same Program object",
+    "Raw code 183 and 199 NOT confirmed as DSP algorithm identifiers",
+    "No byte writing or PC1X sound effect validation"
+  ]
+}
