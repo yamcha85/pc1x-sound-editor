@@ -4,6 +4,16 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Aggiornamento Ampenv: 13 campi e 39 prove nell'editor PC2
+
+PC1X Next ha consegnato un rapporto **PC2 Manager / Solar Lead / Natural OFF** con 13 campi Ampenv isolati, tre cambi di un byte ciascuno, 39 screenshot e nove reset validati localmente. I campi relativi **104–115 e 117** si allineano ai candidati PC1X OS 1.01 **394–405 e 407**. Il byte relativo **116** (PC1X **406**) è ancora ignoto: non chiamarlo *Release 3 level*. Nessun Sustain esplicito, Loop non analizzato.
+
+I byte-level percentuali campionati coincidono numericamente con il display; i byte-tempo positivi campionati seguono `0.02*(byte-3)` secondi, ma il codice `00` è visualizzato `0.000 s` e `01–03` non sono stati verificati. Non dedurre tempi generali né comportamento audio PC1X. `Env Control Adjust` mantiene significato separato e aveva Natural ON.
+
+Nessuna nuova scrittura è stata fatta sul PC1X: **EDITOR_PC2 + allineamento del backup PC1X**, non prova DEVICE_PC1X degli inviluppi. I dump proprietari e i 39 corpi editor restano locali.
+
+[Rapporto tecnico](pc1x-ampenv-segments-2026-11-13.md) · [Atlante v0.5](../schemas/pc1x-layer-field-atlas-v0.5.json) · [Evidenza JSON](../evidence/pc1x-next-ampenv-full-segments-2026-11-13.json).
+
 ## Nuovo handoff: inviluppo ampiezza (nessun test PC1X necessario per registrare i dati)
 
 PC1X Next ha fornito un resoconto di **12 esperimenti di modifica isolata in PC2 Manager** sui campi `Ampenv` (durate di Attack 1 e Release 1) e `Env Control` (moltiplicatori Attack/Release Adjust). Natural ON/OFF è un campo distinto. I dati suggeriscono i cinque **offset candidati del primo layer PC1X OS 1.01**: **362, 363, 372, 395, 403** (relativi 72, 73, 82, 105, 113).
