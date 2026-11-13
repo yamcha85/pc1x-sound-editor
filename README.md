@@ -13,6 +13,16 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## DSP1: salvataggio normalizzato confermato, codici 02/03 isolati (13/11/2026)
+
+**Nuovo risultato EDITOR_PC2:** PC1X Next ha ottenuto nel Manager 1.1 su Solar Lead layer1 un riferimento **A0=A1** identico dopo salvataggio e riapertura. Cambiare l'algoritmo DSP1 **2POLE LOWPASS → BANDPASS FILT** e salvare B produce **una sola differenza**: relativo layer **183**, PC2 body 377, `02→03`; dopo riapertura B continua a mostrare BANDPASS. L'offset candidato nel PC1X OS dichiarato 1.01 è **473 per il primo layer** (altri 705/937/1169), non provato con DEVICE_PC1X. È una mappa di **due valori** nell'editor PC2, non un elenco completo di algoritmi.
+
+**Rollback incompleto:** riaprendo C DSP1 torna a `02` e l'editor mostra anche Clipping Medium, ma rispetto ad A1 resta una differenza **relativo 227 `05→01`**. Il significato del byte 227 è **sconosciuto**: non attribuirlo automaticamente a Clipping. A1 e B sono file normalizzati da 82752 byte; l'originario Internal.pc2 era di 160492 byte e il primo Save As aveva riscritto il contenitore. Il nuovo A1 body SHA `4a72cf...` è distinto dal vecchio `manual-off.body` `397633...`, quindi non sono baseline intercambiabili. I file raw A/B/C non sono stati consegnati al nostro repository: i delta sono attestazioni dell'altro agente, mentre i test locali convalidano i metadati.
+
+**Prossima verifica consigliata:** isolare **Clipping Medium→None** partendo da A1 stabilizzato, salvare/riaprire e confrontare il byte 227; in seguito provare una **terza funzione DSP** con salvataggio persistente, senza inventare codici. Non serve coinvolgere PC1X fisico.
+
+[Rapporto DSP1 A/B/C](docs/pc2-manager-dsp1-ab-c-2026-11-13.md) · [Atlante v0.10](schemas/pc1x-layer-field-atlas-v0.10.json) · [Evidenza JSON A/B/C](evidence/pc2-manager-dsp1-ab-c-2026-11-13.json) · [Inspector read-only](tools/inspect_dsp1_function.py).
+
 ## DSP PC2 Manager: menu di scelta confermato, salvataggio ancora da validare (13/11/2026)
 
 PC1X Next ha documentato che la pagina **Solar Lead / Internal.pc2** in **PC2 Manager 1.1** consente di scegliere **BANDPASS FILT** al posto di **2POLE LOWPASS**. È una capacità **GUI** dell'editor, diversa dall'editor del pannello PC2, ma **il tentativo A/B non ha prodotto una variante persistente e un rollback verificabili**: file iniziali identici, successiva normalizzazione e stato **Clipping None** al ritorno invece di **Medium**.
