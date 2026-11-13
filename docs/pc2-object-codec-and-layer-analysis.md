@@ -1,5 +1,7 @@
 # Reverse engineering offline: struttura dei Program PC2 e implicazioni per PC1X
 
+**Aggiornamento 13/11/2026:** PC1X Next ha riferito un Program PC1X reale (OS dichiarato 1.01) con 1.218 byte decodificati e modifiche ai byte **453** e **474**, allineate con i campi relativi PC2 **163** e **184**. Sono disponibili soltanto hash e metadati; il corpus raw non è stato verificato qui e l'OS 2.02 non è stato testato. Vedi [osservazioni PC1X Next](pc1x-next-os101-direct-observations.md).
+
 **13 novembre 2026 — ricerca senza tastiera, sola lettura.**
 
 ## Risultato principale: decoder validato su 138 Program ufficiali PC2
