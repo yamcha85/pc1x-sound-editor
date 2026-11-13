@@ -74,6 +74,14 @@ L'analisi non stabilisce che il primo byte sia davvero un ID keymap, il secondo 
 
 [Script di correlazione](../tools/correlate_pc1x_next_pc2_fields.py) · [Workflow GitHub Actions completato](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43408165397) · artefatto JSON pc1x-next-pc2-field-correlation.json.
 
+## Identificazione della keymap a due byte — nuova evidenza PC2
+
+Il corpus GM PC2 contiene un campo nei byte relativi **162–163**, che interpretato come intero big-endian a 16 bit riproduce ID ufficiali: **174 Sawtooth Wave**, **177 Saw Wave Dullest**, **274 Marimba**, **280 Layer Vibes**, **999 Silence** (nel Program *Seashore*). Il byte alto vale 0 in 186 layer, 1 in 106 e 3 in uno. Il byte relativo 164 è 0 in tutti i 293 layer.
+
+Quindi, nel layout candidato PC1X Next, l'ID keymap sarebbe in **452–453**, non solo in 453. La prova OS 1.01 ha cambiato il byte basso 453; non abbiamo verificato indipendentemente il byte alto del dump reale.
+
+[Analisi dettagliata, cautela sui limiti](pc1x-layer-field-atlas.md).
+
 ## Verifica locale senza accesso alla tastiera
 
 Usare lo strumento [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py) sulle copie dei tre dump quando saranno disponibili nello stesso ambiente del repository. Il validatore misura SHA-256, checksum, dimensioni, variazioni puntuali e possibili valori omologhi per quattro layer. Non trasmette MIDI, non emette dati di Program e non aggiorna il firmware.
