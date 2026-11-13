@@ -13,6 +13,16 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Nuova mappa LFO1/LFO2 (13/11/2026)
+
+Nel **PC2 Manager 1.1**, Solar Lead layer 1, Natural OFF, PC1X Next ha isolato **30 varianti** di **10 controlli LFO** (Rate Control, Min/Max Rate, Phase, Shape per ciascuno dei due LFO), con **10 reset accettati**. Un reset iniziale non byte-identico di LFO2 Phase è stato escluso prima della validazione finale. I campi sono **relativi 48–52** per LFO1 e **56–60** per LFO2; nel Program PC1X OS indicato **1.01** gli offset candidati del primo layer sono **338–342** e **346–350**.
+
+Le frequenze PC2 osservate hanno **due codifiche locali distinte**: `(byte-26)/10` nella zona 2–6,9 Hz e `byte/100` nella zona 0–0,11 Hz; la curva completa è **sconosciuta**. Phase campionata: `00/01/02/03 → 0/90/180/270°`. Depth, Sync e destinazioni di modulazione non sono state identificate nel riquadro esaminato.
+
+La verifica indipendente su **293 layer PC2 ufficiali** conferma che i dieci byte presentano distribuzioni distinte; per LFO2 Rate Control e Max Rate entrambi `00` compaiono in **245 layer**. Questa correlazione **non prova** comportamento audio né possibilità di scrittura PC1X, che **non è stata testata** per gli LFO.
+
+[Rapporto LFO](docs/pc1x-lfo1-lfo2-handoff-2026-11-13.md) · [Atlante v0.7](schemas/pc1x-layer-field-atlas-v0.7.json) · [Evidenza con tutti i campioni](evidence/pc1x-next-lfo1-lfo2-2026-11-13.json) · [Lettore offline](tools/inspect_lfo_fields.py).
+
 ## Nuovo traguardo: Ampenv Loop e Loop Count (13/11/2026)
 
 PC1X Next ha isolato due controlli dell'editor PC2 Manager (**Loop** e **Loop Count**) che occupano **un unico byte**, relativo al layer **103**: nel Program Solar Lead PC1X OS 1.01 il candidato è **393** (quindi **625, 857, 1089** negli altri layer). Loop corrisponde ai codici editor `00,01,02,03,05,06,07` con maschera **`0x07`**; il contatore Inf/1x/2x/3x contribuisce `00,08,10,18`; la prova combinata **Seg3F + 2x = `13`** conferma l'uso dei due gruppi di bit nello stesso byte. Il codice `04` e i contatori superiori sono ancora ignoti.
