@@ -2830,7 +2830,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 18 distinct raw values, raw 00 in 159; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2842,7 +2842,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 18,
+        "zeros": 159,
+        "min": 0,
+        "max": 125
+      }
     },
     {
       "id": "filter_source1_depth_candidate",
@@ -2898,7 +2904,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 64 distinct raw values, raw 00 in 164; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2910,7 +2916,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 64,
+        "zeros": 164,
+        "min": 0,
+        "max": 251
+      }
     },
     {
       "id": "pitch_source1_candidate",
@@ -2966,7 +2978,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 12 distinct raw values, raw 00 in 182; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2978,7 +2990,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 12,
+        "zeros": 182,
+        "min": 0,
+        "max": 126
+      }
     },
     {
       "id": "pitch_source1_depth_candidate",
@@ -3034,7 +3052,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 49 distinct raw values, raw 00 in 185; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3046,7 +3064,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 49,
+        "zeros": 185,
+        "min": 0,
+        "max": 253
+      }
     },
     {
       "id": "amp_source1_candidate",
@@ -3102,7 +3126,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 16 distinct raw values, raw 00 in 194; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3114,7 +3138,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 16,
+        "zeros": 194,
+        "min": 0,
+        "max": 126
+      }
     },
     {
       "id": "amp_source1_depth_candidate",
@@ -3170,7 +3200,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 39 distinct raw values, raw 00 in 192; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3182,7 +3212,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 39,
+        "zeros": 192,
+        "min": 0,
+        "max": 255
+      }
     },
     {
       "id": "fun1_function_candidate",
@@ -3238,7 +3274,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 15 distinct raw values, raw 00 in 107; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3250,7 +3286,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 15,
+        "zeros": 107,
+        "min": 0,
+        "max": 70
+      }
     },
     {
       "id": "fun1_input_a_candidate",
@@ -3306,7 +3348,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 31 distinct raw values, raw 00 in 148; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3318,7 +3360,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 31,
+        "zeros": 148,
+        "min": 0,
+        "max": 247
+      }
     },
     {
       "id": "fun1_input_b_candidate",
@@ -3374,7 +3422,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM corpus profile pending; source name and controller meaning from controlled editor only"
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 31 distinct raw values, raw 00 in 146; sampled editor source names remain independent evidence, not verified sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3386,7 +3434,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 31,
+        "zeros": 146,
+        "min": 0,
+        "max": 237
+      }
     }
   ],
   "mandatory_interpretation_rules": [
@@ -3425,7 +3479,9 @@
     "The editor's destination arises from its Frequency (2POLE LOWPASS) page; no standalone universal destination ID was isolated",
     "One controlled modulation route is an EDITOR_PC2 structure discovery, not a DEVICE_PC1X audible routing test",
     "Keep all Source1 and FUN mappings as sampled enumerations; not a complete controller table",
-    "Do not extrapolate filter cents, Amp signed dB or Pitch cents ranges past observed PC2 Manager samples"
+    "Do not extrapolate filter cents, Amp signed dB or Pitch cents ranges past observed PC2 Manager samples",
+    "In official PC2 GM only three layers have filter Source1=LFO1 (raw72), with raw depths E9 and 30 that are NOT part of PC2 Manager sampled Depth/cents mapping",
+    "The independent official PC2 GM corpus demonstrates unused source-value combinations but does not establish universal source enums or DSP effects"
   ],
   "evidence_scales": {
     "statistical_correlation": {
@@ -3853,6 +3909,90 @@
     "control_source_codes_are_universal": false,
     "general_depth_codecs_verified": false,
     "pc1x_os101_hardware_write_readback_or_audio_tested": false,
-    "os202_compatibility_proven": false
+    "os202_compatibility_proven": false,
+    "independent_official_pc2_gm_statistics": {
+      "source": "Official Kurzweil PC2 GMRAM.zip decoded in GitHub Actions, 128 Programs / 293 layer records",
+      "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43449074795",
+      "source1_filter_lfo1_code_hex": "72",
+      "source1_filter_lfo1_layer_count": 3,
+      "source1_filter_lfo1_depth_raw_histogram": [
+        {
+          "hex": "E9",
+          "count": 2
+        },
+        {
+          "hex": "30",
+          "count": 1
+        }
+      ],
+      "filter_source1_baseline_env2_code_hex": "79",
+      "filter_source1_env2_layer_count": 65,
+      "filter_source1_off_zero_layer_count": 159,
+      "pitch_source1_zero_depth1_zero": 182,
+      "pitch_source1_nonzero_depth1_zero": 3,
+      "pitch_source1_zero_depth1_nonzero": 0,
+      "amp_source1_zero_depth1_zero": 189,
+      "per_field": {
+        "fun1_function": {
+          "distinct": 15,
+          "zeros": 107,
+          "min": 0,
+          "max": 70
+        },
+        "fun1_input_a": {
+          "distinct": 31,
+          "zeros": 148,
+          "min": 0,
+          "max": 247
+        },
+        "fun1_input_b": {
+          "distinct": 31,
+          "zeros": 146,
+          "min": 0,
+          "max": 237
+        },
+        "pitch_source1": {
+          "distinct": 12,
+          "zeros": 182,
+          "min": 0,
+          "max": 126
+        },
+        "pitch_source1_depth": {
+          "distinct": 49,
+          "zeros": 185,
+          "min": 0,
+          "max": 253
+        },
+        "filter_source1": {
+          "distinct": 18,
+          "zeros": 159,
+          "min": 0,
+          "max": 125
+        },
+        "filter_source1_depth": {
+          "distinct": 64,
+          "zeros": 164,
+          "min": 0,
+          "max": 251
+        },
+        "amp_source1": {
+          "distinct": 16,
+          "zeros": 194,
+          "min": 0,
+          "max": 126
+        },
+        "amp_source1_depth": {
+          "distinct": 39,
+          "zeros": 192,
+          "min": 0,
+          "max": 255
+        }
+      },
+      "interpretation_limits": [
+        "Only three official PC2 GM layer records use raw Filter Source1=0x72, and their depth codes E9/30 are outside the four editor Filter Depth samples: NO decoded cents value claimed",
+        "FUN Function raw values include codes not isolated in PC2 Manager (including 0x40); no complete enumeration",
+        "Stats do not demonstrate modulation intensity, audible changes, or PC1X OS 1.01 device compatibility"
+      ]
+    }
   }
 }
