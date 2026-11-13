@@ -1,6 +1,28 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.4.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 13 novembre 2026 — atlante v0.5.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Ultima mappatura: 13 segmenti Ampenv isolati in PC2 Manager
+
+L'altro agente ha fornito la mappa **EDITOR_PC2** di 13 parametri del layer 1 di Solar Lead, tutti studiati con **Natural OFF**, con tre variazioni isolate ciascuno. Sono stati riferiti come validati localmente **39 corpi PC2, 39 screenshot e 9 reset**, mentre il repository di ricerca ha soltanto il rapporto testuale. Non si tratta di nuovi test hardware PC1X.
+
+| Gruppo | Controlli editor PC2 | Offset relativi al layer | Candidati PC1X OS 1.01 layer 1 |
+|---|---|---|---|
+| Attack 1/2/3 | 3 livelli e 3 durate | 104–109 | **394–399** |
+| Decay 3 | livello, durata | 110–111 | **400–401** |
+| Release 1/2 | 2 livelli e 2 durate | 112–115 | **402–405** |
+| Non assegnato | nessun Release 3 level separato | **116** | **406** (non attribuito) |
+| Release 3 | sola durata | 117 | **407** |
+
+Tutti gli offset sono **zero-based** nel corpo decodificato. La posizione assoluta di un campo omologo negli altri layer è candidata da `290+layer_index*232+offset_relativo`, con `layer_index=0..3`. La traslazione +96 dal corpo estratto PC2 Manager è **specifica del confronto Solar Lead documentato**, non universale.
+
+I **livelli** campionati coincidono numericamente con la percentuale del display. Le **durate positive** campionate seguono `0.02*(byte-3)` secondi; i codici `00` presenti in più durate mostrano `0.000 s` e richiedono una gestione speciale non spiegata, mentre `01–03` non sono stati provati. Il lettore v0.5 mostra soltanto i valori **esatti** osservati, senza interpolare.
+
+L'editor PC2 non mostra un **Sustain** esplicito né un **Release 3 level** separato. Il campo relativo **116** non è stato attribuito. **Loop** e relativo contatore restano aperti. `Env Control / Attack/Release Adjust` non è una durata di segmento: resta documentato separatamente dalla sequenza Ampenv.
+
+**Evidenza PC1X:** baseline Solar Lead allineata al PC2 Manager per 902 byte, con due differenze nella seconda keymap; nessuno dei 13 nuovi campi è stato variato e riesportato dalla PC1X. Compatibilità OS 2.02 sconosciuta.
+
+[Rapporto dei 13 controlli](pc1x-ampenv-segments-2026-11-13.md) · [Evidenza JSON](../evidence/pc1x-next-ampenv-full-segments-2026-11-13.json) · [Atlante v0.5](../schemas/pc1x-layer-field-atlas-v0.5.json).
 
 ## Nuova mappa dell'inviluppo d'ampiezza: Ampenv + Env Control
 
