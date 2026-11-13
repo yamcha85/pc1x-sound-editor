@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "title": "PC2 Manager Solar Lead DSP1 function A/B/C, 2POLE LOWPASS vs BANDPASS FILT",
+  "source": "User-uploaded PC1X Next README (8).md, 2026-11-13",
+  "provenance": {
+    "editor": "PC2 Manager 1.1",
+    "program": "Solar Lead",
+    "layer": 1,
+    "mode": "Single Layer Edit",
+    "library": "disposable copy of Internal.pc2",
+    "environment": "Wine isolated, network disabled, simulated MIDI",
+    "pc1x_connected": false,
+    "firmware_modified": false,
+    "binary_files_and_screenshots_available_in_this_repository": false,
+    "local_manifest_and_images_referenced": [
+      "manifest.json",
+      "A0-reopen.png",
+      "A1-reopen.png",
+      "B-reopen.png",
+      "C-reopen.png"
+    ],
+    "independent_verification_scope": "arithmetic of offsets, lengths and reported SHA syntax, NOT SHA recomputation from source binary files"
+  },
+  "original_container": {
+    "length_bytes": 160492,
+    "sha256": "a178451ae1684430e7f4baf8a574e9e3748487a9e38af23ce62287acd6ca439c",
+    "first_save_rewrites_container": true,
+    "unnormalized_container_not_suitable_for_direct_delta_comparison": true
+  },
+  "normalized": {
+    "file_length_bytes": 82752,
+    "solar_lead_extracted_body_length": 1096,
+    "solar_lead_body_start_in_file": 50374,
+    "first_layer_start_in_body": 194,
+    "first_layer_start_in_file": 50568,
+    "a1_body_sha256_reported": "4a72cf7805b310af8e596bc4a1d2b73eb54b0a96d83f155f39c6d17f2e701efa",
+    "previous_manual_off_body_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+    "a1_equals_previous_manual_off_body_not_established": true,
+    "files": [
+      {
+        "id": "A0",
+        "local_name": "A0.pc2",
+        "length_bytes": 82752,
+        "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+        "ui_after_reopen": {
+          "dsp1": "2POLE LOWPASS",
+          "clipping": "Medium"
+        }
+      },
+      {
+        "id": "A1",
+        "local_name": "A1.pc2",
+        "length_bytes": 82752,
+        "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+        "ui_after_reopen": {
+          "dsp1": "2POLE LOWPASS",
+          "clipping": "Medium"
+        }
+      },
+      {
+        "id": "B",
+        "local_name": "B.pc2",
+        "length_bytes": 82752,
+        "sha256": "302338af799d22d2b14bfa8055d39e5bcf932b97a9345a026bac89231fcadc4a",
+        "ui_after_reopen": {
+          "dsp1": "BANDPASS FILT",
+          "clipping": "not reported"
+        }
+      },
+      {
+        "id": "C",
+        "local_name": "C.pc2",
+        "length_bytes": 82752,
+        "sha256": "ad0d036d43764eb93136832f3080a17c894e0985390b18f4b74cd178a0ba015f",
+        "ui_after_reopen": {
+          "dsp1": "2POLE LOWPASS",
+          "clipping": "Medium"
+        }
+      }
+    ]
+  },
+  "differences": [
+    {
+      "from": "A0",
+      "to": "A1",
+      "changed": []
+    },
+    {
+      "from": "A1",
+      "to": "B",
+      "changed": [
+        {
+          "full_file_offset": 50751,
+          "pc2_body_offset": 377,
+          "relative_layer_offset": 183,
+          "before_hex": "02",
+          "after_hex": "03"
+        }
+      ]
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "changed": [
+        {
+          "full_file_offset": 50751,
+          "pc2_body_offset": 377,
+          "relative_layer_offset": 183,
+          "before_hex": "03",
+          "after_hex": "02"
+        },
+        {
+          "full_file_offset": 50795,
+          "pc2_body_offset": 421,
+          "relative_layer_offset": 227,
+          "before_hex": "05",
+          "after_hex": "01"
+        }
+      ]
+    },
+    {
+      "from": "A1",
+      "to": "C",
+      "changed": [
+        {
+          "full_file_offset": 50795,
+          "pc2_body_offset": 421,
+          "relative_layer_offset": 227,
+          "before_hex": "05",
+          "after_hex": "01"
+        }
+      ]
+    }
+  ],
+  "dsp1_selector": {
+    "relative_offset": 183,
+    "pc2_body_offset": 377,
+    "file_offset": 50751,
+    "width_bytes_observed": 1,
+    "sample_labels": [
+      {
+        "hex": "02",
+        "pc2_manager_display": "2POLE LOWPASS"
+      },
+      {
+        "hex": "03",
+        "pc2_manager_display": "BANDPASS FILT"
+      }
+    ],
+    "pc1x_os101_candidate_layer1_offset": 473,
+    "pc1x_os101_candidate_offsets_four_layers": [
+      473,
+      705,
+      937,
+      1169
+    ],
+    "editor_scope": "PC2 Manager Solar Lead layer1, normalized copy of Internal.pc2",
+    "pc1x_device_tested": false,
+    "other_algorithm_codes_verified": false
+  },
+  "unresolved_byte": {
+    "relative_offset": 227,
+    "pc2_body_offset": 421,
+    "file_offset": 50795,
+    "a1_hex": "05",
+    "c_hex": "01",
+    "semantic": "UNKNOWN",
+    "no_proof_that_byte_is_clipping": true,
+    "pc1x_structural_first_layer_offset_candidate": 517,
+    "pc1x_structural_four_layer_offsets": [
+      517,
+      749,
+      981,
+      1213
+    ],
+    "fourth_layer_not_directly_aligned_past_206_bytes": true,
+    "possible_dependency_only_not_proven": true
+  },
+  "validation": {
+    "a0_equals_a1_by_report": true,
+    "a1_to_b_exact_one_byte_by_report": true,
+    "b_dsp_selection_persists_after_reopen_by_report": true,
+    "c_dsp1_back_to_original_by_report": true,
+    "clipping_medium_restored_visually": true,
+    "c_equals_a1_binary": false,
+    "all_file_sha256_recomputed_here": false,
+    "detailed_local_manifest_available_here": false,
+    "pc1x_os202_dsp_compatibility_tested": false
+  },
+  "next_required_tests": [
+    "Isolate Clipping Medium versus None from stable normalized A1 without changing DSP1; record bytes and test exact GUI restore",
+    "Record all UI automatic dependent fields when switching A1 (2POLE) to B (BANDPASS), before changing or restoring any other controls",
+    "Reopen saved B and C and compare raw byte227; do not assign clipping semantics until isolated",
+    "If reproducible, sample a third DSP1 function via GUI A/B and verify Save As and reopen, without changing binary directly",
+    "No PC1X real device testing or firmware modification for this experiment"
+  ]
+}
