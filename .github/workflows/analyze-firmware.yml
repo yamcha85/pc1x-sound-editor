@@ -9,6 +9,8 @@ on:
       - tests/test_analyze_firmware.py
       - tools/triage_firmware.py
       - tests/test_triage_firmware.py
+      - tools/probe_sound_engine.py
+      - tests/test_probe_sound_engine.py
       - .github/workflows/analyze-firmware.yml
 
 permissions:
@@ -29,6 +31,8 @@ jobs:
         run: python tools/analyze_firmware.py --download --output reports/official-firmware.json
       - name: Inspect decoded 7-bit payload hypotheses
         run: python tools/triage_firmware.py firmware/PC1X_COMB202.zip --limit 3 --output reports/triage-firmware.json > /dev/null
+      - name: Probe alternative transport decodings (static only)
+        run: python tools/probe_sound_engine.py firmware/PC1X_COMB202.zip --limit 3 --output reports/codec-probe.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
