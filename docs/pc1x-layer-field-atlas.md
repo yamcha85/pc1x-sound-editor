@@ -1,6 +1,26 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.3.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 13 novembre 2026 — atlante v0.4.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Nuova mappa dell'inviluppo d'ampiezza: Ampenv + Env Control
+
+PC1X Next ha isolato in PC2 Manager **12 varianti di parametri** (più la commutazione Natural ON/OFF), in Solar Lead layer 1. Le prove di **Attack 1/Release 1** si riferiscono a un nuovo baseline con Natural OFF; quelle di **Attack/Release Adjust** si riferiscono al baseline originale Natural ON. Sono tipi di controllo diversi: **durata del segmento** contro **moltiplicatore di velocità**.
+
+| Campo | PC2 Manager estratto, offset | Relativo layer | PC1X layer 1 candidato | Altri layer PC1X candidati |
+|---|---:|---:|---:|---|
+| Ampenv Natural | 266 | 72 | **362** | 594, 826, 1058 |
+| Attack Adjust | 267 | 73 | **363** | 595, 827, 1059 |
+| Release Adjust | 276 | 82 | **372** | 604, 836, 1068 |
+| Attack 1 | 299 | 105 | **395** | 627, 859, 1091 |
+| Release 1 | 307 | 113 | **403** | 635, 867, 1099 |
+
+**Attack 1:** byte 19/1A/1E/2A → 0,44/0,46/0,54/0,78 secondi. **Release 1:** 20/21/25/31 → 0,58/0,60/0,68/0,92 secondi. I punti osservati nell'editor PC2 sono coerenti con `secondi = 0,02 × (byte − 3)`, **solo nell'intervallo campionato**. I moltiplicatori invece non seguono una progressione lineare (Attack Adjust E6→0,090×; E7→0,100×; F1→0,250×; FD→0,730×; Release Adjust 0E→3,600×; 0D→3,300×; 08→2,000×; 01→1,100×).
+
+**Confronto di layout riferito dal collaboratore:** PC2 Manager estratto 1.096 byte, base layer 194, vs PC1X backup decodificato 1.218 byte, base layer 290. Sono stati confrontati 232+232+232+206 = **902 byte**, con **soli due byte di differenza al relativo 158–159 del layer 1**: dunque il confronto riferito implica 900 byte coincidenti. L'allineamento **+96 non va generalizzato** ad altri tipi di file o Program.
+
+**Stato evidenza:** EDITOR_PC2 + confronto di byte con backup PC1X (dati originali non disponibili qui). **Nessun invio, eco o misura audio PC1X sui cinque campi**. Non dichiarare un inviluppo ADSR completo né convertire arbitrariamente i byte in secondi fuori dalle otto osservazioni.
+
+[Dettaglio e hash di riferimento](pc1x-amplitude-envelope-handoff-2026-11-13.md) · [Registro JSON](../evidence/pc1x-next-amp-envelope-2026-11-13.json) · [Schema v0.4](../schemas/pc1x-layer-field-atlas-v0.4.json).
 
 ## Nuovo handoff PC1X Next: mappatura C2–C5 e bit Stereo 0x20
 
