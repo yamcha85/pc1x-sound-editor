@@ -1,6 +1,18 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.9.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 13 novembre 2026 — atlante v0.10.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## DSP1 Function: un byte confermato nell'editor PC2 (v0.10)
+
+**EDITOR_PC2 (Solar Lead, PC2 Manager 1.1):** riferimento normalizzato **A0=A1** di 82752 byte; cambio DSP1 da **2POLE LOWPASS** a **BANDPASS FILT**, salvataggio e riapertura B. **A1→B differisce in un solo byte**: offset relativo layer **183**, corpo estratto PC2 **377**, file normalizzato **50751**, valore **`02→03`**. La corrispondenza campionata è **`02=2POLE LOWPASS`**, **`03=BANDPASS FILT`** nel contesto studiato. Primo layer PC1X OS dichiarato 1.01 candidato **473**, layer successivi 705, 937, 1169 per stride232. Non sono offset DSP testati sul PC1X reale.
+
+**C non è un rollback binario valido:** l'editor mostra di nuovo 2POLE LOWPASS e Clipping Medium, ma `A1→C` presenta ancora il byte relativo **227 `05→01`** (corpo PC2 421, file 50795); semantica **sconosciuta**, non denominare Clipping. Amp e altri campi non hanno qui significato provato. Nel quarto layer il relativo 227 cade fuori dai 206 byte del precedente confronto diretto.
+
+**STAT_PC2:** il banco ufficiale ha **19 codici diversi** al relativo 183, ma solo due hanno una corrispondenza editor osservata. Il relativo **199** resta un possibile campo di un secondo blocco, senza corrispondenza GUI provata. Program `A1` corpo SHA `4a72cf...` non va equiparato al precedente `manual-off.body` SHA `397633...` senza confronto binario.
+
+**DEVICE_PC1X:** nessuna prova di DSP1 né compatibilità OS 2.02. I file `.pc2` e gli screenshot restano sul computer di PC1X Next: i valori nel registro sono attestazioni locali, non digest ricalcolati da questo repository. Questa scoperta aggiunge **una voce**, portando l'atlante a **53 campi**.
+
+[Rapporto A/B/C DSP1](pc2-manager-dsp1-ab-c-2026-11-13.md) · [Schema v0.10](../schemas/pc1x-layer-field-atlas-v0.10.json) · [Lettore offline](../tools/inspect_dsp1_function.py).
 
 ## Source 2: quartetti Depth selector, Min, Max e Source 2 (v0.9)
 
