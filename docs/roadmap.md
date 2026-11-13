@@ -27,6 +27,17 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Nuovo handoff Ampenv Loop/Count (13/11/2026)
+
+- [x] Identificare in PC2 Manager un byte condiviso per **Loop selector e Loop Counter**, relativo **103**, candidato PC1X primo layer **393**
+- [x] Registrare selettore `Off=00, Seg1F/2F/3F=01/02/03, Seg1B/2B/3B=05/06/07` (mask `07`) e contatore `Inf=00, 1x=08, 2x=10, 3x=18`; `04` e codici superiori restano non interpretati
+- [x] Verificare la coerenza del test combinato editor `Seg3F+2x=13`, 13 campioni e 3 reset dichiarati verificati localmente (nessun raw disponibile qui)
+- [x] Indipendentemente misurare il byte 103 su 293 layer PC2 GM: **00 in tutti**, pertanto il banco non valida i codici nonzero
+- [x] Aggiornare atlante v0.6 e lettore offline, distinguendo valori esatti editor e combinazioni solo dedotte
+- [x] Confermare che il byte relativo **116** (PC1X candidato **406**) resta non attribuito: invariato nei 13 campioni Loop e precedenti 39 Ampenv
+- [ ] Analizzare LFO e sorgenti di modulazione con editor PC2 isolato; non richiedere ripetizioni dei dump PC1X già confermati
+- [ ] Eventuale validazione su hardware PC1X solo quando l'agente hardware dispone di una sessione e backup, senza assumere OS 2.02
+
 ## Ampenv: nuovi segmenti e attività residue (13/11/2026)
 
 - [x] Ricevere il resoconto editor PC2 Manager Natural OFF: **13 controlli**, tre varianti singole per ciascuno, 39 corpi e screenshot più nove reset riferiti validati localmente
