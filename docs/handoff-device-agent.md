@@ -4,6 +4,18 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Aggiornamento PC1X Next: tre categorie di prova
+
+Il validatore [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py) è stato eseguito **con successo dal collaboratore sui tre dump reali locali**. SHA-256, checksum e differenze isolate 453/474 coincidono; **i .syx non sono stati pubblicati** e questo agente di ricerca non li ha ispezionati.
+
+- **STAT_PC2:** distribuzioni di byte del corpus PC2 (293 layer).
+- **EDITOR_PC2:** la variazione isolata **Filter Coarse C3→C4** produce un unico byte modificato corrispondente a **474**; due selettori keymap distinti modificano **448–449** e **452–453**. Il descrittore originale da **16 byte** corrisponde al dump PC1X secondo il collaboratore.
+- **DEVICE_PC1X:** il PC1X con **OS indicato 1.01** ha restituito fedelmente le modifiche **453** e **474**, con rollback. **448–449 non è stato testato sul PC1X**.
+
+Il secondo campo keymap appare in PC2 spesso come **999 Silence (186/293)** o **0 (56/293)**. Non assegnare per ora Left/Right né un flag stereo. Non interpretare C3/C4 o F4/00 come frequenze o intervalli numerici PC1X.
+
+[Atlante aggiornato](pc1x-layer-field-atlas.md) · [Schema machine-readable v0.2](../schemas/pc1x-layer-field-atlas-v0.2.json) · [Metadati delle nuove prove](../evidence/pc1x-next-cross-editor-2026-11-13.json).
+
 ## Stato delle evidenze da trasferire
 
 | Campo | Stato | Note |
@@ -39,7 +51,7 @@ Fra i 293 layer candidati ricostruiti da Program PC2 ufficiali, i valori PC1X Ne
 Dalla correlazione offline su 293 layer PC2, il campo relativo **162–163** corrisponde con elevata probabilità a un ID keymap **a 16 bit big-endian**, con esempi documentati tra cui 174/177 (sawtooth) e 999 (Silence). Sul PC1X Next OS 1.01 il byte **453** è stato modificato/riottenuto; il byte alto **452** non è stato controllato qui. Il candidato byte filtro **474** rimane privo di semantica confermata. Nelle statistiche PC2 il relativo 182 è **0x50** in tutti i 293 layer, il 183 è un campo da 19 valori e il 184 un campo da 88 valori (184 = offset assoluto 474 sul primo layer). Questa è una pista di formato, non prova del significato DSP.
 
 - [Atlante tecnico per lettura umana](pc1x-layer-field-atlas.md)
-- [Contratto JSON solo ricerca per l'agente installatore](../schemas/pc1x-layer-field-atlas-v0.1.json)
+- [Contratto JSON solo ricerca per l'agente installatore](../schemas/pc1x-layer-field-atlas-v0.2.json)
 - [Lettore offline che non trasmette MIDI](../tools/inspect_pc1x_program_layers.py)
 
 Tutti i campi sono segnati come **research-only**; non autorizzano scritture arbitrarie sul dispositivo.
