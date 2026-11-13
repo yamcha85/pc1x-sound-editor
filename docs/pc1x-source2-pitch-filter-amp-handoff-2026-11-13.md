@@ -76,7 +76,35 @@ Manifest locale `manifest.json`, SHA-256 **`76ee3a64d702f44722f322f1ba61ebb9d8f9
 
 **DEVICE_PC1X:** nessuno dei dodici campi è stato variato, restituito o misurato sul PC1X. **OS 2.02** resta non verificato compatibile nel layout dei User Program. Le etichette dell'editor PC2 sono evidenza `EDITOR_PC2`, non prova del motore sonoro PC1X.
 
-## 4. Strumenti e prossima fase
+## 4. Risultati della verifica statistica indipendente PC2 GM
+
+La pipeline [GitHub Actions riuscita](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43486082018) ha eseguito i nuovi test e la scansione dei **128 Program GM ufficiali PC2** ricavando **293 layer**. I valori qui sono **STAT_PC2**, distinti dal significato dei campi documentato sperimentalmente nell'editor PC2 Manager.
+
+| Campo | Valori raw distinti | Byte `00` (su 293) |
+|---|---:|---:|
+| Pitch Source 2 | 9 | 19 |
+| Pitch Depth selector | 13 | 19 |
+| Pitch Min Depth | 16 | 248 |
+| Pitch Max Depth | 35 | 22 |
+| Filter Source 2 | 13 | 221 |
+| Filter Depth selector | 14 | 230 |
+| Filter Min Depth | 20 | 263 |
+| Filter Max Depth | 38 | 231 |
+| Amp Source 2 | 13 | 142 |
+| Amp Depth selector | 15 | 188 |
+| Amp Min Depth | 8 | 273 |
+| Amp Max Depth | 22 | 196 |
+
+**Dettagli rilevanti:**
+- Il valore **Pitch Source 2 = `72`** (etichetta LFO1 nei campioni PC2 Manager) compare in **171/293** layer. Sono **6** i layer con FUN1 `70` nello stesso campo.
+- **Filter Source 2 = `00`** è presente in **221/293** layer, e il codice LFO1 `72` in **5**.
+- **Amp Source 2 = `00`** è presente in **142/293** layer, e il codice LFO1 `72` in **37**.
+- Quando Source 2 è `00`, almeno un altro byte del suo quartetto è non nullo in **1 layer Filter** e **3 layer Amp**. Questa co-occorrenza conferma la possibilità di conservare valori associati indipendentemente dall'impostazione Source 2; **non** dimostra effetto audio.
+- I tanti valori distinti di Pitch Max (35), Filter Max (38) e Amp Max (22) richiedono maggiore campionamento editor per costruire la **conversione completa**, senza generalizzare la scala di quattro punti.
+
+Report verificabile nell'artefatto della pipeline: `pc2-source2-quartet-stats.json`. Non include dump proprietari o Program completi.
+
+## 5. Strumenti e prossima fase
 
 - [Metadati delle 36 varianti e dei riferimenti](../evidence/pc1x-next-source2-pitch-filter-amp-2026-11-13.json)
 - [Atlante v0.9, con evidenze separate](../schemas/pc1x-layer-field-atlas-v0.9.json)
