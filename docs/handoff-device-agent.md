@@ -30,6 +30,10 @@
 
 Questi hash **non sono stati confrontati con i file reali qui**. Per una verifica offline il validatore locale è [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py). Il resto dei 11 offset/13 coppie non è stato trasmesso e non va inferito.
 
+## Correlazione indipendente con dati PC2
+
+Fra i 293 layer candidati ricostruiti da Program PC2 ufficiali, i valori PC1X Next sono presenti ai relativi offset **163** e **184**. La coppia **174/F4** compare nel primo layer di *5th Saw Wave* (un solo caso su 293). È una pista di confronto concreta, **non** la prova che si tratti di keymap e filtro o che i due Program siano compatibili. [Risultato e metodologia](pc1x-next-os101-direct-observations.md#correlazione-indipendente-nel-corpus-pc2).
+
 ## Se l'agente hardware produce dump
 
 Usare **soltanto copie di uno slot User Program di prova** e backup già acquisiti dall'agente responsabile.
