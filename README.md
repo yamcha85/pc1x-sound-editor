@@ -1,8 +1,8 @@
 # Kurzweil PC1X Research
 
-Progetto indipendente di reverse engineering **non invasivo** dell'hardware, del firmware e del motore sonoro Kurzweil PC1X.
+Progetto indipendente di reverse engineering **non invasivo** del firmware e del motore sonoro Kurzweil PC1X. **Obiettivo primario: identificare e documentare i parametri profondi della sintesi (waveform, layer, filtri, inviluppi, modulazioni, algoritmi) anche quando non esposti sul pannello, e verificare se un nuovo Program possa trasportarli tramite SysEx.**
 
-**Stato:** strumenti iniziali pronti; il binario originale OS 2.02 non è ancora stato esaminato in questo ambiente. Il progetto non è affiliato a Kurzweil.
+**Stato:** il firmware OS 2.02 ufficiale è stato analizzato automaticamente sul runner GitHub e i primi 35 blocchi di trasporto sono stati caratterizzati. La decodifica del payload in istruzioni/dati del motore sonoro è ancora in fase di ricerca. Il progetto non è affiliato a Kurzweil.
 
 ## Obiettivi
 
@@ -13,6 +13,12 @@ Progetto indipendente di reverse engineering **non invasivo** dell'hardware, del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Ricerca approfondita del motore sonoro
+
+[**Piano firmware → motore sonoro → parametri profondi**](docs/sound-engine-research.md) · [Esperimenti A/B sui Program SysEx](docs/sysex-a-b-experiments.md) · [Schema di handoff fra agenti](schemas/sound-recipe-schema.json).
+
+Il futuro agente di installazione è **separato**: riceverà solo Program e specifiche verificati, non firmware o ipotesi da flashare.
+
 ## Analizzare il firmware ufficiale
 
 Richiede Python 3.9+ senza dipendenze esterne.
@@ -20,6 +26,7 @@ Richiede Python 3.9+ senza dipendenze esterne.
 ~~~bash
 python tools/analyze_firmware.py --download --output reports/official-firmware.json
 python tools/analyze_firmware.py firmware/PC1X_COMB202.zip --json
+python tools/triage_firmware.py firmware/PC1X_COMB202.zip --output reports/triage-firmware.json
 python -m unittest discover -s tests -v
 ~~~
 
@@ -36,7 +43,7 @@ Lo script legge lo ZIP senza estrarlo su disco, conta i file MIDI, ricostruisce 
 - [Primi risultati verificati OS 2.02](docs/observed-firmware-v2.02.md)
 - [Roadmap](docs/roadmap.md)
 
-**Importante:** il firmware OS aggiornabile NON coincide con i campioni nella Sound ROM. La decodifica del payload SysEx e del codice macchina 68k richiede ulteriori studi. Non importare firmware, dump o schemi proprietari nei commit senza permesso/licenza.
+**Importante:** il firmware OS aggiornabile NON coincide con i campioni nella Sound ROM. E non dimostra che il PC1X supporti oscillatori liberamente configurabili: è una domanda a cui deve rispondere l'analisi. La decodifica del payload SysEx e del codice macchina 68k richiede ulteriori studi. Non importare firmware, dump o schemi proprietari nei commit senza permesso/licenza.
 
 ## Sicurezza
 
