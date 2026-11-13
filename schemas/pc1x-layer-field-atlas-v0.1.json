@@ -104,7 +104,54 @@
       "semantics_pc1x_os101": "offset 474 changed from F4 to 00 in an externally reported successful storage/echo experiment",
       "signed8_interpretation": "possible, not confirmed: F4 would correspond to -12, 00 to 0",
       "semitone_or_hz_mapping": "not demonstrated",
-      "semantics_pc1x_os202": "unknown"
+      "semantics_pc1x_os202": "unknown",
+      "pc2_neighborhood_observations": {
+        "dataset": "293 candidate layers in official PC2 GMRAM Programs",
+        "relative_offset_182": {
+          "unique_values": 1,
+          "constant_hex": "50"
+        },
+        "relative_offset_183": {
+          "unique_values": 19,
+          "most_common": [
+            {
+              "value": 2,
+              "count": 103
+            },
+            {
+              "value": 15,
+              "count": 42
+            },
+            {
+              "value": 16,
+              "count": 26
+            },
+            {
+              "value": 19,
+              "count": 25
+            }
+          ]
+        },
+        "relative_offset_184": {
+          "unique_values": 88,
+          "examples": [
+            {
+              "value_hex": "f4",
+              "occurrences": 3
+            },
+            {
+              "value_hex": "00",
+              "occurrences": 23
+            }
+          ]
+        },
+        "relative_offset_185": {
+          "zeros": 286,
+          "total": 293
+        },
+        "example_pc2": "5th Saw Wave, layer 1: 180..185 = 01 00 50 02 f4 00",
+        "semantic_status": "unknown; selectors/parameters not identified"
+      }
     }
   ],
   "mandatory_interpretation_rules": [
