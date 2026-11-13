@@ -57,6 +57,39 @@ Questa corrispondenza rende la **posizione** dei campi Ampenv nel Program PC1X m
 
 Il repository esegue [profile_pc2_ampenv_segments.py](../tools/profile_pc2_ampenv_segments.py) sui Program GM PC2 ufficiali per calcolare distribuzioni dei tredici campi e della posizione **116 non assegnata**, separate per Natural ON/OFF. Queste statistiche possono rafforzare la struttura ma **non permettono di interpretare una durata o un livello dall'uso dei byte da parte di Program diversi**.
 
+## Risultati della verifica indipendente sui Program PC2 ufficiali
+
+La pipeline GitHub Actions ha completato con esito positivo [l'analisi sui 128 Program GM PC2](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43434131733), ricavando **293 layer**. Abbiamo profilato tutti i **13 offset relativi** isolati da PC1X Next, distinguendo le distribuzioni anche per Natural ON/OFF. Il risultato è di livello **STAT_PC2**, indipendente dalle prove dell'editor PC2 Manager ma **non** equivalente a una misura audio o a un test PC1X.
+
+| Campo relativo | Controllo | Valori distinti nel corpus |
+|---:|---|---:|
+| 104 | Attack 1 level | 24 |
+| 105 | Attack 1 time | 27 |
+| 106 | Attack 2 level | 48 |
+| 107 | Attack 2 time | 56 |
+| 108 | Attack 3 level | 34 |
+| 109 | Attack 3 time | 47 |
+| 110 | Decay 3 level | 37 |
+| 111 | Decay 3 time | 85 |
+| 112 | Release 1 level | 12 |
+| 113 | Release 1 time | 56 |
+| 114 | Release 2 level | **2** |
+| 115 | Release 2 time | 14 |
+| 117 | Release 3 time | 25 |
+
+Tra le osservazioni quantitative:
+
+- **Natural** rimane `00` in **238** layer e `01` in **55**.
+- **Attack 1 level** è 100 (percentuale mostrata nei campioni PC2) in **242/293** layer.
+- **Release 1 level** è 0 in **275/293** layer.
+- **Release 2 level** è 0 in **290/293** layer e **32** negli altri tre.
+- **Release 3 time** è 0 in **255/293** layer.
+- Il byte relativo **116**, candidato PC1X **406**, è `00` in **tutti i 293 layer**.
+
+L'ultima osservazione è importante soprattutto per evitare errori: **il byte 406 resta senza attribuzione**. Essere costante zero nel banco GM non dimostra che sia un *Release 3 level*, un flag, un valore di riempimento o che lo sia in tutti i Program. Servono dati controllati dell'editor per assegnargli un significato. Le frequenze di valori zero negli altri campi non dimostrano che un certo segmento non suoni.
+
+Report verificabile nell'artefatto `pc2-ampenv-13-segments.json`; script [profile_pc2_ampenv_segments.py](../tools/profile_pc2_ampenv_segments.py). Il corpus ufficiale viene scaricato temporaneamente nel runner, senza redistribuire i dump.
+
 ## Conseguenza per il lavoro successivo
 
 I segmenti disponibili nell'editor sono ora mappati come candidati; il lavoro offline più utile è capire i **Loop**, il byte relativo **116**, le codifiche fuori dai punti campionati e poi i controlli **LFO** con il medesimo metodo A/B. Non richiedere nuovi dump per le prove già concluse.
