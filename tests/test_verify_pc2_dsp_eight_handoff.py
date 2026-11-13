@@ -78,7 +78,7 @@ class TestPC2EightDSPHandoff(unittest.TestCase):
         entry["frame_sha256"]="0"*64
         with self.assertRaises(AssertionError):
             verify_programs([p],{"entries":[entry],
-                                  "source":{"zip_sha256_reported":"0"*64}})
+                                  "source":{"zip_sha256_reported":"0"*64}},strict_handoff=False)
         entry["frame_sha256"]=sha256(p["original"])
         entry["byte183_hex"]="FF"
         with self.assertRaises(ValueError):
