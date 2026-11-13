@@ -21,11 +21,17 @@
 
 ## C. Generazione dei suoni
 - [x] Implementare un primo confronto offline di quattro ipotesi di packing 7→8 bit (non ancora verificato)
+- [x] Scansionare staticamente tutti i 35 segmenti e verificare i candidati opcode 68k con Capstone (nessuna routine ancora confermata)
+- [x] Esaminare Program SysEx ufficiali PC2 come confronto (NON dichiarati compatibili con PC1X)
+- [x] Creare un diff binario per dump Program PC1X A/B (solo lettura)
+- [ ] Procurare un dump Program reale PC1X e confrontare due stati di un solo parametro
 - [ ] Individuare routine del firmware che scrivono registri MABEL-2/LISA e gestiscono le voci
 - [ ] Mappare CPU/MABEL-2/LISA/ROM/DAC
 - [ ] Confrontare preset, Program utente e oggetti SysEx
 - [ ] Documentare capacità e limiti dell'editing senza modifiche firmware
 - [ ] Valutare in seguito un'eventuale Sound ROM aggiuntiva
+
+[Risultati verificati e vincoli](deep-sound-findings-2026-11-13.md)
 
 ## D. Handoff agente 2
 - [x] Creare lo schema JSON preliminare con stato research_only
