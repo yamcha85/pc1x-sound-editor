@@ -53,8 +53,8 @@ class TestPC2EightDSPHandoff(unittest.TestCase):
         self.assertEqual(r["program_objects_verified"],1)
         self.assertEqual(r["layer_windows_verified"],2)
         self.assertTrue(r["zip_sha256_same_as_collaborator"])
-        self.assertEqual(r["unique_183_codes_in_eight"],2)
-        self.assertEqual(r["unique_199_codes_in_eight"],2)
+        self.assertEqual(r["unique_183_codes_in_verified"],2)
+        self.assertEqual(r["unique_199_codes_in_verified"],2)
         self.assertTrue(all(x["all_34_relative_window_bytes_verified"] for x in r["outcomes"]))
 
     def test_reject_corrupted_reported_segment(self):
