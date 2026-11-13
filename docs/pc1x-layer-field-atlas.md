@@ -24,6 +24,12 @@ L'editor PC2 non mostra un **Sustain** esplicito né un **Release 3 level** sepa
 
 [Rapporto dei 13 controlli](pc1x-ampenv-segments-2026-11-13.md) · [Evidenza JSON](../evidence/pc1x-next-ampenv-full-segments-2026-11-13.json) · [Atlante v0.5](../schemas/pc1x-layer-field-atlas-v0.5.json).
 
+### Nuovo confronto ufficiale PC2 GM dei 13 segmenti
+
+Su **293 layer PC2** ricostruiti indipendentemente, la posizione relativa **116** (PC1X candidato **406**) è `00` in **tutti** i record. Anche **Release 2 level** è quasi sempre zero (**290/293**); **Release 3 time** è zero in **255/293**. Tuttavia l'assenza di un controllo dedicato nell'editor rende il byte 406 ancora **non attribuito**. Le distribuzioni sono evidenze **STAT_PC2**, non dimostrazioni di funzionamento su PC1X.
+
+[Rapporto con tutte le distribuzioni](pc1x-ampenv-segments-2026-11-13.md#risultati-della-verifica-indipendente-sui-program-pc2-ufficiali) · [Esecuzione riuscita](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43434131733).
+
 ## Nuova mappa dell'inviluppo d'ampiezza: Ampenv + Env Control
 
 PC1X Next ha isolato in PC2 Manager **12 varianti di parametri** (più la commutazione Natural ON/OFF), in Solar Lead layer 1. Le prove di **Attack 1/Release 1** si riferiscono a un nuovo baseline con Natural OFF; quelle di **Attack/Release Adjust** si riferiscono al baseline originale Natural ON. Sono tipi di controllo diversi: **durata del segmento** contro **moltiplicatore di velocità**.
