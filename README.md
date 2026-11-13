@@ -65,6 +65,10 @@ Sono metadati e statistiche relativi a Program ufficiali PC2; non producono Prog
 
 **Importante:** il firmware OS aggiornabile NON coincide con i campioni nella Sound ROM. E non dimostra che il PC1X supporti oscillatori liberamente configurabili: è una domanda a cui deve rispondere l'analisi. La decodifica del payload SysEx e del codice macchina 68k richiede ulteriori studi. Non importare firmware, dump o schemi proprietari nei commit senza permesso/licenza.
 
+## Trasporto firmware PC1X (dato verificato)
+
+I byte 10–12 dell'header dei 35 frame dati, letti come valore base-128 a tre cifre, producono **32,64,...,992** nei primi 31 frame; gli ultimi quattro frame ripetono esattamente le unità 28–31. [Script di verifica](tools/verify_pc1x_flash_frame_sequence.py) · [rapporto completo](docs/offline-research-2026-11-13.md#nuova-verifica-del-campo-di-progressione-nel-trasporto-pc1x). **Non è ancora provato che il campo sia un indirizzo Flash.**
+
 ## Indagine interamente offline
 
 I 128 Program SysEx ufficiali PC2 mostrano quattro classi dimensionali con campo 7-bit (offset 10–11) pari a **522/754/986/1218**, cioè uno scarto costante di **232 byte**, compatibile con un record per layer. È una **ipotesi PC2**, non ancora il formato PC1X. [Evidenze e limiti](docs/offline-research-2026-11-13.md).
