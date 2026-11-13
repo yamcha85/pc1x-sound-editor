@@ -24,7 +24,7 @@ class TestProgramLayout(unittest.TestCase):
 
     def test_case_insensitive_names(self):
         hits=find_terms(b"\x00My SUN SPOT LEAD test\x00",("Sun Spot","Missing"))
-        self.assertEqual(hits,[{"term":"Sun Spot","byte_offset":3}])
+        self.assertEqual(hits,[{"term":"Sun Spot","byte_offset":4}])
 
 
 if __name__=="__main__":
