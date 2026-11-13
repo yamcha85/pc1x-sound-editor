@@ -17,8 +17,12 @@ class TestPC1XNextLayerInspection(unittest.TestCase):
             body[start+158]=(b_id>>8)&255
             body[start+159]=b_id&255
             body[start+184]=(244 if layer==0 else 0)
+            body[start+7]=(0x02 if layer<2 else 0x26)
         record=inspect_decoded_body(bytes(body))
         self.assertEqual(record["candidate_layer_count"],4)
+        self.assertEqual([layer["stereo_bit_0x20_candidate"]["offset"] for layer in record["layers"]],[297,529,761,993])
+        self.assertEqual([layer["stereo_bit_0x20_candidate"]["bit_0x20_set"] for layer in record["layers"]],[False,False,True,True])
+        self.assertEqual(record["layers"][0]["filter_coarse_candidate"]["pc2_controlled_editor_note_code_if_same_codec"],-12)
         self.assertEqual([x["stereo_keymap_selector_b_candidate"]["value_unsigned16_be_candidate"]
                           for x in record["layers"]],[999,177,177,177])
         self.assertEqual(record["layers"][0]["stereo_keymap_selector_b_candidate"]["high_offset"],448)
