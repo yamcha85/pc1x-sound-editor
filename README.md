@@ -13,13 +13,25 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Aggiornamento: editor PC2 controllato e verifica reale PC1X
+
+Il collaboratore PC1X Next ha eseguito **con successo il validatore sui tre file .syx reali**: SHA-256, checksum candidato e differenze isolate **453:174→177** e **474:F4→00** coincidono con i rapporti. I dump restano locali e non sono stati letti direttamente in questo repository.
+
+L'editor PC2 isolato ha fornito **due correlazioni funzionali nuove**: Filter Coarse di Solar Lead **C3→C4** modifica soltanto il byte decodificato **474** e un descrittore originale da 16 byte è stato riferito identico al PC1X; due selettori keymap distinti modificano i campi **448–449** e **452–453**. La prima coppia non è stata ancora testata sul PC1X e **non sappiamo quale dei due campi sia Left o Right né dove si attivi lo stereo**.
+
+Il corpus ufficiale PC2 conferma un'asimmetria fra le due coppie: il secondo selettore (448–449) contiene **999 Silence in 186/293 layer** e **0 in 56/293**; nel Program *Grand Piano* le coppie A/B sono 5/6, 3/4 e 1/2. Questa è evidenza strutturale, **non** prova del comportamento del motore PC1X.
+
+L'atlante distingue ora esplicitamente **STAT_PC2 (statistica), EDITOR_PC2 (cambio controllato), DEVICE_PC1X (roundtrip hardware OS 1.01)**. Le unità del Filter Coarse, l'abilitazione stereo e la compatibilità con OS 2.02 rimangono sconosciute.
+
+[Atlante v0.2](docs/pc1x-layer-field-atlas.md) · [Schema JSON v0.2 per il secondo agente](schemas/pc1x-layer-field-atlas-v0.2.json) · [Prove registrate, senza dump](evidence/pc1x-next-cross-editor-2026-11-13.json).
+
 ## Novità: Program PC1X reale, OS 1.01 (fonte PC1X Next)
 
 Il progetto PC1X Next riferisce un dump **Solar Lead / Bank 1 User 001** da **1.419 byte SysEx**, con corpo decodificato **1.218 byte = 290 + 4×232**. Il checksum MSB-first 7-bit e due modifiche isolate sono stati conservati e restituiti byte-identici dal PC1X:
 - **Offset decodificato 453**, valore 174 → 177: candidato **keymap ID**, effetto audio non chiaro.
 - **Offset decodificato 474**, valore F4 → 00: candidato **Filter Coarse**, effetto audio qualitativo non misurato.
 
-**Non abbiamo i file .syx in questo repository**, quindi tutti i dettagli real-device sono registrati come *attestazioni dell'agente hardware*, non come risultati verificati direttamente dal nostro CI. OS **1.01** e firmware di riferimento **2.02** vanno mantenuti separati.
+**Non abbiamo i file .syx in questo repository**. Il collaboratore ha eseguito con esito positivo il nostro validatore sui dump locali; questo CI non ha letto i file reali. OS **1.01** e firmware di riferimento **2.02** vanno mantenuti separati.
 
 **Confronto indipendente:** in 293 layer PC2 il valore **174** del campo relativo 163 compare 18 volte, **177** compare 5 volte; il valore **F4** del campo relativo 184 compare 3 volte e **00** 23 volte. La coppia **174/F4** compare nel primo layer del Program PC2 *5th Saw Wave*. Questo non dimostra il significato musicale dei byte.
 
@@ -31,9 +43,9 @@ La posizione **relativa 162–163** di ciascun layer PC2 si comporta come un **I
 
 Per Solar Lead di PC1X Next (OS indicato come 1.01) gli offset candidati del primo layer diventano **452–453** per la keymap e **474** per un parametro di filtro *ancora non identificato*. La restituzione hardware del byte 453 modificato è riferita dall'agente PC1X Next; il byte alto 452 e il comportamento sonoro non sono verificati indipendentemente in questo repository.
 
-[Atlante campi e fonti](docs/pc1x-layer-field-atlas.md) · [Schema JSON per l'altro agente](schemas/pc1x-layer-field-atlas-v0.1.json) · [Lettore offline dei layer](tools/inspect_pc1x_program_layers.py).
+[Atlante campi e fonti](docs/pc1x-layer-field-atlas.md) · [Schema JSON per l'altro agente](schemas/pc1x-layer-field-atlas-v0.2.json) · [Lettore offline dei layer](tools/inspect_pc1x_program_layers.py).
 
-**Analisi DSP:** nei 293 layer PC2 il relativo 182 è sempre `0x50`, il 183 assume 19 valori diversi e il 184 (candidato byte PC1X 474) ne assume 88. Le statistiche suggeriscono una regione strutturata ma non confermano la semantica di Filter Coarse; [rapporto e script](docs/pc1x-layer-field-atlas.md#analisi-statistica-del-contesto-dsp-nuovo-risultato-offline).
+**Analisi DSP:** nei 293 layer PC2 il relativo 182 è sempre `0x50`, il 183 assume 19 valori diversi e il 184 ne assume 88. La prova controllata nell'editor PC2 associa invece Filter Coarse al byte 474; la scala fisica e il comportamento PC1X non sono dimostrati; [rapporto e script](docs/pc1x-layer-field-atlas.md#analisi-statistica-del-contesto-dsp-nuovo-risultato-offline).
 
 ## Ricerca approfondita del motore sonoro
 
