@@ -4,6 +4,14 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Nuovo handoff ricerca DSP (13/11/2026): etichette funzioni dei Program di fabbrica
+
+La nuova indagine STAT_PC2 sui **293 layer PC2 GM** ha trovato marcatori costanti a offset relativi **182=`50`**, **198=`51`**, **214=`52`**, e byte di classificazione possibili **183 (19 codici distinti)** e **199 (13 codici)**. Non sono ancora identificativi di algoritmo confermati.
+
+Il manuale PC2 ufficiale (pp. 4-10 e 5-2) afferma che l'editor **integrato nel pannello** permette la modifica dei parametri DSP ma non la sostituzione delle funzioni DSP assegnate. Non estendere questa limitazione senza prova a **PC2 Manager 1.1**, ma controllare per prima cosa se il software offre una scelta diretta. Se non è consentita, usare la [shortlist di Program GM reali](pc2-dsp-structural-records-2026-11-13.md): registrare senza cambiare Program i nomi DSP per layer e collegarli ai codici dei byte relativi 183/199. Non introdurre correzioni `+96` su corpi estratti con baseline diverse.
+
+Nessuna scrittura, dump/echo o prova audio PC1X necessaria. La priorità è provare se i raw 183/199 correlino alle etichette funzioni del PC2 oppure a qualcosa di diverso.
+
 ## Handoff Source 2 (13/11/2026): completati i tre quartetti in PC2 Manager
 
 PC1X Next ha isolato **12 controlli** in PC2 Manager su Solar Lead Natural OFF: Depth **selettore sorgente**, Min Depth, Max Depth, Source 2 in Pitch, Filter 2POLE LOWPASS DSP1 e Amp FINAL AMP. **36 cambi a byte singolo e 12 reset**, tutti con lo stesso baseline PC2 (nessun riferimento intermedio). Candidati OS dichiarato 1.01 del primo layer: **Pitch 464–467**, **Filter 480–483**, **Amp 512–515**; gli altri layer si ricavano con stride232. Non attribuire la semantica di Source1 Depth numerica alla voce Source2 chiamata Depth.
