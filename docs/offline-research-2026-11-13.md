@@ -23,6 +23,17 @@ Il codice di analisi è [inspect_official_readme.py](../tools/inspect_official_r
 
 Il software [probe_sound_engine.py](../tools/probe_sound_engine.py) confronta sei codifiche; [inspect_engine_layout.py](../tools/inspect_engine_layout.py) classifica tutti i frame. La ricerca di opcode 68k con Capstone non ha ancora prodotto una funzione credibile: sequenze che iniziano con \`JSR\` non sono di per sé codice eseguibile.
 
+### Nuova verifica del campo di progressione nel trasporto PC1X
+
+Il [workflow verificato](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43391631998) ha ricontrollato direttamente l'archivio ufficiale usando [verify_pc1x_flash_frame_sequence.py](../tools/verify_pc1x_flash_frame_sequence.py):
+
+- I byte 0–9 del messaggio dati sono identici nei 35 frame.
+- Interpretando i byte **10–12 come tre cifre MIDI base 128**, i primi 31 frame producono la serie esatta **32, 64, 96, …, 992**, tutti con incremento **32**.
+- I messaggi 32–35 ripetono la serie **896, 928, 960, 992** e sono identici byte per byte rispettivamente ai messaggi 28–31.
+- L'header ha tipo di messaggio 01, i frame dati tipo 02, il footer tipo 00 (settimo byte del SysEx).
+
+**Interpretazione ancora da dimostrare:** un campo che cresce di 32 per frame potrebbe indicare un indice, un offset o un intervallo. Se fosse espresso in unità da 2 KiB, sarebbe compatibile con un passo di 64 KiB, ma l'unità non è stata identificata. Non trattare questo valore come indirizzo di memoria per il disassemblaggio.
+
 ## 3. Risultato più concreto sui Program: un incremento di 232 byte in PC2
 
 I manuali Kurzweil documentano che i **Program PC2** contengono da 1 a 4 layer, ciascuno con propri parametri sonori. È un sistema affine al PC1X, **non una prova di identità del formato**.
