@@ -1,6 +1,21 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.5.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 13 novembre 2026 — atlante v0.6.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Loop e contatore: unico byte condiviso (v0.6)
+
+PC1X Next ha consegnato un esperimento **EDITOR_PC2** in *Solar Lead*, Natural OFF: i selettori Loop e Loop Count modificano **lo stesso byte PC2 Manager estratto 297**, relativo **103** del layer, candidato **PC1X 393**. Le posizioni omologhe nei quattro layer PC1X candidati sono **393, 625, 857, 1089**.
+
+- **Loop selettore:** Off `00`, Seg1F `01`, Seg2F `02`, Seg3F `03`, Seg1B `05`, Seg2B `06`, Seg3B `07`. Compatibili con **maschera `0x07`**. Codice `04` non osservato, significato sconosciuto.
+- **Loop Count:** Inf `00`, 1x `08`, 2x `10`, 3x `18`, coerenti con `count_code << 3` sui soli punti campionati. Campo massimo e codici ulteriori sconosciuti.
+- **Prova combinata:** Seg3F + 2x produce `13`, cioè `03 | 10`. È cambiato **un solo byte** nell'intero corpo PC2; le due impostazioni condividono il campo.
+- **Riproducibilità riferita:** 13 campioni inclusi tre reset byte-identici a tutti i 1.096 byte, con verifica locale del manifest e degli hash. I file binari non sono presenti qui.
+
+**STAT_PC2 indipendente:** nei **293 layer dei 128 Program GM ufficiali** il byte relativo 103 è **`00` in tutti i 293** (238 con Natural OFF, 55 con ON). Questa distribuzione costante **non conferma i codici non nulli**: quelli restano evidenza del test nell'editor PC2. Il byte relativo **116** / candidato PC1X **406** è rimasto `00` nei 13 campioni Loop, nelle 39 varianti precedenti e in tutti i layer GM; **non ha ancora un significato assegnato**.
+
+**DEVICE_PC1X:** nessuna modifica/eco di Loop/Count sulla PC1X; l'offset 393 è soltanto un candidato strutturale per il backup Solar Lead OS riportato 1.01. OS 2.02 non verificato.
+
+[Rapporto completo](pc1x-ampenv-loop-2026-11-13.md) · [Schema JSON v0.6](../schemas/pc1x-layer-field-atlas-v0.6.json) · [Lettore bitfield offline](../tools/inspect_ampenv_loop.py).
 
 ## Ultima mappatura: 13 segmenti Ampenv isolati in PC2 Manager
 
