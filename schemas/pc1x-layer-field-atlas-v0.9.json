@@ -3494,7 +3494,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 9 raw codes, raw 00 in 19, most common 72 in 171 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3506,7 +3506,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 9,
+        "raw_zero_count": 19,
+        "top_raw_hex": "72",
+        "top_raw_count": 171,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "pitch_depth_source_selector_candidate",
@@ -3560,7 +3567,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 19, most common 01 in 188 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3572,7 +3579,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 13,
+        "raw_zero_count": 19,
+        "top_raw_hex": "01",
+        "top_raw_count": 188,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "filter_source2_candidate",
@@ -3626,7 +3640,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 221, most common 00 in 221 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3638,7 +3652,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 13,
+        "raw_zero_count": 221,
+        "top_raw_hex": "00",
+        "top_raw_count": 221,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "filter_depth_source_selector_candidate",
@@ -3692,7 +3713,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 14 raw codes, raw 00 in 230, most common 00 in 230 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3704,7 +3725,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 14,
+        "raw_zero_count": 230,
+        "top_raw_hex": "00",
+        "top_raw_count": 230,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "amp_source2_candidate",
@@ -3758,7 +3786,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 142, most common 00 in 142 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3770,7 +3798,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 13,
+        "raw_zero_count": 142,
+        "top_raw_hex": "00",
+        "top_raw_count": 142,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "amp_depth_source_selector_candidate",
@@ -3824,7 +3859,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 15 raw codes, raw 00 in 188, most common 00 in 188 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3836,7 +3871,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 15,
+        "raw_zero_count": 188,
+        "top_raw_hex": "00",
+        "top_raw_count": 188,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "pitch_min_depth_candidate",
@@ -3890,7 +3932,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 16 raw codes, raw 00 in 248, most common 00 in 248 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3902,7 +3944,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 16,
+        "raw_zero_count": 248,
+        "top_raw_hex": "00",
+        "top_raw_count": 248,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "pitch_max_depth_candidate",
@@ -3956,7 +4005,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 35 raw codes, raw 00 in 22, most common 1D in 172 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -3968,7 +4017,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 35,
+        "raw_zero_count": 22,
+        "top_raw_hex": "1D",
+        "top_raw_count": 172,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "filter_min_depth_candidate",
@@ -4022,7 +4078,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 20 raw codes, raw 00 in 263, most common 00 in 263 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -4034,7 +4090,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 20,
+        "raw_zero_count": 263,
+        "top_raw_hex": "00",
+        "top_raw_count": 263,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "filter_max_depth_candidate",
@@ -4088,7 +4151,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 38 raw codes, raw 00 in 231, most common 00 in 231 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -4100,7 +4163,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 38,
+        "raw_zero_count": 231,
+        "top_raw_hex": "00",
+        "top_raw_count": 231,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "amp_min_depth_candidate",
@@ -4154,7 +4224,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 8 raw codes, raw 00 in 273, most common 00 in 273 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -4166,7 +4236,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 8,
+        "raw_zero_count": 273,
+        "top_raw_hex": "00",
+        "top_raw_count": 273,
+        "sampled_layers": 293
+      }
     },
     {
       "id": "amp_max_depth_candidate",
@@ -4220,7 +4297,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent raw distribution in official PC2 GM corpus pending, cannot prove semantics"
+          "result": "Independent official PC2 GM corpus: 293 layer records, 22 raw codes, raw 00 in 196, most common 00 in 196 layers. Descriptive statistics only; no PC1X engine test."
         },
         {
           "tier": "EDITOR_PC2",
@@ -4232,7 +4309,14 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 22,
+        "raw_zero_count": 196,
+        "top_raw_hex": "00",
+        "top_raw_count": 196,
+        "sampled_layers": 293
+      }
     }
   ],
   "mandatory_interpretation_rules": [
@@ -4279,7 +4363,10 @@
     "All 36 Source2 variants use Solar Lead original Natural OFF baseline; none needs LFO1-selected intermediate",
     "Pitch Max Depth 2E=46 displays 110 ct, inconsistent with extending 5ct/byte trend from 23=35 to 27=39; treat as sample only",
     "Amp Source2 quartet layer4 relative bytes 222..225 lie outside the 206 directly compared layer4 baseline bytes",
-    "Independent Source2 controls stored even when Amp Source2 OFF does not imply audible modulation"
+    "Independent Source2 controls stored even when Amp Source2 OFF does not imply audible modulation",
+    "In official GM PC2, Pitch Source2 raw72 (LFO1 in editor) occurs 171/293, Filter Source2 raw00 occurs 221/293, Amp Source2 raw00 occurs 142/293",
+    "Filter Source2 OFF coexists with other nonzero quartet fields in 1/293 records, Amp Source2 OFF in 3/293; stored values do not prove audio",
+    "Do not infer universal Source2 enum or normalized numeric scales from GM corpus"
   ],
   "evidence_scales": {
     "statistical_correlation": {
@@ -4860,9 +4947,112 @@
     "source_id_enum_universal": false,
     "pitch_max_sample_inconsistency": "35->50, 36->55,39->70,46->110 ct: extending first sample 5ct increment to 46 would predict 105, so do not assert uniform 5ct-per-byte across samples",
     "numeric_codec_generalization": false,
-    "independent_gm_profile_pending": true,
+    "independent_gm_profile_pending": false,
     "pc1x_device_write_echo_audio_verified": false,
     "os202_program_compatibility_verified": false,
-    "layer4_amp_source2_projection_not_directly_compared": true
+    "layer4_amp_source2_projection_not_directly_compared": true,
+    "independent_pc2_gm_corpus_statistics": {
+      "source": "128 official Kurzweil PC2 GM Programs, 293 decoded candidate layers",
+      "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43486082018",
+      "layers": 293,
+      "field_distribution_summary": {
+        "pitch_source2": {
+          "distinct_raw_values": 9,
+          "zero_count": 19,
+          "most_common_raw_hex": "72",
+          "most_common_count": 171
+        },
+        "pitch_depth_source_selector": {
+          "distinct_raw_values": 13,
+          "zero_count": 19,
+          "most_common_raw_hex": "01",
+          "most_common_count": 188
+        },
+        "filter_source2": {
+          "distinct_raw_values": 13,
+          "zero_count": 221,
+          "most_common_raw_hex": "00",
+          "most_common_count": 221
+        },
+        "filter_depth_source_selector": {
+          "distinct_raw_values": 14,
+          "zero_count": 230,
+          "most_common_raw_hex": "00",
+          "most_common_count": 230
+        },
+        "amp_source2": {
+          "distinct_raw_values": 13,
+          "zero_count": 142,
+          "most_common_raw_hex": "00",
+          "most_common_count": 142
+        },
+        "amp_depth_source_selector": {
+          "distinct_raw_values": 15,
+          "zero_count": 188,
+          "most_common_raw_hex": "00",
+          "most_common_count": 188
+        },
+        "pitch_min_depth": {
+          "distinct_raw_values": 16,
+          "zero_count": 248,
+          "most_common_raw_hex": "00",
+          "most_common_count": 248
+        },
+        "pitch_max_depth": {
+          "distinct_raw_values": 35,
+          "zero_count": 22,
+          "most_common_raw_hex": "1D",
+          "most_common_count": 172
+        },
+        "filter_min_depth": {
+          "distinct_raw_values": 20,
+          "zero_count": 263,
+          "most_common_raw_hex": "00",
+          "most_common_count": 263
+        },
+        "filter_max_depth": {
+          "distinct_raw_values": 38,
+          "zero_count": 231,
+          "most_common_raw_hex": "00",
+          "most_common_count": 231
+        },
+        "amp_min_depth": {
+          "distinct_raw_values": 8,
+          "zero_count": 273,
+          "most_common_raw_hex": "00",
+          "most_common_count": 273
+        },
+        "amp_max_depth": {
+          "distinct_raw_values": 22,
+          "zero_count": 196,
+          "most_common_raw_hex": "00",
+          "most_common_count": 196
+        }
+      },
+      "cooccurrence": {
+        "pitch": {
+          "source2_raw_zero": 19,
+          "nonzero": 274,
+          "source2_off_with_other_group_byte_nonzero": 0,
+          "source2_lfo1_code_72": 171,
+          "source2_fun1_code_70": 6
+        },
+        "filter": {
+          "source2_raw_zero": 221,
+          "nonzero": 72,
+          "source2_off_with_other_group_byte_nonzero": 1,
+          "source2_lfo1_code_72": 5,
+          "source2_fun1_code_70": 1
+        },
+        "amp": {
+          "source2_raw_zero": 142,
+          "nonzero": 151,
+          "source2_off_with_other_group_byte_nonzero": 3,
+          "source2_lfo1_code_72": 37,
+          "source2_fun1_code_70": 2
+        }
+      },
+      "dataset_limits": "Only raw field distribution at relative offsets measured; source labels came from PC2 Manager isolated experiments. Does not show audible effect or confirm PC1X writability."
+    }
   }
 }
