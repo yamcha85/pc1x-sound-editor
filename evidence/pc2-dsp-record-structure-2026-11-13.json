@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0",
+  "source": "Independent GitHub Actions analysis of Kurzweil official PC2 GMRAM.zip Program objects",
+  "workflow_run": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43488322201",
+  "report_artifact": "pc2-dsp-16-byte-windows.json",
+  "sample": {
+    "programs": 128,
+    "decoded_layers": 293,
+    "raw_programs_not_republished": true
+  },
+  "fixed_record_markers": [
+    {
+      "relative_offset": 182,
+      "raw_hex": "50",
+      "frequency": 293
+    },
+    {
+      "relative_offset": 198,
+      "raw_hex": "51",
+      "frequency": 293
+    },
+    {
+      "relative_offset": 214,
+      "raw_hex": "52",
+      "frequency": 293
+    },
+    {
+      "relative_offset": 215,
+      "raw_hex": "01",
+      "frequency": 293
+    }
+  ],
+  "sixteen_byte_window_starts": {
+    "pitch": 166,
+    "dsp1_observed_source1_at188": 182,
+    "dsp2_hypothesis_source1_at204": 198,
+    "amp": 214
+  },
+  "unlabeled_bytes_immediately_after_markers": [
+    {
+      "relative_offset": 183,
+      "candidate_pc1x_first_layer_offset": 473,
+      "distinct_raw_values": 19,
+      "common_raw_hex": "02",
+      "common_raw_count": 103,
+      "proven_role": "none"
+    },
+    {
+      "relative_offset": 199,
+      "candidate_pc1x_first_layer_offset": 489,
+      "distinct_raw_values": 13,
+      "common_raw_hex": "3C",
+      "common_raw_count": 143,
+      "proven_role": "none"
+    },
+    {
+      "relative_offset": 215,
+      "candidate_pc1x_first_layer_offset": 505,
+      "distinct_raw_values": 1,
+      "common_raw_hex": "01",
+      "common_raw_count": 293,
+      "proven_role": "none"
+    }
+  ],
+  "possible_16_byte_repetition": {
+    "known_editor_source1_relative_offsets": {
+      "pitch": 172,
+      "dsp1_filter_frequency": 188,
+      "amp_final": 220
+    },
+    "extrapolated_source1_like_offset_dsp2": 204,
+    "original_pc2_manager_editor_test_of_204": false,
+    "independent_corpus_204_distinct_codes": 13,
+    "status": "layout periodicity hypothesis, NOT proof of DSP2 field identity",
+    "warning": "Relative offset 184 is already PC2 Manager Filter Coarse; dense variation around algorithm-adjacent records does not identify parameter meaning"
+  },
+  "representative_official_program_layers_for_future_editor_labeling": [
+    {
+      "program": "Gtr Harmonics",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "02",
+      "relative_198_tag": "51",
+      "relative_199_raw": "3C",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 70
+    },
+    {
+      "program": "Elec Piano 2",
+      "layer": 2,
+      "relative_182_tag": "50",
+      "relative_183_raw": "02",
+      "relative_198_tag": "51",
+      "relative_199_raw": "0F",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 22
+    },
+    {
+      "program": "Elec Piano 2",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "10",
+      "relative_198_tag": "51",
+      "relative_199_raw": "0F",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 12
+    },
+    {
+      "program": "Fretless Bass",
+      "layer": 2,
+      "relative_182_tag": "50",
+      "relative_183_raw": "13",
+      "relative_198_tag": "51",
+      "relative_199_raw": "0F",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 12
+    },
+    {
+      "program": "Bottle Blow",
+      "layer": 2,
+      "relative_182_tag": "50",
+      "relative_183_raw": "03",
+      "relative_198_tag": "51",
+      "relative_199_raw": "3C",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 11
+    },
+    {
+      "program": "Violin",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "0F",
+      "relative_198_tag": "51",
+      "relative_199_raw": "3C",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 11
+    },
+    {
+      "program": "Flute",
+      "layer": 2,
+      "relative_182_tag": "50",
+      "relative_183_raw": "3D",
+      "relative_198_tag": "51",
+      "relative_199_raw": "3C",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 11
+    },
+    {
+      "program": "Glockenspiel",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "0F",
+      "relative_198_tag": "51",
+      "relative_199_raw": "22",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 10
+    },
+    {
+      "program": "Drawbar Organ",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "04",
+      "relative_198_tag": "51",
+      "relative_199_raw": "3C",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 8
+    },
+    {
+      "program": "Muted Trumpet",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "0F",
+      "relative_198_tag": "51",
+      "relative_199_raw": "13",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 6
+    },
+    {
+      "program": "Overdrive Gtr",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "13",
+      "relative_198_tag": "51",
+      "relative_199_raw": "10",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 6
+    },
+    {
+      "program": "Nylon Guitar",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "33",
+      "relative_198_tag": "51",
+      "relative_199_raw": "3C",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 6
+    },
+    {
+      "program": "Grand Piano",
+      "layer": 2,
+      "relative_182_tag": "50",
+      "relative_183_raw": "05",
+      "relative_198_tag": "51",
+      "relative_199_raw": "3C",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 5
+    },
+    {
+      "program": "Shamisen",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "07",
+      "relative_198_tag": "51",
+      "relative_199_raw": "3C",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 4
+    },
+    {
+      "program": "Clean E Gtr",
+      "layer": 1,
+      "relative_182_tag": "50",
+      "relative_183_raw": "0F",
+      "relative_198_tag": "51",
+      "relative_199_raw": "2D",
+      "relative_214_tag": "52",
+      "relative_215_raw": "01",
+      "layers_sharing_183_199_pair": 4
+    }
+  ],
+  "manufacturers_manual": {
+    "reference": "Kurzweil PC2 Musician's Guide, printed pp. 4-10 and 5-2",
+    "url": "https://kurzweil.com/wp-content/uploads/2019/10/pc2kbd.pdf",
+    "finding": "PC2 front-panel Program Editor permits editing DSP parameters but does not permit replacing factory-assigned DSP functions; each layer is assigned two DSP parameters (either two one-parameter DSP functions or a single two-parameter DSP function)",
+    "limited_to": "PC2 factory front-panel editing, not PC2 Manager third-party editor or PC1X undocumented features"
+  },
+  "next_experiment": {
+    "first_action": "Ask PC1X Next whether PC2 Manager 1.1 exposes any direct DSP-function/algorithm selection in its UI for an existing Program; do not assume possible",
+    "if_no_editor_support": "Load representative official PC2 GM Programs; for selected program & layer capture DSP function names and parameters without editing; map to raw bytes 183/199 while keeping program/layer exact",
+    "if_editor_support": "Use reversible isolated GUI change and full-body A/B, record all changed byte offsets and dependencies; do not hand-edit unknown binary fields",
+    "avoid": "do not reuse Solar Lead +96 translation on arbitrary PC2 Manager extracted Programs; no PC1X hardware change or flashing"
+  },
+  "interpretation_limits": [
+    "50/51/52 at offsets 182/198/214 are reproducible record markers, but their meaning is not decoded",
+    "19/13 distinct values at 183/199 are strong candidate discriminator fields, NOT confirmed algorithm identifiers",
+    "Fixed function selection per PC2 front-panel manual means algorithm changes may not be available in PC2 Manager; cannot assume PC3 Dynamic VAST features",
+    "All observed raw bytes from PC2 GM Programs only; PC1X OS 1.01/2.02 compatibility unproven",
+    "Names in example list are genuine Program names from decoded official bank, not names the other agent is guaranteed to have installed"
+  ]
+}
