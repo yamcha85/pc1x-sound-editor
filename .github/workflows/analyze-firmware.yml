@@ -52,6 +52,7 @@ on:
       - tests/test_inspect_pc1x_program_layers.py
       - tests/test_layer_field_atlas_contract.py
       - tests/test_layer_field_atlas_v02.py
+      - tests/test_layer_field_atlas_v03.py
       - tools/profile_pc2_stereo_bit_0x20.py
       - tests/test_profile_pc2_stereo_bit_0x20.py
       - schemas/pc1x-layer-field-atlas-v0.3.json
