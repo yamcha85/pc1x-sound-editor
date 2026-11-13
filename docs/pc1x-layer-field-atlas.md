@@ -1,6 +1,16 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026.** Questo documento incrocia dati PC2 ufficiali verificati offline con evidenze su una PC1X OS 1.01 **riferite** dall'agente PC1X Next. Nessun dump reale PC1X è stato disponibile a questo agente. **Non è una specifica di installazione per PC1X OS 2.02.**
+**Stato: 13 novembre 2026 — atlante v0.2.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Tre livelli di evidenza (da non confondere)
+
+| Livello | Sigla dati | Che cosa dimostra | Che cosa non dimostra |
+|---|---|---|---|
+| **1. Correlazione statistica** | `STAT_PC2` | Posizioni e distribuzioni in 293 layer da 128 Program PC2 ufficiali | Identità musicale e funzionamento PC1X |
+| **2. Modifica controllata editor PC2** | `EDITOR_PC2` | Un singolo controllo dell'editor PC2 produce una differenza localizzata nel Program | Compatibilità o effetto sul motore PC1X |
+| **3. Roundtrip reale PC1X** | `DEVICE_PC1X` | Il PC1X con OS riportato 1.01 accetta/conserva/restituisce precisi byte cambiati, con rollback; validatore eseguito sui dump dal collaboratore | Effetto acustico certo, compatibilità OS 2.02 o accettazione di valori arbitrari |
+
+**Le prove su PC1X 1.01 confermano soltanto l'eco dei byte 453 e 474**, non del secondo selettore keymap. I raw SysEx PC1X e gli export isolati PC2 non sono pubblicati. [Metadati delle nuove prove](../evidence/pc1x-next-cross-editor-2026-11-13.json).
 
 ## Risultato nuovo: identificativo keymap a 16 bit, big-endian (PC2)
 
@@ -35,14 +45,14 @@ Il dump riferito per Solar Lead (OS indicato 1.01) ha 1.218 byte decodificati, p
 
 `base_layer(i) = 290 + 232*i`, con `i = 0,1,2,3`.
 
-| Layer | ID keymap byte alto | ID keymap byte basso | Candidato Filter Coarse |
+| Layer | Keymap B (selettore PC2) | Keymap A (campo già testato su PC1X) | Filter Coarse candidato |
 |---:|---:|---:|---:|
-| 1 | 452 | 453 | 474 |
-| 2 | 684 | 685 | 706 |
-| 3 | 916 | 917 | 938 |
-| 4 | 1148 | 1149 | 1170 |
+| 1 | **448–449** | **452–453** | **474** |
+| 2 | 680–681 | 684–685 | 706 |
+| 3 | 912–913 | 916–917 | 938 |
+| 4 | 1144–1145 | 1148–1149 | 1170 |
 
-**Nota cruciale:** PC1X Next ha modificato **solo il byte basso 453**, 174→177, lasciando invariati gli altri byte secondo il resoconto. Non ha ancora fornito l'intero raw del Program per una verifica indipendente del byte alto 452. La struttura PC2 suggerisce una rappresentazione **a 16 bit** anche sulla PC1X, ma non ne abbiamo una prova completa.
+**Nota cruciale:** PC1X Next ha modificato **solo il byte basso 453**, 174→177; il validatore eseguito dal collaboratore sui file locali ha confermato l'isolamento della modifica. Il campo **448–449** è stato individuato con un secondo controllo isolato dell'**editor PC2**, non è stato ancora testato sulla PC1X. Le etichette A/B sono **neutre**: non sappiamo quale sia sinistra o destra, né dove sia il flag di attivazione stereo.
 
 ### Identificativi keymap 174 e 177
 
@@ -55,13 +65,15 @@ La sostituzione 174→177 nel **solo primo layer** è quindi una modifica musica
 
 L'esempio didattico *PC2 Made Easy* (sezione Timbre, esempi sulle keymap) descrive proprio l'uso di Sawtooth Wave e Saw Wave Dullest in diversi layer, e l'appendice PC2 associa le rispettive numerazioni.
 
-## Byte relativo 184 — filtro? Ancora non dimostrato
+## Byte relativo 184 — Filter Coarse nell'editor PC2, scala PC1X sconosciuta
 
 L'altro test PC1X Next modifica il byte assoluto **474 = 290+184**, da **F4 (244)** a **00 (0)**, con ritorno byte-identico. I valori compaiono anche nel corpus PC2, dove questo byte assume **88 valori distinti**.
 
 La lettura di F4 come un intero **signed 8-bit** produrrebbe **-12**, e 00 produrrebbe **0**, ma questa è **solo una possibile rappresentazione numerica**: non è dimostrato che siano semitoni, centesimi, Hz, cutoff o Filter Coarse. I Program PC2 che condividono F4 includono 5th Saw Wave, Grand Piano e Alto Sax; la variabilità è reale ma il significato non è inferibile dal solo confronto dei nomi.
 
-**Stato del campo 474:** il PC1X Next ha riferito la conservazione del byte e una differenza sonora qualitativa al rollback; **nessuna identificazione definitiva del tipo di filtro o scala**.
+**Nuova prova controllata PC2:** nell'editor PC2 isolato, cambiando **Filter Coarse di Solar Lead da C3 a C4**, varia **un solo byte** nel Program decodificato, proprio il candidato assoluto **474**. Il **descrittore originale di 16 byte** corrisponde a quello nel dump PC1X secondo il confronto del collaboratore, ma i byte del descrittore non sono stati forniti qui. Questo è un sostegno funzionale forte per l'etichetta *Filter Coarse nel formato PC2*. **C3/C4 sono valori visualizzati nell'editor, non valori binari dimostrati**. Non sappiamo ancora come tradurre i valori nel PC1X in Hz, semitoni o altre unità.
+
+**Roundtrip PC1X OS 1.01:** sullo stesso offset 474, il PC1X ha restituito **F4 → 00** identico al file trasmesso e il rollback al backup originale; l'agente hardware ha eseguito il nostro validatore sui file reali con esito positivo. La differenza sonora rimane una percezione qualitativa non misurata. Questo prova conservazione e recupero del byte, **non** che la scala del filtro sia identica fra PC1X e PC2.
 
 ## Analisi statistica del contesto DSP (nuovo risultato offline)
 
@@ -86,17 +98,15 @@ Esempio estratto dalla decodifica **PC2** del Program *5th Saw Wave*, layer 1:
 
 [Script di analisi indipendente](../tools/profile_pc2_dsp_neighbors.py) e [workflow completato](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43410448385). I report JSON contengono soltanto statistiche e piccoli frammenti, non gli oggetti sonori completi.
 
-## Livelli di confidenza e responsabilità
+## Stato di ciascun campo
 
-| Osservazione | Confidenza | Base |
-|---|---|---|
-| PC2: coppia relativa 162–163 forma un ID keymap big-endian | **Alta** | Numerosi valori corrispondono alla tabella ufficiale, incluso 999 |
-| PC2: 174 = Sawtooth Wave, 177 = Saw Wave Dullest | **Documentato** | Manuale PC2 |
-| PC1X Next OS 1.01: byte 453 conserva modifica 174→177 | **Attestazione hardware** | SHA e dump di ritorno riferiti |
-| PC1X OS 1.01: coppia 452–453 è ID keymap a 16 bit | **Ipotesi molto plausibile** | Analogia strutturale PC2; byte alto non verificato direttamente |
-| PC1X OS 1.01: byte 474 causa cambiamento filtro | **Non dimostrato** | Test qualitativo senza misure e senza semantica verificata |
-| PC1X OS 2.02: stessa struttura Program | **Sconosciuto** | OS 2.02 studiato come firmware, non come dump Program |
-| Modifica libera oscillatori e DSP via SysEx | **Non dimostrata** | Richiede la decodifica e la verifica di altri campi |
+| Campo | Statistica PC2 | Controllo editor PC2 | Roundtrip su PC1X 1.01 |
+|---|---|---|---|
+| Keymap A, relativi 162–163 (452–453 layer 1) | ID a 16 bit compatibili con tabella ufficiale, incluso 999 | Cambia con un selettore keymap | **Sì, sul byte basso 453** (174→177), validatore locale passato |
+| Keymap B, relativi 158–159 (448–449 layer 1) | Da approfondire nel corpus PC2 | Cambia con un altro selettore keymap | **No**, ancora solo candidato per PC1X |
+| Filter Coarse, relativo 184 (474 layer 1) | 88 valori; regione DSP strutturata | **Sì:** C3→C4 modifica soltanto 474, descrittore 16 byte originale uguale a PC1X | **Sì**, F4→00 memorizzato/restituito; significato audio e unità ignoti |
+
+**Compatibilità OS 2.02:** nessuna delle prove hardware citate è stata effettuata su quella versione. Gli altri parametri di inviluppo, LFO, oscillatori e modulatori non sono ancora identificati.
 
 ## Codice per la ricerca e la consegna
 
@@ -104,7 +114,10 @@ Esempio estratto dalla decodifica **PC2** del Program *5th Saw Wave*, layer 1:
 - [verify_pc2_16bit_keymaps.py](../tools/verify_pc2_16bit_keymaps.py): ricostruisce ID a 16 bit, cerca 999 e raccoglie esempi su Program PC2.
 - [inspect_pc1x_program_layers.py](../tools/inspect_pc1x_program_layers.py): legge **solo offline** un Program OS 1.01 da file .syx, visualizza keymap candidate e byte filtro, non modifica il file.
 - [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py): verifica localmente SHA-256, dimensioni, checksum e modifiche isolate.
+- [Atlante JSON v0.2, con tre livelli di evidenza](../schemas/pc1x-layer-field-atlas-v0.2.json).
 - [Evidenze esterne PC1X Next](pc1x-next-os101-direct-observations.md).
+- [Modifiche controllate editor PC2 e validazione locale](../evidence/pc1x-next-cross-editor-2026-11-13.json).
+- [Profilazione dei due selettori nel corpus PC2](../tools/profile_pc2_stereo_keymap_pairs.py).
 
 Comando *solo quando il file locale è accessibile*, senza uso della tastiera:
 
