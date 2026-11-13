@@ -1,0 +1,443 @@
+{
+  "schema_version": "1.0",
+  "report_title": "PC2 Solar Lead — sorgenti e profondità di modulazione, 13 novembre 2026",
+  "provenance": {
+    "source": "User-uploaded README (4).md containing collaborator PC1X Next report",
+    "experimenter": "PC1X Next",
+    "editor": "PC2 Manager 1.1, Wine isolated with simulated MIDI",
+    "program": "Solar Lead",
+    "layer": 1,
+    "natural": "OFF",
+    "pc1x_midi_session_or_firmware_change": false,
+    "raw_pc2_body_files_or_manifest_available_to_this_research_agent": false,
+    "local_verifier_reported": "python tools/verify_pc2_modulation.py: 27 isolated changes, 9 exact resets, final rollback, 37 screenshots and SHA-256 hashes validated against full 1096-byte extracted body",
+    "independent_verification_scope": "Arithmetic and metadata only; not recomputation of source body hashes"
+  },
+  "reference_bodies": {
+    "original": {
+      "name": "manual-off.body",
+      "length_bytes": 1096,
+      "sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "filter_source1": {
+        "pc2_extracted_offset": 382,
+        "display": "ENV2",
+        "hex": "79"
+      }
+    },
+    "lfo1_selected": {
+      "sha256": "dd5d8850a9330cf715c66f6e8262b7ab969b0667334b28f746ecd9f7fdd11086",
+      "diff_to_original": {
+        "pc2_extracted_offset": 382,
+        "hex_before": "79",
+        "hex_after": "72",
+        "changed_bytes": 1
+      },
+      "filter_source1_display": "LFO1"
+    },
+    "filter_depth_variants_require": "lfo1_selected",
+    "filter_depth_variant_vs_lfo1_selected_diff_count": 1,
+    "filter_depth_variant_vs_original_diff_count": 2
+  },
+  "offset_alignment": {
+    "pc2_layer1_extracted_base": 194,
+    "pc1x_os101_candidate_layer1_base": 290,
+    "decoded_layer_stride_bytes": 232,
+    "previous_solar_lead_baseline_compared_bytes_per_layer": [
+      232,
+      232,
+      232,
+      206
+    ],
+    "valid_only_for": "Solar Lead specific PC2 Manager extraction vs PC1X OS 1.01 Program backup",
+    "general_plus96_rule_verified": false
+  },
+  "controls": [
+    {
+      "id": "filter_source1",
+      "editor_page": "Frequency (2POLE LOWPASS), DSP1",
+      "editor_control": "Source 1",
+      "kind": "enum",
+      "pc2_manager_extracted_offset": 382,
+      "relative_layer_offset": 188,
+      "pc1x_os101_candidate_first_layer_offset": 478,
+      "baseline_key": "original",
+      "baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "original_value": {
+        "label": "ENV2",
+        "raw": 121,
+        "hex": "79"
+      },
+      "isolated_variants": [
+        {
+          "label": "LFO1",
+          "raw": 114,
+          "hex": "72"
+        },
+        {
+          "label": "LFO1ph",
+          "raw": 115,
+          "hex": "73"
+        },
+        {
+          "label": "LFO2",
+          "raw": 116,
+          "hex": "74"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 1,
+      "pc1x_hardware_write_or_audio_tested": false
+    },
+    {
+      "id": "filter_source1_depth",
+      "editor_page": "Frequency (2POLE LOWPASS), DSP1",
+      "editor_control": "Source 1 numeric Depth (cents)",
+      "kind": "ct",
+      "pc2_manager_extracted_offset": 383,
+      "relative_layer_offset": 189,
+      "pc1x_os101_candidate_first_layer_offset": 479,
+      "baseline_key": "lfo1_selected",
+      "baseline_sha256": "dd5d8850a9330cf715c66f6e8262b7ab969b0667334b28f746ecd9f7fdd11086",
+      "original_value": {
+        "label": -1700,
+        "raw": 211,
+        "hex": "D3"
+      },
+      "isolated_variants": [
+        {
+          "label": -1600,
+          "raw": 212,
+          "hex": "D4"
+        },
+        {
+          "label": -1300,
+          "raw": 215,
+          "hex": "D7"
+        },
+        {
+          "label": -600,
+          "raw": 222,
+          "hex": "DE"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 2,
+      "pc1x_hardware_write_or_audio_tested": false
+    },
+    {
+      "id": "pitch_source1",
+      "editor_page": "Pitch",
+      "editor_control": "Source 1",
+      "kind": "enum",
+      "pc2_manager_extracted_offset": 366,
+      "relative_layer_offset": 172,
+      "pc1x_os101_candidate_first_layer_offset": 462,
+      "baseline_key": "original",
+      "baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "original_value": {
+        "label": "OFF",
+        "raw": 0,
+        "hex": "00"
+      },
+      "isolated_variants": [
+        {
+          "label": "MWheel",
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "label": "Breath",
+          "raw": 2,
+          "hex": "02"
+        },
+        {
+          "label": "MIDI03",
+          "raw": 3,
+          "hex": "03"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 1,
+      "pc1x_hardware_write_or_audio_tested": false
+    },
+    {
+      "id": "pitch_source1_depth",
+      "editor_page": "Pitch",
+      "editor_control": "Source 1 numeric Depth (cents)",
+      "kind": "ct",
+      "pc2_manager_extracted_offset": 367,
+      "relative_layer_offset": 173,
+      "pc1x_os101_candidate_first_layer_offset": 463,
+      "baseline_key": "original",
+      "baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "original_value": {
+        "label": 0,
+        "raw": 0,
+        "hex": "00"
+      },
+      "isolated_variants": [
+        {
+          "label": 1,
+          "raw": 1,
+          "hex": "01"
+        },
+        {
+          "label": 4,
+          "raw": 4,
+          "hex": "04"
+        },
+        {
+          "label": 11,
+          "raw": 11,
+          "hex": "0B"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 1,
+      "pc1x_hardware_write_or_audio_tested": false
+    },
+    {
+      "id": "amp_source1",
+      "editor_page": "Amplification (FINAL AMP)",
+      "editor_control": "Source 1",
+      "kind": "enum",
+      "pc2_manager_extracted_offset": 414,
+      "relative_layer_offset": 220,
+      "pc1x_os101_candidate_first_layer_offset": 510,
+      "baseline_key": "original",
+      "baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "original_value": {
+        "label": "MIDI13",
+        "raw": 13,
+        "hex": "0D"
+      },
+      "isolated_variants": [
+        {
+          "label": "MIDI14",
+          "raw": 14,
+          "hex": "0E"
+        },
+        {
+          "label": "MIDI15",
+          "raw": 15,
+          "hex": "0F"
+        },
+        {
+          "label": "Ctl A",
+          "raw": 16,
+          "hex": "10"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 1,
+      "pc1x_hardware_write_or_audio_tested": false
+    },
+    {
+      "id": "amp_source1_depth",
+      "editor_page": "Amplification (FINAL AMP)",
+      "editor_control": "Source 1 numeric Depth (dB)",
+      "kind": "db",
+      "pc2_manager_extracted_offset": 415,
+      "relative_layer_offset": 221,
+      "pc1x_os101_candidate_first_layer_offset": 511,
+      "baseline_key": "original",
+      "baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "original_value": {
+        "label": -5,
+        "raw": 251,
+        "hex": "FB"
+      },
+      "isolated_variants": [
+        {
+          "label": -4,
+          "raw": 252,
+          "hex": "FC"
+        },
+        {
+          "label": -1,
+          "raw": 255,
+          "hex": "FF"
+        },
+        {
+          "label": 6,
+          "raw": 6,
+          "hex": "06"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 1,
+      "pc1x_hardware_write_or_audio_tested": false
+    },
+    {
+      "id": "fun1_function",
+      "editor_page": "FUN 1",
+      "editor_control": "Function",
+      "kind": "enum",
+      "pc2_manager_extracted_offset": 233,
+      "relative_layer_offset": 39,
+      "pc1x_os101_candidate_first_layer_offset": 329,
+      "baseline_key": "original",
+      "baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "original_value": {
+        "label": "a+b",
+        "raw": 1,
+        "hex": "01"
+      },
+      "isolated_variants": [
+        {
+          "label": "a-b",
+          "raw": 2,
+          "hex": "02"
+        },
+        {
+          "label": "(a+b)/2",
+          "raw": 3,
+          "hex": "03"
+        },
+        {
+          "label": "a/2+b",
+          "raw": 4,
+          "hex": "04"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 1,
+      "pc1x_hardware_write_or_audio_tested": false
+    },
+    {
+      "id": "fun1_input_a",
+      "editor_page": "FUN 1",
+      "editor_control": "Input a",
+      "kind": "enum",
+      "pc2_manager_extracted_offset": 234,
+      "relative_layer_offset": 40,
+      "pc1x_os101_candidate_first_layer_offset": 330,
+      "baseline_key": "original",
+      "baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "original_value": {
+        "label": "MWheel",
+        "raw": 1,
+        "hex": "01"
+      },
+      "isolated_variants": [
+        {
+          "label": "Breath",
+          "raw": 2,
+          "hex": "02"
+        },
+        {
+          "label": "MIDI03",
+          "raw": 3,
+          "hex": "03"
+        },
+        {
+          "label": "Foot",
+          "raw": 4,
+          "hex": "04"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 1,
+      "pc1x_hardware_write_or_audio_tested": false
+    },
+    {
+      "id": "fun1_input_b",
+      "editor_page": "FUN 1",
+      "editor_control": "Input b",
+      "kind": "enum",
+      "pc2_manager_extracted_offset": 235,
+      "relative_layer_offset": 41,
+      "pc1x_os101_candidate_first_layer_offset": 331,
+      "baseline_key": "original",
+      "baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "original_value": {
+        "label": "MPress",
+        "raw": 33,
+        "hex": "21"
+      },
+      "isolated_variants": [
+        {
+          "label": "BMPress",
+          "raw": 34,
+          "hex": "22"
+        },
+        {
+          "label": "PWheel",
+          "raw": 35,
+          "hex": "23"
+        },
+        {
+          "label": "Bi-Mwl",
+          "raw": 36,
+          "hex": "24"
+        }
+      ],
+      "isolated_diff_from_selected_baseline": 1,
+      "isolated_diff_from_original": 1,
+      "pc1x_hardware_write_or_audio_tested": false
+    }
+  ],
+  "route_observation": {
+    "editor_page": "Frequency (2POLE LOWPASS), DSP1",
+    "source_selector_id": "filter_source1",
+    "source_selector_pc2_offset": 382,
+    "pc1x_candidate_first_layer_offset": 478,
+    "lfo1_selector_code_hex": "72",
+    "depth_control_id": "filter_source1_depth",
+    "depth_pc2_offset": 383,
+    "depth_pc1x_candidate_offset": 479,
+    "destination_description": "frequency parameter within the selected 2POLE LOWPASS DSP1 block in PC2 Manager",
+    "universal_destination_identifier_found": false,
+    "actual_sound_engine_modulation_on_pc1x_tested": false,
+    "separation_supported_by": "Source and numeric Depth changed different bytes; intermediate baseline prevents miscounting changed bytes"
+  },
+  "other_controls_visible_but_not_isolated": {
+    "pitch_source2": "LFO1 originally",
+    "pitch_source2_depth_selector": "FUN1",
+    "pitch_source2_min_cents": 0,
+    "pitch_source2_max_cents": 50,
+    "frequency_dsp1_source2": "ON",
+    "frequency_dsp1_source2_depth_selector": "Data",
+    "frequency_dsp1_source2_min_cents": 0,
+    "frequency_dsp1_source2_max_cents": 7200,
+    "amp_source2": "OFF",
+    "amp_source2_depth_selector": "OFF",
+    "env_control_page": [
+      "Source",
+      "Depth",
+      "Adjust"
+    ],
+    "additional_FUN_pages": "visible as selectable but not explored",
+    "note": "On Source 2 row, control labeled Depth is a SOURCE SELECTOR, not numeric Source 1 Depth"
+  },
+  "sampled_numeric_observations": {
+    "pitch_depth_cents": "PC2 editor Source1 Depth samples 0,1,4,11 ct equal unsigned raw codes 0,1,4,11; no global conversion proven",
+    "amp_depth_db": "PC2 samples -5,-4,-1,+6 dB equal two's-complement signed8 raw codes FB,FC,FF,06; other range untested",
+    "filter_depth_cents": "Four PC2 editor points -1700,-1600,-1300,-600 ct for D3,D4,D7,DE; no general algorithm established",
+    "source_enumerations": "At least MWheel=01, Breath=02, MIDI03=03 shared across Pitch Source1 and FUN1 Input a; not proven universal",
+    "function_enumerations": "Function: a+b 01, a-b 02, (a+b)/2 03, a/2+b 04",
+    "pitch_source1_baseline_zero": "OFF=00",
+    "filter_source1_baseline": "ENV2=79"
+  },
+  "verification": {
+    "accepted_isolated_variants": 27,
+    "accepted_exact_baseline_resets": 9,
+    "final_original_rollback_reported": true,
+    "screenshot_count_reported": 37,
+    "manifest_sha256": "08804353c0799a8fde5a56d6449628d581d95fec1ecad9e26c5ad7b7be2829c6",
+    "one_byte_diffs_vs_their_specific_reference": true
+  },
+  "evidence_tiers": {
+    "STAT_PC2": "Independent corpus profiling pending",
+    "EDITOR_PC2": "Nine controls × three variants locally verified in PC2 Manager",
+    "DEVICE_PC1X": "Not tested; only baseline Solar Lead body alignment"
+  },
+  "limits": [
+    "Do not infer universal destination byte; destination is inferred from page/DSP block context",
+    "Do not confuse Source2 Depth source selector with Source1 numeric depth",
+    "Do not conflate two-byte total differences in filter-depth variants with two fields changed in isolated LFO1 baseline",
+    "Do not apply signed8 Amp Depth or Filter cents rule outside tested samples or transfer unit conversion to PC1X OS 1.01",
+    "Other FUN functions, Source2 Min/Max and Depth source routings remain uncharacterized",
+    "No OS 2.02 Program format or PC1X DSP behavior proven"
+  ]
+}
