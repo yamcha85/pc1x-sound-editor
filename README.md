@@ -13,6 +13,14 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Verifica otto Program/layer DSP ufficiali: 8/8 integrità confermata
+
+Il nuovo handoff di PC1X Next contiene **otto finestre da 34 byte** (sette Program GM PC2 distinti) e gli hash completi di ogni frame/body. Il controllo [GitHub Actions](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43513457497) ha **ricalcolato e confermato tutti gli 8/8 campioni**, gli SHA-256 di sette Program distinti e anche **lo SHA-256 dell'archivio ZIP ufficiale**, identico a quello del collaboratore. Un'iniziale discrepanza per Bottle Blow era un errore di trascrizione nel registro di ricerca, ora corretto; non nel dump dell'altro agente.
+
+**Non sono però state fornite etichette delle funzioni DSP o prove di sostituzione delle funzioni con PC2 Manager.** I byte relativi `183/199` restano possibili discriminanti strutturali, non ID di algoritmi dimostrati. La prossima richiesta al collaboratore è **solo acquisire nell'editor i nomi DSP1/DSP2 dei medesimi otto Program/layer** e verificare se PC2 Manager esponga la sostituzione della funzione, senza alterare il PC1X.
+
+[Rapporto sugli otto casi](docs/pc2-dsp-eight-window-handoff-2026-11-13.md) · [Dati e hash verificati](evidence/pc2-dsp-eight-window-handoff-2026-11-13.json) · [Validatore indipendente](tools/verify_pc2_dsp_eight_handoff.py).
+
 ## Nuovo studio offline: record DSP ripetuti e scelta Program per calibrazione (13/11/2026)
 
 Sul corpus ufficiale PC2 di **293 layer**, la scansione ha trovato **tre marcatori costanti** ai relativi **182=`50`**, **198=`51`**, **214=`52`**, distanziati di **16 byte**. I byte successivi **183** e **199** assumono rispettivamente **19** e **13** valori distinti: sono buoni punti per correlare l'editor con il formato, **non identificativi di algoritmo già confermati**. È disponibile una shortlist di Program/layer GM ufficiali con valori differenti per una verifica mirata.
