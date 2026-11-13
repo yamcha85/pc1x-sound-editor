@@ -13,6 +13,14 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Nuovo traguardo: Ampenv Loop e Loop Count (13/11/2026)
+
+PC1X Next ha isolato due controlli dell'editor PC2 Manager (**Loop** e **Loop Count**) che occupano **un unico byte**, relativo al layer **103**: nel Program Solar Lead PC1X OS 1.01 il candidato è **393** (quindi **625, 857, 1089** negli altri layer). Loop corrisponde ai codici editor `00,01,02,03,05,06,07` con maschera **`0x07`**; il contatore Inf/1x/2x/3x contribuisce `00,08,10,18`; la prova combinata **Seg3F + 2x = `13`** conferma l'uso dei due gruppi di bit nello stesso byte. Il codice `04` e i contatori superiori sono ancora ignoti.
+
+Il collaboratore riferisce **13 campioni validati** (inclusi 3 reset esatti) nel solo **editor PC2**. La nostra scansione indipendente di **293 layer PC2 GM ufficiali** trova però sempre **`00`** a questo offset: **non conferma i codici non nulli**. Nessun test DEVICE_PC1X per Loop. Il byte **406** resta sconosciuto.
+
+[Studio Loop/Count](docs/pc1x-ampenv-loop-2026-11-13.md) · [Atlante v0.6](schemas/pc1x-layer-field-atlas-v0.6.json) · [Validatore metadati e lettore bitfield](tools/inspect_ampenv_loop.py).
+
 ## Aggiornamento: 13 campi Ampenv isolati (13/11/2026)
 
 Il nuovo resoconto **PC1X Next** descrive **39 modifiche isolate** (3 per ognuno di 13 campi `Ampenv`) in **PC2 Manager 1.1**, su Solar Lead layer 1 con **Natural OFF**. Sono state riferite come verificate localmente anche 39 immagini e 9 ripristini esatti; gli originali non sono disponibili in questo repository.
