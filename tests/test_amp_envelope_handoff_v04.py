@@ -79,6 +79,9 @@ class TestEnvelopeHandoff(unittest.TestCase):
         self.assertEqual(summary["natural_raw_value_distribution"],
                          [{"raw_value":0,"count":1},{"raw_value":1,"count":1}])
         self.assertEqual(summary["fields"]["attack1_time"]["distinct_raw_values"],2)
+        self.assertEqual(summary["by_natural_raw_value"]["0"]["layers"],1)
+        self.assertEqual(summary["by_natural_raw_value"]["1"]["layers"],1)
+        self.assertEqual(summary["by_natural_raw_value"]["0"]["fields"]["attack1_time"]["nonzero_count"],1)
 
     def test_wrong_size_rejected(self):
         self.assertEqual(extract_layers([{"name":"X","data":bytes(800)}]),[])
