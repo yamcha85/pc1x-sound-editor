@@ -1,0 +1,287 @@
+{
+  "schema_version": "0.2",
+  "purpose": "Research-only cross-device field atlas with evidence tiers: PC2 statistics / controlled PC2 editor / actual PC1X OS 1.01 echo",
+  "installation_ready": false,
+  "evidence_scope": {
+    "pc2": "293 candidate layers decoded offline from 128 official GM Programs",
+    "pc1x_os_101": "User-supplied PC1X Next lab report; raw .syx not independently inspected in this repository",
+    "pc1x_os_202": "Firmware update analyzed, but ordinary User Program layout not validated"
+  },
+  "candidate_body_layout": {
+    "common_prefix_bytes": 290,
+    "layer_stride_bytes": 232,
+    "max_layers": 4,
+    "decoded_body_sizes": [
+      522,
+      754,
+      986,
+      1218
+    ],
+    "absolute_offset_formula": "290 + layer_index * 232 + relative_offset; layer_index=0..3"
+  },
+  "fields": [
+    {
+      "id": "keymap_id_candidate",
+      "relative_offset": 162,
+      "width_bytes": 2,
+      "endian": "big",
+      "number_type": "unsigned",
+      "bit_width": 16,
+      "absolute_offsets_per_layer": [
+        [
+          452,
+          453
+        ],
+        [
+          684,
+          685
+        ],
+        [
+          916,
+          917
+        ],
+        [
+          1148,
+          1149
+        ]
+      ],
+      "semantics_pc2": "high-confidence keymap ID: verified against documented IDs 174, 177, 274, 280, 999",
+      "semantics_pc1x_os101": "candidate; low byte offset 453 altered and roundtripped in external hardware test; high byte not checked",
+      "semantics_pc1x_os202": "unknown",
+      "allowed_ids": "not established for PC1X; depend on installed Sound ROM",
+      "examples_pc2": [
+        {
+          "id": 174,
+          "name": "Sawtooth Wave"
+        },
+        {
+          "id": 175,
+          "name": "Saw Wave Dull"
+        },
+        {
+          "id": 176,
+          "name": "Saw Wave Duller"
+        },
+        {
+          "id": 177,
+          "name": "Saw Wave Dullest"
+        },
+        {
+          "id": 274,
+          "name": "Marimba"
+        },
+        {
+          "id": 280,
+          "name": "Layer Vibes"
+        },
+        {
+          "id": 999,
+          "name": "Silence"
+        }
+      ],
+      "reference": "https://kurzweil.com/wp-content/uploads/2019/10/pc2kbd.pdf",
+      "field_role": "stereo keymap selector A; Left/Right assignment unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "two-byte unsigned big-endian keymap IDs consistent with official PC2 keymap table, including ID 999"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "one of two independent PC2 editor keymap selectors changes this field; reported from controlled editor diff"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "low byte 453 changed 174→177, returned byte-identically on OS 1.01; raw bytes locally validated by collaborator; high byte 452 not independently examined here"
+        }
+      ],
+      "pc1x_os101_local_validator_status": "passed_in_external_PC1X_Next_environment"
+    },
+    {
+      "id": "stereo_keymap_selector_b_candidate",
+      "field_role": "second stereo keymap selector; no Left/Right assignment",
+      "relative_offset": 158,
+      "width_bytes": 2,
+      "endian": "big",
+      "number_type": "candidate unsigned16",
+      "absolute_offsets_per_layer": [
+        [
+          448,
+          449
+        ],
+        [
+          680,
+          681
+        ],
+        [
+          912,
+          913
+        ],
+        [
+          1144,
+          1145
+        ]
+      ],
+      "semantics_pc2": "controlled PC2 editor change maps to this field, as reported; exact keymap ID values not provided",
+      "semantics_pc1x_os101": "no device experiment for this field; structural candidate only",
+      "semantics_pc1x_os202": "unknown",
+      "stereo_enable_flag": "unknown/unverified",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "structural candidate from relative positions in 232-byte record; value distribution not yet independently studied"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "reported one-to-one mapping between second PC2 editor stereo-keymap selector and this field"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "not tested in PC1X Next; no hardware echo evidence"
+        }
+      ]
+    },
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "relative_offset": 184,
+      "width_bytes": 1,
+      "number_type": "unknown",
+      "absolute_offsets_per_layer": [
+        [
+          474
+        ],
+        [
+          706
+        ],
+        [
+          938
+        ],
+        [
+          1170
+        ]
+      ],
+      "semantics_pc2": "strong support from isolated PC2 editor: Solar Lead Filter Coarse C3→C4 changes a single byte at decoded offset 474; 16-byte original descriptor reported identical to PC1X dump",
+      "semantics_pc1x_os101": "byte 474 changed F4→00, accepted and returned byte-identically in reported hardware experiment; local validator passed according to collaborator",
+      "signed8_interpretation": "possible, not confirmed: F4 would correspond to -12, 00 to 0",
+      "semitone_or_hz_mapping": "not demonstrated",
+      "semantics_pc1x_os202": "unknown",
+      "pc2_neighborhood_observations": {
+        "dataset": "293 candidate layers in official PC2 GMRAM Programs",
+        "relative_offset_182": {
+          "unique_values": 1,
+          "constant_hex": "50"
+        },
+        "relative_offset_183": {
+          "unique_values": 19,
+          "most_common": [
+            {
+              "value": 2,
+              "count": 103
+            },
+            {
+              "value": 15,
+              "count": 42
+            },
+            {
+              "value": 16,
+              "count": 26
+            },
+            {
+              "value": 19,
+              "count": 25
+            }
+          ]
+        },
+        "relative_offset_184": {
+          "unique_values": 88,
+          "examples": [
+            {
+              "value_hex": "f4",
+              "occurrences": 3
+            },
+            {
+              "value_hex": "00",
+              "occurrences": 23
+            }
+          ]
+        },
+        "relative_offset_185": {
+          "zeros": 286,
+          "total": 293
+        },
+        "example_pc2": "5th Saw Wave, layer 1: 180..185 = 01 00 50 02 f4 00",
+        "semantic_status": "unknown; selectors/parameters not identified"
+      },
+      "editor_experiment": {
+        "setting": "Filter Coarse",
+        "display_value_before": "C3",
+        "display_value_after": "C4",
+        "changed_decoded_offsets": [
+          474
+        ],
+        "encoded_byte_before_after": "not supplied",
+        "descriptor_comparison": {
+          "size_bytes": 16,
+          "original_equal_to_pc1x_dump": "reported",
+          "raw_bytes_available": false
+        },
+        "interpretation": "supports field identity but not PC1X numeric scale or physical units"
+      },
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "byte relative 184 has 88 values across 293 records and follows structured region at relative 182-183"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "only offset 474 changes when Filter Coarse display goes C3→C4 in isolated PC2 editor; 16-byte descriptor matches original PC1X"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "offset 474 F4→00 accepted and returned byte-identically after PC1X Next OS 1.01 transfer and rollback; subjective audio difference not measured"
+        }
+      ]
+    }
+  ],
+  "mandatory_interpretation_rules": [
+    "A roundtripped byte does not prove its audio effect",
+    "PC2 data does not prove PC1X OS 2.02 compatibility",
+    "Do not send compiled programs or firmware patches based on this research-only atlas",
+    "Instrument-specific Sound ROM and version compatibility must be verified independently",
+    "Stereo left/right labels are unknown; A/B are neutral labels only",
+    "C3→C4 are PC2 editor labels and do not establish PC1X Hz/semitones or numeric conversion",
+    "Local validator pass was reported by PC1X Next; the actual .syx files were not accessible to this research agent"
+  ],
+  "evidence_scales": {
+    "statistical_correlation": {
+      "id": "STAT_PC2",
+      "meaning": "Observed frequency / structure in official PC2 Program corpus; cannot assign semantics by itself"
+    },
+    "controlled_pc2_editor": {
+      "id": "EDITOR_PC2",
+      "meaning": "One control changed in an isolated PC2 editor; mapped to a changed decoded-body field, as reported by PC1X Next"
+    },
+    "actual_pc1x_hardware": {
+      "id": "DEVICE_PC1X",
+      "meaning": "Actual PC1X Program sent and returned byte-identically, with rollback; reported by PC1X Next and local validator passed"
+    },
+    "independent_raw_files_available_to_research_agent": false
+  },
+  "evidence_corpus": {
+    "primary_device_version_reported": "PC1X OS 1.01",
+    "firmware_update_analysed_separately": "PC1X OS 2.02",
+    "actual_dump_validation": "reported successful PC1X Next local execution of tools/validate_pc1x_next_os101.py on three real .syx files",
+    "actual_raw_files_in_repository": false,
+    "editor_controlled_source": "PC1X Next report on isolated PC2 editor",
+    "related_files": [
+      "evidence/pc1x-next-os101-solar-lead.json",
+      "evidence/pc1x-next-cross-editor-2026-11-13.json"
+    ]
+  },
+  "stereo_status": {
+    "keymap_selector_fields_correlated": true,
+    "orientation_left_vs_right": "unknown",
+    "stereo_enable_parameter_offset": "unknown",
+    "pc1x_os101_stereo_mode_acceptance": "not tested"
+  }
+}
