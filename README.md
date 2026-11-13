@@ -15,7 +15,11 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 
 ## Ricerca approfondita del motore sonoro
 
-**Scoperta confermata:** il README nell'aggiornamento ufficiale v2.02 dichiara che il file contiene **Operating System + Preset Objects**. [Rapporto offline aggiornato](docs/offline-research-2026-11-13.md) · [Handoff agente che acquisisce dump](docs/handoff-device-agent.md).
+**Risultato principale aggiornato:** il README ufficiale OS 2.02 conferma che il pacchetto PC1X include **Operating System + Preset Objects**. In parallelo, il parser sperimentale ha ricostruito con successo **138/138 Program SysEx PC2** (128 bitstream 7-bit, 10 nibble) e ha individuato il modello dimensionale `290 + 232×N` per 128 programmi GM. **Non è ancora stata dimostrata compatibilità del formato con PC1X.**
+
+- [Nuovo rapporto: codec PC2, layer da 232 byte e candidati parametro](docs/pc2-object-codec-and-layer-analysis.md)
+- [Rapporto firmware PC1X](docs/offline-research-2026-11-13.md)
+- [Handoff all'agente che acquisisce i dump](docs/handoff-device-agent.md)
 
 [**Piano firmware → motore sonoro → parametri profondi**](docs/sound-engine-research.md) · [Esperimenti A/B sui Program SysEx](docs/sysex-a-b-experiments.md) · [Schema di handoff fra agenti](schemas/sound-recipe-schema.json).
 
@@ -23,7 +27,7 @@ Il futuro agente di installazione è **separato**: riceverà solo Program e spec
 
 ## Analizzare il firmware ufficiale
 
-Richiede Python 3.9+ senza dipendenze esterne.
+Gli script base richiedono Python 3.9+. Il disassemblaggio diagnostico opzionale usa `capstone>=5,<6`; nessuno degli strumenti trasmette MIDI.
 
 ~~~bash
 python tools/analyze_firmware.py --download --output reports/official-firmware.json
@@ -39,6 +43,17 @@ L'archivio viene scaricato da Kurzweil in firmware/ (ignorata da Git).
 Lo script legge lo ZIP senza estrarlo su disco, conta i file MIDI, ricostruisce i messaggi SysEx e calcola hash, dimensioni, header e frammenti. Non trasmette MIDI.
 
 **Esecuzione su GitHub:** apri la scheda **Actions** → **Analyze PC1X firmware** → **Run workflow**. L'azione scarica l'archivio sul runner e pubblica soltanto il rapporto JSON come artifact **pc1x-firmware-analysis**.
+
+## Analisi PC2 Program (offline, senza tastiera)
+
+~~~bash
+python tools/decode_pc2_program_objects.py --output reports/pc2-decoded-programs.json
+python tools/profile_pc2_parameter_candidates.py --output reports/pc2-candidate-parameter-offsets.json
+# Confronto di piccoli fingerprint tra PC2 e PC1X, non installazione:
+python tools/match_pc1x_pc2_fingerprints.py firmware/PC1X_COMB202.zip --output reports/cross-model-fingerprints.json
+~~~
+
+Sono metadati e statistiche relativi a Program ufficiali PC2; non producono Program PC1X pronti da inviare. Il byte di controllo finale non è stato ancora verificato.
 
 ## Materiali e metodologia
 
