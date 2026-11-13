@@ -48,6 +48,30 @@ Il report del collaboratore dichiara **27 varianti di un solo byte** rispetto al
 - La pagina Pitch mostrava Source 2 già LFO1, il selettore di Depth FUN1, Min 0 ct e Max 50 ct. La pagina Frequency mostrava Source 2 ON, selettore Depth Data, Min 0 ct e Max 7200 ct. In Amplification Source 2 e il relativo selettore erano OFF. Sono **soltanto valori UI di riferimento**, non campi binari isolati nella serie.
 - Env Control mostrava Source, Depth e Adjust, non modificati in questi test. Gli altri FUN, i routing Source 2, i limiti Min/Max, gli altri DSP e la semantica fisica del motore restano aperti.
 
+## Risultati statistici indipendenti su 293 layer PC2 GM
+
+La pipeline [GitHub Actions](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43449074795) ha completato con successo i test e la profilazione dei **128 Program GM ufficiali PC2**, da cui sono stati decodificati **293 layer**. Sono distribuzioni **STAT_PC2**, indipendenti dal laboratorio PC2 Manager; le etichette dei campi provengono dal test **EDITOR_PC2**.
+
+| Campo relativo al layer | Valori raw distinti | Raw `00` su 293 |
+|---|---:|---:|
+| FUN 1 Function (39) | 15 | 107 |
+| FUN 1 Input a (40) | 31 | 148 |
+| FUN 1 Input b (41) | 31 | 146 |
+| Pitch Source 1 (172) | 12 | 182 |
+| Pitch Source 1 Depth (173) | 49 | 185 |
+| Filter Source 1 (188) | 18 | 159 |
+| Filter Source 1 Depth (189) | 64 | 164 |
+| Amp Source 1 (220) | 16 | 194 |
+| Amp Source 1 Depth (221) | 39 | 192 |
+
+Riscontro particolarmente pertinente al routing trovato: **3 layer** utilizzano il codice `72` (*LFO1*) nel campo **Filter Source 1**, ma i rispettivi Depth sono **`E9` (2 layer) e `30` (1 layer)**, valori **non presenti** nella tabella di intensità misurata dall'altro agente (`D3/D4/D7/DE`). **Non** possiamo quindi associare a `E9` o `30` una profondità in cents con le prove attuali.
+
+Il codice filtro **ENV2=`79`** compare in **65 layer**, mentre Filter Source 1=`00` in **159 layer**. Per Pitch Source 1, **182 layer** hanno contemporaneamente Source 1=`00` e Depth=`00`, ma **3 layer** hanno una sorgente non nulla con Depth=`00`. Il parser deve quindi tenere distinti selettore e intensità anche quando uno dei due è a zero.
+
+I campi FUN sono molto più vari dei quattro punti dell'editor: ad esempio FUN 1 Function possiede **15 valori raw distinti**, incluse opzioni non isolate nel test. Questo **non autorizza** a inventare i nomi delle funzioni sconosciute.
+
+I dati indipendenti sono archiviati nel report JSON `pc2-modulation-source1-depth-fun1.json` dell'artefatto GitHub Actions. Le statistiche di utilizzo non provano la riproduzione audio sulla PC1X.
+
 ## Candidati nei quattro layer PC1X OS 1.01
 
 | Layer | FUN1 (Function, Input a/b) | Pitch Source1 / Depth | Filter Source1 / Depth | Amp Source1 / Depth |
