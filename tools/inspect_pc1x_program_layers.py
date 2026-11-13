@@ -19,6 +19,7 @@ from profile_pc2_keymap_field import DOCUMENTED_KEYMAPS
 from inspect_lfo_fields import inspect_layer_lfos
 from inspect_modulation_fields import inspect_layer_modulation
 from inspect_source2_fields import inspect_layer_source2
+from inspect_dsp1_function import inspect_layer_dsp1
 from inspect_ampenv_segments import inspect_layer_segments
 
 COMMON = 290
@@ -103,6 +104,7 @@ def inspect_decoded_body(data: bytes) -> dict:
             "lfo1_lfo2_candidates_v07": inspect_layer_lfos(data, i),
             "modulation_source1_depth_fun1_candidates_v08": inspect_layer_modulation(data, i),
             "source2_quartet_candidates_v09": inspect_layer_source2(data, i),
+            "dsp1_function_candidate_v010": inspect_layer_dsp1(data, i),
             "amplitude_envelope_candidates": inspect_amp_envelope_candidate(data, start),
             "ampenv_segment_candidates_v05": inspect_layer_segments(data, i),
             "stereo_bit_0x20_candidate":{
@@ -170,6 +172,8 @@ def inspect_decoded_body(data: bytes) -> dict:
             "Filter Depth tests used LFO1-selected intermediate body and show two differences versus original but one versus that intermediate",
             "Source2 Depth-source selector, Min/Max and Source2 are four adjacent fields for Pitch/Filter/Amp; numeric encodings are only sampled PC2 editor values",
             "Pitch Max Depth raw 2E displays 110ct, inconsistent with global 5ct/raw extrapolation",
+            "PC2 Manager normalized Solar Lead A/B: DSP1 function rel183 raw02=2POLE LOWPASS and raw03=BANDPASS FILT; no PC1X device test or universal algorithm table",
+            "PC2 Manager DSP GUI rollback returned selector rel183 but left unassigned rel227 changed 05->01; visually restoring Clipping does not prove byte-identical rollback",
             "Evidence tiers report PC1X Next experiments, not independently verified raw files in this repository"
         ]
     }
