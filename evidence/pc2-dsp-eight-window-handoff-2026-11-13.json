@@ -131,14 +131,27 @@
   ],
   "next_required_observation": "Match Program+layer to actual DSP1/DSP2 function labels and page parameter names inside PC2 Manager; first verify whether replacing DSP functions is exposed by PC2 Manager",
   "evidence_tiers": {
-    "STAT_PC2": "structural code pattern from official corpus; independent integrity re-check pending",
+    "STAT_PC2": "All eight reported 34-byte windows, 7 unique Program object frame/body hashes, and the official ZIP SHA-256 independently verified against same official GM bank",
     "EDITOR_PC2": "NO screenshots, no function label collection, no feasibility check of replacement in this report",
     "DEVICE_PC1X": "No hardware tests in this report"
   },
   "limitations": [
-    "Frame/body SHA-256 values are collaborator-reported and have not yet been independently recomputed",
     "Elec Piano 2 layers 1 and 2 share one Program frame hash/body hash by design; they are two layer windows of the same Program object",
     "Raw code 183 and 199 NOT confirmed as DSP algorithm identifiers",
-    "No byte writing or PC1X sound effect validation"
-  ]
+    "No byte writing or PC1X sound effect validation",
+    "While byte integrity is now independently verified, no PC2 Manager GUI labels or DSP function replacement capability were checked in this handoff"
+  ],
+  "independent_verification": {
+    "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43513457497",
+    "program_messages_in_official_archive": 128,
+    "official_archive_sha256": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+    "zip_sha256_matches_collaborator": true,
+    "unique_program_objects_verified": 7,
+    "layer_windows_verified": 8,
+    "frame_sha256_verified_for_all": true,
+    "decoded_body_sha256_verified_for_all": true,
+    "window_34_byte_verified_for_all": true,
+    "status": "All 8 independently verified against official GMRAM.zip",
+    "dsp_labels_or_replace_capability_verified": false
+  }
 }
