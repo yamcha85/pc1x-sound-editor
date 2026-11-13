@@ -2126,7 +2126,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 8 distinct raw codes, 63 occurrences of raw 00; raw range 0..118. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2138,7 +2138,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 8,
+        "min": 0,
+        "max": 118,
+        "zero": 63
+      }
     },
     {
       "id": "lfo1_min_rate_candidate",
@@ -2190,7 +2196,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 34 distinct raw codes, 13 occurrences of raw 00; raw range 0..158. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2202,7 +2208,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 34,
+        "min": 0,
+        "max": 158,
+        "zero": 13
+      }
     },
     {
       "id": "lfo1_max_rate_candidate",
@@ -2254,7 +2266,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 23 distinct raw codes, 62 occurrences of raw 00; raw range 0..145. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2266,7 +2278,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 23,
+        "min": 0,
+        "max": 145,
+        "zero": 62
+      }
     },
     {
       "id": "lfo1_phase_candidate",
@@ -2318,7 +2336,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 3 distinct raw codes, 279 occurrences of raw 00; raw range 0..2. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2330,7 +2348,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 3,
+        "min": 0,
+        "max": 2,
+        "zero": 279
+      }
     },
     {
       "id": "lfo1_shape_candidate",
@@ -2382,7 +2406,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 13 distinct raw codes, 29 occurrences of raw 00; raw range 0..26. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2394,7 +2418,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 13,
+        "min": 0,
+        "max": 26,
+        "zero": 29
+      }
     },
     {
       "id": "lfo2_rate_control_candidate",
@@ -2446,7 +2476,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 5 distinct raw codes, 247 occurrences of raw 00; raw range 0..98. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2458,7 +2488,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 5,
+        "min": 0,
+        "max": 98,
+        "zero": 247
+      }
     },
     {
       "id": "lfo2_min_rate_candidate",
@@ -2510,7 +2546,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 28 distinct raw codes, 99 occurrences of raw 00; raw range 0..134. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2522,7 +2558,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 28,
+        "min": 0,
+        "max": 134,
+        "zero": 99
+      }
     },
     {
       "id": "lfo2_max_rate_candidate",
@@ -2574,7 +2616,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 9 distinct raw codes, 245 occurrences of raw 00; raw range 0..93. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2586,7 +2628,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 9,
+        "min": 0,
+        "max": 93,
+        "zero": 245
+      }
     },
     {
       "id": "lfo2_phase_candidate",
@@ -2638,7 +2686,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 4 distinct raw codes, 288 occurrences of raw 00; raw range 0..3. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2650,7 +2698,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 4,
+        "min": 0,
+        "max": 3,
+        "zero": 288
+      }
     },
     {
       "id": "lfo2_shape_candidate",
@@ -2702,7 +2756,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official PC2 GM Program corpus frequency profile pending; no semantics proven by distribution"
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 11 distinct raw codes, 102 occurrences of raw 00; raw range 0..25. Distribution does not establish Hz conversion or audio semantics."
         },
         {
           "tier": "EDITOR_PC2",
@@ -2714,7 +2768,13 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 11,
+        "min": 0,
+        "max": 25,
+        "zero": 102
+      }
     }
   ],
   "mandatory_interpretation_rules": [
@@ -2745,7 +2805,9 @@
     "Do not infer Hz conversion for raw LFO rate values beyond exact tested samples; two local formulas have unknown transition",
     "No visible Depth/Sync controls in LFO pane does not establish absence elsewhere",
     "First LFO2 Phase reset which retained byte 03 instead of 00 was excluded; do not claim all attempted resets passed",
-    "No PC1X OS 1.01 device validation of ten new LFO fields, despite cross-device Solar Lead baseline match"
+    "No PC1X OS 1.01 device validation of ten new LFO fields, despite cross-device Solar Lead baseline match",
+    "Official GM corpus contains raw LFO codes beyond isolated samples; no global Hz formula or Shape/Rate Control enumeration established",
+    "With LFO2 Rate Control raw 00, Max Rate raw 00 is common (245/293), but two exceptions prevent assuming the fields always change together"
   ],
   "evidence_scales": {
     "statistical_correlation": {
@@ -3033,6 +3095,77 @@
     "dedicated_depth_or_sync_controls_in_editor_pane": false,
     "potential_elsewhere": "Depth, Sync, destination routings or mod-source fields could be elsewhere; not investigated",
     "device_pc1x_lfo_written_or_echoed": false,
-    "pc1x_os202_compatibility_proven": false
+    "pc1x_os202_compatibility_proven": false,
+    "independent_pc2_gm_corpus_stats": {
+      "source": "Official Kurzweil PC2 GM Programs: 128 Program messages, 293 candidate layer records",
+      "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43442368256",
+      "lfo_field_statistics": {
+        "lfo1_rate_control": {
+          "distinct": 8,
+          "min": 0,
+          "max": 118,
+          "zero": 63
+        },
+        "lfo1_min_rate": {
+          "distinct": 34,
+          "min": 0,
+          "max": 158,
+          "zero": 13
+        },
+        "lfo1_max_rate": {
+          "distinct": 23,
+          "min": 0,
+          "max": 145,
+          "zero": 62
+        },
+        "lfo1_phase": {
+          "distinct": 3,
+          "min": 0,
+          "max": 2,
+          "zero": 279
+        },
+        "lfo1_shape": {
+          "distinct": 13,
+          "min": 0,
+          "max": 26,
+          "zero": 29
+        },
+        "lfo2_rate_control": {
+          "distinct": 5,
+          "min": 0,
+          "max": 98,
+          "zero": 247
+        },
+        "lfo2_min_rate": {
+          "distinct": 28,
+          "min": 0,
+          "max": 134,
+          "zero": 99
+        },
+        "lfo2_max_rate": {
+          "distinct": 9,
+          "min": 0,
+          "max": 93,
+          "zero": 245
+        },
+        "lfo2_phase": {
+          "distinct": 4,
+          "min": 0,
+          "max": 3,
+          "zero": 288
+        },
+        "lfo2_shape": {
+          "distinct": 11,
+          "min": 0,
+          "max": 25,
+          "zero": 102
+        }
+      },
+      "lfo2_rate_control_zero_and_max_rate_zero": 245,
+      "lfo2_rate_control_zero_and_max_rate_nonzero": 2,
+      "lfo2_rate_control_nonzero_and_max_rate_zero": 0,
+      "commentary": "Correlations suggest common inactive/default raw patterns but do not prove how or when DSP executes LFO; measured Hz ranges were only editor samples",
+      "full_raw_statistics_json": "pc2-lfo-ten-fields.json"
+    }
   }
 }
