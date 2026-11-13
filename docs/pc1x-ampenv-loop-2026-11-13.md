@@ -64,6 +64,22 @@ Il byte PC2 Manager estratto **310**, relativo **116**, candidato PC1X **406**, 
 
 L'editor non mostra un controllo separato chiamato *Release 3 level*. Non sappiamo se il byte sia riservato, un parametro non esposto o parte di un'altra struttura. In precedenza abbiamo constatato che nel banco ufficiale GM PC2 questo byte è **`00` in 293/293 layer**: anche ciò **non dimostra che sia inutilizzato**.
 
+## Verifica indipendente completata: tutti i Loop GM sono Off / Inf
+
+La scansione indipendente del corpus ufficiale Kurzweil **GMRAM (128 Program, 293 layer)** ha trovato una distribuzione **costante**: il byte relativo **103** vale `00` in **293 layer su 293**, indipendentemente dal selettore Natural.
+
+| Condizione nel corpus PC2 GM | Numero di layer | Byte Loop/Count |
+|---|---:|---|
+| Natural OFF (`00`) | 238 | `00` in tutti |
+| Natural ON (`01`) | 55 | `00` in tutti |
+| **Totale** | **293** | **`00` in tutti** |
+
+La posizione relativa **116** è anch'essa `00` in tutti i 293 layer. Nei Program GM non compare quindi neppure il codice Loop `04` né un contatore superiore a 3, ma questo **non prova che siano codici invalidi**.
+
+**Conclusione metodologica:** il banco PC2 GM fornisce soltanto un baseline uniforme **Off/Inf** e non verifica autonomamente la semantica dei codici Loop non nulli. Per la relazione `0x07` / `8*n` e il caso combinato `13` la fonte resta esclusivamente l'esperimento controllato dell'**editor PC2 Manager**. Anche un possibile loop interno dei campioni/keymap è distinto dal controllo *Ampenv Loop* e non può essere escluso dai risultati.
+
+[GitHub Actions: scansione riuscita](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43438327455). Il report `pc2-ampenv-loop-bitfield-stats.json` è nell'artefatto `pc1x-firmware-analysis`.
+
 ## 5. Analisi indipendente e livello di evidenza
 
 - **EDITOR_PC2:** confermata secondo il collaboratore la corrispondenza Loop+Count al byte relativo 103, maschera bassa `07`, contatore osservato con contributi multipli di otto e somma OR combinata.
