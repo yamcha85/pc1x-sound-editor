@@ -1,0 +1,510 @@
+{
+  "schema_version": "1.0",
+  "source": "User-uploaded README (1).md, titled 'PC2 Solar Lead — mappa Ampenv, 13 novembre 2026'",
+  "provenance": {
+    "performer": "PC1X Next agent",
+    "editor": "PC2 Manager 1.1",
+    "instrument_for_experiment": "No physical PC1X; editor tests in isolated Wine environment with simulated MIDI",
+    "corpus": "Solar Lead, layer 1, Single Layer Edit, Natural OFF",
+    "raw_pc2_bodies_and_screenshots_in_this_repository": false,
+    "original_local_verification": "39 bodies, 39 screenshots, 9 exact resets reported verified by PC1X Next local script",
+    "local_script": "tools/verify_pc2_ampenv_segments.py (in collaborator's project; not present in this repository)",
+    "independent_verification_limit": "This repository can check arithmetic and offsets only, not SHA-256 of files it does not contain"
+  },
+  "baselines": {
+    "natural_off_reference": {
+      "sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "body_bytes": 1096
+    },
+    "natural_on_reference": {
+      "sha256": "4a72cf7805b310af8e596bc4a1d2b73eb54b0a96d83f155f39c6d17f2e701efa",
+      "body_bytes": 1096
+    },
+    "difference": {
+      "pc2_extracted_offset": 266,
+      "before_hex": "01",
+      "after_hex": "00",
+      "changed_bytes": 1
+    },
+    "manifest_sha256": "8e3159798e57d802d70f0ea8da28f92c4f36693cab56ae845317ed220245ffba"
+  },
+  "mapping": {
+    "pc2_extracted_first_layer_base": 194,
+    "pc1x_os101_candidate_first_layer_base": 290,
+    "candidate_stride": 232,
+    "compared_bytes_per_layer": [
+      232,
+      232,
+      232,
+      206
+    ],
+    "first_layer_differing_relative_offsets": [
+      158,
+      159
+    ],
+    "valid_only_for": "Solar Lead PC2 Manager extracted body vs PC1X Next reported OS 1.01 Program backup",
+    "universal_plus96_offset_mapping": false,
+    "os202_layout_verified": false
+  },
+  "field_entries": [
+    {
+      "id": "attack1_level",
+      "label": "Attack 1 level",
+      "pc2_manager_extracted_offset": 298,
+      "relative_layer_offset": 104,
+      "pc1x_os101_candidate_layer1_offset": 394,
+      "kind": "level_pct",
+      "reference": {
+        "byte": 100,
+        "hex": "64",
+        "display": 100
+      },
+      "isolated_variants": [
+        {
+          "byte": 99,
+          "hex": "63",
+          "display": 99
+        },
+        {
+          "byte": 95,
+          "hex": "5F",
+          "display": 95
+        },
+        {
+          "byte": 83,
+          "hex": "53",
+          "display": 83
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "attack1_time",
+      "label": "Attack 1 time",
+      "pc2_manager_extracted_offset": 299,
+      "relative_layer_offset": 105,
+      "pc1x_os101_candidate_layer1_offset": 395,
+      "kind": "time_s",
+      "reference": {
+        "byte": 25,
+        "hex": "19",
+        "display": 0.44
+      },
+      "isolated_variants": [
+        {
+          "byte": 26,
+          "hex": "1A",
+          "display": 0.46
+        },
+        {
+          "byte": 30,
+          "hex": "1E",
+          "display": 0.54
+        },
+        {
+          "byte": 42,
+          "hex": "2A",
+          "display": 0.78
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "attack2_level",
+      "label": "Attack 2 level",
+      "pc2_manager_extracted_offset": 300,
+      "relative_layer_offset": 106,
+      "pc1x_os101_candidate_layer1_offset": 396,
+      "kind": "level_pct",
+      "reference": {
+        "byte": 100,
+        "hex": "64",
+        "display": 100
+      },
+      "isolated_variants": [
+        {
+          "byte": 99,
+          "hex": "63",
+          "display": 99
+        },
+        {
+          "byte": 95,
+          "hex": "5F",
+          "display": 95
+        },
+        {
+          "byte": 83,
+          "hex": "53",
+          "display": 83
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "attack2_time",
+      "label": "Attack 2 time",
+      "pc2_manager_extracted_offset": 301,
+      "relative_layer_offset": 107,
+      "pc1x_os101_candidate_layer1_offset": 397,
+      "kind": "time_s",
+      "reference": {
+        "byte": 0,
+        "hex": "00",
+        "display": 0
+      },
+      "isolated_variants": [
+        {
+          "byte": 4,
+          "hex": "04",
+          "display": 0.02
+        },
+        {
+          "byte": 8,
+          "hex": "08",
+          "display": 0.1
+        },
+        {
+          "byte": 20,
+          "hex": "14",
+          "display": 0.34
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "attack3_level",
+      "label": "Attack 3 level",
+      "pc2_manager_extracted_offset": 302,
+      "relative_layer_offset": 108,
+      "pc1x_os101_candidate_layer1_offset": 398,
+      "kind": "level_pct",
+      "reference": {
+        "byte": 100,
+        "hex": "64",
+        "display": 100
+      },
+      "isolated_variants": [
+        {
+          "byte": 99,
+          "hex": "63",
+          "display": 99
+        },
+        {
+          "byte": 95,
+          "hex": "5F",
+          "display": 95
+        },
+        {
+          "byte": 83,
+          "hex": "53",
+          "display": 83
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "attack3_time",
+      "label": "Attack 3 time",
+      "pc2_manager_extracted_offset": 303,
+      "relative_layer_offset": 109,
+      "pc1x_os101_candidate_layer1_offset": 399,
+      "kind": "time_s",
+      "reference": {
+        "byte": 0,
+        "hex": "00",
+        "display": 0
+      },
+      "isolated_variants": [
+        {
+          "byte": 4,
+          "hex": "04",
+          "display": 0.02
+        },
+        {
+          "byte": 8,
+          "hex": "08",
+          "display": 0.1
+        },
+        {
+          "byte": 20,
+          "hex": "14",
+          "display": 0.34
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "decay3_level",
+      "label": "Decay 3 level",
+      "pc2_manager_extracted_offset": 304,
+      "relative_layer_offset": 110,
+      "pc1x_os101_candidate_layer1_offset": 400,
+      "kind": "level_pct",
+      "reference": {
+        "byte": 76,
+        "hex": "4C",
+        "display": 76
+      },
+      "isolated_variants": [
+        {
+          "byte": 75,
+          "hex": "4B",
+          "display": 75
+        },
+        {
+          "byte": 71,
+          "hex": "47",
+          "display": 71
+        },
+        {
+          "byte": 59,
+          "hex": "3B",
+          "display": 59
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "decay3_time",
+      "label": "Decay 3 time",
+      "pc2_manager_extracted_offset": 305,
+      "relative_layer_offset": 111,
+      "pc1x_os101_candidate_layer1_offset": 401,
+      "kind": "time_s",
+      "reference": {
+        "byte": 36,
+        "hex": "24",
+        "display": 0.66
+      },
+      "isolated_variants": [
+        {
+          "byte": 37,
+          "hex": "25",
+          "display": 0.68
+        },
+        {
+          "byte": 41,
+          "hex": "29",
+          "display": 0.76
+        },
+        {
+          "byte": 53,
+          "hex": "35",
+          "display": 1
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "release1_level",
+      "label": "Release 1 level",
+      "pc2_manager_extracted_offset": 306,
+      "relative_layer_offset": 112,
+      "pc1x_os101_candidate_layer1_offset": 402,
+      "kind": "level_pct",
+      "reference": {
+        "byte": 0,
+        "hex": "00",
+        "display": 0
+      },
+      "isolated_variants": [
+        {
+          "byte": 1,
+          "hex": "01",
+          "display": 1
+        },
+        {
+          "byte": 5,
+          "hex": "05",
+          "display": 5
+        },
+        {
+          "byte": 17,
+          "hex": "11",
+          "display": 17
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "release1_time",
+      "label": "Release 1 time",
+      "pc2_manager_extracted_offset": 307,
+      "relative_layer_offset": 113,
+      "pc1x_os101_candidate_layer1_offset": 403,
+      "kind": "time_s",
+      "reference": {
+        "byte": 32,
+        "hex": "20",
+        "display": 0.58
+      },
+      "isolated_variants": [
+        {
+          "byte": 33,
+          "hex": "21",
+          "display": 0.6
+        },
+        {
+          "byte": 37,
+          "hex": "25",
+          "display": 0.68
+        },
+        {
+          "byte": 49,
+          "hex": "31",
+          "display": 0.92
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "release2_level",
+      "label": "Release 2 level",
+      "pc2_manager_extracted_offset": 308,
+      "relative_layer_offset": 114,
+      "pc1x_os101_candidate_layer1_offset": 404,
+      "kind": "level_pct",
+      "reference": {
+        "byte": 0,
+        "hex": "00",
+        "display": 0
+      },
+      "isolated_variants": [
+        {
+          "byte": 1,
+          "hex": "01",
+          "display": 1
+        },
+        {
+          "byte": 5,
+          "hex": "05",
+          "display": 5
+        },
+        {
+          "byte": 17,
+          "hex": "11",
+          "display": 17
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "release2_time",
+      "label": "Release 2 time",
+      "pc2_manager_extracted_offset": 309,
+      "relative_layer_offset": 115,
+      "pc1x_os101_candidate_layer1_offset": 405,
+      "kind": "time_s",
+      "reference": {
+        "byte": 0,
+        "hex": "00",
+        "display": 0
+      },
+      "isolated_variants": [
+        {
+          "byte": 4,
+          "hex": "04",
+          "display": 0.02
+        },
+        {
+          "byte": 8,
+          "hex": "08",
+          "display": 0.1
+        },
+        {
+          "byte": 20,
+          "hex": "14",
+          "display": 0.34
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    },
+    {
+      "id": "release3_time",
+      "label": "Release 3 time",
+      "pc2_manager_extracted_offset": 311,
+      "relative_layer_offset": 117,
+      "pc1x_os101_candidate_layer1_offset": 407,
+      "kind": "time_s",
+      "reference": {
+        "byte": 0,
+        "hex": "00",
+        "display": 0
+      },
+      "isolated_variants": [
+        {
+          "byte": 4,
+          "hex": "04",
+          "display": 0.02
+        },
+        {
+          "byte": 8,
+          "hex": "08",
+          "display": 0.1
+        },
+        {
+          "byte": 20,
+          "hex": "14",
+          "display": 0.34
+        }
+      ],
+      "baseline": "natural-off.body",
+      "changed_byte_count_per_variant": 1,
+      "mode": "EDITOR_PC2",
+      "pc1x_device_echo_tested": false
+    }
+  ],
+  "additional_observations": {
+    "release3_level": "No separate control in editor; decoded body byte PC2 extracted 310 / candidate PC1X 406 remains unassigned",
+    "sustain": "No explicit Sustain control displayed; Decay 3 level must not be assumed to be Sustain",
+    "loop_and_loop_counter": "Visible in editor but not changed in experiment; offsets unknown",
+    "time_special_zero": "For tested Attack 2, Attack 3, Release 2 and Release 3 durations, byte 00 displays 0.000 seconds; meaning of byte codes 01-03 unknown",
+    "positive_time_formula": "seconds = 0.02*(raw_byte-3) for the nonzero sampled byte values only",
+    "level_pct_formula": "displayed percentage equals raw unsigned byte for observed sample values",
+    "variants_count": 39,
+    "screenshots_count": 39,
+    "resets_checked_count": 9,
+    "pc1x_device_writes_for_these_fields": 0
+  },
+  "evidence_tiers": {
+    "STAT_PC2": "Independent corpus profiling is separate from this handoff",
+    "EDITOR_PC2": "Controlled isolated one-parameter changes, externally reported",
+    "DEVICE_PC1X": "No actual PC1X edits/echo for new Ampenv segment candidates"
+  }
+}
