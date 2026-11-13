@@ -4,6 +4,14 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Handoff Source 2 (13/11/2026): completati i tre quartetti in PC2 Manager
+
+PC1X Next ha isolato **12 controlli** in PC2 Manager su Solar Lead Natural OFF: Depth **selettore sorgente**, Min Depth, Max Depth, Source 2 in Pitch, Filter 2POLE LOWPASS DSP1 e Amp FINAL AMP. **36 cambi a byte singolo e 12 reset**, tutti con lo stesso baseline PC2 (nessun riferimento intermedio). Candidati OS dichiarato 1.01 del primo layer: **Pitch 464–467**, **Filter 480–483**, **Amp 512–515**; gli altri layer si ricavano con stride232. Non attribuire la semantica di Source1 Depth numerica alla voce Source2 chiamata Depth.
+
+Scale PC2 diverse per pagina (Pitch Min `01`=1 ct, Filter Min `01`=2 ct, Amp Min `01`=1 dB); Pitch Max `2E`=110 ct è incompatibile con estensione lineare dei campioni bassi. In **293 layer PC2 GM**: Pitch Source2 LFO1 `72` in **171**, Filter Source2 `00` in **221**, Amp Source2 `00` in **142**, con alcuni altri campi nonzero anche se Source2 è zero. **Nessun DEVICE_PC1X** per questi dodici campi; layer4 Amp relativi 222–225 non direttamente confrontati nel precedente segmento da 206 byte. OS 2.02 non verificato.
+
+[Rapporto completo](pc1x-source2-pitch-filter-amp-handoff-2026-11-13.md) · [Schema v0.9](../schemas/pc1x-layer-field-atlas-v0.9.json) · [Evidenza JSON](../evidence/pc1x-next-source2-pitch-filter-amp-2026-11-13.json).
+
 ## Handoff: Source1/Depth/FUN1, primo routing di modulazione PC2
 
 Nuovo esperimento **EDITOR_PC2** di PC1X Next (Solar Lead, Natural OFF): **27 modifiche isolate e nove reset** sui campi FUN 1 Function/Input a/Input b (**PC1X layer1 candidati 329–331**), Pitch Source1/Depth (**462–463**), Filter Source1/Depth (**478–479**), Amp Source1/Depth (**510–511**). Nessuna prova MIDI o audio su PC1X reale. Nel quarto layer, Amp relativo 220–221 si trova **oltre i 206 byte del quarto layer confrontati** in precedenza: tali offset sono soltanto proiettati dallo stride.
