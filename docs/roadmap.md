@@ -2,6 +2,8 @@
 
 [Nuova milestone tecnica: 138 checksum e roundtrip PC2, integrità flash PC1X](sysex-checksum-and-flash-milestone-2026-11-13.md)
 
+**Novità PC1X Next:** ricevuti metadata+hash di test hardware reali con OS 1.01: Program Solar Lead 1.419 byte SysEx, corpo 1.218 byte; modifiche byte 453 e 474 restituite senza alterazioni. Vedi [rapporto OS 1.01](pc1x-next-os101-direct-observations.md). I raw .syx non sono presenti qui; OS 2.02 non è provato compatibile.
+
 **Stato 13/11/2026:** [ricerca offline](offline-research-2026-11-13.md) e [passaggio ad agente hardware](handoff-device-agent.md). Il README ufficiale conferma che OS v2.02 include *Preset Objects*, quindi la ricerca parte dai dati dei preset, non soltanto dal disassemblaggio della CPU.
 
 [Metodo dettagliato](sound-engine-research.md) | [Program SysEx A/B](sysex-a-b-experiments.md) | [Schema per l'agente installatore](../schemas/sound-recipe-schema.json)
@@ -39,7 +41,11 @@
 - [x] Ricercare periodicità 232-byte nei 31 frame PC1X, scartare i falsi positivi a due byte e comparare sette stride di controllo
 - [ ] Investigare le regioni candidate nei frame 6 (offset 57.600), 27 (offset 61.376), 14 (offset 4.096) senza assumere struttura Program
 - [ ] Localizzare le strutture dei Preset Objects nel contenuto PC1X dell'aggiornamento
-- [ ] Procurare dal secondo agente un dump Program reale PC1X e confrontare due stati di un solo parametro
+- [x] Ricevere metadati, hash e valori A/B di un Program reale PC1X OS 1.01 (Solar Lead, offset 453 e 474)
+- [x] Registrare come attestazioni esterne gli esperimenti e lo stato rollback, senza caricare i dump proprietari
+- [x] Costruire un validatore offline per confrontare i tre .syx con hash, dimensioni, checksum e diff
+- [ ] Verificare indipendentemente il validatore sui file .syx locali quando saranno accessibili, senza test hardware di questo agente
+- [ ] Verificare l'eventuale equivalenza del formato Program su OS 2.02
 - [ ] Individuare routine del firmware che scrivono registri MABEL-2/LISA e gestiscono le voci
 - [ ] Mappare CPU/MABEL-2/LISA/ROM/DAC
 - [ ] Confrontare preset, Program utente e oggetti SysEx
@@ -53,7 +59,9 @@
 
 ## D. Handoff agente 2
 - [x] Creare lo schema JSON preliminare con stato research_only
-- [ ] Dimostrare decodifica/ricodifica identica di un Program reale
+- [x] Ricevere attestazioni di decode/encode e ritorni SysEx byte-identici da PC1X Next (OS 1.01)
+- [ ] Confermare indipendentemente gli SHA-256 dei raw .syx locali attraverso il validatore
+- [x] Allineare gli offset PC1X 453 e 474 alle posizioni di layer PC2 163 e 184 (struttura candidata)
 - [ ] Correlare almeno un parametro sonoro del dump con l'implementazione nel firmware
 - [ ] Verificare import di un Program di prova in uno slot dedicato con backup
 
