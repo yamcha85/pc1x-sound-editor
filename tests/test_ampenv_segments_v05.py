@@ -60,7 +60,7 @@ class TestFullAmpenvSegmentsV05(unittest.TestCase):
             self.assertEqual(len(matching),1)
             f=matching[0]
             self.assertEqual(f["absolute_offsets_per_layer"],
-                             [[290+232*i+entry["relative_layer_offset"]] for i in range(4))
+                             [[290+232*i+entry["relative_layer_offset"]] for i in range(4)])
             self.assertFalse(f["pc1x_writable_parameter_confirmed"])
             self.assertEqual(len(f["pc2_editor_sampled_values"]),4)
             self.assertEqual({x["tier"] for x in f["evidence_levels"]},
