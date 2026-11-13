@@ -28,6 +28,13 @@
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
 ## C. Generazione dei suoni
+
+- [x] Identificare nei Program PC2 un campo keymap a 16 bit big-endian (rel. 162–163) e riconciliare gli ID ufficiali 174, 177, 274, 280, 999
+- [x] Verificare la distribuzione del byte alto su 293 layer (0:186, 1:106, 3:1) e lo zero del byte successivo rel. 164
+- [x] Produrre atlante JSON con offset ipotizzati PC1X OS 1.01 per 4 layer e parser **read-only** su file .syx
+- [ ] Confermare sui dump originali PC1X Next che byte 452 è la parte alta dell'ID keymap
+- [ ] Correlare il candidato filtro rel. 184 con parametri DSP documentati, senza assumere Hz o semitoni
+- [ ] Verificare eventuali differenze tra layout Program OS 1.01 e OS 2.02
 - [x] Implementare un primo confronto offline di quattro ipotesi di packing 7→8 bit (non ancora verificato)
 - [x] Scansionare staticamente tutti i 35 segmenti e verificare i candidati opcode 68k con Capstone (nessuna routine ancora confermata)
 - [x] Esaminare Program SysEx ufficiali PC2 come confronto (NON dichiarati compatibili con PC1X)
