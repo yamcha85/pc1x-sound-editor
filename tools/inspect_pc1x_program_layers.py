@@ -16,6 +16,7 @@ from validate_pc1x_next_os101 import (
     read_single_sysex, decode_reported_form1_frame
 )
 from profile_pc2_keymap_field import DOCUMENTED_KEYMAPS
+from inspect_lfo_fields import inspect_layer_lfos
 from inspect_ampenv_segments import inspect_layer_segments
 
 COMMON = 290
@@ -97,6 +98,7 @@ def inspect_decoded_body(data: bytes) -> dict:
         stereo_header_byte = data[start+FIELD_STEREO_MODE_CANDIDATE]
         fields.append({
             "layer":i+1, "relative_layer_base":start,
+            "lfo1_lfo2_candidates_v07": inspect_layer_lfos(data, i),
             "amplitude_envelope_candidates": inspect_amp_envelope_candidate(data, start),
             "ampenv_segment_candidates_v05": inspect_layer_segments(data, i),
             "stereo_bit_0x20_candidate":{
@@ -158,6 +160,8 @@ def inspect_decoded_body(data: bytes) -> dict:
             "Amplitude envelope values are PC2 Manager observations aligned to OS 1.01 backup, not tested via PC1X device roundtrip",
             "The 13 Ampenv segment fields in v0.5 are observed with Natural OFF only; unobserved codes have no display conversion",
             "No independent Sustain/Release 3 level mapping; relative byte 116 is unassigned",
+            "LFO1/LFO2 relative bytes 48-52 and 56-60 use exact observed PC2 editor sample labels; general Rate Hz codec and modulation destinations unknown",
+            "No PC1X device readback or audio test for LFO fields; OS 2.02 compatibility unknown",
             "Evidence tiers report PC1X Next experiments, not independently verified raw files in this repository"
         ]
     }
