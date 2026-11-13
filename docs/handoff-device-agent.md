@@ -4,6 +4,16 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Handoff: Source1/Depth/FUN1, primo routing di modulazione PC2
+
+Nuovo esperimento **EDITOR_PC2** di PC1X Next (Solar Lead, Natural OFF): **27 modifiche isolate e nove reset** sui campi FUN 1 Function/Input a/Input b (**PC1X layer1 candidati 329–331**), Pitch Source1/Depth (**462–463**), Filter Source1/Depth (**478–479**), Amp Source1/Depth (**510–511**). Nessuna prova MIDI o audio su PC1X reale. Nel quarto layer, Amp relativo 220–221 si trova **oltre i 206 byte del quarto layer confrontati** in precedenza: tali offset sono soltanto proiettati dallo stride.
+
+Filter Source1=`LFO1` usa raw `72` nel byte PC2 estratto 382; la **Depth numerica** sta nel byte 383; la destinazione è la **pagina editor Frequency / 2POLE LOWPASS DSP1**, **non** un ID binario universale isolato. Il riferimento per le varianti Filter Depth è il corpo intermedio **LFO1 selezionato**, SHA-256 `dd5d8850a9330cf715c66f6e8262b7ab969b0667334b28f746ecd9f7fdd11086`, con un byte cambiato rispetto all'intermedio, ma due rispetto all'originale ENV2. **Source 2 Depth** è un **selettore di sorgente**, non lo stesso controllo di intensità numerica Source 1.
+
+**STAT_PC2**: nei 293 layer GM indipendenti, soltanto **3** presentano Filter Source1 `72` (LFO1) e Depth `E9` / `30`, non convertiti in cents con i campioni attuali. Non presentare questo risultato come verifica di compatibilità sonora PC1X. OS 2.02 non provato.
+
+[Rapporto](pc1x-modulation-routing-handoff-2026-11-13.md) · [Atlante v0.8](../schemas/pc1x-layer-field-atlas-v0.8.json) · [Evidenza JSON](../evidence/pc1x-next-modulation-routing-2026-11-13.json).
+
 ## Nuovo handoff LFO1/LFO2, solo editor PC2
 
 PC1X Next ha eseguito **30 modifiche isolate, 10 reset accettati** in PC2 Manager 1.1 su Solar Lead Natural OFF. Un primo reset LFO2 Phase non identico (`03` anziché `00`) è stato escluso e sostituito da una nuova prova riuscita. I campi sono LFO1 **relativi 48–52**, candidato PC1X layer1 **338–342**; LFO2 **relativi 56–60**, candidato PC1X **346–350**.
