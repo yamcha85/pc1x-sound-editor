@@ -1,6 +1,58 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.2.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 13 novembre 2026 — atlante v0.3.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Nuovo handoff PC1X Next: mappatura C2–C5 e bit Stereo 0x20
+
+**Fonte:** resoconto del collaboratore del 13/11/2026, con dettagli di prove isolate nell'editor PC2 e lettura offline di un backup PC1X OS 1.01. I dati grezzi dei test editor e i dump hardware restano nel progetto PC1X Next. [Rapporto completo](pc1x-filter-stereo-handoff-2026-11-13.md).
+
+### Filter Coarse nel PC2
+
+| Nota nell'editor | Byte (corpo PC2 estratto, offset 378) | signed8 |
+|---|---|---:|
+| C2 | E8 | −24 |
+| C3 | F4 | −12 |
+| C4 | 00 | 0 |
+| C5 | 0C | +12 |
+| C#3 (precedente osservazione) | F5 | −11 |
+
+Le quattro note C seguono la formula numerica **12 × (ottava − 4)**, coerente con un intervallo in semitoni rispetto a C4. C#3 dà −11, coerente con il singolo passo. Ogni prova di ottava cambia **soltanto il byte 378** nel corpo estratto PC2 da 1.096 byte; nel descrittore di 16 byte cambia solo la **terza posizione**. Il candidato PC1X corrispondente è **474**.
+
+Questa è una prova **EDITOR_PC2** della rappresentazione per i valori testati, non una verifica della frequenza in Hz, dei limiti del parametro né della scala reale di Filter Coarse sulla PC1X. Il test **DEVICE_PC1X** già concluso ha modificato F4→00 e recuperato il dump identico, ma non ha misurato il DSP.
+
+### Stereo: selettori A/B e nuovo bit di modalità
+
+Nel Program **Stereo Grand** PC2 originariamente stereo, il selettore A punta alla keymap *Piano mp Left* (ID 5) e il B a *Piano mp Right* (ID 6). Le modifiche isolate A: ID 5→6 e B: ID 6→7 cambiano rispettivamente un solo byte negli offset estratti PC2 **357** e **353**, corrispondenti ai candidati PC1X **453** e **449**. Il selettore B può scegliere un campione denominato Left: il **nome del campione non garantisce il canale fisico**.
+
+Nel Program **Solar Lead** PC2, la modifica isolata **Stereo OFF→ON** cambia solamente il bit **0x20**:
+- layer 1: 02→22, offset PC2 estratto 201, candidato PC1X **297**;
+- layer 3: 06→26, offset PC2 estratto 665, candidato PC1X **761**.
+
+La posizione nel layer PC1X candidata è quindi **relativa 7** (assumendo prefisso 290 + stride 232). Mappa dei quattro layer:
+
+| Layer | Byte modalità Stereo, bit 0x20 | Keymap B | Keymap A | Filter Coarse |
+|---:|---:|---|---|---:|
+| 1 | 297 | 448–449 | 452–453 | 474 |
+| 2 | 529 | 680–681 | 684–685 | 706 |
+| 3 | 761 | 912–913 | 916–917 | 938 |
+| 4 | 993 | 1144–1145 | 1148–1149 | 1170 |
+
+**DEVICE_PC1X:** il backup originale OS 1.01 è stato letto offline: **448–449 = 00 00**, candidato Keymap B ID 0. Non è stato modificato il campo B né il bit di modalità sulla PC1X. Nessun nuovo test hardware è stato eseguito.
+
+### Nuova verifica indipendente del bit nel corpus ufficiale PC2
+
+La scansione STAT_PC2 ha misurato 293 layer da 128 Program GM ufficiali:
+
+| Bit 0x20 | Layer | Keymap B=0 | Keymap B=999 | Keymap B diversa |
+|---|---:|---:|---:|---:|
+| **ON** | **17** | **0** | **0** | **17** |
+| **OFF** | **276** | **56** | **186** | **34** |
+
+La distribuzione rende il bit 0x20 un **candidato forte di modalità stereo/dual-keymap nel formato PC2**, indipendentemente dagli esperimenti dell'editor. Tuttavia, 34 layer mantengono una B diversa da 0/999 anche con il bit spento: **la semplice presenza della seconda keymap non attiva la modalità**. In *Grand Piano* e *Bright Grand*, il byte relativo 7 vale **26** nei primi tre layer e le coppie A/B sono 5/6, 3/4 e 1/2.
+
+**Non ancora provati:** lo stato/uso di questo bit su PC1X OS 1.01; Left/Right fisici; equivalenza OS 2.02; variazioni acustiche misurate.
+
+Sono dati a livelli distinti STAT_PC2, EDITOR_PC2 e DEVICE_PC1X. Nessuno autorizza l'installazione di Program arbitrari.
 
 ## Tre livelli di evidenza (da non confondere)
 
@@ -52,7 +104,7 @@ Il dump riferito per Solar Lead (OS indicato 1.01) ha 1.218 byte decodificati, p
 | 3 | 912–913 | 916–917 | 938 |
 | 4 | 1144–1145 | 1148–1149 | 1170 |
 
-**Nota cruciale:** PC1X Next ha modificato **solo il byte basso 453**, 174→177; il validatore eseguito dal collaboratore sui file locali ha confermato l'isolamento della modifica. Il campo **448–449** è stato individuato con un secondo controllo isolato dell'**editor PC2**, non è stato ancora testato sulla PC1X. Le etichette A/B sono **neutre**: non sappiamo quale sia sinistra o destra, né dove sia il flag di attivazione stereo.
+**Nota cruciale:** PC1X Next ha modificato **solo il byte basso 453**, 174→177; il validatore eseguito dal collaboratore sui file locali ha confermato l'isolamento della modifica. Il campo **448–449** è stato individuato con un secondo controllo isolato dell'**editor PC2**, non è stato ancora testato sulla PC1X. Le etichette A/B sono **neutre per il PC1X**: in Stereo Grand PC2 originale A seleziona un campione denominato Left e B un campione denominato Right, ma non abbiamo provato le uscite fisiche. Il nuovo candidato per il controllo Stereo è il bit **0x20** al relativo 7; resta **non testato sulla PC1X**.
 
 ### Seconda coppia keymap: confronto indipendente su 293 layer PC2
 
@@ -66,7 +118,7 @@ L'analizzatore [profile_pc2_stereo_keymap_pairs.py](../tools/profile_pc2_stereo_
 
 Le due coppie sono **differenti in 284 layer su 293**; coincidono soltanto in 9. Nel Program PC2 *Grand Piano* compaiono coppie A/B **5/6, 3/4 e 1/2** nei primi tre layer: una disposizione coerente con campioni associati ma distinti, come potrebbe avvenire in una rappresentazione stereo.
 
-**Non confondere questa correlazione con l'attivazione stereo:** il valore 999 potrebbe fungere da risorsa silenziosa o da segnaposto, ma l'assenza di utilizzo e il significato di 0 non sono dimostrati. Non sappiamo quale campo sia sinistro o destro e non abbiamo identificato un flag o un algoritmo di attivazione.
+**Non confondere questa correlazione con l'attivazione stereo:** il valore 999 potrebbe fungere da risorsa silenziosa o da segnaposto, ma l'assenza di utilizzo e il significato di 0 non sono dimostrati. In Stereo Grand PC2 originale A contiene un campione chiamato Left e B Right, ma non abbiamo verificato le uscite fisiche né il PC1X. Un controllo editor PC2 successivo identifica un **candidato bit Stereo 0x20** al relativo 7, ancora non testato su PC1X.
 
 L'editor PC2 isolato è una seconda prova, indipendente dal corpus: i due selettori keymap producono modifiche in **due campi distinti**, corrispondenti al **448–449** e al **452–453** del primo layer. Sul PC1X Next, soltanto **453** è stato modificato e restituito con esito positivo.
 
@@ -89,7 +141,7 @@ L'altro test PC1X Next modifica il byte assoluto **474 = 290+184**, da **F4 (244
 
 La lettura di F4 come un intero **signed 8-bit** produrrebbe **-12**, e 00 produrrebbe **0**, ma questa è **solo una possibile rappresentazione numerica**: non è dimostrato che siano semitoni, centesimi, Hz, cutoff o Filter Coarse. I Program PC2 che condividono F4 includono 5th Saw Wave, Grand Piano e Alto Sax; la variabilità è reale ma il significato non è inferibile dal solo confronto dei nomi.
 
-**Nuova prova controllata PC2:** nell'editor PC2 isolato, cambiando **Filter Coarse di Solar Lead da C3 a C4**, varia **un solo byte** nel Program decodificato, proprio il candidato assoluto **474**. Il **descrittore originale di 16 byte** corrisponde a quello nel dump PC1X secondo il confronto del collaboratore, ma i byte del descrittore non sono stati forniti qui. Questo è un sostegno funzionale forte per l'etichetta *Filter Coarse nel formato PC2*. **C3/C4 sono valori visualizzati nell'editor, non valori binari dimostrati**. Non sappiamo ancora come tradurre i valori nel PC1X in Hz, semitoni o altre unità.
+**Nuova prova controllata PC2:** nell'editor PC2 isolato, cambiando **Filter Coarse di Solar Lead da C3 a C4**, varia **un solo byte** nel Program decodificato, proprio il candidato assoluto **474**. Il **descrittore originale di 16 byte** corrisponde a quello nel dump PC1X secondo il confronto del collaboratore, ma i byte del descrittore non sono stati forniti qui. Questo è un sostegno funzionale forte per l'etichetta *Filter Coarse nel formato PC2*. **C3/C4 sono valori visualizzati nell'editor; il nuovo handoff li associa a F4/00, ma la conversione fisica sulla PC1X non è dimostrata**. Non sappiamo ancora come tradurre i valori nel PC1X in Hz, semitoni o altre unità.
 
 **Roundtrip PC1X OS 1.01:** sullo stesso offset 474, il PC1X ha restituito **F4 → 00** identico al file trasmesso e il rollback al backup originale; l'agente hardware ha eseguito il nostro validatore sui file reali con esito positivo. La differenza sonora rimane una percezione qualitativa non misurata. Questo prova conservazione e recupero del byte, **non** che la scala del filtro sia identica fra PC1X e PC2.
 
@@ -132,7 +184,7 @@ Esempio estratto dalla decodifica **PC2** del Program *5th Saw Wave*, layer 1:
 - [verify_pc2_16bit_keymaps.py](../tools/verify_pc2_16bit_keymaps.py): ricostruisce ID a 16 bit, cerca 999 e raccoglie esempi su Program PC2.
 - [inspect_pc1x_program_layers.py](../tools/inspect_pc1x_program_layers.py): legge **solo offline** un Program OS 1.01 da file .syx, visualizza keymap candidate e byte filtro, non modifica il file.
 - [validate_pc1x_next_os101.py](../tools/validate_pc1x_next_os101.py): verifica localmente SHA-256, dimensioni, checksum e modifiche isolate.
-- [Atlante JSON v0.2, con tre livelli di evidenza](../schemas/pc1x-layer-field-atlas-v0.2.json).
+- [Atlante JSON v0.3, con bit stereo e scala PC2 campionata](../schemas/pc1x-layer-field-atlas-v0.3.json).
 - [Evidenze esterne PC1X Next](pc1x-next-os101-direct-observations.md).
 - [Modifiche controllate editor PC2 e validazione locale](../evidence/pc1x-next-cross-editor-2026-11-13.json).
 - [Profilazione dei due selettori nel corpus PC2](../tools/profile_pc2_stereo_keymap_pairs.py).
