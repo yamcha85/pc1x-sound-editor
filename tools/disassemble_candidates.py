@@ -15,10 +15,10 @@ from scan_68k_candidates import scan_68k_pairs
 
 def disassemble_windows(payload: bytes, limit: int = 12, max_insns: int = 18) -> list[dict]:
     try:
-        from capstone import Cs, CS_ARCH_M68K, CS_MODE_M68K_CPU32, CS_MODE_BIG_ENDIAN
+        from capstone import Cs, CS_ARCH_M68K, CS_MODE_M68K_020, CS_MODE_BIG_ENDIAN
     except ImportError as e:
-        raise RuntimeError("Install capstone in the analysis environment") from e
-    disasm = Cs(CS_ARCH_M68K, CS_MODE_M68K_CPU32 | CS_MODE_BIG_ENDIAN)
+        raise RuntimeError("Install Capstone >=5 in the analysis environment") from e
+    disasm = Cs(CS_ARCH_M68K, CS_MODE_M68K_020 | CS_MODE_BIG_ENDIAN)
     calls = scan_68k_pairs(payload)["JSR_ABS_LONG"]["first_matches"]
     out = []
     for entry in calls[:limit]:
