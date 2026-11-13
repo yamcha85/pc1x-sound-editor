@@ -27,6 +27,57 @@ FIELD_FILTER_CANDIDATE = 184
 FIELD_STEREO_MODE_CANDIDATE = 7
 STEREO_MASK_CANDIDATE = 0x20
 
+# PC1X Next: isolated edits in PC2 Manager 1.1; offsets relative to one 232-byte layer.
+# These positions were aligned against a PC1X OS 1.01 backup but NOT edited on PC1X.
+AMPENV_RELATIVE_OFFSETS = {
+    "natural": 72, "attack_adjust": 73, "release_adjust": 82,
+    "attack1_time": 105, "release1_time": 113
+}
+PC2_ATTACK1_SAMPLED_SECONDS = {25: 0.44, 26: 0.46, 30: 0.54, 42: 0.78}
+PC2_RELEASE1_SAMPLED_SECONDS = {32: 0.58, 33: 0.60, 37: 0.68, 49: 0.92}
+PC2_ATTACK_ADJUST_SAMPLED = {230: "0.090x", 231: "0.100x", 241: "0.250x", 253: "0.730x"}
+PC2_RELEASE_ADJUST_SAMPLED = {14: "3.600x", 13: "3.300x", 8: "2.000x", 1: "1.100x"}
+
+
+def inspect_amp_envelope_candidate(data: bytes, layer_start: int) -> dict:
+    """Read-only field labeling using only exactly sampled PC2 display values.
+
+    Do not interpolate unknown codes; a PC2 editor display match is not a
+    PC1X sound-engine measurement or a device-validation of the field.
+    """
+    raw = {key: data[layer_start + rel] for key, rel in AMPENV_RELATIVE_OFFSETS.items()}
+    samples = {
+        "attack_adjust": PC2_ATTACK_ADJUST_SAMPLED,
+        "release_adjust": PC2_RELEASE_ADJUST_SAMPLED,
+        "attack1_time": PC2_ATTACK1_SAMPLED_SECONDS,
+        "release1_time": PC2_RELEASE1_SAMPLED_SECONDS,
+    }
+    result = {
+        key: {
+            "absolute_decoded_offset": layer_start + AMPENV_RELATIVE_OFFSETS[key],
+            "raw_u8": value,
+            "raw_hex": f"{value:02x}",
+            "pc2_editor_display_if_sampled": (
+                ("ON" if value == 1 else "OFF" if value == 0 else None)
+                if key == "natural"
+                else samples[key].get(value)
+            ),
+            "editor_context": (
+                "Ampenv Natural flag" if key == "natural"
+                else "Env Control speed multiplier, not duration" if key.endswith("_adjust")
+                else "Ampenv segment duration; PC2 samples required Natural OFF"
+            )
+        } for key, value in raw.items()
+    }
+    return {
+        "fields": result,
+        "evidence_tiers": ["EDITOR_PC2", "PC1X_BACKUP_ALIGNMENT_ONLY"],
+        "pc1x_hardware_write_echo_verified": False,
+        "pc2_manager_sampled_seconds_formula": "seconds=0.02*(byte-3), only 8 tested samples",
+        "warning": "Labels apply only to sampled PC2 editor values, not measured PC1X time/rate"
+    }
+
+
 
 def inspect_decoded_body(data: bytes) -> dict:
     if len(data) < COMMON + STRIDE:
@@ -45,6 +96,7 @@ def inspect_decoded_body(data: bytes) -> dict:
         stereo_header_byte = data[start+FIELD_STEREO_MODE_CANDIDATE]
         fields.append({
             "layer":i+1, "relative_layer_base":start,
+            "amplitude_envelope_candidates": inspect_amp_envelope_candidate(data, start),
             "stereo_bit_0x20_candidate":{
                 "offset":start+FIELD_STEREO_MODE_CANDIDATE,
                 "raw_u8":stereo_header_byte,
@@ -101,6 +153,7 @@ def inspect_decoded_body(data: bytes) -> dict:
             "The PC2 editor has a candidate Stereo ON bit 0x20 at relative offset 7, but it has not been tested on PC1X",
             "A/B correspond to left-/right-named samples in one PC2 Stereo Grand example, not proven physical audio outputs",
             "PC1X Next confirmed original backup keymap B first-layer bytes 448-449 are 00 00, not a hardware write test",
+            "Amplitude envelope values are PC2 Manager observations aligned to OS 1.01 backup, not tested via PC1X device roundtrip",
             "Evidence tiers report PC1X Next experiments, not independently verified raw files in this repository"
         ]
     }
