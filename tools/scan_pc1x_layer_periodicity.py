@@ -30,12 +30,17 @@ def pair_similarity(data:bytes,start:int,stride:int,width:int=232)->float:
     b=memoryview(data)[start+stride:start+stride+width]
     return sum(x==y for x,y in zip(a,b))/width
 
-def contrast(data:bytes,start:int,width:int=228)->dict:
-    scores={stride:pair_similarity(data,start,stride,width) for stride in (231,232,233)}
+def contrast(data:bytes,start:int,width:int=208)->dict:
+    controls=(224,230,231,233,234,240,256)
+    scores={stride:pair_similarity(data,start,stride,width) for stride in (*controls,232)}
+    best_control=max(scores[x] for x in controls)
     return {
         "same_byte_fraction_at_232":round(scores[232],4),
         "neighbor_strides_mean":round((scores[231]+scores[233])/2,4),
         "delta_over_231_233":round(scores[232]-(scores[231]+scores[233])/2,4),
+        "best_competing_stride":max(controls,key=lambda x:scores[x]),
+        "best_competing_similarity":round(best_control,4),
+        "delta_over_best_control":round(scores[232]-best_control,4),
     }
 
 def motif_quality(block: bytes) -> dict:
@@ -75,6 +80,8 @@ def calibrate()->dict:
             "median_delta_vs_neighbor_strides":round(statistics.median(deltas),4),
             "maximum_delta":round(max(deltas),4),
             "fraction_with_delta_gt_0_10":round(sum(d>0.10 for d in deltas)/len(deltas),4),
+            "median_delta_vs_best_control":round(statistics.median(
+                r["delta_over_best_control"] for r in observations),4),
             "median_distinct_bytes_in_candidate_layer":statistics.median(q["distinct_bytes"] for q in qualities),
             "median_entropy_bits":statistics.median(q["entropy_bits_per_byte"] for q in qualities),
             "fraction_passing_motif_diversity":round(sum(diverse_enough(q) for q in qualities)/len(qualities),4),
@@ -102,11 +109,11 @@ def scan_pc1x(path:Path, step:int=32, top:int=20)->dict:
                 low_information_skipped+=1
                 continue
             strength=contrast(raw,offset)
-            if strength["delta_over_231_233"]>0.12 and strength["same_byte_fraction_at_232"]>0.30:
+            if strength["delta_over_best_control"]>0.10 and strength["same_byte_fraction_at_232"]>0.30:
                 candidates.append({"firmware_message_index":i,
                                    "decoded_offset":offset,
                                    **strength,**quality})
-    candidates.sort(key=lambda x:(-x["delta_over_231_233"],-x["same_byte_fraction_at_232"]))
+    candidates.sort(key=lambda x:(-x["delta_over_best_control"],-x["same_byte_fraction_at_232"]))
     return {
         "unique_frames":len(seen),
         "sample_step_bytes":step,
@@ -114,6 +121,7 @@ def scan_pc1x(path:Path, step:int=32, top:int=20)->dict:
         "low_information_positions_rejected":low_information_skipped,
         "positions_after_diversity_filter":samples-low_information_skipped,
         "high_contrast_232_positions_after_filter":len(candidates),
+        "comparison_strides":[224,230,231,233,234,240,256],
         "top_candidates":candidates[:top],
         "warning":"Even high-entropy 232-byte peaks can arise from lookup tables or unrelated byte structures; verify actual Program objects independently."
     }
