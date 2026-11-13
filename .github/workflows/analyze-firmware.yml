@@ -21,6 +21,8 @@ on:
       - tools/analyze_pc2_examples.py
       - tools/inspect_official_readme.py
       - tests/test_offline_research.py
+      - tools/probe_program_layout.py
+      - tests/test_probe_program_layout.py
       - .github/workflows/analyze-firmware.yml
 
 permissions:
@@ -55,6 +57,8 @@ jobs:
         run: python tools/analyze_pc2_examples.py --output reports/pc2-program-format-comparison.json
       - name: Inspect official PC1X revision notes
         run: python tools/inspect_official_readme.py firmware/PC1X_COMB202.zip --output reports/official-readme-metadata.json
+      - name: Correlate Program layout and probe PC1X preset names
+        run: python tools/probe_program_layout.py firmware/PC1X_COMB202.zip --output reports/program-layout-hypotheses.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
