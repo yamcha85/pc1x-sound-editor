@@ -130,6 +130,40 @@ def summarize(rows:list[dict])->dict:
                 "interpretation":"unlabeled byte preceding source fields; NOT identified as DSP algorithm selector",
             })
     candidates.sort(key=lambda x:(-x["entropy_bits"],x["relative_offset"]))
+    # Find representative GM programs covering different unknown +1-byte codes
+    # for the first two DSP-like records. These names are prompts to inspect
+    # PC2 Manager's DSP labels, not assertions about algorithm IDs.
+    pair_counts=Counter((r["bytes"][183],r["bytes"][199]) for r in rows)
+    pair_examples={}
+    for r in rows:
+        pair=(r["bytes"][183],r["bytes"][199])
+        pair_examples.setdefault(pair,{"program":r["program"],"layer_number":r["layer_index"]+1})
+    ordered=sorted(pair_counts,key=lambda p:(-pair_counts[p],p))
+    selected=[];seen_183=set();seen_199=set()
+    for pair in ordered:
+        if pair[0] not in seen_183 or pair[1] not in seen_199:
+            selected.append(pair);seen_183.add(pair[0]);seen_199.add(pair[1])
+        if len(selected)>=15:break
+    for pair in ordered:
+        if len(selected)>=15:break
+        if pair not in selected:selected.append(pair)
+    representatives=[
+        {
+            "program":pair_examples[p]["program"],
+            "layer_number":pair_examples[p]["layer_number"],
+            "relative_182_tag_hex":"50",
+            "relative_183_code_hex":f"{p[0]:02X}",
+            "relative_198_tag_hex":"51",
+            "relative_199_code_hex":f"{p[1]:02X}",
+            "relative_214_tag_hex":"52",
+            "relative_215_code_hex":"01",
+            "layers_with_same_pair":pair_counts[p],
+            "what_to_collect":"PC2 Manager displayed DSP function names for this exact program and layer"
+        } for p in selected
+    ]
+    tag_triplet_consistent=all(
+        (r["bytes"][182],r["bytes"][198],r["bytes"][214])==(0x50,0x51,0x52) for r in rows
+    )
     return {
         "evidence_tier":"STAT_PC2 only, no algorithm byte identities verified",
         "source":"Official Kurzweil PC2 GM Program SysEx (128 expected)",
@@ -137,6 +171,17 @@ def summarize(rows:list[dict])->dict:
         "known_editor_anchors":{"pitch_source1":172,"dsp1_filter_frequency_source1":188,
                                 "final_amp_source1":220},
         "hypothesis":"16-byte recurring windows; 204 is a potential aligned field in an unverified DSP2 region",
+        "repeated_record_markers":{
+            "offsets":[182,198,214],
+            "raw_hex":["50","51","52"],
+            "all_layers_match":tag_triplet_consistent,
+            "adjacent_unknown_codes":[183,199],
+            "distinct_codes_183":len({r["bytes"][183] for r in rows}),
+            "distinct_codes_199":len({r["bytes"][199] for r in rows}),
+            "constant_following_215_raw_hex":"01",
+            "status":"structural pattern only; names and roles of codes not proven"
+        },
+        "candidate_program_layer_examples_for_supervised_dsp_name_match":representatives,
         "windows":window_reports,
         "unlabeled_pre_source_offsets_to_ask_editor_agent_about":candidates[:30],
         "critical_manual_finding":{
