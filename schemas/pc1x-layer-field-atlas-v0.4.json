@@ -542,7 +542,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Can independently profile the corresponding relative offset in official PC2 GM 293-layer corpus; no semantics deducible from distribution alone"
+          "result": "Official PC2 GM corpus, 293 candidate layers: 2 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
         },
         {
           "tier": "EDITOR_PC2",
@@ -606,7 +606,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Can independently profile the corresponding relative offset in official PC2 GM 293-layer corpus; no semantics deducible from distribution alone"
+          "result": "Official PC2 GM corpus, 293 candidate layers: 33 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
         },
         {
           "tier": "EDITOR_PC2",
@@ -670,7 +670,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Can independently profile the corresponding relative offset in official PC2 GM 293-layer corpus; no semantics deducible from distribution alone"
+          "result": "Official PC2 GM corpus, 293 candidate layers: 32 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
         },
         {
           "tier": "EDITOR_PC2",
@@ -738,7 +738,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Can independently profile the corresponding relative offset in official PC2 GM 293-layer corpus; no semantics deducible from distribution alone"
+          "result": "Official PC2 GM corpus, 293 candidate layers: 27 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
         },
         {
           "tier": "EDITOR_PC2",
@@ -806,7 +806,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Can independently profile the corresponding relative offset in official PC2 GM 293-layer corpus; no semantics deducible from distribution alone"
+          "result": "Official PC2 GM corpus, 293 candidate layers: 56 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
         },
         {
           "tier": "EDITOR_PC2",
@@ -918,6 +918,39 @@
     "full_ADSR_layout_known": false,
     "device_audio_time_measured": false,
     "pc1x_os101_envelope_device_echo": false,
-    "pc1x_os202_compatibility": false
+    "pc1x_os202_compatibility": false,
+    "pc2_gm_independent_statistics": {
+      "source": "128 official PC2 General MIDI Programs, 293 candidate layer records decoded independently",
+      "reference_run": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43423516962",
+      "natural_byte_distribution": {
+        "0": 238,
+        "1": 55
+      },
+      "relative_field_distinct_values": {
+        "72": 2,
+        "73": 33,
+        "82": 32,
+        "105": 27,
+        "113": 56
+      },
+      "by_natural_mode": {
+        "0": {
+          "layers": 238,
+          "attack_adjust_zero": 186,
+          "release_adjust_zero": 189,
+          "attack1_zero": 118,
+          "release1_zero": 82
+        },
+        "1": {
+          "layers": 55,
+          "attack_adjust_zero": 47,
+          "release_adjust_zero": 24,
+          "attack1_zero": 50,
+          "release1_zero": 39
+        }
+      },
+      "interpretation": "PC2 GM raw data supports Natural being a binary field; zeros in other fields, including when Natural OFF, show that displayed timing formula must not be extrapolated to all raw codes; silence/default semantics remain unknown",
+      "device_validation": "none on envelope fields"
+    }
   }
 }
