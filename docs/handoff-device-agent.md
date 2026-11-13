@@ -4,6 +4,14 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Nuovo handoff DSP1 A/B persistente e byte227 non assegnato (13/11/2026)
+
+Il nuovo README PC1X Next ha superato il precedente blocco dei salvataggi: `A0=A1` su tutto il file normalizzato da 82752 byte, quindi DSP1 **2POLE LOWPASS `02` → BANDPASS FILT `03`** con **una sola differenza** al relativo 183 / PC2 body 377 / offset file 50751 e riapertura di B su BANDPASS. La posizione OS dichiarato PC1X 1.01 candidata nel primo layer è **473**, **non** verificata con DEVICE_PC1X. Il backend 2.02 rimane non provato compatibile.
+
+**Importante:** C riapre 2POLE LOWPASS + Clipping Medium, ma **non è uguale a A1**: residuo relativo **227 `05→01`**, funzione sconosciuta; non chiamarlo Clipping senza test di un solo controllo. La priorità ora è **partire da A1 stabile e variare soltanto Clipping Medium→None**, salvare e riaprire, diff all-byte, tornare a Medium e confrontare l'intero file. Dopo, isolare una terza scelta DSP1 con prova reversibile. I campioni A/B/C appartengono a una nuova baseline normalizzata, non al vecchio corpo `manual-off.body`. Nessun test/flash PC1X.
+
+[Rapporto A/B/C DSP1](pc2-manager-dsp1-ab-c-2026-11-13.md) · [Atlante v0.10](../schemas/pc1x-layer-field-atlas-v0.10.json).
+
 ## Blocco DSP GUI di PC2 Manager: la funzione si può selezionare, non ancora salvarla con prova A/B
 
 In **PC2 Manager 1.1** è stato osservato nell'editor **Solar Lead / Internal.pc2** il menu che permette la scelta **2POLE LOWPASS → BANDPASS FILT**. Perciò la restrizione della funzione assegnata nel manuale dell'editor **sul pannello PC2** non va applicata automaticamente al software Manager. Tuttavia le copie A/B riportate non isolano byte: copie iniziali identiche, un salvataggio successivo normalizzato, e ritorno all'algoritmo originale con **Clipping None invece di Medium**. **Nessuna mappa DSP dai file correnti.**
