@@ -1,5 +1,7 @@
 # Roadmap — missione: parametri sonori profondi
 
+[Nuova milestone tecnica: 138 checksum e roundtrip PC2, integrità flash PC1X](sysex-checksum-and-flash-milestone-2026-11-13.md)
+
 **Stato 13/11/2026:** [ricerca offline](offline-research-2026-11-13.md) e [passaggio ad agente hardware](handoff-device-agent.md). Il README ufficiale conferma che OS v2.02 include *Preset Objects*, quindi la ricerca parte dai dati dei preset, non soltanto dal disassemblaggio della CPU.
 
 [Metodo dettagliato](sound-engine-research.md) | [Program SysEx A/B](sysex-a-b-experiments.md) | [Schema per l'agente installatore](../schemas/sound-recipe-schema.json)
@@ -17,6 +19,7 @@
 
 ## B. Decodifica
 - [x] Identificare i tipi di frame PC1X (01/02/00), il campo a tre cifre base128 10–12 con incremento 32 e le quattro ripetizioni finali
+- [x] Verificare che i 31 frame PC1X abbiano coda di 5 bit 0 oppure 16, e che la rigenerazione differisca al massimo nell'ultimo byte
 - [ ] Interpretare l'unità del campo a tre cifre (indirizzo/indice/altro), e identificare gli altri byte di header e il controllo di integrità
 - [ ] Ricostruire la codifica binario→7-bit della trasmissione SysEx
 - [ ] Distinguere boot, engine e setup
@@ -42,7 +45,7 @@
 - [ ] Valutare in seguito un'eventuale Sound ROM aggiuntiva
 
 [Nuovo rapporto di protocollo PC2](pc2-object-codec-and-layer-analysis.md) · [Risultati precedenti e vincoli](deep-sound-findings-2026-11-13.md)
-- [ ] Identificare l'algoritmo del byte finale di controllo SysEx per i Program PC2 e verificare un roundtrip byte-identico.
+- [x] Identificare l'algoritmo `xsum` PC2 e verificare 138/138 checksum + 138/138 roundtrip esatti di Program invariati.
 - [ ] Identificare il punto di inizio del record layer nel modello `290 + 232×N` e nominare campi solo con evidenza sperimentale.
 - [ ] Proseguire l'analisi del contenitore PC1X e del packing/endianness dei suoi blocchi.
 
