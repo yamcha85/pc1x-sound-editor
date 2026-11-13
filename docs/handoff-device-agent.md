@@ -4,6 +4,14 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Blocco DSP GUI di PC2 Manager: la funzione si può selezionare, non ancora salvarla con prova A/B
+
+In **PC2 Manager 1.1** è stato osservato nell'editor **Solar Lead / Internal.pc2** il menu che permette la scelta **2POLE LOWPASS → BANDPASS FILT**. Perciò la restrizione della funzione assegnata nel manuale dell'editor **sul pannello PC2** non va applicata automaticamente al software Manager. Tuttavia le copie A/B riportate non isolano byte: copie iniziali identiche, un salvataggio successivo normalizzato, e ritorno all'algoritmo originale con **Clipping None invece di Medium**. **Nessuna mappa DSP dai file correnti.**
+
+La porta MIDI fittizia scarta l'output e non rende disponibili i SysEx in ingresso; `GMRAM.mid` non è apribile come `.pc2` o file import `.krz/.k25/.k26`. Le otto finestre GM sono già verificate, non richiedere nuovi dump. **Adesso solo esperimento A/B/C con copia di Internal.pc2 e salvataggio A0/A1 normalizzato, B BANDPASS persistente, C ritorno integrale della funzione e di Clipping Medium.** Se non si ottengono file e stato riproducibili, documentare l'ostacolo e fermarsi. Nessun PC1X reale.
+
+[Protocollo A/B/C dettagliato](pc2-manager-dsp-gui-ab-protocol-2026-11-13.md) · [Evidenza contesto GUI](../evidence/pc2-manager-dsp-gui-persistence-blocker-2026-11-13.json).
+
 ## Nuovo rapporto DSP: otto Program/layer GM verificati senza immagini UI
 
 L'altro agente ha fornito 8 finestre PC2 GM di 34 byte per 7 Program distinti. La pipeline indipendente [Actions 43513457497](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43513457497) ha confermato **8/8** finestre, tutti i 7 frame/body SHA-256 e l'hash del ZIP di origine. Non servono più hash o esadecimali per questa serie.
