@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "source": "PC1X Next collaborator README: PC2 Solar Lead — Ampenv Loop e byte sconosciuto; uploaded 2026-11-13",
+  "provenance": {
+    "performer": "PC1X Next, isolated PC2 Manager 1.1 via Wine with simulated MIDI",
+    "raw_pc2_body_and_screenshots_available_to_research_agent": false,
+    "actual_pc1x_hardware_session_performed": false,
+    "device_os_referenced": "PC1X OS reported 1.01 only for cross-model baseline alignment",
+    "validation_at_source": "PC1X Next reports local verification of 13 samples including 3 exact resets, with SHA-256 of each body and screenshot",
+    "source_verification_script": "tools/verify_pc2_ampenv_loop.py in collaborator local project; not available here",
+    "verification_by_this_repository": "check reported arithmetic, offset placement and metadata; do not claim source-file hash verification"
+  },
+  "test_context": {
+    "program": "Solar Lead",
+    "layer": 1,
+    "editor": "PC2 Manager 1.1",
+    "natural": "OFF",
+    "reference_pc2_extracted_body_bytes": 1096,
+    "reference_pc2_extracted_body_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+    "reference_loop_selector": "Off",
+    "reference_loop_counter": "Inf",
+    "reference_byte_at_extracted_offset_297": "00"
+  },
+  "alignment": {
+    "pc2_extracted_body_offset": 297,
+    "pc2_extracted_layer_base": 194,
+    "relative_layer_offset": 103,
+    "pc1x_os101_candidate_layer_base": 290,
+    "pc1x_candidate_first_layer_decoded_offset": 393,
+    "pc1x_candidate_offsets_for_four_layers": [
+      393,
+      625,
+      857,
+      1089
+    ],
+    "compared_bytes_per_layer_in_previous_cross_model_test": [
+      232,
+      232,
+      232,
+      206
+    ],
+    "applies_only_to": "Solar Lead PC2 Manager extraction and PC1X Next OS 1.01 Program backup",
+    "general_plus96_rule_verified": false
+  },
+  "loop_selector": {
+    "bit_mask_hex": "07",
+    "editor_controls": [
+      {
+        "label": "Off",
+        "raw_hex": "00",
+        "raw": 0,
+        "baseline": true
+      },
+      {
+        "label": "Seg1F",
+        "raw_hex": "01",
+        "raw": 1
+      },
+      {
+        "label": "Seg2F",
+        "raw_hex": "02",
+        "raw": 2
+      },
+      {
+        "label": "Seg3F",
+        "raw_hex": "03",
+        "raw": 3
+      },
+      {
+        "label": "Seg1B",
+        "raw_hex": "05",
+        "raw": 5
+      },
+      {
+        "label": "Seg2B",
+        "raw_hex": "06",
+        "raw": 6
+      },
+      {
+        "label": "Seg3B",
+        "raw_hex": "07",
+        "raw": 7
+      }
+    ],
+    "code_04_semantics": "unknown; not offered in observed PC2 editor selectors",
+    "notes": "F/B are literal editor display suffixes; musical loop directions are not measured on PC1X",
+    "tests_keep_counter": "Inf",
+    "each_variant_changes_only_one_body_byte": true
+  },
+  "loop_counter": {
+    "observed_shift": 3,
+    "observed_contribution_formula": "n * 8 for n = 1,2,3; Inf contributes 0",
+    "editor_controls": [
+      {
+        "label": "Inf",
+        "raw_hex": "00",
+        "raw": 0,
+        "baseline": true
+      },
+      {
+        "label": "1x",
+        "raw_hex": "08",
+        "raw": 8
+      },
+      {
+        "label": "2x",
+        "raw_hex": "10",
+        "raw": 16
+      },
+      {
+        "label": "3x",
+        "raw_hex": "18",
+        "raw": 24
+      }
+    ],
+    "tests_keep_selector": "Off",
+    "bits_upper_bound_or_max_count": "not established",
+    "effect_while_loop_off": "not measured; editor stores counter independently",
+    "each_variant_changes_only_one_body_byte": true
+  },
+  "combination": {
+    "selector": "Seg3F",
+    "counter": "2x",
+    "combined_raw_hex": "13",
+    "combined_raw_decimal": 19,
+    "component_selector_hex": "03",
+    "component_counter_hex": "10",
+    "observed_operation": "0x03 | 0x10 == 0x13",
+    "body_changed_byte_count": 1,
+    "all_combinations_proven": false
+  },
+  "sample_inventory": {
+    "selector_nonbaseline_variants": 6,
+    "counter_nonbaseline_variants": 3,
+    "combined_variants": 1,
+    "exact_reference_resets": 3,
+    "total_locally_validated_samples": 13,
+    "all_comparisons_cover_entire_pc2_extracted_body": true,
+    "no_other_ampenv_byte_changed": true
+  },
+  "unassigned_relative116": {
+    "pc2_extracted_offset": 310,
+    "pc1x_candidate_first_layer_offset": 406,
+    "reference_raw_hex": "00",
+    "remained_unchanged_in_all_13_loop_samples": true,
+    "remained_unchanged_in_previous_39_ampenv_samples": true,
+    "no_editor_control_found_for_byte": true,
+    "meaning": "unknown; NOT confirmed to be Release 3 level or unused byte"
+  },
+  "manifest": {
+    "sha256": "dab61e5326b5a819672614ff3518fb53961222fdfe24d1399f3255a778545bb2",
+    "file_name": "manifest.json",
+    "available_in_this_repository": false,
+    "contains": "editor labels, full byte diffs and hashes for 13 local extracted bodies and screenshots"
+  },
+  "evidence_levels": {
+    "STAT_PC2": "independent analysis of official GM bank relative byte103 pending",
+    "EDITOR_PC2": "13 controlled local PC2 Manager samples, split mask/shift inferred and one combination observed",
+    "DEVICE_PC1X": "No writing, dump echo or audio test of byte393; only baseline alignment of Solar Lead file from earlier comparison"
+  },
+  "cautions": [
+    "Single raw byte encodes two displayed controls; never treat Loop and Count as distinct byte offsets",
+    "Loop code 04 unobserved, not interpreted as reserved or guaranteed invalid",
+    "Counter encodes 0,1,2,3 samples only, upper bit meaning and maximum unknown",
+    "The separation into low 3 bits and count multiples of eight is a sampled local PC2 editor mapping",
+    "No assumption that PC1X engine uses the PC2 loop mapping, and no OS 2.02 Program compatibility"
+  ]
+}
