@@ -29,7 +29,7 @@ def pair_similarity(data:bytes,start:int,stride:int,width:int=232)->float:
     b=memoryview(data)[start+stride:start+stride+width]
     return sum(x==y for x,y in zip(a,b))/width
 
-def contrast(data:bytes,start:int,width:int=232)->dict:
+def contrast(data:bytes,start:int,width:int=228)->dict:
     scores={stride:pair_similarity(data,start,stride,width) for stride in (231,232,233)}
     return {
         "same_byte_fraction_at_232":round(scores[232],4),
@@ -49,7 +49,7 @@ def calibrate()->dict:
     strengths=[r["same_byte_fraction_at_232"] for r in observations]
     return {"programs":len(program_objects),
             "adjacent_candidate_layer_pairs":len(observations),
-            "median_232_similarity":round(statistics.median(strengths),4),
+            "median_232_stride_similarity_over_228_bytes":round(statistics.median(strengths),4),
             "median_delta_vs_neighbor_strides":round(statistics.median(deltas),4),
             "maximum_delta":round(max(deltas),4),
             "fraction_with_delta_gt_0_10":round(sum(d>0.10 for d in deltas)/len(deltas),4),
