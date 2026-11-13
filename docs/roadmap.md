@@ -27,6 +27,20 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Handoff nuovo: ampiezza e controllo inviluppi (13/11/2026)
+
+- [x] Ricevere prove PC2 Manager con **12 modifiche isolate**, suddivise in Attack1/Release1 **Natural OFF** e Adjust **Natural ON**
+- [x] Documentare le basi `natural-on.body` e `manual-off.body`, che differiscono soltanto all'offset PC2 estratto 266 (01→00)
+- [x] Mappare i candidati PC1X OS 1.01 (primo layer) **362 Natural, 363 Attack Adjust, 372 Release Adjust, 395 Attack 1, 403 Release 1**
+- [x] Verificare aritmeticamente otto punti di durata Attack1/Release1 rispetto alla formula locale PC2 `0.02*(byte-3)`
+- [x] Registrare l'allineamento riferito di 232/232/232/206 byte (PC2 base 194 vs PC1X base 290), con sole differenze relative 158–159 nel primo layer
+- [x] Pubblicare atlante v0.4 e lettore offline, senza inventare durate per byte non campionati
+- [ ] Studiare variabilità dei cinque campi nel corpus ufficiale PC2 GM, senza dedurre automaticamente semantica musicale
+- [ ] Mappare gli altri segmenti dell'inviluppo e le modalità dipendenti da Natural; non assumere ADSR di quattro valori
+- [ ] Mappare LFO e altre modulazioni con variazioni isolate nell'editor PC2
+- [ ] Lasciare al progetto PC1X Next eventuali future prove DEVICE_PC1X, senza ripetere gli echo 453 e 474 già verificati
+- [ ] Verificare differenze di layout e comportamento tra OS 1.01 e 2.02 soltanto con evidenze
+
 ## Handoff filtro/stereo: verifiche completate, senza nuovi dump PC1X
 
 - [x] Ricevere codifica Filter Coarse di Solar Lead da editor PC2: C2 E8/−24, C3 F4/−12, C4 00/0, C5 0C/+12, C#3 F5/−11 (dato precedentemente osservato)
