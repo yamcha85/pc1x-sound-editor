@@ -1,5 +1,8 @@
 # Rapporto di ricerca: parametri sonori profondi — 13 novembre 2026
 
+
+> **AGGIORNAMENTO POST-TEST PC1X NEXT (13/11/2026):** questo documento contiene una *fase storica* della ricerca. PC1X Next ha già eseguito dump reali e il validatore locale su OS 1.01 (byte 453 e 474, checksum/hash confermati dall'agente hardware). L'editor PC2 ha associato tramite variazioni isolate Filter Coarse al candidato 474 e due selettori keymap ai campi 448–449 e 452–453. **Non chiedere di ripetere i dump come se mancassero.** Per le conclusioni attuali e i tre livelli di prova, usa [l'atlante aggiornato](pc1x-layer-field-atlas.md) e [lo schema JSON v0.2](../schemas/pc1x-layer-field-atlas-v0.2.json). OS 2.02, stereo e scala del filtro restano aperti.
+
 > **Stato:** abbiamo ricostruito i messaggi di trasporto del firmware OS 2.02, ma NON abbiamo ancora individuato la rappresentazione interna di filtri, envelope, oscillatori/keymap o DSP. Il codice di analisi è riproducibile tramite GitHub Actions. Nessun MIDI è stato trasmesso al PC1X.
 
 ## 1. Evidenze dirette sul firmware PC1X
