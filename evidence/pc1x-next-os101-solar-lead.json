@@ -2,9 +2,17 @@
   "schema_version": "1.0",
   "provenance": {
     "source": "PC1X Next: laboratory report supplied by collaborating agent via user, 2026-11-13",
-    "independent_file_verification": "not_performed",
+    "independent_file_verification": "not_performed_by_research_agent; performed_locally_by_PC1X_Next",
     "source_dump_files_available_in_this_repo": false,
-    "note": "Reported hardware observations; sha256 hashes and bytes have not yet been independently checked against raw .syx in this repository."
+    "note": "The collaborator reported a successful local run of this repository's validator on three actual .syx files. This repository itself only has the hashes/metadata, not the raw files.",
+    "local_collaborator_file_validation": {
+      "performed_by": "PC1X Next collaborator in local environment",
+      "status": "passed_on_real_backup_and_two_returned_variants",
+      "checked_by": "tools/validate_pc1x_next_os101.py",
+      "confirmed_by_user_on": "2026-11-13",
+      "scope": "three original local .syx files with hash, checksum, decoded offsets and changes",
+      "raw_files_uploaded_to_research_repository": false
+    }
   },
   "instrument": {
     "model": "Kurzweil PC1X",
@@ -74,7 +82,18 @@
       "proposed_semantics": "Filter Coarse",
       "semantic_status": "PC2_editor_derived_hypothesis_not_measured",
       "physical_units_status": "Hz mapping not demonstrated",
-      "audio_outcome": "difference noticed when returning to original; no recordings or objective measurements"
+      "audio_outcome": "difference noticed when returning to original; no recordings or objective measurements",
+      "pc2_editor_controlled_crosscheck": {
+        "parameter": "Filter Coarse",
+        "display_change": "C3 → C4",
+        "changed_decoded_offsets": [
+          474
+        ],
+        "original_descriptor_length": 16,
+        "reported_identical_to_pc1x_dump": true,
+        "encoded_byte_values": "not provided",
+        "pc1x_scale_and_units": "unverified"
+      }
     }
   ],
   "multibyte_experiments": {
@@ -90,12 +109,39 @@
     "date": "2026-11-12",
     "unique_decoded_offsets": 11,
     "observed_offset_value_pairs": 13,
-    "raw_sysex_storage": "local to PC1X Next, not published"
+    "raw_sysex_storage": "local to PC1X Next, not published",
+    "local_validation_status": "passed_by_PC1X_Next_on_three_actual_dump_files",
+    "editor_evidence_record": "evidence/pc1x-next-cross-editor-2026-11-13.json"
   },
   "compatibility_limits": [
     "OS 1.01 observation does not prove the same parsing or semantics on OS 2.02",
     "Program SysEx and OS update SysEx use different message contexts",
     "A returned byte does not prove a sound engine uses the value",
     "No evidence for arbitrary oscillators, unlimited values, or programs from other models"
-  ]
+  ],
+  "cross_project_stereo_keymap_candidate": {
+    "paired_first_layer_fields": [
+      [
+        448,
+        449
+      ],
+      [
+        452,
+        453
+      ]
+    ],
+    "relative_layer_fields": [
+      [
+        158,
+        159
+      ],
+      [
+        162,
+        163
+      ]
+    ],
+    "observed_in": "isolated PC2 editor controlled selection changes",
+    "pc1x_test_of_first_pair_448_449": "not performed",
+    "stereo_activation_flag": "not identified"
+  }
 }
