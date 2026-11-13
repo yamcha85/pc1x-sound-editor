@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "title": "PC2 Manager DSP function selector GUI observation and blocked persistence/GM import",
+  "source": "User-uploaded PC1X Next README (7).md, 2026-11-13; local editor screenshots referenced but not attached in this conversation",
+  "experiment_context": {
+    "application": "PC2 Manager 1.1",
+    "environment": "Wine within pc2-lab-isolated, network none, simulated MIDI",
+    "library": "Manager Internal.pc2 (NOT official GM GMRAM)",
+    "program": "Solar Lead",
+    "layer": 1
+  },
+  "observations": {
+    "gui_dsp_function_selector_exposed": true,
+    "original_dsp_function_shown": "2POLE LOWPASS",
+    "alternate_selected_dsp_function": "BANDPASS FILT",
+    "function_name_changed_in_gui": true,
+    "screenshots_referenced_in_report": [
+      "editor-dsp-menu.png",
+      "editor-dsp-bandpass.png"
+    ],
+    "screenshots_independently_viewed_by_this_agent": false,
+    "original_save_ab_files_verified": false,
+    "save_ab_result": "invalid: initial copies byte-identical to original archive; later variant normalized; no distinct verified rollback file",
+    "observed_hidden_or_dependent_ui_change": {
+      "control": "Clipping",
+      "before": "Medium",
+      "after_return_to_original_dsp": "None"
+    },
+    "restored_full_original_state_verified": false,
+    "isolated_binary_dsp_algorithm_id_verified": false,
+    "original_gm_programs_gui_labelled": false,
+    "pc1x_hardware_effect_tested": false
+  },
+  "import_blocker": {
+    "official_bank_filename": "GMRAM.mid",
+    "pc2_manager_open_filter": "PC2 File (*.pc2)",
+    "pc2_manager_import_filter": "K2X00 File (*.krz, *.k25, *.k26)",
+    "direct_mid_open_result": "did not expose a visible GM bank",
+    "screenshots_referenced_in_report": [
+      "editor-open-pc2.png",
+      "editor-import-k2x00.png"
+    ],
+    "available_dummy_midi_device": "discards output, does not supply incoming bank frames",
+    "next_input_route_hypothesis": "offline MIDI SysEx receive through true virtual MIDI input, or a verified native PC2 bank importer, neither confirmed"
+  },
+  "repeated_gm_binary_data_status": {
+    "source_zip_sha256": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+    "previous_independent_verification": "8/8 official GMRAM Program-layer windows, 7 unique Program object hashes and ZIP SHA verified on GitHub Actions run 43513457497",
+    "gui_labels_for_official_gm_programs": 0,
+    "candidate_byte183_identity": "unknown",
+    "candidate_byte199_identity": "unknown",
+    "repeat_binary_extraction_required": false
+  },
+  "recommended_next_experiment": {
+    "priority": "Create a stable, independently reopenable normalized PC2 Manager save baseline for Internal.pc2 Solar Lead; then perform a GUI-only reversible DSP function change",
+    "phase1": [
+      "Use disposable copy of Internal.pc2, not edit factory original",
+      "Save A0 via GUI, close and reopen, save A1 without edits; record resolved full file paths, hashes, sizes, timestamps, and full decoded Solar Lead body if possible",
+      "If A0 and A1 differ, understand normalization/metadata before interpreting function byte changes; never treat first conversion as isolated DSP evidence"
+    ],
+    "phase2": [
+      "Starting from stable reopenable A1, change only DSP function 2POLE LOWPASS -> BANDPASS FILT in GUI; save B via GUI in separate path and reopen to prove persistence",
+      "Compare entire file and especially normalized decoded 1096-byte Program body vs A1; record all changed byte offsets even if several legitimately change",
+      "Undo via GUI, explicitly restore Clipping Medium and other original controls, save C, close/reopen, validate original UI and ideally byte equality with A1",
+      "Repeat A->B->C from a fresh disposable copy if needed, report any non-determinism"
+    ],
+    "phase3_deferred": "Only after stable A/B, attempt exact GM Program loading via documented MIDI receive/virtual input or independently validated native .pc2 import",
+    "never": "No direct patching unknown raw DSP bytes and no hardware PC1X or firmware write"
+  },
+  "tiers": {
+    "EDITOR_PC2": "DSP function GUI selection evidenced by collaborator's report of menu and changed page label; no stable binary persistence",
+    "STAT_PC2": "official GMRAM 8/8 Program-layer windows independently verified prior handoff, but cannot map GUI labels",
+    "DEVICE_PC1X": "No new device test"
+  }
+}
