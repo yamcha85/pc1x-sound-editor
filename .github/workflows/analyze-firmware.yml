@@ -47,6 +47,8 @@ on:
       - tests/test_validate_pc1x_next_os101.py
       - tools/profile_pc2_keymap_field.py
       - tests/test_profile_pc2_keymap_field.py
+      - tools/verify_pc2_16bit_keymaps.py
+      - tests/test_verify_pc2_16bit_keymaps.py
       - tools/correlate_pc1x_next_pc2_fields.py
       - tests/test_correlate_pc1x_next_pc2_fields.py
       - evidence/pc1x-next-os101-solar-lead.json
@@ -110,6 +112,8 @@ jobs:
         run: python tools/correlate_pc1x_next_pc2_fields.py --output reports/pc1x-next-pc2-field-correlation.json
       - name: Profile official PC2 keymap IDs at suspected PC1X decoded offset 453
         run: python tools/profile_pc2_keymap_field.py --output reports/pc2-keymap-field-profile.json
+      - name: Test 16-bit keymap ID layout and official ID 999
+        run: python tools/verify_pc2_16bit_keymaps.py --output reports/pc2-16bit-keymap-ids.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
