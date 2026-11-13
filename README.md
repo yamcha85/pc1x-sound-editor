@@ -15,6 +15,8 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 
 ## Ricerca approfondita del motore sonoro
 
+**Rapporto aggiornato: [risultati su sintesi profonda e Program SysEx del 13/11/2026](docs/deep-sound-findings-2026-11-13.md).**
+
 [**Piano firmware → motore sonoro → parametri profondi**](docs/sound-engine-research.md) · [Esperimenti A/B sui Program SysEx](docs/sysex-a-b-experiments.md) · [Schema di handoff fra agenti](schemas/sound-recipe-schema.json).
 
 Il futuro agente di installazione è **separato**: riceverà solo Program e specifiche verificati, non firmware o ipotesi da flashare.
@@ -27,6 +29,9 @@ Richiede Python 3.9+ senza dipendenze esterne.
 python tools/analyze_firmware.py --download --output reports/official-firmware.json
 python tools/analyze_firmware.py firmware/PC1X_COMB202.zip --json
 python tools/triage_firmware.py firmware/PC1X_COMB202.zip --output reports/triage-firmware.json
+python tools/inspect_engine_layout.py firmware/PC1X_COMB202.zip --output reports/engine-layout.json
+# Per confrontare due dump REALI del PC1X (ricevuti dall'apparecchio):
+python tools/diff_program_sysex.py A.syx B.syx --output reports/program-diff.json
 python -m unittest discover -s tests -v
 ~~~
 
@@ -44,6 +49,10 @@ Lo script legge lo ZIP senza estrarlo su disco, conta i file MIDI, ricostruisce 
 - [Roadmap](docs/roadmap.md)
 
 **Importante:** il firmware OS aggiornabile NON coincide con i campioni nella Sound ROM. E non dimostra che il PC1X supporti oscillatori liberamente configurabili: è una domanda a cui deve rispondere l'analisi. La decodifica del payload SysEx e del codice macchina 68k richiede ulteriori studi. Non importare firmware, dump o schemi proprietari nei commit senza permesso/licenza.
+
+## Prima prova pratica utile
+
+Serve una **coppia di dump SysEx di Program esportati da un PC1X reale**: A = Program salvato in uno slot utente di prova; B = stesso Program con **un solo** controllo timbrico variato. Il tool `diff_program_sysex.py` rileva offset e bit cambiati; non invia messaggi MIDI. [Procedura dettagliata](docs/deep-sound-findings-2026-11-13.md#4-esperimento-decisivo-ancora-mancante-program-pc1x-ab).
 
 ## Sicurezza
 
