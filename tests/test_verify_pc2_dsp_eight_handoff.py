@@ -90,8 +90,10 @@ class TestPC2EightDSPHandoff(unittest.TestCase):
                       ref["source"]["local_report_states"])
         self.assertTrue(all(not row["dsp_editor_labels_collected"]
                             for row in ref["entries"]))
-        self.assertIn("not confirmed",
-                      ref["limitations"][2].lower())
+        self.assertTrue(any("not confirmed" in note.lower()
+                            for note in ref["limitations"]))
+        self.assertTrue(all(not row["pc2_manager_dsp_replacement_tested"]
+                            for row in ref["entries"]))
 
 
 if __name__=="__main__":
