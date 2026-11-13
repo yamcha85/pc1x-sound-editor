@@ -7,6 +7,8 @@ on:
     paths:
       - tools/analyze_firmware.py
       - tests/test_analyze_firmware.py
+      - tools/triage_firmware.py
+      - tests/test_triage_firmware.py
       - .github/workflows/analyze-firmware.yml
 
 permissions:
@@ -25,8 +27,10 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Download official firmware and analyze MIDI/SysEx
         run: python tools/analyze_firmware.py --download --output reports/official-firmware.json
+      - name: Inspect decoded 7-bit payload hypotheses
+        run: python tools/triage_firmware.py firmware/PC1X_COMB202.zip --limit 3 --output reports/triage-firmware.json > /dev/null
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
           name: pc1x-firmware-analysis
-          path: reports/official-firmware.json
+          path: reports/*.json
