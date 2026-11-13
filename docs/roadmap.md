@@ -27,6 +27,20 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Handoff filtro/stereo: verifiche completate, senza nuovi dump PC1X
+
+- [x] Ricevere codifica Filter Coarse di Solar Lead da editor PC2: C2 E8/−24, C3 F4/−12, C4 00/0, C5 0C/+12, C#3 F5/−11 (dato precedentemente osservato)
+- [x] Documentare relazione a 12 semitoni/ottava sui valori PC2 provati, mantenendo separata la conversione e la risposta DSP su PC1X
+- [x] Isolare il bit Stereo OFF→ON 0x20 nel PC2 Solar Lead ai byte estratti 201/665 (candidati PC1X 297/761)
+- [x] Profilare il bit 0x20 in 293 layer PC2: ON=17, OFF=276; 17 ON con B non nulla/non Silence e 34 OFF con B diversa da 0/999
+- [x] Ricevere test editor PC2 Stereo Grand: A ID5→6 cambia candidato 453, B ID6→7 cambia candidato 449
+- [x] Ricevere lettura offline del backup PC1X OS 1.01: Keymap B primo layer 448–449=00 00
+- [x] Pubblicare atlante machine-readable v0.3 e lettore offline aggiornato (nessun MIDI inviato)
+- [ ] Identificare altri bit dello stesso byte di layer (0x02, 0x04, 0x10...) mediante confronti PC2 editor indipendenti
+- [ ] Verificare effetto di Filter Coarse sul DSP PC1X e scala fisica con evidenze quando disponibili, senza chiedere di rifare i test di echo
+- [ ] Validare bit 0x20 e keymap B sulla PC1X solo nel piano dell'agente hardware, se l'accesso diventa possibile; non assumere che editor PC2 implichi dispositivo PC1X
+- [ ] Scoprire quali campi rappresentano inviluppi, LFO e modulazioni con editor PC2 e dati del firmware OS 2.02
+
 ## Evidenze trasferite dal collaboratore, novembre 2026
 
 - [x] PC1X Next: validatore eseguito sui tre dump reali locali, con hash/checksum e differenze 453/474 confermati; raw non presenti nel repository
