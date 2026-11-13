@@ -34,6 +34,16 @@ Questi hash **non sono stati confrontati con i file reali qui**. Per una verific
 
 Fra i 293 layer candidati ricostruiti da Program PC2 ufficiali, i valori PC1X Next sono presenti ai relativi offset **163** e **184**. La coppia **174/F4** compare nel primo layer di *5th Saw Wave* (un solo caso su 293). È una pista di confronto concreta, **non** la prova che si tratti di keymap e filtro o che i due Program siano compatibili. [Risultato e metodologia](pc1x-next-os101-direct-observations.md#correlazione-indipendente-nel-corpus-pc2).
 
+## Atlante aggiornato dei campi
+
+Dalla correlazione offline su 293 layer PC2, il campo relativo **162–163** corrisponde con elevata probabilità a un ID keymap **a 16 bit big-endian**, con esempi documentati tra cui 174/177 (sawtooth) e 999 (Silence). Sul PC1X Next OS 1.01 il byte **453** è stato modificato/riottenuto; il byte alto **452** non è stato controllato qui. Il candidato byte filtro **474** rimane privo di semantica confermata.
+
+- [Atlante tecnico per lettura umana](pc1x-layer-field-atlas.md)
+- [Contratto JSON solo ricerca per l'agente installatore](../schemas/pc1x-layer-field-atlas-v0.1.json)
+- [Lettore offline che non trasmette MIDI](../tools/inspect_pc1x_program_layers.py)
+
+Tutti i campi sono segnati come **research-only**; non autorizzano scritture arbitrarie sul dispositivo.
+
 ## Se l'agente hardware produce dump
 
 Usare **soltanto copie di uno slot User Program di prova** e backup già acquisiti dall'agente responsabile.
