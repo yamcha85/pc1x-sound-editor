@@ -48,3 +48,9 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-015 blocked confermato per end-to-end UI**: codice fixture sintetica → codec → stato implementato, workflow Android verde; manca esecuzione test strumentali; [review](reviews/PC1X-015.md).
 - **PC1X-016 pending, priorità 1**: [import locale Android SAF in sola lettura](tasks/PC1X-016-android-saf-import.md) con limiti di dimensione, validazione rigorosa e test sintetici, indipendente dai blocchi hardware.
 - PC1X-007 resta submitted; PC1X-008/009 restano blocked. Nessuna compatibilità PC1X reale o controllo MIDI dimostrati.
+
+## Revisione coordinatore — 14/11/2026, 18:40 CET
+
+- **PC1X-016 blocked confermato**: l'import SAF è dichiarato implementato **solo nella app originale locale** (`it.giuseppe.pc1xcontrol`); i 73 test JVM sono dichiarati dall'esecutore ma non riproducibili dalla CI GitHub attuale. [Review](reviews/PC1X-016.md).
+- **PC1X-017 pending, priorità 1**: [riconciliare app Android originale e CI](tasks/PC1X-017-original-app-source-provenance.md), senza pubblicare indiscriminatamente sorgenti o dati proprietari. Nessun nuovo sviluppo del viewer Windows o del prototipo parallelo come prodotto finale.
+- CI coordination/handoff verde sul commit `9053c247`, ma **non** certifica la build dell'app originale. La queue JSON resta la fonte di verità per tutti gli stati.
