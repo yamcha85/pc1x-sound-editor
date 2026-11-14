@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "title": "PC2 Manager DSP1 Clipping independent control edit plus third NOTCH FILTER selection",
+  "source": "User uploaded README (9).md, PC1X Next, 2026-11-14 upload; report belongs to Solar Lead experimental series",
+  "provenance": {
+    "editor": "PC2 Manager 1.1 in Wine",
+    "environment": "isolated container, network disabled, simulated MIDI",
+    "program": "Solar Lead",
+    "layer": 1,
+    "mode": "Single Layer Edit",
+    "natural": "ON",
+    "referenced_baseline": "A1.pc2 from earlier normalized A/B/C report",
+    "real_pc1x_connected": false,
+    "firmware_modified": false,
+    "files_and_screenshots_available_in_this_repository": false,
+    "local_manifest_name": "manifest.json",
+    "screenshots_named": [
+      "D-reopen.png",
+      "E-reopen.png",
+      "F-reopen.png"
+    ],
+    "validation_level": "Reported full-file SHA256 and full-file byte diffs, not independently recomputed from A1,D,E,F binary"
+  },
+  "normalized": {
+    "pc2_container_length": 82752,
+    "solar_lead_body_offset_in_container": 50374,
+    "solar_lead_body_length": 1096,
+    "solar_lead_layer1_offset": 194,
+    "a1_file_hash_matches_previous_handoff": true,
+    "baseline_crosscheck": "A1 file SHA matches previous evidence/pc2-manager-dsp1-ab-c-2026-11-13.json",
+    "files": [
+      {
+        "id": "A1",
+        "filename": "A1.pc2",
+        "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+        "size_bytes": 82752
+      },
+      {
+        "id": "D",
+        "filename": "D.pc2",
+        "sha256": "526300cb492b4f9801ac63500bae6ffe3e9b4973f43986bceb0aaf248ca40e5f",
+        "size_bytes": 82752
+      },
+      {
+        "id": "E",
+        "filename": "E.pc2",
+        "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+        "size_bytes": 82752
+      },
+      {
+        "id": "F",
+        "filename": "F.pc2",
+        "sha256": "e8f6a5f82e1f0a9640da342c815ca3f48cf3c4af28bc88ed2fa75b5fee913148",
+        "size_bytes": 82752
+      }
+    ]
+  },
+  "observed": {
+    "dsp1_function_selector": {
+      "pc2_body_offset": 377,
+      "relative_offset": 183,
+      "pc1x_os101_solar_lead_layer1_candidate_offset": 473,
+      "sampled_names": [
+        {
+          "raw_hex": "02",
+          "display": "2POLE LOWPASS",
+          "evidence": "A1 and E; also previous A1"
+        },
+        {
+          "raw_hex": "03",
+          "display": "BANDPASS FILT",
+          "evidence": "previous B"
+        },
+        {
+          "raw_hex": "04",
+          "display": "NOTCH FILTER",
+          "evidence": "F: A1 to F and persistence on reopen"
+        }
+      ],
+      "dsp1_source_experiment_scope": "normalized PC2 Manager Solar Lead layer 1",
+      "universal_algorithm_table_verified": false,
+      "pc1x_hardware_validated": false
+    },
+    "clipping_related_byte": {
+      "pc2_body_offset": 421,
+      "relative_offset": 227,
+      "pc1x_os101_solar_lead_layer1_candidate_offset": 517,
+      "visible_control": "Clipping",
+      "isolated_controls_under_dsp1_02": [
+        {
+          "display": "Medium",
+          "raw_hex": "05",
+          "source": "A1,E"
+        },
+        {
+          "display": "None",
+          "raw_hex": "06",
+          "source": "D"
+        }
+      ],
+      "direct_A1_D_one_byte_change": true,
+      "D_E_one_byte_exact_reverse": true,
+      "E_equals_A1_full_file": true,
+      "second_state_from_previous_C": {
+        "dsp1_hex": "02",
+        "raw_227_hex": "01",
+        "ui_clipping": "Medium"
+      },
+      "alternate_DSP1_F": {
+        "dsp1_hex": "04",
+        "raw_227_hex": "01",
+        "ui_clipping": "not reported"
+      },
+      "meaning": "Clipping-related field in this PC2 Manager edit; exact semantics/bitfields/context dependency remain UNKNOWN",
+      "raw_01_label_derived": false,
+      "shared_flag_or_algorithm_dependency_possible_not_proven": true,
+      "fourth_layer_first_206_direct_compare_does_not_cover_offset_227": true
+    }
+  },
+  "full_file_differences": [
+    {
+      "from": "A1",
+      "to": "D",
+      "changes": [
+        {
+          "file_offset": 50795,
+          "pc2_body_offset": 421,
+          "relative": 227,
+          "before": "05",
+          "after": "06"
+        }
+      ]
+    },
+    {
+      "from": "D",
+      "to": "E",
+      "changes": [
+        {
+          "file_offset": 50795,
+          "pc2_body_offset": 421,
+          "relative": 227,
+          "before": "06",
+          "after": "05"
+        }
+      ]
+    },
+    {
+      "from": "A1",
+      "to": "E",
+      "changes": []
+    },
+    {
+      "from": "A1",
+      "to": "F",
+      "changes": [
+        {
+          "file_offset": 50751,
+          "pc2_body_offset": 377,
+          "relative": 183,
+          "before": "02",
+          "after": "04"
+        },
+        {
+          "file_offset": 50795,
+          "pc2_body_offset": 421,
+          "relative": 227,
+          "before": "05",
+          "after": "01"
+        }
+      ]
+    }
+  ],
+  "conclusions": {
+    "dsp1_has_three_editor_samples": true,
+    "clipping_isolated_on_lowpass_two_samples": true,
+    "A1_to_E_byte_identical": true,
+    "F_persists_after_save_reopen": true,
+    "dsp1_change_always_one_byte": false,
+    "raw01_clipping_label_unknown": true,
+    "no_pc1x_device_audio_test": true,
+    "no_general_codec": true
+  },
+  "suggested_next": {
+    "priority": "Isolate Clipping control across the alternative DSP1 function modes; never infer raw01 meaning without controlled GUI experiment",
+    "tests": [
+      "From stable A1, select NOTCH FILTER and record visible Clipping before and after; do not infer its value from raw 01",
+      "In persistent F (NOTCH FILTER), test each available Clipping setting one at a time from a stable F baseline, save and reopen, full-file diff and rollback",
+      "For each state of DSP1, compare displayed Clipping values and raw227: find whether 01 has an algorithm-dependent meaning or a flag/normalized default",
+      "Optional: one independent fourth DSP1 function test, only if isolated and stable, with all changed bytes reported",
+      "No real PC1X write/echo/audio and no direct patching of unknown binary codes"
+    ]
+  }
+}
