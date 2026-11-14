@@ -1,0 +1,36 @@
+name: Test PC1X viewer and research tools
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - viewer/**
+      - tools/**
+      - schemas/**
+      - tests/**
+      - coordination/results/PC1X-004/**
+      - .github/workflows/test-viewer-research.yml
+  pull_request:
+    paths:
+      - viewer/**
+      - tools/**
+      - schemas/**
+      - tests/**
+      - .github/workflows/test-viewer-research.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run complete research and viewer test suite
+        run: python -m unittest discover -s tests -v
+      - name: Compile viewer and support modules
+        run: python -m compileall -q viewer tools
