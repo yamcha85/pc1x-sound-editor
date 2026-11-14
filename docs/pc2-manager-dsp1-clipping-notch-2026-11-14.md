@@ -67,6 +67,24 @@ Lo strumento [`tools/profile_pc2_dsp1_clipping_pairs.py`](../tools/profile_pc2_d
 - **STAT_PC2:** profilazione di codici senza etichette aggiuntive di Clipping e senza prova DSP audio.
 - **DEVICE_PC1X:** nessuna prova di algoritmo o Clipping, nessuna certezza di compatibilità OS 2.02.
 
+## Verifica indipendente: 293 layer PC2 GM
+
+La [pipeline GitHub Actions](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43569337301) ha completato con successo i test e confrontato il **byte relativo 183** e il **227** nei **293 layer dei 128 Program GM PC2 ufficiali**.
+
+Il corpo GM contiene **19 codici distinti DSP1**, **15 codici diversi al relativo 227** e **79 coppie grezze distinte** (183,227).
+
+| DSP1 raw, etichetta dall'editor Solar Lead | Layer GM | Distinti al rel. 227 | rel. 227=`01` | `05` | `06` |
+|---|---:|---:|---:|---:|---:|
+| `02` — 2POLE LOWPASS | **103** | **8** | 9 | **0** | 5 |
+| `03` — BANDPASS FILT | **17** | **5** | 0 | **13** | 0 |
+| `04` — NOTCH FILTER | **14** | **7** | **6** | 1 | 0 |
+
+Il codice `05` del 227, che nel test Solar Lead corrispondeva a **Clipping Medium con DSP1=`02`**, non compare in nessuno dei 103 layer GM che hanno DSP1=`02`. È una differenza importante fra il campione controllato e il corpus; **non** ne deduciamo che il campione sia sbagliato o che i Program GM abbiano una stessa etichetta Clipping. Il corpus contiene molte combinazioni che non sono state osservate nella GUI.
+
+Il codice `01` al relativo 227 compare in **6 dei 14 layer con DSP1=`04`**, come nello stato F, ma questi conteggi **non** indicano quale valore Clipping mostrerebbe il Manager per ciascun Program.
+
+La distribuzione di un byte può riflettere controller, bit, normalizzazioni o significati diversi a seconda della funzione. **Nessuna interpretazione audio è stata provata.** Il file JSON aggregato della pipeline è `pc2-dsp1-clipping-code-pairs.json`.
+
 ## Prossima verifica consigliata
 
 **Prima attività:** usare il file **F** stabile con **NOTCH FILTER** per leggere e registrare il **valore Clipping visualizzato** mentre il relativo 227 vale `01`. Se il comando è disponibile, variare *soltanto Clipping* su F, salvare una variante in file separato, chiudere/riaprire e confrontare tutti i byte con F; poi ripristinare l'impostazione e controllare il rollback esatto. Ripetere se necessario con BANDPASS **B** su riferimento stabile, distinguendo le modalità DSP.
