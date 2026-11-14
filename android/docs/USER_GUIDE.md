@@ -1,5 +1,15 @@
 # Manuale d'uso
 
+## Confrontare due Program locali
+
+In **Advanced → SysEx**, nella sezione **Compare local programs · read only**, usa
+**Choose A** e **Choose B** per selezionare due file `.syx`, quindi **Compare**.
+La lista mostra differenze raw e possibili posizioni dei layer, non parametri sonori
+convalidati. **Clear** elimina le selezioni dalla memoria. L'annullamento del selettore
+mantiene la selezione precedente. Il confronto legge al massimo 1500 byte per file e
+non modifica i file né invia dati MIDI. Il selettore richiede sorgenti locali, ma
+Android può consentire anche provider esterni che ignorano questa indicazione.
+
 ## Avvio
 
 1. Collegare PC1X, interfaccia USB-MIDI e tablet.

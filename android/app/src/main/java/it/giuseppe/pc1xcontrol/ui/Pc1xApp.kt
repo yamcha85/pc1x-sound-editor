@@ -2,6 +2,7 @@ package it.giuseppe.pc1xcontrol.ui
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -78,6 +79,8 @@ import it.giuseppe.pc1xcontrol.pc1x.ExperimentalDspInspector
 import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramCodec
 import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramImport
 import it.giuseppe.pc1xcontrol.pc1x.AndroidResearchProgramImporter
+import it.giuseppe.pc1xcontrol.pc1x.AndroidResearchDiffReader
+import it.giuseppe.pc1xcontrol.pc1x.ResearchDiffModel
 import it.giuseppe.pc1xcontrol.pc1x.ResearchTransferStatus
 import it.giuseppe.pc1xcontrol.pc1x.PresetBank
 import it.giuseppe.pc1xcontrol.pc1x.LibraryPreset
@@ -140,6 +143,10 @@ fun Pc1xApp(controller: Pc1xController) {
     var importGeneration by remember { mutableIntStateOf(0) }
     val context = LocalContext.current
     val importScope = rememberCoroutineScope()
+    val diffModel = remember { ResearchDiffModel() }
+    var diffState by remember { mutableStateOf(diffModel.state) }
+    var diffLoading by remember { mutableStateOf(false) }
+    var diffGeneration by remember { mutableIntStateOf(0) }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -179,6 +186,23 @@ fun Pc1xApp(controller: Pc1xController) {
             if (request == importGeneration) { importedProgram = result; importLoading = false }
         }
     }
+    fun loadDiff(uri: Uri?, side: ResearchDiffModel.Side) {
+        if (uri == null) return
+        val request = ++diffGeneration
+        diffLoading = true
+        importScope.launch {
+            val result = withContext(Dispatchers.IO) { AndroidResearchDiffReader.read(context.contentResolver, uri) }
+            if (request == diffGeneration) {
+                diffState = when (result) {
+                    is AndroidResearchDiffReader.Result.Success -> diffModel.select(side, result.bytes)
+                    is AndroidResearchDiffReader.Result.Error -> diffModel.fail(side, result.message)
+                }
+                diffLoading = false
+            }
+        }
+    }
+    val diffPickerA = rememberLauncherForActivityResult(LocalOpenDocument()) { uri -> loadDiff(uri, ResearchDiffModel.Side.A) }
+    val diffPickerB = rememberLauncherForActivityResult(LocalOpenDocument()) { uri -> loadDiff(uri, ResearchDiffModel.Side.B) }
 
     LaunchedEffect(demoRun) {
         if (demoRun > 0) {
@@ -374,6 +398,12 @@ fun Pc1xApp(controller: Pc1xController) {
                     importLoading = importLoading,
                     onImport = { importProgram.launch(arrayOf("*/*")) },
                     onClearImport = { importGeneration++; importedProgram = null; importLoading = false },
+                    diffContent = {
+                        ResearchDiffPanel(diffState, diffLoading,
+                            onSelect = { side -> if (side == ResearchDiffModel.Side.A) diffPickerA.launch(arrayOf("*/*")) else diffPickerB.launch(arrayOf("*/*")) },
+                            onCompare = { diffState = diffModel.compare() },
+                            onClear = { diffGeneration++; diffLoading = false; diffState = diffModel.clear() })
+                    },
                     onExportPayload = { record ->
                         exportTarget = record to false
                         exportPayload.launch(record.fileName)
@@ -499,6 +529,7 @@ private fun SysExVaultCard(
     importLoading: Boolean,
     onImport: () -> Unit,
     onClearImport: () -> Unit,
+    diffContent: @Composable () -> Unit,
     onExportPayload: (SysExCaptureRecord) -> Unit,
     onExportMetadata: (SysExCaptureRecord) -> Unit,
 ) {
@@ -557,6 +588,7 @@ private fun SysExVaultCard(
                 Text(if (state.capturing) "● CAPTURING" else "READY", color = if (state.capturing) Color(0xFFFFB454) else MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
             }
             UsageGuide("1. Connect PC1X MIDI OUT to interface MIDI IN. 2. Tap CAPTURE SYSEX. 3. On the PC1X, run Save/Dump for one object. 4. Stop capture, then inspect or compare files. Current CH345 captures may be corrupted; do not restore them.")
+            diffContent()
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = onImport, enabled = !importLoading) { Text("OPEN LOCAL PROGRAM") }
                 if (importedProgram != null || importLoading) TextButton(onClick = onClearImport) { Text("CLEAR") }
