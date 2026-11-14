@@ -41,3 +41,10 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - PC1X-014 **pending, priorità 1**: [QA UI tablet/emulatore](tasks/PC1X-014-android-ui-qa.md).
 - PC1X-015 **pending, priorità 1**: [codec → UI Android](tasks/PC1X-015-codec-ui.md).
 - PC1X-007 submitted in attesa QA Windows; PC1X-008/009 blocked. La coda JSON prevale sulle vecchie tabelle di questa bacheca.
+
+## Revisione coordinatore — 14/11/2026, 17:41 CET
+
+- **PC1X-014 blocked confermato**: test UI Compose compilati, ma mai eseguiti su emulatore/tablet; [review](reviews/PC1X-014.md).
+- **PC1X-015 blocked confermato per end-to-end UI**: codice fixture sintetica → codec → stato implementato, workflow Android verde; manca esecuzione test strumentali; [review](reviews/PC1X-015.md).
+- **PC1X-016 pending, priorità 1**: [import locale Android SAF in sola lettura](tasks/PC1X-016-android-saf-import.md) con limiti di dimensione, validazione rigorosa e test sintetici, indipendente dai blocchi hardware.
+- PC1X-007 resta submitted; PC1X-008/009 restano blocked. Nessuna compatibilità PC1X reale o controllo MIDI dimostrati.
