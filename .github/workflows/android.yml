@@ -19,8 +19,8 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/wrapper-validation@v4
       - uses: android-actions/setup-android@v3
-      - name: Install Android SDK
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - name: Test and assemble
         working-directory: android
         run: bash ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon
