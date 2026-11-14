@@ -27,7 +27,7 @@ class ResearchProgramCodecTest {
     }
     @Test fun rejectsPreviouslyUncheckedHeaderSlots() {
         val text = javaClass.classLoader!!.getResourceAsStream("research-codec-vectors.tsv")!!
-            .bufferedReader().useLines { lines -> lines.first { it.startsWith("frame1\\t") }.split('\\t')[3] }
+            .bufferedReader().useLines { lines -> lines.first { it.startsWith("frame1\t") }.split('\t')[3] }
         val input = text.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
         assertTrue(ResearchProgramCodec.frame(input).checksumValidated)
         for (at in listOf(2, 8)) {
@@ -38,7 +38,7 @@ class ResearchProgramCodecTest {
     }
     @Test fun supportsAllFourObservedSyntheticLayerSizes() {
         val rows = javaClass.classLoader!!.getResourceAsStream("research-codec-vectors.tsv")!!
-            .bufferedReader().useLines { it.map { line -> line.split('\\t') }
+            .bufferedReader().useLines { it.map { line -> line.split('\t') }
                 .filter { row -> row[0] in setOf("frame1", "frame2", "frame3", "frame4") }.toList() }
         assertEquals(4, rows.size)
         for (row in rows) {
