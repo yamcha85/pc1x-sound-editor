@@ -266,7 +266,7 @@
       "id": "PC1X-016",
       "title": "Android import offline read-only tramite Storage Access Framework con validazione sicura",
       "priority": 1,
-      "status": "blocked",
+      "status": "accepted",
       "depends_on": [
         "PC1X-013"
       ],
@@ -276,13 +276,15 @@
       "claimed_at_utc": "2026-11-14T16:51:29Z",
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": "The original Android app has no Git commits or remote, so its required CI cannot run; local implementation and tests are recorded."
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-016-followup.md",
+      "review_scope": "Read-only SAF import code and canonical-app CI accepted; tablet/emulator picker QA remains blocked PC1X-014, real PC1X formats unverified."
     },
     {
       "id": "PC1X-017",
       "title": "Allineare sorgenti e CI all'app Android originale PC1X Next senza duplicati",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-013"
       ],
@@ -292,7 +294,9 @@
       "claimed_at_utc": "2026-11-14T17:48:30Z",
       "submitted_at_utc": "2026-11-14T17:55:10Z",
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-017.md",
+      "review_scope": "Original Android app source and CI migration accepted; CI build, JVM tests and APK artifact verified; no tablet installation or hardware MIDI verification."
     }
   ]
 }
