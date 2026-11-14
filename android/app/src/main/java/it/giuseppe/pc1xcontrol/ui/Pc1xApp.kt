@@ -254,7 +254,11 @@ fun Pc1xApp(controller: Pc1xController) {
                     }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         StatusDot(state.status)
-                        Text(if (state.transmitReady) "CONNECTED" else "OFFLINE", fontWeight = FontWeight.Bold)
+                        Text(when {
+                            state.transmitReady -> "CONNECTED"
+                            state.receiveReady -> "RX ONLY"
+                            else -> "OFFLINE"
+                        }, fontWeight = FontWeight.Bold)
                     }
                 }
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
