@@ -57,6 +57,13 @@ class AndroidMidiColdStartSourceTests(unittest.TestCase):
         self.assertIn("if (!receiveOnly && transmitNumber != null)", text)
         self.assertIn("if (receiveOnly || !snapshot.transmitReady", body(text, "fun sendResearchSysEx("))
 
+    def test_stale_receive_open_rejected_before_android_api_call(self):
+        text = source("midi/AndroidMidiManager.kt")
+        receive = body(text, "private fun openReceivePort(")
+        guard = "if (!started || generation != openGeneration.get()) return"
+        self.assertIn(guard, receive)
+        self.assertLess(receive.index(guard), receive.index("device.openOutputPort("))
+
     def test_direct_usb_open_does_not_send_packets(self):
         text = source("midi/DirectUsbMidi.kt")
         # Endpoint discovery and claiming is not the same as transmitting bytes.
