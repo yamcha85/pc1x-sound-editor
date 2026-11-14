@@ -23,6 +23,7 @@ class OfflineEditPreviewTest {
         compose.setContent { MaterialTheme { OfflineEditPreview(session) } }
         compose.onNodeWithText("OFFLINE EXPERIMENT", substring = true).assertIsDisplayed()
         compose.onNodeWithText("Original / draft: identical", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("observed checksum matches", substring = true).assertIsDisplayed()
         compose.onNodeWithText("UNDO").assertIsNotEnabled()
         compose.onNodeWithText("RESET").assertIsNotEnabled()
     }

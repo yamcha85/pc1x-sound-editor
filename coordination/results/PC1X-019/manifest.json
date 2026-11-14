@@ -1,0 +1,74 @@
+{
+  "task_id": "PC1X-019",
+  "performed_by": "ChatGPT coordinator",
+  "date_utc": "2026-11-14",
+  "status": "submitted",
+  "scope": "offline static analysis + synthetic tests",
+  "editable_general_android": false,
+  "approved_write_count": 0,
+  "field_candidates_reviewed": 56,
+  "source_repo_head_at_start": "9a5cc7e58e26b6806b8d55ccca23b00da1333abe",
+  "source_atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+  "raw_pc1x_fixtures_present": false,
+  "raw_pc2_bin_files_present": false,
+  "device_hardware_tested": false,
+  "firmware_modified": false,
+  "tablet_ui_tested": false,
+  "deliverables": [
+    {
+      "path": "docs/android-edit-allowlist-evidence.md",
+      "storage": "git",
+      "sha256": null,
+      "hash_status": "Not calculated by coordinator; Git commit ensures blob version; verify SHA using local/CI if needed"
+    },
+    {
+      "path": "evidence/pc1x-edit-allowlist-matrix-v0.14.json",
+      "storage": "git",
+      "sha256": null,
+      "hash_status": "Not calculated by coordinator; Git commit ensures blob version; verify SHA using local/CI if needed"
+    },
+    {
+      "path": "tests/test_pc1x_edit_allowlist_v019.py",
+      "storage": "git",
+      "sha256": null,
+      "hash_status": "Not calculated by coordinator; Git commit ensures blob version; verify SHA using local/CI if needed"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ResearchEditEvidenceGuardTest.kt",
+      "storage": "git",
+      "sha256": null,
+      "hash_status": "Not calculated by coordinator; Git commit ensures blob version; verify SHA using local/CI if needed"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/OfflineEditPreview.kt",
+      "storage": "git",
+      "sha256": null,
+      "hash_status": "Not calculated by coordinator; Git commit ensures blob version; verify SHA using local/CI if needed"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/OfflineEditPreviewTest.kt",
+      "storage": "git",
+      "sha256": null,
+      "hash_status": "Not calculated by coordinator; Git commit ensures blob version; verify SHA using local/CI if needed"
+    },
+    {
+      "path": "coordination/results/PC1X-019/REPORT.md",
+      "storage": "git",
+      "sha256": null,
+      "hash_status": "Not calculated by coordinator; Git commit ensures blob version; verify SHA using local/CI if needed"
+    }
+  ],
+  "verification": {
+    "status": "pending CI",
+    "tests": [
+      "test_pc1x_edit_allowlist_v019.py",
+      "ResearchEditEvidenceGuardTest.kt"
+    ],
+    "no_hardware_claim": true
+  },
+  "limitations": [
+    "Source raw PC1X and PC2 samples not in repository; no independent recomputation of earlier reported hardware hashes",
+    "OS2.02 not identified from frame",
+    "No Android instrumented UI or physical device test"
+  ]
+}
