@@ -152,9 +152,9 @@
       ],
       "task_file": "coordination/tasks/PC1X-009-algorithm-structure.md",
       "result_dir": "coordination/results/PC1X-009",
-      "status": "pending",
+      "status": "in_progress",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-14T13:03:46Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
