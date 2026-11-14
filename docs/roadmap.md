@@ -27,6 +27,20 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## DSP1 e Clipping: nuova milestone v0.11 (14/11/2026)
+
+- [x] PC1X Next ha isolato **Clipping Medium=`05`→None=`06`** nel relativo **227**, sotto DSP1 LOWPASS `02`, cambiando un solo byte PC2 Manager
+- [x] Salvataggio D e rollback E dopo chiusura/riapertura: **E = A1 byte-identico** (82.752 byte), distinguendolo dal rollback precedente C non identico
+- [x] Terza funzione **NOTCH FILTER** persistente: selettore DSP1 relativo **183 `02→04`**, ma modifica anche il 227 `05→01`; non dedurre che il cambio DSP sia sempre a un byte
+- [x] Classificato il 227 come **campo associato al Clipping, non enum universale**: vecchio C mostrava Clipping Medium con `01`, F mostrava NOTCH con `01` ma nessun display Clipping riferito
+- [x] Atlas v0.11 (**54 campi**) e decoder offline condizionato a DSP1=02; per i valori sconosciuti non emettere etichette
+- [x] Profilate coppie relative **183+227** su **293 layer PC2 GM**, **79 coppie**; DSP1=`02` (103 layer) ha `227=01` in9, `05` in0, `06` in5
+- [ ] **Prossima priorità:** con file F NOTCH salvato/riaperto, acquisire il valore visualizzato **Clipping per raw227=01**, testare una sola variazione Clipping e rollback nel contesto NOTCH
+- [ ] Se sostenibile, confrontare analoghe variazioni nel contesto BANDPASS B e valutare se esistono campi algoritmo-dipendenti
+- [ ] Non generalizzare un DSP decoder agli altri 16 codici GM senza interfaccia; non inviare dati al PC1X o modificare firmware
+
+[Rapporto aggiornato](pc2-manager-dsp1-clipping-notch-2026-11-14.md).
+
 ## Nuova milestone DSP1: codice isolato e persistenza, rollback parziale (13/11/2026)
 
 - [x] PC1X Next ha normalizzato `Internal.pc2`: `A0=A1` byte per byte (**82752 byte**), chiusura e riapertura corrette
