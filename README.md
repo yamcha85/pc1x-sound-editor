@@ -1,5 +1,7 @@
 # Kurzweil PC1X Research
 
+**App reale PC1X Next:** il sorgente Android canonico, corrispondente all'app dell'utente sul tablet, è in [`android/`](android/README.md). Il precedente prototipo separato è stato rimosso dall'albero corrente e resta nella cronologia Git. I dump proprietari sono esclusi: alcuni test richiedono fixture locali e vengono segnalati come saltati in CI quando assenti. La ricerca e i suoi rapporti rimangono in questo repository.
+
 **Prodotto finale: app per TABLET ANDROID**, touch-first, per leggere/modificare/gestire/controllare i Program della PC1X tramite collegamento MIDI da verificare. La PC1X genera il suono. Il viewer Windows Python è solo laboratorio temporaneo; non un editor desktop finale. [Requisiti Android tablet](docs/android-tablet-target.md).
 
 

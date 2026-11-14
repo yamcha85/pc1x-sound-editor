@@ -6,6 +6,8 @@ Questo file è il punto di ingresso per **PC1X Next** e per qualunque agente che
 
 **Obiettivo finale vincolante:** app per TABLET ANDROID, non Windows. Viewer Python/Tkinter solo laboratorio temporaneo. Leggere docs/android-tablet-target.md e il task PC1X-010 per UX touch e architettura Android autonoma.
 
+**App Android canonica:** `android/` contiene il progetto PC1X Next dell'utente, package `it.giuseppe.pc1xcontrol`, installato sul tablet. È l'unica app Android mantenuta qui; il precedente prototipo sintetico resta consultabile nella cronologia Git. Tutte le nuove funzioni devono preservare l'app esistente. I dump e le fixture SysEx reali restano locali, esclusi da Git; i test che ne dipendono sono esplicitamente saltati quando non disponibili. Verificare prima di ogni installazione il dispositivo e non inviare MIDI/SysEx senza autorizzazione specifica.
+
 
 1. Apri il repository `yamcha85/kurzweil-pc1x-research` e sincronizza il ramo `main`.
 2. Leggi **[coordination/PROTOCOL.md](coordination/PROTOCOL.md)** e **[coordination/queue.json](coordination/queue.json)**, poi il file `task_file` del primo task eseguibile per priorità.

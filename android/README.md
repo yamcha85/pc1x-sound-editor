@@ -1,17 +1,111 @@
-# PC1X Offline — prototipo Android
+# PC1X Next
 
-Visualizzatore tablet-first di due Program **interamente sintetici** (1 e 4 layer). Offre selezione Program/layer, offset, raw e livelli di evidenza. Le etichette campionate nell'editor PC2 non sono prove PC1X. Non apre file, non modifica Program e non contiene trasporto MIDI o rete. L'OS 2.02 non è verificato.
+Questa cartella è la sorgente Android canonica dell'app PC1X Next, package `it.giuseppe.pc1xcontrol`, che l'utente ha sul tablet. I dump e le fixture SysEx reali non sono inclusi nel repository. I test che richiedono tali fixture vengono dichiarati **saltati** quando i file non sono disponibili; i test con dati sintetici continuano a essere eseguiti. Per ripetere i test sulle proprie catture autorizzate, inserirle solo in locale sotto `app/src/test/resources/pc1x-fixtures/`, mantenendole escluse da Git. Le osservazioni sull'hardware nei documenti sono storiche, non attestano la versione attualmente installata.
 
-Requisiti di sviluppo: JDK 17, Android SDK con platform 35 e build tools compatibili; Gradle wrapper 8.9, Android Gradle Plugin 8.7.3, Kotlin/Compose plugin 2.0.21 e Compose BOM 2024.10.01. Configurare `ANDROID_HOME` o `local.properties` locale; al primo uso Gradle può scaricare dipendenze dai repository configurati.
+**PC1X Next** è un'app Android nativa che trasforma un tablet in una superficie touch moderna per
+la Kurzweil PC1X. Il collegamento operativo è diretto:
 
-Da questa cartella, su Windows:
-
-```powershell
-.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug
+```text
+Kurzweil PC1X ⇄ MIDI DIN ⇄ interfaccia USB-MIDI ⇄ USB-C OTG ⇄ tablet Android
 ```
 
-L'APK debug viene generato in `app/build/outputs/apk/debug/`. Per una prova successiva, con tablet o emulatore configurato e autorizzato, usare `adb install -r app/build/outputs/apk/debug/app-debug.apk` dopo aver verificato il dispositivo con `adb devices`. In questa sessione non è stato installato né provato su tablet o emulatore; navigazione, orientamento, accessibilità e leggibilità richiedono QA reale. Nessuna compatibilità hardware PC1X è implicita.
+Il PC Windows serve esclusivamente per sviluppo, build, installazione e diagnostica tramite ADB
+wireless. Non trasporta MIDI e non comunica direttamente con la tastiera.
 
-Il repository sintetico genera corpi in memoria, li passa al `ReadOnlyCodec` e mappa i byte in stato UI: non vengono attribuiti significati sonori. Il codec e i suoi vettori sintetici condivisi sono documentati in `../docs/pc1x-codec-contract.md`. Non è previsto import di file in questa milestone.
+Il progetto usa Kotlin, Jetpack Compose, Android MIDI API e, per l'interfaccia CH345 provata sul
+tablet, un trasporto USB Host compatibile. L'obiettivo è una control surface ispirata al modo di
+lavorare delle workstation moderne, in particolare Korg Kronos 3, senza attribuire alla PC1X
+funzioni o protocolli che non possiede.
 
-Un futuro import tramite Storage Access Framework dovrebbe usare un selettore di documenti esplicito e stream di sola lettura, limite di dimensione prima dell'allocazione, copia immutabile/hash e validazione separata per formato e versione; nessun URI o contenuto va trasmesso in rete. È solo un progetto: non è implementato né dimostra compatibilità con backup reali. Editing e trasporto MIDI restano fasi future distinte.
+## Stato attuale
+
+- collegamento MIDI bidirezionale PC1X/tablet verificato sull'hardware reale;
+- rilevamento automatico, connessione, scollegamento e riconnessione dell'interfaccia;
+- ricezione e decodifica di Note On, Note Off, Control Change, Program Change, Channel Pressure e Pitch Bend;
+- conservazione e visualizzazione HEX dei messaggi SysEx, senza interpretazione proprietaria;
+- invio di Bank Select, Program Change, Control Change, note, Channel Pressure e Pitch Bend;
+- browser touch senza scroll verticale, con griglia 4×4 e otto pagine per bank;
+- bank Primary, Orchestra, Gen MIDI, Secondary e My Library;
+- nomi dei Program della PC1X nelle bank documentate;
+- avvio su `Primary 000 Stereo Grand`;
+- preset applicativi `Rudess Lead` e `Sherinian Monster`, basati su Program PC1X documentati;
+- modalità separata `Demo Mode` con una breve frase MIDI originale e comandi Play/Stop;
+- arpeggiatore MIDI con BPM, divisione, direzione, ottave, Gate, Latch e stili Muse;
+- fino a quattro zone touch per split e layer con Program, canale e trasposizione;
+- modalità di zona Direct/Arpeggiator e preset Arp Left + Lead Right;
+- MIDI Learn touch dei limiti di zona tramite due tasti fisici della PC1X;
+- Keyboard Map grafica a 88 tasti per visualizzare split e layer;
+- log Android filtrabile con tag `PC1X-MIDI`;
+- SysEx Capture Vault per acquisire, esportare e confrontare dump raw con metadati e SHA-256;
+- modalità landscape immersiva e schermo mantenuto acceso durante l'uso.
+
+## Documentazione
+
+- [Architettura e flussi](docs/ARCHITECTURE.md)
+- [Protocollo MIDI e trasporto USB](docs/MIDI_AND_USB.md)
+- [Build, ADB wireless e collaudo](docs/DEVELOPMENT_AND_TESTING.md)
+- [Manuale d'uso dell'interfaccia](docs/USER_GUIDE.md)
+- [Stato, limiti e roadmap](docs/STATUS_AND_ROADMAP.md)
+- [Registro delle funzionalità](docs/FEATURES.md)
+- [Piano Deep Synth](docs/DEEP_SYNTH_PLAN.md)
+
+## Avvio rapido
+
+Requisiti di sviluppo:
+
+- Android SDK 35;
+- JDK 17 o superiore;
+- tablet Android con USB Host/OTG;
+- Android 6.0/API 23 o superiore;
+- interfaccia USB-MIDI bidirezionale.
+
+Build da PowerShell:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+APK prodotto:
+
+```text
+app\build\outputs\apk\debug\app-debug.apk
+```
+
+Installazione e avvio via Wi-Fi, sostituendo l'endpoint con quello mostrato dal tablet:
+
+```powershell
+adb connect TABLET_IP:DEBUG_PORT
+adb -s TABLET_IP:DEBUG_PORT install -r .\app\build\outputs\apk\debug\app-debug.apk
+adb -s TABLET_IP:DEBUG_PORT shell am force-stop it.giuseppe.pc1xcontrol
+adb -s TABLET_IP:DEBUG_PORT shell am start -n it.giuseppe.pc1xcontrol/.MainActivity
+```
+
+Log MIDI:
+
+```powershell
+adb -s TABLET_IP:DEBUG_PORT logcat -s "PC1X-MIDI:I" "*:S"
+```
+
+L'indirizzo `TABLET_IP:DEBUG_PORT` è quello usato nell'ultima sessione documentata, ma la porta ADB
+può cambiare dopo un riavvio. Consultare la guida di sviluppo per pairing e riscoperta.
+
+## Regole progettuali
+
+1. La UI non costruisce byte MIDI: usa l'API `Pc1xController`.
+2. Il layer MIDI non contiene conoscenza funzionale specifica della PC1X.
+3. Non viene inventato alcun protocollo SysEx Kurzweil.
+4. I preset di My Library sono configurazioni temporanee lato app: non sovrascrivono la memoria
+   interna della tastiera.
+5. Ogni nuova funzione viene provata prima sulla catena reale PC1X ⇄ USB-MIDI ⇄ Android.
+6. Ogni nuova funzione aggiorna `docs/FEATURES.md`, manuale, limiti e test applicabili.
+
+## Identità applicazione
+
+```text
+Application ID: it.giuseppe.pc1xcontrol
+Activity:       it.giuseppe.pc1xcontrol/.MainActivity
+Versione:       0.1.0 (versionCode 1)
+Log tag:        PC1X-MIDI
+```

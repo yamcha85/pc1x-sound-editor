@@ -1,6 +1,6 @@
 # Contratto codec sperimentale read-only
 
-Il core Kotlin `ReadOnlyCodec` e il viewer Python condividono `android/app/src/test/resources/codec-vectors.tsv`: soli byte generati deterministicamente da `tools/generate_synthetic_codec_vectors.py`, senza dati di tastiera. Il contratto copre un sottoinsieme osservato; la corrispondenza Python/Kotlin non dimostra compatibilità hardware, né estende le osservazioni OS 1.01 a OS 2.02. Non c'è encoder prodotto, scrittura o MIDI.
+Il core Kotlin `ResearchProgramCodec` dell'app PC1X Next e il viewer Python condividono `android/app/src/test/resources/research-codec-vectors.tsv`: soli byte generati deterministicamente da `tools/generate_synthetic_codec_vectors.py`, senza dati di tastiera. Il contratto copre un sottoinsieme osservato; la corrispondenza Python/Kotlin non dimostra compatibilità hardware, né estende le osservazioni OS 1.01 a OS 2.02. Il codec read-only non dispone di encoder o MIDI.
 
 `body` accetta esattamente 522, 754, 986 o 1218 byte. Interpreta il conteggio layer candidato come `(size − 290) / 232`; base del layer zero-based `290 + 232*i`. Espone quattro soli campi raw ai relativi 183, 199, 226 e 227 con offset assoluto e provenienza `PC1X_ALIGNMENT_CANDIDATE`, senza assegnare significati sonori. Il resto è opaco. Il corpo non include checksum verificabile.
 

@@ -4,7 +4,7 @@ from pathlib import Path
 from probe_sound_engine import encode_stream
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'android/app/src/test/resources/codec-vectors.tsv'
+OUT = ROOT / 'android/app/src/test/resources/research-codec-vectors.tsv'
 
 def frame(body):
     size = len(body)

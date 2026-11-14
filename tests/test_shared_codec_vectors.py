@@ -10,7 +10,7 @@ from generate_synthetic_codec_vectors import generate
 
 class SharedCodecVectors(unittest.TestCase):
     def test_vectors_match_python_decoder(self):
-        fixture = ROOT / 'android/app/src/test/resources/codec-vectors.tsv'
+        fixture = ROOT / 'android/app/src/test/resources/research-codec-vectors.tsv'
         self.assertEqual(fixture.read_text(encoding='ascii'), generate())
         import tempfile
         with tempfile.TemporaryDirectory() as temp:
