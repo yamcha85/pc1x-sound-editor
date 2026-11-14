@@ -314,7 +314,8 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     }
 
     private fun openReceivePort(device: MidiDevice, receiveNumber: Int, generation: Long) {
-        if (!started) return // Avoid delayed open after background stop.
+        // A queued callback from an older session must not open a port after stop/restart.
+        if (!started || generation != openGeneration.get()) return
         try {
             Log.i(TAG, "Opening receive port $receiveNumber")
             val openedReceivePort = device.openOutputPort(receiveNumber)
