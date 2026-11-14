@@ -1,0 +1,97 @@
+{
+  "task": "PC1X-011",
+  "artifacts": [
+    {
+      "path": "android/.gitignore",
+      "sha256": "838655f2e91bf2cc39b78e25f41b3706543530eeaca3c710e323d9c7fa5619ca",
+      "size_bytes": 36,
+      "storage": "git"
+    },
+    {
+      "path": "android/README.md",
+      "sha256": "984a62b471a73f17b074219d6d0439fd93b21e7c1d19e5def4f9d13c0607534f",
+      "size_bytes": 1556,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "sha256": "d3958fdf2668518845ba225c271c1fceace674971f4aa9fe31307dbedd58cda9",
+      "size_bytes": 945,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "eab28b025a6b57ad567dfdb59b7286343b13b088f911eb18d2e0c878d8ad85a1",
+      "size_bytes": 486,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/pc1x/offline/MainActivity.kt",
+      "sha256": "3d216f73e0d4506fd72b349bc12ee7f71589a3f85edad61eca38c84ab04869a9",
+      "size_bytes": 3655,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/pc1x/offline/Model.kt",
+      "sha256": "7d449d0e0f265fd2395869d76647ca1cc6bb9b17c6154518855709b30f2042a9",
+      "size_bytes": 1446,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/pc1x/offline/ModelTest.kt",
+      "sha256": "40b19c32cc1019003158928ccbf90820fd72a27a1ff0d66d9287b05f948bb713",
+      "size_bytes": 987,
+      "storage": "git"
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "sha256": "61cd8e15a65a3ded440013250aa5c2bbc875158d0cf2db2e8fc5185ec3c69105",
+      "size_bytes": 217,
+      "storage": "git"
+    },
+    {
+      "path": "android/gradle.properties",
+      "sha256": "fa078c27c9e4bde28a029d673875b028884505efa436b68cf60e1ac0be5b679b",
+      "size_bytes": 103,
+      "storage": "git"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17",
+      "size_bytes": 43504,
+      "storage": "git"
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "3d91f0932da99885c41e9dc4e85c9f9a2d3bfef4f0ad87473014dc0827a94884",
+      "size_bytes": 250,
+      "storage": "git"
+    },
+    {
+      "path": "android/gradlew",
+      "sha256": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3",
+      "size_bytes": 8762,
+      "storage": "git"
+    },
+    {
+      "path": "android/gradlew.bat",
+      "sha256": "2209f919a22528af59a2af2ad97e8d056cca18e39f7d87aa3fd549a73b180150",
+      "size_bytes": 2872,
+      "storage": "git"
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "sha256": "16a213d0d074694df718bb7014074931658c140c8659498318ac5df6f027d9e2",
+      "size_bytes": 273,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-011/REPORT.md",
+      "sha256": "7b2421cc62de321fe2fc2aeb060e15133427a11fc185ff81b7fce0751e168bfe",
+      "size_bytes": 1301,
+      "storage": "git"
+    }
+  ],
+  "apk_storage": "local_only",
+  "tablet_tested": false
+}
