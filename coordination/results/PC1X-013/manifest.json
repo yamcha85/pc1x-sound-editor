@@ -1,0 +1,55 @@
+{
+  "task": "PC1X-013",
+  "artifacts": [
+    {
+      "path": ".github/workflows/android.yml",
+      "sha256": "e70d7fefa2798e1fcdb4226ded0ab89cd6e62d95664c08308d649ae024edeb0e",
+      "size_bytes": 1386,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/pc1x/offline/ReadOnlyCodec.kt",
+      "sha256": "208849fe97ca9f63df33a7712d4c593b63beefe82b26a979e7b7dcc0db263846",
+      "size_bytes": 2627,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/pc1x/offline/CodecTest.kt",
+      "sha256": "d08d345cd3ea15ecde7ef8d135756444417e1bfdd1516eba328e5be5da1a8b7a",
+      "size_bytes": 1395,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/resources/codec-vectors.tsv",
+      "sha256": "b7307413763c0c901a2aaf279b11f507082a0aaba66caa228bedd5bb339018fa",
+      "size_bytes": 18807,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-013/REPORT.md",
+      "sha256": "d4d9eaf528397c09726cdd13913d63e4ec79481c2f8a1cd69b9cf45e77594c55",
+      "size_bytes": 1196,
+      "storage": "git"
+    },
+    {
+      "path": "docs/pc1x-codec-contract.md",
+      "sha256": "c9ed77c1494694efe74db57360fe7c591f81d1aaeec6315a6bb7bb007b5f72a0",
+      "size_bytes": 2286,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_shared_codec_vectors.py",
+      "sha256": "a7c1c5da9bd3ee4346a4e1961189757a347b39d56cba90429aa1aa696aead9e4",
+      "size_bytes": 1561,
+      "storage": "git"
+    },
+    {
+      "path": "tools/generate_synthetic_codec_vectors.py",
+      "sha256": "b1d94c01e484951f80a8060dbdf07e4e077afd773c9ca87199fa8b19d88d9d88",
+      "size_bytes": 1899,
+      "storage": "git"
+    }
+  ],
+  "fixture_provenance": "synthetic generator",
+  "hardware_tested": false
+}
