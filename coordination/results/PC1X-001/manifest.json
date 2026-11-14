@@ -1,0 +1,140 @@
+{
+  "hardware_tested": false,
+  "scope": "EDITOR_PC2; partial investigation",
+  "samples": {
+    "A1": {
+      "storage": "local_only",
+      "path": "research\\pc2-dsp-abc-2026-11-13\\A1.pc2",
+      "bytes": 82752,
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
+    },
+    "C0": {
+      "storage": "local_only",
+      "path": "research\\pc2-clipping-dsp-dependency-2026-11-14\\C0.pc2",
+      "bytes": 82752,
+      "sha256": "ad0d036d43764eb93136832f3080a17c894e0985390b18f4b74cd178a0ba015f"
+    },
+    "B": {
+      "storage": "local_only",
+      "path": "research\\pc2-dsp-abc-2026-11-13\\B.pc2",
+      "bytes": 82752,
+      "sha256": "302338af799d22d2b14bfa8055d39e5bcf932b97a9345a026bac89231fcadc4a"
+    },
+    "sequence": {
+      "storage": "local_only",
+      "path": "tmp\\pc2-wine-sandbox\\p001-sequence.pc2",
+      "bytes": 82752,
+      "sha256": "dac28d81c1ef83dc28e71a3235735ac949c3e41c206eb1a7fe8c150c711a67dc"
+    },
+    "pad6": {
+      "storage": "local_only",
+      "path": "tmp\\pc2-wine-sandbox\\p001-pad6.pc2",
+      "bytes": 82752,
+      "sha256": "795f19f5daabd943155fe046567379ec195a96606f067d3a1e386d04d556e45c"
+    }
+  },
+  "screenshots": [
+    {
+      "name": "A1-amp.png",
+      "storage": "git",
+      "bytes": 27610,
+      "sha256": "cb712e203e469f9f9639d6378c9c868e4bfbc54df0e27c0eedca6bf62a9d3d67"
+    },
+    {
+      "name": "A1-dsp.png",
+      "storage": "git",
+      "bytes": 28401,
+      "sha256": "ffb514f9c27139e5ca1aed04a55fca45a16f4886832a5a0d5138ab24bf4c8055"
+    },
+    {
+      "name": "A1-page2.png",
+      "storage": "git",
+      "bytes": 21097,
+      "sha256": "553d780c65528cd01baffbd47eb19d9d67f36d0be171f26c19d911535c53ab56"
+    },
+    {
+      "name": "C0-amp.png",
+      "storage": "git",
+      "bytes": 29338,
+      "sha256": "e26f89fcd0094da2b9819991157745ab2e21d0f2570b54b4b433a756fb5dd793"
+    },
+    {
+      "name": "C0-dsp.png",
+      "storage": "git",
+      "bytes": 28343,
+      "sha256": "92a5beb08d38405a6f10e16812d649cf64bcadde65e347d552d316a8e91e4801"
+    },
+    {
+      "name": "C0-page2.png",
+      "storage": "git",
+      "bytes": 20793,
+      "sha256": "2264ad62e7ac770ecbb8286d1a617410419d32f98e940b9e4470e3f6eb00067a"
+    },
+    {
+      "name": "pad6-edit.png",
+      "storage": "git",
+      "bytes": 27828,
+      "sha256": "a809a4ab1f73ff5ce2bce34104486cf945fe81a432c9e060cbe50b0c394b0f0d"
+    },
+    {
+      "name": "sequence-reopen.png",
+      "storage": "git",
+      "bytes": 28299,
+      "sha256": "8351f14ba7e0e7af9ebde1bcddd1a6177780a9be64ce49f53776f067bb7e8399"
+    }
+  ],
+  "diffs": {
+    "A1->C0": [
+      {
+        "file_offset": 50795,
+        "pc2_body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "05",
+        "after": "01"
+      }
+    ],
+    "A1->B": [
+      {
+        "file_offset": 50751,
+        "pc2_body_offset": 377,
+        "layer_relative_offset": 183,
+        "before": "02",
+        "after": "03"
+      }
+    ],
+    "B->sequence": [
+      {
+        "file_offset": 50751,
+        "pc2_body_offset": 377,
+        "layer_relative_offset": 183,
+        "before": "03",
+        "after": "02"
+      },
+      {
+        "file_offset": 50795,
+        "pc2_body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "05",
+        "after": "02"
+      }
+    ],
+    "A1->sequence": [
+      {
+        "file_offset": 50795,
+        "pc2_body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "05",
+        "after": "02"
+      }
+    ],
+    "A1->pad6": [
+      {
+        "file_offset": 50794,
+        "pc2_body_offset": 420,
+        "layer_relative_offset": 226,
+        "before": "00",
+        "after": "01"
+      }
+    ]
+  }
+}
