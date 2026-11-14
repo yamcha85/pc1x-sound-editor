@@ -1,5 +1,8 @@
 # Roadmap — missione: parametri sonori profondi
 
+**14/11/2026, revisione Android:** PC1X-011 accettato limitatamente a sorgenti del primo visualizzatore Kotlin/Compose con Program sintetici; build/test dichiarati dall'esecutore, non rieseguiti dal coordinatore, nessun tablet/emulatore testato. Prossimi: [PC1X-012 QA Android/CI](../coordination/tasks/PC1X-012-android-qa.md) e [PC1X-013 codec read-only](../coordination/tasks/PC1X-013-android-codec.md). Nessuna capacità MIDI o editing reale ancora dimostrata.
+
+
 **Destinazione finale decisa dall'utente: APP ANDROID PER TABLET.** Viewer Windows è prototipo tecnico temporaneo. L'app tablet avrà editor Program/layer e, dopo prove MIDI e backup, controllo della PC1X. Compatibilità OS e live control ancora da verificare. Vedi [requisiti Android](android-tablet-target.md) e [PC1X-010](../coordination/tasks/PC1X-010-android-tablet.md).
 
 

@@ -26,3 +26,10 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-007 submitted, integrazione richiesta**: [review](reviews/PC1X-007.md); smoke test visivo Windows mancante; non trasformare Windows in prodotto finale.
 - **PC1X-011 pending, priorità 1**: [primo prototipo Android offline](tasks/PC1X-011-android-offline-prototype.md) con dati sintetici, UI tablet e test.
 - PC1X-008 resta blocked per mancanza di backup PC1X OS1.01 originale autorizzato; PC1X-009 blocked per impossibilità di interagire con la GUI Wine PC2 Manager.
+
+## Revisione coordinatore — 14/11/2026, 15:34 CET
+
+- **PC1X-011 accepted (solo sorgenti prototipo Android offline)**: [review](reviews/PC1X-011.md). Build e 4 test JVM dichiarati dall'esecutore, non rieseguiti indipendentemente; nessuna installazione o QA touch su tablet.
+- **PC1X-012 pending, priorità 1**: [CI build Android e QA UI tablet](tasks/PC1X-012-android-qa.md), con screenshot reali se emulatore/tablet disponibile.
+- **PC1X-013 pending, priorità 2**: [codec read-only con test sintetici Python/Kotlin](tasks/PC1X-013-android-codec.md).
+- PC1X-007 resta submitted con richiesta QA Windows; PC1X-008/009 blocked. Gli stati precedenti nella tabella storica sopra non prevalgono su queue.json.

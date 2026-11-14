@@ -179,7 +179,7 @@
       "id": "PC1X-011",
       "title": "Primo progetto Android tablet offline: browser Program e Layer sintetici",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-010"
       ],
@@ -188,6 +188,40 @@
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-14T13:48:14Z",
       "submitted_at_utc": "2026-11-14T13:52:20Z",
+      "result_commit": null,
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-011.md",
+      "review_scope": "Accepted source-level Android offline prototype and executor-reported Gradle build/JVM tests; no independent Android build, APK installation, emulator, tablet UI or MIDI/hardware validation."
+    },
+    {
+      "id": "PC1X-012",
+      "title": "Android tablet QA: build CI, emulator screenshots and responsive touch validation",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-011"
+      ],
+      "task_file": "coordination/tasks/PC1X-012-android-qa.md",
+      "result_dir": "coordination/results/PC1X-012",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-013",
+      "title": "Codec PC1X offline: vectors sintetici Python/Kotlin e parser read-only rigoroso",
+      "priority": 2,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-011"
+      ],
+      "task_file": "coordination/tasks/PC1X-013-android-codec.md",
+      "result_dir": "coordination/results/PC1X-013",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
     }
