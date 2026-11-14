@@ -38,6 +38,8 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     val state: StateFlow<MidiUiState> = _state.asStateFlow()
 
     @Volatile private var started = false
+    // Default and current UI permission: receive only; no transmit port opened.
+    @Volatile private var receiveOnly = true
     private val openGeneration = AtomicLong()
     @Volatile private var midiDevice: MidiDevice? = null
     @Volatile private var receivePort: MidiOutputPort? = null
@@ -68,11 +70,20 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
         }
     }
 
-    fun start() {
+    /** Never called during Activity startup; only after explicit opt-in. */
+    fun start(receiveOnly: Boolean = true) {
         if (started) return
+        this.receiveOnly = receiveOnly
         started = true
-        midiManager.registerDeviceCallback(deviceCallback, mainHandler)
-        refreshDevices()
+        try {
+            midiManager.registerDeviceCallback(deviceCallback, mainHandler)
+            refreshDevices()
+        } catch (error: RuntimeException) {
+            started = false
+            runCatching { midiManager.unregisterDeviceCallback(deviceCallback) }
+            closeConnectionAsync()
+            throw error
+        }
     }
 
     fun stop() {
@@ -111,7 +122,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     fun selectTransmitPort(portNumber: Int) {
         if (_state.value.selectedTransmitPort == portNumber) return
         _state.value = _state.value.copy(selectedTransmitPort = portNumber, error = null)
-        if (directUsb != null) return
+        if (directUsb != null || receiveOnly) return
         val device = midiDevice ?: return
         val generation = openGeneration.get()
         midiHandler.post {
@@ -122,7 +133,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     }
 
     fun send(bytes: ByteArray, description: DecodedMidiMessage? = null): Result<Unit> {
-        if (!_state.value.transmitReady) return Result.failure(
+        if (receiveOnly || !_state.value.transmitReady) return Result.failure(
             IllegalStateException("No MIDI transmit port is open"),
         )
         val message = bytes.copyOf()
@@ -158,7 +169,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
         val snapshot = _state.value
         val deviceId = snapshot.selectedDeviceId
         val generation = openGeneration.get()
-        if (!snapshot.transmitReady || !snapshot.receiveReady || snapshot.transport != "Android MIDI" ||
+        if (receiveOnly || !snapshot.transmitReady || !snapshot.receiveReady || snapshot.transport != "Android MIDI" ||
             snapshot.selectedDevice?.name != "CME Pro C2MIDI Pro" || snapshot.selectedReceivePort != 0 ||
             snapshot.selectedTransmitPort != 0 || deviceId == null) {
             completion(Result.failure(IllegalStateException("CME MIDI IN and OUT on port 0 required")))
@@ -251,7 +262,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
                 onReady = {
                     if (generation == openGeneration.get() && started) {
                         _state.value = _state.value.copy(status = ConnectionStatus.CONNECTED,
-                            receiveReady = true, transmitReady = true, error = null)
+                            receiveReady = true, transmitReady = !receiveOnly, error = null)
                     }
                 },
                 onError = { message ->
@@ -289,7 +300,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
                 }
             }, PORT_OPEN_TIMEOUT_MS)
             val transmitNumber = _state.value.selectedTransmitPort
-            if (transmitNumber != null) {
+            if (!receiveOnly && transmitNumber != null) {
                 // Never open a port inline from OnDeviceOpenedListener. Some Android USB-MIDI
                 // services wait for this callback to return before servicing port-open requests.
                 midiHandler.post { openTransmitPort(openedDevice, transmitNumber, generation) }
@@ -321,6 +332,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     }
 
     private fun openTransmitPort(device: MidiDevice, transmitNumber: Int, generation: Long) {
+        if (receiveOnly) return // Also protects previously queued asynchronous open tasks.
         try {
             Log.i(TAG, "Opening transmit port $transmitNumber")
             val openedTransmitPort = device.openInputPort(transmitNumber)

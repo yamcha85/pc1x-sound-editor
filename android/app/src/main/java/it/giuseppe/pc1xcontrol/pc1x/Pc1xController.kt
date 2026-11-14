@@ -29,6 +29,11 @@ class Pc1xController(
         sendToArpeggiator = arpeggiator::onMidiMessage,
     )
     val state = midi.state
+    private val midiStartupGate = MidiStartupGate(object : MidiStartupGate.Transport {
+        override fun connectReceiveOnly() = midi.start(receiveOnly = true)
+        override fun disconnect() = midi.stop()
+    })
+    val midiStartupState = midiStartupGate.state
     val rangeLearnState = _rangeLearnState.asStateFlow()
 
     init {
@@ -48,16 +53,20 @@ class Pc1xController(
         }
     }
 
-    fun start() = midi.start()
+    /** Activity foreground alone never opens MIDI devices or prompts for USB access. */
+    fun start() = midiStartupGate.onForeground()
+    fun requestReceiveOnlyMidi() = midiStartupGate.requestReceiveOnly()
+    fun disconnectMidi() = midiStartupGate.disconnect()
     fun stop() {
         stopDemo()
         arpeggiator.clear()
         zoneRouter.stop()
         rangeLearner.cancel()
         sysExVault.stopCapture()
-        midi.stop()
+        midiStartupGate.onBackground()
     }
     fun close() {
+        midiStartupGate.onBackground()
         midi.close()
         sysExVault.close()
     }

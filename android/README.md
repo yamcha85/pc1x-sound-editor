@@ -109,3 +109,11 @@ Activity:       it.giuseppe.pc1xcontrol/.MainActivity
 Versione:       0.1.0 (versionCode 1)
 Log tag:        PC1X-MIDI
 ```
+
+## Avvio sicuro introdotto dalla ricerca PC1X-024 (15 novembre 2026)
+
+L'app si avvia **offline senza aprire automaticamente alcuna porta MIDI**. `ADVANCED → MIDI SETUP` mostra l'inventario passivo, distinto dal controllo `ENABLE MIDI RECEIVE ONLY`. Il tap abilita **soltanto l'apertura del percorso di ricezione**, senza apertura della porta TX e senza invio di Program Change, Note, CC o SysEx. Chiudendo/mettendo in background l'app, l'autorizzazione temporanea viene azzerata; serve un nuovo tap al ritorno. I controlli di performance e trasmissione rimangono nel sorgente ma **non possono trasmettere** attraverso questa sessione receive-only: una modalità TX richiederebbe una distinta progettazione e autorizzazione.
+
+L'API diretta CH345 può richiedere accesso USB **solo dopo il tap di connessione**; la diagnostica passiva non lo richiede. Non interpretare il successo della CI come verifica fisica su PC1X, qualità MIDI, permessi del tablet o compatibilità OS2.02.
+
+[Documentazione della milestone](../docs/android-safe-midi-startup.md).

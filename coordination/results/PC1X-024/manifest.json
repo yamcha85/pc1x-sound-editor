@@ -1,0 +1,31 @@
+{
+  "task_id": "PC1X-024",
+  "status": "submitted",
+  "performed_by": "ChatGPT coordinator",
+  "scope": "source-only startup safety and receive-only opt-in",
+  "hardware_tested": false,
+  "tablet_tested": false,
+  "usb_permission_requested": false,
+  "midi_sent": false,
+  "firmware_modified": false,
+  "tx_enabled": false,
+  "source_head_before": "66344e3d5015032d26ed3a3f18853bd9efda7807",
+  "tests": {
+    "jvm": "MidiStartupGateTest.kt fake coldstart/hotplug/restart/denied",
+    "instrumented": "MidiReceiveOnlyOptInPanelTest.kt compiled only; not executed",
+    "ci": "pending after push"
+  },
+  "files": [
+    "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/MidiStartupGate.kt",
+    "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/MidiStartupGateTest.kt",
+    "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/Pc1xController.kt",
+    "android/app/src/main/java/it/giuseppe/pc1xcontrol/midi/AndroidMidiManager.kt",
+    "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/MidiReceiveOnlyOptInPanel.kt",
+    "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/MidiReceiveOnlyOptInPanelTest.kt",
+    "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+    "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/PassiveMidiInventoryPanel.kt",
+    "android/docs/FEATURES.md",
+    "android/README.md",
+    "docs/android-safe-midi-startup.md"
+  ]
+}

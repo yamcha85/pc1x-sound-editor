@@ -111,6 +111,7 @@ fun Pc1xApp(controller: Pc1xController) {
     val vaultState by controller.sysExVault.state.collectAsStateWithLifecycle()
     val rangeLearnState by controller.rangeLearnState.collectAsStateWithLifecycle()
     val researchTransferStatus by controller.researchTransferStatus.collectAsStateWithLifecycle()
+    val midiStartupState by controller.midiStartupState.collectAsStateWithLifecycle()
     var programText by remember { mutableStateOf("0") }
     var currentProgram by remember { mutableStateOf(0) }
     var channel by remember { mutableStateOf(1) }
@@ -375,7 +376,15 @@ fun Pc1xApp(controller: Pc1xController) {
                     },
                     connectionContent = { ConnectionCard(state.status, state.devices, state.selectedDeviceId, state.selectedDevice?.receivePorts.orEmpty(), state.selectedDevice?.transmitPorts.orEmpty(), state.selectedReceivePort, state.selectedTransmitPort, state.error, controller::selectDevice, controller::selectReceivePort, controller::selectTransmitPort) },
                 )
-                if (!showAllSounds && showAdvanced && advancedTab == "MIDI SETUP") PassiveMidiInventoryPanel()
+                if (!showAllSounds && showAdvanced && advancedTab == "MIDI SETUP") {
+                    MidiReceiveOnlyOptInPanel(
+                        state = midiStartupState,
+                        receiveReady = state.receiveReady,
+                        onConnect = { controller.requestReceiveOnlyMidi() },
+                        onDisconnect = controller::disconnectMidi,
+                    )
+                    PassiveMidiInventoryPanel()
+                }
                 if (!showAllSounds && showAdvanced && advancedTab == "SYSEX") SysExVaultCard(
                     state = vaultState,
                     receiveReady = state.receiveReady,

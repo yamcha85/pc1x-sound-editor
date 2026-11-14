@@ -42,7 +42,7 @@ internal fun PassiveMidiInventoryContent(state: PassiveMidiInventory.State, onRe
     Surface(Modifier.fillMaxWidth(), color = Color(0xFF202A36), contentColor = Color(0xFFF2F6FA)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("PASSIVE MIDI INVENTORY", style = MaterialTheme.typography.titleMedium)
-            Text("Passive diagnostics: no MIDI data sent by this panel. The app's existing MIDI connection operates independently.", style = MaterialTheme.typography.bodyMedium)
+            Text("Passive diagnostics: no MIDI data sent by this panel. A separate opt-in is required for receive-only connection; MIDI outbound is disabled by default.", style = MaterialTheme.typography.bodyMedium)
             Text("Visible in Android does not establish a PC1X connection. Device input/output directions are relative to the device.", style = MaterialTheme.typography.bodySmall)
             TextButton(onClick = onRefresh, colors = ButtonDefaults.textButtonColors(contentColor = Color(0xFF9BD9FF))) { Text("REFRESH") }
             if (state.error != null) Text(state.error, color = Color(0xFFFFC4B8))
