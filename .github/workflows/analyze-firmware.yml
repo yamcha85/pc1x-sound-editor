@@ -69,6 +69,11 @@ on:
       - tests/test_source2_handoff_v09.py
       - tools/inspect_dsp1_function.py
       - tests/test_dsp1_ab_v010.py
+      - tools/inspect_dsp1_clipping_v011.py
+      - tests/test_dsp1_clipping_v011.py
+      - tools/profile_pc2_dsp1_clipping_pairs.py
+      - schemas/pc1x-layer-field-atlas-v0.11.json
+      - evidence/pc2-manager-dsp1-clipping-and-notch-2026-11-14.json
       - schemas/pc1x-layer-field-atlas-v0.10.json
       - evidence/pc2-manager-dsp1-ab-c-2026-11-13.json
       - tools/profile_pc2_dsp_structural_windows.py
@@ -190,6 +195,8 @@ jobs:
         run: python tools/profile_pc2_dsp_structural_windows.py --output reports/pc2-dsp-16-byte-windows.json
       - name: Independently verify eight PC2 DSP Program-layer windows and whole-object hashes
         run: python tools/verify_pc2_dsp_eight_handoff.py --output reports/pc2-dsp-eight-handoff-integrity.json
+      - name: Profile DSP1 algorithm and Clipping-related relative227 code pairs in official PC2 GM layer corpus
+        run: python tools/profile_pc2_dsp1_clipping_pairs.py --output reports/pc2-dsp1-clipping-code-pairs.json
       - name: Publish report (not proprietary firmware)
         uses: actions/upload-artifact@v4
         with:
