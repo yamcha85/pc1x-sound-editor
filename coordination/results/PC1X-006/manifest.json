@@ -1,0 +1,127 @@
+{
+  "hardware_tested": false,
+  "scope": "EDITOR_PC2 Solar Lead algorithm 2",
+  "samples": {
+    "base": {
+      "path": "tmp\\pc2-wine-sandbox\\p002-base.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "8c71fbd2cdb92cdacfe844857989dbb2063e44d873a20641eb91020fb0837f9b"
+    },
+    "dist": {
+      "path": "tmp\\pc2-wine-sandbox\\p002-var.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "c88d40cc2bf2f25df5b4c0dd09b0d1d8229f7b1008b93fca27d98068ec561cec"
+    },
+    "cycle": {
+      "path": "tmp\\pc2-wine-sandbox\\p006-cycle.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "c3bb065c67a306d95399a9255967016aee4ca53b62e0b6c5a6628589e0eb4eaa"
+    },
+    "restored": {
+      "path": "tmp\\pc2-wine-sandbox\\p006-restored.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "8c71fbd2cdb92cdacfe844857989dbb2063e44d873a20641eb91020fb0837f9b"
+    },
+    "third": {
+      "path": "tmp\\pc2-wine-sandbox\\p006-third.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "00e5075f022049f8640718d230e3ce8cf13afde1105c33b0362e55b1b121cc70"
+    }
+  },
+  "screenshots": [
+    {
+      "name": "base-reopen.png",
+      "storage": "git",
+      "bytes": 30065,
+      "sha256": "a038da2d0c296099d89fe5eabac685883c23f1b8811a0a08318fc75cafa2f855"
+    },
+    {
+      "name": "cycle-reopen.png",
+      "storage": "git",
+      "bytes": 29715,
+      "sha256": "82bac0bc868e7437524865fe8e55cb415c164d3b0adc01d8335d27bed0a348bb"
+    },
+    {
+      "name": "dist-edit.png",
+      "storage": "git",
+      "bytes": 29893,
+      "sha256": "6c2aca1e3a44391e63e65145c15c52c58f861dfd789c3e47697d041ccd50cc83"
+    },
+    {
+      "name": "restored-reopen.png",
+      "storage": "git",
+      "bytes": 28044,
+      "sha256": "16941a135a67770a580a70856d37a1c117e64bddff59c0f21f9107c2844a2927"
+    },
+    {
+      "name": "shaper-return-edit.png",
+      "storage": "git",
+      "bytes": 30038,
+      "sha256": "b938eb197c6571b346570e07c401f37f828d2ec6060bc3399b13237a65700360"
+    },
+    {
+      "name": "third-reopen.png",
+      "storage": "git",
+      "bytes": 27989,
+      "sha256": "9dddd9649e42785563c58b29e59c49db566ec30d6552f4d83c7a2af34ea534a0"
+    }
+  ],
+  "diffs": {
+    "base->dist": [
+      {
+        "file_offset": 50767,
+        "body_offset": 393,
+        "layer_relative_offset": 199,
+        "before": "13",
+        "after": "14"
+      }
+    ],
+    "dist->cycle": [
+      {
+        "file_offset": 50767,
+        "body_offset": 393,
+        "layer_relative_offset": 199,
+        "before": "14",
+        "after": "13"
+      },
+      {
+        "file_offset": 50795,
+        "body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "07",
+        "after": "0B"
+      }
+    ],
+    "base->cycle": [
+      {
+        "file_offset": 50795,
+        "body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "07",
+        "after": "0B"
+      }
+    ],
+    "base->restored": [],
+    "base->third": [
+      {
+        "file_offset": 50767,
+        "body_offset": 393,
+        "layer_relative_offset": 199,
+        "before": "13",
+        "after": "1B"
+      },
+      {
+        "file_offset": 50795,
+        "body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "07",
+        "after": "03"
+      }
+    ]
+  }
+}
