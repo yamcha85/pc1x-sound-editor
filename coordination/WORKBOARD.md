@@ -54,3 +54,8 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-016 blocked confermato**: l'import SAF è dichiarato implementato **solo nella app originale locale** (`it.giuseppe.pc1xcontrol`); i 73 test JVM sono dichiarati dall'esecutore ma non riproducibili dalla CI GitHub attuale. [Review](reviews/PC1X-016.md).
 - **PC1X-017 pending, priorità 1**: [riconciliare app Android originale e CI](tasks/PC1X-017-original-app-source-provenance.md), senza pubblicare indiscriminatamente sorgenti o dati proprietari. Nessun nuovo sviluppo del viewer Windows o del prototipo parallelo come prodotto finale.
 - CI coordination/handoff verde sul commit `9053c247`, ma **non** certifica la build dell'app originale. La queue JSON resta la fonte di verità per tutti gli stati.
+
+## Coordinamento 14/11/2026, 20:41 CET
+
+- Nessuna nuova consegna dopo `fccdf2f`; queue: PC1X-007 submitted (QA Windows incompleta), PC1X-008/009/014/015 blocked; PC1X-016/017 accepted con limiti espliciti. La CI dell'app canonica è verde su `1c5cd6e`, mentre gli ultimi workflow su `fccdf2f` validano solo coordinamento/atlante; non attribuire loro test Android.
+- **PC1X-018 pending, priorità 1:** [anteprima di editing offline Android con diff e rollback](tasks/PC1X-018-offline-edit-preview.md). Riusare le classi di draft sperimentale esistenti, senza export né MIDI. Obiettivo: avanzare sul prodotto tablet mentre QA UI e prove hardware restano bloccate.

@@ -284,3 +284,8 @@
 - [ ] Verificare import di un Program di prova in uno slot dedicato con backup
 
 Niente scrittura in flash finché non esisteranno una motivazione tecnica e un piano verificato di recupero.
+
+
+### Prossima milestone — PC1X-018 (14/11/2026)
+
+[Editor offline con anteprima e rollback](../coordination/tasks/PC1X-018-offline-edit-preview.md): app Android canonica, diff e reset in memoria, modifica solo di campi sperimentali ammessi con guard e test sintetici. **Nessuna esportazione, scrittura su file, invio MIDI o compatibilità hardware implicita.** I blocchi UI/emulatore, backup reale e Algorithm PC2 restano separati.
