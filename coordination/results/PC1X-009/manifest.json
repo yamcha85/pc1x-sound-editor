@@ -1,0 +1,25 @@
+{
+  "task": "PC1X-009",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-009/REPORT.md",
+      "sha256": "0ef0b8960bf3a4e6074d3cf708bf78dc57f1064ac0f443878d65df606277bc9a",
+      "size_bytes": 1674,
+      "storage": "git"
+    }
+  ],
+  "samples": [
+    {
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
+    },
+    {
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "8c71fbd2cdb92cdacfe844857989dbb2063e44d873a20641eb91020fb0837f9b"
+    }
+  ],
+  "algorithm3": "not tested",
+  "hardware_tested": false
+}
