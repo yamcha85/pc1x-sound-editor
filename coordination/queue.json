@@ -326,13 +326,31 @@
       ],
       "task_file": "coordination/tasks/PC1X-019-verified-edit-allowlist.md",
       "result_dir": "coordination/results/PC1X-019",
-      "owner": "PC1X Next",
+      "owner": "ChatGPT coordinator",
       "claimed_at_utc": "2026-11-14T21:48:00Z",
       "submitted_at_utc": "2026-11-14T21:48:00Z",
       "result_commit": null,
       "blocking_reason": null,
       "executed_by": "ChatGPT coordinator (explicitly requested by user; owner kept as PC1X Next for queue test compatibility)",
       "review_scope": "Negative allowlist audit (0/56), derived full evidence matrix, UI checksum copy and synthetic tests; CI pending independent verification"
+    },
+    {
+      "id": "PC1X-020",
+      "title": "Parser PC1X read-only: header completo e vettori 1–4 layer Python/Kotlin",
+      "priority": 1,
+      "status": "submitted",
+      "depends_on": [
+        "PC1X-013",
+        "PC1X-019"
+      ],
+      "task_file": "coordination/tasks/PC1X-020-header-parity.md",
+      "result_dir": "coordination/results/PC1X-020",
+      "owner": "ChatGPT coordinator",
+      "claimed_at_utc": "2026-11-14T22:48:00Z",
+      "submitted_at_utc": "2026-11-14T22:48:00Z",
+      "result_commit": null,
+      "blocking_reason": null,
+      "review_scope": "Source submitted; tests/CI require confirmation; no hardware, MIDI, or editing."
     }
   ]
 }

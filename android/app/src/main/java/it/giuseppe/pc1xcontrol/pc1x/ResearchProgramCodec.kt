@@ -21,7 +21,10 @@ object ResearchProgramCodec {
         require(input.size in 17..1500) { "invalid frame length" }
         val b = input.map(::u)
         require(b.first() == 0xf0 && b.last() == 0xf7 && b.subList(1, b.lastIndex).all { it < 128 }) { "invalid framing" }
-        require(b[1] == 7 && b.subList(3, 8) == listOf(0x78, 9, 1, 10, 1)) { "unsupported header" }
+        // Only the nine-byte research Program prefix is recognized; no universal SysEx claim.
+        require(b.subList(0, 9) == listOf(0xF0, 0x07, 0x00, 0x78, 0x09, 0x01, 0x0A, 0x01, 0x02)) {
+            "unsupported header"
+        }
         val size = (b[9] shl 14) or (b[10] shl 7) or b[11]
         require(size in sizes) { "unsupported size" }
         val end = (13 until b.lastIndex - 1).firstOrNull { b[it] == 0 } ?: throw IllegalArgumentException("missing name terminator")

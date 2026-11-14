@@ -26,7 +26,7 @@ def open_sysex(path: Path, *, pc2_algorithm2_confirmed: bool = False) -> dict:
         raise ValueError("Expected exactly one raw SysEx frame")
     msg = messages[0]
     # This is the observed Program envelope, not a general Kurzweil validator.
-    if len(msg) < 17 or msg[:2] != b"\xf0\x07" or msg[3:8] != bytes.fromhex("78 09 01 0A 01"):
+    if len(msg) < 17 or msg[:9] != bytes.fromhex("F0 07 00 78 09 01 0A 01 02"):
         raise ValueError("Unsupported Program header")
     size = (msg[9] << 14) | (msg[10] << 7) | msg[11]
     if size not in SIZES:

@@ -1,0 +1,34 @@
+{
+  "task_id": "PC1X-020",
+  "performed_by": "ChatGPT coordinator",
+  "status": "submitted",
+  "synthetic_only": true,
+  "hardware_tested": false,
+  "editing_implemented": false,
+  "sysex_export_implemented": false,
+  "firmware_modified": false,
+  "prior_vector_lines_preserved": 12,
+  "new_vector_lines": 6,
+  "total_vector_lines": 18,
+  "new_negative_vectors": [
+    "header_device",
+    "header_kind"
+  ],
+  "supported_synthetic_layer_counts": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "checks": "12/12 prior vector lines byte-identical in generated data; GitHub CI pending",
+  "files": [
+    "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ResearchProgramCodec.kt",
+    "viewer/model.py",
+    "tools/generate_synthetic_codec_vectors.py",
+    "android/app/src/test/resources/research-codec-vectors.tsv",
+    "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ResearchProgramCodecTest.kt",
+    "tests/test_coordination_queue.py",
+    "coordination/tasks/PC1X-020-header-parity.md",
+    "coordination/results/PC1X-020/REPORT.md"
+  ]
+}
