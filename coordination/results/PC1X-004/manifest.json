@@ -1,0 +1,40 @@
+{
+  "hardware_tested": false,
+  "results": {
+    "unit_tests": "148 passed",
+    "gui_smoke": "Windows Tkinter hidden, 1 synthetic layer, 56 field rows",
+    "gui_visual_screenshot": "not captured"
+  },
+  "artifacts": [
+    {
+      "path": "viewer\\app.py",
+      "storage": "git",
+      "bytes": 5491,
+      "sha256": "26fd3bff10102336f67a50d5825f2ff89febd2a8186d743b5b4d17e1fa9e191c"
+    },
+    {
+      "path": "viewer\\model.py",
+      "storage": "git",
+      "bytes": 5594,
+      "sha256": "f803fe4c4ada7a150026a0f1cb8a34f95bb986d3c70d0bcf4d7fa8bfff6d7a94"
+    },
+    {
+      "path": "tests\\test_pc1x_viewer.py",
+      "storage": "git",
+      "bytes": 4246,
+      "sha256": "45bb0a4543497a082dc2079d40235fb499ef943e5ecced9e1fe521e72ec43b65"
+    },
+    {
+      "path": "docs\\pc1x-viewer-readonly.md",
+      "storage": "git",
+      "bytes": 1748,
+      "sha256": "920aa113eaf07874cca0a1226c07165ddd26b3417df676f50a90cac3ff6a7d10"
+    },
+    {
+      "path": "coordination\\results\\PC1X-004\\REPORT.md",
+      "storage": "git",
+      "bytes": 2249,
+      "sha256": "70034134e4ca283b35da4e07a57ab0a000848453c8e65bbc5e8731aa09f5f48d"
+    }
+  ]
+}
