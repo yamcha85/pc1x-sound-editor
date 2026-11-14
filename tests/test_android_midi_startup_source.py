@@ -57,6 +57,19 @@ class AndroidMidiColdStartSourceTests(unittest.TestCase):
         self.assertIn("if (!receiveOnly && transmitNumber != null)", text)
         self.assertIn("if (receiveOnly || !snapshot.transmitReady", body(text, "fun sendResearchSysEx("))
 
+    def test_direct_usb_open_does_not_send_packets(self):
+        text = source("midi/DirectUsbMidi.kt")
+        # Endpoint discovery and claiming is not the same as transmitting bytes.
+        # Keep bulk OUT writes confined to the explicit send() method.
+        open_body = body(text, "private fun openPermitted(")
+        read_body = body(text, "private fun readLoop(")
+        send_body = body(text, "fun send(message: ByteArray, cable: Int)")
+        self.assertNotIn("bulkTransfer(", open_body)
+        self.assertNotIn("UsbMidiPackets.encode(", open_body)
+        self.assertNotIn("UsbMidiPackets.encode(", read_body)
+        self.assertIn("UsbMidiPackets.encode(message, cable)", send_body)
+        self.assertIn("usb.bulkTransfer(endpoint, packet, packet.size", send_body)
+
     def test_no_start_from_composable_opt_in_panel(self):
         text = source("ui/MidiReceiveOnlyOptInPanel.kt")
         self.assertNotIn("AndroidMidiManager", text)
