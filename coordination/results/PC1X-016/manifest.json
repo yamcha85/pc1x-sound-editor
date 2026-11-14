@@ -1,0 +1,61 @@
+{
+  "task": "PC1X-016",
+  "artifacts": [
+    {
+      "path": "app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ResearchProgramImport.kt",
+      "sha256": "dff325ac2419cc580d7769cca43e482db861f02d45d2d86d1fb50b64d06e9e74",
+      "size_bytes": 1725,
+      "storage": "local_only"
+    },
+    {
+      "path": "app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/AndroidResearchProgramImporter.kt",
+      "sha256": "c5cab0603b8e229aab6c746720fcfbbf0ee1aa26b9e45c6e42ccd6d128139b57",
+      "size_bytes": 966,
+      "storage": "local_only"
+    },
+    {
+      "path": "app/src/main/java/it/giuseppe/pc1xcontrol/ui/LocalOpenDocument.kt",
+      "sha256": "10cfffaac112ec4701d3528b0e4a86ddc657b309a32ba7f03e6c472318bf8d46",
+      "size_bytes": 484,
+      "storage": "local_only"
+    },
+    {
+      "path": "app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "80de67c71b719b5074578a584672506379daefaa2c36ae419be39ed2627397c6",
+      "size_bytes": 118614,
+      "storage": "local_only"
+    },
+    {
+      "path": "app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ResearchProgramImportTest.kt",
+      "sha256": "06b1838cd8c8a7a2f614772cc4a6cbb9bd6665ad6b23038a85e327e734e8fed8",
+      "size_bytes": 2355,
+      "storage": "local_only"
+    },
+    {
+      "path": "app/src/androidTest/java/it/giuseppe/pc1xcontrol/pc1x/AndroidResearchProgramImporterTest.kt",
+      "sha256": "ec946aa4151e8e27274309b54793dd11f1bba1e594f3cb2baa3670a57f4a96bf",
+      "size_bytes": 654,
+      "storage": "local_only"
+    },
+    {
+      "path": "docs/FEATURES.md",
+      "sha256": "84f005fb8822ac98cb5500eef6185f5c3073ea4a8344240876c2237d77c78279",
+      "size_bytes": 40809,
+      "storage": "local_only"
+    },
+    {
+      "path": "docs/USER_GUIDE.md",
+      "sha256": "8820c7f7e4d36bc54bae15e3ba62782e222b27c4ed249ded195c368fc11af6dc",
+      "size_bytes": 18411,
+      "storage": "local_only"
+    },
+    {
+      "path": "coordination/results/PC1X-016/REPORT.md",
+      "sha256": "3a6bb7e3b1608a353846ca5ea79d1a67ebb8a53042ef6d067144097ec7d8d9d6",
+      "size_bytes": 1813,
+      "storage": "git"
+    }
+  ],
+  "original_app_ci": "unavailable",
+  "tablet_ui": "not tested"
+}

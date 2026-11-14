@@ -266,7 +266,7 @@
       "id": "PC1X-016",
       "title": "Android import offline read-only tramite Storage Access Framework con validazione sicura",
       "priority": 1,
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "PC1X-013"
       ],
@@ -276,7 +276,7 @@
       "claimed_at_utc": "2026-11-14T16:51:29Z",
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": "The original Android app has no Git commits or remote, so its required CI cannot run; local implementation and tests are recorded."
     }
   ]
 }
