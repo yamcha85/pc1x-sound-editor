@@ -1,0 +1,87 @@
+{
+  "hardware_tested": false,
+  "scope": "EDITOR_PC2 Solar Lead algorithm 1",
+  "samples": {
+    "A1": {
+      "path": "research\\pc2-dsp-abc-2026-11-13\\A1.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
+    },
+    "var": {
+      "path": "tmp\\pc2-wine-sandbox\\p003-var.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "e96df1eebd7ee30236e21eb51c5c1b778c6e9d8819e52a1c30c8e209b93dda85"
+    },
+    "ret": {
+      "path": "tmp\\pc2-wine-sandbox\\p003-ret.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "ad0d036d43764eb93136832f3080a17c894e0985390b18f4b74cd178a0ba015f"
+    }
+  },
+  "screenshots": [
+    {
+      "name": "A1-reopen.png",
+      "storage": "git",
+      "bytes": 30385,
+      "sha256": "78d834075ebdf89f10400f15557bfed4320d6ff97e6535a3c421c21740842047"
+    },
+    {
+      "name": "return-reopen.png",
+      "storage": "git",
+      "bytes": 28401,
+      "sha256": "ffb514f9c27139e5ca1aed04a55fca45a16f4886832a5a0d5138ab24bf4c8055"
+    },
+    {
+      "name": "variant-reopen.png",
+      "storage": "git",
+      "bytes": 29513,
+      "sha256": "ae3e6718e555d79283193e4a979f3572a99f88e444ae5bb83c89ae51733ab0c5"
+    }
+  ],
+  "diffs": {
+    "A1->var": [
+      {
+        "file_offset": 50751,
+        "body_offset": 377,
+        "layer_relative_offset": 183,
+        "before": "02",
+        "after": "33"
+      },
+      {
+        "file_offset": 50795,
+        "body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "05",
+        "after": "00"
+      }
+    ],
+    "var->ret": [
+      {
+        "file_offset": 50751,
+        "body_offset": 377,
+        "layer_relative_offset": 183,
+        "before": "33",
+        "after": "02"
+      },
+      {
+        "file_offset": 50795,
+        "body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "00",
+        "after": "01"
+      }
+    ],
+    "A1->ret": [
+      {
+        "file_offset": 50795,
+        "body_offset": 421,
+        "layer_relative_offset": 227,
+        "before": "05",
+        "after": "01"
+      }
+    ]
+  }
+}

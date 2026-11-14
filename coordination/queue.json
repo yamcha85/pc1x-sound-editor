@@ -38,13 +38,13 @@
       "id": "PC1X-003",
       "title": "Campionare una quarta funzione DSP1 su riferimento normalizzato",
       "priority": 3,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [],
       "task_file": "coordination/tasks/PC1X-003-dsp1-fourth-function.md",
       "result_dir": "coordination/results/PC1X-003",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-14T09:06:16Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-14T09:09:56Z",
       "result_commit": null,
       "blocking_reason": null
     }
