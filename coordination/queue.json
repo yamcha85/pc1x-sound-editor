@@ -351,6 +351,24 @@
       "result_commit": null,
       "blocking_reason": null,
       "review_scope": "Source submitted; tests/CI require confirmation; no hardware, MIDI, or editing."
+    },
+    {
+      "id": "PC1X-021",
+      "title": "Diff read-only di due Program SysEx nell'app Android",
+      "priority": 1,
+      "status": "submitted",
+      "depends_on": [
+        "PC1X-013",
+        "PC1X-020"
+      ],
+      "task_file": "coordination/tasks/PC1X-021-readonly-diff.md",
+      "result_dir": "coordination/results/PC1X-021",
+      "owner": "ChatGPT coordinator",
+      "claimed_at_utc": "2026-11-14T22:48:00Z",
+      "submitted_at_utc": "2026-11-14T22:48:00Z",
+      "result_commit": null,
+      "blocking_reason": null,
+      "review_scope": "Offline Kotlin comparison engine on synthetic tests; no UI, hardware or editing; pending CI/review"
     }
   ]
 }

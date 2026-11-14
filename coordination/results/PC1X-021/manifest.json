@@ -1,0 +1,18 @@
+{
+  "task_id": "PC1X-021",
+  "performed_by": "ChatGPT coordinator",
+  "status": "submitted",
+  "source_commit_at_start": "dca044d7b0c4224469943e25302b91c97128a528",
+  "artifacts": [
+    "ResearchProgramCodec.kt",
+    "ResearchProgramDiff.kt",
+    "ResearchProgramDiffTest.kt",
+    "docs/android-program-diff-readonly.md"
+  ],
+  "synthetic_tests": true,
+  "live_device_tested": false,
+  "tablet_tested": false,
+  "sysex_export": false,
+  "editing_enabled": false,
+  "reported_test_state": "GitHub Actions pending"
+}

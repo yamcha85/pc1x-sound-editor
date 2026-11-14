@@ -17,7 +17,14 @@ object ResearchProgramCodec {
         return Decoded(null, false, layers)
     }
 
-    fun frame(input: ByteArray): Decoded {
+
+    /** Internal snapshot: decoded bytes and prefix are fresh arrays, not input aliases. */
+    internal class ObservedFrame(
+        val decoded: Decoded, val decodedBody: ByteArray, val prefix: ByteArray
+    )
+
+    /** For offline comparisons only; not a serializer or general Kurzweil decoder. */
+    internal fun parseObservedFrame(input: ByteArray): ObservedFrame {
         require(input.size in 17..1500) { "invalid frame length" }
         val b = input.map(::u)
         require(b.first() == 0xf0 && b.last() == 0xf7 && b.subList(1, b.lastIndex).all { it < 128 }) { "invalid framing" }
@@ -46,8 +53,14 @@ object ResearchProgramCodec {
             }
         }
         require(written == size && accumulator == 0) { "invalid padding" }
-        return body(out).copy(name = b.subList(13, end).map { it.toChar() }.joinToString(""), checksumValidated = true)
+
+        val name = b.subList(13, end).map { it.toChar() }.joinToString("")
+        return ObservedFrame(body(out).copy(name = name, checksumValidated = true),
+            out, input.copyOfRange(0, packedStart))
     }
+
+
+    fun frame(input: ByteArray): Decoded = parseObservedFrame(input).decoded
 
     /** Compact read-only research output for the existing capture inspector. */
     fun describeFrame(input: ByteArray): String {
