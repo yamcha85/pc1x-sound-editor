@@ -1,0 +1,19 @@
+{
+  "task": "PC1X-010",
+  "artifacts": [
+    {
+      "path": "docs/android-tablet-implementation-plan.md",
+      "sha256": "eed37893672d66347e02c552c55b66f2860777cf69c0a3762897d7e2f1b36bf4",
+      "size_bytes": 6836,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-010/REPORT.md",
+      "sha256": "8183d2d2d51f7689a6c12120c23937d4c99b896ae4bdc9bbb510862004d658c4",
+      "size_bytes": 636,
+      "storage": "git"
+    }
+  ],
+  "android_build": "not performed",
+  "hardware_tested": false
+}
