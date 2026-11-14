@@ -1,0 +1,5316 @@
+{
+  "schema_version": "0.11",
+  "purpose": "Research-only PC1X/PC2 Program atlas: three PC2 Manager DSP1 function codes rel183, Clipping-related byte rel227 with isolated Medium/None under 2POLE; algorithm-dependent rel227=01 unresolved, no hardware verification",
+  "installation_ready": false,
+  "evidence_scope": {
+    "pc2": "293 candidate layers decoded offline from 128 official GM Programs",
+    "pc1x_os_101": "User-supplied PC1X Next lab report; raw .syx not independently inspected in this repository",
+    "pc1x_os_202": "Firmware update analyzed, but ordinary User Program layout not validated"
+  },
+  "candidate_body_layout": {
+    "common_prefix_bytes": 290,
+    "layer_stride_bytes": 232,
+    "max_layers": 4,
+    "decoded_body_sizes": [
+      522,
+      754,
+      986,
+      1218
+    ],
+    "absolute_offset_formula": "290 + layer_index * 232 + relative_offset; layer_index=0..3"
+  },
+  "fields": [
+    {
+      "id": "keymap_id_candidate",
+      "relative_offset": 162,
+      "width_bytes": 2,
+      "endian": "big",
+      "number_type": "unsigned",
+      "bit_width": 16,
+      "absolute_offsets_per_layer": [
+        [
+          452,
+          453
+        ],
+        [
+          684,
+          685
+        ],
+        [
+          916,
+          917
+        ],
+        [
+          1148,
+          1149
+        ]
+      ],
+      "semantics_pc2": "high-confidence keymap ID: verified against documented IDs 174, 177, 274, 280, 999",
+      "semantics_pc1x_os101": "candidate; low byte offset 453 altered and roundtripped in external hardware test; high byte not checked",
+      "semantics_pc1x_os202": "unknown",
+      "allowed_ids": "not established for PC1X; depend on installed Sound ROM",
+      "examples_pc2": [
+        {
+          "id": 174,
+          "name": "Sawtooth Wave"
+        },
+        {
+          "id": 175,
+          "name": "Saw Wave Dull"
+        },
+        {
+          "id": 176,
+          "name": "Saw Wave Duller"
+        },
+        {
+          "id": 177,
+          "name": "Saw Wave Dullest"
+        },
+        {
+          "id": 274,
+          "name": "Marimba"
+        },
+        {
+          "id": 280,
+          "name": "Layer Vibes"
+        },
+        {
+          "id": 999,
+          "name": "Silence"
+        }
+      ],
+      "reference": "https://kurzweil.com/wp-content/uploads/2019/10/pc2kbd.pdf",
+      "field_role": "stereo keymap selector A; Left/Right assignment unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "two-byte unsigned big-endian keymap IDs consistent with official PC2 keymap table, including ID 999"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Stereo Grand PC2 editor A changes 'Piano mp Left' ID5→'Piano mp Right' ID6 at extracted PC2 357 / PC1X candidate 453 only; B stays ID6."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "low byte 453 changed 174→177, returned byte-identically on OS 1.01; raw bytes locally validated by collaborator; high byte 452 not independently examined here"
+        }
+      ],
+      "pc1x_os101_local_validator_status": "passed_in_external_PC1X_Next_environment",
+      "editor_stereo_grand_example": {
+        "program": "Stereo Grand",
+        "stereo_mode_original": "ON",
+        "editor_selector": "A",
+        "original_sample": "Piano mp Left",
+        "original_keymap_id": 5,
+        "target_sample": "Piano mp Right",
+        "target_keymap_id": 6,
+        "changed_pc2_extracted_byte": 357,
+        "changed_pc1x_candidate_byte": 453,
+        "single_byte_change": "05→06",
+        "other_selector_unchanged": "B=0006",
+        "conclusion": "A is left-named sample in original PC2 Stereo Grand; physical output side not verified and selection may assign samples regardless of name"
+      }
+    },
+    {
+      "id": "stereo_keymap_selector_b_candidate",
+      "field_role": "second stereo keymap selector; no Left/Right assignment",
+      "relative_offset": 158,
+      "width_bytes": 2,
+      "endian": "big",
+      "number_type": "candidate unsigned16",
+      "absolute_offsets_per_layer": [
+        [
+          448,
+          449
+        ],
+        [
+          680,
+          681
+        ],
+        [
+          912,
+          913
+        ],
+        [
+          1144,
+          1145
+        ]
+      ],
+      "semantics_pc2": "controlled PC2 editor change maps to this field, as reported; exact keymap ID values not provided",
+      "semantics_pc1x_os101": "no device experiment for this field; structural candidate only",
+      "semantics_pc1x_os202": "unknown",
+      "stereo_enable_flag": "unknown/unverified",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "293 official PC2 candidate layers analyzed: B uses only 20 distinct 16-bit IDs (0 in 56, documented 999 Silence in 186); in Grand Piano layers IDs pair 5/6, 3/4, 1/2. Structural support, not an enable flag."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC2 Stereo Grand selector B changes 'Piano mp Right' ID6→'Piano 3Vel L' ID7, one byte at PC2 extracted 353 / PC1X candidate 449; A unchanged."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "PC1X OS 1.01 backup was read offline and B pair 448-449 = 00 00; no device write/echo or stereo test."
+        }
+      ],
+      "pc2_corpus_statistics": {
+        "dataset": "128 PC2 GM Programs / 293 candidate layer records, independently decoded",
+        "distinct_16bit_values": 20,
+        "minimum": 0,
+        "maximum": 999,
+        "value_999_silence_count": 186,
+        "value_0_count": 56,
+        "other_value_count": 51,
+        "examples_with_two_distinct_values": [
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 1,
+            "selector_a": 5,
+            "selector_b": 6
+          },
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 2,
+            "selector_a": 3,
+            "selector_b": 4
+          },
+          {
+            "pc2_program": "Grand Piano",
+            "layer": 3,
+            "selector_a": 1,
+            "selector_b": 2
+          }
+        ],
+        "same_value_as_selector_a_count": 9,
+        "different_value_from_selector_a_count": 284,
+        "caution": "999 Silence or 0 may indicate a dormant/unused second keymap, but this cannot prove stereo activation or channel assignment"
+      },
+      "editor_stereo_grand_example": {
+        "program": "Stereo Grand",
+        "stereo_mode_original": "ON",
+        "editor_selector": "B",
+        "original_sample": "Piano mp Right",
+        "original_keymap_id": 6,
+        "target_sample": "Piano 3Vel L",
+        "target_keymap_id": 7,
+        "changed_pc2_extracted_byte": 353,
+        "changed_pc1x_candidate_byte": 449,
+        "single_byte_change": "06→07",
+        "other_selector_unchanged": "A=0005",
+        "conclusion": "B holds right-named sample in original PC2 Stereo Grand; selecting a left-named sample via B confirms sample name is not physical channel assignment"
+      },
+      "pc1x_os101_backup_baseline": {
+        "source": "PC1X Next offline reading of Solar Lead Bank 1 User 001 backup",
+        "bytes_hex": "00 00",
+        "candidate_unsigned16": 0,
+        "modified_on_hardware": false,
+        "conclusion": "Only original baseline bytes reported; does not prove the field's function on PC1X"
+      }
+    },
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "relative_offset": 184,
+      "width_bytes": 1,
+      "number_type": "unknown",
+      "absolute_offsets_per_layer": [
+        [
+          474
+        ],
+        [
+          706
+        ],
+        [
+          938
+        ],
+        [
+          1170
+        ]
+      ],
+      "semantics_pc2": "strong support from isolated PC2 editor: Solar Lead Filter Coarse C3→C4 changes a single byte at decoded offset 474; 16-byte original descriptor reported identical to PC1X dump",
+      "semantics_pc1x_os101": "byte 474 changed F4→00, accepted and returned byte-identically in reported hardware experiment; local validator passed according to collaborator",
+      "signed8_interpretation": "possible, not confirmed: F4 would correspond to -12, 00 to 0",
+      "semitone_or_hz_mapping": "PC2 editor sampled C2/C3/C4/C5 follows signed8 semitone distance from C4; PC1X conversion, absolute cutoff and Hz unknown",
+      "semantics_pc1x_os202": "unknown",
+      "pc2_neighborhood_observations": {
+        "dataset": "293 candidate layers in official PC2 GMRAM Programs",
+        "relative_offset_182": {
+          "unique_values": 1,
+          "constant_hex": "50"
+        },
+        "relative_offset_183": {
+          "unique_values": 19,
+          "most_common": [
+            {
+              "value": 2,
+              "count": 103
+            },
+            {
+              "value": 15,
+              "count": 42
+            },
+            {
+              "value": 16,
+              "count": 26
+            },
+            {
+              "value": 19,
+              "count": 25
+            }
+          ]
+        },
+        "relative_offset_184": {
+          "unique_values": 88,
+          "examples": [
+            {
+              "value_hex": "f4",
+              "occurrences": 3
+            },
+            {
+              "value_hex": "00",
+              "occurrences": 23
+            }
+          ]
+        },
+        "relative_offset_185": {
+          "zeros": 286,
+          "total": 293
+        },
+        "example_pc2": "5th Saw Wave, layer 1: 180..185 = 01 00 50 02 f4 00",
+        "semantic_status": "unknown; selectors/parameters not identified"
+      },
+      "editor_experiment": {
+        "setting": "Filter Coarse",
+        "display_value_before": "C3",
+        "display_value_after": "C4",
+        "changed_decoded_offsets": [
+          474
+        ],
+        "encoded_byte_before_after": "not supplied",
+        "descriptor_comparison": {
+          "size_bytes": 16,
+          "original_equal_to_pc1x_dump": "reported",
+          "raw_bytes_available": false
+        },
+        "interpretation": "supports field identity but not PC1X numeric scale or physical units"
+      },
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "byte relative 184 has 88 values across 293 records and follows structured region at relative 182-183"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC2 Solar Lead editor C2/C3/C4/C5 isolates one byte: E8/F4/00/0C at PC2 extracted offset 378 (candidate PC1X 474); C#3 F5 in previous test; 16-byte descriptor changes in third byte; signed semitone hypothesis relative C4 only for these labels."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "PC1X OS 1.01 Solar Lead byte 474 F4→00 returned byte-identically and rollback, local validator passed by collaborator; conversion/physical unit and audible effect not objectively established."
+        }
+      ],
+      "controlled_pc2_octave_mapping": {
+        "program": "Solar Lead",
+        "pc2_extracted_body_byte_offset": 378,
+        "pc1x_candidate_decoded_body_offset": 474,
+        "pc2_extracted_body_length": 1096,
+        "tested_values": [
+          {
+            "editor_label": "C2",
+            "hex": "E8",
+            "unsigned": 232,
+            "signed8": -24
+          },
+          {
+            "editor_label": "C3",
+            "hex": "F4",
+            "unsigned": 244,
+            "signed8": -12
+          },
+          {
+            "editor_label": "C4",
+            "hex": "00",
+            "unsigned": 0,
+            "signed8": 0
+          },
+          {
+            "editor_label": "C5",
+            "hex": "0C",
+            "unsigned": 12,
+            "signed8": 12
+          },
+          {
+            "editor_label": "C#3",
+            "hex": "F5",
+            "unsigned": 245,
+            "signed8": -11,
+            "earlier_observation": true
+          }
+        ],
+        "hypothesis": "For sampled PC2 editor note labels, signed8 matches semitone interval from C4 (12*(octave-4) for C notes); no general range validated",
+        "changed_descriptor_of_16_bytes_one_based_positions": [
+          3
+        ],
+        "diff_per_C_octave_one_byte": true,
+        "status": "EDITOR_PC2 reported controlled experiment; physical frequency and PC1X numeric scale not proven",
+        "no_raw_pc2_files_in_repository": true
+      }
+    },
+    {
+      "id": "stereo_enable_mask_candidate",
+      "field_role": "bit 0x20 candidate Stereo ON in layer flags; PC2 editor-controlled only",
+      "relative_offset": 7,
+      "width_bytes": 1,
+      "number_type": "bitmask in 8-bit field",
+      "bit_mask_hex": "20",
+      "absolute_offsets_per_layer": [
+        [
+          297
+        ],
+        [
+          529
+        ],
+        [
+          761
+        ],
+        [
+          993
+        ]
+      ],
+      "semantics_pc2": "Isolated PC2 Solar Lead Stereo OFF→ON changes only bit 0x20 in layer header; layer1 02→22, layer3 06→26",
+      "semantics_pc1x_os101": "not written, accepted, or tested; corresponding bytes are candidate mapping only",
+      "semantics_pc1x_os202": "unknown",
+      "pc2_editor_experiments": [
+        {
+          "layer": 1,
+          "pc2_extracted_byte": 201,
+          "pc1x_candidate_byte": 297,
+          "before_hex": "02",
+          "after_hex": "22",
+          "second_keymap_display": "Silence",
+          "second_keymap_id": 999
+        },
+        {
+          "layer": 3,
+          "pc2_extracted_byte": 665,
+          "pc1x_candidate_byte": 761,
+          "before_hex": "06",
+          "after_hex": "26",
+          "second_keymap_display": "Take6 Ooh Loop",
+          "candidate_id": 124
+        }
+      ],
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official GM corpus: 17/293 layers with 0x20 set all have B !=0 and !=999; 276 clear-bit layers include B=0 (56), B=999 (186), B=other (34). Grand Piano 0x26 with stereo-associated pairs."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Two isolated Solar Lead PC2 editor Stereo OFF→ON differences: layer1 02→22, layer3 06→26, one byte each and XOR 0x20"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "not tested; PC1X OS 1.01 currently has only original backup field B=0, not Stereo ON/OFF device echo"
+        }
+      ],
+      "control_scope": "Does not identify physical left/right outputs or stereo signal processing",
+      "installation_ready": false,
+      "pc2_corpus_independent_statistics": {
+        "source": "128 official PC2 GM Programs, 293 candidate layer records",
+        "bit_set_layers": 17,
+        "bit_clear_layers": 276,
+        "bit_set_keymap_b": {
+          "zero": 0,
+          "silence_999": 0,
+          "other": 17
+        },
+        "bit_clear_keymap_b": {
+          "zero": 56,
+          "silence_999": 186,
+          "other": 34
+        },
+        "byte7_counts": [
+          {
+            "hex": "00",
+            "count": 2
+          },
+          {
+            "hex": "02",
+            "count": 8
+          },
+          {
+            "hex": "04",
+            "count": 144
+          },
+          {
+            "hex": "06",
+            "count": 121
+          },
+          {
+            "hex": "16",
+            "count": 1
+          },
+          {
+            "hex": "22",
+            "count": 3
+          },
+          {
+            "hex": "26",
+            "count": 14
+          }
+        ],
+        "program_examples": [
+          {
+            "name": "Grand Piano",
+            "layers": 3,
+            "byte7_hex": "26",
+            "keymap_pairs": [
+              [
+                5,
+                6
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "name": "Bright Grand",
+            "layers": 3,
+            "byte7_hex": "26",
+            "keymap_pairs": [
+              [
+                5,
+                6
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        "interpretation": "All set-bit layers have keymap B not 0/999, but 34 clear-bit layers also have non-0/non-999 keymap B; keymap value alone is not an enable flag."
+      }
+    },
+    {
+      "id": "ampenv_natural_flag_candidate",
+      "field_role": "Ampenv / Natural",
+      "relative_offset": 72,
+      "width_bytes": 1,
+      "number_type": "u8_toggle",
+      "absolute_offsets_per_layer": [
+        [
+          362
+        ],
+        [
+          594
+        ],
+        [
+          826
+        ],
+        [
+          1058
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 266,
+      "pc2_editor_natural_state_for_changes": "ON",
+      "pc2_editor_sampled_values": [
+        {
+          "display": "ON",
+          "hex": "01",
+          "unsigned": 1
+        },
+        {
+          "display": "OFF",
+          "hex": "00",
+          "unsigned": 0
+        }
+      ],
+      "semantics_pc2": "One-byte change from natural-on to manual-off, editor PC2 extracted offset 266",
+      "semantics_pc1x_os101": "Candidate location supported by reported byte-identical alignment of Solar Lead PC2 Manager extracted layer with PC1X backup; no PC1X write/echo for this field",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Official PC2 GM corpus, 293 candidate layers: 2 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false
+    },
+    {
+      "id": "env_control_attack_adjust_candidate",
+      "field_role": "Env Control / Attack / Adjust",
+      "relative_offset": 73,
+      "width_bytes": 1,
+      "number_type": "u8_display_multiplier_non_linear",
+      "absolute_offsets_per_layer": [
+        [
+          363
+        ],
+        [
+          595
+        ],
+        [
+          827
+        ],
+        [
+          1059
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 267,
+      "pc2_editor_natural_state_for_changes": "ON",
+      "pc2_editor_sampled_values": [
+        {
+          "display": "0.090×",
+          "hex": "E6",
+          "unsigned": 230
+        },
+        {
+          "display": "0.100×",
+          "hex": "E7",
+          "unsigned": 231
+        },
+        {
+          "display": "0.250×",
+          "hex": "F1",
+          "unsigned": 241
+        },
+        {
+          "display": "0.730×",
+          "hex": "FD",
+          "unsigned": 253
+        }
+      ],
+      "semantics_pc2": "Multiplier of envelope speed, not Attack 1 duration; unknown mapping outside tested values",
+      "semantics_pc1x_os101": "Candidate location supported by reported byte-identical alignment of Solar Lead PC2 Manager extracted layer with PC1X backup; no PC1X write/echo for this field",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Official PC2 GM corpus, 293 candidate layers: 33 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false
+    },
+    {
+      "id": "env_control_release_adjust_candidate",
+      "field_role": "Env Control / Release / Adjust",
+      "relative_offset": 82,
+      "width_bytes": 1,
+      "number_type": "u8_display_multiplier_non_linear",
+      "absolute_offsets_per_layer": [
+        [
+          372
+        ],
+        [
+          604
+        ],
+        [
+          836
+        ],
+        [
+          1068
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 276,
+      "pc2_editor_natural_state_for_changes": "ON",
+      "pc2_editor_sampled_values": [
+        {
+          "display": "3.600×",
+          "hex": "0E",
+          "unsigned": 14
+        },
+        {
+          "display": "3.300×",
+          "hex": "0D",
+          "unsigned": 13
+        },
+        {
+          "display": "2.000×",
+          "hex": "08",
+          "unsigned": 8
+        },
+        {
+          "display": "1.100×",
+          "hex": "01",
+          "unsigned": 1
+        }
+      ],
+      "semantics_pc2": "Multiplier of envelope speed, not Release 1 duration; unknown mapping outside tested values",
+      "semantics_pc1x_os101": "Candidate location supported by reported byte-identical alignment of Solar Lead PC2 Manager extracted layer with PC1X backup; no PC1X write/echo for this field",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Official PC2 GM corpus, 293 candidate layers: 32 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false
+    },
+    {
+      "id": "ampenv_attack1_segment_time_candidate",
+      "field_role": "Ampenv / Attack 1",
+      "relative_offset": 105,
+      "width_bytes": 1,
+      "number_type": "u8_display_time_seconds_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          395
+        ],
+        [
+          627
+        ],
+        [
+          859
+        ],
+        [
+          1091
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 299,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "19",
+          "unsigned": 25,
+          "display": "0.44 s",
+          "seconds": 0.44
+        },
+        {
+          "hex": "1A",
+          "unsigned": 26,
+          "display": "0.46 s",
+          "seconds": 0.46
+        },
+        {
+          "hex": "1E",
+          "unsigned": 30,
+          "display": "0.54 s",
+          "seconds": 0.54
+        },
+        {
+          "hex": "2A",
+          "unsigned": 42,
+          "display": "0.78 s",
+          "seconds": 0.78
+        }
+      ],
+      "semantics_pc2": "Only valid for sampled PC2 editor values; seconds=0.02*(byte-3) local mapping",
+      "semantics_pc1x_os101": "Candidate location supported by reported byte-identical alignment of Solar Lead PC2 Manager extracted layer with PC1X backup; no PC1X write/echo for this field",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 27 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 25,
+          "hex": "19",
+          "display": 0.44
+        },
+        {
+          "byte": 26,
+          "hex": "1A",
+          "display": 0.46
+        },
+        {
+          "byte": 30,
+          "hex": "1E",
+          "display": 0.54
+        },
+        {
+          "byte": 42,
+          "hex": "2A",
+          "display": 0.78
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "PC2 sample code 00 displays 0.000 s; for tested nonzero codes 0.02*(byte-3) agrees; 01/02/03 not tested; PC1X behavior unknown",
+      "official_pc2_gm_distinct_raw_values": 27
+    },
+    {
+      "id": "ampenv_release1_segment_time_candidate",
+      "field_role": "Ampenv / Release 1",
+      "relative_offset": 113,
+      "width_bytes": 1,
+      "number_type": "u8_display_time_seconds_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          403
+        ],
+        [
+          635
+        ],
+        [
+          867
+        ],
+        [
+          1099
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 307,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "20",
+          "unsigned": 32,
+          "display": "0.58 s",
+          "seconds": 0.58
+        },
+        {
+          "hex": "21",
+          "unsigned": 33,
+          "display": "0.60 s",
+          "seconds": 0.6
+        },
+        {
+          "hex": "25",
+          "unsigned": 37,
+          "display": "0.68 s",
+          "seconds": 0.68
+        },
+        {
+          "hex": "31",
+          "unsigned": 49,
+          "display": "0.92 s",
+          "seconds": 0.92
+        }
+      ],
+      "semantics_pc2": "Only valid for sampled PC2 editor values; seconds=0.02*(byte-3) local mapping",
+      "semantics_pc1x_os101": "Candidate location supported by reported byte-identical alignment of Solar Lead PC2 Manager extracted layer with PC1X backup; no PC1X write/echo for this field",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 56 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 32,
+          "hex": "20",
+          "display": 0.58
+        },
+        {
+          "byte": 33,
+          "hex": "21",
+          "display": 0.6
+        },
+        {
+          "byte": 37,
+          "hex": "25",
+          "display": 0.68
+        },
+        {
+          "byte": 49,
+          "hex": "31",
+          "display": 0.92
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "PC2 sample code 00 displays 0.000 s; for tested nonzero codes 0.02*(byte-3) agrees; 01/02/03 not tested; PC1X behavior unknown",
+      "official_pc2_gm_distinct_raw_values": 56
+    },
+    {
+      "id": "ampenv_attack1_level_candidate",
+      "field_role": "Ampenv / Attack 1 level",
+      "relative_offset": 104,
+      "width_bytes": 1,
+      "number_type": "unsigned8_percentage_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          394
+        ],
+        [
+          626
+        ],
+        [
+          858
+        ],
+        [
+          1090
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 298,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 24 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "64",
+          "unsigned": 100,
+          "display": "100%",
+          "percent": 100
+        },
+        {
+          "hex": "63",
+          "unsigned": 99,
+          "display": "99%",
+          "percent": 99
+        },
+        {
+          "hex": "5F",
+          "unsigned": 95,
+          "display": "95%",
+          "percent": 95
+        },
+        {
+          "hex": "53",
+          "unsigned": 83,
+          "display": "83%",
+          "percent": 83
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 100,
+          "hex": "64",
+          "display": 100
+        },
+        {
+          "byte": 99,
+          "hex": "63",
+          "display": 99
+        },
+        {
+          "byte": 95,
+          "hex": "5F",
+          "display": 95
+        },
+        {
+          "byte": 83,
+          "hex": "53",
+          "display": 83
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "For sampled PC2 Level controls the displayed percentage equals the raw unsigned byte; do not infer other ranges or PC1X behavior",
+      "official_pc2_gm_distinct_raw_values": 24
+    },
+    {
+      "id": "ampenv_attack2_level_candidate",
+      "field_role": "Ampenv / Attack 2 level",
+      "relative_offset": 106,
+      "width_bytes": 1,
+      "number_type": "unsigned8_percentage_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          396
+        ],
+        [
+          628
+        ],
+        [
+          860
+        ],
+        [
+          1092
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 300,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 48 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "64",
+          "unsigned": 100,
+          "display": "100%",
+          "percent": 100
+        },
+        {
+          "hex": "63",
+          "unsigned": 99,
+          "display": "99%",
+          "percent": 99
+        },
+        {
+          "hex": "5F",
+          "unsigned": 95,
+          "display": "95%",
+          "percent": 95
+        },
+        {
+          "hex": "53",
+          "unsigned": 83,
+          "display": "83%",
+          "percent": 83
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 100,
+          "hex": "64",
+          "display": 100
+        },
+        {
+          "byte": 99,
+          "hex": "63",
+          "display": 99
+        },
+        {
+          "byte": 95,
+          "hex": "5F",
+          "display": 95
+        },
+        {
+          "byte": 83,
+          "hex": "53",
+          "display": 83
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "For sampled PC2 Level controls the displayed percentage equals the raw unsigned byte; do not infer other ranges or PC1X behavior",
+      "official_pc2_gm_distinct_raw_values": 48
+    },
+    {
+      "id": "ampenv_attack2_segment_time_candidate",
+      "field_role": "Ampenv / Attack 2 time",
+      "relative_offset": 107,
+      "width_bytes": 1,
+      "number_type": "unsigned8_segment_time_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          397
+        ],
+        [
+          629
+        ],
+        [
+          861
+        ],
+        [
+          1093
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 301,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 56 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "unsigned": 0,
+          "display": "0.000 s",
+          "seconds": 0
+        },
+        {
+          "hex": "04",
+          "unsigned": 4,
+          "display": "0.02 s",
+          "seconds": 0.02
+        },
+        {
+          "hex": "08",
+          "unsigned": 8,
+          "display": "0.10 s",
+          "seconds": 0.1
+        },
+        {
+          "hex": "14",
+          "unsigned": 20,
+          "display": "0.34 s",
+          "seconds": 0.34
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "byte": 4,
+          "hex": "04",
+          "display": 0.02
+        },
+        {
+          "byte": 8,
+          "hex": "08",
+          "display": 0.1
+        },
+        {
+          "byte": 20,
+          "hex": "14",
+          "display": 0.34
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "PC2 sample code 00 displays 0.000 s; for tested nonzero codes 0.02*(byte-3) agrees; 01/02/03 not tested; PC1X behavior unknown",
+      "official_pc2_gm_distinct_raw_values": 56
+    },
+    {
+      "id": "ampenv_attack3_level_candidate",
+      "field_role": "Ampenv / Attack 3 level",
+      "relative_offset": 108,
+      "width_bytes": 1,
+      "number_type": "unsigned8_percentage_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          398
+        ],
+        [
+          630
+        ],
+        [
+          862
+        ],
+        [
+          1094
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 302,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 34 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "64",
+          "unsigned": 100,
+          "display": "100%",
+          "percent": 100
+        },
+        {
+          "hex": "63",
+          "unsigned": 99,
+          "display": "99%",
+          "percent": 99
+        },
+        {
+          "hex": "5F",
+          "unsigned": 95,
+          "display": "95%",
+          "percent": 95
+        },
+        {
+          "hex": "53",
+          "unsigned": 83,
+          "display": "83%",
+          "percent": 83
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 100,
+          "hex": "64",
+          "display": 100
+        },
+        {
+          "byte": 99,
+          "hex": "63",
+          "display": 99
+        },
+        {
+          "byte": 95,
+          "hex": "5F",
+          "display": 95
+        },
+        {
+          "byte": 83,
+          "hex": "53",
+          "display": 83
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "For sampled PC2 Level controls the displayed percentage equals the raw unsigned byte; do not infer other ranges or PC1X behavior",
+      "official_pc2_gm_distinct_raw_values": 34
+    },
+    {
+      "id": "ampenv_attack3_segment_time_candidate",
+      "field_role": "Ampenv / Attack 3 time",
+      "relative_offset": 109,
+      "width_bytes": 1,
+      "number_type": "unsigned8_segment_time_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          399
+        ],
+        [
+          631
+        ],
+        [
+          863
+        ],
+        [
+          1095
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 303,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 47 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "unsigned": 0,
+          "display": "0.000 s",
+          "seconds": 0
+        },
+        {
+          "hex": "04",
+          "unsigned": 4,
+          "display": "0.02 s",
+          "seconds": 0.02
+        },
+        {
+          "hex": "08",
+          "unsigned": 8,
+          "display": "0.10 s",
+          "seconds": 0.1
+        },
+        {
+          "hex": "14",
+          "unsigned": 20,
+          "display": "0.34 s",
+          "seconds": 0.34
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "byte": 4,
+          "hex": "04",
+          "display": 0.02
+        },
+        {
+          "byte": 8,
+          "hex": "08",
+          "display": 0.1
+        },
+        {
+          "byte": 20,
+          "hex": "14",
+          "display": 0.34
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "PC2 sample code 00 displays 0.000 s; for tested nonzero codes 0.02*(byte-3) agrees; 01/02/03 not tested; PC1X behavior unknown",
+      "official_pc2_gm_distinct_raw_values": 47
+    },
+    {
+      "id": "ampenv_decay3_level_candidate",
+      "field_role": "Ampenv / Decay 3 level",
+      "relative_offset": 110,
+      "width_bytes": 1,
+      "number_type": "unsigned8_percentage_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          400
+        ],
+        [
+          632
+        ],
+        [
+          864
+        ],
+        [
+          1096
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 304,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 37 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "4C",
+          "unsigned": 76,
+          "display": "76%",
+          "percent": 76
+        },
+        {
+          "hex": "4B",
+          "unsigned": 75,
+          "display": "75%",
+          "percent": 75
+        },
+        {
+          "hex": "47",
+          "unsigned": 71,
+          "display": "71%",
+          "percent": 71
+        },
+        {
+          "hex": "3B",
+          "unsigned": 59,
+          "display": "59%",
+          "percent": 59
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 76,
+          "hex": "4C",
+          "display": 76
+        },
+        {
+          "byte": 75,
+          "hex": "4B",
+          "display": 75
+        },
+        {
+          "byte": 71,
+          "hex": "47",
+          "display": 71
+        },
+        {
+          "byte": 59,
+          "hex": "3B",
+          "display": 59
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "For sampled PC2 Level controls the displayed percentage equals the raw unsigned byte; do not infer other ranges or PC1X behavior",
+      "official_pc2_gm_distinct_raw_values": 37
+    },
+    {
+      "id": "ampenv_decay3_segment_time_candidate",
+      "field_role": "Ampenv / Decay 3 time",
+      "relative_offset": 111,
+      "width_bytes": 1,
+      "number_type": "unsigned8_segment_time_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          401
+        ],
+        [
+          633
+        ],
+        [
+          865
+        ],
+        [
+          1097
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 305,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 85 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "24",
+          "unsigned": 36,
+          "display": "0.66 s",
+          "seconds": 0.66
+        },
+        {
+          "hex": "25",
+          "unsigned": 37,
+          "display": "0.68 s",
+          "seconds": 0.68
+        },
+        {
+          "hex": "29",
+          "unsigned": 41,
+          "display": "0.76 s",
+          "seconds": 0.76
+        },
+        {
+          "hex": "35",
+          "unsigned": 53,
+          "display": "1.00 s",
+          "seconds": 1
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 36,
+          "hex": "24",
+          "display": 0.66
+        },
+        {
+          "byte": 37,
+          "hex": "25",
+          "display": 0.68
+        },
+        {
+          "byte": 41,
+          "hex": "29",
+          "display": 0.76
+        },
+        {
+          "byte": 53,
+          "hex": "35",
+          "display": 1
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "PC2 sample code 00 displays 0.000 s; for tested nonzero codes 0.02*(byte-3) agrees; 01/02/03 not tested; PC1X behavior unknown",
+      "official_pc2_gm_distinct_raw_values": 85
+    },
+    {
+      "id": "ampenv_release1_level_candidate",
+      "field_role": "Ampenv / Release 1 level",
+      "relative_offset": 112,
+      "width_bytes": 1,
+      "number_type": "unsigned8_percentage_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          402
+        ],
+        [
+          634
+        ],
+        [
+          866
+        ],
+        [
+          1098
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 306,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 12 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "unsigned": 0,
+          "display": "0%",
+          "percent": 0
+        },
+        {
+          "hex": "01",
+          "unsigned": 1,
+          "display": "1%",
+          "percent": 1
+        },
+        {
+          "hex": "05",
+          "unsigned": 5,
+          "display": "5%",
+          "percent": 5
+        },
+        {
+          "hex": "11",
+          "unsigned": 17,
+          "display": "17%",
+          "percent": 17
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "byte": 1,
+          "hex": "01",
+          "display": 1
+        },
+        {
+          "byte": 5,
+          "hex": "05",
+          "display": 5
+        },
+        {
+          "byte": 17,
+          "hex": "11",
+          "display": 17
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "For sampled PC2 Level controls the displayed percentage equals the raw unsigned byte; do not infer other ranges or PC1X behavior",
+      "official_pc2_gm_distinct_raw_values": 12
+    },
+    {
+      "id": "ampenv_release2_level_candidate",
+      "field_role": "Ampenv / Release 2 level",
+      "relative_offset": 114,
+      "width_bytes": 1,
+      "number_type": "unsigned8_percentage_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          404
+        ],
+        [
+          636
+        ],
+        [
+          868
+        ],
+        [
+          1100
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 308,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 2 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "unsigned": 0,
+          "display": "0%",
+          "percent": 0
+        },
+        {
+          "hex": "01",
+          "unsigned": 1,
+          "display": "1%",
+          "percent": 1
+        },
+        {
+          "hex": "05",
+          "unsigned": 5,
+          "display": "5%",
+          "percent": 5
+        },
+        {
+          "hex": "11",
+          "unsigned": 17,
+          "display": "17%",
+          "percent": 17
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "byte": 1,
+          "hex": "01",
+          "display": 1
+        },
+        {
+          "byte": 5,
+          "hex": "05",
+          "display": 5
+        },
+        {
+          "byte": 17,
+          "hex": "11",
+          "display": 17
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "For sampled PC2 Level controls the displayed percentage equals the raw unsigned byte; do not infer other ranges or PC1X behavior",
+      "official_pc2_gm_distinct_raw_values": 2
+    },
+    {
+      "id": "ampenv_release2_segment_time_candidate",
+      "field_role": "Ampenv / Release 2 time",
+      "relative_offset": 115,
+      "width_bytes": 1,
+      "number_type": "unsigned8_segment_time_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          405
+        ],
+        [
+          637
+        ],
+        [
+          869
+        ],
+        [
+          1101
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 309,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 14 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "unsigned": 0,
+          "display": "0.000 s",
+          "seconds": 0
+        },
+        {
+          "hex": "04",
+          "unsigned": 4,
+          "display": "0.02 s",
+          "seconds": 0.02
+        },
+        {
+          "hex": "08",
+          "unsigned": 8,
+          "display": "0.10 s",
+          "seconds": 0.1
+        },
+        {
+          "hex": "14",
+          "unsigned": 20,
+          "display": "0.34 s",
+          "seconds": 0.34
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "byte": 4,
+          "hex": "04",
+          "display": 0.02
+        },
+        {
+          "byte": 8,
+          "hex": "08",
+          "display": 0.1
+        },
+        {
+          "byte": 20,
+          "hex": "14",
+          "display": 0.34
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "PC2 sample code 00 displays 0.000 s; for tested nonzero codes 0.02*(byte-3) agrees; 01/02/03 not tested; PC1X behavior unknown",
+      "official_pc2_gm_distinct_raw_values": 14
+    },
+    {
+      "id": "ampenv_release3_segment_time_candidate",
+      "field_role": "Ampenv / Release 3 time",
+      "relative_offset": 117,
+      "width_bytes": 1,
+      "number_type": "unsigned8_segment_time_sampled",
+      "absolute_offsets_per_layer": [
+        [
+          407
+        ],
+        [
+          639
+        ],
+        [
+          871
+        ],
+        [
+          1103
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 311,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "semantics_pc2": "Isolated PC2 Manager edits at one body byte; musical role is the displayed Ampenv segment Level/Time",
+      "semantics_pc1x_os101": "Relative location matches Solar Lead backup within compared 902-byte region, but field has not been changed/echoed on PC1X",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 candidate layer records, 25 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "unsigned": 0,
+          "display": "0.000 s",
+          "seconds": 0
+        },
+        {
+          "hex": "04",
+          "unsigned": 4,
+          "display": "0.02 s",
+          "seconds": 0.02
+        },
+        {
+          "hex": "08",
+          "unsigned": 8,
+          "display": "0.10 s",
+          "seconds": 0.1
+        },
+        {
+          "hex": "14",
+          "unsigned": 20,
+          "display": "0.34 s",
+          "seconds": 0.34
+        }
+      ],
+      "pc2_editor_raw_samples": [
+        {
+          "byte": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "byte": 4,
+          "hex": "04",
+          "display": 0.02
+        },
+        {
+          "byte": 8,
+          "hex": "08",
+          "display": 0.1
+        },
+        {
+          "byte": 20,
+          "hex": "14",
+          "display": 0.34
+        }
+      ],
+      "pc2_reference_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "editor_variants_isolated": 3,
+      "experimental_evidence": "EDITOR_PC2: 3 one-control variants with single decoded-body byte delta, locally validated by collaborator",
+      "pc1x_writable_parameter_confirmed": false,
+      "mapping_constraints": "PC2 sample code 00 displays 0.000 s; for tested nonzero codes 0.02*(byte-3) agrees; 01/02/03 not tested; PC1X behavior unknown",
+      "official_pc2_gm_distinct_raw_values": 25
+    },
+    {
+      "id": "ampenv_loop_selector_and_count_candidate",
+      "field_role": "Ampenv Loop selector AND Loop Counter in a single shared byte",
+      "relative_offset": 103,
+      "width_bytes": 1,
+      "number_type": "u8 bitfield: low 3 bits selector (0x07); upper observed bits encode 8*n for n=1..3, max unknown",
+      "absolute_offsets_per_layer": [
+        [
+          393
+        ],
+        [
+          625
+        ],
+        [
+          857
+        ],
+        [
+          1089
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 297,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "bit_masks": {
+        "loop_selector_hex": "07",
+        "count_samples_appear_as_bit_shift": 3,
+        "count_maximum": "unknown",
+        "unidentified_selector_code": "04"
+      },
+      "pc2_editor_selector_samples": [
+        {
+          "display": "Off",
+          "raw_hex": "00",
+          "code": 0
+        },
+        {
+          "display": "Seg1F",
+          "raw_hex": "01",
+          "code": 1
+        },
+        {
+          "display": "Seg2F",
+          "raw_hex": "02",
+          "code": 2
+        },
+        {
+          "display": "Seg3F",
+          "raw_hex": "03",
+          "code": 3
+        },
+        {
+          "display": "Seg1B",
+          "raw_hex": "05",
+          "code": 5
+        },
+        {
+          "display": "Seg2B",
+          "raw_hex": "06",
+          "code": 6
+        },
+        {
+          "display": "Seg3B",
+          "raw_hex": "07",
+          "code": 7
+        }
+      ],
+      "pc2_editor_count_samples": [
+        {
+          "display": "Inf",
+          "raw_hex": "00",
+          "count_code": 0
+        },
+        {
+          "display": "1x",
+          "raw_hex": "08",
+          "count_code": 1
+        },
+        {
+          "display": "2x",
+          "raw_hex": "10",
+          "count_code": 2
+        },
+        {
+          "display": "3x",
+          "raw_hex": "18",
+          "count_code": 3
+        }
+      ],
+      "combined_observation": {
+        "selector": "Seg3F",
+        "count": "2x",
+        "byte_hex": "13",
+        "raw_decimal": 19,
+        "equation": "03 OR 10 = 13",
+        "changed_decoded_bytes": 1
+      },
+      "pc2_editor_reference": {
+        "program": "Solar Lead",
+        "layer": 1,
+        "natural": "OFF",
+        "sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+        "body_bytes": 1096
+      },
+      "pc2_experiments_reported": {
+        "samples": 13,
+        "selector_variants": 6,
+        "count_variants": 3,
+        "combined": 1,
+        "exact_resets": 3,
+        "local_validation_passed": true,
+        "raw_files_in_research_repo": false
+      },
+      "semantics_pc2": "Controlled PC2 Manager shows two logically separate editor controls encoded in one byte; code 04 and high counts not understood; no audio semantics validated",
+      "semantics_pc1x_os101": "Position relative 103 aligned against Solar Lead PC1X Program OS reported 1.01 baseline only; no device write/readback of this byte",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent 293-layer official PC2 GM scan: relative 103 = raw 00 in ALL 293 layers, both Natural=0 (238) and Natural=1 (55). Thus corpus provides NO variation to corroborate nonzero Loop/Count codes."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "13 samples including 6 Loop, 3 count, one combination and 3 resets; low-bit 0x07 selectors, 8*n counter contribution, combined 0x13 observed; reported locally verified"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X hardware write, readback or audible test of candidate byte 393"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_gm_independent_statistics": {
+        "source": "Official 128 PC2 GM Program objects, 293 candidate layers",
+        "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43438327455",
+        "all_293_raw_hex": "00",
+        "raw_hex_00_occurrences": 293,
+        "raw_nonzero_occurrences": 0,
+        "natural_off_hex00": 238,
+        "natural_on_hex00": 55,
+        "selector_code_04_occurrences": 0,
+        "upper_count_code_over3_occurrences": 0,
+        "unassigned_relative116_nonzero_occurrences": 0,
+        "interpretation": "Official GM corpus provides NO variation or independent validation for nonzero Loop/Count codes; only PC2 Manager isolated edits establish these. Zero may reflect no configured Ampenv looping in sampled factory Programs, not proof of device behavior or sample looping."
+      }
+    },
+    {
+      "id": "lfo1_rate_control_candidate",
+      "field_role": "LFO 1 / Rate Control",
+      "relative_offset": 48,
+      "width_bytes": 1,
+      "number_type": "u8 enumerative candidate, only sampled display names",
+      "absolute_offsets_per_layer": [
+        [
+          338
+        ],
+        [
+          570
+        ],
+        [
+          802
+        ],
+        [
+          1034
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 242,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 112,
+          "hex": "70",
+          "display": "FUN1"
+        },
+        {
+          "raw": 113,
+          "hex": "71",
+          "display": "FUN2"
+        },
+        {
+          "raw": 114,
+          "hex": "72",
+          "display": "LFO1"
+        },
+        {
+          "raw": 115,
+          "hex": "73",
+          "display": "LFO1ph"
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 8 distinct raw codes, 63 occurrences of raw 00; raw range 0..118. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 8,
+        "min": 0,
+        "max": 118,
+        "zero": 63
+      }
+    },
+    {
+      "id": "lfo1_min_rate_candidate",
+      "field_role": "LFO 1 / Min Rate",
+      "relative_offset": 49,
+      "width_bytes": 1,
+      "number_type": "u8 rate code, display Hz only for sampled values",
+      "absolute_offsets_per_layer": [
+        [
+          339
+        ],
+        [
+          571
+        ],
+        [
+          803
+        ],
+        [
+          1035
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 243,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 73,
+          "hex": "49",
+          "display": 4.7
+        },
+        {
+          "raw": 74,
+          "hex": "4A",
+          "display": 4.8
+        },
+        {
+          "raw": 77,
+          "hex": "4D",
+          "display": 5.1
+        },
+        {
+          "raw": 84,
+          "hex": "54",
+          "display": 5.8
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 34 distinct raw codes, 13 occurrences of raw 00; raw range 0..158. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 34,
+        "min": 0,
+        "max": 158,
+        "zero": 13
+      }
+    },
+    {
+      "id": "lfo1_max_rate_candidate",
+      "field_role": "LFO 1 / Max Rate",
+      "relative_offset": 50,
+      "width_bytes": 1,
+      "number_type": "u8 rate code, display Hz only for sampled values",
+      "absolute_offsets_per_layer": [
+        [
+          340
+        ],
+        [
+          572
+        ],
+        [
+          804
+        ],
+        [
+          1036
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 244,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 84,
+          "hex": "54",
+          "display": 5.8
+        },
+        {
+          "raw": 85,
+          "hex": "55",
+          "display": 5.9
+        },
+        {
+          "raw": 88,
+          "hex": "58",
+          "display": 6.2
+        },
+        {
+          "raw": 95,
+          "hex": "5F",
+          "display": 6.9
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 23 distinct raw codes, 62 occurrences of raw 00; raw range 0..145. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 23,
+        "min": 0,
+        "max": 145,
+        "zero": 62
+      }
+    },
+    {
+      "id": "lfo1_phase_candidate",
+      "field_role": "LFO 1 / Phase",
+      "relative_offset": 51,
+      "width_bytes": 1,
+      "number_type": "u8 phase, sampled 0..3",
+      "absolute_offsets_per_layer": [
+        [
+          341
+        ],
+        [
+          573
+        ],
+        [
+          805
+        ],
+        [
+          1037
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 245,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "raw": 1,
+          "hex": "01",
+          "display": 90
+        },
+        {
+          "raw": 2,
+          "hex": "02",
+          "display": 180
+        },
+        {
+          "raw": 3,
+          "hex": "03",
+          "display": 270
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 3 distinct raw codes, 279 occurrences of raw 00; raw range 0..2. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 3,
+        "min": 0,
+        "max": 2,
+        "zero": 279
+      }
+    },
+    {
+      "id": "lfo1_shape_candidate",
+      "field_role": "LFO 1 / Shape",
+      "relative_offset": 52,
+      "width_bytes": 1,
+      "number_type": "u8 enumerative candidate, only sampled display names",
+      "absolute_offsets_per_layer": [
+        [
+          342
+        ],
+        [
+          574
+        ],
+        [
+          806
+        ],
+        [
+          1038
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 246,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 20,
+          "hex": "14",
+          "display": "Triangle"
+        },
+        {
+          "raw": 21,
+          "hex": "15",
+          "display": "1/4 +Tri"
+        },
+        {
+          "raw": 22,
+          "hex": "16",
+          "display": "1/2 +Tri"
+        },
+        {
+          "raw": 23,
+          "hex": "17",
+          "display": "3/4 +Tri"
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 13 distinct raw codes, 29 occurrences of raw 00; raw range 0..26. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 13,
+        "min": 0,
+        "max": 26,
+        "zero": 29
+      }
+    },
+    {
+      "id": "lfo2_rate_control_candidate",
+      "field_role": "LFO 2 / Rate Control",
+      "relative_offset": 56,
+      "width_bytes": 1,
+      "number_type": "u8 enumerative candidate, only sampled display names",
+      "absolute_offsets_per_layer": [
+        [
+          346
+        ],
+        [
+          578
+        ],
+        [
+          810
+        ],
+        [
+          1042
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 250,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 0,
+          "hex": "00",
+          "display": "OFF"
+        },
+        {
+          "raw": 1,
+          "hex": "01",
+          "display": "MWheel"
+        },
+        {
+          "raw": 2,
+          "hex": "02",
+          "display": "Breath"
+        },
+        {
+          "raw": 3,
+          "hex": "03",
+          "display": "MIDI03"
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 5 distinct raw codes, 247 occurrences of raw 00; raw range 0..98. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 5,
+        "min": 0,
+        "max": 98,
+        "zero": 247
+      }
+    },
+    {
+      "id": "lfo2_min_rate_candidate",
+      "field_role": "LFO 2 / Min Rate",
+      "relative_offset": 57,
+      "width_bytes": 1,
+      "number_type": "u8 rate code, display Hz only for sampled values",
+      "absolute_offsets_per_layer": [
+        [
+          347
+        ],
+        [
+          579
+        ],
+        [
+          811
+        ],
+        [
+          1043
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 251,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 46,
+          "hex": "2E",
+          "display": 2
+        },
+        {
+          "raw": 47,
+          "hex": "2F",
+          "display": 2.1
+        },
+        {
+          "raw": 50,
+          "hex": "32",
+          "display": 2.4
+        },
+        {
+          "raw": 57,
+          "hex": "39",
+          "display": 3.1
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 28 distinct raw codes, 99 occurrences of raw 00; raw range 0..134. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 28,
+        "min": 0,
+        "max": 134,
+        "zero": 99
+      }
+    },
+    {
+      "id": "lfo2_max_rate_candidate",
+      "field_role": "LFO 2 / Max Rate",
+      "relative_offset": 58,
+      "width_bytes": 1,
+      "number_type": "u8 rate code, display Hz only for sampled values",
+      "absolute_offsets_per_layer": [
+        [
+          348
+        ],
+        [
+          580
+        ],
+        [
+          812
+        ],
+        [
+          1044
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 252,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "raw": 1,
+          "hex": "01",
+          "display": 0.01
+        },
+        {
+          "raw": 4,
+          "hex": "04",
+          "display": 0.04
+        },
+        {
+          "raw": 11,
+          "hex": "0B",
+          "display": 0.11
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 9 distinct raw codes, 245 occurrences of raw 00; raw range 0..93. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 9,
+        "min": 0,
+        "max": 93,
+        "zero": 245
+      }
+    },
+    {
+      "id": "lfo2_phase_candidate",
+      "field_role": "LFO 2 / Phase",
+      "relative_offset": 59,
+      "width_bytes": 1,
+      "number_type": "u8 phase, sampled 0..3",
+      "absolute_offsets_per_layer": [
+        [
+          349
+        ],
+        [
+          581
+        ],
+        [
+          813
+        ],
+        [
+          1045
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 253,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "raw": 1,
+          "hex": "01",
+          "display": 90
+        },
+        {
+          "raw": 2,
+          "hex": "02",
+          "display": 180
+        },
+        {
+          "raw": 3,
+          "hex": "03",
+          "display": 270
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 4 distinct raw codes, 288 occurrences of raw 00; raw range 0..3. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 4,
+        "min": 0,
+        "max": 3,
+        "zero": 288
+      }
+    },
+    {
+      "id": "lfo2_shape_candidate",
+      "field_role": "LFO 2 / Shape",
+      "relative_offset": 60,
+      "width_bytes": 1,
+      "number_type": "u8 enumerative candidate, only sampled display names",
+      "absolute_offsets_per_layer": [
+        [
+          350
+        ],
+        [
+          582
+        ],
+        [
+          814
+        ],
+        [
+          1046
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 254,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 4,
+          "hex": "04",
+          "display": "Sine"
+        },
+        {
+          "raw": 5,
+          "hex": "05",
+          "display": "1/4 +Sine"
+        },
+        {
+          "raw": 6,
+          "hex": "06",
+          "display": "1/2 +Sine"
+        },
+        {
+          "raw": 7,
+          "hex": "07",
+          "display": "3/4 +Sine"
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead layer1 isolated control change mapped to exactly this one byte; local validation reported",
+      "semantics_pc1x_os101": "Candidate relative position aligned to original PC1X Next Solar Lead OS 1.01 Program; not device tested",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent PC2 GM corpus across 293 candidate layers: 11 distinct raw codes, 102 occurrences of raw 00; raw range 0..25. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 11,
+        "min": 0,
+        "max": 25,
+        "zero": 102
+      }
+    },
+    {
+      "id": "filter_source1_candidate",
+      "field_role": "Frequency (2POLE LOWPASS), DSP1 / Source 1",
+      "relative_offset": 188,
+      "width_bytes": 1,
+      "number_type": "u8 selector enum sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          478
+        ],
+        [
+          710
+        ],
+        [
+          942
+        ],
+        [
+          1174
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 382,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 121,
+          "hex": "79",
+          "display": "ENV2"
+        },
+        {
+          "raw": 114,
+          "hex": "72",
+          "display": "LFO1"
+        },
+        {
+          "raw": 115,
+          "hex": "73",
+          "display": "LFO1ph"
+        },
+        {
+          "raw": 116,
+          "hex": "74",
+          "display": "LFO2"
+        }
+      ],
+      "pc2_editor_baseline_key": "original",
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 18 distinct raw values, raw 00 in 159; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 18,
+        "zeros": 159,
+        "min": 0,
+        "max": 125
+      }
+    },
+    {
+      "id": "filter_source1_depth_candidate",
+      "field_role": "Frequency (2POLE LOWPASS), DSP1 / Source 1 numeric Depth (cents)",
+      "relative_offset": 189,
+      "width_bytes": 1,
+      "number_type": "u8 cents code sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          479
+        ],
+        [
+          711
+        ],
+        [
+          943
+        ],
+        [
+          1175
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 383,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 211,
+          "hex": "D3",
+          "display": -1700
+        },
+        {
+          "raw": 212,
+          "hex": "D4",
+          "display": -1600
+        },
+        {
+          "raw": 215,
+          "hex": "D7",
+          "display": -1300
+        },
+        {
+          "raw": 222,
+          "hex": "DE",
+          "display": -600
+        }
+      ],
+      "pc2_editor_baseline_key": "lfo1_selected",
+      "pc2_editor_baseline_sha256": "dd5d8850a9330cf715c66f6e8262b7ab969b0667334b28f746ecd9f7fdd11086",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 2,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 64 distinct raw values, raw 00 in 164; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 64,
+        "zeros": 164,
+        "min": 0,
+        "max": 251
+      }
+    },
+    {
+      "id": "pitch_source1_candidate",
+      "field_role": "Pitch / Source 1",
+      "relative_offset": 172,
+      "width_bytes": 1,
+      "number_type": "u8 selector enum sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          462
+        ],
+        [
+          694
+        ],
+        [
+          926
+        ],
+        [
+          1158
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 366,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 0,
+          "hex": "00",
+          "display": "OFF"
+        },
+        {
+          "raw": 1,
+          "hex": "01",
+          "display": "MWheel"
+        },
+        {
+          "raw": 2,
+          "hex": "02",
+          "display": "Breath"
+        },
+        {
+          "raw": 3,
+          "hex": "03",
+          "display": "MIDI03"
+        }
+      ],
+      "pc2_editor_baseline_key": "original",
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 12 distinct raw values, raw 00 in 182; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 12,
+        "zeros": 182,
+        "min": 0,
+        "max": 126
+      }
+    },
+    {
+      "id": "pitch_source1_depth_candidate",
+      "field_role": "Pitch / Source 1 numeric Depth (cents)",
+      "relative_offset": 173,
+      "width_bytes": 1,
+      "number_type": "u8 cents code sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          463
+        ],
+        [
+          695
+        ],
+        [
+          927
+        ],
+        [
+          1159
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 367,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 0,
+          "hex": "00",
+          "display": 0
+        },
+        {
+          "raw": 1,
+          "hex": "01",
+          "display": 1
+        },
+        {
+          "raw": 4,
+          "hex": "04",
+          "display": 4
+        },
+        {
+          "raw": 11,
+          "hex": "0B",
+          "display": 11
+        }
+      ],
+      "pc2_editor_baseline_key": "original",
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 49 distinct raw values, raw 00 in 185; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 49,
+        "zeros": 185,
+        "min": 0,
+        "max": 253
+      }
+    },
+    {
+      "id": "amp_source1_candidate",
+      "field_role": "Amplification (FINAL AMP) / Source 1",
+      "relative_offset": 220,
+      "width_bytes": 1,
+      "number_type": "u8 selector enum sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          510
+        ],
+        [
+          742
+        ],
+        [
+          974
+        ],
+        [
+          1206
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 414,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 13,
+          "hex": "0D",
+          "display": "MIDI13"
+        },
+        {
+          "raw": 14,
+          "hex": "0E",
+          "display": "MIDI14"
+        },
+        {
+          "raw": 15,
+          "hex": "0F",
+          "display": "MIDI15"
+        },
+        {
+          "raw": 16,
+          "hex": "10",
+          "display": "Ctl A"
+        }
+      ],
+      "pc2_editor_baseline_key": "original",
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 16 distinct raw values, raw 00 in 194; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 16,
+        "zeros": 194,
+        "min": 0,
+        "max": 126
+      }
+    },
+    {
+      "id": "amp_source1_depth_candidate",
+      "field_role": "Amplification (FINAL AMP) / Source 1 numeric Depth (dB)",
+      "relative_offset": 221,
+      "width_bytes": 1,
+      "number_type": "signed8 dB candidate sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          511
+        ],
+        [
+          743
+        ],
+        [
+          975
+        ],
+        [
+          1207
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 415,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 251,
+          "hex": "FB",
+          "display": -5
+        },
+        {
+          "raw": 252,
+          "hex": "FC",
+          "display": -4
+        },
+        {
+          "raw": 255,
+          "hex": "FF",
+          "display": -1
+        },
+        {
+          "raw": 6,
+          "hex": "06",
+          "display": 6
+        }
+      ],
+      "pc2_editor_baseline_key": "original",
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 39 distinct raw values, raw 00 in 192; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 39,
+        "zeros": 192,
+        "min": 0,
+        "max": 255
+      }
+    },
+    {
+      "id": "fun1_function_candidate",
+      "field_role": "FUN 1 / Function",
+      "relative_offset": 39,
+      "width_bytes": 1,
+      "number_type": "u8 selector enum sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          329
+        ],
+        [
+          561
+        ],
+        [
+          793
+        ],
+        [
+          1025
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 233,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 1,
+          "hex": "01",
+          "display": "a+b"
+        },
+        {
+          "raw": 2,
+          "hex": "02",
+          "display": "a-b"
+        },
+        {
+          "raw": 3,
+          "hex": "03",
+          "display": "(a+b)/2"
+        },
+        {
+          "raw": 4,
+          "hex": "04",
+          "display": "a/2+b"
+        }
+      ],
+      "pc2_editor_baseline_key": "original",
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 15 distinct raw values, raw 00 in 107; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 15,
+        "zeros": 107,
+        "min": 0,
+        "max": 70
+      }
+    },
+    {
+      "id": "fun1_input_a_candidate",
+      "field_role": "FUN 1 / Input a",
+      "relative_offset": 40,
+      "width_bytes": 1,
+      "number_type": "u8 selector enum sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          330
+        ],
+        [
+          562
+        ],
+        [
+          794
+        ],
+        [
+          1026
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 234,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 1,
+          "hex": "01",
+          "display": "MWheel"
+        },
+        {
+          "raw": 2,
+          "hex": "02",
+          "display": "Breath"
+        },
+        {
+          "raw": 3,
+          "hex": "03",
+          "display": "MIDI03"
+        },
+        {
+          "raw": 4,
+          "hex": "04",
+          "display": "Foot"
+        }
+      ],
+      "pc2_editor_baseline_key": "original",
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 31 distinct raw values, raw 00 in 148; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 31,
+        "zeros": 148,
+        "min": 0,
+        "max": 247
+      }
+    },
+    {
+      "id": "fun1_input_b_candidate",
+      "field_role": "FUN 1 / Input b",
+      "relative_offset": 41,
+      "width_bytes": 1,
+      "number_type": "u8 selector enum sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          331
+        ],
+        [
+          563
+        ],
+        [
+          795
+        ],
+        [
+          1027
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 235,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 33,
+          "hex": "21",
+          "display": "MPress"
+        },
+        {
+          "raw": 34,
+          "hex": "22",
+          "display": "BMPress"
+        },
+        {
+          "raw": 35,
+          "hex": "23",
+          "display": "PWheel"
+        },
+        {
+          "raw": 36,
+          "hex": "24",
+          "display": "Bi-Mwl"
+        }
+      ],
+      "pc2_editor_baseline_key": "original",
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_specific_baseline": 1,
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "One-byte controlled PC2 Manager field under selected editor page; target is page/DSP context, not a universal destination byte",
+      "semantics_pc1x_os101": "Position aligned to original Solar Lead PC1X Next OS 1.01 Program only; no PC1X hardware write or sound test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent GM PC2 Program corpus: 293 layer records, 31 distinct raw values, raw 00 in 146; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_statistics": {
+        "distinct": 31,
+        "zeros": 146,
+        "min": 0,
+        "max": 237
+      }
+    },
+    {
+      "id": "pitch_source2_candidate",
+      "field_role": "Pitch / Source 2",
+      "relative_offset": 177,
+      "width_bytes": 1,
+      "number_type": "u8 sampled source-selector enum",
+      "absolute_offsets_per_layer": [
+        [
+          467
+        ],
+        [
+          699
+        ],
+        [
+          931
+        ],
+        [
+          1163
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 371,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "72",
+          "raw": 114,
+          "display": "LFO1"
+        },
+        {
+          "hex": "70",
+          "raw": 112,
+          "display": "FUN1"
+        },
+        {
+          "hex": "73",
+          "raw": 115,
+          "display": "LFO1ph"
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": "MWheel"
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 9 raw codes, raw 00 in 19, most common 72 in 171 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 9,
+        "raw_zero_count": 19,
+        "top_raw_hex": "72",
+        "top_raw_count": 171,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "pitch_depth_source_selector_candidate",
+      "field_role": "Pitch / Depth (source selector)",
+      "relative_offset": 174,
+      "width_bytes": 1,
+      "number_type": "u8 sampled source-selector enum",
+      "absolute_offsets_per_layer": [
+        [
+          464
+        ],
+        [
+          696
+        ],
+        [
+          928
+        ],
+        [
+          1160
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 368,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "70",
+          "raw": 112,
+          "display": "FUN1"
+        },
+        {
+          "hex": "72",
+          "raw": 114,
+          "display": "LFO1"
+        },
+        {
+          "hex": "73",
+          "raw": 115,
+          "display": "LFO1ph"
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": "MWheel"
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 19, most common 01 in 188 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 13,
+        "raw_zero_count": 19,
+        "top_raw_hex": "01",
+        "top_raw_count": 188,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "filter_source2_candidate",
+      "field_role": "Frequency 2POLE LOWPASS DSP1 / Source 2",
+      "relative_offset": 193,
+      "width_bytes": 1,
+      "number_type": "u8 sampled source-selector enum",
+      "absolute_offsets_per_layer": [
+        [
+          483
+        ],
+        [
+          715
+        ],
+        [
+          947
+        ],
+        [
+          1179
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 387,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "7F",
+          "raw": 127,
+          "display": "ON"
+        },
+        {
+          "hex": "70",
+          "raw": 112,
+          "display": "FUN1"
+        },
+        {
+          "hex": "72",
+          "raw": 114,
+          "display": "LFO1"
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": "MWheel"
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 221, most common 00 in 221 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 13,
+        "raw_zero_count": 221,
+        "top_raw_hex": "00",
+        "top_raw_count": 221,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "filter_depth_source_selector_candidate",
+      "field_role": "Frequency 2POLE LOWPASS DSP1 / Depth (source selector)",
+      "relative_offset": 190,
+      "width_bytes": 1,
+      "number_type": "u8 sampled source-selector enum",
+      "absolute_offsets_per_layer": [
+        [
+          480
+        ],
+        [
+          712
+        ],
+        [
+          944
+        ],
+        [
+          1176
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 384,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "06",
+          "raw": 6,
+          "display": "Data"
+        },
+        {
+          "hex": "70",
+          "raw": 112,
+          "display": "FUN1"
+        },
+        {
+          "hex": "72",
+          "raw": 114,
+          "display": "LFO1"
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": "MWheel"
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 14 raw codes, raw 00 in 230, most common 00 in 230 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 14,
+        "raw_zero_count": 230,
+        "top_raw_hex": "00",
+        "top_raw_count": 230,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "amp_source2_candidate",
+      "field_role": "Amplification FINAL AMP / Source 2",
+      "relative_offset": 225,
+      "width_bytes": 1,
+      "number_type": "u8 sampled source-selector enum",
+      "absolute_offsets_per_layer": [
+        [
+          515
+        ],
+        [
+          747
+        ],
+        [
+          979
+        ],
+        [
+          1211
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 419,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "raw": 0,
+          "display": "OFF"
+        },
+        {
+          "hex": "70",
+          "raw": 112,
+          "display": "FUN1"
+        },
+        {
+          "hex": "72",
+          "raw": 114,
+          "display": "LFO1"
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": "MWheel"
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 142, most common 00 in 142 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 13,
+        "raw_zero_count": 142,
+        "top_raw_hex": "00",
+        "top_raw_count": 142,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "amp_depth_source_selector_candidate",
+      "field_role": "Amplification FINAL AMP / Depth (source selector)",
+      "relative_offset": 222,
+      "width_bytes": 1,
+      "number_type": "u8 sampled source-selector enum",
+      "absolute_offsets_per_layer": [
+        [
+          512
+        ],
+        [
+          744
+        ],
+        [
+          976
+        ],
+        [
+          1208
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 416,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "raw": 0,
+          "display": "OFF"
+        },
+        {
+          "hex": "70",
+          "raw": 112,
+          "display": "FUN1"
+        },
+        {
+          "hex": "72",
+          "raw": 114,
+          "display": "LFO1"
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": "MWheel"
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 15 raw codes, raw 00 in 188, most common 00 in 188 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 15,
+        "raw_zero_count": 188,
+        "top_raw_hex": "00",
+        "top_raw_count": 188,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "pitch_min_depth_candidate",
+      "field_role": "Pitch / Min Depth",
+      "relative_offset": 175,
+      "width_bytes": 1,
+      "number_type": "u8 numeric depth display, sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          465
+        ],
+        [
+          697
+        ],
+        [
+          929
+        ],
+        [
+          1161
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 369,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "raw": 0,
+          "display": 0
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": 1
+        },
+        {
+          "hex": "04",
+          "raw": 4,
+          "display": 4
+        },
+        {
+          "hex": "0B",
+          "raw": 11,
+          "display": 11
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 16 raw codes, raw 00 in 248, most common 00 in 248 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 16,
+        "raw_zero_count": 248,
+        "top_raw_hex": "00",
+        "top_raw_count": 248,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "pitch_max_depth_candidate",
+      "field_role": "Pitch / Max Depth",
+      "relative_offset": 176,
+      "width_bytes": 1,
+      "number_type": "u8 numeric depth display, sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          466
+        ],
+        [
+          698
+        ],
+        [
+          930
+        ],
+        [
+          1162
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 370,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "23",
+          "raw": 35,
+          "display": 50
+        },
+        {
+          "hex": "24",
+          "raw": 36,
+          "display": 55
+        },
+        {
+          "hex": "27",
+          "raw": 39,
+          "display": 70
+        },
+        {
+          "hex": "2E",
+          "raw": 46,
+          "display": 110
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 35 raw codes, raw 00 in 22, most common 1D in 172 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 35,
+        "raw_zero_count": 22,
+        "top_raw_hex": "1D",
+        "top_raw_count": 172,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "filter_min_depth_candidate",
+      "field_role": "Frequency 2POLE LOWPASS DSP1 / Min Depth",
+      "relative_offset": 191,
+      "width_bytes": 1,
+      "number_type": "u8 numeric depth display, sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          481
+        ],
+        [
+          713
+        ],
+        [
+          945
+        ],
+        [
+          1177
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 385,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "raw": 0,
+          "display": 0
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": 2
+        },
+        {
+          "hex": "04",
+          "raw": 4,
+          "display": 8
+        },
+        {
+          "hex": "0B",
+          "raw": 11,
+          "display": 22
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 20 raw codes, raw 00 in 263, most common 00 in 263 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 20,
+        "raw_zero_count": 263,
+        "top_raw_hex": "00",
+        "top_raw_count": 263,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "filter_max_depth_candidate",
+      "field_role": "Frequency 2POLE LOWPASS DSP1 / Max Depth",
+      "relative_offset": 192,
+      "width_bytes": 1,
+      "number_type": "u8 numeric depth display, sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          482
+        ],
+        [
+          714
+        ],
+        [
+          946
+        ],
+        [
+          1178
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 386,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "64",
+          "raw": 100,
+          "display": 7200
+        },
+        {
+          "hex": "63",
+          "raw": 99,
+          "display": 7100
+        },
+        {
+          "hex": "60",
+          "raw": 96,
+          "display": 6800
+        },
+        {
+          "hex": "59",
+          "raw": 89,
+          "display": 6100
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 38 raw codes, raw 00 in 231, most common 00 in 231 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 38,
+        "raw_zero_count": 231,
+        "top_raw_hex": "00",
+        "top_raw_count": 231,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "amp_min_depth_candidate",
+      "field_role": "Amplification FINAL AMP / Min Depth",
+      "relative_offset": 223,
+      "width_bytes": 1,
+      "number_type": "u8 numeric depth display, sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          513
+        ],
+        [
+          745
+        ],
+        [
+          977
+        ],
+        [
+          1209
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 417,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "raw": 0,
+          "display": 0
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": 1
+        },
+        {
+          "hex": "04",
+          "raw": 4,
+          "display": 4
+        },
+        {
+          "hex": "0B",
+          "raw": 11,
+          "display": 11
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 8 raw codes, raw 00 in 273, most common 00 in 273 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 8,
+        "raw_zero_count": 273,
+        "top_raw_hex": "00",
+        "top_raw_count": 273,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "amp_max_depth_candidate",
+      "field_role": "Amplification FINAL AMP / Max Depth",
+      "relative_offset": 224,
+      "width_bytes": 1,
+      "number_type": "u8 numeric depth display, sampled only",
+      "absolute_offsets_per_layer": [
+        [
+          514
+        ],
+        [
+          746
+        ],
+        [
+          978
+        ],
+        [
+          1210
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 418,
+      "pc2_editor_natural_state_for_changes": "OFF",
+      "pc2_editor_sampled_values": [
+        {
+          "hex": "00",
+          "raw": 0,
+          "display": 0
+        },
+        {
+          "hex": "01",
+          "raw": 1,
+          "display": 1
+        },
+        {
+          "hex": "04",
+          "raw": 4,
+          "display": 4
+        },
+        {
+          "hex": "0B",
+          "raw": 11,
+          "display": 11
+        }
+      ],
+      "pc2_editor_baseline_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+      "pc2_editor_variant_changed_bytes_vs_original": 1,
+      "semantics_pc2": "PC2 Manager shows this Source2/Depth selector/Min/Max control. Three variants with one-byte differences vs original; even Amp Source2 OFF permits editing.",
+      "semantics_pc1x_os101": "Offset aligned only to Solar Lead PC1X Next OS 1.01 Program baseline, no device echo or sound verification",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official PC2 GM corpus: 293 layer records, 22 raw codes, raw 00 in 196, most common 00 in 196 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "official_pc2_gm_distribution": {
+        "distinct_raw_values": 22,
+        "raw_zero_count": 196,
+        "top_raw_hex": "00",
+        "top_raw_count": 196,
+        "sampled_layers": 293
+      }
+    },
+    {
+      "id": "dsp1_function_selector_candidate",
+      "field_role": "PC2 Manager DSP1 function menu selector, Solar Lead layer1, normalized saved Program",
+      "relative_offset": 183,
+      "width_bytes": 1,
+      "number_type": "u8 sampled DSP function menu code",
+      "absolute_offsets_per_layer": [
+        [
+          473
+        ],
+        [
+          705
+        ],
+        [
+          937
+        ],
+        [
+          1169
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 377,
+      "pc2_manager_normalized_internal_pc2_file_offset": 50751,
+      "pc2_manager_sampled_values": [
+        {
+          "raw": 2,
+          "hex": "02",
+          "display": "2POLE LOWPASS"
+        },
+        {
+          "raw": 3,
+          "hex": "03",
+          "display": "BANDPASS FILT"
+        },
+        {
+          "raw": 4,
+          "hex": "04",
+          "display": "NOTCH FILTER"
+        }
+      ],
+      "semantics_pc2": "PC2 Manager Solar Lead normalized A/B 02→03 changed one byte only, B reopened BANDPASS; A1→F 02→04 selected NOTCH and changed rel183 plus dependent rel227 05→01; F reopened NOTCH. These are three sampled algorithm codes only.",
+      "semantics_pc1x_os101": "Candidate offset from Solar Lead PC2/PC1X OS reported 1.01 baseline structural alignment, no physical device verification of DSP1 algorithm selection",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Official GM PC2 corpus has 19 raw values at relative183; without verified GUI labels for those Program layers, no universal DSP1 lookup table"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Previous isolated A1→B raw02→03 (one byte); new A1→F raw02→04 (two bytes total: rel183 and rel227) after independent GUI choice, saved and reopened. No full DSP function enumeration."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "Not tested on actual PC1X: neither write/echo nor audio, and not OS 2.02 validated"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false,
+      "pc2_manager_rollback_byte_identical": false
+    },
+    {
+      "id": "dsp1_clipping_related_byte_candidate",
+      "field_role": "PC2 Manager DSP Clipping control-associated storage for 2POLE LOWPASS; algorithm transitions may also change this byte",
+      "relative_offset": 227,
+      "width_bytes": 1,
+      "number_type": "u8 context-dependent code, only two exact tested Clipping labels under DSP1=02",
+      "absolute_offsets_per_layer": [
+        [
+          517
+        ],
+        [
+          749
+        ],
+        [
+          981
+        ],
+        [
+          1213
+        ]
+      ],
+      "pc2_manager_extracted_layer1_offset": 421,
+      "pc2_manager_normalized_internal_pc2_file_offset": 50795,
+      "pc2_manager_natural_state_for_changes": "ON",
+      "pc2_editor_sampled_values": [
+        {
+          "raw": 5,
+          "hex": "05",
+          "display": "Medium",
+          "conditional_on": {
+            "dsp1_hex": "02",
+            "program": "Solar Lead",
+            "layer": 1
+          }
+        },
+        {
+          "raw": 6,
+          "hex": "06",
+          "display": "None",
+          "conditional_on": {
+            "dsp1_hex": "02",
+            "program": "Solar Lead",
+            "layer": 1
+          }
+        }
+      ],
+      "other_pc2_observations": [
+        {
+          "raw": 1,
+          "hex": "01",
+          "dsp1_hex": "02",
+          "pc2_editor_display": "Clipping Medium in prior C; context-dependent/normalized"
+        },
+        {
+          "raw": 1,
+          "hex": "01",
+          "dsp1_hex": "04",
+          "pc2_editor_display": "unreported in F; not a sample of Clipping control"
+        }
+      ],
+      "semantics_pc2": "Clipping Medium→None changes only this byte 05→06 with DSP1=02; reverse None→Medium 06→05 yields byte-identical A1. NOTCH FILTER selection from A1 also changes rel227 05→01; C previously showed Medium with 01. Byte is Clipping-related but not a universal Clipping-only codec.",
+      "semantics_pc1x_os101": "Position aligned to Solar Lead PC1X Next OS1.01 Program baseline; no PC1X hardware DSP or Clipping test",
+      "semantics_pc1x_os202": "unknown",
+      "evidence_levels": [
+        {
+          "tier": "STAT_PC2",
+          "result": "Independent official GM PC2 Program corpus conditional distribution of relative183 vs227 pending; cannot assign Clipping labels from histogram"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "result": "Isolated GUI control under Solar Lead DSP1 raw02, Natural ON, A1→D 05→06 and D→E 06→05, full file A1=E. Algorithm change A1→F raw183 02→04 also resets raw227 05→01. Previous C displays Medium with raw01."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "result": "No PC1X OS1.01/2.02 device write, echo or audio of this field"
+        }
+      ],
+      "pc1x_installation_tested": false,
+      "general_codec_verified": false
+    }
+  ],
+  "mandatory_interpretation_rules": [
+    "A roundtripped byte does not prove its audio effect",
+    "PC2 data does not prove PC1X OS 2.02 compatibility",
+    "Do not send compiled programs or firmware patches based on this research-only atlas",
+    "Instrument-specific Sound ROM and version compatibility must be verified independently",
+    "Stereo left/right labels are unknown; A/B are neutral labels only",
+    "C3→C4 are PC2 editor labels and do not establish PC1X Hz/semitones or numeric conversion",
+    "Local validator pass was reported by PC1X Next; the actual .syx files were not accessible to this research agent",
+    "PC2 editor octave experiment supports signed8 semitone offset for tested labels, not PC1X cutoff Hz mapping",
+    "The 0x20 stereo flag is an editor-PC2 observation, not a PC1X device-tested flag",
+    "PC1X backup keymap B pair 448-449 = 00 00 is offline read-only evidence, not a write/echo validation",
+    "PC2 extracted offsets 201/665, 353/357, 378 each map +96 to reported PC1X candidates for these examples; never assume universal +96 offset mapping",
+    "Do not conflate Env Control speed multipliers with Ampenv segment durations",
+    "Do not extrapolate seconds=0.02*(byte-3) outside the eight sampled PC2 editor points",
+    "The five PC1X envelope offsets are structurally aligned candidates, not device-tested writable parameters",
+    "Do not generalize the +96 offset from PC2 Manager extracted body to other PC2 containers",
+    "Do not label any byte as Release 3 level: relative offset 116 is unassigned; no separate control in PC2 Manager",
+    "No explicit Sustain control was isolated: Decay 3 level is not automatically Sustain",
+    "Do not equate successful local 39-variant PC2 Manager verification with PC1X device writes or audio validation",
+    "Natural OFF was used for all 13 Ampenv level/time tests; previous Env Control Adjust experiments used Natural ON",
+    "Ampenv Loop and Loop Counter share one byte at relative offset 103; never model as two independent byte offsets",
+    "Code 04 in low three bits has no demonstrated PC2 editor meaning; avoid labeling it",
+    "Only Inf/1x/2x/3x are observed Loop Count codes; full count width and maximum unknown",
+    "Do not assert a Loop/Cycle behavior on PC1X from PC2 Manager editor roundtrip",
+    "LFO1/LFO2 controls are distinct groups at relative 48..52 and 56..60; 8-byte separation does not imply undocumented fields are equivalent",
+    "Do not infer Hz conversion for raw LFO rate values beyond exact tested samples; two local formulas have unknown transition",
+    "No visible Depth/Sync controls in LFO pane does not establish absence elsewhere",
+    "First LFO2 Phase reset which retained byte 03 instead of 00 was excluded; do not claim all attempted resets passed",
+    "No PC1X OS 1.01 device validation of ten new LFO fields, despite cross-device Solar Lead baseline match",
+    "Official GM corpus contains raw LFO codes beyond isolated samples; no global Hz formula or Shape/Rate Control enumeration established",
+    "With LFO2 Rate Control raw 00, Max Rate raw 00 is common (245/293), but two exceptions prevent assuming the fields always change together",
+    "Source1 numeric Depth is NOT Source2 Depth selector; different semantics even with similar UI labels",
+    "Filter Depth tests use LFO1-selected intermediate reference SHA dd5d8850..., changing 1 byte vs that baseline but 2 vs original",
+    "The editor's destination arises from its Frequency (2POLE LOWPASS) page; no standalone universal destination ID was isolated",
+    "One controlled modulation route is an EDITOR_PC2 structure discovery, not a DEVICE_PC1X audible routing test",
+    "Keep all Source1 and FUN mappings as sampled enumerations; not a complete controller table",
+    "Do not extrapolate filter cents, Amp signed dB or Pitch cents ranges past observed PC2 Manager samples",
+    "In official PC2 GM only three layers have filter Source1=LFO1 (raw72), with raw depths E9 and 30 that are NOT part of PC2 Manager sampled Depth/cents mapping",
+    "The independent official PC2 GM corpus demonstrates unused source-value combinations but does not establish universal source enums or DSP effects",
+    "In Source2 row the UI control called Depth selects a control source; it is not Source1 numeric Depth",
+    "Source2 quartet order is Depth selector, Min Depth, Max Depth, Source2, not Source2 first",
+    "All 36 Source2 variants use Solar Lead original Natural OFF baseline; none needs LFO1-selected intermediate",
+    "Pitch Max Depth 2E=46 displays 110 ct, inconsistent with extending 5ct/byte trend from 23=35 to 27=39; treat as sample only",
+    "Amp Source2 quartet layer4 relative bytes 222..225 lie outside the 206 directly compared layer4 baseline bytes",
+    "Independent Source2 controls stored even when Amp Source2 OFF does not imply audible modulation",
+    "In official GM PC2, Pitch Source2 raw72 (LFO1 in editor) occurs 171/293, Filter Source2 raw00 occurs 221/293, Amp Source2 raw00 occurs 142/293",
+    "Filter Source2 OFF coexists with other nonzero quartet fields in 1/293 records, Amp Source2 OFF in 3/293; stored values do not prove audio",
+    "Do not infer universal Source2 enum or normalized numeric scales from GM corpus",
+    "GUI DSP1 function selector rel183 in normalized Solar Lead PC2 Manager has two verified sampled displays: 02=2POLE LOWPASS; 03=BANDPASS FILT; do not generalize to every DSP function/PC1X",
+    "PC2 Manager normalized Internal.pc2 A1 Program body SHA4a72... is distinct from earlier manual-off.body SHA3976...; do not assume identical baseline",
+    "GUI DSP1 rollback returns rel183 to 02 but leaves unknown rel227 05→01; visual Clipping Medium is not byte-equivalent rollback",
+    "Relative227 is unassigned and does not by itself justify treating it as a Clipping parameter",
+    "All DSP1 offsets on PC1X OS1.01 remain candidates based on Solar Lead alignment: no write/readback or audio DSP1 proof",
+    "The user-provided README references local files and screenshot hashes that are not available as raw bytes in this repository",
+    "Relative183 DSP1 function codes now include three exact PC2 Manager displays 02=2POLE LOWPASS, 03=BANDPASS FILT, 04=NOTCH FILTER; other raw codes have no proven names.",
+    "Relative227 is a Clipping-related field ONLY in isolated lowpass DSP1=02 PC2 editor A1→D→E where 05=Medium and 06=None. Do not interpret all raw05 or raw06 as that display across algorithms.",
+    "Relative227 raw01 cannot be mapped uniquely: prior C displays Medium on lowpass but F raw01 after NOTCH selection; F Clipping label was not reported.",
+    "DSP function selection can change a second byte: A1→F changes DSP1 rel183 02→04 AND Clipping-related rel227 05→01. Do not demand one byte per DSP algorithm selection.",
+    "Natural ON is the new A1 baseline state; do not merge earlier Natural OFF editor field baselines without independent comparison.",
+    "A1→E is byte-identical reversible Clipping edit, while older A1→C DSP rollback remained nonidentical. Keep both truths simultaneously.",
+    "Fourth-layer rel227 is beyond the first 206 bytes previously compared between PC2 and PC1X; structural candidate only."
+  ],
+  "evidence_scales": {
+    "statistical_correlation": {
+      "id": "STAT_PC2",
+      "meaning": "Observed frequency / structure in official PC2 Program corpus; cannot assign semantics by itself"
+    },
+    "controlled_pc2_editor": {
+      "id": "EDITOR_PC2",
+      "meaning": "One control changed in an isolated PC2 editor; mapped to a changed decoded-body field, as reported by PC1X Next"
+    },
+    "actual_pc1x_hardware": {
+      "id": "DEVICE_PC1X",
+      "meaning": "Actual PC1X Program sent and returned byte-identically, with rollback; reported by PC1X Next and local validator passed"
+    },
+    "independent_raw_files_available_to_research_agent": false
+  },
+  "evidence_corpus": {
+    "primary_device_version_reported": "PC1X OS 1.01",
+    "firmware_update_analysed_separately": "PC1X OS 2.02",
+    "actual_dump_validation": "reported successful PC1X Next local execution of tools/validate_pc1x_next_os101.py on three real .syx files",
+    "actual_raw_files_in_repository": false,
+    "editor_controlled_source": "PC1X Next report on isolated PC2 editor",
+    "related_files": [
+      "evidence/pc1x-next-os101-solar-lead.json",
+      "evidence/pc1x-next-cross-editor-2026-11-13.json",
+      "evidence/pc1x-next-filter-stereo-followup-2026-11-13.json",
+      "evidence/pc1x-next-amp-envelope-2026-11-13.json",
+      "evidence/pc1x-next-ampenv-full-segments-2026-11-13.json",
+      "evidence/pc1x-next-ampenv-loop-2026-11-13.json",
+      "evidence/pc1x-next-lfo1-lfo2-2026-11-13.json",
+      "evidence/pc1x-next-modulation-routing-2026-11-13.json",
+      "evidence/pc1x-next-source2-pitch-filter-amp-2026-11-13.json",
+      "evidence/pc2-manager-dsp1-ab-c-2026-11-13.json",
+      "evidence/pc2-manager-dsp1-clipping-and-notch-2026-11-14.json"
+    ],
+    "pc1x_os101_backup_second_keymap_pair_448_449": "00 00 (ID candidate 0), read offline by PC1X Next",
+    "new_handoff_source_file_name": "agent-handoff-filter-stereo-2026-11-13.md",
+    "new_handoff_raw_source_availability": "text report only; referenced research folder files and binary dump not supplied",
+    "pc2_stereo_bit_profile_workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43415145597",
+    "amplitude_envelope_source": "docs/pc1x-amplitude-envelope-handoff-2026-11-13.md",
+    "envelope_variant_files_available_to_this_agent": false,
+    "ampenv_extended_source": "docs/pc1x-ampenv-segments-2026-11-13.md",
+    "loop_handoff_source": "docs/pc1x-ampenv-loop-2026-11-13.md",
+    "lfo_handoff_source": "docs/pc1x-lfo1-lfo2-handoff-2026-11-13.md",
+    "pc2_lfo_manifest_hash_from_collaborator": "ef20a98e987ee2448fefbb98158ab9a22f4807df8fb253007910614aff647198",
+    "modulation_handoff_source": "docs/pc1x-modulation-routing-handoff-2026-11-13.md",
+    "source2_handoff_source": "docs/pc1x-source2-pitch-filter-amp-handoff-2026-11-13.md",
+    "dsp1_editor_ab_report": "docs/pc2-manager-dsp1-ab-c-2026-11-13.md",
+    "dsp1_clipping_notch_handoff": "docs/pc2-manager-dsp1-clipping-notch-2026-11-14.md"
+  },
+  "stereo_status": {
+    "keymap_selector_fields_correlated": true,
+    "orientation_left_vs_right": "PC2 Stereo Grand original editor A=left-named ID5, B=right-named ID6; physical channels and general mapping unknown",
+    "stereo_enable_parameter_offset": "candidate relative7, absolute [297,529,761,993] from PC2 editor; PC1X unverified",
+    "pc1x_os101_stereo_mode_acceptance": "not tested",
+    "pc2_corpus_pairs": {
+      "total_layer_records": 293,
+      "identical_value_between_two_fields": 9,
+      "different_value_between_two_fields": 284,
+      "second_selector_silence_999": 186,
+      "second_selector_zero": 56
+    },
+    "candidate_bit_mask": "0x20",
+    "pc2_editor_samples": [
+      "Solar Lead layer1 02→22",
+      "Solar Lead layer3 06→26"
+    ]
+  },
+  "envelope_alignment": {
+    "pc2_manager_extracted_body_bytes": 1096,
+    "pc2_extracted_layer1_base": 194,
+    "pc1x_os101_candidate_layer1_base": 290,
+    "stride_bytes": 232,
+    "compared_bytes_per_layer": [
+      232,
+      232,
+      232,
+      206
+    ],
+    "first_layer_known_relative_differences": [
+      158,
+      159
+    ],
+    "comparison_result": "collaborator reports every other byte equal within compared blocks",
+    "observed_offset_delta": 96,
+    "universal_offset_conversion_proven": false,
+    "known_pc1x_envelope_device_write_echo": false,
+    "segments_controlled_source": "PC1X Next PC2 Manager Natural OFF, 13 controls × 3 variants, 39 body files and screenshots, 9 resets locally validated"
+  },
+  "envelope_interpretation": {
+    "difference_between_controls_and_segments": "Env Control Attack/Release Adjust are speed multipliers; Ampenv Attack1/Release1 are individual durations",
+    "attack_release1_sampled_time_formula": "seconds = 0.02 * (raw_u8 - 3) only for byte values [25,26,30,42,32,33,37,49] in PC2 Manager",
+    "adjustments_linear_formula": "unknown; sampled display values do not increase linearly for each byte step",
+    "ampenv_natural_reference_rule": "Attack1/Release1 tested with Natural OFF, Adjust fields tested with Natural ON",
+    "full_ADSR_layout_known": false,
+    "device_audio_time_measured": false,
+    "pc1x_os101_envelope_device_echo": false,
+    "pc1x_os202_compatibility": false,
+    "pc2_gm_independent_statistics": {
+      "source": "128 official PC2 General MIDI Programs, 293 candidate layer records decoded independently",
+      "reference_run": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43423516962",
+      "natural_byte_distribution": {
+        "0": 238,
+        "1": 55
+      },
+      "relative_field_distinct_values": {
+        "72": 2,
+        "73": 33,
+        "82": 32,
+        "105": 27,
+        "113": 56
+      },
+      "by_natural_mode": {
+        "0": {
+          "layers": 238,
+          "attack_adjust_zero": 186,
+          "release_adjust_zero": 189,
+          "attack1_zero": 118,
+          "release1_zero": 82
+        },
+        "1": {
+          "layers": 55,
+          "attack_adjust_zero": 47,
+          "release_adjust_zero": 24,
+          "attack1_zero": 50,
+          "release1_zero": 39
+        }
+      },
+      "interpretation": "PC2 GM raw data supports Natural being a binary field; zeros in other fields, including when Natural OFF, show that displayed timing formula must not be extrapolated to all raw codes; silence/default semantics remain unknown",
+      "device_validation": "none on envelope fields"
+    },
+    "complete_ampenv_tested_controls_count": 13,
+    "complete_ampenv_tested_variants_count": 39,
+    "potential_special_zero_code": "PC2 Manager 00 displays 0.000 s at several segment times; do not use global formula; byte codes 01-03 untested",
+    "sustain": "No explicitly labeled Sustain control in test; do not rename Decay 3 level",
+    "release3_level": "No separate editor control; raw relative byte 116 / PC1X offset 406 unassigned and constant zero across 293 official PC2 GM layer records",
+    "loop_control": "PC2 Manager isolated Loop and Loop Counter in one shared byte at rel 103; observed low three bits and count multiples of 8; other codes/maximum and PC1X behavior unknown",
+    "positive_time_formula_scope": "Observed nonzero PC2 Manager samples only: s=0.02*(byte-3), not yet extrapolated to other codes or PC1X",
+    "fields_from_full_ampenv_test": [
+      {
+        "id": "ampenv_attack1_level_candidate",
+        "relative_layer_offset": 104,
+        "pc1x_candidate_first_layer_offset": 394
+      },
+      {
+        "id": "ampenv_attack1_segment_time_candidate",
+        "relative_layer_offset": 105,
+        "pc1x_candidate_first_layer_offset": 395
+      },
+      {
+        "id": "ampenv_attack2_level_candidate",
+        "relative_layer_offset": 106,
+        "pc1x_candidate_first_layer_offset": 396
+      },
+      {
+        "id": "ampenv_attack2_segment_time_candidate",
+        "relative_layer_offset": 107,
+        "pc1x_candidate_first_layer_offset": 397
+      },
+      {
+        "id": "ampenv_attack3_level_candidate",
+        "relative_layer_offset": 108,
+        "pc1x_candidate_first_layer_offset": 398
+      },
+      {
+        "id": "ampenv_attack3_segment_time_candidate",
+        "relative_layer_offset": 109,
+        "pc1x_candidate_first_layer_offset": 399
+      },
+      {
+        "id": "ampenv_decay3_level_candidate",
+        "relative_layer_offset": 110,
+        "pc1x_candidate_first_layer_offset": 400
+      },
+      {
+        "id": "ampenv_decay3_segment_time_candidate",
+        "relative_layer_offset": 111,
+        "pc1x_candidate_first_layer_offset": 401
+      },
+      {
+        "id": "ampenv_release1_level_candidate",
+        "relative_layer_offset": 112,
+        "pc1x_candidate_first_layer_offset": 402
+      },
+      {
+        "id": "ampenv_release1_segment_time_candidate",
+        "relative_layer_offset": 113,
+        "pc1x_candidate_first_layer_offset": 403
+      },
+      {
+        "id": "ampenv_release2_level_candidate",
+        "relative_layer_offset": 114,
+        "pc1x_candidate_first_layer_offset": 404
+      },
+      {
+        "id": "ampenv_release2_segment_time_candidate",
+        "relative_layer_offset": 115,
+        "pc1x_candidate_first_layer_offset": 405
+      },
+      {
+        "id": "ampenv_release3_segment_time_candidate",
+        "relative_layer_offset": 117,
+        "pc1x_candidate_first_layer_offset": 407
+      }
+    ],
+    "full_ampenv_independent_pc2_gm_statistics": {
+      "source": "128 official PC2 GM Programs; 293 candidate layer records independently decoded in GitHub Actions",
+      "run": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43434131733",
+      "total_layers": 293,
+      "natural": {
+        "off_byte_00": 238,
+        "on_byte_01": 55
+      },
+      "field_distinct_counts": {
+        "attack1_level": 24,
+        "attack1_time": 27,
+        "attack2_level": 48,
+        "attack2_time": 56,
+        "attack3_level": 34,
+        "attack3_time": 47,
+        "decay3_level": 37,
+        "decay3_time": 85,
+        "release1_level": 12,
+        "release1_time": 56,
+        "release2_level": 2,
+        "release2_time": 14,
+        "release3_time": 25
+      },
+      "selected_patterns": {
+        "attack1_level_raw_100_count": 242,
+        "release1_level_raw_0_count": 275,
+        "release2_level_raw_0_count": 290,
+        "release2_level_raw_32_count": 3,
+        "release3_time_raw_0_count": 255
+      },
+      "unassigned_relative_byte_116": {
+        "candidate_pc1x_first_layer_offset": 406,
+        "distinct_values": 1,
+        "only_value": 0,
+        "occurrences": 293,
+        "interpretation": "Unassigned and constant zero in PC2 GM corpus; no basis to label Release 3 level"
+      },
+      "limitations": [
+        "Natural ON/OFF changes how segment bytes may be used; statistics alone cannot infer envelopes",
+        "No full raw PC1X OS 1.01 dump available here for byte 406",
+        "A constant zero does not establish that the field is unused or reserved in all Programs"
+      ]
+    },
+    "loop_candidate_first_layer_offset": 393,
+    "loop_code_04": "unobserved and unknown",
+    "loop_count_high_codes": "unobserved; do not extrapolate beyond Inf/1x/2x/3x",
+    "unassigned_byte_116_during_loop_tests": "PC2 extracted offset 310 (PC1X candidate 406) stayed 00 across all 13 loop samples and earlier 39 Ampenv variants; meaning unknown",
+    "loop_off_all_official_gm_corpus": true,
+    "loop_editor_vs_corpus": "Loop/Count edits are documented only in controlled PC2 Manager; GM corpus all raw00 so provides a fixed baseline but not independent nonzero code validation"
+  },
+  "lfo_interpretation": {
+    "number_of_lfos": 2,
+    "five_fields_per_lfo": [
+      "Rate Control",
+      "Min Rate",
+      "Max Rate",
+      "Phase",
+      "Shape"
+    ],
+    "relative_offsets": {
+      "LFO1": [
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "LFO2": [
+        56,
+        57,
+        58,
+        59,
+        60
+      ]
+    },
+    "group_distance_bytes": 8,
+    "pc2_manager_layer1_base": 194,
+    "pc1x_os101_candidate_layer1_base": 290,
+    "sample_count": 30,
+    "exact_resets": 10,
+    "anomalous_first_lfo2_phase_reset_excluded": true,
+    "phase_sampled_degrees": "byte * 90 for raw 00..03 only",
+    "rate_hz_sampled_2_to_6_9": "(raw-26)/10 for exactly the reported 2.00..6.90 Hz samples; other values unknown",
+    "rate_hz_sampled_0_to_0_11": "raw/100 for exactly the reported 0.00,0.01,0.04,0.11 Hz samples; other values unknown",
+    "rate_codec_generalized": false,
+    "rate_control_enumerations_complete": false,
+    "shape_enumerations_complete": false,
+    "dedicated_depth_or_sync_controls_in_editor_pane": false,
+    "potential_elsewhere": "Depth, Sync, destination routings or mod-source fields could be elsewhere; not investigated",
+    "device_pc1x_lfo_written_or_echoed": false,
+    "pc1x_os202_compatibility_proven": false,
+    "independent_pc2_gm_corpus_stats": {
+      "source": "Official Kurzweil PC2 GM Programs: 128 Program messages, 293 candidate layer records",
+      "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43442368256",
+      "lfo_field_statistics": {
+        "lfo1_rate_control": {
+          "distinct": 8,
+          "min": 0,
+          "max": 118,
+          "zero": 63
+        },
+        "lfo1_min_rate": {
+          "distinct": 34,
+          "min": 0,
+          "max": 158,
+          "zero": 13
+        },
+        "lfo1_max_rate": {
+          "distinct": 23,
+          "min": 0,
+          "max": 145,
+          "zero": 62
+        },
+        "lfo1_phase": {
+          "distinct": 3,
+          "min": 0,
+          "max": 2,
+          "zero": 279
+        },
+        "lfo1_shape": {
+          "distinct": 13,
+          "min": 0,
+          "max": 26,
+          "zero": 29
+        },
+        "lfo2_rate_control": {
+          "distinct": 5,
+          "min": 0,
+          "max": 98,
+          "zero": 247
+        },
+        "lfo2_min_rate": {
+          "distinct": 28,
+          "min": 0,
+          "max": 134,
+          "zero": 99
+        },
+        "lfo2_max_rate": {
+          "distinct": 9,
+          "min": 0,
+          "max": 93,
+          "zero": 245
+        },
+        "lfo2_phase": {
+          "distinct": 4,
+          "min": 0,
+          "max": 3,
+          "zero": 288
+        },
+        "lfo2_shape": {
+          "distinct": 11,
+          "min": 0,
+          "max": 25,
+          "zero": 102
+        }
+      },
+      "lfo2_rate_control_zero_and_max_rate_zero": 245,
+      "lfo2_rate_control_zero_and_max_rate_nonzero": 2,
+      "lfo2_rate_control_nonzero_and_max_rate_zero": 0,
+      "commentary": "Correlations suggest common inactive/default raw patterns but do not prove how or when DSP executes LFO; measured Hz ranges were only editor samples",
+      "full_raw_statistics_json": "pc2-lfo-ten-fields.json"
+    }
+  },
+  "modulation_interpretation": {
+    "field_count": 9,
+    "controlled_variants": 27,
+    "baseline_resets": 9,
+    "screenshot_count_reported": 37,
+    "editor_context": "PC2 Manager 1.1, Solar Lead, layer1, Natural OFF",
+    "modules": [
+      "FUN1",
+      "Pitch",
+      "Frequency 2POLE LOWPASS DSP1",
+      "Amplification FINAL AMP"
+    ],
+    "source1_depth_pair_locations": {
+      "Pitch": [
+        172,
+        173
+      ],
+      "Filter": [
+        188,
+        189
+      ],
+      "Amp": [
+        220,
+        221
+      ]
+    },
+    "separate_fun1_function_and_inputs": [
+      39,
+      40,
+      41
+    ],
+    "complete_pc2_manager_lfo1_to_filter_connection": {
+      "source_field_relative": 188,
+      "source_field_pc1x_candidate": 478,
+      "source_code_for_lfo1": "72",
+      "numeric_depth_relative": 189,
+      "numeric_depth_pc1x_candidate": 479,
+      "depth_observations": [
+        {
+          "hex": "D3",
+          "display": "-1700 ct"
+        },
+        {
+          "hex": "D4",
+          "display": "-1600 ct"
+        },
+        {
+          "hex": "D7",
+          "display": "-1300 ct"
+        },
+        {
+          "hex": "DE",
+          "display": "-600 ct"
+        }
+      ],
+      "destination": "Frequency page / 2POLE LOWPASS DSP1 block chosen in PC2 Manager",
+      "universal_destination_id_isolated": false,
+      "actual_pc1x_dsp_modulation_tested": false,
+      "variant_baseline_sha256": "dd5d8850a9330cf715c66f6e8262b7ab969b0667334b28f746ecd9f7fdd11086"
+    },
+    "numeric_depth_vs_source2_depth": "Source1 Depth = numeric amount; Source2 Depth in editor is a selector of modulation sources, not the same numeric control",
+    "full_modulation_matrix_or_graph_verified": false,
+    "control_source_codes_are_universal": false,
+    "general_depth_codecs_verified": false,
+    "pc1x_os101_hardware_write_readback_or_audio_tested": false,
+    "os202_compatibility_proven": false,
+    "independent_official_pc2_gm_statistics": {
+      "source": "Official Kurzweil PC2 GMRAM.zip decoded in GitHub Actions, 128 Programs / 293 layer records",
+      "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43449074795",
+      "source1_filter_lfo1_code_hex": "72",
+      "source1_filter_lfo1_layer_count": 3,
+      "source1_filter_lfo1_depth_raw_histogram": [
+        {
+          "hex": "E9",
+          "count": 2
+        },
+        {
+          "hex": "30",
+          "count": 1
+        }
+      ],
+      "filter_source1_baseline_env2_code_hex": "79",
+      "filter_source1_env2_layer_count": 65,
+      "filter_source1_off_zero_layer_count": 159,
+      "pitch_source1_zero_depth1_zero": 182,
+      "pitch_source1_nonzero_depth1_zero": 3,
+      "pitch_source1_zero_depth1_nonzero": 0,
+      "amp_source1_zero_depth1_zero": 189,
+      "per_field": {
+        "fun1_function": {
+          "distinct": 15,
+          "zeros": 107,
+          "min": 0,
+          "max": 70
+        },
+        "fun1_input_a": {
+          "distinct": 31,
+          "zeros": 148,
+          "min": 0,
+          "max": 247
+        },
+        "fun1_input_b": {
+          "distinct": 31,
+          "zeros": 146,
+          "min": 0,
+          "max": 237
+        },
+        "pitch_source1": {
+          "distinct": 12,
+          "zeros": 182,
+          "min": 0,
+          "max": 126
+        },
+        "pitch_source1_depth": {
+          "distinct": 49,
+          "zeros": 185,
+          "min": 0,
+          "max": 253
+        },
+        "filter_source1": {
+          "distinct": 18,
+          "zeros": 159,
+          "min": 0,
+          "max": 125
+        },
+        "filter_source1_depth": {
+          "distinct": 64,
+          "zeros": 164,
+          "min": 0,
+          "max": 251
+        },
+        "amp_source1": {
+          "distinct": 16,
+          "zeros": 194,
+          "min": 0,
+          "max": 126
+        },
+        "amp_source1_depth": {
+          "distinct": 39,
+          "zeros": 192,
+          "min": 0,
+          "max": 255
+        }
+      },
+      "interpretation_limits": [
+        "Only three official PC2 GM layer records use raw Filter Source1=0x72, and their depth codes E9/30 are outside the four editor Filter Depth samples: NO decoded cents value claimed",
+        "FUN Function raw values include codes not isolated in PC2 Manager (including 0x40); no complete enumeration",
+        "Stats do not demonstrate modulation intensity, audible changes, or PC1X OS 1.01 device compatibility"
+      ]
+    }
+  },
+  "source2_interpretation": {
+    "editor": "PC2 Manager 1.1 Solar Lead layer1 Natural OFF",
+    "three_modules": [
+      "Pitch",
+      "Frequency 2POLE LOWPASS DSP1",
+      "Amplification FINAL AMP"
+    ],
+    "four_byte_field_order": [
+      "Depth source selector",
+      "Min Depth",
+      "Max Depth",
+      "Source 2"
+    ],
+    "relative_groups": {
+      "Pitch": [
+        174,
+        175,
+        176,
+        177
+      ],
+      "Filter": [
+        190,
+        191,
+        192,
+        193
+      ],
+      "Amp": [
+        222,
+        223,
+        224,
+        225
+      ]
+    },
+    "candidate_pc1x_first_layer_groups": {
+      "Pitch": [
+        464,
+        465,
+        466,
+        467
+      ],
+      "Filter": [
+        480,
+        481,
+        482,
+        483
+      ],
+      "Amp": [
+        512,
+        513,
+        514,
+        515
+      ]
+    },
+    "source2_controls_tested": 12,
+    "accepted_variants": 36,
+    "accepted_exact_reference_resets": 12,
+    "no_intermediate_baselines_required": true,
+    "original_reference_pc2_extracted_body_sha256": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+    "local_manifest_sha256": "76ee3a64d702f44722f322f1ba61ebb9d8f9e89502649de509e3f55e1c9bd43f",
+    "source2_depth_is_selector_not_numeric_source1_depth": true,
+    "all_source2_controls_edited_while_amp_source2_off": true,
+    "source2_off_audio_effect_verified": false,
+    "source_id_enum_universal": false,
+    "pitch_max_sample_inconsistency": "35->50, 36->55,39->70,46->110 ct: extending first sample 5ct increment to 46 would predict 105, so do not assert uniform 5ct-per-byte across samples",
+    "numeric_codec_generalization": false,
+    "independent_gm_profile_pending": false,
+    "pc1x_device_write_echo_audio_verified": false,
+    "os202_program_compatibility_verified": false,
+    "layer4_amp_source2_projection_not_directly_compared": true,
+    "independent_pc2_gm_corpus_statistics": {
+      "source": "128 official Kurzweil PC2 GM Programs, 293 decoded candidate layers",
+      "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43486082018",
+      "layers": 293,
+      "field_distribution_summary": {
+        "pitch_source2": {
+          "distinct_raw_values": 9,
+          "zero_count": 19,
+          "most_common_raw_hex": "72",
+          "most_common_count": 171
+        },
+        "pitch_depth_source_selector": {
+          "distinct_raw_values": 13,
+          "zero_count": 19,
+          "most_common_raw_hex": "01",
+          "most_common_count": 188
+        },
+        "filter_source2": {
+          "distinct_raw_values": 13,
+          "zero_count": 221,
+          "most_common_raw_hex": "00",
+          "most_common_count": 221
+        },
+        "filter_depth_source_selector": {
+          "distinct_raw_values": 14,
+          "zero_count": 230,
+          "most_common_raw_hex": "00",
+          "most_common_count": 230
+        },
+        "amp_source2": {
+          "distinct_raw_values": 13,
+          "zero_count": 142,
+          "most_common_raw_hex": "00",
+          "most_common_count": 142
+        },
+        "amp_depth_source_selector": {
+          "distinct_raw_values": 15,
+          "zero_count": 188,
+          "most_common_raw_hex": "00",
+          "most_common_count": 188
+        },
+        "pitch_min_depth": {
+          "distinct_raw_values": 16,
+          "zero_count": 248,
+          "most_common_raw_hex": "00",
+          "most_common_count": 248
+        },
+        "pitch_max_depth": {
+          "distinct_raw_values": 35,
+          "zero_count": 22,
+          "most_common_raw_hex": "1D",
+          "most_common_count": 172
+        },
+        "filter_min_depth": {
+          "distinct_raw_values": 20,
+          "zero_count": 263,
+          "most_common_raw_hex": "00",
+          "most_common_count": 263
+        },
+        "filter_max_depth": {
+          "distinct_raw_values": 38,
+          "zero_count": 231,
+          "most_common_raw_hex": "00",
+          "most_common_count": 231
+        },
+        "amp_min_depth": {
+          "distinct_raw_values": 8,
+          "zero_count": 273,
+          "most_common_raw_hex": "00",
+          "most_common_count": 273
+        },
+        "amp_max_depth": {
+          "distinct_raw_values": 22,
+          "zero_count": 196,
+          "most_common_raw_hex": "00",
+          "most_common_count": 196
+        }
+      },
+      "cooccurrence": {
+        "pitch": {
+          "source2_raw_zero": 19,
+          "nonzero": 274,
+          "source2_off_with_other_group_byte_nonzero": 0,
+          "source2_lfo1_code_72": 171,
+          "source2_fun1_code_70": 6
+        },
+        "filter": {
+          "source2_raw_zero": 221,
+          "nonzero": 72,
+          "source2_off_with_other_group_byte_nonzero": 1,
+          "source2_lfo1_code_72": 5,
+          "source2_fun1_code_70": 1
+        },
+        "amp": {
+          "source2_raw_zero": 142,
+          "nonzero": 151,
+          "source2_off_with_other_group_byte_nonzero": 3,
+          "source2_lfo1_code_72": 37,
+          "source2_fun1_code_70": 2
+        }
+      },
+      "dataset_limits": "Only raw field distribution at relative offsets measured; source labels came from PC2 Manager isolated experiments. Does not show audible effect or confirm PC1X writability."
+    }
+  },
+  "dsp1_selector_interpretation": {
+    "program": "Solar Lead, Natural ON baseline A1 for new DSP1 NOTCH/Clipping experiment",
+    "source": "PC2 Manager 1.1 Internal.pc2, normalized GUI save, layer1",
+    "pc2_manager_first_layer_base": 194,
+    "relative_offset": 183,
+    "pc2_body_offset": 377,
+    "first_layer_pc1x_os101_candidate_offset": 473,
+    "sampled_labels": [
+      {
+        "hex": "02",
+        "pc2_manager_display": "2POLE LOWPASS"
+      },
+      {
+        "hex": "03",
+        "pc2_manager_display": "BANDPASS FILT"
+      },
+      {
+        "hex": "04",
+        "pc2_manager_display": "NOTCH FILTER"
+      }
+    ],
+    "observed_one_byte_dsp_function_change": {
+      "02": "03"
+    },
+    "stable_normalized_a0_a1": true,
+    "normalized_container_length": 82752,
+    "normalized_solar_lead_body_sha256": "4a72cf7805b310af8e596bc4a1d2b73eb54b0a96d83f155f39c6d17f2e701efa",
+    "program_body_sha_same_as_earlier_manual_off": false,
+    "persistent_gui_reopen_b": true,
+    "back_to_original_dsp_selector_code": true,
+    "exact_full_binary_rollback": false,
+    "residual_relative_byte_227": {
+      "original_hex": "05",
+      "after_hex": "01",
+      "meaning": "unknown"
+    },
+    "valid_source1_natural_off_reference_transfer": false,
+    "supported_algorithm_code_universal_table": false,
+    "dsp2_relative_199_semantics_proven": false,
+    "pc1x_device_os101_function_write_echo_or_audio_tested": false,
+    "pc1x_os202_compatibility_proven": false,
+    "function_change_always_single_byte": false,
+    "notch_selection_deltas": [
+      {
+        "relative": 183,
+        "before": "02",
+        "after": "04"
+      },
+      {
+        "relative": 227,
+        "before": "05",
+        "after": "01"
+      }
+    ],
+    "clipping_independent_lowpass_deltas": [
+      {
+        "relative": 227,
+        "before": "05",
+        "after": "06"
+      },
+      {
+        "relative": 227,
+        "before": "06",
+        "after": "05"
+      }
+    ],
+    "clipping_medium_displayed_with_raw_01_in_previous_c": true,
+    "clipping_raw_01_semantics_known": false,
+    "a1_to_e_exact_full_file_rollback": true,
+    "previous_c_a1_full_binary_rollback": false
+  },
+  "dsp1_rollback_2026_11_13_historical": {
+    "a1_raw_hex": "05",
+    "c_raw_hex": "01",
+    "a1_to_c_exact_rollback": false,
+    "meaning_of_01_still_unknown": true,
+    "note": "v0.10 classified byte227 entirely unassigned; later isolated Clipping test under DSP1=02 establishes a Clipping-related role but not meaning of 01."
+  },
+  "dsp1_clipping_related_relative227": {
+    "relative_offset": 227,
+    "pc2_body_offset": 421,
+    "normalized_file_offset": 50795,
+    "pc1x_os101_candidate_first_layer_offset": 517,
+    "sampled_under_dsp1_code_02": [
+      {
+        "hex": "05",
+        "display": "Medium"
+      },
+      {
+        "hex": "06",
+        "display": "None"
+      }
+    ],
+    "prior_return_C_code_02_raw_01_display_medium": true,
+    "notch_F_code_04_raw_01_display_unknown": true,
+    "role": "Clipping-related byte in the editor context; may include DSP-dependent fields, flag bits or normalization",
+    "complete_codec_verified": false,
+    "raw_01_meaning_verified": false,
+    "raw_05_universal_medium": false,
+    "old_v010_unknown_label_superseded": true,
+    "fourth_layer_projection_only_past_first_206_comparison": true
+  }
+}
