@@ -1,0 +1,52 @@
+{
+  "protocol_version": "1.0",
+  "project": "kurzweil-pc1x-research",
+  "queue_owner": "PC1X coordinator",
+  "executor": "PC1X Next",
+  "last_planned_date": "2026-11-14",
+  "note": "Task state is updated by executor as Git commits; coordinator reviews submitted outcomes. Read coordination/PROTOCOL.md before changing.",
+  "tasks": [
+    {
+      "id": "PC1X-001",
+      "title": "Isolare significato del bit 0x04 nel byte Clipping relativo 227",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [],
+      "task_file": "coordination/tasks/PC1X-001-bit-04-clipping.md",
+      "result_dir": "coordination/results/PC1X-001",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-002",
+      "title": "Calibrare il selettore DSP2 nell'editor PC2",
+      "priority": 2,
+      "status": "pending",
+      "depends_on": [],
+      "task_file": "coordination/tasks/PC1X-002-dsp2-selector.md",
+      "result_dir": "coordination/results/PC1X-002",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-003",
+      "title": "Campionare una quarta funzione DSP1 su riferimento normalizzato",
+      "priority": 3,
+      "status": "pending",
+      "depends_on": [],
+      "task_file": "coordination/tasks/PC1X-003-dsp1-fourth-function.md",
+      "result_dir": "coordination/results/PC1X-003",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    }
+  ]
+}
