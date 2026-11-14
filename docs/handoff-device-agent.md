@@ -4,6 +4,16 @@
 
 **Responsabilità diverse:** questo repository studia firmware, soundware, SysEx e strutture dei Program senza accedere alla tastiera. Un altro agente acquisirà eventuali dump reali e verificherà la compatibilità effettiva.
 
+## Handoff v0.11: relativo 227 è Clipping-related sotto LOWPASS, ma `01` resta ambiguo
+
+PC1X Next su **Solar Lead / Natural ON** ha isolato Clipping **Medium=`05` / None=`06`** nel byte relativo **227** del layer; il test `A1→D→E` è completamente reversibile, **E=A1 byte-identico** sul file PC2 normalizzato. Lo stesso relativo **227** passa **`05→01`** quando si seleziona **NOTCH FILTER** e si salva F; il selettore DSP1 relativo **183** passa **`02→04`** e la scelta NOTCH persiste dopo riapertura. La precedente BANDPASS corrisponde a DSP1 `03` da test separato.
+
+**Non inventare una etichetta per `227=01`**: il vecchio C mostrava LOWPASS + Clipping Medium con `01`, mentre il F non riporta il valore Clipping visibile. Le etichette di Clipping 05/06 sono solo per il test con LOWPASS DSP1=02. Nei 293 layer PC2 GM ufficiali 183/227 formano **79 coppie distinte**, e non è possibile assegnare significato solo per frequenza.
+
+Offset candidati OS dichiarato 1.01 primo layer: **473** (DSP1) e **517** (Clipping-related), non testati su PC1X reale e non garantiti su OS 2.02. Dopo v0.11 si chieda **l'etichetta e una variazione isolata Clipping con NOTCH già selezionato**, invece di ulteriori test hardware o duplicazione del banco GM.
+
+[Rapporto DSP1/Clipping](pc2-manager-dsp1-clipping-notch-2026-11-14.md) · [Atlante v0.11](../schemas/pc1x-layer-field-atlas-v0.11.json).
+
 ## Nuovo handoff DSP1 A/B persistente e byte227 non assegnato (13/11/2026)
 
 Il nuovo README PC1X Next ha superato il precedente blocco dei salvataggi: `A0=A1` su tutto il file normalizzato da 82752 byte, quindi DSP1 **2POLE LOWPASS `02` → BANDPASS FILT `03`** con **una sola differenza** al relativo 183 / PC2 body 377 / offset file 50751 e riapertura di B su BANDPASS. La posizione OS dichiarato PC1X 1.01 candidata nel primo layer è **473**, **non** verificata con DEVICE_PC1X. Il backend 2.02 rimane non provato compatibile.
