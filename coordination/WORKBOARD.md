@@ -15,3 +15,7 @@ Gli stati operativi ufficiali stanno in [queue.json](queue.json). **Accepted** i
 | [PC1X-009](tasks/PC1X-009-algorithm-structure.md) | Record e cambi Algorithm 1/2/3 | pending · priorità 3 |
 
 L'esecutore deve leggere `AGENTS.md` e lavorare sui task `pending` in ordine di priorità, scrivendo risultati e manifest su GitHub. Il proprietario non deve trasferire allegati tra agenti.
+
+## Obiettivo finale: tablet Android
+
+La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il viewer Windows resta strumento intermedio. **PC1X-010**: [architettura Android](tasks/PC1X-010-android-tablet.md), priorità 1, pending. Vedi [requisiti](../docs/android-tablet-target.md). Gli altri task restano nella coda JSON con stato aggiornato.

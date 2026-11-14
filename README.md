@@ -1,5 +1,8 @@
 # Kurzweil PC1X Research
 
+**Prodotto finale: app per TABLET ANDROID**, touch-first, per leggere/modificare/gestire/controllare i Program della PC1X tramite collegamento MIDI da verificare. La PC1X genera il suono. Il viewer Windows Python è solo laboratorio temporaneo; non un editor desktop finale. [Requisiti Android tablet](docs/android-tablet-target.md).
+
+
 Progetto indipendente di reverse engineering **non invasivo** del firmware e del motore sonoro Kurzweil PC1X. **Obiettivo primario: identificare e documentare i parametri profondi della sintesi (waveform, layer, filtri, inviluppi, modulazioni, algoritmi) anche quando non esposti sul pannello, e verificare se un nuovo Program possa trasportarli tramite SysEx.**
 
 **Stato:** il firmware OS 2.02 ufficiale è stato analizzato automaticamente sul runner GitHub e i primi 35 blocchi di trasporto sono stati caratterizzati. La decodifica del payload in istruzioni/dati del motore sonoro è ancora in fase di ricerca. Il progetto non è affiliato a Kurzweil.

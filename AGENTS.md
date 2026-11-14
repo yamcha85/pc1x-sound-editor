@@ -4,6 +4,9 @@ Questo file è il punto di ingresso per **PC1X Next** e per qualunque agente che
 
 **Comando operativo dell'utente: «lavora»** (o «continua su PC1X»).
 
+**Obiettivo finale vincolante:** app per TABLET ANDROID, non Windows. Viewer Python/Tkinter solo laboratorio temporaneo. Leggere docs/android-tablet-target.md e il task PC1X-010 per UX touch e architettura Android autonoma.
+
+
 1. Apri il repository `yamcha85/kurzweil-pc1x-research` e sincronizza il ramo `main`.
 2. Leggi **[coordination/PROTOCOL.md](coordination/PROTOCOL.md)** e **[coordination/queue.json](coordination/queue.json)**, poi il file `task_file` del primo task eseguibile per priorità.
 3. Se sei **PC1X Next** e disponi di accesso in scrittura: dichiara `in_progress`, esegui il task offline, carica report ed evidenze nelle cartelle indicate, imposta `submitted` o `blocked` e fai commit/push. Ripeti con il task pronto successivo, nei limiti della sessione corrente.

@@ -1,5 +1,8 @@
 # Roadmap — missione: parametri sonori profondi
 
+**Destinazione finale decisa dall'utente: APP ANDROID PER TABLET.** Viewer Windows è prototipo tecnico temporaneo. L'app tablet avrà editor Program/layer e, dopo prove MIDI e backup, controllo della PC1X. Compatibilità OS e live control ancora da verificare. Vedi [requisiti Android](android-tablet-target.md) e [PC1X-010](../coordination/tasks/PC1X-010-android-tablet.md).
+
+
 [Nuova milestone tecnica: 138 checksum e roundtrip PC2, integrità flash PC1X](sysex-checksum-and-flash-milestone-2026-11-13.md)
 
 **Novità PC1X Next:** ricevuti metadata+hash di test hardware reali con OS 1.01: Program Solar Lead 1.419 byte SysEx, corpo 1.218 byte; modifiche byte 453 e 474 restituite senza alterazioni. Vedi [rapporto OS 1.01](pc1x-next-os101-direct-observations.md). I raw .syx non sono presenti qui; OS 2.02 non è provato compatibile.

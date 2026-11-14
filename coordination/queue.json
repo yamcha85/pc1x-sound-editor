@@ -4,7 +4,7 @@
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
   "last_planned_date": "2026-11-14",
-  "note": "Task state is updated by executor as Git commits; coordinator reviews submitted outcomes. Read coordination/PROTOCOL.md before changing.",
+  "note": "Final product is a standalone ANDROID TABLET app for PC1X sound editing and MIDI control, with real-device validation. Windows viewer is interim only. Source of truth: queue.json and docs/android-tablet-target.md.",
   "tasks": [
     {
       "id": "PC1X-001",
@@ -153,6 +153,22 @@
       "task_file": "coordination/tasks/PC1X-009-algorithm-structure.md",
       "result_dir": "coordination/results/PC1X-009",
       "status": "pending",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-010",
+      "title": "Architettura app tablet Android per editor/controller PC1X",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-004"
+      ],
+      "task_file": "coordination/tasks/PC1X-010-android-tablet.md",
+      "result_dir": "coordination/results/PC1X-010",
       "owner": "PC1X Next",
       "claimed_at_utc": null,
       "submitted_at_utc": null,
