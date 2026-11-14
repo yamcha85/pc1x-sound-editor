@@ -1,0 +1,30 @@
+name: Validate PC1X agent coordination
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - AGENTS.md
+      - coordination/**
+      - tests/test_coordination_queue.py
+      - .github/workflows/validate-coordination.yml
+  pull_request:
+    paths:
+      - AGENTS.md
+      - coordination/**
+      - tests/test_coordination_queue.py
+      - .github/workflows/validate-coordination.yml
+
+permissions:
+  contents: read
+
+jobs:
+  validate-queue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check task queue and entry points
+        run: python -m unittest discover -s tests -p test_coordination_queue.py -v
