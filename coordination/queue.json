@@ -396,7 +396,7 @@
       "id": "PC1X-023",
       "title": "Android tablet: diagnostica passiva delle porte MIDI USB senza trasmissione",
       "priority": 2,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-017"
       ],
@@ -404,8 +404,8 @@
       "result_dir": "coordination/results/PC1X-023",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-14T23:07:29Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-14T23:14:48Z",
+      "result_commit": "24a64b4cca1297868414875e61e35833875f8e7d",
       "blocking_reason": null,
       "review_scope": "Only Android MIDI device enumeration, no send/receive session or PC1X compatibility claim"
     }

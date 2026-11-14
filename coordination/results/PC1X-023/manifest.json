@@ -1,0 +1,46 @@
+{
+  "task_id": "PC1X-023",
+  "source_commit": "24a64b4cca1297868414875e61e35833875f8e7d",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "7ebfb2e4e5136454b388799dfbdbb0368e705931a924286a2f9d8d8a60493d6d",
+      "size": 120718,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/PassiveMidiInventoryPanel.kt",
+      "sha256": "b88fa11dabed3ace54ffcd32fcfc6b3f0364d0d9a7b99af8da3739f4bc7efd58",
+      "size": 3509,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/midi/AndroidPassiveMidiInventory.kt",
+      "sha256": "3af65179de5f5f90335cc773eaf57783221465d1b92a852f9b3281b6e95d6d06",
+      "size": 2789,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/midi/PassiveMidiInventory.kt",
+      "sha256": "2df39280f49dbe22a2ad16b5825bd6f7f2aa03c3f265cc3c99422114f5c53ba4",
+      "size": 917,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/midi/PassiveMidiInventoryTest.kt",
+      "sha256": "ccdf607309222e46d68ad81cf31cdfc2e12edbf79b75b195bee934559b513afd",
+      "size": 1394,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/PassiveMidiInventoryPanelTest.kt",
+      "sha256": "8744dabc67f2704cdfe7aa83a07a8a9181b389fbb2d5d2e362c31087ae4487ce",
+      "size": 753,
+      "storage": "git"
+    }
+  ],
+  "tablet_tested": false,
+  "physical_midi_tested": false,
+  "instrumented_tests_executed": false,
+  "private_data_published": false
+}
