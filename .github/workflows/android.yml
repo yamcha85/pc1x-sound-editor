@@ -1,4 +1,4 @@
-name: Android offline prototype
+name: PC1X Next Android
 on:
   push:
     paths: ['android/**', '.github/workflows/android.yml']
@@ -36,6 +36,6 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: pc1x-offline-debug
+          name: pc1x-next-debug
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
