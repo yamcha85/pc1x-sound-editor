@@ -1,0 +1,52 @@
+{
+  "task_id": "PC1X-022",
+  "source_commit": "513dc281973160929d14537b2274a0edb8f34a3e",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "bbffbadd07004d58eac2317295af0a06a9e12049472866c1b20f49298f18e777",
+      "size": 120606,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ResearchDiffPanel.kt",
+      "sha256": "2d256cf4fe06928ed2a75ca1eb52b1ce5ba668e2b5dcf7cce2b8400b2702a577",
+      "size": 4029,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ResearchDiffModel.kt",
+      "sha256": "152adf1f18b297f75db2e87bcb31f9c00e5a7d07b363049c7b8a92a38ab57a39",
+      "size": 3523,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/AndroidResearchDiffReader.kt",
+      "sha256": "31173f751fd1002c50ed3d8e9bc30e6427012f5f320e384633222214d07af2c5",
+      "size": 1119,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ResearchDiffModelTest.kt",
+      "sha256": "e66a3944c8fc563d426006fadb1576a3cef8dddde30b0e40f99b6de422f7d0b8",
+      "size": 3279,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ResearchDiffPanelTest.kt",
+      "sha256": "9e8a4036d5adc970b0cdaaf51b5190750dbbe4cbebe8c1fdaf06abc371a43de7",
+      "size": 2007,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "sha256": "bd0290a48c430a939aa23f89f7d8986439dbc6c5ac7d231409c77a3b88b271bf",
+      "size": 937,
+      "storage": "git"
+    }
+  ],
+  "tablet_tested": false,
+  "instrumented_tests_executed": false,
+  "hardware_tested": false,
+  "private_dumps_published": false
+}

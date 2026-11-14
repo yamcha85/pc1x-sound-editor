@@ -377,7 +377,7 @@
       "id": "PC1X-022",
       "title": "UI Android tablet touch-first per confrontare due Program SysEx locali (read-only)",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-017",
         "PC1X-020",
@@ -387,8 +387,8 @@
       "result_dir": "coordination/results/PC1X-022",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-14T22:53:39Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-14T23:07:17Z",
+      "result_commit": "513dc281973160929d14537b2274a0edb8f34a3e",
       "blocking_reason": null,
       "review_scope": "Compose UI offline, SAF picker, errors, synthetic tests, no MIDI/write"
     },
