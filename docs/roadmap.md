@@ -289,3 +289,8 @@ Niente scrittura in flash finché non esisteranno una motivazione tecnica e un p
 ### Prossima milestone — PC1X-018 (14/11/2026)
 
 [Editor offline con anteprima e rollback](../coordination/tasks/PC1X-018-offline-edit-preview.md): app Android canonica, diff e reset in memoria, modifica solo di campi sperimentali ammessi con guard e test sintetici. **Nessuna esportazione, scrittura su file, invio MIDI o compatibilità hardware implicita.** I blocchi UI/emulatore, backup reale e Algorithm PC2 restano separati.
+
+
+### 14/11/2026 — guardrail editing Android
+
+La preview offline del task PC1X-018 è stata implementata e la CI è verde, ma il task resta **blocked**: nessuna allowlist generale PC1X verificata e nessuna modifica/serializzazione di Program reali. Il task [PC1X-019](../coordination/tasks/PC1X-019-verified-edit-allowlist.md) documenta una matrice di evidenze contestuali prima di autorizzare eventuali controlli editabili. L'app tablet rimane il prodotto finale; nessuna scrittura MIDI/SysEx è autorizzata.

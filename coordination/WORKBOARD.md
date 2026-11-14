@@ -59,3 +59,9 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 
 - Nessuna nuova consegna dopo `fccdf2f`; queue: PC1X-007 submitted (QA Windows incompleta), PC1X-008/009/014/015 blocked; PC1X-016/017 accepted con limiti espliciti. La CI dell'app canonica è verde su `1c5cd6e`, mentre gli ultimi workflow su `fccdf2f` validano solo coordinamento/atlante; non attribuire loro test Android.
 - **PC1X-018 pending, priorità 1:** [anteprima di editing offline Android con diff e rollback](tasks/PC1X-018-offline-edit-preview.md). Riusare le classi di draft sperimentale esistenti, senza export né MIDI. Obiettivo: avanzare sul prodotto tablet mentre QA UI e prove hardware restano bloccate.
+
+## Revisione coordinatore — 14/11/2026, 21:38 CET
+
+- **PC1X-018 blocked confermato**: [review](reviews/PC1X-018.md). CI Android verde sul commit `5d48070`, anteprima in memoria e test sintetici, ma nessun campo editabile verificato, nessun packing di draft modificati o QA touch.
+- **PC1X-019 pending, priorità 1**: [matrice di evidenza e allowlist contestuale](tasks/PC1X-019-verified-edit-allowlist.md), senza generalizzare osservazioni PC2 a PC1X. Non avviare l'editing reale in assenza di evidenze sufficienti.
+- Gli altri blocchi 007/008/009/014/015 restano invariati. La fonte di verità è `queue.json`.
