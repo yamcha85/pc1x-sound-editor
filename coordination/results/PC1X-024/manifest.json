@@ -13,7 +13,9 @@
   "tests": {
     "jvm": "MidiStartupGateTest.kt fake coldstart/hotplug/restart/denied",
     "instrumented": "MidiReceiveOnlyOptInPanelTest.kt compiled only; not executed",
-    "ci": "pending after push"
+    "ci": "success: https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43655116837 (d71881b72c), debug APK artifact available",
+    "local": "164 Python and 90 Android JVM tests passed; instrumented compiled only",
+    "remaining": "Android API mocking and concurrent stop/restart/CH345 closure runtime evidence"
   },
   "files": [
     "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/MidiStartupGate.kt",
