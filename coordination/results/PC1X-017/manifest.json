@@ -1,0 +1,20 @@
+{
+  "task": "PC1X-017",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-017/REPORT.md",
+      "sha256": "4f56c9395377b3ac6853ff63515cd9623ff7b1caec646ace0c074e407720e1d8",
+      "size_bytes": 1685,
+      "storage": "git"
+    },
+    {
+      "path": "docs/android-original-app-source-plan.md",
+      "sha256": "3d4965ce9a1d1960bcc73731f2593cd9a1ca67aeed892b93de2965a8e4d3f5c8",
+      "size_bytes": 3185,
+      "storage": "git"
+    }
+  ],
+  "app_source_commit": "4d7550f",
+  "android_ci": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43623046959",
+  "private_fixtures": "local_only"
+}
