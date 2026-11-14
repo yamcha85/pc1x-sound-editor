@@ -4363,7 +4363,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Official GM PC2 corpus has 19 raw values at relative183; without verified GUI labels for those Program layers, no universal DSP1 lookup table"
+          "result": "293 official PC2 GM layer records contain 19 codes for DSP1 rel183, 15 for rel227, and 79 raw pairs. DSP1 rel183=02 has 103 layers with eight distinct rel227 codes (01 in9,05 in0,06 in5), rel183=03 has 17 (227 raw05 in13), rel183=04 has14 (227 raw01 in6). Descriptive distribution only, not verified Clipping labels or PC1X sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -4376,7 +4376,105 @@
       ],
       "pc1x_installation_tested": false,
       "general_codec_verified": false,
-      "pc2_manager_rollback_byte_identical": false
+      "pc2_manager_rollback_byte_identical": false,
+      "official_pc2_gm_cross_field_statistics": {
+        "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43569337301",
+        "source": "Official PC2 GMRAM.zip 128 Program objects / 293 layers",
+        "layer_count": 293,
+        "distinct_dsp1_raw": 19,
+        "distinct_relative227_raw": 15,
+        "distinct_raw_pairs": 79,
+        "conditional_on_relative183": {
+          "02": {
+            "layers": 103,
+            "distinct_rel227": 8,
+            "raw01": 9,
+            "raw05": 0,
+            "raw06": 5,
+            "top": [
+              [
+                "02",
+                67
+              ],
+              [
+                "03",
+                10
+              ],
+              [
+                "01",
+                9
+              ],
+              [
+                "0A",
+                5
+              ],
+              [
+                "06",
+                5
+              ]
+            ]
+          },
+          "03": {
+            "layers": 17,
+            "distinct_rel227": 5,
+            "raw01": 0,
+            "raw05": 13,
+            "raw06": 0,
+            "top": [
+              [
+                "05",
+                13
+              ],
+              [
+                "09",
+                1
+              ],
+              [
+                "0A",
+                1
+              ],
+              [
+                "0F",
+                1
+              ],
+              [
+                "00",
+                1
+              ]
+            ]
+          },
+          "04": {
+            "layers": 14,
+            "distinct_rel227": 7,
+            "raw01": 6,
+            "raw05": 1,
+            "raw06": 0,
+            "top": [
+              [
+                "01",
+                6
+              ],
+              [
+                "0D",
+                3
+              ],
+              [
+                "09",
+                1
+              ],
+              [
+                "02",
+                1
+              ],
+              [
+                "0B",
+                1
+              ]
+            ]
+          }
+        },
+        "caution": "Distribution frequencies do not identify Clipping label; sample 05=Medium/06=None requires isolated lowpass Solar Lead Natural ON experiment. Raw 01 not decoded."
+      }
     },
     {
       "id": "dsp1_clipping_related_byte_candidate",
@@ -4443,7 +4541,7 @@
       "evidence_levels": [
         {
           "tier": "STAT_PC2",
-          "result": "Independent official GM PC2 Program corpus conditional distribution of relative183 vs227 pending; cannot assign Clipping labels from histogram"
+          "result": "293 official PC2 GM layer records contain 19 codes for DSP1 rel183, 15 for rel227, and 79 raw pairs. DSP1 rel183=02 has 103 layers with eight distinct rel227 codes (01 in9,05 in0,06 in5), rel183=03 has 17 (227 raw05 in13), rel183=04 has14 (227 raw01 in6). Descriptive distribution only, not verified Clipping labels or PC1X sound behavior."
         },
         {
           "tier": "EDITOR_PC2",
@@ -4455,7 +4553,105 @@
         }
       ],
       "pc1x_installation_tested": false,
-      "general_codec_verified": false
+      "general_codec_verified": false,
+      "official_pc2_gm_cross_field_statistics": {
+        "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43569337301",
+        "source": "Official PC2 GMRAM.zip 128 Program objects / 293 layers",
+        "layer_count": 293,
+        "distinct_dsp1_raw": 19,
+        "distinct_relative227_raw": 15,
+        "distinct_raw_pairs": 79,
+        "conditional_on_relative183": {
+          "02": {
+            "layers": 103,
+            "distinct_rel227": 8,
+            "raw01": 9,
+            "raw05": 0,
+            "raw06": 5,
+            "top": [
+              [
+                "02",
+                67
+              ],
+              [
+                "03",
+                10
+              ],
+              [
+                "01",
+                9
+              ],
+              [
+                "0A",
+                5
+              ],
+              [
+                "06",
+                5
+              ]
+            ]
+          },
+          "03": {
+            "layers": 17,
+            "distinct_rel227": 5,
+            "raw01": 0,
+            "raw05": 13,
+            "raw06": 0,
+            "top": [
+              [
+                "05",
+                13
+              ],
+              [
+                "09",
+                1
+              ],
+              [
+                "0A",
+                1
+              ],
+              [
+                "0F",
+                1
+              ],
+              [
+                "00",
+                1
+              ]
+            ]
+          },
+          "04": {
+            "layers": 14,
+            "distinct_rel227": 7,
+            "raw01": 6,
+            "raw05": 1,
+            "raw06": 0,
+            "top": [
+              [
+                "01",
+                6
+              ],
+              [
+                "0D",
+                3
+              ],
+              [
+                "09",
+                1
+              ],
+              [
+                "02",
+                1
+              ],
+              [
+                "0B",
+                1
+              ]
+            ]
+          }
+        },
+        "caution": "Distribution frequencies do not identify Clipping label; sample 05=Medium/06=None requires isolated lowpass Solar Lead Natural ON experiment. Raw 01 not decoded."
+      }
     }
   ],
   "mandatory_interpretation_rules": [
@@ -4518,7 +4714,10 @@
     "DSP function selection can change a second byte: A1→F changes DSP1 rel183 02→04 AND Clipping-related rel227 05→01. Do not demand one byte per DSP algorithm selection.",
     "Natural ON is the new A1 baseline state; do not merge earlier Natural OFF editor field baselines without independent comparison.",
     "A1→E is byte-identical reversible Clipping edit, while older A1→C DSP rollback remained nonidentical. Keep both truths simultaneously.",
-    "Fourth-layer rel227 is beyond the first 206 bytes previously compared between PC2 and PC1X; structural candidate only."
+    "Fourth-layer rel227 is beyond the first 206 bytes previously compared between PC2 and PC1X; structural candidate only.",
+    "Independent official PC2 GM 293 layers: 79 distinct raw rel183/rel227 pairs, incompatible with a one-code-per-editor-Clipping-value assumption without observing DSP contexts.",
+    "GM DSP1 rel183=02 shows no raw227=05 across 103 layers, despite Solar Lead controlled Clipping Medium=05 in this specific baseline. Do not extrapolate exact display labels to GM.",
+    "GM DSP1 rel183=04 has raw227=01 in six layers, compatible with F example but does not determine Clipping display or DSP engine behavior."
   ],
   "evidence_scales": {
     "statistical_correlation": {
@@ -5312,5 +5511,103 @@
     "raw_05_universal_medium": false,
     "old_v010_unknown_label_superseded": true,
     "fourth_layer_projection_only_past_first_206_comparison": true
+  },
+  "dsp1_clipping_pair_official_pc2_statistics": {
+    "workflow": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43569337301",
+    "source": "Official PC2 GMRAM.zip 128 Program objects / 293 layers",
+    "layer_count": 293,
+    "distinct_dsp1_raw": 19,
+    "distinct_relative227_raw": 15,
+    "distinct_raw_pairs": 79,
+    "conditional_on_relative183": {
+      "02": {
+        "layers": 103,
+        "distinct_rel227": 8,
+        "raw01": 9,
+        "raw05": 0,
+        "raw06": 5,
+        "top": [
+          [
+            "02",
+            67
+          ],
+          [
+            "03",
+            10
+          ],
+          [
+            "01",
+            9
+          ],
+          [
+            "0A",
+            5
+          ],
+          [
+            "06",
+            5
+          ]
+        ]
+      },
+      "03": {
+        "layers": 17,
+        "distinct_rel227": 5,
+        "raw01": 0,
+        "raw05": 13,
+        "raw06": 0,
+        "top": [
+          [
+            "05",
+            13
+          ],
+          [
+            "09",
+            1
+          ],
+          [
+            "0A",
+            1
+          ],
+          [
+            "0F",
+            1
+          ],
+          [
+            "00",
+            1
+          ]
+        ]
+      },
+      "04": {
+        "layers": 14,
+        "distinct_rel227": 7,
+        "raw01": 6,
+        "raw05": 1,
+        "raw06": 0,
+        "top": [
+          [
+            "01",
+            6
+          ],
+          [
+            "0D",
+            3
+          ],
+          [
+            "09",
+            1
+          ],
+          [
+            "02",
+            1
+          ],
+          [
+            "0B",
+            1
+          ]
+        ]
+      }
+    },
+    "caution": "Distribution frequencies do not identify Clipping label; sample 05=Medium/06=None requires isolated lowpass Solar Lead Natural ON experiment. Raw 01 not decoded."
   }
 }
