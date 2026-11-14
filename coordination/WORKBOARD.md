@@ -73,3 +73,10 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-023 pending, priorità 2:** inventario **passivo** delle porte MIDI USB visibili su Android, senza trasmissioni, come prerequisito separato per il futuro collegamento fisico. Non equivale a una prova PC1X.
 - **PC1X-007 submitted** senza QA visiva desktop; **PC1X-008/009/014/015/018 blocked** per i motivi registrati in `queue.json`. Nessuna esecuzione automatica di PC1X Next: le attività pending attendono avvio esplicito.
 - Il prodotto non è completato: mancano UI diff verificata su tablet, mappatura di editing affidabile, prove di connessione MIDI e compatibilità OS/hardware reali.
+
+## Revisione coordinatore — 15/11/2026, 00:34 CET
+
+- **PC1X-022 accepted limitatamente a sorgenti UI/SAF e CI** ([review](reviews/PC1X-022.md)); nessun test Compose eseguito, nessun tablet reale o screenshot. APK debug prodotto dalla CI del commit `513dc281`.
+- **PC1X-023 accepted limitatamente al provider/pannello MIDI passivo** ([review](reviews/PC1X-023.md)); CI verde sul commit `24a64b4`. **Attenzione:** `MainActivity` continua ad avviare un transport che può aprire porte autonomamente; l'app non è ancora globalmente passiva.
+- **PC1X-024 pending, priorità 1**: [startup MIDI sicuro e opt-in esplicito](tasks/PC1X-024-safe-midi-startup.md), senza trasmissioni. L'altro agente non è stato avviato.
+- PC1X-007 submitted, PC1X-008/009/014/015/018 blocked. La queue JSON resta la fonte di verità. Nessuna verifica su PC1X reale o OS2.02.

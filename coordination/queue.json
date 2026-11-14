@@ -377,7 +377,7 @@
       "id": "PC1X-022",
       "title": "UI Android tablet touch-first per confrontare due Program SysEx locali (read-only)",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-017",
         "PC1X-020",
@@ -390,13 +390,14 @@
       "submitted_at_utc": "2026-11-14T23:07:17Z",
       "result_commit": "513dc281973160929d14537b2274a0edb8f34a3e",
       "blocking_reason": null,
-      "review_scope": "Compose UI offline, SAF picker, errors, synthetic tests, no MIDI/write"
+      "review_scope": "Accepted source/UI/CI only; no executed instrumented UI, tablet UX or PC1X hardware verification",
+      "review_file": "coordination/reviews/PC1X-022.md"
     },
     {
       "id": "PC1X-023",
       "title": "Android tablet: diagnostica passiva delle porte MIDI USB senza trasmissione",
       "priority": 2,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-017"
       ],
@@ -407,7 +408,25 @@
       "submitted_at_utc": "2026-11-14T23:14:48Z",
       "result_commit": "24a64b4cca1297868414875e61e35833875f8e7d",
       "blocking_reason": null,
-      "review_scope": "Only Android MIDI device enumeration, no send/receive session or PC1X compatibility claim"
+      "review_scope": "Accepted passive inventory provider/panel and CI only; app-wide MIDI transport still auto-opens independently; no real USB-MIDI/PC1X test",
+      "review_file": "coordination/reviews/PC1X-023.md"
+    },
+    {
+      "id": "PC1X-024",
+      "title": "Android safe startup: explicit opt-in for MIDI connection and receive-only validation harness",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-023",
+        "PC1X-017"
+      ],
+      "task_file": "coordination/tasks/PC1X-024-safe-midi-startup.md",
+      "result_dir": "coordination/results/PC1X-024",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
     }
   ]
 }
