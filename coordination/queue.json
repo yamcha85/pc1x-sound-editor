@@ -97,8 +97,8 @@
       "task_file": "coordination/tasks/PC1X-006-dsp2-sideeffects.md",
       "result_dir": "coordination/results/PC1X-006",
       "owner": "PC1X Next",
-      "status": "pending",
-      "claimed_at_utc": null,
+      "status": "in_progress",
+      "claimed_at_utc": "2026-11-14T10:16:49Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
