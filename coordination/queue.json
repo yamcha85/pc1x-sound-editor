@@ -233,14 +233,14 @@
       "id": "PC1X-014",
       "title": "Android tablet QA UI con emulatore e screenshot reali",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-012"
       ],
       "task_file": "coordination/tasks/PC1X-014-android-ui-qa.md",
       "result_dir": "coordination/results/PC1X-014",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-14T15:45:47Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
