@@ -1,6 +1,18 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 13 novembre 2026 — atlante v0.10.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 14 novembre 2026 — atlante v0.11.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## DSP1/Clipping: tre funzioni campionate e campo relativo 227 (v0.11)
+
+**EDITOR_PC2 (Solar Lead, Natural ON, riferimento A1):** la modifica isolata **Clipping Medium→None** sotto DSP1 **2POLE LOWPASS=`02`** cambia soltanto il relativo **227 `05→06`**, PC2 body **421**, file normalizzato **50795**, PC1X primo layer **517 candidato**. Ritornando a Medium si ottiene E con **`06→05`** ed **E è byte-identico ad A1**. La nuova scelta **NOTCH FILTER=`04`** (relativo DSP1 **183**, PC1X candidato **473**) è persistita dopo riapertura F ma ha cambiato **due byte** da A1: DSP1 **183 `02→04`** e Clipping-related **227 `05→01`**. Con BANDPASS `03` precedentemente avevamo osservato un cambio di un solo byte. Tre codici DSP1 in PC2 Manager: **02=2POLE LOWPASS, 03=BANDPASS FILT, 04=NOTCH FILTER**.
+
+**Il `227=`01` non ha ancora un'etichetta Clipping verificata:** il vecchio C aveva Lowpass e mostrava Medium pur con raw01; nel nuovo F con Notch non è stato riferito quale Clipping apparisse. Le etichette **05/06** valgono solo per i **due campioni isolati** in uno specifico contesto lowpass. Il byte 227 è quindi **correlato al Clipping**, non una sua codifica universale. Natural ON è lo stato della nuova baseline; non fondere con i test precedenti Natural OFF senza verificarne la corrispondenza.
+
+**STAT_PC2 indipendente:** su **293 layer GM**, ci sono **19 codici DSP1, 15 codici del 227 e 79 coppie distinte**. Dei **103 layer con DSP1=`02`**, **9** hanno il byte 227 `01`, **0** hanno `05` e **5** hanno `06`. Dei **17** layer con DSP1=`03`, **13** hanno `227=05`; dei **14** con DSP1=`04`, **6** hanno `227=01`. Nessuna frequenza dimostra etichetta, comportamento DSP o compatibilità PC1X.
+
+**DEVICE_PC1X:** nessun test fisico su DSP1/Clipping, firmware OS 2.02 non confrontato. Ora l'atlante v0.11 conta **54 campi candidati**. Relative 227 nel quarto layer supera i 206 byte precedentemente confrontati direttamente.
+
+[Rapporto completo](pc2-manager-dsp1-clipping-notch-2026-11-14.md) · [Atlante JSON v0.11](../schemas/pc1x-layer-field-atlas-v0.11.json) · [Inspector attuale](../tools/inspect_dsp1_clipping_v011.py) · [Profilazione di correlazione](../tools/profile_pc2_dsp1_clipping_pairs.py).
 
 ## DSP1 Function: un byte confermato nell'editor PC2 (v0.10)
 
