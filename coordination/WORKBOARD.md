@@ -1,14 +1,17 @@
-# PC1X — bacheca condivisa, aggiornata 14 novembre 2026
+# PC1X — bacheca di lavoro, 14 novembre 2026
 
-Gli stati ufficiali sono in [queue.json](queue.json). **Submitted** significa consegnato dall'esecutore; **accepted** significa che il coordinatore ha accettato il rapporto con limiti specifici, non che la funzione PC1X sia già validata.
+Gli stati operativi ufficiali stanno in [queue.json](queue.json). **Accepted** indica revisione del deliverable, non prova hardware PC1X.
 
-| Task | Esito / obiettivo | Stato |
+| Task | Sintesi | Stato |
 |---|---|---|
-| [PC1X-001](results/PC1X-001/REPORT.md) | Bit `0x04` ancora sconosciuto; esito parziale documentato | accepted (partial) |
-| [PC1X-002](results/PC1X-002/REPORT.md) | DSP2 SHAPER/DIST, rel199 hex13/14 in Algorithm2 | accepted |
-| [PC1X-003](results/PC1X-003/REPORT.md) | DSP1 PARA MID hex33; rollback non identico | accepted |
-| [PC1X-004](tasks/PC1X-004-readonly-viewer.md) | Applicazione PC1X viewer read-only | pending · priorità 1 |
-| [PC1X-005](tasks/PC1X-005-amp-pad.md) | Pad Amp 0/6dB con reset | pending · priorità 2 |
-| [PC1X-006](tasks/PC1X-006-dsp2-sideeffects.md) | DSP2, Clipping e side effect | pending · priorità 3 |
+| [PC1X-001](results/PC1X-001/REPORT.md) | Bit rel227 `0x04` ancora sconosciuto | accepted (parziale) |
+| [PC1X-002](results/PC1X-002/REPORT.md) | DSP2 SHAPER/DIST | accepted |
+| [PC1X-003](results/PC1X-003/REPORT.md) | DSP1 PARA MID | accepted |
+| [PC1X-004](results/PC1X-004/REPORT.md) | Primo viewer desktop read-only, test sintetici | accepted, QA visiva da fare |
+| [PC1X-005](results/PC1X-005/REPORT.md) | Pad Amp 0/6/12 dB nel PC2 Manager | accepted |
+| [PC1X-006](results/PC1X-006/REPORT.md) | DSP2 SW+SHP e reset Clipping | accepted |
+| [PC1X-007](tasks/PC1X-007-viewer-v2.md) | Viewer v2 e test visivo Windows | **pending · priorità 1** |
+| [PC1X-008](tasks/PC1X-008-real-backup-readonly-audit.md) | Audit su backup reale, senza scrittura | pending · priorità 2 |
+| [PC1X-009](tasks/PC1X-009-algorithm-structure.md) | Record e cambi Algorithm 1/2/3 | pending · priorità 3 |
 
-**Per l'esecutore:** aprire `AGENTS.md`, fare fetch/pull, leggere `coordination/queue.json`, svolgere i task pending nell'ordine indicato e depositare `results/<ID>/REPORT.md` e `manifest.json`. Niente invio SysEx o flash sulla PC1X. La chat dell'utente non serve per trasferire i file.
+L'esecutore deve leggere `AGENTS.md` e lavorare sui task `pending` in ordine di priorità, scrivendo risultati e manifest su GitHub. Il proprietario non deve trasferire allegati tra agenti.

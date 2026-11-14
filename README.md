@@ -23,6 +23,14 @@ Su `BANDPASS (03)` e `NOTCH (04)` il controllo **Clipping non compare nella pagi
 
 [Rapporto e fonte](docs/pc2-manager-dsp1-clipping-dependency-2026-11-14.md) · [Manifest originale](evidence/pc2-manager-dsp1-clipping-dependency-2026-11-14.json) · [Atlante v0.12](schemas/pc1x-layer-field-atlas-v0.12.json).
 
+## Nuovo: viewer desktop e Pad, DSP2 SW+SHP (14/11/2026, v0.14)
+
+Revisionati i task PC1X-004/005/006 del collaboratore: il [viewer read-only](docs/pc1x-viewer-readonly.md) Python/Tkinter apre frame Program coerenti con formato osservato e corpi sintetici, elenca layer, offset e raw. **La suite completa da 148 test è passata in GitHub Actions** dopo aver installato la dipendenza Capstone nel runner; resta da effettuare la verifica visiva reale della finestra Windows. Non è un editor che scrive nuovi suoni.
+
+Nuova evidenza **EDITOR_PC2** su Solar Lead: **Amplification Pad** al relativo **226** corrisponde nei tre campioni `00=0dB`, `01=6dB`, `02=12dB`, con rollback A1 byte-identico riferito. In **DSP2 Algorithm2** è stato osservato `1B=SW+SHP` oltre ai precedenti `13=SHAPER` e `14=DIST`, con variazione collaterale al relativo 227. **Il bit 0x04 di relativo 227 è ancora ignoto**. L'[atlante v0.14](schemas/pc1x-layer-field-atlas-v0.14.json) conta **56 campi candidati**. I binari PC2 originali restano `local_only`: nessuna verifica indipendente dei file grezzi e nessun nuovo test DSP sul dispositivo PC1X.
+
+[Review](docs/agent-review-004-006-2026-11-14.md) · [Coda aggiornata](coordination/queue.json) · [Viewer CI](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43586185719).
+
 ## Handoff GitHub revisionato: DSP2 e quarta funzione DSP1 (14/11/2026, v0.13)
 
 L'agente PC1X Next ha completato i primi tre task attraverso [la coda condivisa](coordination/queue.json), pubblicando manifest, report e screenshot senza passaggi manuali. Il coordinatore ha revisionato le **consegne** (non provato in modo indipendente i binari PC2 locali). Risultati **EDITOR_PC2**: bit `0x04` del relativo 227 ancora **sconosciuto**; su Solar Lead **Algorithm 2**, DSP2 `SHAPER=13` e `DIST=14` (hex) al **relativo 199**, con differenza isolata; nuova funzione DSP1 **PARA MID=33** (hex) al **relativo 183**, persistente ma con alterazioni automatiche di relativo 227. Nessuna prova DSP/audio sulla PC1X reale.

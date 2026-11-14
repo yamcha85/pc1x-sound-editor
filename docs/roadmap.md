@@ -27,6 +27,19 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## PC1X-004/005/006 revisionati — v0.14 (14/11/2026)
+
+- [x] PC1X-004: primo viewer Python/Tkinter **sola lettura**; test sintetici e parser SysEx con output JSON; **148 test superati in CI GitHub**, smoke GUI in finestra nascosta (non test visivo)
+- [x] PC1X-005: Pad Amp in PC2 GUI, relativo **226** `00/01/02 = 0/6/12 dB` nel campione Solar Lead Natural ON, rollback esatto dichiarato
+- [x] PC1X-006: DSP2 `SW+SHP=1B` in Algorithm2, relativo 199; GUI SHAPER/DIST cambi Clipping in uscita e ritorno, rel227 resta multiruolo ignoto
+- [x] Atlante **v0.14 / 56 campi candidati**; convalidati metadati/offset e screenshot presenti, NON ricomputati SHA sui `.pc2` privati
+- [ ] **PC1X-007:** interfaccia viewer v2 verificata su Windows visivamente, integrate etichette condizionali Pad e SW+SHP, avvio semplice
+- [ ] PC1X-008: audit read-only di backup originale OS1.01 già disponibile, senza trasferimento dei dati grezzi né hardware
+- [ ] PC1X-009: Algorithm1/2/3, prova GUI e differenze contestuali, nessun codec universale
+- [ ] Nessuna scrittura su PC1X o firmware; OS2.02 e comportamento audio non provati
+
+[Revisione](agent-review-004-006-2026-11-14.md) · [Coda](../coordination/queue.json).
+
 ## Handoff GitHub e nuova fase v0.13 — 14/11/2026
 
 - [x] PC1X-001: consegna parziale revisionata; `0x04` del relativo 227 **non identificato**, reset automatico LOWPASS/BANDPASS/LOWPASS non byte-identico

@@ -65,11 +65,13 @@
       "task_file": "coordination/tasks/PC1X-004-readonly-viewer.md",
       "result_dir": "coordination/results/PC1X-004",
       "owner": "PC1X Next",
-      "status": "submitted",
+      "status": "accepted",
       "claimed_at_utc": "2026-11-14T10:08:06Z",
       "submitted_at_utc": "2026-11-14T10:12:27Z",
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-004.md",
+      "review_scope": "Prototype read-only viewer and automated tests accepted; live GUI visual QA and real device compatibility still unverified"
     },
     {
       "id": "PC1X-005",
@@ -81,11 +83,13 @@
       "task_file": "coordination/tasks/PC1X-005-amp-pad.md",
       "result_dir": "coordination/results/PC1X-005",
       "owner": "PC1X Next",
-      "status": "submitted",
+      "status": "accepted",
       "claimed_at_utc": "2026-11-14T10:12:43Z",
       "submitted_at_utc": "2026-11-14T10:16:36Z",
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-005.md",
+      "review_scope": "PC2 GUI Pad samples accepted, not hardware verified; raw .pc2 hashes not independently recomputed"
     },
     {
       "id": "PC1X-006",
@@ -97,9 +101,61 @@
       "task_file": "coordination/tasks/PC1X-006-dsp2-sideeffects.md",
       "result_dir": "coordination/results/PC1X-006",
       "owner": "PC1X Next",
-      "status": "submitted",
+      "status": "accepted",
       "claimed_at_utc": "2026-11-14T10:16:49Z",
       "submitted_at_utc": "2026-11-14T10:22:00Z",
+      "result_commit": null,
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-006.md",
+      "review_scope": "PC2 GUI DSP2 third sample and clipping-reset behavior accepted; no real PC1X audio/device validation"
+    },
+    {
+      "id": "PC1X-007",
+      "title": "Viewer v2: interfaccia Windows verificata, nuovi campi Pad/DSP2, avvio semplice",
+      "priority": 1,
+      "depends_on": [
+        "PC1X-004",
+        "PC1X-005",
+        "PC1X-006"
+      ],
+      "task_file": "coordination/tasks/PC1X-007-viewer-v2.md",
+      "result_dir": "coordination/results/PC1X-007",
+      "status": "pending",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-008",
+      "title": "Audit read-only di un backup PC1X OS1.01 reale e robustezza parser",
+      "priority": 2,
+      "depends_on": [
+        "PC1X-004"
+      ],
+      "task_file": "coordination/tasks/PC1X-008-real-backup-readonly-audit.md",
+      "result_dir": "coordination/results/PC1X-008",
+      "status": "pending",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-009",
+      "title": "Algorithm1/2/3: verificare struttura e dipendenze DSP via PC2 Manager",
+      "priority": 3,
+      "depends_on": [
+        "PC1X-006"
+      ],
+      "task_file": "coordination/tasks/PC1X-009-algorithm-structure.md",
+      "result_dir": "coordination/results/PC1X-009",
+      "status": "pending",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
     }
