@@ -249,7 +249,7 @@
       "id": "PC1X-015",
       "title": "Integrare codec read-only Kotlin nella UI tablet",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-011",
         "PC1X-013"
@@ -257,7 +257,7 @@
       "task_file": "coordination/tasks/PC1X-015-codec-ui.md",
       "result_dir": "coordination/results/PC1X-015",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-14T15:49:23Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
