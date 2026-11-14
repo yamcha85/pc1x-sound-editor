@@ -23,6 +23,12 @@ Su `BANDPASS (03)` e `NOTCH (04)` il controllo **Clipping non compare nella pagi
 
 [Rapporto e fonte](docs/pc2-manager-dsp1-clipping-dependency-2026-11-14.md) · [Manifest originale](evidence/pc2-manager-dsp1-clipping-dependency-2026-11-14.json) · [Atlante v0.12](schemas/pc1x-layer-field-atlas-v0.12.json).
 
+## Handoff GitHub revisionato: DSP2 e quarta funzione DSP1 (14/11/2026, v0.13)
+
+L'agente PC1X Next ha completato i primi tre task attraverso [la coda condivisa](coordination/queue.json), pubblicando manifest, report e screenshot senza passaggi manuali. Il coordinatore ha revisionato le **consegne** (non provato in modo indipendente i binari PC2 locali). Risultati **EDITOR_PC2**: bit `0x04` del relativo 227 ancora **sconosciuto**; su Solar Lead **Algorithm 2**, DSP2 `SHAPER=13` e `DIST=14` (hex) al **relativo 199**, con differenza isolata; nuova funzione DSP1 **PARA MID=33** (hex) al **relativo 183**, persistente ma con alterazioni automatiche di relativo 227. Nessuna prova DSP/audio sulla PC1X reale.
+
+L'[atlante v0.13](schemas/pc1x-layer-field-atlas-v0.13.json) ora conta **55 campi candidati**; non è pronto per l'installazione di nuovi Program. [Revisione tecnica](docs/agent-review-2026-11-14.md). Prossima fase: viewer locale read-only con codici grezzi e incertezza esplicita, poi prove editor specifiche su Pad e DSP2.
+
 ## DSP1 Clipping e NOTCH FILTER: nuovo risultato 14/11/2026 (v0.11)
 
 Il test di PC1X Next su **Solar Lead layer1, Natural ON** in PC2 Manager ha isolato la variazione **Clipping Medium→None**: un solo byte **relativo 227 `05→06`**, sotto funzione DSP1 **2POLE LOWPASS `02`**. Il ritorno None→Medium produce **E identico ad A1 sull'intero file normalizzato**. Una terza funzione **NOTCH FILTER** è stata salvata e riaperta: **relativo DSP1 183 `02→04`**, ma con essa cambia anche **relativo 227 `05→01`**. Si hanno così tre codici DSP1 osservati nell'editor: `02` LOWPASS, `03` BANDPASS, `04` NOTCH. **Il raw `01` al byte 227 resta senza etichetta univoca**, poiché già il precedente C mostrava Medium con tale codice.

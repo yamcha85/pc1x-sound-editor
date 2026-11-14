@@ -27,6 +27,19 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## Handoff GitHub e nuova fase v0.13 — 14/11/2026
+
+- [x] PC1X-001: consegna parziale revisionata; `0x04` del relativo 227 **non identificato**, reset automatico LOWPASS/BANDPASS/LOWPASS non byte-identico
+- [x] PC1X-002: isolato in GUI PC2 DSP2 **SHAPER `13` / DIST `14`** al relativo 199 in Solar Lead Algorithm 2; manuale ripristino del Clipping necessario per rollback esatto
+- [x] PC1X-003: quarta funzione DSP1 **PARA MID `33`** al relativo 183, con modifica collaterale al relativo 227; persistenza sì, rollback completo no
+- [x] Atlante **v0.13: 55 campi candidati**; report e manifest revisionati, screenshot presenti, originali `.pc2` non verificati indipendentemente
+- [ ] **PC1X-004 (priorità 1):** primo viewer desktop read-only per Program PC1X OS1.01, senza scrittura MIDI o SysEx e senza modifiche firmware
+- [ ] PC1X-005: test isolato e reversibile Pad Amp 0→6 dB
+- [ ] PC1X-006: capire i side effect di DSP2/Clipping e l'eventuale terza funzione
+- [ ] Conservare separati EDITOR_PC2, STAT_PC2 e DEVICE_PC1X e non inferire la compatibilità OS2.02
+
+[Review](agent-review-2026-11-14.md) · [Coda operativa](../coordination/queue.json).
+
 ## DSP1/Clipping: milestone v0.12 (14/11/2026)
 
 - [x] Ricevuti README (10) e manifest JSON dal collaboratore; controllate struttura, stati e aritmetica degli offset (**non** ricalcolati gli SHA dai file PC2 assenti)

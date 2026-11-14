@@ -1,15 +1,14 @@
-# PC1X — bacheca di lavoro
+# PC1X — bacheca condivisa, aggiornata 14 novembre 2026
 
-**Ultimo piano pubblicato: 14 novembre 2026.** Questa è la vista per gli esseri umani; gli stati aggiornati stanno in [queue.json](queue.json).
+Gli stati ufficiali sono in [queue.json](queue.json). **Submitted** significa consegnato dall'esecutore; **accepted** significa che il coordinatore ha accettato il rapporto con limiti specifici, non che la funzione PC1X sia già validata.
 
-| Priorità | Task | Obiettivo | Stato iniziale |
-| --- | --- | --- | --- |
-| 1 | [PC1X-001](tasks/PC1X-001-bit-04-clipping.md) | Capire se un controllo visibile modifica il bit `0x04` del relativo 227 | pending |
-| 2 | [PC1X-002](tasks/PC1X-002-dsp2-selector.md) | Calibrare selettore e parametri DSP2 (senza assumere che rel199 sia sempre l'ID) | pending |
-| 3 | [PC1X-003](tasks/PC1X-003-dsp1-fourth-function.md) | Verificare una quarta funzione DSP1 dopo salvataggio stabile | pending |
+| Task | Esito / obiettivo | Stato |
+|---|---|---|
+| [PC1X-001](results/PC1X-001/REPORT.md) | Bit `0x04` ancora sconosciuto; esito parziale documentato | accepted (partial) |
+| [PC1X-002](results/PC1X-002/REPORT.md) | DSP2 SHAPER/DIST, rel199 hex13/14 in Algorithm2 | accepted |
+| [PC1X-003](results/PC1X-003/REPORT.md) | DSP1 PARA MID hex33; rollback non identico | accepted |
+| [PC1X-004](tasks/PC1X-004-readonly-viewer.md) | Applicazione PC1X viewer read-only | pending · priorità 1 |
+| [PC1X-005](tasks/PC1X-005-amp-pad.md) | Pad Amp 0/6dB con reset | pending · priorità 2 |
+| [PC1X-006](tasks/PC1X-006-dsp2-sideeffects.md) | DSP2, Clipping e side effect | pending · priorità 3 |
 
-**Come inviare una consegna:** il collaboratore crea `results/<ID>/REPORT.md`, `results/<ID>/manifest.json`, deposita le prove consentite e aggiorna lo stato in `queue.json`.
-
-**Come chiedere una nuova attività:** il coordinatore modifica la coda e pubblica un task file. L'utente può dire semplicemente all'agente: **«Apri il repository PC1X, leggi AGENTS.md e lavora sulla coda.»**
-
-Si prosegue soltanto durante sessioni avviate dall'utente; GitHub non fa lavorare automaticamente i due agenti.
+**Per l'esecutore:** aprire `AGENTS.md`, fare fetch/pull, leggere `coordination/queue.json`, svolgere i task pending nell'ordine indicato e depositare `results/<ID>/REPORT.md` e `manifest.json`. Niente invio SysEx o flash sulla PC1X. La chat dell'utente non serve per trasferire i file.

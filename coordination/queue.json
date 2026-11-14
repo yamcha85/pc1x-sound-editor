@@ -10,7 +10,7 @@
       "id": "PC1X-001",
       "title": "Isolare significato del bit 0x04 nel byte Clipping relativo 227",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [],
       "task_file": "coordination/tasks/PC1X-001-bit-04-clipping.md",
       "result_dir": "coordination/results/PC1X-001",
@@ -18,13 +18,15 @@
       "claimed_at_utc": "2026-11-14T08:51:10Z",
       "submitted_at_utc": "2026-11-14T08:59:22Z",
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-001.md",
+      "review_scope": "Acceptance of documented research deliverable, not PC1X DSP hardware verification; bit 0x04 remains unidentified (partial result)"
     },
     {
       "id": "PC1X-002",
       "title": "Calibrare il selettore DSP2 nell'editor PC2",
       "priority": 2,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [],
       "task_file": "coordination/tasks/PC1X-002-dsp2-selector.md",
       "result_dir": "coordination/results/PC1X-002",
@@ -32,19 +34,72 @@
       "claimed_at_utc": "2026-11-14T08:59:36Z",
       "submitted_at_utc": "2026-11-14T09:06:03Z",
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-002.md",
+      "review_scope": "Acceptance of documented research deliverable, not PC1X DSP hardware verification"
     },
     {
       "id": "PC1X-003",
       "title": "Campionare una quarta funzione DSP1 su riferimento normalizzato",
       "priority": 3,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [],
       "task_file": "coordination/tasks/PC1X-003-dsp1-fourth-function.md",
       "result_dir": "coordination/results/PC1X-003",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-14T09:06:16Z",
       "submitted_at_utc": "2026-11-14T09:09:56Z",
+      "result_commit": null,
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-003.md",
+      "review_scope": "Acceptance of documented research deliverable, not PC1X DSP hardware verification"
+    },
+    {
+      "id": "PC1X-004",
+      "title": "Creare visualizzatore desktop PC1X read-only",
+      "priority": 1,
+      "depends_on": [
+        "PC1X-002",
+        "PC1X-003"
+      ],
+      "task_file": "coordination/tasks/PC1X-004-readonly-viewer.md",
+      "result_dir": "coordination/results/PC1X-004",
+      "owner": "PC1X Next",
+      "status": "pending",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-005",
+      "title": "Confermare Pad Amplification 0→6dB con rollback",
+      "priority": 2,
+      "depends_on": [
+        "PC1X-001"
+      ],
+      "task_file": "coordination/tasks/PC1X-005-amp-pad.md",
+      "result_dir": "coordination/results/PC1X-005",
+      "owner": "PC1X Next",
+      "status": "pending",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-006",
+      "title": "Approfondire DSP2 e il ripristino automatico di Clipping",
+      "priority": 3,
+      "depends_on": [
+        "PC1X-002"
+      ],
+      "task_file": "coordination/tasks/PC1X-006-dsp2-sideeffects.md",
+      "result_dir": "coordination/results/PC1X-006",
+      "owner": "PC1X Next",
+      "status": "pending",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
     }

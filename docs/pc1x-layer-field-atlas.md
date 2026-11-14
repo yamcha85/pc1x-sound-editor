@@ -1,6 +1,12 @@
 # Atlante dei campi Program — keymap e candidato filtro
 
-**Stato: 14 novembre 2026 — atlante v0.11.** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+**Stato: 14 novembre 2026 — atlante v0.13 (55 campi candidati).** Incrocia dati PC2 ufficiali verificati offline e risultati riferiti da PC1X Next. Il collaboratore **ha eseguito con successo il nostro validatore sui tre dump reali PC1X OS 1.01**, controllando hash, checksum e differenze ai byte 453 e 474. I file .syx restano locali: **questo repository non li ha verificati direttamente**. La versione OS 2.02 rimane separata. **Nessun Program è dichiarato pronto all'installazione.**
+
+## Nuovo: selettore DSP2 e quarta funzione DSP1 (v0.13, 14/11/2026)
+
+In **PC2 Manager 1.1, Solar Lead, Natural ON**, la scelta DSP2 in **Algorithm 2** è stata correlata al byte relativo **199**: **SHAPER `13` → DIST `14`** con un solo byte differente, riapertura persistente e reset completo solo dopo ripristino manuale Clipping. Offset primo layer PC1X OS1.01 **489 candidato**, non confermato su PC1X fisica. In Algorithm 1 è stata osservata una quarta funzione DSP1 **PARA MID `33`** al relativo **183**, con variazione contestuale di rel227 `05→00`. Il bit `0x04` di rel227 resta sconosciuto. 
+
+**55 campi candidati nell'atlante v0.13**, nessuna verifica audio/del nuovo DSP sulla PC1X e nessuna conversione universale. Il materiale binario PC2 è locale al collaboratore e non ispezionabile direttamente qui: i confronti sono attestati dai manifest. Vedi [review](agent-review-2026-11-14.md) e [atlante JSON](../schemas/pc1x-layer-field-atlas-v0.13.json).
 
 ## DSP1/Clipping: tre funzioni campionate e campo relativo 227 (v0.11)
 
