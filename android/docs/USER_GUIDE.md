@@ -92,6 +92,8 @@ gli eventi rimanenti, centra il Pitch Bend e invia All Notes Off.
 
 Con **OPEN LOCAL PROGRAM** puoi scegliere un file tramite il selettore Android e vedere i layer riconosciuti; **CLEAR** chiude il risultato. Il selettore richiede documenti locali, ma un provider esterno potrebbe non rispettare questa richiesta. La lettura è sperimentale e non modifica il file. Vengono accettati soltanto i frame Program della forma osservata, entro 1500 byte; un file rifiutato mostra un errore. Il fatto che il checksum corrisponda non prova che il Program sia compatibile con la PC1X o con OS 2.02. Questa funzione non acquisisce dati MIDI e non invia nulla alla tastiera.
 
+La sezione **OFFLINE EXPERIMENT · PREVIEW ONLY** confronta originale e copia in memoria. Al momento i controlli di modifica non sono disponibili: **UNDO** e **RESET** sono disabilitati e non viene prodotto alcun file da installare. È una fase di ricerca, non ancora un editor dei suoni.
+
 Aprire **Advanced → SYSEX** e collegare PC1X MIDI OUT all'ingresso MIDI dell'interfaccia. Inserire
 una nota operativa, per esempio `Program User 120 before edit`, quindi premere **CAPTURE SYSEX**.
 Sulla PC1X eseguire manualmente il comando Save/Dump per un singolo Program e attendere che il dump

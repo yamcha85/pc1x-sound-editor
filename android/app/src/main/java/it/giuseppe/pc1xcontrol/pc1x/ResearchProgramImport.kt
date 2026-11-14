@@ -4,18 +4,20 @@ import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
 
-/** Offline import: only the observed frame form is accepted; source bytes are not retained. */
+/** Offline import: the observed frame is retained only in a private in-memory session. */
 object ResearchProgramImport {
     const val MAX_BYTES = 1500
     sealed interface Result {
-        data class Success(val program: ResearchProgramCodec.Decoded) : Result
+        data class Success(val session: OfflineEditSession) : Result {
+            val program: ResearchProgramCodec.Decoded get() = session.program
+        }
         data class Error(val message: String) : Result
     }
 
     fun parse(bytes: ByteArray): Result {
         if (bytes.size > MAX_BYTES) return Result.Error("File exceeds the 1500-byte research limit.")
         return try {
-            Result.Success(ResearchProgramCodec.frame(bytes))
+            Result.Success(OfflineEditSession.open(bytes))
         } catch (_: IllegalArgumentException) {
             Result.Error("Unsupported or invalid Program frame. Check the file, checksum and format.")
         }

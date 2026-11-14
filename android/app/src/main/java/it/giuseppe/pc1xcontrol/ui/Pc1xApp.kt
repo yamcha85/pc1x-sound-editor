@@ -564,7 +564,10 @@ private fun SysExVaultCard(
             }
             Text("Opens a local file, not a MIDI capture. Accepted format does not establish PC1X compatibility.", style = MaterialTheme.typography.bodySmall)
             when (val imported = importedProgram) {
-                is ResearchProgramImport.Result.Success -> ResearchLayerView(imported.program)
+                is ResearchProgramImport.Result.Success -> {
+                    OfflineEditPreview(imported.session)
+                    ResearchLayerView(imported.program)
+                }
                 is ResearchProgramImport.Result.Error -> Text(imported.message, color = MaterialTheme.colorScheme.error)
                 null -> Unit
             }
