@@ -1,0 +1,14 @@
+{
+  "task": "PC1X-012",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-012/REPORT.md",
+      "sha256": "8d2d7ed8503f2583ea7b60aa84ed470dafd087a6591954f51191f84733b31f5a",
+      "size_bytes": 1214,
+      "storage": "git"
+    }
+  ],
+  "ci_run": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43606797008",
+  "visual_qa": "not performed",
+  "hardware_tested": false
+}
