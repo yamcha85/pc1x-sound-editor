@@ -249,7 +249,7 @@
       "id": "PC1X-015",
       "title": "Integrare codec read-only Kotlin nella UI tablet",
       "priority": 1,
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "PC1X-011",
         "PC1X-013"
@@ -260,7 +260,7 @@
       "claimed_at_utc": "2026-11-14T15:49:23Z",
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": "Instrumented end-to-end UI test could not run: no emulator installed and no authorized tablet detected."
     }
   ]
 }

@@ -24,20 +24,26 @@ class OfflineViewerTest {
         compose.onNodeWithText("4", substring = false).performClick()
         compose.onNodeWithText("Layer 4", substring = false).assertIsDisplayed()
         compose.onNodeWithText("Raw 7F", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("Evidence: CANDIDATE", substring = true).assertExists()
+        compose.onNodeWithText("PC1X_ALIGNMENT_CANDIDATE", substring = true).assertExists()
     }
 
     @Test fun emptyAndLongTextCanBeReached() {
-        compose.setContent { MaterialTheme { OfflineViewer(emptyList()) } }
+        compose.setContent { MaterialTheme { OfflineViewer(ViewerState()) } }
         compose.onNodeWithText("No programs available").assertIsDisplayed()
         compose.onNodeWithText("No layer selected").assertIsDisplayed()
+    }
+
+    @Test fun decodeErrorIsVisible() {
+        val state = SyntheticRepository().decode(listOf(byteArrayOf(1)))
+        compose.setContent { MaterialTheme { OfflineViewer(state) } }
+        compose.onNodeWithText("Synthetic data could not be decoded", substring = true).assertIsDisplayed()
     }
 
     @Test fun detailsScrollToLongText() {
         val longName = "Long parameter label " + "for accessibility ".repeat(8)
         val fields = (0..20).map { Field(if (it == 20) longName else "Field $it", it, it, "CANDIDATE", null) }
         val programs = listOf(Program("Long example", listOf(Layer(1, fields))))
-        compose.setContent { MaterialTheme { OfflineViewer(programs) } }
+        compose.setContent { MaterialTheme { OfflineViewer(ViewerState(programs)) } }
         compose.onNodeWithTag("fields").performScrollToNode(hasText(longName))
         compose.onNodeWithText(longName).assertIsDisplayed()
     }

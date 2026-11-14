@@ -12,4 +12,6 @@ Da questa cartella, su Windows:
 
 L'APK debug viene generato in `app/build/outputs/apk/debug/`. Per una prova successiva, con tablet o emulatore configurato e autorizzato, usare `adb install -r app/build/outputs/apk/debug/app-debug.apk` dopo aver verificato il dispositivo con `adb devices`. In questa sessione non è stato installato né provato su tablet o emulatore; navigazione, orientamento, accessibilità e leggibilità richiedono QA reale. Nessuna compatibilità hardware PC1X è implicita.
 
-Il modello `Model.kt` è separato dalla UI Compose e offre solo campi di esempio, non un parser del formato. Vettori e parser comuni con Python, apertura di backup autorizzati, editing e trasporto MIDI sono fasi future distinte. Vedere `../docs/android-tablet-implementation-plan.md` e il rapporto PC1X-011.
+Il repository sintetico genera corpi in memoria, li passa al `ReadOnlyCodec` e mappa i byte in stato UI: non vengono attribuiti significati sonori. Il codec e i suoi vettori sintetici condivisi sono documentati in `../docs/pc1x-codec-contract.md`. Non è previsto import di file in questa milestone.
+
+Un futuro import tramite Storage Access Framework dovrebbe usare un selettore di documenti esplicito e stream di sola lettura, limite di dimensione prima dell'allocazione, copia immutabile/hash e validazione separata per formato e versione; nessun URI o contenuto va trasmesso in rete. È solo un progetto: non è implementato né dimostra compatibilità con backup reali. Editing e trasporto MIDI restano fasi future distinte.

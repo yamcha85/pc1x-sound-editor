@@ -20,7 +20,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable fun OfflineViewer(programs: List<Program> = remember { listOf(syntheticProgram(1), syntheticProgram(4)) }) {
+@Composable fun OfflineViewer(state: ViewerState = remember { SyntheticRepository().load() }) {
+    val programs = state.programs
     var selectedProgram by remember { mutableIntStateOf(0) }
     var selectedLayer by remember { mutableIntStateOf(0) }
     val program = programs.getOrNull(selectedProgram)
@@ -30,6 +31,7 @@ class MainActivity : ComponentActivity() {
         Column(Modifier.fillMaxSize().padding(12.dp)) {
             Text("PC1X — offline synthetic viewer", style = MaterialTheme.typography.headlineSmall)
             Text("Synthetic data only. PC2 sample labels are not verified on PC1X. OS 2.02 unknown.", style = MaterialTheme.typography.bodyMedium)
+            state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             if (wide) {
                 Row(Modifier.weight(1f)) {
                     Browser(programs, selectedProgram, selectedLayer, { selectedProgram = it; selectedLayer = 0 }, { selectedLayer = it }, Modifier.weight(0.35f))
