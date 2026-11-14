@@ -1,0 +1,3 @@
+# PC1X-015 — Codec Kotlin read-only integrato nella UI Android
+
+**Priorità 1, dipendenze PC1X-011 e PC1X-013.** Collegare ReadOnlyCodec a un repository/stato UI e al browser Program/layer Compose, inizialmente solo con fixture sintetiche; mostrare raw offset, evidenza candidata e messaggi d'errore senza attribuire significati sonori. Separare UI, codec e storage; progettare futuro import read-only tramite Android Storage Access Framework, senza dichiarare compatibilità con backup PC1X reali. Test JVM/Compose e CI Android; nessun encoder, MIDI, scrittura o hardware. Report/manifest in coordination/results/PC1X-015. **Accettazione:** percorso fixture sintetica → codec → stato → UI testato, app offline/read-only.

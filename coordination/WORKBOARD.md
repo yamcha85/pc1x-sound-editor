@@ -33,3 +33,11 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-012 pending, priorità 1**: [CI build Android e QA UI tablet](tasks/PC1X-012-android-qa.md), con screenshot reali se emulatore/tablet disponibile.
 - **PC1X-013 pending, priorità 2**: [codec read-only con test sintetici Python/Kotlin](tasks/PC1X-013-android-codec.md).
 - PC1X-007 resta submitted con richiesta QA Windows; PC1X-008/009 blocked. Gli stati precedenti nella tabella storica sopra non prevalgono su queue.json.
+
+## Revisione 14/11/2026 16:39 CET
+
+- PC1X-012 **accepted per CI/build/test**, non per QA visiva; [review](reviews/PC1X-012.md). APK debug disponibile come artifact Actions, non installato.
+- PC1X-013 **accepted per codec sintetico read-only**, non hardware; [review](reviews/PC1X-013.md).
+- PC1X-014 **pending, priorità 1**: [QA UI tablet/emulatore](tasks/PC1X-014-android-ui-qa.md).
+- PC1X-015 **pending, priorità 1**: [codec → UI Android](tasks/PC1X-015-codec-ui.md).
+- PC1X-007 submitted in attesa QA Windows; PC1X-008/009 blocked. La coda JSON prevale sulle vecchie tabelle di questa bacheca.

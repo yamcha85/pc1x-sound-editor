@@ -1,0 +1,3 @@
+# PC1X-014 — Android tablet: QA UI strumentale
+
+**Priorità 1, dipendenza PC1X-012.** Realizzare test Compose strumentali per Program 1/4 layer, cambio layer, raw/tier, scroll, stato vuoto, leggibilità e testi lunghi. Eseguire realmente su emulatore/tablet per landscape e portrait e dimensioni tablet, conservando screenshot autentici e log. Se manca emulatore o tablet, consegnare test ma segnalare blocked: nessuna prova visiva inventata. Nessun MIDI o file proprietario. Report/manifest in coordination/results/PC1X-014. **Accettazione:** test UI eseguiti con evidenze reali; compilare soltanto i test non basta.

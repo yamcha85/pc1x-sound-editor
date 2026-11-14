@@ -197,7 +197,7 @@
       "id": "PC1X-012",
       "title": "Android tablet QA: build CI, emulator screenshots and responsive touch validation",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-011"
       ],
@@ -207,13 +207,15 @@
       "claimed_at_utc": "2026-11-14T14:47:14Z",
       "submitted_at_utc": "2026-11-14T14:53:25Z",
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-012.md",
+      "review_scope": "CI Android e artifact APK verificati via Actions; QA visiva non eseguita, rinviata a PC1X-014"
     },
     {
       "id": "PC1X-013",
       "title": "Codec PC1X offline: vectors sintetici Python/Kotlin e parser read-only rigoroso",
       "priority": 2,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-011"
       ],
@@ -222,6 +224,41 @@
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-14T14:51:27Z",
       "submitted_at_utc": "2026-11-14T14:54:22Z",
+      "result_commit": null,
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-013.md",
+      "review_scope": "Codec read-only sintetico con CI Python/Kotlin verificata; nessuna prova hardware o OS2.02"
+    },
+    {
+      "id": "PC1X-014",
+      "title": "Android tablet QA UI con emulatore e screenshot reali",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-012"
+      ],
+      "task_file": "coordination/tasks/PC1X-014-android-ui-qa.md",
+      "result_dir": "coordination/results/PC1X-014",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-015",
+      "title": "Integrare codec read-only Kotlin nella UI tablet",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-011",
+        "PC1X-013"
+      ],
+      "task_file": "coordination/tasks/PC1X-015-codec-ui.md",
+      "result_dir": "coordination/results/PC1X-015",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
     }
