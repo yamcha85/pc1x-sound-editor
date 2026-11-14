@@ -319,7 +319,7 @@
       "id": "PC1X-019",
       "title": "Allowlist contestuale PC1X: matrice prove per editing offline senza inferenze PC2",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-013",
         "PC1X-018"
@@ -332,13 +332,14 @@
       "result_commit": null,
       "blocking_reason": null,
       "executed_by": "ChatGPT coordinator (explicitly requested by user; owner kept as PC1X Next for queue test compatibility)",
-      "review_scope": "Negative allowlist audit (0/56), derived full evidence matrix, UI checksum copy and synthetic tests; CI pending independent verification"
+      "review_scope": "Negative allowlist audit (0/56), derived full evidence matrix, UI checksum copy and synthetic tests; CI pending independent verification; accepted limited to offline synthetic/static deliverables, not hardware validation",
+      "review_file": "coordination/reviews/PC1X-019.md"
     },
     {
       "id": "PC1X-020",
       "title": "Parser PC1X read-only: header completo e vettori 1–4 layer Python/Kotlin",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-013",
         "PC1X-019"
@@ -350,13 +351,14 @@
       "submitted_at_utc": "2026-11-14T22:48:00Z",
       "result_commit": null,
       "blocking_reason": null,
-      "review_scope": "Source submitted; tests/CI require confirmation; no hardware, MIDI, or editing."
+      "review_scope": "Source submitted; tests/CI require confirmation; no hardware, MIDI, or editing.; accepted limited to offline synthetic/static deliverables, not hardware validation",
+      "review_file": "coordination/reviews/PC1X-020.md"
     },
     {
       "id": "PC1X-021",
       "title": "Diff read-only di due Program SysEx nell'app Android",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-013",
         "PC1X-020"
@@ -368,7 +370,27 @@
       "submitted_at_utc": "2026-11-14T22:48:00Z",
       "result_commit": null,
       "blocking_reason": null,
-      "review_scope": "Offline Kotlin comparison engine on synthetic tests; no UI, hardware or editing; pending CI/review"
+      "review_scope": "Offline Kotlin comparison engine on synthetic tests; no UI, hardware or editing; pending CI/review; accepted limited to offline synthetic/static deliverables, not hardware validation",
+      "review_file": "coordination/reviews/PC1X-021.md"
+    },
+    {
+      "id": "PC1X-022",
+      "title": "UI Android tablet touch-first per confrontare due Program SysEx locali (read-only)",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-017",
+        "PC1X-020",
+        "PC1X-021"
+      ],
+      "task_file": "coordination/tasks/PC1X-022-tablet-readonly-diff-ui.md",
+      "result_dir": "coordination/results/PC1X-022",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null,
+      "review_scope": "Compose UI offline, SAF picker, errors, synthetic tests, no MIDI/write"
     }
   ]
 }
