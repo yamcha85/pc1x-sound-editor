@@ -1,0 +1,31 @@
+{
+  "task": "PC1X-014",
+  "artifacts": [
+    {
+      "path": "android/app/build.gradle.kts",
+      "sha256": "5ee32d7db6aec98da8f14abb2820fd4aea969a770aad090a7d001023b2bb0b28",
+      "size_bytes": 1354,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/pc1x/offline/OfflineViewerTest.kt",
+      "sha256": "cf6a482c38ad34665a3c8bfef27a17be215e92946b67ed7fd9ebe258ee535c97",
+      "size_bytes": 2086,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/pc1x/offline/MainActivity.kt",
+      "sha256": "6d21f960a7761841314b2231d67b9d859f0fccdb49c9268857da203e501dcce6",
+      "size_bytes": 3785,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-014/REPORT.md",
+      "sha256": "21658ca3e81bbb7f7da2e73a8180bb5b0522e1d4c8e92feafb1d9eb86642c75f",
+      "size_bytes": 1101,
+      "storage": "git"
+    }
+  ],
+  "ui_tests": "compiled but not run",
+  "hardware_tested": false
+}

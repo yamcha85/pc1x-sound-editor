@@ -233,7 +233,7 @@
       "id": "PC1X-014",
       "title": "Android tablet QA UI con emulatore e screenshot reali",
       "priority": 1,
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "PC1X-012"
       ],
@@ -243,7 +243,7 @@
       "claimed_at_utc": "2026-11-14T15:45:47Z",
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": null
+      "blocking_reason": "No Android emulator installed or authorized tablet detected; instrumented UI tests compiled but not executed."
     },
     {
       "id": "PC1X-015",

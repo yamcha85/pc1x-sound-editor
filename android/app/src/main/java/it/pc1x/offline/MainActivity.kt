@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
@@ -19,8 +20,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Composable fun OfflineViewer() {
-    val programs = remember { listOf(syntheticProgram(1), syntheticProgram(4)) }
+@Composable fun OfflineViewer(programs: List<Program> = remember { listOf(syntheticProgram(1), syntheticProgram(4)) }) {
     var selectedProgram by remember { mutableIntStateOf(0) }
     var selectedLayer by remember { mutableIntStateOf(0) }
     val program = programs.getOrNull(selectedProgram)
@@ -46,6 +46,7 @@ class MainActivity : ComponentActivity() {
 @Composable private fun Browser(programs: List<Program>, selected: Int, layer: Int, onProgram: (Int) -> Unit, onLayer: (Int) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.padding(8.dp)) {
         Text("Programs", style = MaterialTheme.typography.titleMedium)
+        if (programs.isEmpty()) Text("No programs available")
         programs.forEachIndexed { i, program ->
             TextButton(onClick = { onProgram(i) }, modifier = Modifier.fillMaxWidth()) { Text((if (i == selected) "● " else "") + program.name) }
         }
@@ -63,7 +64,7 @@ class MainActivity : ComponentActivity() {
         Text("No layer selected", modifier.padding(8.dp))
         return
     }
-    LazyColumn(modifier.padding(8.dp)) {
+    LazyColumn(modifier.padding(8.dp).testTag("fields")) {
         item { Text("Layer ${layer.number}", style = MaterialTheme.typography.titleLarge) }
         items(layer.fields) { field ->
             Card(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
