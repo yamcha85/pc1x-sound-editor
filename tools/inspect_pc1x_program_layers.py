@@ -20,6 +20,7 @@ from inspect_lfo_fields import inspect_layer_lfos
 from inspect_modulation_fields import inspect_layer_modulation
 from inspect_source2_fields import inspect_layer_source2
 from inspect_dsp1_function import inspect_layer_dsp1
+from inspect_dsp1_clipping_v011 import inspect_layer_dsp1_clipping
 from inspect_ampenv_segments import inspect_layer_segments
 
 COMMON = 290
@@ -105,6 +106,7 @@ def inspect_decoded_body(data: bytes) -> dict:
             "modulation_source1_depth_fun1_candidates_v08": inspect_layer_modulation(data, i),
             "source2_quartet_candidates_v09": inspect_layer_source2(data, i),
             "dsp1_function_candidate_v010": inspect_layer_dsp1(data, i),
+            "dsp1_function_clipping_candidates_v011": inspect_layer_dsp1_clipping(data, i),
             "amplitude_envelope_candidates": inspect_amp_envelope_candidate(data, start),
             "ampenv_segment_candidates_v05": inspect_layer_segments(data, i),
             "stereo_bit_0x20_candidate":{
