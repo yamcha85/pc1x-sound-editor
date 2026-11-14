@@ -27,6 +27,19 @@
 - [ ] Distinguere boot, engine e setup
 - [ ] Identificare indirizzi di caricamento e dati rispetto al codice Motorola 68k
 
+## DSP1/Clipping: milestone v0.12 (14/11/2026)
+
+- [x] Ricevuti README (10) e manifest JSON dal collaboratore; controllate struttura, stati e aritmetica degli offset (**non** ricalcolati gli SHA dai file PC2 assenti)
+- [x] LOWPASS `02`: due cicli isolati di Clipping riferiti, `05 Medium→06 None→05 Medium` e `01 Medium→02 None→01 Medium`; ripristini dichiarati byte-identici
+- [x] Le coppie differiscono per `0x04` senza cambiare quel bit durante l'edit Clipping: **ipotesi di informazione condivisa, significato ignoto**
+- [x] BANDPASS `03` e NOTCH `04` non mostrano Clipping nella pagina DSP1 verificata; niente codifiche attribuite per quelle funzioni
+- [x] Atlante v0.12 con **54 campi candidati**; validatore dei soli metadati e test anti-estrapolazione
+- [ ] **Prossima priorità:** cercare un controllo editor che alteri isolatamente `0x04` partendo da riferimenti LOWPASS stabili, registrare screenshot, hash, diff completo e reset; nessun editing binario diretto
+- [ ] In parallelo avviare un viewer read-only PC1X con raw, contesto e livello di prova per campo; NON creare invio SysEx/flash per DSP senza validazione PC1X
+- [ ] Solo quando verificato: correlare bit 0x04 ad altro campo o stato; se non isolabile, mantenerlo sconosciuto
+
+[Rapporto del nuovo test](pc2-manager-dsp1-clipping-dependency-2026-11-14.md).
+
 ## DSP1 e Clipping: nuova milestone v0.11 (14/11/2026)
 
 - [x] PC1X Next ha isolato **Clipping Medium=`05`→None=`06`** nel relativo **227**, sotto DSP1 LOWPASS `02`, cambiando un solo byte PC2 Manager

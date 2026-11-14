@@ -13,6 +13,16 @@ Progetto indipendente di reverse engineering **non invasivo** del firmware e del
 - Verificare quali timbri aggiuntivi siano ottenibili con Program utente o espansioni ROM.
 - Studiare i limiti tecnici di campioni nuovi o firmware modificati **senza fare flash dello strumento**.
 
+## Nuovo risultato Clipping: due coppie LOWPASS, bit 0x04 ignoto (14/11/2026, v0.12)
+
+PC1X Next ha completato il seguito in **PC2 Manager 1.1**: sotto **Solar Lead / DSP1=2POLE LOWPASS (02)** la transizione **Clipping Medium→None** modifica un solo byte relativo **227** in **due riferimenti distinti**, rispettivamente `05→06` (A1/D/E) e `01→02` (C0/C1/C2). Entrambi i ritorni sono **riferiti byte-identici sull'intero file**. Le coppie differiscono per bit `0x04`, invariato durante la modifica Clipping; **la funzione del bit non è stata determinata**.
+
+Su `BANDPASS (03)` e `NOTCH (04)` il controllo **Clipping non compare nella pagina DSP1** mostrata da PC2 Manager: non è possibile attribuire un valore visivo di Clipping ai relativi byte 227. Non significa assenza di Clipping nel motore. I test sono **solo EDITOR_PC2**, non DEVICE_PC1X. L'atlante v0.12 mantiene **54 campi candidati** e il decodificatore non è ancora un editor di installazione. Ricevuti README e manifest con SHA/diff, **non** i `.pc2` o le immagini: gli hash non sono stati ricalcolati in questo repo.
+
+**Prossima prova:** cercare in GUI, senza patch binarie, una modifica isolata capace di distinguere `0x04` nello stesso LOWPASS; se non disponibile, segnare il limite e avviare il viewer PC1X read-only.
+
+[Rapporto e fonte](docs/pc2-manager-dsp1-clipping-dependency-2026-11-14.md) · [Manifest originale](evidence/pc2-manager-dsp1-clipping-dependency-2026-11-14.json) · [Atlante v0.12](schemas/pc1x-layer-field-atlas-v0.12.json).
+
 ## DSP1 Clipping e NOTCH FILTER: nuovo risultato 14/11/2026 (v0.11)
 
 Il test di PC1X Next su **Solar Lead layer1, Natural ON** in PC2 Manager ha isolato la variazione **Clipping Medium→None**: un solo byte **relativo 227 `05→06`**, sotto funzione DSP1 **2POLE LOWPASS `02`**. Il ritorno None→Medium produce **E identico ad A1 sull'intero file normalizzato**. Una terza funzione **NOTCH FILTER** è stata salvata e riaperta: **relativo DSP1 183 `02→04`**, ma con essa cambia anche **relativo 227 `05→01`**. Si hanno così tre codici DSP1 osservati nell'editor: `02` LOWPASS, `03` BANDPASS, `04` NOTCH. **Il raw `01` al byte 227 resta senza etichetta univoca**, poiché già il precedente C mostrava Medium con tale codice.
