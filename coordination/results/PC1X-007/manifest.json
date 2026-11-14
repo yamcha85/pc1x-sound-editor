@@ -1,0 +1,37 @@
+{
+  "task": "PC1X-007",
+  "artifacts": [
+    {
+      "path": "viewer/model.py",
+      "sha256": "13638cfbc29ff6b1150c423bfee11c1398fdc4096b3792ddf7b14ec7c5b5d609",
+      "size_bytes": 5972,
+      "storage": "git"
+    },
+    {
+      "path": "start-viewer.bat",
+      "sha256": "535f787ebe8e0fc57a1281a0ee3e98433a14c7bafa33ddf472b20cfc57cfd32a",
+      "size_bytes": 556,
+      "storage": "git"
+    },
+    {
+      "path": "docs/pc1x-viewer-readonly.md",
+      "sha256": "3935ec93d77d571dbd10dacd8eae3f7211932e43d320fc03db310465c29eb10c",
+      "size_bytes": 1977,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc1x_viewer.py",
+      "sha256": "342db72fb102ca4e434302921b7a19d80303e6ca533f9d0daa7d8def07ac48e7",
+      "size_bytes": 5501,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-007/REPORT.md",
+      "sha256": "8131639625b6a2dbfca4fe8b0a8187db0a6c09073cf123a536cdfcf8acb100ce",
+      "size_bytes": 1404,
+      "storage": "git"
+    }
+  ],
+  "visual_qa": "not completed: Windows cursor access denied",
+  "hardware_tested": false
+}

@@ -14,7 +14,7 @@ from inspect_dsp_context_v013 import inspect_dsp_context
 from validate_pc1x_next_os101 import decode_reported_form1_frame
 
 SIZES = (522, 754, 986, 1218)
-ATLAS = ROOT / "schemas" / "pc1x-layer-field-atlas-v0.13.json"
+ATLAS = ROOT / "schemas" / "pc1x-layer-field-atlas-v0.14.json"
 NOTICE = ("Research only: PC2 editor labels are sampled, not PC1X sound verification. "
           "OS 1.01 layout is a candidate; OS 2.02 is unverified.")
 
@@ -80,6 +80,10 @@ def inspect_body(body: bytes, *, pc2_algorithm2_confirmed: bool = False) -> dict
                 label = ctx['dsp1_candidate']['pc2_editor_sample_label']
             if rel == 199 and width == 1 and pc2_algorithm2_confirmed:
                 label = ctx['dsp2_candidate']['pc2_editor_sample_label_if_algorithm2']
+                if body[start + 180] == 2 and body[start + rel] == 0x1B:
+                    label = 'SW+SHP'
+            if rel == 226 and width == 1:
+                label = {0: '0 dB (PC2 sample)', 1: '6 dB (PC2 sample)', 2: '12 dB (PC2 sample)'}.get(body[start + rel])
             tiers = [x.get('tier') for x in field.get('evidence_levels', []) if x.get('tier')]
             rows.append({'description': field['id'], 'absolute_offset': start + rel,
                          'relative_offset': rel, 'raw_hex': body[start + rel:start + rel + width].hex(' ').upper(),

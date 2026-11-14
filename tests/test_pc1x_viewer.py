@@ -59,6 +59,21 @@ class ViewerModelTests(unittest.TestCase):
         self.assertIn('passed', result['checksum'])
         self.assertEqual(hashlib.sha256(self.path.read_bytes()).hexdigest(), before)
 
+    def test_v014_pad_and_dsp2_samples(self):
+        body = bytearray(522)
+        body[290 + 180] = 2
+        for raw, expected in ((0, '0 dB'), (1, '6 dB'), (2, '12 dB'), (3, None)):
+            body[290 + 226] = raw
+            body[290 + 199] = 0x1b
+            rows = {r['relative_offset']: r for r in model.inspect_body(bytes(body), pc2_algorithm2_confirmed=True)['layers'][0]['fields']}
+            self.assertEqual(rows[226]['pc2_sample_label'], expected + ' (PC2 sample)' if expected else None)
+            self.assertEqual(rows[199]['pc2_sample_label'], 'SW+SHP')
+        self.assertIsNone({r['relative_offset']: r for r in model.inspect_body(bytes(body))['layers'][0]['fields']}[199]['pc2_sample_label'])
+        body[290 + 180] = 1
+        self.assertIsNone({r['relative_offset']: r for r in model.inspect_body(bytes(body), pc2_algorithm2_confirmed=True)['layers'][0]['fields']}[199]['pc2_sample_label'])
+        body[290 + 180], body[290 + 199] = 2, 0x7f
+        self.assertIsNone({r['relative_offset']: r for r in model.inspect_body(bytes(body), pc2_algorithm2_confirmed=True)['layers'][0]['fields']}[199]['pc2_sample_label'])
+
     def test_reject_invalid_multi_truncated_and_wrong_checksum(self):
         good = frame(bytes(522))
         wrong_header = bytearray(good); wrong_header[3] = 0x30
