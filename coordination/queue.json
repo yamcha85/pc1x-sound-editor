@@ -81,9 +81,9 @@
       "task_file": "coordination/tasks/PC1X-005-amp-pad.md",
       "result_dir": "coordination/results/PC1X-005",
       "owner": "PC1X Next",
-      "status": "in_progress",
+      "status": "submitted",
       "claimed_at_utc": "2026-11-14T10:12:43Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-14T10:16:36Z",
       "result_commit": null,
       "blocking_reason": null
     },

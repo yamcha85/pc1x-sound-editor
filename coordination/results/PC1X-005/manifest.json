@@ -1,0 +1,95 @@
+{
+  "hardware_tested": false,
+  "scope": "EDITOR_PC2 Solar Lead Amplification Pad",
+  "samples": {
+    "A1": {
+      "path": "research\\pc2-dsp-abc-2026-11-13\\A1.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
+    },
+    "pad6": {
+      "path": "tmp\\pc2-wine-sandbox\\p001-pad6.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "795f19f5daabd943155fe046567379ec195a96606f067d3a1e386d04d556e45c"
+    },
+    "pad12": {
+      "path": "tmp\\pc2-wine-sandbox\\p005-pad12.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "ff2df2a732fcdf2acc14a758c4c469218a9ab14cf5c161fc6290a4d926c055ff"
+    },
+    "ret": {
+      "path": "tmp\\pc2-wine-sandbox\\p005-ret.pc2",
+      "storage": "local_only",
+      "bytes": 82752,
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
+    }
+  },
+  "screenshots": [
+    {
+      "name": "A1-amp.png",
+      "storage": "git",
+      "bytes": 27610,
+      "sha256": "cb712e203e469f9f9639d6378c9c868e4bfbc54df0e27c0eedca6bf62a9d3d67"
+    },
+    {
+      "name": "pad12-reopen.png",
+      "storage": "git",
+      "bytes": 29404,
+      "sha256": "20a99175a6df71c34bb0342c6322b7c73dec16f05834510ce523bc7f4ff6f92a"
+    },
+    {
+      "name": "pad6-reopen.png",
+      "storage": "git",
+      "bytes": 29720,
+      "sha256": "0734413abe5c9e78b96dc57ff547cb1392dba4263cdb62db38865f4f4447c1e4"
+    },
+    {
+      "name": "return-reopen.png",
+      "storage": "git",
+      "bytes": 27610,
+      "sha256": "cb712e203e469f9f9639d6378c9c868e4bfbc54df0e27c0eedca6bf62a9d3d67"
+    }
+  ],
+  "diffs": {
+    "A1->pad6": [
+      {
+        "file_offset": 50794,
+        "body_offset": 420,
+        "layer_relative_offset": 226,
+        "before": "00",
+        "after": "01"
+      }
+    ],
+    "A1->pad12": [
+      {
+        "file_offset": 50794,
+        "body_offset": 420,
+        "layer_relative_offset": 226,
+        "before": "00",
+        "after": "02"
+      }
+    ],
+    "pad6->pad12": [
+      {
+        "file_offset": 50794,
+        "body_offset": 420,
+        "layer_relative_offset": 226,
+        "before": "01",
+        "after": "02"
+      }
+    ],
+    "pad12->ret": [
+      {
+        "file_offset": 50794,
+        "body_offset": 420,
+        "layer_relative_offset": 226,
+        "before": "02",
+        "after": "00"
+      }
+    ],
+    "A1->ret": []
+  }
+}
