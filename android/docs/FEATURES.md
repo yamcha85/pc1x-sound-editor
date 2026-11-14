@@ -9,6 +9,7 @@ limiti e prova richiesta. I dettagli operativi restano nel manuale d'uso e nella
 | Area | Funzione | Stato | Limiti o note di collaudo |
 |---|---|---|---|
 | MIDI | Rilevamento, hot-plug e riapertura USB-MIDI | Verificata su hardware | Android MIDI API e fallback diretto CH345 |
+| MIDI | Inventario diagnostico passivo Android | Implementato, test fake; hardware non verificato | Il pannello non apre porte né invia dati; la connessione MIDI esistente dell'app opera separatamente |
 | MIDI | RX/TX con log raw e decodificato | Verificata su hardware | SysEx mostrato raw, non interpretato |
 | SysEx Vault | Cattura SysEx in file `.syx` con metadati e SHA-256 | Verificata con dump PC1X reali tramite CME | Archiviazione privata locale ed export SAF; nessun restore generale |
 | SysEx Vault | Confronto fra due dump | Verificato su catture PC1X reali | Verifica byte per byte, lunghezza, primo offset e hash |

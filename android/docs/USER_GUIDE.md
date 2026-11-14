@@ -1,5 +1,13 @@
 # Manuale d'uso
 
+## Inventario MIDI passivo
+
+In **Advanced → MIDI Setup**, il pannello **Passive MIDI Inventory** mostra i
+dispositivi visibili ad Android e le loro porte; **Refresh** aggiorna la lista.
+Il pannello non apre porte e non invia dati. L'app mantiene indipendentemente
+la normale gestione MIDI, che può aprire automaticamente una connessione.
+Una porta visibile non dimostra il collegamento o la compatibilità con PC1X.
+
 ## Confrontare due Program locali
 
 In **Advanced → SysEx**, nella sezione **Compare local programs · read only**, usa

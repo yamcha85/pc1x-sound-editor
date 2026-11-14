@@ -375,6 +375,7 @@ fun Pc1xApp(controller: Pc1xController) {
                     },
                     connectionContent = { ConnectionCard(state.status, state.devices, state.selectedDeviceId, state.selectedDevice?.receivePorts.orEmpty(), state.selectedDevice?.transmitPorts.orEmpty(), state.selectedReceivePort, state.selectedTransmitPort, state.error, controller::selectDevice, controller::selectReceivePort, controller::selectTransmitPort) },
                 )
+                if (!showAllSounds && showAdvanced && advancedTab == "MIDI SETUP") PassiveMidiInventoryPanel()
                 if (!showAllSounds && showAdvanced && advancedTab == "SYSEX") SysExVaultCard(
                     state = vaultState,
                     receiveReady = state.receiveReady,
