@@ -17,3 +17,7 @@ La catena `MainActivity.onStart() → Pc1xController.start() → AndroidMidiMana
 `MidiStartupGateTest.kt` usa un trasporto fake per verificare avvio, simulazione hot-plug prima del consenso, opt-in esplicito, doppio tap, background/foreground, disconnessione e permesso negato. Il test Compose `MidiReceiveOnlyOptInPanelTest.kt` è incluso per **compilazione**, ma nessun emulatore/tablet disponibile per esecuzione; nessuna prova reale di `openDevice`, `openInputPort`, `openOutputPort` su hardware effettuata.
 
 **Vincolo:** CI/Gradle valida codice e regressioni, non misura alcuna apertura USB fisica; la garanzia prima dell'opt-in deriva dal percorso esecutivo revisionato. Nessun MIDI è stato trasmesso in questo lavoro. Connessione RX e MIDI TX NON equivalgono a test PC1X o OS1.01/2.02.
+
+## Sicurezza addizionale CH345 (15 novembre)
+
+Il costruttore `DirectUsbMidi` accetta ora `receiveOnly` (default `true`) e non conserva l'endpoint USB di uscita quando si richiede RX. Anche una chiamata diretta `send()` viene rifiutata localmente, oltre alle guardie di `AndroidMidiManager`. Il manager non programma più aperture in assenza di `started`, anche se restano selezioni precedenti o callback accodate. Il fatto che l'interfaccia USB sia reclamata per ricevere **non indica un invio di byte**. Questo resta verificato a livello di codice, non su CH345/PC1X fisici.

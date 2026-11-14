@@ -107,7 +107,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     }
 
     fun selectReceivePort(portNumber: Int) {
-        if (_state.value.selectedReceivePort == portNumber) return
+        if (!started || _state.value.selectedReceivePort == portNumber) return
         _state.value = _state.value.copy(selectedReceivePort = portNumber, error = null)
         if (directUsb != null) return
         val device = midiDevice ?: return
@@ -120,7 +120,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     }
 
     fun selectTransmitPort(portNumber: Int) {
-        if (_state.value.selectedTransmitPort == portNumber) return
+        if (!started || _state.value.selectedTransmitPort == portNumber) return
         _state.value = _state.value.copy(selectedTransmitPort = portNumber, error = null)
         if (directUsb != null || receiveOnly) return
         val device = midiDevice ?: return
@@ -238,6 +238,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     }
 
     private fun scheduleOpenSelectedDevice() {
+        if (!started) return // Cannot schedule an open before explicit opt-in.
         val selectedId = _state.value.selectedDeviceId ?: return
         val generation = openGeneration.incrementAndGet()
         _state.value = _state.value.copy(status = ConnectionStatus.OPENING, error = null,
@@ -273,7 +274,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
                         _state.value = _state.value.copy(status = ConnectionStatus.NO_DEVICE,
                             receiveReady = false, transmitReady = false, error = null)
                     }
-                })
+                }, receiveOnly = receiveOnly)
             directUsb = direct
             direct.open(usb)
             return
@@ -313,6 +314,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     }
 
     private fun openReceivePort(device: MidiDevice, receiveNumber: Int, generation: Long) {
+        if (!started) return // Avoid delayed open after background stop.
         try {
             Log.i(TAG, "Opening receive port $receiveNumber")
             val openedReceivePort = device.openOutputPort(receiveNumber)

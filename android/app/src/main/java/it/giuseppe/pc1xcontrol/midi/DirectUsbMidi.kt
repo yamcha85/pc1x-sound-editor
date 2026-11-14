@@ -23,6 +23,7 @@ class DirectUsbMidi(
     private val onReady: () -> Unit,
     private val onError: (String) -> Unit,
     private val onDetached: () -> Unit,
+    private val receiveOnly: Boolean = true,
 ) : AutoCloseable {
     private val manager = context.getSystemService(UsbManager::class.java)
     private val worker = Executors.newSingleThreadExecutor()
@@ -92,7 +93,7 @@ class DirectUsbMidi(
             val endpoints = (0 until usbInterface.endpointCount).map(usbInterface::getEndpoint)
                 .filter { it.type == UsbConstants.USB_ENDPOINT_XFER_BULK }
             val input = endpoints.first { it.direction == UsbConstants.USB_DIR_IN }
-            val out = endpoints.first { it.direction == UsbConstants.USB_DIR_OUT }
+            val out = if (receiveOnly) null else endpoints.first { it.direction == UsbConstants.USB_DIR_OUT }
             opened = manager.openDevice(device) ?: throw IOException("USB openDevice failed")
             Log.i(AndroidMidiManager.TAG, "USB direct: claiming MIDI interface ${usbInterface.id}")
             check(opened.claimInterface(usbInterface, true)) { "USB MIDI interface claim failed" }
@@ -102,7 +103,7 @@ class DirectUsbMidi(
                 output = out
                 connection = opened
             }
-            Log.i(AndroidMidiManager.TAG, "USB direct READY: RX endpoint=${input.address} TX endpoint=${out.address}")
+            Log.i(AndroidMidiManager.TAG, "USB direct READY: RX endpoint=${input.address} TX endpoint=${out?.address ?: "disabled"}")
             onReady()
             val liveConnection = opened
             Thread({ readLoop(liveConnection, input) }, "PC1X-USB-RX").start()
@@ -127,6 +128,7 @@ class DirectUsbMidi(
 
     @Synchronized
     fun send(message: ByteArray, cable: Int) {
+        if (receiveOnly) throw IOException("Direct USB MIDI transmission disabled in receive-only mode")
         val usb = connection ?: throw IOException("USB direct port is not open")
         val endpoint = output ?: throw IOException("USB output missing")
         // CH345 requires one 4-byte event per USB transfer (Linux snd-usb-midi quirk).
