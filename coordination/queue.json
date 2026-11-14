@@ -163,14 +163,14 @@
       "id": "PC1X-010",
       "title": "Architettura app tablet Android per editor/controller PC1X",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-004"
       ],
       "task_file": "coordination/tasks/PC1X-010-android-tablet.md",
       "result_dir": "coordination/results/PC1X-010",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-14T13:01:37Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
