@@ -3,7 +3,7 @@ on:
   push:
     paths: ['android/**', 'tests/test_android_midi_startup_source.py', 'tests/test_shared_codec_vectors.py', '.github/workflows/android.yml']
   pull_request:
-    paths: ['android/**', '.github/workflows/android.yml']
+    paths: ['android/**', 'tests/test_android_midi_startup_source.py', 'tests/test_shared_codec_vectors.py', '.github/workflows/android.yml']
   workflow_dispatch:
 permissions:
   contents: read
