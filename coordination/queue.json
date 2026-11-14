@@ -391,6 +391,23 @@
       "result_commit": null,
       "blocking_reason": null,
       "review_scope": "Compose UI offline, SAF picker, errors, synthetic tests, no MIDI/write"
+    },
+    {
+      "id": "PC1X-023",
+      "title": "Android tablet: diagnostica passiva delle porte MIDI USB senza trasmissione",
+      "priority": 2,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-017"
+      ],
+      "task_file": "coordination/tasks/PC1X-023-passive-midi-inventory.md",
+      "result_dir": "coordination/results/PC1X-023",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null,
+      "review_scope": "Only Android MIDI device enumeration, no send/receive session or PC1X compatibility claim"
     }
   ]
 }

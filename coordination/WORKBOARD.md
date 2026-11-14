@@ -65,3 +65,11 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-018 blocked confermato**: [review](reviews/PC1X-018.md). CI Android verde sul commit `5d48070`, anteprima in memoria e test sintetici, ma nessun campo editabile verificato, nessun packing di draft modificati o QA touch.
 - **PC1X-019 pending, priorità 1**: [matrice di evidenza e allowlist contestuale](tasks/PC1X-019-verified-edit-allowlist.md), senza generalizzare osservazioni PC2 a PC1X. Non avviare l'editing reale in assenza di evidenze sufficienti.
 - Gli altri blocchi 007/008/009/014/015 restano invariati. La fonte di verità è `queue.json`.
+
+## Revisione operativa — 14/11/2026, 23:41 CET
+
+- **PC1X-019, PC1X-020 e PC1X-021 accepted** esclusivamente per deliverable statici/sintetici Android. Le review sono in `coordination/reviews/`; il workflow Android del commit `cb87cf6` è **success**, così come i controlli di coordinamento e atlante. Nessuna verifica MIDI o hardware PC1X.
+- **PC1X-022 pending, priorità 1:** UI touch-first Android per confronto read-only di due acquisizioni locali; il motore diff è già integrato come libreria ma non esposto nella UI.
+- **PC1X-023 pending, priorità 2:** inventario **passivo** delle porte MIDI USB visibili su Android, senza trasmissioni, come prerequisito separato per il futuro collegamento fisico. Non equivale a una prova PC1X.
+- **PC1X-007 submitted** senza QA visiva desktop; **PC1X-008/009/014/015/018 blocked** per i motivi registrati in `queue.json`. Nessuna esecuzione automatica di PC1X Next: le attività pending attendono avvio esplicito.
+- Il prodotto non è completato: mancano UI diff verificata su tablet, mappatura di editing affidabile, prove di connessione MIDI e compatibilità OS/hardware reali.
