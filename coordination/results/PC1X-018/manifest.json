@@ -1,0 +1,69 @@
+{
+  "task": "PC1X-018",
+  "source_commit": "5d48070",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/OfflineEditSession.kt",
+      "sha256": "8fffc5b7906af546b00af41ebfccb90f3fd2c2bd8eb38830fbe57e3082b5fbff",
+      "size_bytes": 1759,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ResearchProgramImport.kt",
+      "sha256": "02dcfe374cd0f28922c1afbb828be0da968e306a35e82d7cfa060f4bd80c3565",
+      "size_bytes": 1797,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/OfflineEditPreview.kt",
+      "sha256": "214f48d9b07be29c6ab8363937e54f666895e307c578bcea3e04649bfa2f0ff5",
+      "size_bytes": 1819,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "4bd45b8310985e9f95f028fd92a34d4ee6b64dd6ecfc115d51e099037035bb81",
+      "size_bytes": 116951,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/OfflineEditSessionTest.kt",
+      "sha256": "b5c809aa002757b431e6f4dfe25284f4e2c177dd0ff800bfef8ad9c6751d5047",
+      "size_bytes": 1942,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/OfflineEditPreviewTest.kt",
+      "sha256": "f6f5385985c7874816b2573e5f87afe9481fde4dbb8ab7398a12d6baea18f726",
+      "size_bytes": 1363,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/FEATURES.md",
+      "sha256": "47f42c270f2e2fc94dc15f26b29a01e1c4f37b0c66dc04b936cb1d66e4a5fb1a",
+      "size_bytes": 40535,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/USER_GUIDE.md",
+      "sha256": "41ba450e38eee121b5d01081d1214ebe1ebb6e61808fef65512a45486ef0c458",
+      "size_bytes": 18389,
+      "storage": "git"
+    },
+    {
+      "path": "docs/android-offline-edit-preview.md",
+      "sha256": "6ea07673be2da949f6ae025d4b3241f5e6a61c583757031cd4bfa55706fa6c7c",
+      "size_bytes": 2458,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-018/REPORT.md",
+      "sha256": "ac02b85585c78b8f94c64e6ca84f9513455ec1b59e91719fb2be53e5c89d552e",
+      "size_bytes": 1935,
+      "storage": "git"
+    }
+  ],
+  "ci": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43634542375",
+  "editable": false,
+  "tablet_ui": "not tested"
+}

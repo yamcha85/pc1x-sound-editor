@@ -1,0 +1,9 @@
+# PC1X-018 — anteprima offline; editing bloccato
+
+Nel progetto canonico PC1X Next, l'import SAF crea una sessione che verifica il frame con `ResearchProgramCodec`, mantiene copie private in memoria dell'originale e del draft e mostra nome, layer, dimensione, checksum osservato e confronto senza differenze. La UI indica **preview only** e mantiene Undo/Reset disabilitati: non espone alcun controllo modificabile o invio, export o scrittura file. Il decoder non riconosce la versione OS dal frame. La ricerca su Solar Lead è limitata al backup specifico; l'oggetto esistente `ExperimentalSolarLeadDraft` resta isolato e non viene generalizzato.
+
+La corrispondenza dei parametri non è sufficientemente dimostrata per una allowlist generale di modifiche applicabili a Program arbitrari. **L'editor vero rimane bloccato**: non c'è serializzazione di un draft modificato, né test di diff di modifiche o roundtrip di packing. I dati `+227/0x04` e gli algoritmi restano immutati. Vedere `docs/android-offline-edit-preview.md` per limiti, minacce e condizioni di ripresa.
+
+Verifiche locali: `gradlew.bat --offline testDebugUnitTest assembleDebug assembleDebugAndroidTest` **BUILD SUCCESSFUL**, 75 test JVM passati usando anche fixture private locali; test sintetici controllano framing, input invalidi, copia immutabile, confronto vuoto e reset con digest identico. Suite Python 153 test OK. Test Compose strumentale compilato ma **non eseguito**; nessuna nuova installazione o prova UI sul tablet, nessun MIDI o hardware. In CI le fixture private sono escluse e i test che le richiedono vengono saltati esplicitamente.
+
+La [build GitHub Actions 43634542375](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43634542375) sul commit `5d48070` è terminata con successo, inclusi build Android, test JVM e confronto dei vettori sintetici Python. La build verde non verifica una modifica o un roundtrip di un Program reale.
