@@ -1,5 +1,8 @@
 # DSP1 in PC2 Manager: selezione binaria verificata da A/B, rollback incompleto
 
+> **Aggiornamento del 14/11/2026:** il successivo esperimento ha **isolato Clipping** sotto DSP1=2POLE LOWPASS: relativo **227 `05`=Medium, `06`=None**, con ritorno E byte-identico ad A1, e ha mappato una terza funzione DSP1 **NOTCH FILTER `04`**. L'ambiguità del precedente C con byte `01` **resta irrisolta**. Si veda il [rapporto aggiornato DSP1/Clipping](pc2-manager-dsp1-clipping-notch-2026-11-14.md); le descrizioni sotto riportano lo stato delle prove precedenti.
+
+
 **13 novembre 2026** · **Atlante v0.10** · Fonte: README (8).md di PC1X Next. Ambientazione: **PC2 Manager 1.1**, Wine isolato, rete disattivata, MIDI simulato, **copia Internal.pc2** e Program *Solar Lead*, layer1 Single Layer Edit. Nessuna prova sulla PC1X, nessuna scrittura firmware.
 
 ## Risultato conclusivo della selezione DSP1 nell'editor
