@@ -1,0 +1,19 @@
+{
+  "task": "PC1X-008",
+  "artifacts": [
+    {
+      "path": "tests/test_pc1x_viewer.py",
+      "sha256": "e73a9b434d2d553f20c274572133a457354dd31c884bc9c0d75878b290d6af06",
+      "size_bytes": 5571,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-008/REPORT.md",
+      "sha256": "41eb9b50e9d6e6593ecfb1e0055dc8e1528bc1e1707ed2f05eab3fc4fc8f1ce6",
+      "size_bytes": 897,
+      "storage": "git"
+    }
+  ],
+  "original_backup": "not identified",
+  "real_backup_audit": "not performed"
+}

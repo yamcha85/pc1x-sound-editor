@@ -78,7 +78,8 @@ class ViewerModelTests(unittest.TestCase):
         good = frame(bytes(522))
         wrong_header = bytearray(good); wrong_header[3] = 0x30
         wrong_checksum = good[:-2] + bytes(((good[-2] + 1) & 127, 0xF7))
-        for raw in (good + good, good[:-1], wrong_header, wrong_checksum, b''):
+        fragmented = good[:40] + b'\xf7\xf0' + good[40:]
+        for raw in (good + good, good[:-1], fragmented, wrong_header, wrong_checksum, b''):
             self.path.write_bytes(raw)
             with self.subTest(length=len(raw)), self.assertRaises(ValueError):
                 model.open_sysex(self.path)
