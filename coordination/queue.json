@@ -571,7 +571,7 @@
       "id": "PC1X-032",
       "title": "Ripristino navigazione tablet Android dopo ricreazione Activity",
       "priority": 2,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-031"
       ],
@@ -579,8 +579,8 @@
       "result_dir": "coordination/results/PC1X-032",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-15T10:04:30Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-15T10:23:20Z",
+      "result_commit": "ef558266404385d1e25c79cb6d7d9b555390eb52",
       "blocking_reason": null
     },
     {

@@ -1,0 +1,36 @@
+{
+  "task_id": "PC1X-032",
+  "source_commit": "ef558266404385d1e25c79cb6d7d9b555390eb52",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "d6420f4ee1b4947525eb27abe369592bd826189dbb941389d77b9908b64dc44d",
+      "size": 122526,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/TabletMainActivityTest.kt",
+      "sha256": "b9e6b0c9ebebf8dc5be2f5e11c111cf09d249831e02e7e58d7c121048aec95e9",
+      "size": 8152,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-032/instrumentation-results.xml",
+      "sha256": "cf02ea02056f642b89e27fa14f774779f5627401cac6078f7ad8b1a9bb017fa6",
+      "size": 1264,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-032/display.txt",
+      "sha256": "e8570d5230a8731b138dcc0d6236151623935b38b35635e73548fc59edb32e62",
+      "size": 47,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-032/REPORT.md",
+      "sha256": "7f5573b82ed23423324c5fa8ee5c7c7f63ba67a899ba233cc75d7eb301d547d7",
+      "size": 2921,
+      "storage": "git"
+    }
+  ]
+}
