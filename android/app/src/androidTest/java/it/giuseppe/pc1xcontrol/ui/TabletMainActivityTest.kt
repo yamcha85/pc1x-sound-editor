@@ -134,6 +134,7 @@ class TabletMainActivityTest {
         screenshot("tablet-sound-brief-landscape.png")
         compose.onNodeWithText("CREATE BRIEF", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("IN-MEMORY BRIEF · RESEARCH ONLY").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("schema_version", substring = true).performScrollTo().assertIsDisplayed()
         screenshot("tablet-sound-brief-preview-landscape.png")
         compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
