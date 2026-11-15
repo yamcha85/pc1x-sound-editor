@@ -47,13 +47,16 @@ class CoordinatorQueueTests(unittest.TestCase):
             self.assertTrue((ROOT / tasks[key]["task_file"]).is_file())
         self.assertIn(tasks["PC1X-032"]["status"], ("in_progress", "submitted", "accepted"))
 
-    def test_mission_and_brief_target_real_pc1x_engine(self):
+    def test_mission_v3_external_ai_editor_target_real_pc1x_engine(self):
         mission = (ROOT / "docs/SOUND-DESIGN-MISSION.md").read_text(encoding="utf-8")
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
         rules = (Q / "DUAL-QUEUE-RULES.md").read_text(encoding="utf-8")
         schema = json.loads((ROOT / "schemas/sound-design-brief.schema.json").read_text(encoding="utf-8"))
         baseline = json.loads((ROOT / "evidence/sound-design-capability-baseline-v0.1.json").read_text(encoding="utf-8"))
-        self.assertIn("qualunque", mission.lower())
+        self.assertIn("editor", mission.lower())
+        self.assertIn("ai esterna", mission.lower())
+        self.assertIn("mcp", mission.lower())
+        self.assertIn("schema", mission.lower())
         self.assertIn("motore sonoro interno", mission)
         self.assertIn("coordinator-queue.json", rules)
         self.assertIn("SOUND-DESIGN-MISSION.md", agents)
