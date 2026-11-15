@@ -3,6 +3,7 @@ package it.giuseppe.pc1xcontrol.ui
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.os.ParcelFileDescriptor
+import android.os.SystemClock
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
@@ -10,6 +11,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import it.giuseppe.pc1xcontrol.MainActivity
@@ -26,6 +29,8 @@ class TabletMainActivityTest {
         compose.activity.runOnUiThread { compose.activity.requestedOrientation = request }
         compose.waitUntil(15_000) { compose.activity.resources.configuration.orientation == expected }
         compose.waitForIdle()
+        // Wait for the system rotation animation as well as Compose's layout pass.
+        SystemClock.sleep(1200)
         val dm = compose.activity.resources.displayMetrics
         val config = compose.activity.resources.configuration
         Log.i("TABLET_QA", "orientation=$expected pixels=${dm.widthPixels}x${dm.heightPixels} density=${dm.densityDpi} screenDp=${config.screenWidthDp}x${config.screenHeightDp}")
@@ -78,6 +83,11 @@ class TabletMainActivityTest {
         orientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
         compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+        val layoutResults = mutableListOf<TextLayoutResult>()
+        val layoutAction = compose.onNodeWithText("E-PIANOS", useUnmergedTree = true)
+            .fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action
+        assertTrue("Page label layout unavailable", layoutAction?.invoke(layoutResults) == true && layoutResults.isNotEmpty())
+        assertFalse("Portrait page label is clipped", layoutResults.first().didOverflowWidth)
         screenshot("tablet-browser-portrait.png")
         openSysEx()
         compose.onNodeWithText("OPEN SIMULATION").performScrollTo().performClick()

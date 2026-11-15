@@ -1272,7 +1272,7 @@ private fun AllSoundsCard(
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("PAGE", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 (0 until pageCount.coerceAtMost(8)).forEach { index ->
-                    FilledTonalButton(onClick = { page = index }, modifier = Modifier.weight(1f).height(62.dp), shape = RoundedCornerShape(9.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (page == index) Color(0xFF164C5C) else Color(0xFF202A36))) {
+                    FilledTonalButton(onClick = { page = index }, modifier = Modifier.weight(1f).height(62.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp), shape = RoundedCornerShape(9.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (page == index) Color(0xFF164C5C) else Color(0xFF202A36))) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("${index + 1}", fontWeight = FontWeight.Bold)
                             Text(pageLabel(bank, index), style = MaterialTheme.typography.labelSmall, maxLines = 1)
