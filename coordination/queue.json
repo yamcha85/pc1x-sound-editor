@@ -4,7 +4,7 @@
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
   "last_planned_date": "2026-11-15",
-  "note": "Final product is a standalone ANDROID TABLET app for PC1X sound editing and MIDI control, with real-device validation. Windows viewer is interim only. Source of truth: queue.json and docs/android-tablet-target.md.",
+  "note": "The product goal is docs/SOUND-DESIGN-MISSION.md: arbitrary reference/description -> verified Program/sound of the PC1X internal engine. This is PC1X Next ONLY execution queue. ChatGPT coordinator executes separate coordination/coordinator-queue.json; do not work on C-PC1X tasks.",
   "tasks": [
     {
       "id": "PC1X-001",
@@ -579,6 +579,54 @@
       "result_dir": "coordination/results/PC1X-032",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-15T10:04:30Z",
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-033",
+      "title": "Inventario di risorse, famiglie timbriche e parametri profondi PC1X per Sound Creator",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-019"
+      ],
+      "task_file": "coordination/tasks/PC1X-033-sound-engine-capability-inventory.md",
+      "result_dir": "coordination/results/PC1X-033",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-034",
+      "title": "Esperimenti A/B offline PC2 Manager su keymap/DSP/inviluppi/LFO e modulazione",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-033"
+      ],
+      "task_file": "coordination/tasks/PC1X-034-pc2-timbre-experiments.md",
+      "result_dir": "coordination/results/PC1X-034",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-035",
+      "title": "Android: form Sound Design Brief per qualunque suono/riferimento con ricetta read-only",
+      "priority": 2,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-031"
+      ],
+      "task_file": "coordination/tasks/PC1X-035-android-sound-design-brief.md",
+      "result_dir": "coordination/results/PC1X-035",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
