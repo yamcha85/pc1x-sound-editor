@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-11-14",
+  "last_planned_date": "2026-11-15",
   "note": "Final product is a standalone ANDROID TABLET app for PC1X sound editing and MIDI control, with real-device validation. Windows viewer is interim only. Source of truth: queue.json and docs/android-tablet-target.md.",
   "tasks": [
     {
@@ -428,6 +428,25 @@
       "result_commit": null,
       "blocking_reason": null,
       "review_scope": "Receive-only explicit opt-in default cold-start offline and transmit disabled, with fake JVM/compiled Compose tests. CI pending; no hardware verification."
+    },
+    {
+      "id": "PC1X-025",
+      "title": "Android: cronologia draft sintetici offline, undo/redo e snapshot senza export",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-016",
+        "PC1X-017",
+        "PC1X-021",
+        "PC1X-022"
+      ],
+      "task_file": "coordination/tasks/PC1X-025-offline-draft-history.md",
+      "result_dir": "coordination/results/PC1X-025",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
     }
   ]
 }
