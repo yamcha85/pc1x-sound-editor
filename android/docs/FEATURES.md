@@ -14,7 +14,7 @@ limiti e prova richiesta. I dettagli operativi restano nel manuale d'uso e nella
 | MIDI | RX/TX con log raw e decodificato | Verificata su hardware | SysEx mostrato raw, non interpretato |
 | SysEx Vault | Cattura SysEx in file `.syx` con metadati e SHA-256 | Verificata con dump PC1X reali tramite CME | Archiviazione privata locale ed export SAF; nessun restore generale |
 | SysEx Vault | Confronto fra due dump | Verificato su catture PC1X reali | Verifica byte per byte, lunghezza, primo offset e hash |
-| SysEx Vault | Simulazione offline di cronologia e undo/redo | Implementata con dati inventati; tablet da verificare | Massimo 12 revisioni in memoria, nessun file, MIDI o parametri PC1X reali |
+| SysEx Vault | Simulazione offline di cronologia e undo/redo | Implementata con dati inventati; tablet da verificare | Massimo 12 revisioni sintetiche; salvataggio esplicito privato, nessun MIDI o parametro PC1X reale |
 | SysEx Vault | Confronto locale raw per layer di due Program | Implementato con test JVM e test Compose compilati; UI tablet da verificare | Sola lettura in memoria, max 1500 byte per file, offset strutturali candidati; nessun significato sonoro validato |
 | SysEx Vault | Inspector sperimentale dei controller Program | Implementato in sola lettura | Limitato ai dump osservati Solar Lead e Piano & Strings; non valida checksum né abilita restore |
 | SysEx Vault | Vista di ricerca raw per layer | Integrata; selezione layer e contrasto verificati sul tablet con dati sintetici | Frame osservati: checksum packed e offset candidati 183/199/226/227; nessun significato sonoro dedotto, OS 2.02 non verificato; flusso completo Vault con cattura reale da verificare |

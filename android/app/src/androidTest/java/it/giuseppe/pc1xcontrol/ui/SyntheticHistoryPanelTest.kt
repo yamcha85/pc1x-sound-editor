@@ -9,10 +9,11 @@ import org.junit.Test
 
 class SyntheticHistoryPanelTest {
     @get:Rule val compose = createComposeRule()
-    @Test fun openAndChangeSyntheticValue() {
+    @Test fun simulationShowsExplicitPrivateStorageActions() {
         compose.setContent { SyntheticHistoryPanel() }
         compose.onNodeWithText("OPEN SIMULATION").performClick()
-        compose.onNodeWithText("CHANGE SLOT 1").performClick()
-        compose.onNodeWithText("Synthetic slots: 1 / 0 / 0 / 0").assertIsDisplayed()
+        compose.onNodeWithText("SAVE").assertIsDisplayed()
+        compose.onNodeWithText("LOAD").assertIsDisplayed()
+        compose.onNodeWithText("DELETE").assertIsDisplayed()
     }
 }

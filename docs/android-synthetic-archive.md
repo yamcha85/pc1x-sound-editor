@@ -1,0 +1,7 @@
+# Archivio privato della simulazione sintetica
+
+Solo la simulazione a quattro valori 0–9 può essere salvata: non accetta frame, dump o Program PC1X. La UI espone Save, Load e Delete espliciti; l'apertura ripristina l'ultimo salvataggio valido. Nessun salvataggio automatico delle modifiche. Delete cancella l'archivio, non la bozza in memoria. Archivio assente, corrotto, versione non supportata e storage non disponibile sono stati distinti.
+
+L'archivio vive in `noBackupFilesDir` privato dell'app, escluso dal backup Android. `AtomicFile` gestisce sostituzione e rollback se la scrittura fallisce; una lettura è limitata a 2048 byte. Il formato binario big-endian versione 1 contiene magic `SHD1`, versione, indice cursore, prossimo ID, numero revisioni (1–12), quindi per ogni revisione ID, timestamp, quattro valori sintetici e SHA-256 dei quattro valori; un SHA-256 finale protegge l'intero contenuto precedente. Origine synthetic è implicita nel formato dedicato. Si validano checksum, dimensione esatta, intervalli, cursore e ordine degli ID prima di sostituire lo stato. Versioni future sono rifiutate, non convertite.
+
+Il checksum rileva corruzione accidentale, non autentica dati contro un attaccante. La prova di scrittura interrotta JVM usa un archivio fake transazionale; non è una prova di interruzione su dispositivo. Nessun dato PC1X, file SysEx, MIDI o USB è usato dal repository sintetico.

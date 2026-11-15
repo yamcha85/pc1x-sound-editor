@@ -12,6 +12,7 @@ internal class SyntheticDraftHistory(private val clock: () -> Long = System::cur
             .digest(content.map(Int::toByte).toByteArray()).joinToString("") { "%02x".format(it) }
     }
     data class Difference(val slot: Int, val before: Int, val after: Int)
+    data class Archive(val snapshots: List<Snapshot>, val cursor: Int, val nextId: Long)
     private val fixture = intArrayOf(0, 0, 0, 0)
     private val history = mutableListOf(Snapshot(0, clock(), fixture.copyOf()))
     private var cursor = 0
@@ -20,6 +21,7 @@ internal class SyntheticDraftHistory(private val clock: () -> Long = System::cur
     val current: Snapshot get() = history[cursor]
     val canUndo: Boolean get() = cursor > 0
     val canRedo: Boolean get() = cursor < history.lastIndex
+    fun archive(): Archive = Archive(history.toList(), cursor, nextId)
 
     /** Synthetic slots are not PC1X parameters. Repeating the same value is a no-op. */
     fun setSlot(slot: Int, value: Int): Boolean {
@@ -46,11 +48,24 @@ internal class SyntheticDraftHistory(private val clock: () -> Long = System::cur
         return av.indices.mapNotNull { if (av[it] == bv[it]) null else Difference(it, av[it], bv[it]) }
     }
     private fun commit(values: IntArray): Boolean {
+        check(nextId < Long.MAX_VALUE) { "Revision ID exhausted" }
         while (history.lastIndex > cursor) history.removeAt(history.lastIndex)
         history.add(Snapshot(nextId++, clock(), values.copyOf()))
         if (history.size > MAX_REVISIONS) history.removeAt(0)
         cursor = history.lastIndex
         return true
     }
-    companion object { const val MAX_REVISIONS = 12 }
+    companion object {
+        const val MAX_REVISIONS = 12
+        fun fromArchive(archive: Archive, clock: () -> Long = System::currentTimeMillis): SyntheticDraftHistory {
+            require(archive.snapshots.size in 1..MAX_REVISIONS && archive.cursor in archive.snapshots.indices)
+            require(archive.snapshots.all { it.id >= 0 && it.values.size == 4 && it.values.all { value -> value in 0..9 } })
+            require(archive.snapshots.zipWithNext().all { (a, b) -> a.id < b.id })
+            require(archive.nextId > archive.snapshots.last().id)
+            return SyntheticDraftHistory(clock).apply {
+                history.clear(); history.addAll(archive.snapshots.map { Snapshot(it.id, it.timestampMs, it.values) })
+                cursor = archive.cursor; nextId = archive.nextId
+            }
+        }
+    }
 }
