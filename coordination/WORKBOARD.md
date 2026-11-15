@@ -92,3 +92,9 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-025 accepted con ambito limitato:** [review](reviews/PC1X-025.md). Verificato via GitHub API [run Android 43660657102](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43660657102): job e step Python/Gradle/upload artifact tutti success, APK disponibile. Modello e pannello di cronologia sintetica offline presenti nel diff; nessun test strumentale Android o editing PC1X reale.
 - **PC1X-026 pending, priorità 1:** [persistenza locale sicura di revisioni sintetiche](tasks/PC1X-026-offline-synthetic-draft-persistence.md), con validazione dati corrotti, backup e rollback; dipende da 025/017 accepted. Attende avvio esplicito dell'altro agente.
 - **PC1X-024 submitted**, in attesa delle prove lifecycle/API Android; 007 submitted e 008/009/014/015/018 blocked senza nuovi dati risolutivi. Non equiparare CI ad hardware PC1X o test tablet.
+
+## Revisione coordinatore — 15/11/2026, 03:35 CET
+
+- **PC1X-026 accepted limitatamente alla persistenza privata di dati sintetici Android**: [review](reviews/PC1X-026.md). Verificato direttamente il [run Android 43665980026](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43665980026): job e step Gradle/Python/upload artifact tutti success, APK e report presenti. Test strumentali compilati ma non eseguiti; nessun tablet/PC1X reale.
+- **PC1X-027 pending, priorità 1**: [diagnostica di sessione MIDI Android RX senza TX](tasks/PC1X-027-android-readonly-midi-session-diagnostics.md), separata dalle prove di safety/lifecycle PC1X-024. L'altro agente non è partito automaticamente.
+- **PC1X-024 submitted**: test runtime Android API e race CH345 ancora richiesti; **PC1X-007 submitted** e **008/009/014/015/018 blocked** invariati. Nessun MIDI in uscita autorizzato. La coda JSON resta la fonte degli stati correnti.
