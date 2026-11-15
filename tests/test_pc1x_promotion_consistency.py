@@ -68,6 +68,15 @@ class PromotionConsistencyTest(unittest.TestCase):
         p["fields"][0]["ordinal"] = 2
         self.assertTrue(check(p, self.s))
 
+    def test_reject_boolean_ordinals(self):
+        # Python treats True == 1, but JSON booleans are not valid ordinals.
+        for side in ("source", "promotion"):
+            with self.subTest(side=side):
+                p = copy.deepcopy(self.p)
+                s = copy.deepcopy(self.s)
+                (s if side == "source" else p)["fields"][0]["ordinal"] = True
+                self.assertTrue(check(p, s))
+
     def test_reject_source_allowlist(self):
         s = copy.deepcopy(self.s)
         s["general_android_write_allowlist"] = [s["fields"][0]["id"]]
