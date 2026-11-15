@@ -40,7 +40,7 @@ def check(promotion, source):
     for index, (source_field, promotion_field) in enumerate(zip(source_fields, fields)):
         if not isinstance(source_field, dict) or not isinstance(promotion_field, dict):
             continue
-        if source_field.get("ordinal") != index + 1 or promotion_field.get("ordinal") != index + 1:
+        if any(type(entry.get("ordinal")) is not int or entry["ordinal"] != index + 1 for entry in (source_field, promotion_field)):
             errors.append("field ordinal mismatch at index " + str(index))
         if promotion_field.get("source_evidence") != "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/" + str(index):
             errors.append("stale source evidence pointer at index " + str(index))
