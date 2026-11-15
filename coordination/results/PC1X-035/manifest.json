@@ -1,0 +1,50 @@
+{
+  "task_id": "PC1X-035",
+  "source_commit": "b94b7b3",
+  "status": "in_progress",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "6b8d5f045799e85f315bbd41b370ae5ee28c269e98ea18f091746b29dce971a4",
+      "size": 122865,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundDesignBriefPanel.kt",
+      "sha256": "f6cb2fe6de29a7058a1c224153960d1851bf27ab1b5c04ced1e0d7a897c4c3b2",
+      "size": 3115,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundDesignBrief.kt",
+      "sha256": "1326423153d7fc33ccf62e35bf2704e38d5bab5d4ec28d5b4f085193d4f42871",
+      "size": 2234,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundDesignBriefTest.kt",
+      "sha256": "5a6e64b5fec34f244d5cb7fe9adca8a60c7bdb8260716602b5c164e3da2c4aa5",
+      "size": 1421,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundDesignBriefPanelTest.kt",
+      "sha256": "76873462c788451fa0fbdec03ab0f3b86f24260ac667091e51e4a5f4eaf96880",
+      "size": 1271,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-035/REPORT.md",
+      "sha256": "7daaad501e51269b71fe0554984584e1f176297f65ef672c20faa5f125d18616",
+      "size": 1399,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "7c40d6ae3b94809e1a4aae2dad36c286de1b264063ad53a5884e7fb7bbdfb14c",
+      "size": 9497745,
+      "storage": "local_only",
+      "note": "Debug APK, not installed"
+    }
+  ]
+}
