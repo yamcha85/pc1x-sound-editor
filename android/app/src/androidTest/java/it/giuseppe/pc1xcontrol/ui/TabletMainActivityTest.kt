@@ -112,7 +112,7 @@ class TabletMainActivityTest {
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
-        compose.onNodeWithText("MIDI SETUP", substring = false).assertIsDisplayed()
+        compose.onNodeWithText("MANUAL PROGRAM").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("Orchestra · 128 sounds").assertIsDisplayed()
         compose.onNodeWithText("Primary", substring = false).performClick()
