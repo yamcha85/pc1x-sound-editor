@@ -33,25 +33,39 @@
       "id": "C-PC1X-003",
       "title": "Matrice dei controlli timbrici disponibili per diverse famiglie di suoni, con fonti",
       "priority": 1,
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "C-PC1X-002"
       ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-003-timbre-matrix.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-003"
+      "result_dir": "coordination/coordinator-results/C-PC1X-003",
+      "evidence": "Documentation and report committed; no real audio or hardware test"
     },
     {
       "id": "C-PC1X-004",
       "title": "Rubrica di confronto audio PC1X e reference con risultati ripetibili",
       "priority": 2,
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "C-PC1X-002"
       ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-004-audio-evaluation.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-004"
+      "result_dir": "coordination/coordinator-results/C-PC1X-004",
+      "evidence": "Documentation and report committed; no real audio or hardware test"
+    },
+    {
+      "id": "C-PC1X-005",
+      "title": "Regole e validatore per ricette PC1X vincolate dalla evidence allowlist",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "C-PC1X-003"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-005-program-compiler-spec.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-005"
     }
   ]
 }
