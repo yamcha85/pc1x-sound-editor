@@ -454,7 +454,7 @@
       "id": "PC1X-026",
       "title": "Android: persistenza locale sicura della cronologia sintetica offline",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-025",
         "PC1X-017"
@@ -465,7 +465,9 @@
       "claimed_at_utc": "2026-11-15T01:59:33Z",
       "submitted_at_utc": "2026-11-15T02:10:12Z",
       "result_commit": "4308b990e583c1e0070332bd611b47e601b2e3b1",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-026.md",
+      "review_scope": "Synthetic-only private archive, JVM/CI verified; instrumented Android and physical storage interruption not executed."
     }
   ]
 }
