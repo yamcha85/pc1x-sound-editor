@@ -46,6 +46,11 @@ def check(promotion, source):
             errors.append("stale source evidence pointer at index " + str(index))
     if len(fields) != len(source_fields) or len(fields) != promotion.get("candidate_count") or len(fields) != source.get("candidate_count"):
         errors.append("candidate counts differ")
+    for index, source_field in enumerate(source_fields):
+        if not isinstance(source_field, dict):
+            continue
+        if source_field.get("edit_allowed_in_android_general") is not False or source_field.get("editing_status") != "blocked":
+            errors.append("source field " + str(index) + ": unsafe editability state")
     if source.get("general_android_write_allowlist") != []:
         errors.append("source allowlist must remain empty for this guard revision")
     if promotion.get("approved_for_general_edit") != 0:
