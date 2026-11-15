@@ -1,0 +1,70 @@
+{
+  "task_id": "PC1X-026",
+  "source_commit": "4308b990e583c1e0070332bd611b47e601b2e3b1",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticDraftHistory.kt",
+      "sha256": "bdd971179216e50c88f2f1e1db0a7ab30344eab1515ae71c7254370a8e97d96b",
+      "size": 4076,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticArchive.kt",
+      "sha256": "72eeabba258fbec59827bae9fa507f3a95966577be22570a694f4c1eb392d43a",
+      "size": 4081,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/AndroidSyntheticArchiveStore.kt",
+      "sha256": "85ea432db4533f79174b21927b1c90bbb0ac663cc52d672232649d1fe65622ae",
+      "size": 1579,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SyntheticHistoryPanel.kt",
+      "sha256": "a1a6c396178967829ec0c04722f2b8d332bb5dacdaa5895626931550507fdf88",
+      "size": 8272,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticArchiveTest.kt",
+      "sha256": "a65c87273623109c666a7c06ba1808f3afe0ce90f4204ee156256d01b254861e",
+      "size": 4725,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/pc1x/AndroidSyntheticArchiveStoreTest.kt",
+      "sha256": "62a0313f5277e6b5b2bb1da21786841eaae888c9091850212d58360e90179f37",
+      "size": 1534,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SyntheticHistoryPanelTest.kt",
+      "sha256": "a9b1e6953dc415bcfd86490bf2106a1743bf6e7f9a9e1e5087b22dfe522f7055",
+      "size": 751,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/FEATURES.md",
+      "sha256": "9f148fac243b35f40ce2d4122a92cad0ab806f0958db4eab6b87a346072d2deb",
+      "size": 42019,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/USER_GUIDE.md",
+      "sha256": "ee9a1f2e1b8eb0f5db9ddd02ec15a4c8dd793e2097d4ef818e2d70b01a2d5f85",
+      "size": 20517,
+      "storage": "git"
+    },
+    {
+      "path": "docs/android-synthetic-archive.md",
+      "sha256": "f3d6ad6ac69cd131c93cbae106537b6b4e560998636704311df8264d88f15e95",
+      "size": 1424,
+      "storage": "git"
+    }
+  ],
+  "tablet_tested": false,
+  "instrumented_tests_executed": false,
+  "hardware_tested": false,
+  "private_dumps_published": false
+}
