@@ -127,7 +127,12 @@ class TabletMainActivityTest {
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
         compose.onNodeWithText("CREATE SOUND BRIEF").performClick()
         compose.onNodeWithText("SOUND DESIGN BRIEF").assertIsDisplayed()
-        compose.onNodeWithText("Desired sound (required)").assertIsDisplayed()
+        compose.onNodeWithText("Desired sound (required)")
+            .performScrollTo()
+            .performTextInput("A slow, cinematic pad with a soft attack")
+        compose.onNodeWithText("CREATE BRIEF", substring = false).performScrollTo().performClick()
+        compose.onNodeWithText("IN-MEMORY BRIEF · RESEARCH ONLY").performScrollTo().assertIsDisplayed()
+        screenshot("tablet-sound-brief-landscape.png")
         compose.onNodeWithText("PROGRAMS", substring = false).performClick()
         compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
     }
