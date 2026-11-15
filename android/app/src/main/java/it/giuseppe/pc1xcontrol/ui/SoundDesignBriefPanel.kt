@@ -4,12 +4,16 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.SoundDesignBrief
 
 /** In-memory notes only; no file access, audio analysis, or MIDI. */
 @Composable
 fun SoundDesignBriefPanel() {
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     var request by remember { mutableStateOf("") }
     var artist by remember { mutableStateOf("") }
     var track by remember { mutableStateOf("") }
@@ -46,6 +50,8 @@ fun SoundDesignBriefPanel() {
         Field("Aftertouch", aftertouch) { aftertouch = it }
         Field("Live controls", controls) { controls = it }
         Button(onClick = {
+            keyboardController?.hide()
+            focusManager.clearFocus()
             runCatching { SoundDesignBrief(request, artist, track, segment, audio, character, attack, release, brightness, body, effects, aftertouch, controls).toJson() }
                 .onSuccess { preview = it; error = null }.onFailure { error = it.message; preview = null }
         }) { Text("CREATE BRIEF") }
