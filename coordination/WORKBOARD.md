@@ -80,3 +80,9 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-023 accepted limitatamente al provider/pannello MIDI passivo** ([review](reviews/PC1X-023.md)); CI verde sul commit `24a64b4`. **Attenzione:** `MainActivity` continua ad avviare un transport che può aprire porte autonomamente; l'app non è ancora globalmente passiva.
 - **PC1X-024 pending, priorità 1**: [startup MIDI sicuro e opt-in esplicito](tasks/PC1X-024-safe-midi-startup.md), senza trasmissioni. L'altro agente non è stato avviato.
 - PC1X-007 submitted, PC1X-008/009/014/015/018 blocked. La queue JSON resta la fonte di verità. Nessuna verifica su PC1X reale o OS2.02.
+
+## Revisione 15/11/2026 — CI MIDI e prossima attività Android
+
+- **PC1X-024 resta submitted:** verificato indipendentemente via GitHub Actions il run [43655116837](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43655116837), job build e step Python/Gradle/upload artifact tutti success. Rimangono test API Android mock, race stop/restart/CH345 e prove strumentali; nessuna prova PC1X reale.
+- **PC1X-025 pending, priorità 1:** [cronologia draft offline sintetici e undo/redo Android](tasks/PC1X-025-offline-draft-history.md). Dipendenze già accepted; nessun editing di parametri reali, SysEx export o MIDI TX. L'esecutore lo prende solo alla prossima sessione esplicitamente avviata.
+- Gli stati della tabella storica in cima non sono aggiornati: prevale sempre `queue.json`.
