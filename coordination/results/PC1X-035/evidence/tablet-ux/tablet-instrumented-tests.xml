@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest" tests="8" failures="0" errors="0" skipped="0" time="49.16" timestamp="2026-11-15T13:10:03" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="tabletPortraitLandscapeNavigationAndPrivateSyntheticRestore" classname="it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest" time="15.0" />
+  <testcase name="soundBriefIsReachableOfflineFromBrowser" classname="it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest" time="10.471" />
+  <testcase name="navigationRestoresInLandscapeAndManualResetWorks" classname="it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest" time="7.624" />
+  <testcase name="arbitrarySoundCreatesResearchOnlyBrief" classname="it.giuseppe.pc1xcontrol.ui.SoundDesignBriefPanelTest" time="5.455" />
+  <testcase name="selectCompareAndClear" classname="it.giuseppe.pc1xcontrol.ui.ResearchDiffPanelTest" time="2.293" />
+  <testcase name="layerSelectionAndRawEvidenceAreVisible" classname="it.giuseppe.pc1xcontrol.ui.ResearchLayerViewTest" time="2.611" />
+  <testcase name="showsPreviewAndDisablesUnavailableActions" classname="it.giuseppe.pc1xcontrol.ui.OfflineEditPreviewTest" time="2.57" />
+  <testcase name="freshStoreInstanceRecoversSavedHistory" classname="it.giuseppe.pc1xcontrol.pc1x.AndroidSyntheticArchiveStoreTest" time="0.159" />
+</testsuite>

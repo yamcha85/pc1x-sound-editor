@@ -1,7 +1,7 @@
 {
   "task_id": "PC1X-035",
-  "source_commit": "b94b7b3",
-  "status": "in_progress",
+  "source_commit": "9a34f3e639c46e2762ea32b8682e824dcd0c601d",
+  "status": "submitted",
   "artifacts": [
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
@@ -11,8 +11,8 @@
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundDesignBriefPanel.kt",
-      "sha256": "f6cb2fe6de29a7058a1c224153960d1851bf27ab1b5c04ced1e0d7a897c4c3b2",
-      "size": 3115,
+      "sha256": "69ff526994c3012e2d3a14c55da549c130b2b1fe0bd1318fd958d2a4184b388d",
+      "size": 3438,
       "storage": "git"
     },
     {
@@ -34,17 +34,117 @@
       "storage": "git"
     },
     {
-      "path": "coordination/results/PC1X-035/REPORT.md",
-      "sha256": "7daaad501e51269b71fe0554984584e1f176297f65ef672c20faa5f125d18616",
-      "size": 1399,
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/TabletMainActivityTest.kt",
+      "sha256": "adeefc8ee19d60f7774880218b69dd38cddc3c0ab3aa66d4c976a93225f61581",
+      "size": 9362,
       "storage": "git"
     },
     {
-      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
-      "sha256": "7c40d6ae3b94809e1a4aae2dad36c286de1b264063ad53a5884e7fb7bbdfb14c",
-      "size": 9497745,
-      "storage": "local_only",
-      "note": "Debug APK, not installed"
+      "path": "tools/run_android_tablet_ux_qa.sh",
+      "sha256": "c9d402c7746b5463c8f83df8932b939e1259e80894c79dfa06e4481afc4de9e0",
+      "size": 1679,
+      "storage": "git"
+    },
+    {
+      "path": "schemas/sound-design-brief.schema.json",
+      "sha256": "4abc2dbd88f782ac89f908bbafb3d285fe9a27c836da4be7708cf22223fd97fb",
+      "size": 4941,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-035/REPORT.md",
+      "sha256": "61a232776c344f2b5e4ce3951d605ad5140830ead9b1d5e936392e73e822b96e",
+      "size": 4208,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-035/evidence/tablet-ux/sound-design-brief-form-landscape.png",
+      "sha256": "136afdf6681de873048d2c0a0e2f5de3270228dee3b9a186d9c99170b527a23d",
+      "size": 147885,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-035/evidence/tablet-ux/sound-design-brief-preview-landscape.png",
+      "sha256": "490e74708ebdff67f31d1addcbf97f6ec3d6732fc41aa7fee19d142a104ee9d3",
+      "size": 118670,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-035/evidence/tablet-ux/tablet-display.txt",
+      "sha256": "e8570d5230a8731b138dcc0d6236151623935b38b35635e73548fc59edb32e62",
+      "size": 47,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-035/evidence/tablet-ux/tablet-instrumented-tests.xml",
+      "sha256": "f0f3ead672634cad1d5bdf554adcfa9ef6cbe1af97c80acad35d78428a03e6d2",
+      "size": 1540,
+      "storage": "git"
+    }
+  ],
+  "ci_runs": [
+    {
+      "name": "PC1X Next Android",
+      "run_id": 43716860367,
+      "url": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43716860367",
+      "head_sha": "9a34f3e639c46e2762ea32b8682e824dcd0c601d",
+      "conclusion": "success",
+      "notes": "Android build, JVM tests, debug APK"
+    },
+    {
+      "name": "Android tablet offline UX QA",
+      "run_id": 43716860499,
+      "url": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43716860499",
+      "head_sha": "9a34f3e639c46e2762ea32b8682e824dcd0c601d",
+      "conclusion": "success",
+      "notes": "8 instrumented tests, 0 failures/errors/skips; Android 11/API 30 tablet emulator"
+    },
+    {
+      "name": "Android MIDI lifecycle emulator QA",
+      "run_id": 43716860369,
+      "url": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43716860369",
+      "head_sha": "9a34f3e639c46e2762ea32b8682e824dcd0c601d",
+      "conclusion": "success",
+      "notes": "Simulated lifecycle only; no PC1X hardware"
+    },
+    {
+      "name": "Test PC1X viewer and research tools",
+      "run_id": 43717543459,
+      "url": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43717543459",
+      "head_sha": "408a453ae88ebef8d31dc386c479a716b40e83e9",
+      "conclusion": "success",
+      "notes": "Full repository Python suite on synchronized main"
+    }
+  ],
+  "ci_artifacts": [
+    {
+      "name": "pc1x-next-debug",
+      "run_id": 43716860367,
+      "artifact_id": 14163027462,
+      "url": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43716860367/artifacts/14163027462",
+      "archive_size_bytes": 8864602,
+      "archive_sha256": "99d96eb77589f24376cf838495cf871899cfb3e8c69c6d8ae98febf126f9b4a3",
+      "contained_file": "app-debug.apk",
+      "contained_file_size_bytes": 9277761,
+      "contained_file_sha256": "4f154f9f880e26654ce0e40df42530a7ed3fb72b8b4303597589d616c4efe84e",
+      "expires_at_utc": "2027-02-13T13:02:02Z",
+      "installed": false
+    },
+    {
+      "name": "android-test-results",
+      "run_id": 43716860367,
+      "artifact_id": 14162978039,
+      "url": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43716860367/artifacts/14162978039",
+      "archive_size_bytes": 49618,
+      "expires_at_utc": "2027-02-13T13:02:02Z"
+    },
+    {
+      "name": "pc1x-tablet-offline-ux-evidence",
+      "run_id": 43716860499,
+      "artifact_id": 14163300895,
+      "url": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43716860499/artifacts/14163300895",
+      "archive_size_bytes": 1439508,
+      "expires_at_utc": "2027-02-13T13:02:02Z"
     }
   ]
 }
