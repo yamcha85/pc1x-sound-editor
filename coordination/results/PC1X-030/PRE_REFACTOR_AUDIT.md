@@ -1,0 +1,5 @@
+# PC1X-030 — audit preliminare del seam
+
+Il controllo `javap` dell'SDK Android 35 locale mostra che `MidiManager`, `MidiDevice` e `MidiDeviceInfo` sono classi `final`, e il codice di produzione crea direttamente gestori, handler/thread, receiver e porta USB. Un fake per ereditarietà delle API MIDI non è disponibile. Costruire oggetti `MidiDeviceInfo` con layout Parcel interni non pubblici non fornirebbe un test robusto. `UsbManager`, `UsbDevice`, `UsbDeviceConnection`, `UsbInterface` e `UsbEndpoint` risultano invece classi non final nell'SDK consultato, ma contesto, permessi, thread e lifecycle sono tuttora intrecciati.
+
+Un seam affidabile dovrebbe isolare enumerazione, apertura asincrona, porte e chiusura in adapter iniettabili, con controllo deterministico dei callback e delle risorse. Per USB dovrebbe preservare selezione endpoint, claim/release e concorrenza di `DirectUsbMidi`. L'estrazione attraversa il percorso produttivo e può modificare ordering, chiusure o safety RX: non è sufficiente un fake indipendente o un controllo testuale. Questa nota registra il rischio prima di qualunque refactoring; nessun dispositivo viene aperto o contattato.
