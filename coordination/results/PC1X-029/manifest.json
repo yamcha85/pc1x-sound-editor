@@ -1,0 +1,39 @@
+{
+  "task_id": "PC1X-029",
+  "source_commit": "b9fca78bb909a543e47610382bc71daee80af716",
+  "artifacts": [
+    {
+      "path": ".github/workflows/android-midi-emulator-qa.yml",
+      "sha256": "55eca967e64bcd41f7c6910ecda8086cabb32dc248301e482b07d5c7118eb28e",
+      "size": 1802,
+      "storage": "git"
+    },
+    {
+      "path": "tools/run_android_midi_emulator_qa.sh",
+      "sha256": "11fbade949f0020f546a580aa71b2d24040cd41c614dea7ae464ada7c32f7585",
+      "size": 432,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/MidiLifecycleEmulatorTest.kt",
+      "sha256": "42f395b4eefa68176a0ec0671a47316ea9ac66f320ff815ca0aba2982672ed46",
+      "size": 5408,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-029/instrumentation-results.xml",
+      "sha256": "5fc038e260e3305fa2a1d6314d9317826103bf8c37a2ffb84e23e7242e1962c0",
+      "size": 874,
+      "storage": "git"
+    }
+  ],
+  "emulator_tested": true,
+  "instrumented_test_count": 3,
+  "instrumented_failures": 0,
+  "instrumented_skipped": 0,
+  "transport": "fake",
+  "tablet_tested": false,
+  "physical_midi_tested": false,
+  "midi_sent": false,
+  "private_dumps_published": false
+}
