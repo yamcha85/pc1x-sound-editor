@@ -587,7 +587,7 @@
       "id": "PC1X-033",
       "title": "Inventario di risorse, famiglie timbriche e parametri profondi PC1X per Sound Creator",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-019"
       ],
@@ -597,7 +597,9 @@
       "claimed_at_utc": "2026-11-15T10:23:38Z",
       "submitted_at_utc": "2026-11-15T10:26:30Z",
       "result_commit": "3c5981cf725b2d43f9d49b49869848211879a9c4",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-033.md",
+      "review_scope": "Documentary inventory only: six manual-grounded families, 56 PC2 candidates, 0 deep write allowlist; GUI PC2 unavailable, no actual PC1X audio/hardware."
     },
     {
       "id": "PC1X-034",
