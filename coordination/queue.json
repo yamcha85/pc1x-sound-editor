@@ -531,7 +531,7 @@
       "id": "PC1X-030",
       "title": "Android MIDI API isolation tests: lifecycle reale manager e DirectUsbMidi con hardware simulato",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-024",
         "PC1X-027",
@@ -543,7 +543,21 @@
       "claimed_at_utc": "2026-11-15T05:55:13Z",
       "submitted_at_utc": "2026-11-15T06:11:41Z",
       "result_commit": "67a1bac94aadf7b72af40071d1e0703d3ec2c26a",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-030.md"
+    },
+    {
+      "id": "PC1X-031",
+      "title": "Android tablet touch-first UX instrumented QA",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-022",
+        "PC1X-026",
+        "PC1X-029",
+        "PC1X-030"
+      ],
+      "task_file": "coordination/tasks/PC1X-031-android-tablet-touch-ux-instrumented-qa.md"
     }
   ]
 }
