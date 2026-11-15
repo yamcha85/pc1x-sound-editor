@@ -492,7 +492,7 @@
       "id": "PC1X-028",
       "title": "Protocollo e validatore evidenze per futura verifica Android ↔ PC1X MIDI RX read-only",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-024",
         "PC1X-027"
@@ -503,6 +503,26 @@
       "claimed_at_utc": "2026-11-15T03:56:10Z",
       "submitted_at_utc": "2026-11-15T04:01:47Z",
       "result_commit": "f5de9dfb8924e92c199da59c4fddb2d4db27d7cc",
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-028.md",
+      "review_scope": "Accepted documented offline RX evidence schema, validator, tests and verified GitHub Actions run; no physical tablet, USB, MIDI or PC1X validation."
+    },
+    {
+      "id": "PC1X-029",
+      "title": "Android emulator QA MIDI opt-in e lifecycle RX senza hardware",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-024",
+        "PC1X-027",
+        "PC1X-028"
+      ],
+      "task_file": "coordination/tasks/PC1X-029-android-emulator-midi-lifecycle-qa.md",
+      "result_dir": "coordination/results/PC1X-029",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
       "blocking_reason": null
     }
   ]
