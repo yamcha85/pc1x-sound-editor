@@ -11,3 +11,9 @@
 ## Verifica indipendente del 15/11/2026, ciclo successivo
 
 Riletti dal repository entrambi i JSON di evidenza; eseguiti **sei scenari equivalenti in JavaScript** con la stessa logica di controllo del guard Python: baseline valida (0 errori), campo mancante (2 errori), permesso Android non autorizzato (1), gate mancante (1), gate promosso senza review (1), allowlist sorgente non vuota (1). **6/6 scenari con esito atteso**; 56 campi, 10 gate. Non è una esecuzione del file Python né una prova di GitHub Actions: i sei `unittest` Python restano da eseguire e verificare prima di chiudere C-PC1X-010. Nessun accesso hardware, MIDI o modifica dei permessi.
+
+## Audit statico successivo — 15/11/2026
+
+Riletti missione v3, entrambe le code, sorgente Python, sei unittest e workflow `pc1x-promotion-guard.yml`; commit HEAD osservato `573b252e3e87d6de2975eeadf79bdf612e43dd8e`. La pipeline configura Python 3.11 ed esegue esplicitamente discovery dei sei test e audit del catalogo. **Non è disponibile una prova di esecuzione CI:** combined commit statuses vuoto; il metodo di ricerca dei workflow associati al commit restituisce zero run (è limitato ai run PR). Non dedurre che il workflow sia fallito o passato. I test Python restano non attestati.
+
+**Problema statico rilevato:** `check()` costruisce set degli ID senza verificare che ogni ID sia una stringa hashable; input JSON malformati con ID lista/dizionario possono provocare TypeError invece di un errore strutturato. Prima di dichiarare concluso il task aggiungere test negativo e fail-closed controllato per ID non stringa, poi ottenere evidenza di esecuzione reale. Nessuna modifica alla write allowlist.
