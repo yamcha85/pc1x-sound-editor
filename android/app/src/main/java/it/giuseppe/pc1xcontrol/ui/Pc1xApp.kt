@@ -413,6 +413,7 @@ fun Pc1xApp(controller: Pc1xController) {
                     onImport = { importProgram.launch(arrayOf("*/*")) },
                     onClearImport = { importGeneration++; importedProgram = null; importLoading = false },
                     diffContent = {
+                        SyntheticHistoryPanel()
                         ResearchDiffPanel(diffState, diffLoading,
                             onSelect = { side -> if (side == ResearchDiffModel.Side.A) diffPickerA.launch(arrayOf("*/*")) else diffPickerB.launch(arrayOf("*/*")) },
                             onCompare = { diffState = diffModel.compare() },

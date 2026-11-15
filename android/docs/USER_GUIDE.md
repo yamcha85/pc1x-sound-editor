@@ -1,5 +1,13 @@
 # Manuale d'uso
 
+## Simulazione offline delle bozze
+
+In **Advanced → SysEx → Open simulation** puoi provare una cronologia di valori
+inventati: modifica gli slot, usa **Undo**, **Redo** o **Reset** e scegli due
+versioni A/B per confrontarle. Reset crea una versione annullabile; una nuova
+modifica dopo Undo elimina il ramo Redo. Sono conservate al massimo 12 versioni
+in memoria, cancellate lasciando la schermata. I valori non sono parametri PC1X.
+
 ## Inventario MIDI passivo
 
 In **Advanced → MIDI Setup**, il pannello **Passive MIDI Inventory** mostra i
