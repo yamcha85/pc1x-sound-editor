@@ -1,0 +1,80 @@
+{
+  "task_id": "PC1X-031",
+  "source_commit": "f2b00d123ba06d4c418c7c463afa575d974f5583",
+  "artifacts": [
+    {
+      "path": ".github/workflows/android-tablet-ux-qa.yml",
+      "sha256": "2aeafbee53e0629ab8134883777578956ce501cfae17436af9fb9a101068e281",
+      "size": 1745,
+      "storage": "git"
+    },
+    {
+      "path": "tools/run_android_tablet_ux_qa.sh",
+      "sha256": "59fe5faa72eb1b9e7af8d83dff2163695b7782680273464ced3ec6370712de77",
+      "size": 1552,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "1104b8597be451c89d355898a6b762a2edbd81758897db2e8b68e0dbf497e2b1",
+      "size": 122435,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/TabletMainActivityTest.kt",
+      "sha256": "af0904006a75c4b963401db806d28f4d097dbff6514c44a168a43d51df70e90a",
+      "size": 6576,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-031/instrumentation-results.xml",
+      "sha256": "bd60cd6c10e163d32533c8b6b058fa3a958fe15265958af35c07f6716bfeddf7",
+      "size": 1117,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-031/display.txt",
+      "sha256": "e8570d5230a8731b138dcc0d6236151623935b38b35635e73548fc59edb32e62",
+      "size": 47,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-031/tablet-browser-landscape.png",
+      "sha256": "9d6cbb181d5062c443e7090a8ada44ea0c386a421ad6bed5e7ef73031bdc76b3",
+      "size": 172578,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-031/tablet-diff-landscape.png",
+      "sha256": "b99233a3b8a6ccfc6424490a82c4c6003822a85cb1d01afe2f66014dec16c975",
+      "size": 209345,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-031/tablet-browser-portrait.png",
+      "sha256": "13ddfd76eade30673bda30bfbd35275e0bfc297eb047e49658d8f73948c83380",
+      "size": 190404,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-031/tablet-diff-portrait.png",
+      "sha256": "361cdb935cbc7cb9f825a1337651f8d9820b689eb8136cc483f485773d16be35",
+      "size": 332294,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-031/tablet-history-portrait.png",
+      "sha256": "6a542a0a720c1e672c9eade227797bb6e6a8e3efc6f33195104c0998e2a643d8",
+      "size": 330687,
+      "storage": "git"
+    }
+  ],
+  "emulator_tested": true,
+  "instrumented_test_count": 5,
+  "instrumented_failures": 0,
+  "instrumented_skipped": 0,
+  "physical_tablet_tested": false,
+  "physical_midi_tested": false,
+  "midi_sent": false,
+  "private_dumps_published": false
+}

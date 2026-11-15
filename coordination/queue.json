@@ -550,7 +550,7 @@
       "id": "PC1X-031",
       "title": "Android tablet touch-first UX instrumented QA",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-022",
         "PC1X-026",
@@ -560,7 +560,10 @@
       "task_file": "coordination/tasks/PC1X-031-android-tablet-touch-ux-instrumented-qa.md",
       "claimed_at_utc": "2026-11-15T07:00:25Z",
       "owner": "PC1X Next",
-      "result_dir": "coordination/results/PC1X-031"
+      "result_dir": "coordination/results/PC1X-031",
+      "submitted_at_utc": "2026-11-15T09:37:31Z",
+      "result_commit": "f2b00d123ba06d4c418c7c463afa575d974f5583",
+      "blocking_reason": null
     }
   ]
 }

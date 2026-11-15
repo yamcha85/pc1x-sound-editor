@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest" tests="5" failures="0" errors="0" skipped="0" time="35.005" timestamp="2026-11-15T09:34:19" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="tabletPortraitLandscapeNavigationAndPrivateSyntheticRestore" classname="it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest" time="20.113" />
+  <testcase name="selectCompareAndClear" classname="it.giuseppe.pc1xcontrol.ui.ResearchDiffPanelTest" time="6.625" />
+  <testcase name="layerSelectionAndRawEvidenceAreVisible" classname="it.giuseppe.pc1xcontrol.ui.ResearchLayerViewTest" time="3.36" />
+  <testcase name="showsPreviewAndDisablesUnavailableActions" classname="it.giuseppe.pc1xcontrol.ui.OfflineEditPreviewTest" time="2.515" />
+  <testcase name="freshStoreInstanceRecoversSavedHistory" classname="it.giuseppe.pc1xcontrol.pc1x.AndroidSyntheticArchiveStoreTest" time="0.008" />
+</testsuite>
