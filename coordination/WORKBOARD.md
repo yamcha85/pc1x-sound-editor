@@ -104,3 +104,9 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-029 accepted** limitatamente ai tre test Android strumentali su emulatore API 30 con trasporto fake: [review](reviews/PC1X-029.md), [run 43680363226](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43680363226), job emulator-fake-lifecycle success, XML 3/3 senza errori, artifact presente. Non esercita AndroidMidiManager/DirectUsbMidi reali né PC1X fisica.
 - **PC1X-030 pending, priorità 1:** [isolamento API MIDI Android e USB con test strumentali](tasks/PC1X-030-android-midi-api-isolation-tests.md); verifica invocazioni reali del codice produttivo con periferiche simulate, stop/restart e race, senza invio MIDI. Attende l'esecutore.
 - **PC1X-024 submitted**, **007 submitted**, **008/009/014/015/018 blocked** invariati; nessuna verifica fisica tablet, USB o PC1X e nessuna compatibilità OS provata. Gli stati storici sopra possono essere obsoleti: prevale `queue.json`.
+
+## Revisione coordinatore — 15/11/2026, PC1X-030
+
+- **PC1X-030 accepted** per sei test strumentali Android su emulatore (tre su classi produttive con API mock), con [review](reviews/PC1X-030.md) e [run CI verificato](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43683387466). Nessuna prova su USB/PC1X fisica.
+- **PC1X-031 pending, priorità 1**: [QA touch Android su emulatore tablet](tasks/PC1X-031-android-tablet-touch-ux-instrumented-qa.md), con landscape/portrait, navigazione offline, screenshot e XML di test. L'altro agente non è stato avviato.
+- PC1X-024 resta submitted; i blocchi legati a file proprietari/hardware non sono risolti. `queue.json` prevale sulla tabella storica iniziale di questa bacheca.
