@@ -84,6 +84,21 @@ class PromotionConsistencyTest(unittest.TestCase):
                 s["fields"][0][key] = value
                 self.assertTrue(check(self.p, s))
 
+    def test_reject_synchronized_truncation(self):
+        # Both matrices and counters can agree while silently dropping a field.
+        p, s = copy.deepcopy(self.p), copy.deepcopy(self.s)
+        p["fields"].pop()
+        s["fields"].pop()
+        p["candidate_count"] = s["candidate_count"] = 55
+        self.assertTrue(check(p, s))
+
+    def test_reject_boolean_candidate_count(self):
+        for side in ("source", "promotion"):
+            with self.subTest(side=side):
+                p, s = copy.deepcopy(self.p), copy.deepcopy(self.s)
+                (s if side == "source" else p)["candidate_count"] = True
+                self.assertTrue(check(p, s))
+
     def test_reject_source_allowlist(self):
         s = copy.deepcopy(self.s)
         s["general_android_write_allowlist"] = [s["fields"][0]["id"]]
