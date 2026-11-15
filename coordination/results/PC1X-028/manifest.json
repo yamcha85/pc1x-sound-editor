@@ -1,0 +1,53 @@
+{
+  "task_id": "PC1X-028",
+  "source_commit": "f5de9dfb8924e92c199da59c4fddb2d4db27d7cc",
+  "artifacts": [
+    {
+      "path": ".github/workflows/rx-evidence-validator.yml",
+      "sha256": "c4ee0378700eca981a5fd0ecb0ea8db2f1599e7fce3ed6e71a374136f3ae4ef9",
+      "size": 1396,
+      "storage": "git"
+    },
+    {
+      "path": "docs/android-pc1x-rx-hardware-validation.md",
+      "sha256": "98c1acbce13a97256e76233acec65bda2d19efb3a8c672b8c2a2a3043e7b7d7a",
+      "size": 5136,
+      "storage": "git"
+    },
+    {
+      "path": "schemas/android-pc1x-rx-evidence-v1.schema.json",
+      "sha256": "06160b8cc6b16d807ae47e4edaff4386b2219ae8d5438b00b3a095a1c3bcdaf6",
+      "size": 5804,
+      "storage": "git"
+    },
+    {
+      "path": "tools/validate_android_pc1x_rx_evidence.py",
+      "sha256": "eeec6c65b1d2a276c4e627f978d2b04d50f598e4d8e71583381e29e94146d933",
+      "size": 8630,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_android_pc1x_rx_evidence.py",
+      "sha256": "a95f58e56c77192159685191cd296feaa0bf6bd0210221151e7cc90cffba0a33",
+      "size": 5671,
+      "storage": "git"
+    },
+    {
+      "path": "tests/fixtures/android-pc1x-rx-synthetic.json",
+      "sha256": "0de05a556d1db032cb929c3cd1452d80c89de628a1ea613711e5ad5fdb543f97",
+      "size": 2103,
+      "storage": "git"
+    },
+    {
+      "path": "tests/fixtures/android-pc1x-rx-synthetic-events.json",
+      "sha256": "00ac7e14f1b07fda43ef648ed221e77dd1110f909756a6f8f77a8bc143239900",
+      "size": 2327,
+      "storage": "git"
+    }
+  ],
+  "tablet_tested": false,
+  "hardware_tested": false,
+  "midi_sent": false,
+  "midi_received": false,
+  "private_dumps_published": false
+}

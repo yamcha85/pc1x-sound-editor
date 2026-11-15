@@ -492,7 +492,7 @@
       "id": "PC1X-028",
       "title": "Protocollo e validatore evidenze per futura verifica Android ↔ PC1X MIDI RX read-only",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-024",
         "PC1X-027"
@@ -501,8 +501,8 @@
       "result_dir": "coordination/results/PC1X-028",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-15T03:56:10Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-15T04:01:47Z",
+      "result_commit": "f5de9dfb8924e92c199da59c4fddb2d4db27d7cc",
       "blocking_reason": null
     }
   ]
