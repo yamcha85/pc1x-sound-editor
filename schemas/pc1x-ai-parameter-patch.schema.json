@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X External AI Parameter Patch — proposal only v0.1",
+  "description": "Proposal created manually or by any external AI. Validation does not imply safe editing, MIDI write, synth rendering or successful program installation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "instrument",
+    "mode",
+    "source_program",
+    "changes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "instrument": {
+      "const": "Kurzweil PC1X internal sound engine"
+    },
+    "mode": {
+      "const": "dry_run"
+    },
+    "source_program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os_version",
+        "program_identity",
+        "sha256"
+      ],
+      "properties": {
+        "os_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "program_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parameter_id",
+          "layer_index",
+          "expected_current_value",
+          "proposed_value"
+        ],
+        "properties": {
+          "parameter_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "expected_current_value": {
+            "type": [
+              "string",
+              "integer",
+              "number",
+              "boolean"
+            ]
+          },
+          "proposed_value": {
+            "type": [
+              "string",
+              "integer",
+              "number",
+              "boolean"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "author": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

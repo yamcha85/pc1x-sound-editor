@@ -5,7 +5,7 @@
   "executor": "ChatGPT coordinator ONLY — PC1X Next MUST NOT execute or update",
   "mission": "docs/SOUND-DESIGN-MISSION.md",
   "rules": "coordination/DUAL-QUEUE-RULES.md",
-  "notes": "Exclusive coordinator task queue; Codex/PC1X Next must not claim, edit, close or execute its tasks.",
+  "notes": "Mission v3: complete PC1X PARAMETER EDITOR and external AI patch interoperability, no built-in sound generation and no MCP until later. This is coordinator-only queue; Codex may not execute it.",
   "tasks": [
     {
       "id": "C-PC1X-001",
@@ -81,6 +81,42 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-006",
       "result_commit": null,
       "review_scope": "Documented six factory-bank-0 starting candidates with manual-page provenance and explicit uncertainty; selection rubric and static consistency test; no audio, PC1X hardware, OS or deep edit validation."
+    },
+    {
+      "id": "C-PC1X-007",
+      "title": "Registro parametri PC1X e contratto JSON indipendente da AI esterne",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-006"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-007-parameter-contract.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-007"
+    },
+    {
+      "id": "C-PC1X-008",
+      "title": "Validatore fail-closed per patch parametriche JSON create da AI esterne",
+      "priority": 1,
+      "status": "pending",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-007"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-008-patch-validator.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-008"
+    },
+    {
+      "id": "C-PC1X-009",
+      "title": "Matrice di promozione read-only → editing PC1X verificato",
+      "priority": 1,
+      "status": "pending",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-007"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-009-editability-evidence.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-009"
     }
   ]
 }

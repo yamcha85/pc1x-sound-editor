@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X Parameter Registry — evidence-scoped read-only v0.1",
+  "description": "Editor-facing parameter catalog derived from v0.14 evidence; catalog entry does NOT authorize modification of a device.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "instrument",
+    "generated_from",
+    "supported_scope",
+    "candidate_count",
+    "writable_count",
+    "parameters"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "instrument": {
+      "const": "Kurzweil PC1X internal sound engine"
+    },
+    "generated_from": {
+      "type": "string"
+    },
+    "supported_scope": {
+      "type": "string"
+    },
+    "candidate_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "writable_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "display_name",
+          "category",
+          "scope",
+          "location",
+          "value_encoding",
+          "value_constraints",
+          "access",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "layer",
+              "program",
+              "setup",
+              "unknown"
+            ]
+          },
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "layer_relative_offset_candidate",
+              "width_bytes_candidate"
+            ],
+            "properties": {
+              "layer_relative_offset_candidate": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "width_bytes_candidate": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "candidate_offsets_per_layer": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "value_encoding": {
+            "type": "string"
+          },
+          "value_constraints": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "valid_write_range",
+              "enum_verified_pc1x",
+              "units_verified_pc1x"
+            ],
+            "properties": {
+              "valid_write_range": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "enum_verified_pc1x": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                }
+              },
+              "units_verified_pc1x": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "access": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode",
+              "can_stage_edit",
+              "can_export_installable",
+              "can_transmit"
+            ],
+            "properties": {
+              "mode": {
+                "enum": [
+                  "candidate_read_only",
+                  "documented_read_only",
+                  "offline_edit_verified",
+                  "device_write_verified"
+                ]
+              },
+              "can_stage_edit": {
+                "type": "boolean"
+              },
+              "can_export_installable": {
+                "type": "boolean"
+              },
+              "can_transmit": {
+                "type": "boolean"
+              }
+            }
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "levels",
+              "ambiguity",
+              "missing_proof",
+              "context",
+              "pc2_samples_only"
+            ],
+            "properties": {
+              "levels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "ambiguity": {
+                "type": "string"
+              },
+              "missing_proof": {
+                "type": "string"
+              },
+              "context": {
+                "type": "object"
+              },
+              "pc2_samples_only": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
