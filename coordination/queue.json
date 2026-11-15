@@ -571,7 +571,7 @@
       "id": "PC1X-032",
       "title": "Ripristino navigazione tablet Android dopo ricreazione Activity",
       "priority": 2,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-031"
       ],
@@ -581,7 +581,9 @@
       "claimed_at_utc": "2026-11-15T10:04:30Z",
       "submitted_at_utc": "2026-11-15T10:23:20Z",
       "result_commit": "ef558266404385d1e25c79cb6d7d9b555390eb52",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-032.md",
+      "review_scope": "Accepted emulator navigation state restoration: 6 instrumented tests and successful CI; no process death, physical tablet, USB-MIDI or PC1X hardware proof."
     },
     {
       "id": "PC1X-033",
