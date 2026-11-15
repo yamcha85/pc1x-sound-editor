@@ -35,6 +35,15 @@ def check(promotion, source):
         errors.append("duplicate field ID")
     if set(source_ids) != set(promotion_ids):
         errors.append("source/promotion field IDs differ")
+    if source_ids != promotion_ids:
+        errors.append("source/promotion field ordering differs; evidence pointers may be stale")
+    for index, (source_field, promotion_field) in enumerate(zip(source_fields, fields)):
+        if not isinstance(source_field, dict) or not isinstance(promotion_field, dict):
+            continue
+        if source_field.get("ordinal") != index + 1 or promotion_field.get("ordinal") != index + 1:
+            errors.append("field ordinal mismatch at index " + str(index))
+        if promotion_field.get("source_evidence") != "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/" + str(index):
+            errors.append("stale source evidence pointer at index " + str(index))
     if len(fields) != len(source_fields) or len(fields) != promotion.get("candidate_count") or len(fields) != source.get("candidate_count"):
         errors.append("candidate counts differ")
     if source.get("general_android_write_allowlist") != []:
