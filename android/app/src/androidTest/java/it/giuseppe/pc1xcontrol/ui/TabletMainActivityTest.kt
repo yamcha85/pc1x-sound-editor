@@ -1,0 +1,84 @@
+package it.giuseppe.pc1xcontrol.ui
+
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
+import android.graphics.Bitmap
+import android.util.Log
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import it.giuseppe.pc1xcontrol.MainActivity
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+
+/** Offline-only navigation on an isolated emulator; no MIDI opt-in or Program selection. */
+@RunWith(AndroidJUnit4::class)
+class TabletMainActivityTest {
+    @get:Rule val compose = createAndroidComposeRule<MainActivity>()
+    private fun orientation(request: Int, expected: Int) {
+        compose.activity.runOnUiThread { compose.activity.requestedOrientation = request }
+        compose.waitUntil(15_000) { compose.activity.resources.configuration.orientation == expected }
+        compose.waitForIdle()
+        val dm = compose.activity.resources.displayMetrics
+        val config = compose.activity.resources.configuration
+        Log.i("TABLET_QA", "orientation=$expected pixels=${dm.widthPixels}x${dm.heightPixels} density=${dm.densityDpi} screenDp=${config.screenWidthDp}x${config.screenHeightDp}")
+        assertTrue("Tablet width must be at least 600 dp", config.screenWidthDp >= 600)
+    }
+    private fun screenshot(name: String) {
+        compose.waitForIdle()
+        val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+        assertNotNull("Emulator screenshot unavailable", bitmap)
+        File(compose.activity.filesDir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        bitmap.recycle()
+    }
+    private fun openSysEx() {
+        compose.onNodeWithText("ADVANCED").performClick()
+        compose.onNodeWithText("SYSEX", substring = false).performClick()
+        compose.onNodeWithText("COMPARE LOCAL PROGRAMS · READ ONLY").performScrollTo().assertIsDisplayed()
+    }
+    @Test fun tabletPortraitLandscapeNavigationAndPrivateSyntheticRestore() {
+        orientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
+        compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+        compose.onNodeWithText("Orchestra", substring = false).performClick()
+        compose.onNodeWithText("Orchestra · 128 sounds").assertIsDisplayed()
+        screenshot("tablet-browser-landscape.png")
+        openSysEx()
+        compose.onNodeWithText("CHOOSE A").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("CHOOSE B").performScrollTo().assertIsDisplayed()
+        screenshot("tablet-diff-landscape.png")
+        compose.onNodeWithText("OPEN SIMULATION").performScrollTo().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("New session: no saved simulation.")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("CHANGE SLOT 1").performScrollTo().performClick()
+        compose.onNodeWithText("Synthetic slots: 1 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("UNDO").performScrollTo().performClick()
+        compose.onNodeWithText("Synthetic slots: 0 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("REDO").performScrollTo().performClick()
+        compose.onNodeWithText("Synthetic slots: 1 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("SAVE", substring = false).performScrollTo().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Synthetic simulation saved privately.")).fetchSemanticsNodes().isNotEmpty() }
+        orientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
+        compose.onNodeWithText("CHOOSE A").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("CHOOSE B").performScrollTo().assertIsDisplayed()
+        screenshot("tablet-diff-portrait.png")
+        compose.activityRule.scenario.recreate()
+        compose.waitForIdle()
+        orientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
+        compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+        screenshot("tablet-browser-portrait.png")
+        openSysEx()
+        compose.onNodeWithText("OPEN SIMULATION").performScrollTo().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Saved simulation restored.")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Synthetic slots: 1 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
+        screenshot("tablet-history-portrait.png")
+    }
+}
