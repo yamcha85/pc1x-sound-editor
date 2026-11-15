@@ -1,0 +1,94 @@
+{
+  "task_id": "PC1X-027",
+  "source_commit": "06c2799887556dc08ad681806790340700dbe999",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/midi/AndroidMidiManager.kt",
+      "sha256": "dbcebadeaf00e3e4ecf74d03ee243a51481c8323bd33caa8d784e641cdcf672c",
+      "size": 21981,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/midi/DirectUsbMidi.kt",
+      "sha256": "036313d7d117c82772b3ff1fbe9e7c2cb7eefe1d696c517553c9eaaa4f107dfd",
+      "size": 6985,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/midi/RxDiagnosticView.kt",
+      "sha256": "6fe6ee53511ef630e3707cac8cdc38b9fd073074f7f0cd1bb3353df7766dfebd",
+      "size": 1873,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/midi/RxDiagnosticsCounter.kt",
+      "sha256": "e8b71d5c7f08647f04b3682ecdad174430c7551c57b469df8876056a63fb5ac9",
+      "size": 1566,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/model/MidiModels.kt",
+      "sha256": "ff1a211937d36a74e4462cc15fe92c67144fc217d2187898c639429afe9e31d2",
+      "size": 1242,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/Pc1xController.kt",
+      "sha256": "dce296ec7891c734b3c92d00fe302d9aeee7fb194f16244075cb81b9f2a1bf5a",
+      "size": 16171,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "7c5a80917cb51135f8bb74e11f295025812ffa1f11f015c461b46a8fc5ebcaf2",
+      "size": 121648,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/RxDiagnosticsPanel.kt",
+      "sha256": "d3198d6ebc7457efabac3f31d680d3e2c446993f5d380da51c929d54c0519cd1",
+      "size": 2464,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/midi/RxDiagnosticsTest.kt",
+      "sha256": "6805573dc0699c2c8667e6ed1a150177d7bdc553b775325bed7a4c6027392684",
+      "size": 3450,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/RxDiagnosticsPanelTest.kt",
+      "sha256": "c3f070289d874dc0a3c4bfadf411b9e55495c17ab91c877153c4403ae7fb151c",
+      "size": 960,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_android_rx_diagnostics_source.py",
+      "sha256": "e98f8dcfa550b66bcbc6fa334c8a47d712efd3b20627eea7f741b1bc109a3aab",
+      "size": 1362,
+      "storage": "git"
+    },
+    {
+      "path": ".github/workflows/android.yml",
+      "sha256": "f963ff52b423471dade1d3d26df257b1a80f3f08657cc3bd6fad68ed37146670",
+      "size": 2017,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/USER_GUIDE.md",
+      "sha256": "cb2633d58be5ecca5cf0f7857de942fd824c35b0fdad30598552f06ede081db2",
+      "size": 20977,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/FEATURES.md",
+      "sha256": "110233a40c5f5ebc2ce9e034a514145cbd4069279170db2de97c5de4600bf51a",
+      "size": 42268,
+      "storage": "git"
+    }
+  ],
+  "tablet_tested": false,
+  "instrumented_tests_executed": false,
+  "physical_midi_tested": false,
+  "private_dumps_published": false
+}
