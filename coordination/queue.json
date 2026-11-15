@@ -511,7 +511,7 @@
       "id": "PC1X-029",
       "title": "Android emulator QA MIDI opt-in e lifecycle RX senza hardware",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-024",
         "PC1X-027",
@@ -520,7 +520,7 @@
       "task_file": "coordination/tasks/PC1X-029-android-emulator-midi-lifecycle-qa.md",
       "result_dir": "coordination/results/PC1X-029",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-15T04:57:16Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
