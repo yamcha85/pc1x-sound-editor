@@ -120,6 +120,20 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-009",
       "result_commit": "ce096d2d7032c322848f355c9b882f45282a724e",
       "evidence": "56-field promotion matrix with ten fail-closed gates; documentary-only, 0/56 editable, no hardware or MIDI test."
+    },
+    {
+      "id": "C-PC1X-010",
+      "title": "Guardrail di coerenza per la matrice di promozione PC1X",
+      "priority": 1,
+      "status": "in_progress",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-007",
+        "C-PC1X-009"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-010-promotion-consistency-guard.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-010",
+      "evidence": "56 IDs/10 gates crosschecked with GitHub JSON in JS; Python guard and 6 synthetic unittest cases committed, not executed yet"
     }
   ]
 }
