@@ -17,3 +17,8 @@ Riletti dal repository entrambi i JSON di evidenza; eseguiti **sei scenari equiv
 Riletti missione v3, entrambe le code, sorgente Python, sei unittest e workflow `pc1x-promotion-guard.yml`; commit HEAD osservato `573b252e3e87d6de2975eeadf79bdf612e43dd8e`. La pipeline configura Python 3.11 ed esegue esplicitamente discovery dei sei test e audit del catalogo. **Non è disponibile una prova di esecuzione CI:** combined commit statuses vuoto; il metodo di ricerca dei workflow associati al commit restituisce zero run (è limitato ai run PR). Non dedurre che il workflow sia fallito o passato. I test Python restano non attestati.
 
 **Problema statico rilevato:** `check()` costruisce set degli ID senza verificare che ogni ID sia una stringa hashable; input JSON malformati con ID lista/dizionario possono provocare TypeError invece di un errore strutturato. Prima di dichiarare concluso il task aggiungere test negativo e fail-closed controllato per ID non stringa, poi ottenere evidenza di esecuzione reale. Nessuna modifica alla write allowlist.
+
+
+## Correzione fail-closed — 15/11/2026
+
+Commit `9fe845d`: `check()` rifiuta ora radici JSON non-oggetto e ID nulli, vuoti, numerici o non hashable (liste/dizionari) prima di costruire set, restituendo errori strutturati anziché eccezioni. Commit `f1deb93`: due test unittest aggiuntivi coprono questi casi, portando la suite da 6 a 8 metodi. La pipeline esistente include automaticamente i nuovi test tramite discovery. **I test Python e la CI non sono ancora attestati come eseguiti:** i controlli commit status sono vuoti e l'endpoint workflow disponibile filtra soltanto i run da PR. Non dichiarare il task done senza esecuzione verificata. Allowlist invariata 0/56, nessun MIDI.
