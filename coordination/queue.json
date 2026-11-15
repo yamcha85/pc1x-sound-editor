@@ -550,7 +550,7 @@
       "id": "PC1X-031",
       "title": "Android tablet touch-first UX instrumented QA",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-022",
         "PC1X-026",
@@ -563,7 +563,9 @@
       "result_dir": "coordination/results/PC1X-031",
       "submitted_at_utc": "2026-11-15T09:37:31Z",
       "result_commit": "f2b00d123ba06d4c418c7c463afa575d974f5583",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-031.md",
+      "review_scope": "Emulator tablet Android 11/API30 UI QA: 5 instrumented tests and CI jobs verified; synthetic-only; no physical tablet, USB MIDI or PC1X hardware validation"
     }
   ]
 }
