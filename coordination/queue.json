@@ -433,7 +433,7 @@
       "id": "PC1X-025",
       "title": "Android: cronologia draft sintetici offline, undo/redo e snapshot senza export",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-016",
         "PC1X-017",
@@ -446,7 +446,9 @@
       "claimed_at_utc": "2026-11-15T00:53:30Z",
       "submitted_at_utc": "2026-11-15T01:02:42Z",
       "result_commit": "efde1ce44067bd11c79b312508323a5813c7c433",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-025.md",
+      "review_scope": "Accepted synthetic offline history source, JVM/CI and APK build; no instrumented tablet, PC1X hardware or real Program editing."
     }
   ]
 }
