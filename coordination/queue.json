@@ -468,6 +468,23 @@
       "blocking_reason": null,
       "review_file": "coordination/reviews/PC1X-026.md",
       "review_scope": "Synthetic-only private archive, JVM/CI verified; instrumented Android and physical storage interruption not executed."
+    },
+    {
+      "id": "PC1X-027",
+      "title": "Android: diagnostica sessione MIDI RX con consenso esplicito, nessun TX",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-023",
+        "PC1X-024"
+      ],
+      "task_file": "coordination/tasks/PC1X-027-android-readonly-midi-session-diagnostics.md",
+      "result_dir": "coordination/results/PC1X-027",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
     }
   ]
 }
