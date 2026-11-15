@@ -1,0 +1,5 @@
+# PC1X-033 — Inventario timbrico
+
+Consegnati inventario documentale di sei famiglie e JSON con 56 campi PC2 candidati, separando manuale PC1X, osservazioni PC2 e prove hardware riferite. Consultato localmente il manuale PC1 Musician’s Guide Rev. B ver.4; SHA-256 nel documento. Esempi e controller sono tratti dalla sua appendice C, Program Primary bank 0. OS/algoritmi/ROM non specificati non sono inventati. Fonte dei campi: matrice PC1X-019/atlante v0.14, non nuovi esperimenti; allowlist PC1X generale 0/56. Dieci verifiche prioritarie documentate.
+
+Tentativo d'accesso alla GUI tramite controllo del desktop fallito: `GetCursorPos failed: Accesso negato (0x80070005)`; nessuna nuova prova GUI, audio, hardware o invio MIDI/SysEx. I due byte di OS1.01 sono precedenti osservazioni riferite, originali non riesaminati; non dimostrano semantica o suono. Nessun file proprietario pubblicato. Test `python -m unittest discover -s tests` con dipendenze locali: 180 superati. Dati dell'inventario: coordinate per PC2, unità/range PC1X ignoti quando non dimostrati; controllo pannello/CC e possibili interazioni sono descritti nel documento e nella matrice sorgente.

@@ -587,7 +587,7 @@
       "id": "PC1X-033",
       "title": "Inventario di risorse, famiglie timbriche e parametri profondi PC1X per Sound Creator",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-019"
       ],
@@ -595,8 +595,8 @@
       "result_dir": "coordination/results/PC1X-033",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-15T10:23:38Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-15T10:26:30Z",
+      "result_commit": "3c5981cf725b2d43f9d49b49869848211879a9c4",
       "blocking_reason": null
     },
     {

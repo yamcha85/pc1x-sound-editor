@@ -1,0 +1,24 @@
+{
+  "task_id": "PC1X-033",
+  "source_commit": "3c5981cf725b2d43f9d49b49869848211879a9c4",
+  "artifacts": [
+    {
+      "path": "docs/pc1x-sound-capability-inventory.md",
+      "sha256": "89235d564aa07815af5715c2de38b32a692f618739ab59a2a4c11122677ef84b",
+      "size": 5566,
+      "storage": "git"
+    },
+    {
+      "path": "evidence/pc1x-sound-capability-inventory-v0.1.json",
+      "sha256": "0494acdc6db7ac480e77e1eca73b5bda20969d70fce485d9018967185fa0bc30",
+      "size": 50914,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-033/REPORT.md",
+      "sha256": "e332fa3b5c0136b7a52fd527fca672bd25c38639bd18c38de36f01324bc1b139",
+      "size": 1174,
+      "storage": "git"
+    }
+  ]
+}
