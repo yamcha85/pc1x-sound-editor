@@ -623,7 +623,7 @@
       "id": "PC1X-035",
       "title": "Android: form Sound Design Brief per qualunque suono/riferimento con ricetta read-only",
       "priority": 2,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-031"
       ],
@@ -631,8 +631,8 @@
       "result_dir": "coordination/results/PC1X-035",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-15T10:27:42Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-15T13:17:14Z",
+      "result_commit": "b4299bd4dbba8ac2ee693e1c051f329b5579f723",
       "blocking_reason": null
     },
     {
