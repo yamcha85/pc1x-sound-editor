@@ -99,6 +99,12 @@ class PromotionConsistencyTest(unittest.TestCase):
                 (s if side == "source" else p)["candidate_count"] = True
                 self.assertTrue(check(p, s))
 
+    def test_reject_weakened_gate_vocabulary(self):
+        p = copy.deepcopy(self.p)
+        key = next(iter(p["gate_definitions"]))
+        p["gate_definitions"][key]["status_values"] = []
+        self.assertTrue(check(p, self.s))
+
     def test_reject_source_allowlist(self):
         s = copy.deepcopy(self.s)
         s["general_android_write_allowlist"] = [s["fields"][0]["id"]]
