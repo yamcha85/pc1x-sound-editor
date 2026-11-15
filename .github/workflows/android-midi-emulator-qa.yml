@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'tools/run_android_midi_emulator_qa.sh'
       - '.github/workflows/android-midi-emulator-qa.yml'
   pull_request:
     paths:
       - 'android/**'
+      - 'tools/run_android_midi_emulator_qa.sh'
       - '.github/workflows/android-midi-emulator-qa.yml'
   workflow_dispatch:
 permissions:
@@ -37,12 +39,7 @@ jobs:
           disable-animations: true
           emulator-options: -accel on -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           emulator-boot-timeout: 900
-          script: |
-            set -o pipefail
-            mkdir -p android/emulator-qa
-            trap 'adb logcat -d -s TestRunner:I AndroidRuntime:E > "$GITHUB_WORKSPACE/android/emulator-qa/instrumentation-logcat.txt" || true' EXIT
-            cd android
-            bash ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=it.giuseppe.pc1xcontrol.ui.MidiLifecycleEmulatorTest --no-daemon 2>&1 | tee emulator-qa/gradle-instrumentation.txt
+          script: bash tools/run_android_midi_emulator_qa.sh
       - name: Upload instrumented results and logs
         if: always()
         uses: actions/upload-artifact@v4
