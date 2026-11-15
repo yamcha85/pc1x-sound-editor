@@ -111,13 +111,15 @@
       "id": "C-PC1X-009",
       "title": "Matrice di promozione read-only → editing PC1X verificato",
       "priority": 1,
-      "status": "pending",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "depends_on": [
         "C-PC1X-007"
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-009-editability-evidence.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-009"
+      "result_dir": "coordination/coordinator-results/C-PC1X-009",
+      "result_commit": "ce096d2d7032c322848f355c9b882f45282a724e",
+      "evidence": "56-field promotion matrix with ten fail-closed gates; documentary-only, 0/56 editable, no hardware or MIDI test."
     }
   ]
 }
