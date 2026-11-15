@@ -29,6 +29,8 @@ class Pc1xController(
         sendToArpeggiator = arpeggiator::onMidiMessage,
     )
     val state = midi.state
+    internal val rxDiagnostics = midi.rxDiagnostics
+    internal fun resetRxDiagnostics() = midi.resetRxDiagnostics()
     private val midiStartupGate = MidiStartupGate(object : MidiStartupGate.Transport {
         override fun connectReceiveOnly() = midi.start(receiveOnly = true)
         override fun disconnect() = midi.stop()

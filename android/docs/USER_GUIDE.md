@@ -1,5 +1,13 @@
 # Manuale d'uso
 
+## Diagnostica della ricezione MIDI
+
+In **Advanced → MIDI Setup**, il pannello **Receive-only session diagnostics**
+mostra lo stato della sessione già autorizzata, dispositivo, trasporto, porta RX e
+contatori di messaggi completi. **Reset diagnostics** azzera solo i contatori in
+memoria. La richiesta di permesso USB è indicata quando segnalata dal trasporto
+diretto. Il pannello non apre porte né invia dati e non prova la compatibilità PC1X.
+
 ## Simulazione offline delle bozze
 
 In **Advanced → SysEx → Open simulation** puoi provare una cronologia di valori

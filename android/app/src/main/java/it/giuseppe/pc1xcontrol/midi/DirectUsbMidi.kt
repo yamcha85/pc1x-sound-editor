@@ -23,6 +23,8 @@ class DirectUsbMidi(
     private val onReady: () -> Unit,
     private val onError: (String) -> Unit,
     private val onDetached: () -> Unit,
+    private val onPermissionRequested: () -> Unit = {},
+    private val onPermissionResolved: () -> Unit = {},
     private val receiveOnly: Boolean = true,
 ) : AutoCloseable {
     private val manager = context.getSystemService(UsbManager::class.java)
@@ -48,6 +50,7 @@ class DirectUsbMidi(
             }
             if (intent.action != permissionAction) return
             val device = requestedDevice ?: return
+            onPermissionResolved()
             if (manager.hasPermission(device)) worker.execute { openPermitted(device) }
             else onError("USB access denied: reopen the app and allow access")
         }
@@ -64,6 +67,7 @@ class DirectUsbMidi(
             val permissionIntent = PendingIntent.getBroadcast(context, 0, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             Log.i(AndroidMidiManager.TAG, "USB direct: requesting user permission")
+            onPermissionRequested()
             manager.requestPermission(device, permissionIntent)
         }
     }
@@ -119,7 +123,6 @@ class DirectUsbMidi(
         while (active && connection === usb) {
             val count = usb.bulkTransfer(endpoint, buffer, buffer.size, 200)
             if (count > 0) {
-                Log.d(AndroidMidiManager.TAG, "USB RX PACKETS: ${buffer.copyOf(count).toHexString()}")
                 val bytes = codec.decode(buffer, count)
                 if (bytes.isNotEmpty()) onBytes(bytes)
             }

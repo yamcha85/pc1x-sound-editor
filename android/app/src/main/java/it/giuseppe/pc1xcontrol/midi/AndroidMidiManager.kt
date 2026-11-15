@@ -47,10 +47,21 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     @Volatile private var directUsb: DirectUsbMidi? = null
     private val logIds = AtomicLong()
 
-    private val streamParser = MidiStreamParser(::recordReceivedMessage)
-    private val receiver = object : MidiReceiver() {
+    private val rxCounter = RxDiagnosticsCounter()
+    internal val rxDiagnostics = rxCounter.state
+    internal fun resetRxDiagnostics() = rxCounter.reset()
+    private var processingGeneration = -1L
+    private val streamParser = MidiStreamParser(onMessage = { bytes -> recordReceivedMessage(bytes, processingGeneration) })
+    private fun acceptReceived(data: ByteArray, offset: Int, count: Int, generation: Long) {
+        synchronized(streamParser) {
+            if (!started || generation != openGeneration.get()) return
+            processingGeneration = generation
+            streamParser.accept(data, offset, count)
+        }
+    }
+    private fun receiverFor(generation: Long) = object : MidiReceiver() {
         override fun onSend(data: ByteArray, offset: Int, count: Int, timestamp: Long) {
-            synchronized(streamParser) { streamParser.accept(data, offset, count) }
+            acceptReceived(data, offset, count, generation)
         }
     }
 
@@ -241,8 +252,9 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
         if (!started) return // Cannot schedule an open before explicit opt-in.
         val selectedId = _state.value.selectedDeviceId ?: return
         val generation = openGeneration.incrementAndGet()
+        rxCounter.begin(generation)
         _state.value = _state.value.copy(status = ConnectionStatus.OPENING, error = null,
-            receiveReady = false, transmitReady = false)
+            receiveReady = false, transmitReady = false, permissionPending = false)
         midiHandler.post { openSelectedDevice(selectedId, generation) }
     }
 
@@ -259,11 +271,11 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
             Log.i(TAG, "CH345 compatibility: using direct USB transport to bypass blocked ALSA open")
             _state.value = _state.value.copy(transport = "Direct USB (CH345)")
             val direct = DirectUsbMidi(context,
-                onBytes = { bytes -> synchronized(streamParser) { streamParser.accept(bytes) } },
+                onBytes = { bytes -> acceptReceived(bytes, 0, bytes.size, generation) },
                 onReady = {
                     if (generation == openGeneration.get() && started) {
                         _state.value = _state.value.copy(status = ConnectionStatus.CONNECTED,
-                            receiveReady = true, transmitReady = !receiveOnly, error = null)
+                            receiveReady = true, transmitReady = !receiveOnly, error = null, permissionPending = false)
                     }
                 },
                 onError = { message ->
@@ -271,9 +283,16 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
                 },
                 onDetached = {
                     if (generation == openGeneration.get() && started) {
+                        rxCounter.end(generation)
                         _state.value = _state.value.copy(status = ConnectionStatus.NO_DEVICE,
-                            receiveReady = false, transmitReady = false, error = null)
+                            receiveReady = false, transmitReady = false, error = null, permissionPending = false)
                     }
+                },
+                onPermissionRequested = {
+                    if (generation == openGeneration.get() && started) _state.update { it.copy(permissionPending = true) }
+                },
+                onPermissionResolved = {
+                    if (generation == openGeneration.get() && started) _state.update { it.copy(permissionPending = false) }
                 }, receiveOnly = receiveOnly)
             directUsb = direct
             direct.open(usb)
@@ -325,7 +344,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
                 return
             }
             Log.i(TAG, "Receive port $receiveNumber object open; connecting receiver")
-            openedReceivePort.connect(receiver)
+            openedReceivePort.connect(receiverFor(generation))
             receivePort = openedReceivePort
             _state.value = _state.value.copy(status = ConnectionStatus.CONNECTED, error = null, receiveReady = true)
             Log.i(TAG, "Receive port $receiveNumber receiver connected")
@@ -365,17 +384,17 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     }
 
     private fun closeConnectionAsync() {
-        openGeneration.incrementAndGet()
-        _state.value = _state.value.copy(receiveReady = false, transmitReady = false)
+        val closedGeneration = openGeneration.getAndIncrement()
+        rxCounter.end(closedGeneration)
+        _state.value = _state.value.copy(receiveReady = false, transmitReady = false, permissionPending = false)
         midiHandler.post(::closeConnection)
     }
 
-    private fun recordReceivedMessage(bytes: ByteArray) {
+    private fun recordReceivedMessage(bytes: ByteArray, generation: Long) {
+        rxCounter.accept(generation, bytes.firstOrNull()?.toInt() ?: return)
         val decoded = MidiMessageDecoder.decode(bytes)
         recordLog(MidiLogEntry.Direction.RX, bytes, decoded)
         onMessageReceived?.invoke(bytes.copyOf())
-        Log.i(TAG, "RX RAW: ${bytes.toHexString()}")
-        Log.i(TAG, "RX: ${decoded.toLogString()}")
     }
 
     private fun recordLog(
@@ -397,7 +416,7 @@ class AndroidMidiManager(private val context: Context) : AutoCloseable {
     private fun reportError(message: String, error: Throwable?) {
         val detail = error?.message?.let { "$message: $it" } ?: message
         Log.e(TAG, detail, error)
-        _state.value = _state.value.copy(status = ConnectionStatus.ERROR, error = detail)
+        _state.value = _state.value.copy(status = ConnectionStatus.ERROR, error = detail, permissionPending = false)
     }
 
     private fun summarize(info: MidiDeviceInfo): MidiDeviceSummary {

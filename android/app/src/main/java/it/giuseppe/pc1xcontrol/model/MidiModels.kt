@@ -38,6 +38,7 @@ data class MidiUiState(
     val selectedTransmitPort: Int? = null,
     val error: String? = null,
     val receiveReady: Boolean = false,
+    val permissionPending: Boolean = false,
     val transmitReady: Boolean = false,
     val transport: String = "Android MIDI",
     val log: List<MidiLogEntry> = emptyList(),

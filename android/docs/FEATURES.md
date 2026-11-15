@@ -11,6 +11,7 @@ limiti e prova richiesta. I dettagli operativi restano nel manuale d'uso e nella
 | MIDI | Rilevamento, hot-plug e riapertura USB-MIDI | Implementazione storica verificata su hardware | Ora richiede opt-in receive-only; nuovo gate non testato su tablet/USB reale |
 | MIDI | Cold-start offline e opt-in esplicito sola ricezione | Implementato, CI/test fake in verifica | Nessun open device/port o richiesta permessi prima del tap; apertura TX disabilitata dal nuovo gate; nessun test hardware |
 | MIDI | Inventario diagnostico passivo Android | Implementato, test fake; hardware non verificato | Il pannello non apre porte né invia dati; la connessione MIDI esistente dell'app opera separatamente |
+| MIDI | Diagnostica osservativa della sessione RX autorizzata | Implementata, test sintetici; tablet e hardware da verificare | Contatori limitati e reset locale; nessun payload nel nuovo contatore o logcat RX; non abilita connessioni né invii |
 | MIDI | RX/TX con log raw e decodificato | Verificata su hardware | SysEx mostrato raw, non interpretato |
 | SysEx Vault | Cattura SysEx in file `.syx` con metadati e SHA-256 | Verificata con dump PC1X reali tramite CME | Archiviazione privata locale ed export SAF; nessun restore generale |
 | SysEx Vault | Confronto fra due dump | Verificato su catture PC1X reali | Verifica byte per byte, lunghezza, primo offset e hash |

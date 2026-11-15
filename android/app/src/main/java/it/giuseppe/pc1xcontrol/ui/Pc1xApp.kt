@@ -81,6 +81,7 @@ import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramImport
 import it.giuseppe.pc1xcontrol.pc1x.AndroidResearchProgramImporter
 import it.giuseppe.pc1xcontrol.pc1x.AndroidResearchDiffReader
 import it.giuseppe.pc1xcontrol.pc1x.ResearchDiffModel
+import it.giuseppe.pc1xcontrol.midi.RxDiagnosticView
 import it.giuseppe.pc1xcontrol.pc1x.ResearchTransferStatus
 import it.giuseppe.pc1xcontrol.pc1x.PresetBank
 import it.giuseppe.pc1xcontrol.pc1x.LibraryPreset
@@ -112,6 +113,7 @@ fun Pc1xApp(controller: Pc1xController) {
     val rangeLearnState by controller.rangeLearnState.collectAsStateWithLifecycle()
     val researchTransferStatus by controller.researchTransferStatus.collectAsStateWithLifecycle()
     val midiStartupState by controller.midiStartupState.collectAsStateWithLifecycle()
+    val rxDiagnostics by controller.rxDiagnostics.collectAsStateWithLifecycle()
     var programText by remember { mutableStateOf("0") }
     var currentProgram by remember { mutableStateOf(0) }
     var channel by remember { mutableStateOf(1) }
@@ -387,6 +389,7 @@ fun Pc1xApp(controller: Pc1xController) {
                         onConnect = { controller.requestReceiveOnlyMidi() },
                         onDisconnect = controller::disconnectMidi,
                     )
+                    RxDiagnosticsPanel(RxDiagnosticView.from(midiStartupState, state), rxDiagnostics, controller::resetRxDiagnostics)
                     PassiveMidiInventoryPanel()
                 }
                 if (!showAllSounds && showAdvanced && advancedTab == "SYSEX") SysExVaultCard(
