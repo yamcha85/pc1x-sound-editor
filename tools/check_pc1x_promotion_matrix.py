@@ -22,6 +22,14 @@ def check(promotion, source):
     if not isinstance(definitions, dict) or len(definitions) != 10:
         return ["exactly ten gate definitions required"]
     gates = set(definitions)
+    # Evidence gates are security boundaries: reject malformed or silently
+    # weakened definitions, including removed allowed-status vocabulary.
+    for key, definition in definitions.items():
+        if not isinstance(definition, dict):
+            continue
+        values = definition.get("status_values")
+        if not isinstance(values, list) or "not_independently_proven" not in values:
+            errors.append("invalid gate status vocabulary: " + key)
     for key, definition in definitions.items():
         if not isinstance(definition, dict) or definition.get("required") is not True:
             errors.append("missing required gate: " + key)
