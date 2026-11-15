@@ -1,3 +1,11 @@
+# PRIORITÀ OPERATIVE v3 — 15 novembre 2026, dopo chiarimento del proprietario
+
+**P0:** completare mappa tecnica dei parametri effettivamente leggibili/editabili della PC1X; scoprire limitazioni e risolvere il blocco PC2 Manager GUI se possibile. **P1:** registro parametri e contratto import/export JSON che una AI esterna possa compilare. **P2:** editor tablet dinamico per tutti i campi conosciuti, con valori read-only per i candidati non validati. **P3:** editing/roundtrip/backup/offline e solo dopo connessione e scrittura con prova PC1X. **P4 opzionale:** server MCP locale, da valutare **dopo**, non ora.
+
+**NON siamo responsabili di scegliere o generare automaticamente il timbro musicale**: l'utente potrà chiedere a ChatGPT o a qualsiasi AI esterna una patch. Non imporre audio analysis, modello AI integrato o un unico artista di riferimento. Il prototipo PC1X-035 in lavorazione può concludersi senza ulteriori priorità sul generatore. [Missione v3](SOUND-DESIGN-MISSION.md).
+
+---
+
 # Priorità strategica — 15/11/2026: Sound Creator PC1X
 
 Da riferimenti musicali **arbitrari** a ricette e Program riproducibili del motore sonoro interno PC1X. Percorso: capire risorse/parametri disponibili → prove effettive e mapping → ricette e progettazione timbrica → editor/serializer sicuro → confronto audio/iterazione → UX tablet. Non privilegiare polish dell'interfaccia rispetto alla comprensione dei suoni. 56 campi candidati, **0** generici autorizzati alla modifica. [Missione](SOUND-DESIGN-MISSION.md) · [Governance](../coordination/DUAL-QUEUE-RULES.md). Task di ricerca musicale PC1X-033/034/035; il già avviato PC1X-032 non va interrotto.

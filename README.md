@@ -1,3 +1,9 @@
+# Aggiornamento missione v3 — editor PC1X parametrico, AI esterna
+
+**15/11/2026: L'OBIETTIVO PRIMARIO È L'EDITOR DI TUTTI I PARAMETRI MODIFICABILI PC1X.** La progettazione artistica dei suoni sarà fatta dall'utente con ChatGPT o un modello AI esterno: l'app deve fornire un'interfaccia completa e un contratto dati/patch strutturato per applicare impostazioni con validazione. MCP è un'opzione futura, non un requisito attuale. [Missione v3](docs/SOUND-DESIGN-MISSION.md) · [Code e ruoli](coordination/DUAL-QUEUE-RULES.md). Campi non verificati visibili solo come candidati/read-only; nessuna scrittura alla cieca.
+
+---
+
 # Kurzweil PC1X Research
 
 **MISSIONE PRODOTTO (15/11/2026):** trasformare una descrizione o un riferimento musicale **qualsiasi** in un Program verificabile generato dal **motore interno della Kurzweil PC1X**. L'obiettivo include scoprire i veri parametri profondi (keymap, layer, DSP, inviluppi, LFO, FX) e progettare timbri espressivi; Rudess è soltanto un esempio. [Missione vincolante](docs/SOUND-DESIGN-MISSION.md) · [Governance due code](coordination/DUAL-QUEUE-RULES.md) · [Coda Codex](coordination/queue.json) · [Coda ChatGPT coordinatore](coordination/coordinator-queue.json).

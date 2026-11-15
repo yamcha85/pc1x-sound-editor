@@ -1,3 +1,9 @@
+# Priorità corrente: EDITOR COMPLETO DEI PARAMETRI, AI SEPARATA
+
+L'app Android è un editor manuale e una piattaforma per applicare patch **da qualunque AI esterna o ChatGPT**, non un generatore timbrico automatico. Deve esporre gerarchicamente ogni campo noto con contesto, unità, range, dipendenze, stato di editabilità e documentazione; applicare modifiche solo a campi PC1X comprovati. Disegnare un formato di scambio machine-readable prima dell'eventuale MCP. No MIDI/SysEx outbound o Program write non autorizzati. [Missione v3](SOUND-DESIGN-MISSION.md).
+
+---
+
 # Integrazione obiettivi (15/11/2026)
 
 L'app per tablet Android deve diventare un **Sound Creator**: a partire da descrizioni/riferimenti sonori variabili, aiutare a costruire un vero Program della **PC1X interna**, ricorrendo a ogni parametro profondo **verificato e realmente accessibile**. Non limitarsi a funzioni MIDI, interfaccia o alla clonazione di un unico artista. Priorità alla conoscenza dell'engine e alle prove audio. [Missione](SOUND-DESIGN-MISSION.md) · [Due code](../coordination/DUAL-QUEUE-RULES.md).

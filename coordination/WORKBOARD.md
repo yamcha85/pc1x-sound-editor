@@ -1,3 +1,9 @@
+# PRIORITÀ 15/11/2026 — editor PC1X completo, interfaccia per AI esterna
+
+**La nuova missione prevale sulla precedente:** [Missione v3](../docs/SOUND-DESIGN-MISSION.md). L'app Android deve esporre tutti i parametri potenzialmente esistenti, permettere **edit solo quando verificato** e scambiare snapshot/patch JSON con ChatGPT o AI esterne; l'eventuale MCP resta futuro. Non pianificare ora generazione automatica musicale o matching audio. Mantenere PC1X-035 in corso, ma dare priorità ai nuovi task di registry/Editor API. Code distinte e compatibilità PC1X fisica non verificata.
+
+---
+
 # 15 novembre 2026 — Missione sonora e due code
 
 **Prodotto finale:** [Sound Creator PC1X](../docs/SOUND-DESIGN-MISSION.md) per qualunque riferimento musicale, con motore audio interno PC1X e verifiche timbriche. **Code esclusive:** [PC1X Next/Codex](queue.json) e [ChatGPT coordinatore](coordinator-queue.json), secondo [queste regole](DUAL-QUEUE-RULES.md). Non sovrapporre task. PC1X-032 già in corso non cambia stato. Nuovi task mirati al sound engine PC1X-033/034/035 e C-PC1X-001..004. Editing generico profondo ancora non verificato.

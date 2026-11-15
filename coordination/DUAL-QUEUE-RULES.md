@@ -1,6 +1,6 @@
 # PC1X — governance con due code esclusive (v2, 15/11/2026)
 
-**Missione vincolante:** [Sound Creator PC1X](../docs/SOUND-DESIGN-MISSION.md), non imitazione obbligatoria di un singolo artista. Il coordinatore ChatGPT decide priorità, task e review; il proprietario mantiene tutte le autorizzazioni sul dispositivo fisico.
+**Missione vincolante v3:** [editor parametrico completo PC1X](../docs/SOUND-DESIGN-MISSION.md); la configurazione artistica dei suoni è delegata a ChatGPT o AI esterne. MCP è un'opzione successiva, NON uno sviluppo richiesto ora. Campi non verificati restano read-only. Il coordinatore ChatGPT decide priorità, task e review; il proprietario mantiene tutte le autorizzazioni sul dispositivo fisico.
 
 | Proprietà | PC1X Next (agente Codex) | ChatGPT coordinatore |
 |---|---|---|

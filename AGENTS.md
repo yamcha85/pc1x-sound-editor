@@ -1,10 +1,12 @@
-# PRIORITÀ MASSIMA PER TUTTI GLI AGENTI — PC1X SOUND CREATOR
+# PRIORITÀ ASSOLUTA — editor completo PC1X, AI esterna (missione v3)
 
-**Leggere subito [la missione ufficiale](docs/SOUND-DESIGN-MISSION.md) e [la governance delle due code](coordination/DUAL-QUEUE-RULES.md).** L'utente vuole creare **qualunque tipo di suono** a partire da un riferimento musicale, artistico o testuale arbitrario (Rudess era solo un esempio), sfruttando **i parametri del motore sonoro interno PC1X** e verificando l'effetto musicale. Un editor generico e un controller MIDI sono mezzi, non il risultato.
+**Prima di qualunque task LEGGERE `docs/SOUND-DESIGN-MISSION.md` e `coordination/DUAL-QUEUE-RULES.md`.**
 
-**PC1X Next / Codex** lavora ESCLUSIVAMENTE su `coordination/queue.json`; non può eseguire, reclamare, modificare o aggiornare la coda `coordination/coordinator-queue.json` né task/report `C-PC1X-*`. Può leggerli per contesto. **ChatGPT coordinatore** lavora autonomamente sulla coda separata e assegna a Codex i soli lavori che richiedono desktop, codice locale, GUI PC2, emulator o fixture autorizzate. Il coordinatore revisiona i risultati Codex.
+L'utente vuole **un'interfaccia Android che esponga e consenta di modificare ogni parametro realmente controllabile sulla Kurzweil PC1X**. La scelta artistica dei parametri sarà effettuata da **ChatGPT oppure da AI esterne**. Non sviluppare come priorità un generatore autonomo di suoni, audio-matching, chatbot integrato, server MCP o soft synth: **MCP è un'eventualità successiva**, dopo editor, parametro-API e prove reali.
 
-Nessuna promessa di suoni impossibili; 56 campi **candidati** non sono 56 parametri editabili. Nessun MIDI/SysEx outbound o prova hardware senza autorizzazione specifica.
+Distingui campo identificato, candidato, leggibile, editabile offline e fisicamente scrivibile: i 56 candidati attuali hanno **allowlist di scrittura generale vuota (0/56)**. Perciò il catalogo può mostrare tutti i parametri con stato e provenienza, ma senza fingere che ogni slider sia utilizzabile. Progettare prima un registro parametrico machine-readable e un editor/patch validator indipendenti dall'AI.
+
+**Due code esclusive:** PC1X Next/Codex esegue `coordination/queue.json`; ChatGPT coordinatore esegue `coordination/coordinator-queue.json` e revisiona Codex. Nessuna sovrapposizione. Vietate scritture o MIDI outbound verso PC1X senza specifica autorizzazione.
 
 ---
 
