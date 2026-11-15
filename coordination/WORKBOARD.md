@@ -86,3 +86,9 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-024 resta submitted:** verificato indipendentemente via GitHub Actions il run [43655116837](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43655116837), job build e step Python/Gradle/upload artifact tutti success. Rimangono test API Android mock, race stop/restart/CH345 e prove strumentali; nessuna prova PC1X reale.
 - **PC1X-025 pending, priorità 1:** [cronologia draft offline sintetici e undo/redo Android](tasks/PC1X-025-offline-draft-history.md). Dipendenze già accepted; nessun editing di parametri reali, SysEx export o MIDI TX. L'esecutore lo prende solo alla prossima sessione esplicitamente avviata.
 - Gli stati della tabella storica in cima non sono aggiornati: prevale sempre `queue.json`.
+
+## Revisione coordinatore — 15/11/2026, 02:35 CET
+
+- **PC1X-025 accepted con ambito limitato:** [review](reviews/PC1X-025.md). Verificato via GitHub API [run Android 43660657102](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43660657102): job e step Python/Gradle/upload artifact tutti success, APK disponibile. Modello e pannello di cronologia sintetica offline presenti nel diff; nessun test strumentale Android o editing PC1X reale.
+- **PC1X-026 pending, priorità 1:** [persistenza locale sicura di revisioni sintetiche](tasks/PC1X-026-offline-synthetic-draft-persistence.md), con validazione dati corrotti, backup e rollback; dipende da 025/017 accepted. Attende avvio esplicito dell'altro agente.
+- **PC1X-024 submitted**, in attesa delle prove lifecycle/API Android; 007 submitted e 008/009/014/015/018 blocked senza nuovi dati risolutivi. Non equiparare CI ad hardware PC1X o test tablet.
