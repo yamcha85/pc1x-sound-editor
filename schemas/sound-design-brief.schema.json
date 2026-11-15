@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X Sound Design Brief v0.1 (user intent, not hardware instructions)",
+  "description": "A reference/description for planning a Program rendered by PC1X's internal sound engine. Does not permit MIDI, firmware editing or SysEx export.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target_instrument",
+    "request_text",
+    "reference",
+    "characteristics",
+    "deliverable"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "target_instrument": {
+      "const": "Kurzweil PC1X internal sound engine"
+    },
+    "request_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 3000
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "description_only",
+            "artist_and_track",
+            "user_provided_local_audio"
+          ]
+        },
+        "artist": {
+          "type": "string"
+        },
+        "track": {
+          "type": "string"
+        },
+        "segment": {
+          "type": "string"
+        },
+        "evidence": {
+          "enum": [
+            "not_analyzed",
+            "described_only",
+            "local_audio_analyzed"
+          ]
+        },
+        "provenance": {
+          "type": "string",
+          "description": "Do not upload protected reference audio to repository"
+        }
+      }
+    },
+    "characteristics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "enum": [
+            "lead",
+            "pad",
+            "piano",
+            "organ",
+            "bass",
+            "strings",
+            "brass",
+            "hybrid",
+            "effects",
+            "other",
+            "unknown"
+          ]
+        },
+        "attack": {
+          "enum": [
+            "instant",
+            "fast",
+            "moderate",
+            "slow",
+            "unknown"
+          ]
+        },
+        "release": {
+          "enum": [
+            "short",
+            "medium",
+            "long",
+            "unknown"
+          ]
+        },
+        "brightness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "grit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "motion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "space": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "expression": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playing_style": {
+          "enum": [
+            "solo",
+            "chords",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "aftertouch_importance": {
+          "enum": [
+            "essential",
+            "desired",
+            "irrelevant",
+            "unknown"
+          ]
+        },
+        "register": {
+          "type": "string"
+        },
+        "controller_preferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "os_version": {
+          "type": "string",
+          "description": "Unknown accepted if not observed"
+        },
+        "expansion_required": {
+          "type": "string"
+        },
+        "assessment": {
+          "enum": [
+            "auditory",
+            "measured_local_audio",
+            "structural_only",
+            "not_yet_possible"
+          ]
+        }
+      }
+    },
+    "deliverable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "installability"
+      ],
+      "properties": {
+        "format": {
+          "const": "pc1x_sound_recipe"
+        },
+        "installability": {
+          "enum": [
+            "research_only",
+            "offline_candidate",
+            "device_verified"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "as_of_date": "2026-11-15",
+  "purpose": "Gap between existing PC1X read-only Android infrastructure and arbitrary-reference deep sound creation on internal engine.",
+  "source_refs": [
+    "schemas/pc1x-layer-field-atlas-v0.14.json",
+    "docs/android-edit-allowlist-evidence.md",
+    "docs/pc1x-next-os101-direct-observations.md",
+    "android/docs/FEATURES.md"
+  ],
+  "counts": {
+    "candidate_fields": 56,
+    "general_android_write_allowed": 0,
+    "reported_isolated_os101_device_byte_changes": 2
+  },
+  "hardware_byte_observations": [
+    {
+      "decoded_body_offset": 453,
+      "before_hex": "AE",
+      "after_hex": "B1",
+      "claim": "Candidate low keymap identifier byte; no independent sound validation"
+    },
+    {
+      "decoded_body_offset": 474,
+      "before_hex": "F4",
+      "after_hex": "00",
+      "claim": "Filter coarse candidate; no measured audio range"
+    }
+  ],
+  "current_maturity": {
+    "app_android_tablet_exists": true,
+    "program_readonly_parser_exists": true,
+    "raw_program_diff_exists": true,
+    "general_pc1x_deep_editor_verified": false,
+    "arbitrary_audio_target_matching_engine_exists": false,
+    "full_pc1x_patch_encoder_verified": false,
+    "sound_result_compared_on_real_pc1x": false,
+    "os_202_deep_edit_compatibility_verified": false
+  },
+  "decision": "Prioritize sound source/algorithm mapping and isolated parameter semantics; do not equate existing MIDI/UI code with a sound creation engine.",
+  "limitations": [
+    "PC2 observations cannot be treated as PC1X proof",
+    "Isolated report on one PC1X OS1.01 Solar Lead is not universal",
+    "No real audio verification or private raw .syx recomputation by coordinator",
+    "No device MIDI/SysEx writing without specific user approval"
+  ]
+}

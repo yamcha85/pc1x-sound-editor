@@ -1,0 +1,57 @@
+{
+  "protocol_version": "1.0",
+  "project": "kurzweil-pc1x-research",
+  "queue_owner": "ChatGPT coordinator",
+  "executor": "ChatGPT coordinator ONLY — PC1X Next MUST NOT execute or update",
+  "mission": "docs/SOUND-DESIGN-MISSION.md",
+  "rules": "coordination/DUAL-QUEUE-RULES.md",
+  "notes": "Exclusive coordinator task queue; Codex/PC1X Next must not claim, edit, close or execute its tasks.",
+  "tasks": [
+    {
+      "id": "C-PC1X-001",
+      "title": "Formalizzare missione PC1X Sound Creator e governance di due code",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-001-mission-governance.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-001"
+    },
+    {
+      "id": "C-PC1X-002",
+      "title": "Audit gap di sound design e schema Sound Design Brief non legato a un artista",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-001"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-002-sound-brief-baseline.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-002"
+    },
+    {
+      "id": "C-PC1X-003",
+      "title": "Matrice dei controlli timbrici disponibili per diverse famiglie di suoni, con fonti",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "C-PC1X-002"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-003-timbre-matrix.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-003"
+    },
+    {
+      "id": "C-PC1X-004",
+      "title": "Rubrica di confronto audio PC1X e reference con risultati ripetibili",
+      "priority": 2,
+      "status": "pending",
+      "depends_on": [
+        "C-PC1X-002"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-004-audio-evaluation.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-004"
+    }
+  ]
+}
