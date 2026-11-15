@@ -77,6 +77,13 @@ class PromotionConsistencyTest(unittest.TestCase):
                 (s if side == "source" else p)["fields"][0]["ordinal"] = True
                 self.assertTrue(check(p, s))
 
+    def test_reject_source_field_editability(self):
+        for key, value in (("edit_allowed_in_android_general", True), ("editing_status", "verified")):
+            with self.subTest(key=key):
+                s = copy.deepcopy(self.s)
+                s["fields"][0][key] = value
+                self.assertTrue(check(self.p, s))
+
     def test_reject_source_allowlist(self):
         s = copy.deepcopy(self.s)
         s["general_android_write_allowlist"] = [s["fields"][0]["id"]]
