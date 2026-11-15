@@ -1,0 +1,55 @@
+name: Android MIDI lifecycle emulator QA
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-midi-emulator-qa.yml'
+  pull_request:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-midi-emulator-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  emulator-fake-lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/wrapper-validation@v4
+      - name: Enable KVM on hosted runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -r /dev/kvm && test -w /dev/kvm
+      - name: Run isolated Android instrumentation with fake transport
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: Nexus 6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -o pipefail
+            mkdir -p android/emulator-qa
+            trap 'adb logcat -d -s TestRunner:I AndroidRuntime:E > "$GITHUB_WORKSPACE/android/emulator-qa/instrumentation-logcat.txt" || true' EXIT
+            cd android
+            bash ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=it.giuseppe.pc1xcontrol.ui.MidiLifecycleEmulatorTest --no-daemon 2>&1 | tee emulator-qa/gradle-instrumentation.txt
+      - name: Upload instrumented results and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: midi-emulator-instrumentation-results
+          path: |
+            android/app/build/outputs/androidTest-results/connected/
+            android/app/build/reports/androidTests/connected/
+            android/emulator-qa/
+          if-no-files-found: warn
