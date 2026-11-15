@@ -81,9 +81,12 @@ class TabletMainActivityTest {
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
         orientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
-        compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+        compose.onNodeWithText("COMPARE LOCAL PROGRAMS · READ ONLY").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
+        compose.onNodeWithText("Orchestra · 128 sounds").assertIsDisplayed()
         screenshot("tablet-browser-portrait.png")
+        compose.onNodeWithText("Primary", substring = false).performClick()
         for (label in listOf("PIANOS", "E-PIANOS", "KEYS/CLAV", "DRUM/PERC")) {
             val layouts = mutableListOf<TextLayoutResult>()
             val action = compose.onNodeWithText(label, useUnmergedTree = true)
@@ -99,4 +102,24 @@ class TabletMainActivityTest {
         compose.onNodeWithText("Synthetic slots: 1 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
         screenshot("tablet-history-portrait.png")
     }
+    @Test fun navigationRestoresInLandscapeAndManualResetWorks() {
+        orientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
+        // A newly launched Activity has no saved navigation bundle.
+        compose.onNodeWithText("Primary · 128 sounds").assertIsDisplayed()
+        compose.onNodeWithText("Orchestra", substring = false).performClick()
+        compose.onNodeWithText("ADVANCED").performClick()
+        compose.onNodeWithText("MIDI SETUP", substring = false).performClick()
+        compose.activityRule.scenario.recreate()
+        compose.waitForIdle()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+        compose.onNodeWithText("MIDI SETUP", substring = false).assertIsDisplayed()
+        compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
+        compose.onNodeWithText("Orchestra · 128 sounds").assertIsDisplayed()
+        compose.onNodeWithText("Primary", substring = false).performClick()
+        compose.activityRule.scenario.recreate()
+        compose.waitForIdle()
+        compose.onNodeWithText("Primary · 128 sounds").assertIsDisplayed()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+    }
+
 }

@@ -45,6 +45,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
@@ -119,10 +120,10 @@ fun Pc1xApp(controller: Pc1xController) {
     var currentProgram by remember { mutableStateOf(0) }
     var channel by remember { mutableStateOf(1) }
     var sendFeedback by remember { mutableStateOf<String?>(null) }
-    var showAdvanced by remember { mutableStateOf(false) }
+    var showAdvanced by rememberSaveable { mutableStateOf(false) }
     var showMonitor by remember { mutableStateOf(false) }
-    var showAllSounds by remember { mutableStateOf(true) }
-    var selectedBank by remember { mutableStateOf(0) }
+    var showAllSounds by rememberSaveable { mutableStateOf(true) }
+    var selectedBank by rememberSaveable { mutableStateOf(0) }
     var currentBank by remember { mutableStateOf(0) }
     var libraryPresets by remember { mutableStateOf(PresetBank.personal) }
     var demoMode by remember { mutableStateOf(false) }
@@ -138,7 +139,7 @@ fun Pc1xApp(controller: Pc1xController) {
     var arpLatch by remember { mutableStateOf(initialArpPreset.latch) }
     var keyboardZones by remember { mutableStateOf(ZoneTemplates.threeWaySplit()) }
     var zonesRunning by remember { mutableStateOf(false) }
-    var advancedTab by remember { mutableStateOf("ZONES") }
+    var advancedTab by rememberSaveable { mutableStateOf("ZONES") }
     var arpRunning by remember { mutableStateOf(false) }
     var exportTarget by remember { mutableStateOf<Pair<SysExCaptureRecord, Boolean>?>(null) }
     var exportFeedback by remember { mutableStateOf<String?>(null) }
