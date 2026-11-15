@@ -1,0 +1,32 @@
+name: PC1X promotion guard
+on:
+  push:
+    paths:
+      - 'tools/check_pc1x_promotion_matrix.py'
+      - 'tests/test_pc1x_promotion_consistency.py'
+      - 'evidence/pc1x-editability-promotion-matrix-v1.json'
+      - 'evidence/pc1x-edit-allowlist-matrix-v0.14.json'
+      - '.github/workflows/pc1x-promotion-guard.yml'
+  pull_request:
+    paths:
+      - 'tools/check_pc1x_promotion_matrix.py'
+      - 'tests/test_pc1x_promotion_consistency.py'
+      - 'evidence/pc1x-editability-promotion-matrix-v1.json'
+      - 'evidence/pc1x-edit-allowlist-matrix-v0.14.json'
+      - '.github/workflows/pc1x-promotion-guard.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  promotion-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run six synthetic regression tests
+        run: python -m unittest discover -s tests -p test_pc1x_promotion_consistency.py -v
+      - name: Audit 56 candidate fields and write allowlist
+        run: python tools/check_pc1x_promotion_matrix.py
