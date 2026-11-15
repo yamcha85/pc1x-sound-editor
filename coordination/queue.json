@@ -4,7 +4,7 @@
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
   "last_planned_date": "2026-11-15",
-  "note": "The product goal is docs/SOUND-DESIGN-MISSION.md: arbitrary reference/description -> verified Program/sound of the PC1X internal engine. This is PC1X Next ONLY execution queue. ChatGPT coordinator executes separate coordination/coordinator-queue.json; do not work on C-PC1X tasks.",
+  "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
       "id": "PC1X-001",
@@ -631,6 +631,75 @@
       "result_dir": "coordination/results/PC1X-035",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-15T10:27:42Z",
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-036",
+      "title": "UI Android parametrica Program/Layer: catalogare e ispezionare tutti i 56 campi candidati",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-022",
+        "PC1X-033"
+      ],
+      "task_file": "coordination/tasks/PC1X-036-parameter-registry-ui.md",
+      "result_dir": "coordination/results/PC1X-036",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-037",
+      "title": "Editor typed offline fail-closed: staged param edits, diff, undo/redo e capability",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-036",
+        "PC1X-025",
+        "PC1X-026"
+      ],
+      "task_file": "coordination/tasks/PC1X-037-typed-editor.md",
+      "result_dir": "coordination/results/PC1X-037",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-038",
+      "title": "Import/export e preview di patch JSON da ChatGPT o qualunque AI esterna",
+      "priority": 2,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-036",
+        "PC1X-037"
+      ],
+      "task_file": "coordination/tasks/PC1X-038-external-ai-json-interface.md",
+      "result_dir": "coordination/results/PC1X-038",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "result_commit": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-039",
+      "title": "Audit offline dell'editabilità PC1X e delle lacune nella mappatura profonda",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-033",
+        "PC1X-019"
+      ],
+      "task_file": "coordination/tasks/PC1X-039-deep-field-coverage-audit.md",
+      "result_dir": "coordination/results/PC1X-039",
+      "owner": "PC1X Next",
+      "claimed_at_utc": null,
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
