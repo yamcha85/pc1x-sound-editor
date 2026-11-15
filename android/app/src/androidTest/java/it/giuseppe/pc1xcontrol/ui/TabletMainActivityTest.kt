@@ -2,7 +2,7 @@ package it.giuseppe.pc1xcontrol.ui
 
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
-import android.graphics.Bitmap
+import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
@@ -17,7 +17,6 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
 
 /** Offline-only navigation on an isolated emulator; no MIDI opt-in or Program selection. */
 @RunWith(AndroidJUnit4::class)
@@ -34,10 +33,12 @@ class TabletMainActivityTest {
     }
     private fun screenshot(name: String) {
         compose.waitForIdle()
-        val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
-        assertNotNull("Emulator screenshot unavailable", bitmap)
-        File(compose.activity.filesDir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        bitmap.recycle()
+        require(name.matches(Regex("tablet-[a-z-]+\\.png")))
+        val command = "screencap -p /sdcard/Download/$name && echo CAPTURE_OK"
+        val result = ParcelFileDescriptor.AutoCloseInputStream(
+            InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
+        ).bufferedReader().use { it.readText() }
+        assertTrue("Emulator screenshot failed", result.contains("CAPTURE_OK"))
     }
     private fun openSysEx() {
         compose.onNodeWithText("ADVANCED").performClick()
