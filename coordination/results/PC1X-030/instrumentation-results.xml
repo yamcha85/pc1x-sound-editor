@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="it.giuseppe.pc1xcontrol.ui.MidiLifecycleEmulatorTest" tests="6" failures="0" errors="0" skipped="0" time="20.357" timestamp="2026-11-15T06:09:32" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 11" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="delayedOldCounterEventAfterRestartIsIgnored" classname="it.giuseppe.pc1xcontrol.ui.MidiLifecycleEmulatorTest" time="5.373" />
+  <testcase name="coldStartOptInBackgroundAndResumeRequireNewConsent" classname="it.giuseppe.pc1xcontrol.ui.MidiLifecycleEmulatorTest" time="7.726" />
+  <testcase name="fakeUsbOpenClosedWhilePendingReleasesResourceWithoutReady" classname="it.giuseppe.pc1xcontrol.ui.MidiLifecycleEmulatorTest" time="3.115" />
+  <testcase name="actualManagerRejectsOldOpenCallbackAndNeverOpensTransmitPort" classname="it.giuseppe.pc1xcontrol.midi.AndroidMidiApiIsolationTest" time="1.515" />
+  <testcase name="actualDirectUsbCloseDuringClaimReleasesMockConnectionOnce" classname="it.giuseppe.pc1xcontrol.midi.AndroidMidiApiIsolationTest" time="0.693" />
+  <testcase name="actualManagerColdStartAndOptInUseOnlyInjectedMidiService" classname="it.giuseppe.pc1xcontrol.midi.AndroidMidiApiIsolationTest" time="0.006" />
+</testsuite>

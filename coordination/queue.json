@@ -531,7 +531,7 @@
       "id": "PC1X-030",
       "title": "Android MIDI API isolation tests: lifecycle reale manager e DirectUsbMidi con hardware simulato",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-024",
         "PC1X-027",
@@ -541,8 +541,8 @@
       "result_dir": "coordination/results/PC1X-030",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-15T05:55:13Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-15T06:11:41Z",
+      "result_commit": "67a1bac94aadf7b72af40071d1e0703d3ec2c26a",
       "blocking_reason": null
     }
   ]

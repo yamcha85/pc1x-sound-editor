@@ -1,0 +1,51 @@
+{
+  "task_id": "PC1X-030",
+  "source_commit": "67a1bac94aadf7b72af40071d1e0703d3ec2c26a",
+  "artifacts": [
+    {
+      "path": "android/app/build.gradle.kts",
+      "sha256": "e96689077fbc54d197c0c28ea4dfce45333a565be26f88427e9f8cf072cd89c1",
+      "size": 1945,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/AndroidManifest.xml",
+      "sha256": "cefb5fd03ac87e5da54eb69e2f2ca80c8ca606953ac1f813d1b902dde5495399",
+      "size": 135,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/midi/AndroidMidiApiIsolationTest.kt",
+      "sha256": "6a137a087ed185623225d1a857a7facb7523690ed8be4e927ec7b3fe43a1cb93",
+      "size": 8508,
+      "storage": "git"
+    },
+    {
+      "path": "tools/run_android_midi_emulator_qa.sh",
+      "sha256": "668efde922201486773edc0cd3957b62f731f53aec4c954b68299ab906279d78",
+      "size": 489,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-030/PRE_REFACTOR_AUDIT.md",
+      "sha256": "2fed1bf44805f0b3f6dcbcd89023d3ac5953d4bd4b7108bf8ac27239c2e01dfe",
+      "size": 1176,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-030/instrumentation-results.xml",
+      "sha256": "691d45d4a59d9a3dba5b7ec423ac9f3c6b1376912aed68f4c927c2c31964d646",
+      "size": 1365,
+      "storage": "git"
+    }
+  ],
+  "emulator_tested": true,
+  "instrumented_test_count": 6,
+  "production_class_mock_tests": 3,
+  "instrumented_failures": 0,
+  "instrumented_skipped": 0,
+  "real_android_services_used": false,
+  "physical_midi_tested": false,
+  "tablet_tested": false,
+  "midi_sent": false
+}
