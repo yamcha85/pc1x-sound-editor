@@ -56,7 +56,7 @@ class TabletMainActivityTest {
     @Test fun tabletPortraitLandscapeNavigationAndPrivateSyntheticRestore() {
         orientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
         compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
-        compose.onNodeWithText("OFFLINE", substring = false).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
         compose.onNodeWithText("Orchestra", substring = false).performClick()
         compose.onNodeWithText("Orchestra · 128 sounds").assertIsDisplayed()
         screenshot("tablet-browser-landscape.png")
@@ -81,7 +81,7 @@ class TabletMainActivityTest {
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
         orientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
-        compose.onNodeWithText("OFFLINE", substring = false).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
         compose.onNodeWithText("COMPARE LOCAL PROGRAMS · READ ONLY").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("Orchestra · 128 sounds").assertIsDisplayed()
@@ -111,7 +111,7 @@ class TabletMainActivityTest {
         compose.onNodeWithText("MIDI SETUP", substring = false).performClick()
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
-        compose.onNodeWithText("OFFLINE", substring = false).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
         compose.onNodeWithText("MANUAL PROGRAM").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("Orchestra · 128 sounds").assertIsDisplayed()
@@ -119,7 +119,7 @@ class TabletMainActivityTest {
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
         compose.onNodeWithText("Primary · 128 sounds").assertIsDisplayed()
-        compose.onNodeWithText("OFFLINE", substring = false).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
     }
 
 }
