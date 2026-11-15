@@ -623,7 +623,7 @@
       "id": "PC1X-035",
       "title": "Android: form Sound Design Brief per qualunque suono/riferimento con ricetta read-only",
       "priority": 2,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-031"
       ],
@@ -633,7 +633,9 @@
       "claimed_at_utc": "2026-11-15T10:27:42Z",
       "submitted_at_utc": "2026-11-15T13:17:14Z",
       "result_commit": "5c5e1c5f1ecae9b14ca17b98bcfe021aa3b7ef44",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-035.md",
+      "review_scope": "Accepted offline Android Sound Design Brief, 8 emulator instrumented tests and successful CI jobs; research_only, no deep PC1X parameter edit, real hardware, MIDI, audio or physical tablet proof."
     },
     {
       "id": "PC1X-036",
