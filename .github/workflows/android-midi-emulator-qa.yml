@@ -22,9 +22,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/wrapper-validation@v4
-      - name: Inspect virtualization on hosted runner
+      - name: Enable KVM on ephemeral hosted runner
         run: |
-          if test -e /dev/kvm; then ls -l /dev/kvm; else echo 'KVM unavailable; trying software emulation'; fi
+          ls -l /dev/kvm
+          sudo chmod 0666 /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
       - name: Run isolated Android instrumentation with fake transport
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -33,7 +35,7 @@ jobs:
           arch: x86_64
           profile: Nexus 6
           disable-animations: true
-          emulator-options: -accel off -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -accel on -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           emulator-boot-timeout: 900
           script: |
             set -o pipefail
