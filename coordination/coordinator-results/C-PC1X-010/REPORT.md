@@ -1,0 +1,9 @@
+# C-PC1X-010 — rapporto intermedio (15 novembre 2026)
+
+**Stato: in_progress.** Creati `tools/check_pc1x_promotion_matrix.py` e `tests/test_pc1x_promotion_consistency.py`, oltre alla scheda del task.
+
+**Controllo indipendente eseguito in questa sessione:** parsing dei due JSON direttamente da GitHub e confronto in memoria tramite JavaScript: 56 ID unici e corrispondenti, 56 record per fonte, 10 gate per campo, nessun permesso edit/write attivo, nessun gate promosso, allowlist vuota. Risultato: 0 anomalie. Il controllo non accede a dump, hardware, MIDI o SysEx.
+
+**Limite essenziale:** il nuovo script Python e i sei test unittest sono stati pubblicati ma **non eseguiti** in questa sessione; non dichiarare CI verde finché un run verificato non li abbia eseguiti. Il guard è intenzionalmente conservativo: qualunque futura promozione richiede revisione umana e nuova versione del controllo, non sblocco automatico. Il task sarà `done` dopo evidenza di esecuzione e review dei risultati.
+
+**Prossimo passo:** eseguire `python -m unittest tests/test_pc1x_promotion_consistency.py` (o discovery da `tests`) e `python tools/check_pc1x_promotion_matrix.py`, verificare Actions, registrare esito. Nessun permesso di scrittura PC1X concesso.
