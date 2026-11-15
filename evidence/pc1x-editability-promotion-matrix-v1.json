@@ -1,0 +1,1612 @@
+{
+  "schema": "PC1X-editability-promotion-matrix-v1",
+  "task_id": "C-PC1X-009",
+  "generated_date": "2026-11-15",
+  "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json",
+  "scope": "Documentary audit, no PC1X/PC2 experiments",
+  "candidate_count": 56,
+  "approved_for_general_edit": 0,
+  "approval_policy": {
+    "default": "read_only",
+    "promotion": "Requires independently reviewed, context-scoped evidence for every gate, explicitly authorized physical validation, independent reviewer approval and allowlist update. One isolated echo does not satisfy semantic/range/OS or general-write gates.",
+    "outbound_midi": "prohibited_without_separate_specific_user_authorization",
+    "fail_closed": "Any unknown, absent, contradictory or stale gate blocks editing/serialization/export as installable Program",
+    "os_and_context": "Promotion must be scoped to exact model, OS, Program format, layer, algorithm, masks and dependency conditions; no OS1.01 to OS2.02 extrapolation"
+  },
+  "gate_definitions": {
+    "identity_and_context": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Reproducible exact-context source, fixture provenance, before/after evidence and reviewer signoff"
+    },
+    "pc1x_os_version_and_program_provenance": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Reproducible exact-context source, fixture provenance, before/after evidence and reviewer signoff"
+    },
+    "layer_algorithm_and_dependency_mapping": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Reproducible exact-context source, fixture provenance, before/after evidence and reviewer signoff"
+    },
+    "typed_value_units_and_full_domain": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Reproducible exact-context source, fixture provenance, before/after evidence and reviewer signoff"
+    },
+    "raw_width_endian_mask_and_shared_bits": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Reproducible exact-context source, fixture provenance, before/after evidence and reviewer signoff"
+    },
+    "codec_decode_encode_roundtrip_on_authorized_fixture": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Reproducible exact-context source, fixture provenance, before/after evidence and reviewer signoff"
+    },
+    "pc1x_semantic_effect_confirmed": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Independent PC1X semantic observation, not PC2 GUI or echoed bytes alone"
+    },
+    "bounded_write_and_neighbor_preservation": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Reproducible exact-context source, fixture provenance, before/after evidence and reviewer signoff"
+    },
+    "backup_restore_and_rollback_verified": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Reproducible exact-context source, fixture provenance, before/after evidence and reviewer signoff"
+    },
+    "physical_pc1x_test_with_specific_consent": {
+      "required": true,
+      "status_values": [
+        "not_independently_proven",
+        "verified_in_exact_context"
+      ],
+      "evidence_requirements": "Specific user consent, device/OS identifiers, non-destructive test plan, observed response and rollback"
+    }
+  },
+  "fields": [
+    {
+      "id": "keymap_id_candidate",
+      "ordinal": 1,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/0",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "single-byte echo and rollback REPORTED on PC1X OS1.01; semantic audio behavior NOT confirmed",
+        "confidence": "medium for reported byte retention on exact baseline; low for semantic/general edit"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "stereo_keymap_selector_b_candidate",
+      "ordinal": 2,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/1",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "ordinal": 3,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/2",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "single-byte echo and rollback REPORTED on PC1X OS1.01; semantic audio behavior NOT confirmed",
+        "confidence": "medium for reported byte retention on exact baseline; low for semantic/general edit"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "stereo_enable_mask_candidate",
+      "ordinal": 4,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/3",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_natural_flag_candidate",
+      "ordinal": 5,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/4",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "env_control_attack_adjust_candidate",
+      "ordinal": 6,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/5",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "env_control_release_adjust_candidate",
+      "ordinal": 7,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/6",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_attack1_segment_time_candidate",
+      "ordinal": 8,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/7",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_release1_segment_time_candidate",
+      "ordinal": 9,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/8",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_attack1_level_candidate",
+      "ordinal": 10,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/9",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_attack2_level_candidate",
+      "ordinal": 11,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/10",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_attack2_segment_time_candidate",
+      "ordinal": 12,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/11",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_attack3_level_candidate",
+      "ordinal": 13,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/12",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_attack3_segment_time_candidate",
+      "ordinal": 14,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/13",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_decay3_level_candidate",
+      "ordinal": 15,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/14",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_decay3_segment_time_candidate",
+      "ordinal": 16,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/15",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_release1_level_candidate",
+      "ordinal": 17,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/16",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_release2_level_candidate",
+      "ordinal": 18,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/17",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_release2_segment_time_candidate",
+      "ordinal": 19,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/18",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_release3_segment_time_candidate",
+      "ordinal": 20,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/19",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "ampenv_loop_selector_and_count_candidate",
+      "ordinal": 21,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/20",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo1_rate_control_candidate",
+      "ordinal": 22,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/21",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo1_min_rate_candidate",
+      "ordinal": 23,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/22",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo1_max_rate_candidate",
+      "ordinal": 24,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/23",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo1_phase_candidate",
+      "ordinal": 25,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/24",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo1_shape_candidate",
+      "ordinal": 26,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/25",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo2_rate_control_candidate",
+      "ordinal": 27,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/26",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo2_min_rate_candidate",
+      "ordinal": 28,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/27",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo2_max_rate_candidate",
+      "ordinal": 29,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/28",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo2_phase_candidate",
+      "ordinal": 30,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/29",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "lfo2_shape_candidate",
+      "ordinal": 31,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/30",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "filter_source1_candidate",
+      "ordinal": 32,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/31",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "filter_source1_depth_candidate",
+      "ordinal": 33,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/32",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "pitch_source1_candidate",
+      "ordinal": 34,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/33",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "pitch_source1_depth_candidate",
+      "ordinal": 35,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/34",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "amp_source1_candidate",
+      "ordinal": 36,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/35",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "amp_source1_depth_candidate",
+      "ordinal": 37,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/36",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "fun1_function_candidate",
+      "ordinal": 38,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/37",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "fun1_input_a_candidate",
+      "ordinal": 39,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/38",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "fun1_input_b_candidate",
+      "ordinal": 40,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/39",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "pitch_source2_candidate",
+      "ordinal": 41,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/40",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "pitch_depth_source_selector_candidate",
+      "ordinal": 42,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/41",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "filter_source2_candidate",
+      "ordinal": 43,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/42",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "filter_depth_source_selector_candidate",
+      "ordinal": 44,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/43",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "amp_source2_candidate",
+      "ordinal": 45,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/44",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "amp_depth_source_selector_candidate",
+      "ordinal": 46,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/45",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "pitch_min_depth_candidate",
+      "ordinal": 47,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/46",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "pitch_max_depth_candidate",
+      "ordinal": 48,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/47",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "filter_min_depth_candidate",
+      "ordinal": 49,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/48",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "filter_max_depth_candidate",
+      "ordinal": 50,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/49",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "amp_min_depth_candidate",
+      "ordinal": 51,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/50",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "amp_max_depth_candidate",
+      "ordinal": 52,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/51",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "dsp1_function_selector_candidate",
+      "ordinal": 53,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/52",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "dsp1_clipping_related_byte_candidate",
+      "ordinal": 54,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/53",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "dsp2_function_selector_candidate",
+      "ordinal": 55,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/54",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    },
+    {
+      "id": "amplification_pad_candidate",
+      "ordinal": 56,
+      "source_evidence": "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/55",
+      "context_scope": "PC1X OS1.01 isolated reports and/or PC2 research; OS2.02 unverified",
+      "evidence_summary": {
+        "device_status": "no independently verified isolated real-device write for this full field",
+        "confidence": "PC2-only structural/editor candidate for PC1X; unverified device semantics"
+      },
+      "current_state": "candidate_read_only",
+      "android_edit_allowed": false,
+      "pc1x_write_allowed": false,
+      "gates": {
+        "identity_and_context": "not_independently_proven",
+        "pc1x_os_version_and_program_provenance": "not_independently_proven",
+        "layer_algorithm_and_dependency_mapping": "not_independently_proven",
+        "typed_value_units_and_full_domain": "not_independently_proven",
+        "raw_width_endian_mask_and_shared_bits": "not_independently_proven",
+        "codec_decode_encode_roundtrip_on_authorized_fixture": "not_independently_proven",
+        "pc1x_semantic_effect_confirmed": "not_independently_proven",
+        "bounded_write_and_neighbor_preservation": "not_independently_proven",
+        "backup_restore_and_rollback_verified": "not_independently_proven",
+        "physical_pc1x_test_with_specific_consent": "not_independently_proven"
+      },
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "notes": "Never infer writable mask, enum or range from PC2 samples; hardware approval is separate."
+    }
+  ]
+}
