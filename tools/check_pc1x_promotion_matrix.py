@@ -12,6 +12,8 @@ SOURCE = ROOT / "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
 
 def check(promotion, source):
     errors = []
+    if not isinstance(promotion, dict) or not isinstance(source, dict):
+        return ["promotion and source must be objects"]
     fields = promotion.get("fields")
     source_fields = source.get("fields")
     definitions = promotion.get("gate_definitions")
@@ -25,6 +27,8 @@ def check(promotion, source):
             errors.append("missing required gate: " + key)
     source_ids = [f.get("id") for f in source_fields if isinstance(f, dict)]
     promotion_ids = [f.get("id") for f in fields if isinstance(f, dict)]
+    if any(not isinstance(x, str) or not x.strip() for x in source_ids + promotion_ids):
+        return ["field IDs must be nonempty strings"]
     if len(source_ids) != len(source_fields) or len(promotion_ids) != len(fields):
         errors.append("invalid field entry")
     if len(source_ids) != len(set(source_ids)) or len(promotion_ids) != len(set(promotion_ids)):
