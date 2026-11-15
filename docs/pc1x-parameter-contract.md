@@ -34,3 +34,13 @@ Successivamente si potrà integrare la patch JSON nella UI, **senza alcuna AI ne
 - **Hardware:** installazione/roundtrip/rollback solo a seguito di dimostrazione e consenso esplicito.
 
 [Test del registro](../tests/test_pc1x_parameter_registry.py) · [Missione](SOUND-DESIGN-MISSION.md) · [Allowlist](android-edit-allowlist-evidence.md).
+
+## 5. Validatore di patch esterne (C-PC1X-008)
+
+`tools/validate_pc1x_parameter_patch.py` aggiunge una validazione **offline fail-closed** della forma di una patch proposta da ChatGPT o qualsiasi AI, indipendente dal modello e senza server. Esecuzione: `python tools/validate_pc1x_parameter_patch.py mia-patch.json`.
+
+L'output distingue errori globali e per singolo parametro (schema, strumento, hash, OS, layer, campo sconosciuto, duplicati, condizioni expected/current, intervallo e permessi di editing). Il catalogo è costruito **dalla matrice di prove locale** e il JSON esterno **non può concedere autorizzazioni**. Con allowlist 0/56 una patch non è applicabile, anche se sintatticamente corretta.
+
+Per confrontare la `source_program.sha256` con un vero snapshot serve una fonte locale affidabile che **questo CLI non acquisisce da solo**; un hash dichiarato nel file AI non viene considerato verificato. Il campo OS resta un dato dichiarato e va verificato separatamente. Non viene prodotto SysEx, Program, MIDI o file audio.
+
+[Test automatizzati del validator](../tests/test_pc1x_parameter_patch.py). L'attuale validatore controlla contratti e blocchi, non crea autorizzazioni e non verifica ancora l'intera semantica JSON Schema 2020-12.

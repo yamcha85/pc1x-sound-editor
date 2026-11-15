@@ -98,13 +98,14 @@
       "id": "C-PC1X-008",
       "title": "Validatore fail-closed per patch parametriche JSON create da AI esterne",
       "priority": 1,
-      "status": "pending",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "depends_on": [
         "C-PC1X-007"
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-008-patch-validator.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-008"
+      "result_dir": "coordination/coordinator-results/C-PC1X-008",
+      "evidence": "Fail-closed external AI patch validator, structured errors, software tests; no physical PC1X writing."
     },
     {
       "id": "C-PC1X-009",
