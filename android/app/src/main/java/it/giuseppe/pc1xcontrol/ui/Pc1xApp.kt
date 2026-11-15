@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -1269,13 +1270,22 @@ private fun AllSoundsCard(
                     }
                 }
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("PAGE", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                (0 until pageCount.coerceAtMost(8)).forEach { index ->
-                    FilledTonalButton(onClick = { page = index }, modifier = Modifier.weight(1f).height(62.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp), shape = RoundedCornerShape(9.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (page == index) Color(0xFF164C5C) else Color(0xFF202A36))) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("${index + 1}", fontWeight = FontWeight.Bold)
-                            Text(pageLabel(bank, index), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val columns = if (maxWidth < 1000.dp) 4 else 8
+                val pages = (0 until pageCount.coerceAtMost(8)).toList()
+                Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    pages.chunked(columns).forEachIndexed { rowIndex, row ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Text(if (rowIndex == 0) "PAGE" else "", modifier = Modifier.width(32.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            row.forEach { index ->
+                                FilledTonalButton(onClick = { page = index }, modifier = Modifier.weight(1f).height(62.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp), shape = RoundedCornerShape(9.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (page == index) Color(0xFF164C5C) else Color(0xFF202A36))) {
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text("${index + 1}", fontWeight = FontWeight.Bold)
+                                        Text(pageLabel(bank, index), style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                                    }
+                                }
+                            }
+                            repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
                 }
