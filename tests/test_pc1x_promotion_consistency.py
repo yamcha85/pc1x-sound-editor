@@ -53,6 +53,21 @@ class PromotionConsistencyTest(unittest.TestCase):
         self.assertTrue(check([], self.s))
         self.assertTrue(check(self.p, []))
 
+    def test_reject_reordered_fields_with_stale_evidence_pointers(self):
+        p = copy.deepcopy(self.p)
+        p["fields"][0], p["fields"][1] = p["fields"][1], p["fields"][0]
+        self.assertTrue(check(p, self.s))
+
+    def test_reject_stale_source_evidence_pointer(self):
+        p = copy.deepcopy(self.p)
+        p["fields"][0]["source_evidence"] = "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/1"
+        self.assertTrue(check(p, self.s))
+
+    def test_reject_wrong_ordinal(self):
+        p = copy.deepcopy(self.p)
+        p["fields"][0]["ordinal"] = 2
+        self.assertTrue(check(p, self.s))
+
     def test_reject_source_allowlist(self):
         s = copy.deepcopy(self.s)
         s["general_android_write_allowlist"] = [s["fields"][0]["id"]]
