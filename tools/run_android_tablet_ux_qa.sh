@@ -10,7 +10,7 @@ capture() {
   adb -s emulator-5554 logcat -d -s TABLET_QA:I TestRunner:I AndroidRuntime:E > "$GITHUB_WORKSPACE/android/tablet-qa/logcat.txt" || true
   for name in tablet-browser-landscape.png tablet-diff-landscape.png tablet-browser-portrait.png tablet-diff-portrait.png tablet-history-portrait.png; do
     out="$GITHUB_WORKSPACE/android/tablet-qa/$name"
-    if adb -s emulator-5554 pull "/sdcard/Download/$name" "$out" && [ "$(od -An -tx1 -N8 "$out" | tr -d '[:space:]')" = "89504e470d0a1a0a" ]; then :; else rm -f -- "$out"; fi
+    if adb -s emulator-5554 pull "/data/local/tmp/$name" "$out" && [ "$(od -An -tx1 -N8 "$out" | tr -d '[:space:]')" = "89504e470d0a1a0a" ]; then :; else rm -f -- "$out"; fi
   done
   adb -s emulator-5554 pull /sdcard/Android/data/it.giuseppe.pc1xcontrol/files/research-layer-ui-test.png "$GITHUB_WORKSPACE/android/tablet-qa/" || true
 }

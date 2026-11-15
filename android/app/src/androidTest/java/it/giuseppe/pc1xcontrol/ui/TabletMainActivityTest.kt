@@ -34,11 +34,14 @@ class TabletMainActivityTest {
     private fun screenshot(name: String) {
         compose.waitForIdle()
         require(name.matches(Regex("tablet-[a-z-]+\\.png")))
-        val command = "screencap -p /sdcard/Download/$name && echo CAPTURE_OK"
+        val command = "screencap -p /data/local/tmp/$name"
         val result = ParcelFileDescriptor.AutoCloseInputStream(
             InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
         ).bufferedReader().use { it.readText() }
-        assertTrue("Emulator screenshot failed", result.contains("CAPTURE_OK"))
+        val listing = ParcelFileDescriptor.AutoCloseInputStream(
+            InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("ls -l /data/local/tmp/$name")
+        ).bufferedReader().use { it.readText() }
+        assertTrue("Emulator screenshot failed: $result $listing", listing.trimStart().startsWith("-") && listing.contains(name))
     }
     private fun openSysEx() {
         compose.onNodeWithText("ADVANCED").performClick()
