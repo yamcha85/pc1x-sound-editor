@@ -83,12 +83,13 @@ class TabletMainActivityTest {
         orientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
         compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+        screenshot("tablet-browser-portrait.png")
         val layoutResults = mutableListOf<TextLayoutResult>()
         val layoutAction = compose.onNodeWithText("E-PIANOS", useUnmergedTree = true)
             .fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action
         assertTrue("Page label layout unavailable", layoutAction?.invoke(layoutResults) == true && layoutResults.isNotEmpty())
+        Log.i("TABLET_QA", "pageLabelLayouts=" + layoutResults.joinToString { "width=${it.size.width},overflow=${it.didOverflowWidth},text=${it.layoutInput.text}" })
         assertFalse("Portrait page label is clipped", layoutResults.first().didOverflowWidth)
-        screenshot("tablet-browser-portrait.png")
         openSysEx()
         compose.onNodeWithText("OPEN SIMULATION").performScrollTo().performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("Saved simulation restored.")).fetchSemanticsNodes().isNotEmpty() }
