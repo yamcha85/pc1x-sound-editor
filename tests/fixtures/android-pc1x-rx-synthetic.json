@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "session_kind": "synthetic",
+  "date_utc": "2000-01-01",
+  "setup": {
+    "tablet_model": "Synthetic Tablet",
+    "android_version": "test",
+    "interface_model": "Synthetic Interface",
+    "transport": "unknown",
+    "usb_host": null,
+    "pc1x_firmware": "unknown",
+    "cable_direction": "unknown",
+    "rx_port": null
+  },
+  "consent": {
+    "specific_session_authorized": false,
+    "receive_only_opt_in": false
+  },
+  "safety": {
+    "midi_tx": false,
+    "device_write": false,
+    "firmware_flash": false
+  },
+  "evidence": [],
+  "results": [
+    {
+      "scope": "ANDROID_MIDI_RX",
+      "scenario": "preflight",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    },
+    {
+      "scope": "ANDROID_MIDI_RX",
+      "scenario": "permission_denied",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    },
+    {
+      "scope": "ANDROID_MIDI_RX",
+      "scenario": "connect",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    },
+    {
+      "scope": "ANDROID_MIDI_RX",
+      "scenario": "disconnect",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    },
+    {
+      "scope": "ANDROID_MIDI_RX",
+      "scenario": "hotplug",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    },
+    {
+      "scope": "ANDROID_MIDI_RX",
+      "scenario": "background_foreground",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    },
+    {
+      "scope": "ANDROID_MIDI_RX",
+      "scenario": "reconnect",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    },
+    {
+      "scope": "ANDROID_MIDI_RX",
+      "scenario": "receive_event",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    },
+    {
+      "scope": "DEVICE_PC1X",
+      "scenario": "receive_event",
+      "status": "not_tested",
+      "error": "none",
+      "evidence_ids": []
+    }
+  ]
+}

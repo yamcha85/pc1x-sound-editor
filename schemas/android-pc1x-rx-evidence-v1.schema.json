@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pc1x-rx-evidence-v1.schema.json",
+  "title": "PC1X Android RX evidence metadata v1",
+  "description": "Structural constraints only; offline validator enforces cross-field consistency and privacy rules. Never contains MIDI payloads.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "session_kind": {
+      "enum": [
+        "synthetic",
+        "physical"
+      ]
+    },
+    "date_utc": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tablet_model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-z0-9 ._+()-]+$"
+        },
+        "android_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-z0-9 ._+()-]+$"
+        },
+        "interface_model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "pattern": "^[A-Za-z0-9 ._+()-]+$"
+        },
+        "transport": {
+          "enum": [
+            "android_midi",
+            "direct_usb",
+            "unknown"
+          ]
+        },
+        "usb_host": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "pc1x_firmware": {
+          "enum": [
+            "unknown",
+            "1.01",
+            "2.02",
+            "other"
+          ]
+        },
+        "cable_direction": {
+          "enum": [
+            "pc1x_out_to_interface_in",
+            "unknown"
+          ]
+        },
+        "rx_port": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "required": [
+        "tablet_model",
+        "android_version",
+        "interface_model",
+        "transport",
+        "usb_host",
+        "pc1x_firmware",
+        "cable_direction",
+        "rx_port"
+      ]
+    },
+    "consent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "specific_session_authorized": {
+          "type": "boolean"
+        },
+        "receive_only_opt_in": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "specific_session_authorized",
+        "receive_only_opt_in"
+      ]
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "midi_tx": {
+          "const": false
+        },
+        "device_write": {
+          "const": false
+        },
+        "firmware_flash": {
+          "const": false
+        }
+      },
+      "required": [
+        "midi_tx",
+        "device_write",
+        "firmware_flash"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^e[1-9][0-9]{0,2}$"
+          },
+          "kind": {
+            "enum": [
+              "operator_observation",
+              "redacted_screenshot"
+            ]
+          },
+          "origin": {
+            "enum": [
+              "synthetic",
+              "physical_session"
+            ]
+          },
+          "storage": {
+            "enum": [
+              "local_only"
+            ]
+          },
+          "redacted": {
+            "const": true
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "origin",
+          "storage",
+          "redacted",
+          "sha256"
+        ]
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scope": {
+            "enum": [
+              "ANDROID_MIDI_RX",
+              "DEVICE_PC1X"
+            ]
+          },
+          "scenario": {
+            "enum": [
+              "preflight",
+              "permission_denied",
+              "connect",
+              "disconnect",
+              "hotplug",
+              "background_foreground",
+              "reconnect",
+              "receive_event"
+            ]
+          },
+          "status": {
+            "enum": [
+              "not_tested",
+              "passed",
+              "failed",
+              "blocked"
+            ]
+          },
+          "error": {
+            "enum": [
+              "none",
+              "permission_denied",
+              "unavailable",
+              "disconnected",
+              "other"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "maxItems": 10,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^e[1-9][0-9]{0,2}$"
+            }
+          }
+        },
+        "required": [
+          "scope",
+          "scenario",
+          "status",
+          "error",
+          "evidence_ids"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_kind",
+    "date_utc",
+    "setup",
+    "consent",
+    "safety",
+    "evidence",
+    "results"
+  ]
+}

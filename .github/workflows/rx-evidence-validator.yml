@@ -1,0 +1,34 @@
+name: Validate Android RX evidence metadata
+on:
+  push:
+    paths:
+      - 'tools/validate_android_pc1x_rx_evidence.py'
+      - 'tests/test_android_pc1x_rx_evidence.py'
+      - 'tests/fixtures/android-pc1x-rx-synthetic.json'
+      - 'tests/fixtures/android-pc1x-rx-synthetic-events.json'
+      - 'schemas/android-pc1x-rx-evidence-v1.schema.json'
+      - '.github/workflows/rx-evidence-validator.yml'
+  pull_request:
+    paths:
+      - 'tools/validate_android_pc1x_rx_evidence.py'
+      - 'tests/test_android_pc1x_rx_evidence.py'
+      - 'tests/fixtures/android-pc1x-rx-synthetic.json'
+      - 'tests/fixtures/android-pc1x-rx-synthetic-events.json'
+      - 'schemas/android-pc1x-rx-evidence-v1.schema.json'
+      - '.github/workflows/rx-evidence-validator.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate synthetic evidence and safety rules
+        run: |
+          python tools/validate_android_pc1x_rx_evidence.py tests/fixtures/android-pc1x-rx-synthetic.json
+          python tools/validate_android_pc1x_rx_evidence.py tests/fixtures/android-pc1x-rx-synthetic-events.json
+          python -m unittest discover -s tests -p test_android_pc1x_rx_evidence.py
