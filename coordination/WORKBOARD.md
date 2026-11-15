@@ -98,3 +98,9 @@ La destinazione scelta dall'utente è una app tablet autonoma e touch-first. Il 
 - **PC1X-026 accepted limitatamente alla persistenza privata di dati sintetici Android**: [review](reviews/PC1X-026.md). Verificato direttamente il [run Android 43665980026](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43665980026): job e step Gradle/Python/upload artifact tutti success, APK e report presenti. Test strumentali compilati ma non eseguiti; nessun tablet/PC1X reale.
 - **PC1X-027 pending, priorità 1**: [diagnostica di sessione MIDI Android RX senza TX](tasks/PC1X-027-android-readonly-midi-session-diagnostics.md), separata dalle prove di safety/lifecycle PC1X-024. L'altro agente non è partito automaticamente.
 - **PC1X-024 submitted**: test runtime Android API e race CH345 ancora richiesti; **PC1X-007 submitted** e **008/009/014/015/018 blocked** invariati. Nessun MIDI in uscita autorizzato. La coda JSON resta la fonte degli stati correnti.
+
+## Revisione coordinatore — 15/11/2026, 06:35 CET
+
+- **PC1X-029 accepted** limitatamente ai tre test Android strumentali su emulatore API 30 con trasporto fake: [review](reviews/PC1X-029.md), [run 43680363226](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43680363226), job emulator-fake-lifecycle success, XML 3/3 senza errori, artifact presente. Non esercita AndroidMidiManager/DirectUsbMidi reali né PC1X fisica.
+- **PC1X-030 pending, priorità 1:** [isolamento API MIDI Android e USB con test strumentali](tasks/PC1X-030-android-midi-api-isolation-tests.md); verifica invocazioni reali del codice produttivo con periferiche simulate, stop/restart e race, senza invio MIDI. Attende l'esecutore.
+- **PC1X-024 submitted**, **007 submitted**, **008/009/014/015/018 blocked** invariati; nessuna verifica fisica tablet, USB o PC1X e nessuna compatibilità OS provata. Gli stati storici sopra possono essere obsoleti: prevale `queue.json`.
