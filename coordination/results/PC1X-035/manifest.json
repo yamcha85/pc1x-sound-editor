@@ -5,50 +5,50 @@
   "artifacts": [
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
-      "sha256": "6b8d5f045799e85f315bbd41b370ae5ee28c269e98ea18f091746b29dce971a4",
-      "size": 122865,
+      "sha256": "3c789402600c1fdd2ce058ec2f7a151b3a41028225227374e1b20074d8a39452",
+      "size": 121041,
       "storage": "git"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundDesignBriefPanel.kt",
-      "sha256": "69ff526994c3012e2d3a14c55da549c130b2b1fe0bd1318fd958d2a4184b388d",
-      "size": 3438,
+      "sha256": "e0c8d45c916fa2f5b516bcef3ca2179ca3d9f46889d7b08fccaab9d42f9c30ad",
+      "size": 3377,
       "storage": "git"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundDesignBrief.kt",
-      "sha256": "1326423153d7fc33ccf62e35bf2704e38d5bab5d4ec28d5b4f085193d4f42871",
-      "size": 2234,
+      "sha256": "16efd5cab2deeec09a6e9cf0d70f4a9037a7459360fbe329c0d94414c8487adc",
+      "size": 2206,
       "storage": "git"
     },
     {
       "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundDesignBriefTest.kt",
-      "sha256": "5a6e64b5fec34f244d5cb7fe9adca8a60c7bdb8260716602b5c164e3da2c4aa5",
-      "size": 1421,
+      "sha256": "b17c6675cc50b30424e98de7b3c3a631a4c87cf4dbd4b07fd9eb7e6d85d0bb1c",
+      "size": 1393,
       "storage": "git"
     },
     {
       "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundDesignBriefPanelTest.kt",
-      "sha256": "76873462c788451fa0fbdec03ab0f3b86f24260ac667091e51e4a5f4eaf96880",
-      "size": 1271,
+      "sha256": "ad6cd64e4fd69fa46de6e4386295a60415d983569474bc7a7e867c9a8b1f8b65",
+      "size": 1246,
       "storage": "git"
     },
     {
       "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/TabletMainActivityTest.kt",
-      "sha256": "adeefc8ee19d60f7774880218b69dd38cddc3c0ab3aa66d4c976a93225f61581",
-      "size": 9362,
+      "sha256": "bf5cf170256ee58d36d242bc6d646c37c83e14f5de62817fc30d351e00c3b382",
+      "size": 9219,
       "storage": "git"
     },
     {
       "path": "tools/run_android_tablet_ux_qa.sh",
-      "sha256": "c9d402c7746b5463c8f83df8932b939e1259e80894c79dfa06e4481afc4de9e0",
-      "size": 1679,
+      "sha256": "17ac4057f2e26f7513dc61a590273bf6b2977f75bae41ce15f2c257b0dd0f3e7",
+      "size": 1660,
       "storage": "git"
     },
     {
       "path": "schemas/sound-design-brief.schema.json",
-      "sha256": "4abc2dbd88f782ac89f908bbafb3d285fe9a27c836da4be7708cf22223fd97fb",
-      "size": 4941,
+      "sha256": "70327f4b6daffa9b52842bcdec0b9f76d257a107b9a6870478e352df10fbf683",
+      "size": 4727,
       "storage": "git"
     },
     {
@@ -77,8 +77,8 @@
     },
     {
       "path": "coordination/results/PC1X-035/evidence/tablet-ux/tablet-instrumented-tests.xml",
-      "sha256": "f0f3ead672634cad1d5bdf554adcfa9ef6cbe1af97c80acad35d78428a03e6d2",
-      "size": 1540,
+      "sha256": "0df292972c5d55010899882ffdd928a2c3d082b3d02fb573baade8298a97e891",
+      "size": 1525,
       "storage": "git"
     }
   ],
