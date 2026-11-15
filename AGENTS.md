@@ -1,3 +1,13 @@
+# PRIORITÀ MASSIMA PER TUTTI GLI AGENTI — PC1X SOUND CREATOR
+
+**Leggere subito [la missione ufficiale](docs/SOUND-DESIGN-MISSION.md) e [la governance delle due code](coordination/DUAL-QUEUE-RULES.md).** L'utente vuole creare **qualunque tipo di suono** a partire da un riferimento musicale, artistico o testuale arbitrario (Rudess era solo un esempio), sfruttando **i parametri del motore sonoro interno PC1X** e verificando l'effetto musicale. Un editor generico e un controller MIDI sono mezzi, non il risultato.
+
+**PC1X Next / Codex** lavora ESCLUSIVAMENTE su `coordination/queue.json`; non può eseguire, reclamare, modificare o aggiornare la coda `coordination/coordinator-queue.json` né task/report `C-PC1X-*`. Può leggerli per contesto. **ChatGPT coordinatore** lavora autonomamente sulla coda separata e assegna a Codex i soli lavori che richiedono desktop, codice locale, GUI PC2, emulator o fixture autorizzate. Il coordinatore revisiona i risultati Codex.
+
+Nessuna promessa di suoni impossibili; 56 campi **candidati** non sono 56 parametri editabili. Nessun MIDI/SysEx outbound o prova hardware senza autorizzazione specifica.
+
+---
+
 # PC1X — istruzioni per gli agenti
 
 Questo file è il punto di ingresso per **PC1X Next** e per qualunque agente che apra questo repository. È pensato per essere letto automaticamente da agenti di coding compatibili con `AGENTS.md`, oppure esplicitamente su richiesta.

@@ -1,4 +1,8 @@
-# Protocollo di collaborazione PC1X via GitHub — v1.0
+# Protocollo di collaborazione PC1X via GitHub — v2.0
+
+## Addendum v2 — missione sonora e code esclusive
+
+La fonte di successo è [docs/SOUND-DESIGN-MISSION.md](../docs/SOUND-DESIGN-MISSION.md), valida per **ogni** timbro/artista/brano, non un artista prestabilito. Le [regole vincolanti](DUAL-QUEUE-RULES.md) dividono la precedente coda unica: `coordination/queue.json` è SOLO l'esecuzione PC1X Next/Codex; `coordination/coordinator-queue.json` è SOLO l'esecuzione del coordinatore ChatGPT. Il protocollo storico sotto rimane applicabile alla coda Codex, non conferisce all'altro agente accesso operativo alla coda C-PC1X. Chi ha un task `in_progress` non deve perderlo.
 
 ## Perché
 

@@ -1,3 +1,9 @@
+# Priorità strategica — 15/11/2026: Sound Creator PC1X
+
+Da riferimenti musicali **arbitrari** a ricette e Program riproducibili del motore sonoro interno PC1X. Percorso: capire risorse/parametri disponibili → prove effettive e mapping → ricette e progettazione timbrica → editor/serializer sicuro → confronto audio/iterazione → UX tablet. Non privilegiare polish dell'interfaccia rispetto alla comprensione dei suoni. 56 campi candidati, **0** generici autorizzati alla modifica. [Missione](SOUND-DESIGN-MISSION.md) · [Governance](../coordination/DUAL-QUEUE-RULES.md). Task di ricerca musicale PC1X-033/034/035; il già avviato PC1X-032 non va interrotto.
+
+---
+
 **14/11/2026 — revisione coordinatore:** PC1X-019, 020, 021 accettati **limitatamente ai deliverable offline**: matrice 56 campi con allowlist di scrittura vuota, parser Program osservato 1–4 layer con header completo, diff raw read-only in memoria Android. CI Android verde sul commit `cb87cf6` ([run 43646731103](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43646731103)); test UI strumentali e PC1X reale **non eseguiti**. PC1X-018 resta blocked. Prossima priorità: schermata tablet per confrontare due acquisizioni in sola lettura e gestione MIDI Android input-only con prove hardware autorizzate. Non esiste ancora un editor Program completo né un trasporto MIDI validato.
 
 # Roadmap — missione: parametri sonori profondi

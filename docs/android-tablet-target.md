@@ -1,3 +1,9 @@
+# Integrazione obiettivi (15/11/2026)
+
+L'app per tablet Android deve diventare un **Sound Creator**: a partire da descrizioni/riferimenti sonori variabili, aiutare a costruire un vero Program della **PC1X interna**, ricorrendo a ogni parametro profondo **verificato e realmente accessibile**. Non limitarsi a funzioni MIDI, interfaccia o alla clonazione di un unico artista. Priorità alla conoscenza dell'engine e alle prove audio. [Missione](SOUND-DESIGN-MISSION.md) · [Due code](../coordination/DUAL-QUEUE-RULES.md).
+
+---
+
 # PC1X — destinazione finale: app per TABLET ANDROID
 
 **Decisione del proprietario (14/11/2026):** il prodotto finale è una app Android autonoma, pensata principalmente per TABLET, per leggere, modificare, gestire e controllare i suoni della Kurzweil PC1X. Non è un editor desktop Windows. La PC1X continua a generare il suono.

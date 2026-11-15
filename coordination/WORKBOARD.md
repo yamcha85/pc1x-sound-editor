@@ -1,3 +1,9 @@
+# 15 novembre 2026 — Missione sonora e due code
+
+**Prodotto finale:** [Sound Creator PC1X](../docs/SOUND-DESIGN-MISSION.md) per qualunque riferimento musicale, con motore audio interno PC1X e verifiche timbriche. **Code esclusive:** [PC1X Next/Codex](queue.json) e [ChatGPT coordinatore](coordinator-queue.json), secondo [queste regole](DUAL-QUEUE-RULES.md). Non sovrapporre task. PC1X-032 già in corso non cambia stato. Nuovi task mirati al sound engine PC1X-033/034/035 e C-PC1X-001..004. Editing generico profondo ancora non verificato.
+
+---
+
 # PC1X — bacheca di lavoro, 14 novembre 2026
 
 Gli stati operativi ufficiali stanno in [queue.json](queue.json). **Accepted** indica revisione del deliverable, non prova hardware PC1X.

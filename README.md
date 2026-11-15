@@ -1,5 +1,8 @@
 # Kurzweil PC1X Research
 
+**MISSIONE PRODOTTO (15/11/2026):** trasformare una descrizione o un riferimento musicale **qualsiasi** in un Program verificabile generato dal **motore interno della Kurzweil PC1X**. L'obiettivo include scoprire i veri parametri profondi (keymap, layer, DSP, inviluppi, LFO, FX) e progettare timbri espressivi; Rudess è soltanto un esempio. [Missione vincolante](docs/SOUND-DESIGN-MISSION.md) · [Governance due code](coordination/DUAL-QUEUE-RULES.md) · [Coda Codex](coordination/queue.json) · [Coda ChatGPT coordinatore](coordination/coordinator-queue.json).
+
+
 **App reale PC1X Next:** il sorgente Android canonico, corrispondente all'app dell'utente sul tablet, è in [`android/`](android/README.md). Il precedente prototipo separato è stato rimosso dall'albero corrente e resta nella cronologia Git. I dump proprietari sono esclusi: alcuni test richiedono fixture locali e vengono segnalati come saltati in CI quando assenti. La ricerca e i suoi rapporti rimangono in questo repository.
 
 **Prodotto finale: app per TABLET ANDROID**, touch-first, per leggere/modificare/gestire/controllare i Program della PC1X tramite collegamento MIDI da verificare. La PC1X genera il suono. Il viewer Windows Python è solo laboratorio temporaneo; non un editor desktop finale. [Requisiti Android tablet](docs/android-tablet-target.md).
