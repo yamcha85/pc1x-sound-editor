@@ -131,10 +131,11 @@ class TabletMainActivityTest {
         compose.onNodeWithText("Desired sound (required)")
             .performScrollTo()
             .performTextInput("A slow, cinematic pad with a soft attack")
+        screenshot("tablet-sound-brief-landscape.png")
         compose.onNodeWithText("CREATE BRIEF", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("IN-MEMORY BRIEF · RESEARCH ONLY").performScrollTo().assertIsDisplayed()
-        screenshot("tablet-sound-brief-landscape.png")
-        compose.onNodeWithText("PROGRAMS", substring = false).performClick()
+        screenshot("tablet-sound-brief-preview-landscape.png")
+        compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
     }
 
