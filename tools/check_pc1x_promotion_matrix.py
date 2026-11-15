@@ -44,6 +44,13 @@ def check(promotion, source):
             errors.append("field ordinal mismatch at index " + str(index))
         if promotion_field.get("source_evidence") != "evidence/pc1x-edit-allowlist-matrix-v0.14.json#fields/" + str(index):
             errors.append("stale source evidence pointer at index " + str(index))
+    # Pin this version of the guard to the documented 56-field baseline. Two
+    # simultaneously truncated matrices must never validate one another.
+    if len(fields) != 56 or len(source_fields) != 56:
+        errors.append("expected exactly 56 candidate fields")
+    if any(type(document.get("candidate_count")) is not int or document["candidate_count"] != 56
+           for document in (promotion, source)):
+        errors.append("candidate_count must be integer 56")
     if len(fields) != len(source_fields) or len(fields) != promotion.get("candidate_count") or len(fields) != source.get("candidate_count"):
         errors.append("candidate counts differ")
     for index, source_field in enumerate(source_fields):
