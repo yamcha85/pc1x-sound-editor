@@ -59,13 +59,26 @@
       "id": "C-PC1X-005",
       "title": "Regole e validatore per ricette PC1X vincolate dalla evidence allowlist",
       "priority": 1,
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "C-PC1X-003"
       ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-005-program-compiler-spec.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-005"
+    },
+    {
+      "id": "C-PC1X-006",
+      "title": "Scelta documentata dei Program factory come basi del Sound Creator",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "C-PC1X-003",
+        "C-PC1X-005"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-006-factory-program-selection.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-006"
     }
   ]
 }
