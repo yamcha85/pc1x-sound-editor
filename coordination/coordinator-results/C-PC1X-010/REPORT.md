@@ -22,3 +22,9 @@ Riletti missione v3, entrambe le code, sorgente Python, sei unittest e workflow 
 ## Correzione fail-closed — 15/11/2026
 
 Commit `9fe845d`: `check()` rifiuta ora radici JSON non-oggetto e ID nulli, vuoti, numerici o non hashable (liste/dizionari) prima di costruire set, restituendo errori strutturati anziché eccezioni. Commit `f1deb93`: due test unittest aggiuntivi coprono questi casi, portando la suite da 6 a 8 metodi. La pipeline esistente include automaticamente i nuovi test tramite discovery. **I test Python e la CI non sono ancora attestati come eseguiti:** i controlli commit status sono vuoti e l'endpoint workflow disponibile filtra soltanto i run da PR. Non dichiarare il task done senza esecuzione verificata. Allowlist invariata 0/56, nessun MIDI.
+
+## Guardrail contro riduzione simultanea del catalogo — 15/11/2026
+
+Individuato un caso non coperto: se le due matrici perdono lo stesso campo e aggiornano entrambi i contatori a 55, il confronto reciproco precedente poteva approvare un atlante incompleto. Il checker ora richiede **esattamente 56 record per matrice** e `candidate_count` di tipo integer esattamente 56, rifiutando anche booleani JSON. Aggiunti due test sintetici mirati: troncamento sincronizzato e conteggio booleano; la suite contiene ora 15 test. Commit: `71282e0` (guard), `784d632` (test), `9233a77` (workflow).
+
+**Verifiche:** lettura dei sorgenti e controllo della modifica effettuati tramite GitHub; nessuna esecuzione Python/CI attestata. L'endpoint disponibile per Actions elenca soltanto workflow PR e non ha restituito run; non è prova di CI verde o rossa. Il task resta `in_progress` fino all'esecuzione attestata. Nessuna autorizzazione di scrittura modificata; 0/56, nessun MIDI.
