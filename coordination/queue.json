@@ -473,7 +473,7 @@
       "id": "PC1X-027",
       "title": "Android: diagnostica sessione MIDI RX con consenso esplicito, nessun TX",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-023",
         "PC1X-024"
@@ -484,7 +484,9 @@
       "claimed_at_utc": "2026-11-15T02:58:32Z",
       "submitted_at_utc": "2026-11-15T03:09:27Z",
       "result_commit": "06c2799887556dc08ad681806790340700dbe999",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "review_scope": "Android RX observational diagnostics, bounded in-memory counters, synthetic JVM tests, source guards and verified CI; no instrumented tablet/USB/PC1X hardware validation.",
+      "review_file": "coordination/reviews/PC1X-027.md"
     }
   ]
 }
