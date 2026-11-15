@@ -558,7 +558,9 @@
         "PC1X-030"
       ],
       "task_file": "coordination/tasks/PC1X-031-android-tablet-touch-ux-instrumented-qa.md",
-      "claimed_at_utc": "2026-11-15T07:00:25Z"
+      "claimed_at_utc": "2026-11-15T07:00:25Z",
+      "owner": "PC1X Next",
+      "result_dir": "coordination/results/PC1X-031"
     }
   ]
 }
