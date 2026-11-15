@@ -1,0 +1,1643 @@
+{
+  "version": "0.1",
+  "purpose": "research_only; nessun Program installabile",
+  "manual": {
+    "name": "PC1 Musician’s Guide Rev. B ver.4",
+    "sha256": "2068127f1cef34b222ced50af940aeff50de0aa9eaf434ea8bc2d90e0316c491",
+    "scope": "manuale locale letto, non pubblicato",
+    "page_refs": [
+      "4-8",
+      "5-1",
+      "5-2",
+      "C-1",
+      "C-9",
+      "C-10",
+      "C-12",
+      "C-13"
+    ]
+  },
+  "families": [
+    {
+      "family": "lead",
+      "program_bank": "Primary (Bank 0)",
+      "program": "080 Solar Lead",
+      "documented_controllers": "Knob C filtro passa basso; Knob D risonanza; MW e pressione vibrato",
+      "manual_page": "C-12",
+      "evidence": "DOCUMENTED_PC1X",
+      "os_rom_expansion_algorithm_layer": "manuale non specifica: verificare; non estrapolare",
+      "device_and_audio_verified_here": false
+    },
+    {
+      "family": "pad",
+      "program_bank": "Primary (Bank 0)",
+      "program": "088 Rez Aah Pad",
+      "documented_controllers": "Knob C filtro; Knob D velocità LFO; SW2 release; pressione swell layer 3",
+      "manual_page": "C-13",
+      "evidence": "DOCUMENTED_PC1X",
+      "os_rom_expansion_algorithm_layer": "manuale non specifica: verificare; non estrapolare",
+      "device_and_audio_verified_here": false
+    },
+    {
+      "family": "piano",
+      "program_bank": "Primary (Bank 0)",
+      "program": "000 Stereo Grand",
+      "documented_controllers": "Knob A/B mix FX; Knob D velocità vibrato; SW4 vibrato",
+      "manual_page": "C-1",
+      "evidence": "DOCUMENTED_PC1X",
+      "os_rom_expansion_algorithm_layer": "manuale non specifica: verificare; non estrapolare",
+      "device_and_audio_verified_here": false
+    },
+    {
+      "family": "organo",
+      "program_bank": "Primary (Bank 0)",
+      "program": "050 Prog Rocker's B",
+      "documented_controllers": "Knob C Perc XFade; SW4 rotary; MW velocità rotary",
+      "manual_page": "C-9",
+      "evidence": "DOCUMENTED_PC1X",
+      "os_rom_expansion_algorithm_layer": "manuale non specifica: verificare; non estrapolare",
+      "device_and_audio_verified_here": false
+    },
+    {
+      "family": "basso",
+      "program_bank": "Primary (Bank 0)",
+      "program": "084 Groove Bass",
+      "documented_controllers": "Knob C filtro; Knob D risonanza; SW2 release; SW4 layer ottava",
+      "manual_page": "C-13",
+      "evidence": "DOCUMENTED_PC1X",
+      "os_rom_expansion_algorithm_layer": "manuale non specifica: verificare; non estrapolare",
+      "device_and_audio_verified_here": false
+    },
+    {
+      "family": "archi",
+      "program_bank": "Primary (Bank 0)",
+      "program": "064 Lyrical Strings",
+      "documented_controllers": "Knob C brightness; SW4 envelope; MW attack switch",
+      "manual_page": "C-10",
+      "evidence": "DOCUMENTED_PC1X",
+      "os_rom_expansion_algorithm_layer": "manuale non specifica: verificare; non estrapolare",
+      "device_and_audio_verified_here": false
+    }
+  ],
+  "deep_candidate_fields": [
+    {
+      "id": "keymap_id_candidate",
+      "function": "stereo keymap selector A; Left/Right assignment unknown",
+      "pc2_layer_relative_offset": 162,
+      "decoded_width_bytes": 2,
+      "pc2_samples": [
+        {
+          "hex": "00AE",
+          "label": "Sawtooth Wave"
+        },
+        {
+          "hex": "00AF",
+          "label": "Saw Wave Dull"
+        },
+        {
+          "hex": "00B0",
+          "label": "Saw Wave Duller"
+        },
+        {
+          "hex": "00B1",
+          "label": "Saw Wave Dullest"
+        },
+        {
+          "hex": "0112",
+          "label": "Marimba"
+        },
+        {
+          "hex": "0118",
+          "label": "Layer Vibes"
+        },
+        {
+          "hex": "03E7",
+          "label": "Silence"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "stereo_keymap_selector_b_candidate",
+      "function": "second stereo keymap selector; no Left/Right assignment",
+      "pc2_layer_relative_offset": 158,
+      "decoded_width_bytes": 2,
+      "pc2_samples": [],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "function": "filter_coarse_candidate_unverified",
+      "pc2_layer_relative_offset": 184,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "stereo_enable_mask_candidate",
+      "function": "bit 0x20 candidate Stereo ON in layer flags; PC2 editor-controlled only",
+      "pc2_layer_relative_offset": 7,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_natural_flag_candidate",
+      "function": "Ampenv / Natural",
+      "pc2_layer_relative_offset": 72,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "01",
+          "label": "ON"
+        },
+        {
+          "hex": "00",
+          "label": "OFF"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "env_control_attack_adjust_candidate",
+      "function": "Env Control / Attack / Adjust",
+      "pc2_layer_relative_offset": 73,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "E6",
+          "label": "0.090×"
+        },
+        {
+          "hex": "E7",
+          "label": "0.100×"
+        },
+        {
+          "hex": "F1",
+          "label": "0.250×"
+        },
+        {
+          "hex": "FD",
+          "label": "0.730×"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "env_control_release_adjust_candidate",
+      "function": "Env Control / Release / Adjust",
+      "pc2_layer_relative_offset": 82,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "0E",
+          "label": "3.600×"
+        },
+        {
+          "hex": "0D",
+          "label": "3.300×"
+        },
+        {
+          "hex": "08",
+          "label": "2.000×"
+        },
+        {
+          "hex": "01",
+          "label": "1.100×"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_attack1_segment_time_candidate",
+      "function": "Ampenv / Attack 1",
+      "pc2_layer_relative_offset": 105,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "19",
+          "label": "0.44 s"
+        },
+        {
+          "hex": "1A",
+          "label": "0.46 s"
+        },
+        {
+          "hex": "1E",
+          "label": "0.54 s"
+        },
+        {
+          "hex": "2A",
+          "label": "0.78 s"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_release1_segment_time_candidate",
+      "function": "Ampenv / Release 1",
+      "pc2_layer_relative_offset": 113,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "20",
+          "label": "0.58 s"
+        },
+        {
+          "hex": "21",
+          "label": "0.60 s"
+        },
+        {
+          "hex": "25",
+          "label": "0.68 s"
+        },
+        {
+          "hex": "31",
+          "label": "0.92 s"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_attack1_level_candidate",
+      "function": "Ampenv / Attack 1 level",
+      "pc2_layer_relative_offset": 104,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "64",
+          "label": "100%"
+        },
+        {
+          "hex": "63",
+          "label": "99%"
+        },
+        {
+          "hex": "5F",
+          "label": "95%"
+        },
+        {
+          "hex": "53",
+          "label": "83%"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_attack2_level_candidate",
+      "function": "Ampenv / Attack 2 level",
+      "pc2_layer_relative_offset": 106,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "64",
+          "label": "100%"
+        },
+        {
+          "hex": "63",
+          "label": "99%"
+        },
+        {
+          "hex": "5F",
+          "label": "95%"
+        },
+        {
+          "hex": "53",
+          "label": "83%"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_attack2_segment_time_candidate",
+      "function": "Ampenv / Attack 2 time",
+      "pc2_layer_relative_offset": 107,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0.000 s"
+        },
+        {
+          "hex": "04",
+          "label": "0.02 s"
+        },
+        {
+          "hex": "08",
+          "label": "0.10 s"
+        },
+        {
+          "hex": "14",
+          "label": "0.34 s"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_attack3_level_candidate",
+      "function": "Ampenv / Attack 3 level",
+      "pc2_layer_relative_offset": 108,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "64",
+          "label": "100%"
+        },
+        {
+          "hex": "63",
+          "label": "99%"
+        },
+        {
+          "hex": "5F",
+          "label": "95%"
+        },
+        {
+          "hex": "53",
+          "label": "83%"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_attack3_segment_time_candidate",
+      "function": "Ampenv / Attack 3 time",
+      "pc2_layer_relative_offset": 109,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0.000 s"
+        },
+        {
+          "hex": "04",
+          "label": "0.02 s"
+        },
+        {
+          "hex": "08",
+          "label": "0.10 s"
+        },
+        {
+          "hex": "14",
+          "label": "0.34 s"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_decay3_level_candidate",
+      "function": "Ampenv / Decay 3 level",
+      "pc2_layer_relative_offset": 110,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "4C",
+          "label": "76%"
+        },
+        {
+          "hex": "4B",
+          "label": "75%"
+        },
+        {
+          "hex": "47",
+          "label": "71%"
+        },
+        {
+          "hex": "3B",
+          "label": "59%"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_decay3_segment_time_candidate",
+      "function": "Ampenv / Decay 3 time",
+      "pc2_layer_relative_offset": 111,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "24",
+          "label": "0.66 s"
+        },
+        {
+          "hex": "25",
+          "label": "0.68 s"
+        },
+        {
+          "hex": "29",
+          "label": "0.76 s"
+        },
+        {
+          "hex": "35",
+          "label": "1.00 s"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_release1_level_candidate",
+      "function": "Ampenv / Release 1 level",
+      "pc2_layer_relative_offset": 112,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0%"
+        },
+        {
+          "hex": "01",
+          "label": "1%"
+        },
+        {
+          "hex": "05",
+          "label": "5%"
+        },
+        {
+          "hex": "11",
+          "label": "17%"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_release2_level_candidate",
+      "function": "Ampenv / Release 2 level",
+      "pc2_layer_relative_offset": 114,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0%"
+        },
+        {
+          "hex": "01",
+          "label": "1%"
+        },
+        {
+          "hex": "05",
+          "label": "5%"
+        },
+        {
+          "hex": "11",
+          "label": "17%"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_release2_segment_time_candidate",
+      "function": "Ampenv / Release 2 time",
+      "pc2_layer_relative_offset": 115,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0.000 s"
+        },
+        {
+          "hex": "04",
+          "label": "0.02 s"
+        },
+        {
+          "hex": "08",
+          "label": "0.10 s"
+        },
+        {
+          "hex": "14",
+          "label": "0.34 s"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_release3_segment_time_candidate",
+      "function": "Ampenv / Release 3 time",
+      "pc2_layer_relative_offset": 117,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0.000 s"
+        },
+        {
+          "hex": "04",
+          "label": "0.02 s"
+        },
+        {
+          "hex": "08",
+          "label": "0.10 s"
+        },
+        {
+          "hex": "14",
+          "label": "0.34 s"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "ampenv_loop_selector_and_count_candidate",
+      "function": "Ampenv Loop selector AND Loop Counter in a single shared byte",
+      "pc2_layer_relative_offset": 103,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo1_rate_control_candidate",
+      "function": "LFO 1 / Rate Control",
+      "pc2_layer_relative_offset": 48,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "70",
+          "label": "FUN1"
+        },
+        {
+          "hex": "71",
+          "label": "FUN2"
+        },
+        {
+          "hex": "72",
+          "label": "LFO1"
+        },
+        {
+          "hex": "73",
+          "label": "LFO1ph"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo1_min_rate_candidate",
+      "function": "LFO 1 / Min Rate",
+      "pc2_layer_relative_offset": 49,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "49",
+          "label": "4.7"
+        },
+        {
+          "hex": "4A",
+          "label": "4.8"
+        },
+        {
+          "hex": "4D",
+          "label": "5.1"
+        },
+        {
+          "hex": "54",
+          "label": "5.8"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo1_max_rate_candidate",
+      "function": "LFO 1 / Max Rate",
+      "pc2_layer_relative_offset": 50,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "54",
+          "label": "5.8"
+        },
+        {
+          "hex": "55",
+          "label": "5.9"
+        },
+        {
+          "hex": "58",
+          "label": "6.2"
+        },
+        {
+          "hex": "5F",
+          "label": "6.9"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo1_phase_candidate",
+      "function": "LFO 1 / Phase",
+      "pc2_layer_relative_offset": 51,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0"
+        },
+        {
+          "hex": "01",
+          "label": "90"
+        },
+        {
+          "hex": "02",
+          "label": "180"
+        },
+        {
+          "hex": "03",
+          "label": "270"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo1_shape_candidate",
+      "function": "LFO 1 / Shape",
+      "pc2_layer_relative_offset": 52,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "14",
+          "label": "Triangle"
+        },
+        {
+          "hex": "15",
+          "label": "1/4 +Tri"
+        },
+        {
+          "hex": "16",
+          "label": "1/2 +Tri"
+        },
+        {
+          "hex": "17",
+          "label": "3/4 +Tri"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo2_rate_control_candidate",
+      "function": "LFO 2 / Rate Control",
+      "pc2_layer_relative_offset": 56,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "OFF"
+        },
+        {
+          "hex": "01",
+          "label": "MWheel"
+        },
+        {
+          "hex": "02",
+          "label": "Breath"
+        },
+        {
+          "hex": "03",
+          "label": "MIDI03"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo2_min_rate_candidate",
+      "function": "LFO 2 / Min Rate",
+      "pc2_layer_relative_offset": 57,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "2E",
+          "label": "2"
+        },
+        {
+          "hex": "2F",
+          "label": "2.1"
+        },
+        {
+          "hex": "32",
+          "label": "2.4"
+        },
+        {
+          "hex": "39",
+          "label": "3.1"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo2_max_rate_candidate",
+      "function": "LFO 2 / Max Rate",
+      "pc2_layer_relative_offset": 58,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0"
+        },
+        {
+          "hex": "01",
+          "label": "0.01"
+        },
+        {
+          "hex": "04",
+          "label": "0.04"
+        },
+        {
+          "hex": "0B",
+          "label": "0.11"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo2_phase_candidate",
+      "function": "LFO 2 / Phase",
+      "pc2_layer_relative_offset": 59,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0"
+        },
+        {
+          "hex": "01",
+          "label": "90"
+        },
+        {
+          "hex": "02",
+          "label": "180"
+        },
+        {
+          "hex": "03",
+          "label": "270"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "lfo2_shape_candidate",
+      "function": "LFO 2 / Shape",
+      "pc2_layer_relative_offset": 60,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "04",
+          "label": "Sine"
+        },
+        {
+          "hex": "05",
+          "label": "1/4 +Sine"
+        },
+        {
+          "hex": "06",
+          "label": "1/2 +Sine"
+        },
+        {
+          "hex": "07",
+          "label": "3/4 +Sine"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "filter_source1_candidate",
+      "function": "Frequency (2POLE LOWPASS), DSP1 / Source 1",
+      "pc2_layer_relative_offset": 188,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "79",
+          "label": "ENV2"
+        },
+        {
+          "hex": "72",
+          "label": "LFO1"
+        },
+        {
+          "hex": "73",
+          "label": "LFO1ph"
+        },
+        {
+          "hex": "74",
+          "label": "LFO2"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "filter_source1_depth_candidate",
+      "function": "Frequency (2POLE LOWPASS), DSP1 / Source 1 numeric Depth (cents)",
+      "pc2_layer_relative_offset": 189,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "D3",
+          "label": "-1700"
+        },
+        {
+          "hex": "D4",
+          "label": "-1600"
+        },
+        {
+          "hex": "D7",
+          "label": "-1300"
+        },
+        {
+          "hex": "DE",
+          "label": "-600"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "pitch_source1_candidate",
+      "function": "Pitch / Source 1",
+      "pc2_layer_relative_offset": 172,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "OFF"
+        },
+        {
+          "hex": "01",
+          "label": "MWheel"
+        },
+        {
+          "hex": "02",
+          "label": "Breath"
+        },
+        {
+          "hex": "03",
+          "label": "MIDI03"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "pitch_source1_depth_candidate",
+      "function": "Pitch / Source 1 numeric Depth (cents)",
+      "pc2_layer_relative_offset": 173,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0"
+        },
+        {
+          "hex": "01",
+          "label": "1"
+        },
+        {
+          "hex": "04",
+          "label": "4"
+        },
+        {
+          "hex": "0B",
+          "label": "11"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "amp_source1_candidate",
+      "function": "Amplification (FINAL AMP) / Source 1",
+      "pc2_layer_relative_offset": 220,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "0D",
+          "label": "MIDI13"
+        },
+        {
+          "hex": "0E",
+          "label": "MIDI14"
+        },
+        {
+          "hex": "0F",
+          "label": "MIDI15"
+        },
+        {
+          "hex": "10",
+          "label": "Ctl A"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "amp_source1_depth_candidate",
+      "function": "Amplification (FINAL AMP) / Source 1 numeric Depth (dB)",
+      "pc2_layer_relative_offset": 221,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "FB",
+          "label": "-5"
+        },
+        {
+          "hex": "FC",
+          "label": "-4"
+        },
+        {
+          "hex": "FF",
+          "label": "-1"
+        },
+        {
+          "hex": "06",
+          "label": "6"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "fun1_function_candidate",
+      "function": "FUN 1 / Function",
+      "pc2_layer_relative_offset": 39,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "01",
+          "label": "a+b"
+        },
+        {
+          "hex": "02",
+          "label": "a-b"
+        },
+        {
+          "hex": "03",
+          "label": "(a+b)/2"
+        },
+        {
+          "hex": "04",
+          "label": "a/2+b"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "fun1_input_a_candidate",
+      "function": "FUN 1 / Input a",
+      "pc2_layer_relative_offset": 40,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "01",
+          "label": "MWheel"
+        },
+        {
+          "hex": "02",
+          "label": "Breath"
+        },
+        {
+          "hex": "03",
+          "label": "MIDI03"
+        },
+        {
+          "hex": "04",
+          "label": "Foot"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "fun1_input_b_candidate",
+      "function": "FUN 1 / Input b",
+      "pc2_layer_relative_offset": 41,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "21",
+          "label": "MPress"
+        },
+        {
+          "hex": "22",
+          "label": "BMPress"
+        },
+        {
+          "hex": "23",
+          "label": "PWheel"
+        },
+        {
+          "hex": "24",
+          "label": "Bi-Mwl"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "pitch_source2_candidate",
+      "function": "Pitch / Source 2",
+      "pc2_layer_relative_offset": 177,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "72",
+          "label": "LFO1"
+        },
+        {
+          "hex": "70",
+          "label": "FUN1"
+        },
+        {
+          "hex": "73",
+          "label": "LFO1ph"
+        },
+        {
+          "hex": "01",
+          "label": "MWheel"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "pitch_depth_source_selector_candidate",
+      "function": "Pitch / Depth (source selector)",
+      "pc2_layer_relative_offset": 174,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "70",
+          "label": "FUN1"
+        },
+        {
+          "hex": "72",
+          "label": "LFO1"
+        },
+        {
+          "hex": "73",
+          "label": "LFO1ph"
+        },
+        {
+          "hex": "01",
+          "label": "MWheel"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "filter_source2_candidate",
+      "function": "Frequency 2POLE LOWPASS DSP1 / Source 2",
+      "pc2_layer_relative_offset": 193,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "7F",
+          "label": "ON"
+        },
+        {
+          "hex": "70",
+          "label": "FUN1"
+        },
+        {
+          "hex": "72",
+          "label": "LFO1"
+        },
+        {
+          "hex": "01",
+          "label": "MWheel"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "filter_depth_source_selector_candidate",
+      "function": "Frequency 2POLE LOWPASS DSP1 / Depth (source selector)",
+      "pc2_layer_relative_offset": 190,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "06",
+          "label": "Data"
+        },
+        {
+          "hex": "70",
+          "label": "FUN1"
+        },
+        {
+          "hex": "72",
+          "label": "LFO1"
+        },
+        {
+          "hex": "01",
+          "label": "MWheel"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "amp_source2_candidate",
+      "function": "Amplification FINAL AMP / Source 2",
+      "pc2_layer_relative_offset": 225,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "OFF"
+        },
+        {
+          "hex": "70",
+          "label": "FUN1"
+        },
+        {
+          "hex": "72",
+          "label": "LFO1"
+        },
+        {
+          "hex": "01",
+          "label": "MWheel"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "amp_depth_source_selector_candidate",
+      "function": "Amplification FINAL AMP / Depth (source selector)",
+      "pc2_layer_relative_offset": 222,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "OFF"
+        },
+        {
+          "hex": "70",
+          "label": "FUN1"
+        },
+        {
+          "hex": "72",
+          "label": "LFO1"
+        },
+        {
+          "hex": "01",
+          "label": "MWheel"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "pitch_min_depth_candidate",
+      "function": "Pitch / Min Depth",
+      "pc2_layer_relative_offset": 175,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0"
+        },
+        {
+          "hex": "01",
+          "label": "1"
+        },
+        {
+          "hex": "04",
+          "label": "4"
+        },
+        {
+          "hex": "0B",
+          "label": "11"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "pitch_max_depth_candidate",
+      "function": "Pitch / Max Depth",
+      "pc2_layer_relative_offset": 176,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "23",
+          "label": "50"
+        },
+        {
+          "hex": "24",
+          "label": "55"
+        },
+        {
+          "hex": "27",
+          "label": "70"
+        },
+        {
+          "hex": "2E",
+          "label": "110"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "filter_min_depth_candidate",
+      "function": "Frequency 2POLE LOWPASS DSP1 / Min Depth",
+      "pc2_layer_relative_offset": 191,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0"
+        },
+        {
+          "hex": "01",
+          "label": "2"
+        },
+        {
+          "hex": "04",
+          "label": "8"
+        },
+        {
+          "hex": "0B",
+          "label": "22"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "filter_max_depth_candidate",
+      "function": "Frequency 2POLE LOWPASS DSP1 / Max Depth",
+      "pc2_layer_relative_offset": 192,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "64",
+          "label": "7200"
+        },
+        {
+          "hex": "63",
+          "label": "7100"
+        },
+        {
+          "hex": "60",
+          "label": "6800"
+        },
+        {
+          "hex": "59",
+          "label": "6100"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "amp_min_depth_candidate",
+      "function": "Amplification FINAL AMP / Min Depth",
+      "pc2_layer_relative_offset": 223,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0"
+        },
+        {
+          "hex": "01",
+          "label": "1"
+        },
+        {
+          "hex": "04",
+          "label": "4"
+        },
+        {
+          "hex": "0B",
+          "label": "11"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "amp_max_depth_candidate",
+      "function": "Amplification FINAL AMP / Max Depth",
+      "pc2_layer_relative_offset": 224,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0"
+        },
+        {
+          "hex": "01",
+          "label": "1"
+        },
+        {
+          "hex": "04",
+          "label": "4"
+        },
+        {
+          "hex": "0B",
+          "label": "11"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "dsp1_function_selector_candidate",
+      "function": "PC2 Manager DSP1 function menu selector, Solar Lead layer1, normalized saved Program",
+      "pc2_layer_relative_offset": 183,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "02",
+          "label": "2POLE LOWPASS"
+        },
+        {
+          "hex": "03",
+          "label": "BANDPASS FILT"
+        },
+        {
+          "hex": "04",
+          "label": "NOTCH FILTER"
+        },
+        {
+          "hex": "33",
+          "label": "PARA MID"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "dsp1_clipping_related_byte_candidate",
+      "function": "PC2 Manager DSP Clipping control-associated storage for 2POLE LOWPASS; algorithm transitions may also change this byte",
+      "pc2_layer_relative_offset": 227,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "01",
+          "label": "Medium"
+        },
+        {
+          "hex": "02",
+          "label": "None"
+        },
+        {
+          "hex": "05",
+          "label": "Medium"
+        },
+        {
+          "hex": "06",
+          "label": "None"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "dsp2_function_selector_candidate",
+      "function": "PC2 GUI DSP2 function chooser under Solar Lead Algorithm 2, not a universal DSP2 enum",
+      "pc2_layer_relative_offset": 199,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "13",
+          "label": "SHAPER"
+        },
+        {
+          "hex": "14",
+          "label": "DIST"
+        },
+        {
+          "hex": "1B",
+          "label": "SW+SHP"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    },
+    {
+      "id": "amplification_pad_candidate",
+      "function": "Amplification Pad GUI control in Solar Lead Natural ON Algorithm1, byte rel226",
+      "pc2_layer_relative_offset": 226,
+      "decoded_width_bytes": 1,
+      "pc2_samples": [
+        {
+          "hex": "00",
+          "label": "0 dB"
+        },
+        {
+          "hex": "01",
+          "label": "6 dB"
+        },
+        {
+          "hex": "02",
+          "label": "12 dB"
+        }
+      ],
+      "unit": "non determinata salvo quanto esplicitato nei campioni",
+      "pc1x_deep_editable": false,
+      "scope": "EDITOR_PC2 / candidato; proiezione PC1X non validata",
+      "risks": "dipendenze, mask e comportamento potrebbero variare; consultare matrice originale",
+      "source": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+    }
+  ],
+  "general_allowlist_count": 0,
+  "pc1x_observations": "OS 1.01 User 001, byte 453 AE→B1 e 474 F4→00 riportati con rollback; semantica/audio non verificati indipendentemente",
+  "gui_check": "Accesso desktop tentato: GetCursorPos access denied; nessuna nuova ispezione PC2",
+  "source_refs": [
+    "schemas/pc1x-layer-field-atlas-v0.14.json",
+    "evidence/pc1x-edit-allowlist-matrix-v0.14.json",
+    "docs/pc1x-next-os101-direct-observations.md"
+  ]
+}
