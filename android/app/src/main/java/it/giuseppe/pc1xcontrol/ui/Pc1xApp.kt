@@ -304,6 +304,7 @@ fun Pc1xApp(controller: Pc1xController) {
                             ) { Text("ADVANCED", fontWeight = FontWeight.Bold) }
                         }
                     }
+                    OutlinedButton(onClick = { showAllSounds = false; showAdvanced = true; advancedTab = "SOUND DESIGN" }, modifier = Modifier.fillMaxWidth()) { Text("CREATE SOUND BRIEF") }
                     if (demoMode) {
                         DemoModeCard(
                             modifier = Modifier.weight(1f),
@@ -376,6 +377,7 @@ fun Pc1xApp(controller: Pc1xController) {
                     )
                 }
 
+                if (!showAllSounds && showAdvanced && advancedTab == "SOUND DESIGN") SoundDesignBriefPanel()
                 if (!showAllSounds && showAdvanced && advancedTab == "MIDI SETUP") AdvancedControlsCard(
                     programText, enabled = state.transmitReady, onProgramChanged = { programText = it },
                     onSend = {
@@ -1031,7 +1033,7 @@ private fun AdvancedHeader(selectedTab: String, onTabSelected: (String) -> Unit,
         ) {
             Column(Modifier.weight(1f)) {
                 Text("ADVANCED CONTROL", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text(when (selectedTab) { "ZONES" -> "Keyboard splits and layers"; "ARPEGGIATOR" -> "Rhythmic performance"; "SYSEX" -> "Capture and compare object dumps"; else -> "MIDI configuration and diagnostics" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(when (selectedTab) { "ZONES" -> "Keyboard splits and layers"; "ARPEGGIATOR" -> "Rhythmic performance"; "SYSEX" -> "Capture and compare object dumps"; "SOUND DESIGN" -> "Describe a sound"; else -> "MIDI configuration and diagnostics" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 listOf("ZONES", "ARPEGGIATOR", "MIDI SETUP", "SYSEX").forEach { tab ->
