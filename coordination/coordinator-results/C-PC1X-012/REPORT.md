@@ -25,3 +25,7 @@ Nessuna GUI Android, PC2 Manager, hardware, MIDI, SysEx o prova sonora. Non aggi
 ## Controllo automatico di copertura (16/11/2026)
 
 Aggiunti `tests/test_pc1x_catalog_coverage.py` (4 test unittest) e workflow `.github/workflows/pc1x-catalog-coverage.yml`. Controlli: 56 ID/ordinali unici e allineati, provenienza PC1X/PC2 esplicita, prove mancanti documentate, 10 gate non promossi, blocco editing e allowlist vuota. I test rappresentano **invarianti dell'attuale baseline**: qualsiasi futura promozione verificata richiederà aggiornamento esplicito dei test e revisione delle evidenze; non attribuiscono accessibilità reale a un parametro. Commit test `cd33cf8`, workflow `6d1e037`. **CI non ancora verificata come completata** su questa revisione. Nessun hardware/MIDI o prova sonora.
+
+## Guard contro perdita silenziosa dei candidati (16/11/2026)
+
+Il test `test_unique_aligned_candidate_ids` ora verifica anche la cardinalità baseline **56** e gli ordinali esatti **1–56**. Prima un'eliminazione sincronizzata di record da entrambe le matrici (con `candidate_count` aggiornato) poteva lasciare il test verde pur perdendo parametri. Commit `5f4f17047f22bad62459be45d113f030ec4b613b`. Si tratta di un vincolo sulla baseline corrente, non di un limite hardware: quando il catalogo crescerà servirà una revisione intenzionale del test. Esecuzione GitHub Actions successiva al commit **non ancora attestata**; non dedurre il successo dai commit. Nessuna modifica Android, hardware o MIDI; allowlist 0/56.
