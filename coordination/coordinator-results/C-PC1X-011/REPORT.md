@@ -23,3 +23,7 @@ Aggiunti due test subprocess EXT-12: JSON con 2000 livelli di annidamento e byte
 ## CI dedicata alla conformità JSON (16/11)
 
 Creato `.github/workflows/pc1x-external-patch-conformance.yml` (commit `3121e6ec6c935f28c814d83025e9338816815c64`). Il workflow esegue `python -m unittest discover -s tests -p 'test_external_patch_conformance.py' -v` su Python 3.11, con trigger per modifiche al validatore, ai test o al workflow e avvio manuale. Run iniziale `43861585671` osservata **queued**: non equivale a test superati. Le altre CI riuscite non sostituiscono la verifica di questi 15 casi. C-PC1X-011 resta in_progress fino a conclusione e revisione dei risultati. Nessun MIDI/SysEx, hardware o scrittura Program.
+
+## Verifica CI completata (16/11/2026)
+
+GitHub Actions run [43861585671](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43861585671): job `external-patch-conformance` status `completed`, conclusion `success`; step `Validate synthetic external JSON patches (no MIDI)` conclusion `success`. Il workflow esegue la suite di 15 test Python sintetici con unittest. Conformità software verificata per i casi implementati, non equivalenza piena con tutti i codici inizialmente proposti; nessun test Android end-to-end, staging atomico reale, limiti dimensionali o hardware. Allowlist 0/56; nessun MIDI/SysEx.
