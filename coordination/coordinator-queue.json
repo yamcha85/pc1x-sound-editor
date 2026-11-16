@@ -135,6 +135,21 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-010",
       "evidence": "GitHub Actions run 43800341060 succeeded: 20 synthetic regression tests and 56-field allowlist audit; no hardware or MIDI testing",
       "result_commit": "9ca38ef14424c0c771d3a52c167ade22e3638140"
+    },
+    {
+      "id": "C-PC1X-011",
+      "title": "Matrice di conformità JSON per patch AI esterne e casi fail-closed",
+      "priority": 1,
+      "status": "in_progress",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-007",
+        "C-PC1X-008",
+        "C-PC1X-010"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-011-external-patch-conformance.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-011",
+      "evidence": "12 casi documentati; test/CI non ancora eseguiti"
     }
   ]
 }
