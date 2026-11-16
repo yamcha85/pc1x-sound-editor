@@ -48,6 +48,17 @@ class CatalogCoverageGuard(unittest.TestCase):
                     for value in field["gates"].values()
                 ))
 
+    def test_candidate_scope_cannot_become_implicit_pc1x_capability(self):
+        """PC2 samples and layer projections are not verified PC1X write domains."""
+        for field in self.source["fields"]:
+            with self.subTest(field=field["id"]):
+                self.assertEqual(field["context"]["pc1x_projection"]["model"], "Kurzweil PC1X")
+                self.assertEqual(field["context"]["pc1x_projection"]["os_202"], "untested")
+                self.assertTrue(field["valid_write_range"].startswith("NOT ESTABLISHED:"))
+                projections = field["projected_offsets"]
+                self.assertEqual([p["layer"] for p in projections], [1, 2, 3, 4])
+                self.assertEqual(len(projections), 4)
+
     def test_provenance_and_context_not_missing(self):
         for field in self.source["fields"]:
             with self.subTest(field=field["id"]):
