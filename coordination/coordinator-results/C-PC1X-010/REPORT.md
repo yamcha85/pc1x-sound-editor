@@ -40,3 +40,7 @@ Individuata una falla di coerenza: il validatore precedente controllava solo il 
 ## Audit contatore approvazioni — 16/11/2026
 
 Rilevato un caso Python `False == 0`: il campo `approved_for_general_edit: false` poteva essere interpretato come contatore numerico zero. Corretto il controllo con verifica di tipo `int` esatto (`2d44cdd37eac8960c13eec267e878504d031e580`) e aggiunto test negativo `test_reject_boolean_approval_count` (`44e6670fd5d29926357f2a638ff6418e6e0ef981`), portando i metodi unittest definiti a 18. Revisione sorgente statica, non esecuzione Python attestata; GitHub Actions non confermata. Task ancora in_progress. Nessun MIDI, allowlist 0/56.
+
+## Audit vocabolario gate — 16/11/2026
+
+Rilevato che `status_values` poteva contenere elementi numerici, stringhe vuote o valori duplicati pur includendo `not_independently_proven`. Il guard ora rifiuta queste definizioni (`b81abe6bb7186136b62c400f2b3ddc5b8164fa8c`); aggiunto test negativo con tre sottocasi (`0b34e6409e884fad2435ed395b9f08c56d102a70`), portando a **19 metodi unittest definiti**. Controllo statico del codice, non esecuzione Python/CI verificata. Stato C-PC1X-010 ancora `in_progress` finché la suite non è eseguita con evidenza. Nessuna modifica alle autorizzazioni 0/56, nessun MIDI.
