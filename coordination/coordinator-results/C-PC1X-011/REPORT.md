@@ -15,3 +15,7 @@ Differenze dalla proposta iniziale: EXT-01 e' rifiutato con `no_changes`, non no
 ## Avanzamento — rifiuto JSON malformato (16/11)
 
 Il CLI del validatore ora intercetta JSON malformato, UTF-8 non valido, errori di lettura e limiti di ricorsione nel parsing; restituisce un risultato strutturato `invalid_json`, `can_apply=false` ed exit code 2, senza traceback e senza operazioni su PC1X. Aggiunto test subprocess EXT-12 per input malformato. Commit: `4896ac1` (fix), `2c6e05c` (test). Suite ora 13 test definiti; esecuzione locale e CI **non ancora verificate**. La profondità eccessiva e l'atomicità di eventuale staging reale restano fuori dalla prova. Allowlist 0/56.
+
+## Avanzamento — input profondi e UTF-8 non valido (16/11)
+
+Aggiunti due test subprocess EXT-12: JSON con 2000 livelli di annidamento e byte UTF-8 non validi. Entrambi richiedono rifiuto fail-closed (`invalid_json`, `can_apply=false`, exit code 2), senza traceback. Commit `fdf6891bed1d4cfdfab9fbe98b8c6aa513507fa0`. Totale: **15 test definiti**. Non risultano ancora attestati test eseguiti su questa revisione; la query dei workflow legati al commit ha restituito nessuna run, ma copre solo run PR. Rimangono fuori dal test limiti dimensionali dei file e staging atomico reale. Nessuna operazione MIDI; allowlist 0/56.
