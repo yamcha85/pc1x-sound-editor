@@ -48,3 +48,7 @@ Rilevato che `status_values` poteva contenere elementi numerici, stringhe vuote 
 ## Audit chiavi gate — 16/11/2026
 
 Individuato un crash del guard su definizioni di gate con chiavi JSON non-stringa? Nota: JSON ammette solo chiavi stringa, quindi questo caso è raggiungibile solo tramite chiamate Python dirette a `check()`, non dal caricamento JSON standard. Inserito controllo difensivo che restituisce errore strutturato per chiavi non-stringa o vuote (`9b5a1f2`) e un metodo unittest sintetico con tre sottocasi (`874beade`); ora **20 metodi definiti**. Aggiornata l'etichetta del workflow (`d3571e8`). Verifica statica via GitHub; **nessuna esecuzione Python o CI attestata**, task ancora in_progress. Nessuna modifica a permessi o allowlist, 0/56; nessun MIDI.
+
+## Verifica CI attestata — 16/11/2026
+
+Risolto il precedente limite di osservabilità interrogando la lista generale dei run GitHub Actions (non l'endpoint filtrato per PR). **Run 43800341060**, workflow `PC1X promotion guard`, commit `d3571e89c23ea4d544d76acb23d8a6483a1b0db8`: conclusione **success**. Nel job `promotion-guard` risultano **success** sia lo step `Run twenty synthetic regression tests` sia `Audit 56 candidate fields and write allowlist`. Fonte: https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43800341060 . I 20 metodi unittest sono pertanto attestati come eseguiti dalla CI; non è una prova su PC1X reale né autorizza alcuna scrittura. La verifica soddisfa i criteri software del task C-PC1X-010; allowlist 0/56.
