@@ -116,6 +116,12 @@ class PromotionConsistencyTest(unittest.TestCase):
             field["gates"][replacement] = field["gates"].pop(original)
         self.assertTrue(check(p, self.s))
 
+    def test_reject_boolean_approval_count(self):
+        # JSON false == Python 0, but a boolean is not an approval counter.
+        p = copy.deepcopy(self.p)
+        p["approved_for_general_edit"] = False
+        self.assertTrue(check(p, self.s))
+
     def test_reject_source_allowlist(self):
         s = copy.deepcopy(self.s)
         s["general_android_write_allowlist"] = [s["fields"][0]["id"]]
