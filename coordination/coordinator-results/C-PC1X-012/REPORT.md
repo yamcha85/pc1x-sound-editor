@@ -21,3 +21,7 @@ Livello di prova dispositivo riportato: **2/56** singole osservazioni di echo/ro
 
 ## Limiti
 Nessuna GUI Android, PC2 Manager, hardware, MIDI, SysEx o prova sonora. Non aggiornati permessi o allowlist. **C-PC1X-012 resta in_progress**: prossimo passo controllo statico eseguibile e test automatici di copertura, senza duplicare PC1X-039.
+
+## Controllo automatico di copertura (16/11/2026)
+
+Aggiunti `tests/test_pc1x_catalog_coverage.py` (4 test unittest) e workflow `.github/workflows/pc1x-catalog-coverage.yml`. Controlli: 56 ID/ordinali unici e allineati, provenienza PC1X/PC2 esplicita, prove mancanti documentate, 10 gate non promossi, blocco editing e allowlist vuota. I test rappresentano **invarianti dell'attuale baseline**: qualsiasi futura promozione verificata richiederà aggiornamento esplicito dei test e revisione delle evidenze; non attribuiscono accessibilità reale a un parametro. Commit test `cd33cf8`, workflow `6d1e037`. **CI non ancora verificata come completata** su questa revisione. Nessun hardware/MIDI o prova sonora.
