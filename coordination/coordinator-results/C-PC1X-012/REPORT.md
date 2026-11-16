@@ -33,3 +33,15 @@ Il test `test_unique_aligned_candidate_ids` ora verifica anche la cardinalità b
 ## Guard contesto PC1X vs PC2 e OS2.02 (16/11/2026)
 
 Aggiunto un quinto test in `tests/test_pc1x_catalog_coverage.py` (commit `fcbdb10605d5da32852f85c3e1613522a95eb9fd`): per ciascuno dei 56 candidati richiede modello PC1X esplicito, OS2.02 ancora `untested`, dominio di scrittura `NOT ESTABLISHED` e quattro proiezioni layer numerate 1–4. Protegge da promozioni implicite dovute a esempi PC2 o offset proiettati; è un vincolo della baseline attuale, da aggiornare solo dopo evidenze indipendenti. **Test e CI di questa revisione non ancora attestati come eseguiti**. Nessun dispositivo, MIDI, SysEx o audio coinvolto; allowlist 0/56.
+
+## Handoff verificabile per la UI parametrica PC1X-036 (16/11/2026)
+
+Requisiti di accettazione derivati dall'audit, **non implementazione Android**:
+
+1. Ogni riga dell'atlante deve avere una scheda ispezionabile con ID stabile, famiglia, scope Program/layer, sorgente della prova e livello di confidenza; campi ignoti mostrati come `unknown`, mai inventati.
+2. Per tutti i 56 candidati, l'azione di modifica deve risultare disabilitata; esporre esplicitamente `missing_proof` e i gate non soddisfatti. La sola presenza di un offset non abilita uno slider.
+3. Un filtro per famiglia deve distinguere **famiglia non censita** da **famiglia non supportata**: FX, controller e Program/Setup vanno indicati come gap di catalogazione, non come assenti dalla PC1X.
+4. La UI deve distinguere PC1X OS1.01 da OS2.02 `untested`, e dato PC2 da prova PC1X. Nessun passaggio automatico da `candidate` a `editable`.
+5. Test sintetici minimi: conteggio 56; selezione di campo con prova mancante; selezione di famiglia vuota; cambio di contesto OS; tentativo di editing rifiutato con messaggio comprensibile. Le prove GUI/emulatore appartengono a Codex e non sono state eseguite qui.
+
+Verifica CI: l'endpoint GitHub disponibile per le esecuzioni associate ai commit `fcbdb106` e `ffd8bc1` ha restituito array vuoti, **ma filtra solo run da pull request**. Questo non prova assenza né successo di run su push. La CI più recente resta **non attestata**; serve controllo Actions che includa gli eventi push.
