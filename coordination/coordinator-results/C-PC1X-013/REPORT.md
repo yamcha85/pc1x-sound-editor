@@ -31,3 +31,11 @@ L'esempio è sintetico, non un campo PC1X reale. `null` e `unknown` sono valori 
 ## Stato e limiti
 
 Prima specifica documentale consegnata; mancano schema JSON formale e test di proiezione automatici. C-PC1X-013 resta **pending/in sviluppo successivo**. Nessun hardware, MIDI, SysEx o codice Android. Allowlist 0/56.
+
+## Schema e guardie statiche (17/11/2026)
+
+- Schema JSON Draft 2020-12 in `schemas/pc1x-parameter-view-v0.1.schema.json` (commit `50072aed`): identità, scope, tassonomia, display, evidenze, capability e dipendenze obbligatori; campi ignoti rappresentabili con `null`/`unknown`.
+- `offline_editable` e `device_writable` sono entrambi vincolati a `false` nello schema v0.1. È **solo** una vista read-only della baseline corrente; una futura promozione richiederà schema/versione e prove distinte.
+- Quattro test statici standard-library in `tests/test_pc1x_parameter_view_contract.py` (commit `145b1785`) controllano sezioni obbligatorie, blocco delle modifiche, incertezza esplicita e `not_catalogued` distinto da unsupported.
+- **Non eseguiti localmente in questa sessione**: il codice è stato pubblicato tramite connettore GitHub; CI push non attestata dal connettore. I test controllano la struttura dello schema, non la validazione di istanze né la proiezione reale di tutti i 56 candidati.
+- Restano da aggiungere fixture sintetiche positive/negative e validatore di mapping dei 56 record prima di chiudere C-PC1X-013. Nessun dato reale, hardware o MIDI.
