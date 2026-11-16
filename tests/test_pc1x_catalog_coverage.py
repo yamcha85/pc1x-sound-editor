@@ -16,12 +16,14 @@ class CatalogCoverageGuard(unittest.TestCase):
 
     def test_unique_aligned_candidate_ids(self):
         a, b = self.source["fields"], self.promotion["fields"]
+        self.assertEqual(len(a), 56, "Unexpected candidate loss/addition requires explicit audit")
         self.assertEqual(len(a), self.source["candidate_count"])
         self.assertEqual(len(b), self.promotion["candidate_count"])
         ids = [x["id"] for x in a]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(ids, [x["id"] for x in b])
         self.assertEqual([x["ordinal"] for x in a], [x["ordinal"] for x in b])
+        self.assertEqual([x["ordinal"] for x in a], list(range(1, 57)))
 
     def test_no_unproven_edit_promotion(self):
         self.assertEqual(self.source["general_android_write_allowlist"], [])
