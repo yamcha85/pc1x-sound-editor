@@ -1,0 +1,23 @@
+# C-PC1X-012 — Audit semantico iniziale del catalogo (16/11/2026)
+
+## Fonti confrontate
+- `evidence/pc1x-edit-allowlist-matrix-v0.14.json` (PC1X-019)
+- `evidence/pc1x-editability-promotion-matrix-v1.json` (C-PC1X-009)
+- `schemas/pc1x-parameter-registry.schema.json` (C-PC1X-007)
+- `coordination/results/PC1X-033/REPORT.md`
+
+## Riscontro meccanico riproducibile
+Le due matrici contengono **56 record** ciascuna; ID e ordine corrispondono esattamente (56/56). Ogni record sorgente ha `missing_proof` non vuoto. Tutti i 56 record della matrice di promozione hanno i **10 gate** a `not_independently_proven`, `android_edit_allowed=false` e `pc1x_write_allowed=false`; `general_android_write_allowlist=[]`. Il registro schema prevede un access mode read-only. Questi controlli sono un'ispezione statica dei JSON via GitHub, **non una nuova CI eseguita**.
+
+Raggruppamento **euristico per prefisso ID**, non tassonomia validata dell'hardware: keymap/stereo **3**, inviluppi **17**, LFO **10**, FUN/pitch/modulazione **9**, filtri/DSP **10**, amplificazione **7**; totale **56**. Non ci sono record autonomi per FX, controller o Program/setup: **zero nel campione non dimostra assenza di controlli reali**. La categoria stereo è aggregata a keymap per convenienza, non per semantica. Mancano quindi ancora un catalogo esaustivo e dipendenze verificate per Program/layer/algoritmo.
+
+Livello di prova dispositivo riportato: **2/56** singole osservazioni di echo/rollback PC1X OS1.01, non ricontrollate indipendentemente, senza prova semantica audio; **54/56** senza write isolato PC1X indipendentemente verificato. **0/56** con autorizzazione generale all'editing. Le osservazioni PC2 non diventano prova PC1X; OS2.02 rimane ignoto.
+
+## Gap prioritari per PC1X-039 e UI PC1X-036
+1. Definire tassonomia esplicita di famiglie e scope (Program, layer, keymap, FX, controller, dipendenze) invece di inferire la famiglia dal nome del campo; distinguere assenza dal catalogo e assenza effettiva nel dispositivo.
+2. Rendere visibili per ogni campo origine PC1X vs PC2, OS, Program, layer/algoritmo, range/enum/unità sconosciuti, ragione del blocco; mai mostrare uno slider abilitato per il solo offset candidato.
+3. Collegare ogni futura promozione al fascicolo di prova per tutti i dieci gate, inclusi maschere condivise, codec roundtrip, semantica PC1X, backup e consenso fisico.
+4. Priorità documentale: recuperare fonti PC1X specifiche per FX e controller e separare controllo performance/Setup da parametro di sintesi interno. Nessuna prova real-device in questa attività.
+
+## Limiti
+Nessuna GUI Android, PC2 Manager, hardware, MIDI, SysEx o prova sonora. Non aggiornati permessi o allowlist. **C-PC1X-012 resta in_progress**: prossimo passo controllo statico eseguibile e test automatici di copertura, senza duplicare PC1X-039.
