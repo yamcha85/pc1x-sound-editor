@@ -150,6 +150,19 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-011-external-patch-conformance.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-011",
       "evidence": "GitHub Actions 43861585671 successful, 15 synthetic offline JSON patch conformance tests; no Android end-to-end or hardware; 0/56 write allowlist"
+    },
+    {
+      "id": "C-PC1X-012",
+      "title": "Audit semantico della copertura del catalogo PC1X e lacune documentali",
+      "priority": 1,
+      "status": "in_progress",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-007",
+        "C-PC1X-009"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-012-parameter-catalog-audit.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-012"
     }
   ]
 }
