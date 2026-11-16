@@ -45,3 +45,7 @@ Requisiti di accettazione derivati dall'audit, **non implementazione Android**:
 5. Test sintetici minimi: conteggio 56; selezione di campo con prova mancante; selezione di famiglia vuota; cambio di contesto OS; tentativo di editing rifiutato con messaggio comprensibile. Le prove GUI/emulatore appartengono a Codex e non sono state eseguite qui.
 
 Verifica CI: l'endpoint GitHub disponibile per le esecuzioni associate ai commit `fcbdb106` e `ffd8bc1` ha restituito array vuoti, **ma filtra solo run da pull request**. Questo non prova assenza né successo di run su push. La CI più recente resta **non attestata**; serve controllo Actions che includa gli eventi push.
+
+## Chiusura audit documentale (16/11/2026)
+
+Deliverable C-PC1X-012 completati **a livello sorgente**: conteggi e gap documentati, sei controlli statici presenti in `tests/test_pc1x_catalog_coverage.py`, handoff con criteri verificabili per PC1X-036/039. Il sesto test (commit `8e825321`) controlla ID non vuoti, ruolo/ambiguità e proiezioni layer non duplicate. **Non è attestato il risultato della CI del commit**: l'endpoint workflow-run disponibile restituisce soltanto PR e nessuna esecuzione; non si dichiara esito verde. La verifica CI push è un follow-up operativo separato, non prova hardware. Nessuna promozione: allowlist 0/56. Il completamento del task indica consegna dell'audit, **non completezza del catalogo né validazione PC1X**.
