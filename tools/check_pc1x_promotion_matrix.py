@@ -82,7 +82,7 @@ def check(promotion, source):
             errors.append("source field " + str(index) + ": unsafe editability state")
     if source.get("general_android_write_allowlist") != []:
         errors.append("source allowlist must remain empty for this guard revision")
-    if promotion.get("approved_for_general_edit") != 0:
+    if type(promotion.get("approved_for_general_edit")) is not int or promotion["approved_for_general_edit"] != 0:
         errors.append("promotion approval count must be zero for this guard revision")
     for field in fields:
         if not isinstance(field, dict):
