@@ -36,3 +36,7 @@ Individuato che la definizione dei gate poteva mantenere `required: true` ma per
 ## Audit gate identity — 16/11/2026
 
 Individuata una falla di coerenza: il validatore precedente controllava solo il numero dei dieci gate e la corrispondenza dei nomi tra definizioni e campi. Una rinomina coordinata del gate `physical_pc1x_test_with_specific_consent` (anche verso un nome che omette il consenso) poteva lasciare passare la matrice. Correzione: insieme esatto dei dieci nomi vincolato alla baseline revisionata in `tools/check_pc1x_promotion_matrix.py` (commit `dd0516b`). Test negativo sintetico `test_reject_coordinated_gate_rename` aggiunto (commit `dd78c2f`); etichetta workflow aggiornata a 17 test (commit `aa0286e`). **I 17 unittest Python non sono attestati come eseguiti** e non si dichiara CI verde: l'endpoint GitHub disponibile per i run associati ai commit filtra i soli run PR. Task ancora in_progress. Allowlist 0/56, nessun MIDI, nessuna verifica PC1X fisica.
+
+## Audit contatore approvazioni — 16/11/2026
+
+Rilevato un caso Python `False == 0`: il campo `approved_for_general_edit: false` poteva essere interpretato come contatore numerico zero. Corretto il controllo con verifica di tipo `int` esatto (`2d44cdd37eac8960c13eec267e878504d031e580`) e aggiunto test negativo `test_reject_boolean_approval_count` (`44e6670fd5d29926357f2a638ff6418e6e0ef981`), portando i metodi unittest definiti a 18. Revisione sorgente statica, non esecuzione Python attestata; GitHub Actions non confermata. Task ancora in_progress. Nessun MIDI, allowlist 0/56.
