@@ -1,0 +1,29 @@
+name: PC1X catalog coverage guard
+
+on:
+  push:
+    paths:
+      - 'evidence/pc1x-edit-allowlist-matrix-v0.14.json'
+      - 'evidence/pc1x-editability-promotion-matrix-v1.json'
+      - 'tests/test_pc1x_catalog_coverage.py'
+      - '.github/workflows/pc1x-catalog-coverage.yml'
+  pull_request:
+    paths:
+      - 'evidence/pc1x-edit-allowlist-matrix-v0.14.json'
+      - 'evidence/pc1x-editability-promotion-matrix-v1.json'
+      - 'tests/test_pc1x_catalog_coverage.py'
+      - '.github/workflows/pc1x-catalog-coverage.yml'
+  workflow_dispatch:
+
+jobs:
+  catalog-coverage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify PC1X candidate coverage and fail-closed gates (no MIDI)
+        run: python -m unittest discover -s tests -p 'test_pc1x_catalog_coverage.py' -v
