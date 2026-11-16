@@ -44,3 +44,7 @@ Rilevato un caso Python `False == 0`: il campo `approved_for_general_edit: false
 ## Audit vocabolario gate — 16/11/2026
 
 Rilevato che `status_values` poteva contenere elementi numerici, stringhe vuote o valori duplicati pur includendo `not_independently_proven`. Il guard ora rifiuta queste definizioni (`b81abe6bb7186136b62c400f2b3ddc5b8164fa8c`); aggiunto test negativo con tre sottocasi (`0b34e6409e884fad2435ed395b9f08c56d102a70`), portando a **19 metodi unittest definiti**. Controllo statico del codice, non esecuzione Python/CI verificata. Stato C-PC1X-010 ancora `in_progress` finché la suite non è eseguita con evidenza. Nessuna modifica alle autorizzazioni 0/56, nessun MIDI.
+
+## Audit chiavi gate — 16/11/2026
+
+Individuato un crash del guard su definizioni di gate con chiavi JSON non-stringa? Nota: JSON ammette solo chiavi stringa, quindi questo caso è raggiungibile solo tramite chiamate Python dirette a `check()`, non dal caricamento JSON standard. Inserito controllo difensivo che restituisce errore strutturato per chiavi non-stringa o vuote (`9b5a1f2`) e un metodo unittest sintetico con tre sottocasi (`874beade`); ora **20 metodi definiti**. Aggiornata l'etichetta del workflow (`d3571e8`). Verifica statica via GitHub; **nessuna esecuzione Python o CI attestata**, task ancora in_progress. Nessuna modifica a permessi o allowlist, 0/56; nessun MIDI.
