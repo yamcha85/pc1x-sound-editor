@@ -115,5 +115,31 @@ class ExternalPatchConformance(unittest.TestCase):
         self.assertIn("invalid_object", codes(r))
 
 
+    def test_ext12_excessive_json_depth_cli_fails_closed(self):
+        script = Path(__file__).resolve().parents[1] / "tools" / "validate_pc1x_parameter_patch.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "too_deep.json"
+            target.write_text("[" * 2000 + "0" + "]" * 2000, encoding="utf-8")
+            process = subprocess.run([sys.executable, str(script), str(target)],
+                                     capture_output=True, text=True, timeout=15)
+        self.assertEqual(process.returncode, 2)
+        self.assertFalse(process.stderr.strip(), process.stderr)
+        result = json.loads(process.stdout)
+        self.assertFalse(result["can_apply"])
+        self.assertIn("invalid_json", codes(result))
+
+    def test_ext12_invalid_utf8_cli_fails_closed(self):
+        script = Path(__file__).resolve().parents[1] / "tools" / "validate_pc1x_parameter_patch.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "bad_utf8.json"
+            target.write_bytes(b'{"notes":"\\xff"}'.replace(b'\\xff', bytes([255])))
+            process = subprocess.run([sys.executable, str(script), str(target)],
+                                     capture_output=True, text=True, timeout=15)
+        self.assertEqual(process.returncode, 2)
+        result = json.loads(process.stdout)
+        self.assertFalse(result["can_apply"])
+        self.assertIn("invalid_json", codes(result))
+
+
 if __name__ == "__main__":
     unittest.main()
