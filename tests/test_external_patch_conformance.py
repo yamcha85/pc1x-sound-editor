@@ -4,6 +4,9 @@ These tests intentionally assert the CURRENT validator contract, not aspirationa
 error names. No device access, MIDI, SysEx, or proprietary fixtures.
 """
 import copy
+import json
+import subprocess
+import tempfile
 import sys
 import unittest
 from pathlib import Path
@@ -92,6 +95,19 @@ class ExternalPatchConformance(unittest.TestCase):
         r = check(p)
         self.assertFalse(r["can_apply"])
         self.assertTrue(all(c["status"] == "blocked" for c in r["changes"]))
+
+    def test_ext12_malformed_json_cli_fails_closed(self):
+        script = Path(__file__).resolve().parents[1] / "tools" / "validate_pc1x_parameter_patch.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "invalid.json"
+            target.write_text('{"changes": [}', encoding="utf-8")
+            process = subprocess.run([sys.executable, str(script), str(target)],
+                                     capture_output=True, text=True, timeout=15)
+        self.assertEqual(process.returncode, 2)
+        result = json.loads(process.stdout)
+        self.assertFalse(result["can_apply"])
+        self.assertEqual(result["status"], "invalid")
+        self.assertIn("invalid_json", codes(result))
 
     def test_ext12_nonobject_rejected_without_crash(self):
         r = check(["not a patch"])
