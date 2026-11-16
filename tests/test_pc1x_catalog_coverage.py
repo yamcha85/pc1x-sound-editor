@@ -59,6 +59,24 @@ class CatalogCoverageGuard(unittest.TestCase):
                 self.assertEqual([p["layer"] for p in projections], [1, 2, 3, 4])
                 self.assertEqual(len(projections), 4)
 
+    def test_candidate_fields_have_no_duplicate_or_blank_scope(self):
+        """Prevent malformed candidate records from silently reaching Android UI."""
+        source_fields = self.source["fields"]
+        promoted_fields = self.promotion["fields"]
+        self.assertEqual(len(source_fields), len(promoted_fields))
+        for source, promoted in zip(source_fields, promoted_fields):
+            with self.subTest(field=source["id"]):
+                self.assertIsInstance(source["id"], str)
+                self.assertTrue(source["id"].strip())
+                self.assertEqual(source["id"], promoted["id"])
+                self.assertTrue(str(source["field_role"]).strip())
+                self.assertTrue(str(source["ambiguity"]).strip())
+                self.assertTrue(all(isinstance(p, dict) and p for p in source["projected_offsets"]))
+                self.assertEqual(len({p["layer"] for p in source["projected_offsets"]}), 4)
+                self.assertFalse(source["edit_allowed_in_android_general"])
+                self.assertFalse(promoted["android_edit_allowed"])
+                self.assertFalse(promoted["pc1x_write_allowed"])
+
     def test_provenance_and_context_not_missing(self):
         for field in self.source["fields"]:
             with self.subTest(field=field["id"]):
