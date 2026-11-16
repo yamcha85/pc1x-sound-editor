@@ -155,14 +155,29 @@
       "id": "C-PC1X-012",
       "title": "Audit semantico della copertura del catalogo PC1X e lacune documentali",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "depends_on": [
         "C-PC1X-007",
         "C-PC1X-009"
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-012-parameter-catalog-audit.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-012"
+      "result_dir": "coordination/coordinator-results/C-PC1X-012",
+      "result_commit": "d2d64a7590c2b0077005b4d58a74c674f8cba2cb",
+      "evidence": "Documentary audit and six source-level static guards; latest push CI unverified; no Android or device tests; allowlist 0/56"
+    },
+    {
+      "id": "C-PC1X-013",
+      "title": "Contratto di presentazione read-only del registro parametri per editor Android",
+      "priority": 1,
+      "status": "pending",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-012",
+        "C-PC1X-007"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-013-readonly-view-contract.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-013"
     }
   ]
 }
