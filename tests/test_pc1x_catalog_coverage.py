@@ -1,0 +1,61 @@
+"""Coordinator-only static guard for PC1X candidate coverage (no device access)."""
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+PROMOTION = ROOT / "evidence/pc1x-editability-promotion-matrix-v1.json"
+
+
+class CatalogCoverageGuard(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = json.loads(SOURCE.read_text(encoding="utf-8"))
+        cls.promotion = json.loads(PROMOTION.read_text(encoding="utf-8"))
+
+    def test_unique_aligned_candidate_ids(self):
+        a, b = self.source["fields"], self.promotion["fields"]
+        self.assertEqual(len(a), self.source["candidate_count"])
+        self.assertEqual(len(b), self.promotion["candidate_count"])
+        ids = [x["id"] for x in a]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(ids, [x["id"] for x in b])
+        self.assertEqual([x["ordinal"] for x in a], [x["ordinal"] for x in b])
+
+    def test_no_unproven_edit_promotion(self):
+        self.assertEqual(self.source["general_android_write_allowlist"], [])
+        self.assertEqual(self.promotion["approved_for_general_edit"], 0)
+        for source, promoted in zip(self.source["fields"], self.promotion["fields"]):
+            with self.subTest(field=source["id"]):
+                self.assertTrue(source["missing_proof"])
+                self.assertTrue(promoted["missing_proof"])
+                self.assertFalse(source["edit_allowed_in_android_general"])
+                self.assertFalse(promoted["android_edit_allowed"])
+                self.assertFalse(promoted["pc1x_write_allowed"])
+                self.assertEqual(promoted["current_state"], "candidate_read_only")
+
+    def test_every_gate_requires_independent_evidence(self):
+        required = set(self.promotion["gate_definitions"])
+        self.assertEqual(len(required), 10)
+        for field in self.promotion["fields"]:
+            with self.subTest(field=field["id"]):
+                self.assertEqual(set(field["gates"]), required)
+                self.assertTrue(all(
+                    value == "not_independently_proven"
+                    for value in field["gates"].values()
+                ))
+
+    def test_provenance_and_context_not_missing(self):
+        for field in self.source["fields"]:
+            with self.subTest(field=field["id"]):
+                self.assertTrue(field["field_role"])
+                self.assertTrue(field["context"])
+                self.assertIn("pc1x_projection", field["context"])
+                self.assertIn("pc2_gui", field["context"])
+                self.assertTrue(field["evidence_declared_in_atlas"])
+                self.assertTrue(field["ambiguity"])
+
+
+if __name__ == "__main__":
+    unittest.main()
