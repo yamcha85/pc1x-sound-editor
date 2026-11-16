@@ -42,7 +42,10 @@ def check(promotion, source):
         if not isinstance(definition, dict):
             continue
         values = definition.get("status_values")
-        if not isinstance(values, list) or "not_independently_proven" not in values:
+        if (not isinstance(values, list) or not values or
+                any(not isinstance(value, str) or not value for value in values) or
+                len(values) != len(set(values)) or
+                "not_independently_proven" not in values):
             errors.append("invalid gate status vocabulary: " + key)
     for key, definition in definitions.items():
         if not isinstance(definition, dict) or definition.get("required") is not True:
