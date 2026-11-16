@@ -105,6 +105,17 @@ class PromotionConsistencyTest(unittest.TestCase):
         p["gate_definitions"][key]["status_values"] = []
         self.assertTrue(check(p, self.s))
 
+    def test_reject_coordinated_gate_rename(self):
+        # A renamed definition and all 56 field maps must not pass just
+        # because the ten keys still agree with one another.
+        p = copy.deepcopy(self.p)
+        original = "physical_pc1x_test_with_specific_consent"
+        replacement = "physical_pc1x_test_without_consent"
+        p["gate_definitions"][replacement] = p["gate_definitions"].pop(original)
+        for field in p["fields"]:
+            field["gates"][replacement] = field["gates"].pop(original)
+        self.assertTrue(check(p, self.s))
+
     def test_reject_source_allowlist(self):
         s = copy.deepcopy(self.s)
         s["general_android_write_allowlist"] = [s["fields"][0]["id"]]
