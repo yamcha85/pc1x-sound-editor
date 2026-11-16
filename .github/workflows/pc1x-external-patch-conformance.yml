@@ -1,0 +1,26 @@
+name: PC1X external patch conformance (offline)
+on:
+  push:
+    paths:
+      - 'tests/test_external_patch_conformance.py'
+      - 'tools/validate_pc1x_parameter_patch.py'
+      - '.github/workflows/pc1x-external-patch-conformance.yml'
+  pull_request:
+    paths:
+      - 'tests/test_external_patch_conformance.py'
+      - 'tools/validate_pc1x_parameter_patch.py'
+      - '.github/workflows/pc1x-external-patch-conformance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  external-patch-conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate synthetic external JSON patches (no MIDI)
+        run: python -m unittest discover -s tests -p 'test_external_patch_conformance.py' -v
