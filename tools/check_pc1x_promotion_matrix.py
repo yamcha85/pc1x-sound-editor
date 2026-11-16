@@ -22,6 +22,20 @@ def check(promotion, source):
     if not isinstance(definitions, dict) or len(definitions) != 10:
         return ["exactly ten gate definitions required"]
     gates = set(definitions)
+    expected_gates = {
+        "identity_and_context",
+        "pc1x_os_version_and_program_provenance",
+        "layer_algorithm_and_dependency_mapping",
+        "typed_value_units_and_full_domain",
+        "raw_width_endian_mask_and_shared_bits",
+        "codec_decode_encode_roundtrip_on_authorized_fixture",
+        "pc1x_semantic_effect_confirmed",
+        "bounded_write_and_neighbor_preservation",
+        "backup_restore_and_rollback_verified",
+        "physical_pc1x_test_with_specific_consent",
+    }
+    if gates != expected_gates:
+        errors.append("gate identities differ from the reviewed ten-gate baseline")
     # Evidence gates are security boundaries: reject malformed or silently
     # weakened definitions, including removed allowed-status vocabulary.
     for key, definition in definitions.items():
