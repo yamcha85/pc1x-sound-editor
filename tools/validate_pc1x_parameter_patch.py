@@ -171,8 +171,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("patch", type=Path, help="JSON file supplied by user or external AI")
     args = parser.parse_args()
-    data = json.loads(args.patch.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(args.patch.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        result = {"schema_version": "0.1", "can_apply": False, "status": "invalid",
+                  "issues": [_issue("invalid_json", "Patch file is not readable valid JSON")],
+                  "changes": []}
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 2
     print(json.dumps(validate_patch(data), indent=2, ensure_ascii=False))
+    return 0
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
