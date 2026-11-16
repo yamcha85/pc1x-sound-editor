@@ -21,6 +21,8 @@ def check(promotion, source):
         return ["fields must be arrays"]
     if not isinstance(definitions, dict) or len(definitions) != 10:
         return ["exactly ten gate definitions required"]
+    if any(not isinstance(key, str) or not key for key in definitions):
+        return ["gate definition keys must be nonempty strings"]
     gates = set(definitions)
     expected_gates = {
         "identity_and_context",
