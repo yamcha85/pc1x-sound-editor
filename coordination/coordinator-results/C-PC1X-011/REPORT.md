@@ -11,3 +11,7 @@ Pubblicati 12 test Python offline in `tests/test_external_patch_conformance.py` 
 Differenze dalla proposta iniziale: EXT-01 e' rifiutato con `no_changes`, non no-op valido; EXT-03 usa `duplicate_target`; EXT-08 usa `expected_value_mismatch`; EXT-09 usa `unexpected_change_keys`; EXT-10 usa `non_dry_run`. EXT-06 verifica il valore non finito, non il range (che resta privo di limiti verificati). EXT-07 controlla `os_unverified`, non una vera compatibilita' algoritmo. EXT-12 copre un oggetto non valido, non ancora JSON malformato o profondita' eccessiva.
 
 **Stato:** test committati ma non ancora attestati da un'esecuzione CI; task resta in_progress. `can_apply=False` e allowlist 0/56; nessuna prova hardware, MIDI o SysEx.
+
+## Avanzamento — rifiuto JSON malformato (16/11)
+
+Il CLI del validatore ora intercetta JSON malformato, UTF-8 non valido, errori di lettura e limiti di ricorsione nel parsing; restituisce un risultato strutturato `invalid_json`, `can_apply=false` ed exit code 2, senza traceback e senza operazioni su PC1X. Aggiunto test subprocess EXT-12 per input malformato. Commit: `4896ac1` (fix), `2c6e05c` (test). Suite ora 13 test definiti; esecuzione locale e CI **non ancora verificate**. La profondità eccessiva e l'atomicità di eventuale staging reale restano fuori dalla prova. Allowlist 0/56.
