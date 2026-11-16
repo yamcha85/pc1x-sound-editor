@@ -105,6 +105,16 @@ class PromotionConsistencyTest(unittest.TestCase):
         p["gate_definitions"][key]["status_values"] = []
         self.assertTrue(check(p, self.s))
 
+    def test_reject_malformed_gate_status_vocabulary(self):
+        for invalid in (["not_independently_proven", 42],
+                        ["not_independently_proven", "not_independently_proven"],
+                        ["not_independently_proven", ""]):
+            with self.subTest(invalid=invalid):
+                p = copy.deepcopy(self.p)
+                key = next(iter(p["gate_definitions"]))
+                p["gate_definitions"][key]["status_values"] = invalid
+                self.assertTrue(check(p, self.s))
+
     def test_reject_coordinated_gate_rename(self):
         # A renamed definition and all 56 field maps must not pass just
         # because the ten keys still agree with one another.
