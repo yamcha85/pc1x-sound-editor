@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X read-only parameter view v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "parameter_id",
+    "scope",
+    "taxonomy",
+    "display",
+    "evidence",
+    "capability",
+    "dependencies"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "pc1x-parameter-view/0.1"
+    },
+    "parameter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "program",
+        "layer",
+        "algorithm",
+        "os"
+      ],
+      "properties": {
+        "program": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "layer": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 4
+        },
+        "algorithm": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "family",
+        "catalog_status"
+      ],
+      "properties": {
+        "family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "catalog_status": {
+          "enum": [
+            "candidate",
+            "identified",
+            "not_catalogued"
+          ]
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "value",
+        "unit",
+        "domain"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "domain": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_kind",
+        "pc1x_verified",
+        "missing_proof"
+      ],
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "PC2_OBSERVATION",
+            "PC1X_DOCUMENT",
+            "DEVICE_PC1X",
+            "SYNTHETIC",
+            "UNKNOWN"
+          ]
+        },
+        "pc1x_verified": {
+          "type": "boolean"
+        },
+        "missing_proof": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "readable",
+        "offline_editable",
+        "device_writable",
+        "block_reason"
+      ],
+      "properties": {
+        "readable": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "offline_editable": {
+          "const": false
+        },
+        "device_writable": {
+          "const": false
+        },
+        "block_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "known",
+        "completeness"
+      ],
+      "properties": {
+        "known": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "completeness": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ]
+        }
+      }
+    }
+  }
+}
