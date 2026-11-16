@@ -126,6 +126,14 @@ class PromotionConsistencyTest(unittest.TestCase):
             field["gates"][replacement] = field["gates"].pop(original)
         self.assertTrue(check(p, self.s))
 
+    def test_reject_nonstring_gate_definition_keys_without_exception(self):
+        for invalid in (None, 42, False):
+            with self.subTest(invalid=invalid):
+                p = copy.deepcopy(self.p)
+                key = next(iter(p["gate_definitions"]))
+                p["gate_definitions"][invalid] = p["gate_definitions"].pop(key)
+                self.assertTrue(check(p, self.s))
+
     def test_reject_boolean_approval_count(self):
         # JSON false == Python 0, but a boolean is not an approval counter.
         p = copy.deepcopy(self.p)
