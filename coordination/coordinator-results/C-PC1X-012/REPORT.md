@@ -29,3 +29,7 @@ Aggiunti `tests/test_pc1x_catalog_coverage.py` (4 test unittest) e workflow `.gi
 ## Guard contro perdita silenziosa dei candidati (16/11/2026)
 
 Il test `test_unique_aligned_candidate_ids` ora verifica anche la cardinalità baseline **56** e gli ordinali esatti **1–56**. Prima un'eliminazione sincronizzata di record da entrambe le matrici (con `candidate_count` aggiornato) poteva lasciare il test verde pur perdendo parametri. Commit `5f4f17047f22bad62459be45d113f030ec4b613b`. Si tratta di un vincolo sulla baseline corrente, non di un limite hardware: quando il catalogo crescerà servirà una revisione intenzionale del test. Esecuzione GitHub Actions successiva al commit **non ancora attestata**; non dedurre il successo dai commit. Nessuna modifica Android, hardware o MIDI; allowlist 0/56.
+
+## Guard contesto PC1X vs PC2 e OS2.02 (16/11/2026)
+
+Aggiunto un quinto test in `tests/test_pc1x_catalog_coverage.py` (commit `fcbdb10605d5da32852f85c3e1613522a95eb9fd`): per ciascuno dei 56 candidati richiede modello PC1X esplicito, OS2.02 ancora `untested`, dominio di scrittura `NOT ESTABLISHED` e quattro proiezioni layer numerate 1–4. Protegge da promozioni implicite dovute a esempi PC2 o offset proiettati; è un vincolo della baseline attuale, da aggiornare solo dopo evidenze indipendenti. **Test e CI di questa revisione non ancora attestati come eseguiti**. Nessun dispositivo, MIDI, SysEx o audio coinvolto; allowlist 0/56.
