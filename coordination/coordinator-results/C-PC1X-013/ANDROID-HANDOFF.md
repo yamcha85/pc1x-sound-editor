@@ -25,3 +25,10 @@ Scope: coordinator contract only; implementation belongs to Codex PC1X-036. No M
 
 ## Known limitation and follow-up
 The projector assigns `source_kind=PC2_OBSERVATION` to every card and `family=unknown`. This is conservative on family and device editability, but the source label must be audited against per-field provenance before it can be called authoritative. Codex must not use the label as evidence of PC1X support.
+
+
+## Gate integrativo per PC1X-036 (17/11/2026)
+- Prima del rendering, validare **ogni** record con JSON Schema Draft 2020-12, non soltanto la struttura dei campi Python; un record non valido deve impedire il caricamento dell'intero catalogo.
+- Aggiungere una prova negativa Android con un singolo record che dichiara `offline_editable=true`, e una con `missing_proof=[]`: entrambe devono produrre errore esplicito, nessuna scheda modificabile e nessuna variazione dello snapshot.
+- Mostrare `source_kind=PC2_OBSERVATION` come **attribuzione provvisoria del proiettore**, non come verifica individuale del campo; evitare badge o testi che implicano supporto PC1X.
+- Nel report distinguere chiaramente validazione schema Python, test JVM, emulator UI e prove hardware; non trasferire la validazione di un livello all'altro.
