@@ -33,5 +33,69 @@ class ParameterViewContractTests(unittest.TestCase):
         self.assertIn("not_catalogued", states)
         self.assertNotIn("unsupported_by_device", states)
 
+    def test_synthetic_view_fixtures_against_schema(self):
+        """Validate representative instances without external jsonschema dependency."""
+        import copy
+        schema = self.schema
+        base = {
+            "schema_version": "pc1x-parameter-view/0.1",
+            "parameter_id": "synthetic-only",
+            "scope": {"program": None, "layer": None, "algorithm": None, "os": "unknown"},
+            "taxonomy": {"family": "unknown", "catalog_status": "candidate"},
+            "display": {"label": "Synthetic field", "value": None, "unit": None, "domain": None},
+            "evidence": {"source_kind": "SYNTHETIC", "pc1x_verified": False, "missing_proof": ["device semantics"]},
+            "capability": {"readable": "unknown", "offline_editable": False, "device_writable": False, "block_reason": "No PC1X proof"},
+            "dependencies": {"known": [], "completeness": "unknown"}
+        }
+        def validate(node, spec):
+            if "const" in spec and node != spec["const"]:
+                return False
+            if "enum" in spec and node not in spec["enum"]:
+                return False
+            types = spec.get("type", [])
+            if isinstance(types, str):
+                types = [types]
+            checks = {
+                "object": lambda x: isinstance(x, dict),
+                "array": lambda x: isinstance(x, list),
+                "string": lambda x: isinstance(x, str),
+                "integer": lambda x: type(x) is int,
+                "number": lambda x: type(x) in (int, float),
+                "boolean": lambda x: type(x) is bool,
+                "null": lambda x: x is None
+            }
+            if types and not any(checks[t](node) for t in types):
+                return False
+            if isinstance(node, dict):
+                if any(k not in node for k in spec.get("required", [])):
+                    return False
+                props = spec.get("properties", {})
+                if spec.get("additionalProperties") is False and any(k not in props for k in node):
+                    return False
+                return all(validate(v, props[k]) for k, v in node.items() if k in props)
+            if isinstance(node, list):
+                if spec.get("uniqueItems") and len(set(map(repr, node))) != len(node):
+                    return False
+                return all(validate(x, spec.get("items", {})) for x in node)
+            if isinstance(node, str) and len(node) < spec.get("minLength", 0):
+                return False
+            if type(node) is int and ("minimum" in spec and node < spec["minimum"] or "maximum" in spec and node > spec["maximum"]):
+                return False
+            return True
+        self.assertTrue(validate(base, schema))
+        missing = copy.deepcopy(base); del missing["capability"]["block_reason"]
+        writable = copy.deepcopy(base); writable["capability"]["device_writable"] = True
+        editable = copy.deepcopy(base); editable["capability"]["offline_editable"] = True
+        os_missing = copy.deepcopy(base); os_missing["scope"]["os"] = ""
+        bad_layer = copy.deepcopy(base); bad_layer["scope"]["layer"] = 5
+        bad_proof = copy.deepcopy(base); bad_proof["evidence"]["missing_proof"] = [""]
+        extra = copy.deepcopy(base); extra["secret_transport"] = "unsafe"
+        for bad in (missing, writable, editable, os_missing, bad_layer, bad_proof, extra):
+            self.assertFalse(validate(bad, schema))
+        uncatalogued = copy.deepcopy(base)
+        uncatalogued["taxonomy"]["family"] = "FX"
+        uncatalogued["taxonomy"]["catalog_status"] = "not_catalogued"
+        self.assertTrue(validate(uncatalogued, schema))
+
 if __name__ == "__main__":
     unittest.main()
