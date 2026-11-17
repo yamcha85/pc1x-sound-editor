@@ -39,3 +39,9 @@ Prima specifica documentale consegnata; mancano schema JSON formale e test di pr
 - Quattro test statici standard-library in `tests/test_pc1x_parameter_view_contract.py` (commit `145b1785`) controllano sezioni obbligatorie, blocco delle modifiche, incertezza esplicita e `not_catalogued` distinto da unsupported.
 - **Non eseguiti localmente in questa sessione**: il codice è stato pubblicato tramite connettore GitHub; CI push non attestata dal connettore. I test controllano la struttura dello schema, non la validazione di istanze né la proiezione reale di tutti i 56 candidati.
 - Restano da aggiungere fixture sintetiche positive/negative e validatore di mapping dei 56 record prima di chiudere C-PC1X-013. Nessun dato reale, hardware o MIDI.
+
+## Test di istanze sintetiche (17/11/2026)
+
+Esteso `tests/test_pc1x_parameter_view_contract.py` con `test_synthetic_view_fixtures_against_schema`: istanza candidata read-only valida, famiglia FX non censita valida, e sette casi negativi (block_reason mancante, capability write/edit true, OS vuoto, layer fuori 1–4, prova vuota, proprietà estranea). Commit `4cf2035657633f62fcd448c03f73544d6db537b0`.
+
+**Limite tecnico:** il validatore ricorsivo interno al test interpreta soltanto i keyword JSON Schema utilizzati attualmente (type, required, properties, additionalProperties, const, enum, uniqueItems, items, minLength, minimum, maximum); non sostituisce una validazione completa Draft 2020-12. Non sono stati eseguiti test localmente o CI in questa sessione. Manca ancora il mapping automatico dei 56 record reali: C-PC1X-013 resta in_progress. Nessun dato proprietario, hardware, MIDI o scrittura.
