@@ -220,6 +220,19 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-016-navigation-invariants.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-016",
       "evidence": "56 distinct IDs checked through GitHub read; six unittest source cases published, execution unverified; no Android or device testing; allowlist 0/56"
+    },
+    {
+      "id": "C-PC1X-017",
+      "title": "Audit dipendenze editor Android e piano di sblocco Codex",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-016"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-017-dependency-readiness.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-017",
+      "evidence": "Verified queue dependency readiness and wrote machine-readable manifest; CI unverified; no Android/hardware tests; allowlist 0/56"
     }
   ]
 }
