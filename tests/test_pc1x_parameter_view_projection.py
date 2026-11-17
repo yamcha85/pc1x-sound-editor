@@ -65,5 +65,23 @@ class ProjectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_views(self.atlas, m)
 
+    def test_rejects_blank_device_status(self):
+        m = copy.deepcopy(self.matrix)
+        m["fields"][0]["device_field_level_status"] = "  "
+        with self.assertRaises(ValueError):
+            build_views(self.atlas, m)
+
+    def test_rejects_duplicate_ids(self):
+        a = copy.deepcopy(self.atlas)
+        a["fields"][1]["id"] = a["fields"][0]["id"]
+        with self.assertRaises(ValueError):
+            build_views(a, self.matrix)
+
+    def test_rejects_nonempty_allowlist_even_with_false_row_flags(self):
+        m = copy.deepcopy(self.matrix)
+        m["general_android_write_allowlist"] = [m["fields"][0]["id"]]
+        with self.assertRaises(ValueError):
+            build_views(self.atlas, m)
+
 if __name__ == "__main__":
     unittest.main()
