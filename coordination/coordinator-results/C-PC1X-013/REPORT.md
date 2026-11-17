@@ -45,3 +45,12 @@ Prima specifica documentale consegnata; mancano schema JSON formale e test di pr
 Esteso `tests/test_pc1x_parameter_view_contract.py` con `test_synthetic_view_fixtures_against_schema`: istanza candidata read-only valida, famiglia FX non censita valida, e sette casi negativi (block_reason mancante, capability write/edit true, OS vuoto, layer fuori 1–4, prova vuota, proprietà estranea). Commit `4cf2035657633f62fcd448c03f73544d6db537b0`.
 
 **Limite tecnico:** il validatore ricorsivo interno al test interpreta soltanto i keyword JSON Schema utilizzati attualmente (type, required, properties, additionalProperties, const, enum, uniqueItems, items, minLength, minimum, maximum); non sostituisce una validazione completa Draft 2020-12. Non sono stati eseguiti test localmente o CI in questa sessione. Manca ancora il mapping automatico dei 56 record reali: C-PC1X-013 resta in_progress. Nessun dato proprietario, hardware, MIDI o scrittura.
+
+
+## Proiezione automatica dell'atlante (17/11/2026)
+
+Creato `tools/pc1x_parameter_view_projection.py` (commit `b2f7f294`): genera 56 schede di vista JSON dalla coppia atlante/matrice, con ID stabile, nessuna inferenza di OS, famiglia, algoritmo o valori e con `offline_editable=false` e `device_writable=false`. La proiezione si arresta se cardinalità, allineamento ID/ordinali o allowlist cambiano; non è un codec, un serializer o una prova di leggibilità fisica. La famiglia è deliberatamente `unknown` per tutti i 56 campi, finché non esiste una tassonomia verificata.
+
+Aggiunti quattro test in `tests/test_pc1x_parameter_view_projection.py` (commit `de73b7dd`) per cardinalità, blocco scrittura, rimozione e riordinamento. Controllo statico diretto sui JSON tramite connettore GitHub: 56 record in entrambi, 56 ID allineati, ordinali 1–56, allowlist vuota. **Test Python non eseguiti in questo ciclo e CI push non attestata**: la query del connettore per il commit ha restituito zero workflow (filtra le PR). Non dichiarare verde.
+
+Prossimi passi: eseguire test Python e validazione completa dello schema; collegare la proiezione alla UI Android solo tramite task Codex PC1X-036. Non è stata modificata la coda Codex né sono stati effettuati test Android, MIDI o hardware. C-PC1X-013 resta in_progress.
