@@ -170,7 +170,7 @@
       "id": "C-PC1X-013",
       "title": "Contratto di presentazione read-only del registro parametri per editor Android",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "depends_on": [
         "C-PC1X-012",
@@ -178,7 +178,8 @@
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-013-readonly-view-contract.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-013",
-      "evidence": "Initial DTO and fail-closed invariants committed daef4c71; schema/tests remain"
+      "evidence": "Read-only DTO, 56-card projection and fail-closed Draft 2020-12 tests; full-suite CI 44116722411 success; Android handoff documented; no device/Android instrumented tests, allowlist 0/56",
+      "result_commit": "6018dd80156d12c220c62c820ead456f6154b218"
     }
   ]
 }
