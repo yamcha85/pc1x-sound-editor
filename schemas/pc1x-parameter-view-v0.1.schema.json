@@ -133,7 +133,7 @@
           ]
         },
         "pc1x_verified": {
-          "type": "boolean"
+          "const": false
         },
         "missing_proof": {
           "type": "array",
@@ -141,7 +141,8 @@
             "type": "string",
             "minLength": 1
           },
-          "uniqueItems": true
+          "uniqueItems": true,
+          "minItems": 1
         }
       }
     },
