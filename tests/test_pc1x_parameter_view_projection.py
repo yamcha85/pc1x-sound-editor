@@ -28,6 +28,25 @@ class ProjectionTests(unittest.TestCase):
             self.assertFalse(card["capability"]["offline_editable"])
             self.assertFalse(card["capability"]["device_writable"])
 
+    def test_preserves_field_specific_evidence(self):
+        cards = build_views(self.atlas, self.matrix)
+        for card, row in zip(cards, self.matrix["fields"]):
+            self.assertEqual(card["evidence"]["missing_proof"], [row["missing_proof"]])
+            self.assertIn(row["device_field_level_status"], card["capability"]["block_reason"])
+
+    def test_rejects_inconsistent_field_write_flag(self):
+        for value in (True, None, 0):
+            m = copy.deepcopy(self.matrix)
+            m["fields"][0]["edit_allowed_in_android_general"] = value
+            with self.assertRaises(ValueError):
+                build_views(self.atlas, m)
+
+    def test_rejects_missing_field_evidence(self):
+        m = copy.deepcopy(self.matrix)
+        m["fields"][0].pop("missing_proof")
+        with self.assertRaises(ValueError):
+            build_views(self.atlas, m)
+
     def test_rejects_write_allowlist(self):
         m = copy.deepcopy(self.matrix)
         m["general_android_write_allowlist"] = ["any"]
