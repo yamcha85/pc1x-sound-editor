@@ -62,3 +62,7 @@ Direct audit of all 56 matrix rows confirmed nonempty missing_proof and field_ro
 ## Regression guards aggiuntive (17/11/2026)
 
 Commit `6cda0b8acbdf9cb1918243c03c23ab4bedb1173a`: tre test offline per rifiutare status hardware vuoto, ID duplicati nell'atlante e allowlist generale non vuota anche con flag di riga false. Questi casi coprono errori di ingestione che altrimenti rischiano schede fuorvianti. Il generatore non è stato modificato; i test Python non sono stati eseguiti in questa sessione, e non costituiscono verifica Android/PC1X. Restano test completi di schema/istanze e integrazione PC1X-036; C-PC1X-013 in_progress. Nessuna operazione MIDI o hardware.
+
+## Guardie semantiche aggiuntive (17/11/2026)
+
+Commit `a7d75932947b9d051a9bc79f5b7db0a7ca54ef63`: aggiunto `tests/test_pc1x_parameter_view_semantic_guards.py`, con due test standard-library sulla proiezione di tutti i 56 candidati: assenza di valori/range/unità inventati e capability read-only; preservazione per ciascun campo di `missing_proof` e `device_field_level_status`. I test sono stati pubblicati, **non eseguiti in questa sessione**; CI push non attestabile dal connettore GitHub, che filtra i workflow PR. Non equivalgono a verifica dello schema Draft 2020-12 completo, di Android o della PC1X. C-PC1X-013 resta in_progress; prossimo gate: validazione reale delle 56 istanze contro schema e test di integrazione PC1X-036 (Codex).
