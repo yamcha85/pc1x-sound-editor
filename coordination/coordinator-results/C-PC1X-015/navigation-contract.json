@@ -1,0 +1,48 @@
+{
+  "schema_version": "pc1x-navigation-coverage/0.1",
+  "purpose": "Read-only navigation contract; no assertion that absent family is unsupported by PC1X",
+  "source_atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+  "source_view": "schemas/pc1x-parameter-view-v0.1.schema.json",
+  "candidate_count": 56,
+  "editable_count": 0,
+  "root": [
+    "program",
+    "layer",
+    "algorithm",
+    "unclassified"
+  ],
+  "context_axes": [
+    "program",
+    "layer",
+    "algorithm",
+    "os"
+  ],
+  "families": [
+    "keymap",
+    "dsp",
+    "filter",
+    "envelope",
+    "lfo",
+    "modulation",
+    "amp",
+    "fx",
+    "controller",
+    "setup"
+  ],
+  "family_default_state": "not_catalogued",
+  "uncategorized": {
+    "id": "unclassified",
+    "includes": "all 56 candidates unless independently classified by documented evidence",
+    "status": "candidate",
+    "offline_editable": false,
+    "device_writable": false
+  },
+  "rules": [
+    "Every atlas parameter ID must be discoverable exactly once in primary navigation",
+    "Do not treat absence from atlas as absence from PC1X",
+    "Layer context may be unknown; do not multiply field identities into confirmed capabilities",
+    "Unknown OS or algorithm must be shown as unknown, not inferred",
+    "All candidate fields remain read-only; only separately verified context-specific capabilities may enable future editing",
+    "Search indexes original stable parameter ID and source evidence; do not invent user-visible values"
+  ]
+}
