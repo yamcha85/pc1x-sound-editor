@@ -194,6 +194,19 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-014-negative-patch-preflight.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-014",
       "evidence": "Eight synthetic negative patch contract vectors and unittest source; no execution confirmed, no Android or hardware test; allowlist 0/56"
+    },
+    {
+      "id": "C-PC1X-015",
+      "title": "Contratto di copertura della navigazione Android con bucket non classificati",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-013"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-015-navigation-coverage.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-015",
+      "evidence": "Navigation manifest and handoff only; no UI execution, automated test or device validation; 0/56 editable"
     }
   ]
 }
