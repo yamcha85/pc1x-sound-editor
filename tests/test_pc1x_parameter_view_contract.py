@@ -22,6 +22,12 @@ class ParameterViewContractTests(unittest.TestCase):
         self.assertIn("block_reason", capability["required"])
         self.assertEqual(capability["properties"]["block_reason"]["minLength"], 1)
 
+    def test_unverified_device_and_missing_proof_are_mandatory(self):
+        evidence = self.schema["properties"]["evidence"]
+        self.assertEqual(evidence["properties"]["pc1x_verified"]["const"], False)
+        self.assertGreaterEqual(evidence["properties"]["missing_proof"]["minItems"], 1)
+        self.assertIn("missing_proof", evidence["required"])
+
     def test_unknowns_are_explicit(self):
         scope = self.schema["properties"]["scope"]["properties"]
         self.assertIn("null", scope["algorithm"]["type"])
