@@ -20,8 +20,14 @@ def build_views(atlas, matrix):
         raise ValueError("Atlas/evidence IDs are missing, duplicated or misaligned")
     result = []
     for a, m in zip(source, evidence):
-        if not a["id"] or m.get("ordinal") != len(result) + 1:
+        if not isinstance(a["id"], str) or not a["id"].strip() or m.get("ordinal") != len(result) + 1:
             raise ValueError("Invalid candidate ID or ordinal")
+        if m.get("edit_allowed_in_android_general") is not False:
+            raise ValueError("Candidate write flag is absent or not explicitly false")
+        proof = m.get("missing_proof")
+        status = m.get("device_field_level_status")
+        if not all(isinstance(v, str) and v.strip() for v in (proof, status)):
+            raise ValueError("Candidate evidence is incomplete")
         result.append({
             "schema_version": "pc1x-parameter-view/0.1",
             "parameter_id": a["id"],
@@ -29,9 +35,9 @@ def build_views(atlas, matrix):
             "taxonomy": {"family": "unknown", "catalog_status": "candidate"},
             "display": {"label": a["id"].replace("_", " "), "value": None, "unit": None, "domain": None},
             "evidence": {"source_kind": "PC2_OBSERVATION", "pc1x_verified": False,
-                         "missing_proof": ["PC1X-specific parameter semantics, range and write safety not independently established"]},
+                         "missing_proof": [proof]},
             "capability": {"readable": "unknown", "offline_editable": False, "device_writable": False,
-                           "block_reason": "PC1X contextual editing not verified; general allowlist empty"},
+                           "block_reason": "PC1X contextual editing not verified; general allowlist empty. " + status},
             "dependencies": {"known": [], "completeness": "unknown"}
         })
     return result
