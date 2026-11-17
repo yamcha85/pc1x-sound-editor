@@ -180,6 +180,20 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-013",
       "evidence": "Read-only DTO, 56-card projection and fail-closed Draft 2020-12 tests; full-suite CI 44116722411 success; Android handoff documented; no device/Android instrumented tests, allowlist 0/56",
       "result_commit": "6018dd80156d12c220c62c820ead456f6154b218"
+    },
+    {
+      "id": "C-PC1X-014",
+      "title": "Casi negativi per preflight patch AI esterne e atomicità fail-closed",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-013",
+        "C-PC1X-008"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-014-negative-patch-preflight.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-014",
+      "evidence": "Eight synthetic negative patch contract vectors and unittest source; no execution confirmed, no Android or hardware test; allowlist 0/56"
     }
   ]
 }
