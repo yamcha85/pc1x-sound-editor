@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-11-17T21:42:59Z",
+  "source_head": "2127f7f275a0b7d822e013faa90865529e3c54c9",
+  "readiness": [
+    {
+      "id": "PC1X-036",
+      "status": "pending",
+      "ready": true,
+      "dependencies": [
+        "PC1X-022",
+        "PC1X-033"
+      ]
+    },
+    {
+      "id": "PC1X-039",
+      "status": "pending",
+      "ready": true,
+      "dependencies": [
+        "PC1X-033",
+        "PC1X-019"
+      ]
+    },
+    {
+      "id": "PC1X-037",
+      "status": "pending",
+      "ready": false,
+      "blocked_by": [
+        "PC1X-036"
+      ]
+    },
+    {
+      "id": "PC1X-038",
+      "status": "pending",
+      "ready": false,
+      "blocked_by": [
+        "PC1X-036",
+        "PC1X-037"
+      ]
+    }
+  ],
+  "write_allowlist_count": 0,
+  "candidate_count": 56,
+  "ci_status": "unverified",
+  "hardware_tested": false
+}
