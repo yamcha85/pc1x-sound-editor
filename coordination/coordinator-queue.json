@@ -207,6 +207,19 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-015-navigation-coverage.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-015",
       "evidence": "Navigation manifest and handoff only; no UI execution, automated test or device validation; 0/56 editable"
+    },
+    {
+      "id": "C-PC1X-016",
+      "title": "Test invarianti della copertura di navigazione read-only",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-015"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-016-navigation-invariants.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-016",
+      "evidence": "56 distinct IDs checked through GitHub read; six unittest source cases published, execution unverified; no Android or device testing; allowlist 0/56"
     }
   ]
 }
