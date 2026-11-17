@@ -1,0 +1,70 @@
+{
+  "schema_version": "pc1x-negative-patch-cases/0.1",
+  "baseline": "56 candidate fields; zero edit/write authorizations",
+  "cases": [
+    {
+      "id": "unknown-parameter",
+      "stage": "lookup",
+      "mutation": "target ID not in atlas",
+      "expected": "deny",
+      "code": "UNKNOWN_PARAMETER",
+      "atomic": true
+    },
+    {
+      "id": "pc2-evidence-only",
+      "stage": "capability",
+      "mutation": "PC2 observation presented as PC1X write evidence",
+      "expected": "deny",
+      "code": "CAPABILITY_NOT_VERIFIED",
+      "atomic": true
+    },
+    {
+      "id": "forged-editable",
+      "stage": "capability",
+      "mutation": "untrusted patch asserts offline_editable=true",
+      "expected": "deny",
+      "code": "UNTRUSTED_CAPABILITY",
+      "atomic": true
+    },
+    {
+      "id": "missing-os",
+      "stage": "context",
+      "mutation": "target OS absent or unknown",
+      "expected": "deny",
+      "code": "CONTEXT_UNVERIFIED",
+      "atomic": true
+    },
+    {
+      "id": "missing-algorithm",
+      "stage": "context",
+      "mutation": "layer algorithm absent where required",
+      "expected": "deny",
+      "code": "CONTEXT_UNVERIFIED",
+      "atomic": true
+    },
+    {
+      "id": "candidate-write",
+      "stage": "capability",
+      "mutation": "request edit on any of the 56 candidate fields",
+      "expected": "deny",
+      "code": "CAPABILITY_NOT_VERIFIED",
+      "atomic": true
+    },
+    {
+      "id": "mixed-batch",
+      "stage": "transaction",
+      "mutation": "batch with an unknown ID and an otherwise parseable candidate",
+      "expected": "deny",
+      "code": "ATOMIC_BATCH_REJECTED",
+      "atomic": true
+    },
+    {
+      "id": "read-only-view-as-patch",
+      "stage": "schema",
+      "mutation": "read-only parameter-view DTO passed as writable patch",
+      "expected": "deny",
+      "code": "WRONG_DOCUMENT_KIND",
+      "atomic": true
+    }
+  ]
+}
