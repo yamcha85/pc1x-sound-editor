@@ -246,6 +246,20 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-018-packed-overlap.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-018",
       "evidence": "Static calculation executed: 224 projections match; 37/34/33/34 sharing pairs; Python regression source unexecuted; no hardware, allowlist 0/56"
+    },
+    {
+      "id": "C-PC1X-019",
+      "title": "Catalogo supplementare dei controlli nativi documentati PC1X",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-012"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-019-documented-surface-catalog.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-019",
+      "evidence": "Seven scoped documentary surface records, five controller initial values plus two Stereo Grand FX mix assignments; JS invariants executed; no new decoded fields or hardware verification; allowlist 0/56",
+      "result_commit": "7e195a2480a7e5708180f59c5479dc62049e7839"
     }
   ]
 }
