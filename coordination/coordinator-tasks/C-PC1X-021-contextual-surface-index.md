@@ -1,0 +1,2 @@
+# C-PC1X-021
+Normalize supplementary documentary records for contextual inspection without merging them into the 56-field binary atlas. Separate initial controller value from factory assignment; require exact bank/program for assignments; unknown context must not imply applicability. Preserve evidence, source, null OS/offset and disabled write. Test uniqueness, context selection and absence of writable records. No Android work or device interaction.
