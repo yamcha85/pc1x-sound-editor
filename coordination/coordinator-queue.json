@@ -233,6 +233,19 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-017-dependency-readiness.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-017",
       "evidence": "Verified queue dependency readiness and wrote machine-readable manifest; CI unverified; no Android/hardware tests; allowlist 0/56"
+    },
+    {
+      "id": "C-PC1X-018",
+      "title": "Audit collisioni byte packed del catalogo parametrico",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-009"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-018-packed-overlap.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-018",
+      "evidence": "Static calculation executed: 224 projections match; 37/34/33/34 sharing pairs; Python regression source unexecuted; no hardware, allowlist 0/56"
     }
   ]
 }
