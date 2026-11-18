@@ -260,6 +260,20 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-019",
       "evidence": "Seven scoped documentary surface records, five controller initial values plus two Stereo Grand FX mix assignments; JS invariants executed; no new decoded fields or hardware verification; allowlist 0/56",
       "result_commit": "7e195a2480a7e5708180f59c5479dc62049e7839"
+    },
+    {
+      "id": "C-PC1X-020",
+      "title": "Mappa documentale dei controller factory per Program",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-019"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-020-factory-control-map.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-020",
+      "evidence": "20 scoped assignments; 27 combined unique records; JS checks passed; no hardware or binary verification",
+      "result_commit": "bef61130b5040e3b3207d721ea41166b583eba01"
     }
   ]
 }
