@@ -1,0 +1,125 @@
+{
+  "version": "0.1",
+  "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+  "purpose": "Supplemental surface controls; not additional decoded layer fields",
+  "records": [
+    {
+      "id": "surface.timbre.mod-wheel",
+      "label": "Mod Wheel",
+      "scope": "program_context",
+      "kind": "initial_controller_value",
+      "documented_cc": 1,
+      "domain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "mapping": "program_dependent",
+      "os": null,
+      "binary_offset": null,
+      "device_read_verified": false,
+      "write_authorized": false
+    },
+    {
+      "id": "surface.timbre.knob-c",
+      "label": "Knob C",
+      "scope": "program_context",
+      "kind": "initial_controller_value",
+      "documented_cc": 6,
+      "domain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "mapping": "program_dependent",
+      "os": null,
+      "binary_offset": null,
+      "device_read_verified": false,
+      "write_authorized": false
+    },
+    {
+      "id": "surface.timbre.knob-d",
+      "label": "Knob D",
+      "scope": "program_context",
+      "kind": "initial_controller_value",
+      "documented_cc": 13,
+      "domain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "mapping": "program_dependent",
+      "os": null,
+      "binary_offset": null,
+      "device_read_verified": false,
+      "write_authorized": false
+    },
+    {
+      "id": "surface.timbre.sw2",
+      "label": "SW2",
+      "scope": "program_context",
+      "kind": "initial_controller_value",
+      "documented_cc": 9,
+      "domain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "mapping": "program_dependent",
+      "os": null,
+      "binary_offset": null,
+      "device_read_verified": false,
+      "write_authorized": false
+    },
+    {
+      "id": "surface.timbre.sw4",
+      "label": "SW4",
+      "scope": "program_context",
+      "kind": "initial_controller_value",
+      "documented_cc": 29,
+      "domain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "mapping": "program_dependent",
+      "os": null,
+      "binary_offset": null,
+      "device_read_verified": false,
+      "write_authorized": false
+    },
+    {
+      "id": "surface.factory.000.knob-a",
+      "label": "Knob A",
+      "scope": "factory_primary_bank_0_program_000",
+      "kind": "fx_mix_assignment",
+      "documented_cc": null,
+      "domain": null,
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed C-1, via docs/pc1x-sound-capability-inventory.md",
+      "mapping": "Stereo Grand factory FX mix; exact routing unknown",
+      "os": null,
+      "binary_offset": null,
+      "device_read_verified": false,
+      "write_authorized": false
+    },
+    {
+      "id": "surface.factory.000.knob-b",
+      "label": "Knob B",
+      "scope": "factory_primary_bank_0_program_000",
+      "kind": "fx_mix_assignment",
+      "documented_cc": null,
+      "domain": null,
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed C-1, via docs/pc1x-sound-capability-inventory.md",
+      "mapping": "Stereo Grand factory FX mix; exact routing unknown",
+      "os": null,
+      "binary_offset": null,
+      "device_read_verified": false,
+      "write_authorized": false
+    }
+  ]
+}
