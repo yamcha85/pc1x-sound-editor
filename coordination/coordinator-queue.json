@@ -274,6 +274,19 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-020",
       "evidence": "20 scoped assignments; 27 combined unique records; JS checks passed; no hardware or binary verification",
       "result_commit": "bef61130b5040e3b3207d721ea41166b583eba01"
+    },
+    {
+      "id": "C-PC1X-021",
+      "title": "Normalizzare cataloghi documentali per ispezione contestuale e AI esterna",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-019",
+        "C-PC1X-020"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-021-contextual-surface-index.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-021"
     }
   ]
 }
