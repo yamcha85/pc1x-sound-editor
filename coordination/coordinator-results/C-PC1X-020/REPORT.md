@@ -1,0 +1,3 @@
+# C-PC1X-020
+
+Added 20 factory-scoped assignments across six named Programs using the accepted PC1X-033 inventory (secondary evidence; original manual not reopened). Two Stereo Grand mix assignments already in C-PC1X-019 excluded. Combined catalogs contain 27 unique records, not additional decoded layer fields. Executed JS checks for six source rows with matching page and Program, unique IDs across catalogs, null binary/domain and false write flags for new records. No Android or hardware tests. No MIDI. Allowlist remains 0/56. Historical reviews 007/024 unchanged; PR-only Actions lookup for previous HEAD returned empty, push CI not confirmed. Data commit d8626494b43ec21308f2a3ef90878acb9bae286e.
