@@ -1,0 +1,26 @@
+{
+  "task_id": "C-PC1X-021",
+  "source_commit": "561e196292a79a8aa2b079663e6b377d590d2308",
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "git_blob_sha": "3fa8ad1d9f4b23287d9a8278509345f520b97e43",
+      "size_bytes": 935,
+      "storage": "git"
+    },
+    {
+      "path": "inspection-index.json",
+      "git_blob_sha": "c1d4739f4360c786ad8cc0169c5d4b4fe3114589",
+      "size_bytes": 16663,
+      "storage": "git"
+    },
+    {
+      "path": "test_inspection_index.py",
+      "git_blob_sha": "f5c7830da3e2577a0adc70297f05d68154c8844a",
+      "size_bytes": 1117,
+      "storage": "git"
+    }
+  ],
+  "hash_algorithm": "Git blob SHA-1 (includes Git blob header)",
+  "verification": "27 unique records, all device_read_verified=false, write_authorized=false and binary_offset=null; Python test source not executed; push CI unconfirmed"
+}
