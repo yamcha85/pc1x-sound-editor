@@ -1,0 +1,118 @@
+{
+  "source": "C-PC1X-021/inspection-index.json",
+  "policy": "factory must be true boolean, bank integer not boolean, program exact three ASCII digits; invalid context returns only generic references",
+  "vectors": [
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "000"
+      },
+      "expected_count": 9
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "050"
+      },
+      "expected_count": 8
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "064"
+      },
+      "expected_count": 8
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "080"
+      },
+      "expected_count": 9
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "084"
+      },
+      "expected_count": 9
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "088"
+      },
+      "expected_count": 9
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": false,
+        "program": "000"
+      },
+      "expected_count": 5
+    },
+    {
+      "context": {
+        "factory": 1,
+        "bank": 0,
+        "program": "000"
+      },
+      "expected_count": 5
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": "0",
+        "program": "000"
+      },
+      "expected_count": 5
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": 0
+      },
+      "expected_count": 5
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": " 000"
+      },
+      "expected_count": 5
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 1,
+        "program": "000"
+      },
+      "expected_count": 5
+    },
+    {
+      "context": {
+        "factory": false,
+        "bank": 0,
+        "program": "000"
+      },
+      "expected_count": 5
+    },
+    {
+      "context": null,
+      "expected_count": 5
+    },
+    {
+      "context": {},
+      "expected_count": 5
+    }
+  ]
+}
