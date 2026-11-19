@@ -289,6 +289,19 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-021",
       "evidence": "27 normalized documentary records; 8 JS assertions passed; Python regression persisted not executed; no new binary fields; allowlist 0/56",
       "result_commit": "b777dae2f5813a76d70bdf0b6a887ffd1f1bb903"
+    },
+    {
+      "id": "C-PC1X-022",
+      "title": "Selezione contestuale documentale senza coercizione di tipi",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-021"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-022-strict-context-selection.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-022",
+      "evidence": "15 JS assertions passed on 27 documentary rows; portable vectors; no Android or hardware execution; 0/56 writable"
     }
   ]
 }
