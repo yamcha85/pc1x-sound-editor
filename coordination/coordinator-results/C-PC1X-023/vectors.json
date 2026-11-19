@@ -1,0 +1,314 @@
+{
+  "source": "C-PC1X-021/inspection-index.json",
+  "compare": "sorted exact unique IDs, not counts",
+  "vectors": [
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "000"
+      },
+      "expected_ids": [
+        "surface.factory.000.knob-a",
+        "surface.factory.000.knob-b",
+        "surface.factory.000.knob-d",
+        "surface.factory.000.sw4",
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "050"
+      },
+      "expected_ids": [
+        "surface.factory.050.knob-c",
+        "surface.factory.050.mod-wheel",
+        "surface.factory.050.sw4",
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "064"
+      },
+      "expected_ids": [
+        "surface.factory.064.knob-c",
+        "surface.factory.064.mod-wheel",
+        "surface.factory.064.sw4",
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "080"
+      },
+      "expected_ids": [
+        "surface.factory.080.knob-c",
+        "surface.factory.080.knob-d",
+        "surface.factory.080.mod-wheel",
+        "surface.factory.080.pressure",
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "084"
+      },
+      "expected_ids": [
+        "surface.factory.084.knob-c",
+        "surface.factory.084.knob-d",
+        "surface.factory.084.sw2",
+        "surface.factory.084.sw4",
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "088"
+      },
+      "expected_ids": [
+        "surface.factory.088.knob-c",
+        "surface.factory.088.knob-d",
+        "surface.factory.088.pressure",
+        "surface.factory.088.sw2",
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": false,
+        "program": "000"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": 1,
+        "bank": 0,
+        "program": "000"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": "0",
+        "program": "000"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": 0
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": " 000"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 1,
+        "program": "000"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": false,
+        "bank": 0,
+        "program": "000"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": null,
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {},
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "999"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "１２３"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "080\n"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "050 "
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "08"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    },
+    {
+      "context": {
+        "factory": true,
+        "bank": 0,
+        "program": "0000"
+      },
+      "expected_ids": [
+        "surface.timbre.knob-c",
+        "surface.timbre.knob-d",
+        "surface.timbre.mod-wheel",
+        "surface.timbre.sw2",
+        "surface.timbre.sw4"
+      ]
+    }
+  ]
+}

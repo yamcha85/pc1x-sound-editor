@@ -302,6 +302,19 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-022-strict-context-selection.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-022",
       "evidence": "15 JS assertions passed on 27 documentary rows; portable vectors; no Android or hardware execution; 0/56 writable"
+    },
+    {
+      "id": "C-PC1X-023",
+      "title": "Contratto di conformità per identità esatte dei controlli contestuali",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-022"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-023-exact-context-identities.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-023",
+      "evidence": "21 exact-ID vectors and mutation check executed in JS; no Android or hardware tests; 0/56 write allowlist"
     }
   ]
 }

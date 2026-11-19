@@ -1,0 +1,15 @@
+{
+  "task_id": "C-PC1X-023",
+  "source_commit": "27ee99788ba33ed0b17bbd5ee1d7ebd49ed4c6c5",
+  "artifacts": [
+    {
+      "path": "vectors.json",
+      "storage": "git"
+    },
+    {
+      "path": "REPORT.md",
+      "storage": "git"
+    }
+  ],
+  "verification": "21 exact-ID comparisons, catalog invariants and same-count negative control executed before commit; no hardware"
+}

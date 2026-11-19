@@ -1,0 +1,2 @@
+# C-PC1X-023 — exact contextual identities
+Count-only checks cannot detect substitution between 080 and 084, both yielding nine rows. Independently specified expected IDs for six factory Programs and malformed contexts. Executed 21 JS vector comparisons, uniqueness/read-only invariants and a same-count substitution negative control successfully. No Android execution or hardware/MIDI. Allowlist remains 0/56. Prior HEAD push Actions runs 44446023318 and 44446023286 completed successfully; new commit CI pending verification.
