@@ -315,6 +315,21 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-023-exact-context-identities.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-023",
       "evidence": "21 exact-ID vectors and mutation check executed in JS; no Android or hardware tests; 0/56 write allowlist"
+    },
+    {
+      "id": "C-PC1X-024",
+      "title": "Isolare dominio documentale controller da assegnazione DSP",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-021",
+        "C-PC1X-023"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-024-documentary-domain-isolation.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-024",
+      "evidence": "27 JS projections verified; 22 factory assignments retain unknown domain and CC; all read-only; no hardware or Android execution",
+      "result_commit": "177a2d789885c141cd1746f8c942a52c5253d976"
     }
   ]
 }
