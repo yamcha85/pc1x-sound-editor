@@ -1,0 +1,13 @@
+{
+  "task_id": "C-PC1X-024",
+  "source_commit": "59479ae07e41798ccdecc3f7d949c2baa1eb5b6c",
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "git_blob_sha": "14b7fed71c7d885d294af0fb10cbb10750c81785",
+      "size_bytes": 1563,
+      "storage": "git"
+    }
+  ],
+  "verification": "27 documentary projections and invariants executed in JS; no hardware; CI not verified"
+}
