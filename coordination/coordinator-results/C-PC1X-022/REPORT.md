@@ -1,0 +1,2 @@
+# C-PC1X-022 — strict context selection
+Python equality treats False as 0; the earlier reference selector does not reject boolean bank values. Require explicit types before matching factory records. Executed 15 JS assertions against all 27 existing rows, including all six documented factory Programs and malformed contexts. All passed. Android integration remains Codex-owned; existing source index is unchanged. No hardware, MIDI, new fields or write permissions. Allowlist 0/56. Push CI not verified.
