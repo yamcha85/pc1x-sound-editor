@@ -1,0 +1,20 @@
+{
+  "task_id": "C-PC1X-022",
+  "source_commit": "c60c0803d1dd2c6c8d46b09cd7087c7992a67f0d",
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "git_blob_sha": "a96fdf7ae33340d25878cd404363e23659525785",
+      "size_bytes": 506,
+      "storage": "git"
+    },
+    {
+      "path": "context-vectors.json",
+      "git_blob_sha": "75692752d528e82ba6666d2ef771ea170c7176a8",
+      "size_bytes": 2114,
+      "storage": "git"
+    }
+  ],
+  "hash_algorithm": "Git blob SHA-1",
+  "verification": "Artifact metadata checked against GitHub; original report states 15 JS assertions passed; not independently rerun in this step. No hardware or MIDI."
+}
