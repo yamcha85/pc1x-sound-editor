@@ -1,0 +1,33 @@
+package it.giuseppe.pc1xcontrol.ui
+
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class ParameterCatalogPanelTabletTest {
+    @get:Rule val compose = createComposeRule()
+    @Test fun catalogAndInvalidProposalAreReadOnly() {
+        compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
+        compose.onNodeWithText("All 56 candidate fields are read-only", substring = true).assertExists()
+        compose.onNodeWithText("External JSON proposal").performClick()
+        compose.onNodeWithText("Paste proposal JSON").performScrollTo().performTextInput("not json")
+        compose.onNodeWithText("Preview", useUnmergedTree = true).performScrollTo().performClick()
+        compose.onNodeWithText("NOT APPLICABLE", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Invalid JSON", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Clear").performScrollTo().performClick()
+        compose.onNodeWithText("NOT APPLICABLE", substring = true).assertDoesNotExist()
+    }
+}
