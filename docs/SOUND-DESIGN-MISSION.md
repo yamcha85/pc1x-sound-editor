@@ -22,6 +22,10 @@ Il motore che genera il suono resta **quello della PC1X**, non un synthesizer so
 6. **Connettività e installazione:** dopo verifiche hardware e consenso esplicito, rilettura e caricamento su PC1X reale con sicurezza, compatibilità OS, rollback e prova di persistenza. Gli strumenti di diagnostica read-only restano disponibili.
 7. **MCP facoltativo e tardivo:** valutare un endpoint locale che esponga `list_capabilities`, `read_program`, `validate_patch`, `stage_patch`, `diff` e, separatamente e solo con consenso, `apply_to_device`, ma **non implementarlo finché l'editor/codec non sia comprovato**.
 
+## Funzionalità secondarie — decisione del proprietario 20/11/2026
+
+Tutto ciò che non serve direttamente alla scoperta, ispezione, modifica, validazione o trasferimento sicuro dei parametri sonori è secondario. Split/layer di performance gestiti via routing MIDI Android, arpeggiatore, loop/sequencer, demo, preset performance e ottimizzazione della loro latenza non devono sottrarre risorse all'editor. Conservare il codice esistente senza svilupparlo ulteriormente in questa fase; non confondere i layer interni del Program con le zone performance dell'app. Le Setup native e i controller restano pertinenti solo nella misura in cui servono alla configurazione sonora. Trasporto e sicurezza necessari all'editor restano prioritari secondo le dipendenze della missione. Nessuna prova hardware senza consenso specifico.
+
 ## Definition of Done per il prodotto
 
 - L'utente può **vedere, cercare e navigare ogni parametro identificato**, suddiviso per Program/layer/algoritmo e con stato di accessibilità.
