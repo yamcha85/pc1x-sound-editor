@@ -2,11 +2,21 @@ package it.giuseppe.pc1xcontrol.pc1x
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.security.MessageDigest
 
 /** Untrusted local data; preview only. Does not grant capabilities or execute edits. */
 internal object ExternalPatchPreview {
     data class Change(val id: String, val layer: Int, val expected: String, val proposed: String, val findings: List<String>)
-    data class Report(val findings: List<String>, val changes: List<Change>, val canApply: Boolean = false)
+    data class Report(val findings: List<String>, val changes: List<Change>) { val canApply: Boolean get() = false }
+    class Snapshot private constructor(val sha256: String, val displayedName: String?, val layers: Int) {
+        companion object {
+            fun fromFrame(bytes: ByteArray): Snapshot {
+                val session = OfflineEditSession.open(bytes)
+                val hash = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
+                return Snapshot(hash, session.program.name, session.program.layers.size)
+            }
+        }
+    }
     private val rootKeys = setOf("schema_version", "instrument", "mode", "source_program", "changes", "author", "notes")
     private val sourceKeys = setOf("os_version", "program_identity", "sha256")
     private val changeKeys = setOf("parameter_id", "layer_index", "expected_current_value", "proposed_value", "reason")
@@ -21,18 +31,23 @@ internal object ExternalPatchPreview {
         }
         return depth == 0 && !quoted
     }
-    fun inspect(input: String, catalog: ParameterCatalog): Report {
+    fun inspect(input: String, catalog: ParameterCatalog, snapshot: Snapshot? = null): Report {
         val errors = mutableListOf<String>()
         if (input.length > 65536 || !boundedDepth(input)) return Report(listOf("Invalid JSON size or nesting"), emptyList())
-        val root = try { JSONObject(input) } catch (_: Exception) { return Report(listOf("Invalid JSON object"), emptyList()) }
+        val root = try { StrictProposalJson.parse(input) } catch (_: Exception) { return Report(listOf("Invalid JSON object"), emptyList()) }
         if (!rootKeys.containsAll(keys(root)) || !keys(root).containsAll(setOf("schema_version", "instrument", "mode", "source_program", "changes"))) errors += "Unexpected or missing root fields"
         if (root.optString("schema_version") != "0.1" || root.optString("instrument") != "Kurzweil PC1X internal sound engine" || root.optString("mode") != "dry_run") errors += "Wrong schema, instrument or mode"
         for (key in listOf("author", "notes")) if (root.has(key) && root.opt(key) !is String) errors += "Invalid $key"
         val src = root.optJSONObject("source_program")
         if (src == null || keys(src) != sourceKeys || src.opt("os_version") !is String || src.optString("os_version").isBlank() || src.opt("program_identity") !is String || src.optString("program_identity").isBlank() || src.opt("sha256") !is String || !src.optString("sha256").matches(Regex("[0-9a-f]{64}"))) errors += "Invalid source identity or SHA-256"
-        errors += "Source identity, OS and snapshot hash cannot be verified locally"
+        if (snapshot == null) errors += "Source identity, OS and snapshot hash cannot be verified locally"
+        else {
+            errors += if (src?.optString("sha256") == snapshot.sha256) "Snapshot hash matches local frame" else "Source hash differs from local frame"
+            errors += "OS and Program identity are not verified by the frame hash"
+        }
         val array = root.optJSONArray("changes")
         if (array == null || array.length() > 256) return Report(errors + "Invalid changes array or too many changes", emptyList())
+        if (array.length() == 0) errors += "No changes proposed"
         val ids = catalog.candidates.map { it.id }.toSet(); val seen = mutableSetOf<Pair<String, Int>>()
         val changes = (0 until array.length()).map { i ->
             val row = array.optJSONObject(i)
@@ -44,8 +59,14 @@ internal object ExternalPatchPreview {
                 val layer = if (rawLayer is Int) rawLayer else -1
                 if (id !in ids) findings += "Unknown parameter"
                 if (layer !in 0..3) findings += "Invalid layer"
+                else if (snapshot != null && layer >= snapshot.layers) findings += "Layer absent from local snapshot"
                 if (!seen.add(id to layer)) findings += "Duplicate parameter and layer"
-                if (!primitive(row.opt("expected_current_value")) || !primitive(row.opt("proposed_value"))) findings += "Invalid value type"
+                val expected = row.opt("expected_current_value"); val proposed = row.opt("proposed_value")
+                if (!primitive(expected) || !primitive(proposed)) findings += "Invalid value type"
+                else {
+                    if ((expected is Number) != (proposed is Number) || (expected is Boolean) != (proposed is Boolean) || (expected is String) != (proposed is String)) findings += "Expected and proposed types differ"
+                    else if (expected == proposed) findings += "No change proposed"
+                }
                 if (row.has("reason") && row.opt("reason") !is String) findings += "Invalid reason"
                 findings += "Current value and range UNKNOWN; edit not authorized"
                 Change(id.take(200), layer, text(row.opt("expected_current_value")), text(row.opt("proposed_value")), findings)
@@ -53,9 +74,10 @@ internal object ExternalPatchPreview {
         }
         return Report(errors, changes)
     }
-    fun registryText(catalog: ParameterCatalog): String = JSONObject().apply {
+    fun registryText(catalog: ParameterCatalog, snapshot: Snapshot? = null): String = JSONObject().apply {
         put("schema_version", "0.1"); put("instrument", "Kurzweil PC1X internal sound engine")
-        put("notice", "Read-only metadata; no Program snapshot, raw bytes or verified values")
+        put("notice", "Read-only metadata; no raw bytes or verified parameter values. OS and Program identity unverified.")
+        if (snapshot != null) put("local_snapshot", JSONObject().put("sha256", snapshot.sha256).put("layers", snapshot.layers).put("os", "UNKNOWN").put("program_identity", "UNKNOWN"))
         put("parameters", JSONArray().apply { catalog.candidates.forEach { p -> put(JSONObject().put("id", p.id).put("category", p.category).put("access", "candidate_read_only")) } })
     }.toString(2)
 }

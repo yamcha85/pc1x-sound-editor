@@ -28,6 +28,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.ParameterCatalog
 import it.giuseppe.pc1xcontrol.pc1x.ExternalPatchPreview
+import java.io.ByteArrayOutputStream
+import java.io.InputStreamReader
+import java.nio.charset.CodingErrorAction
 
 @Composable
 internal fun ParameterCatalogPanel() {
@@ -131,13 +134,30 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
     var open by remember { mutableStateOf(false) }
     var proposal by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<ExternalPatchPreview.Report?>(null) }
+    var snapshot by remember { mutableStateOf<ExternalPatchPreview.Snapshot?>(null) }
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     var fileStatus by remember { mutableStateOf("") }
+    val openSnapshot = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val loaded = runCatching {
+                val bytes = context.contentResolver.openInputStream(uri)?.use { input ->
+                    val out = ByteArrayOutputStream(); val buffer = ByteArray(512)
+                    while (true) { val n = input.read(buffer); if (n < 0) break; require(out.size() + n <= 1500); out.write(buffer, 0, n) }
+                    out.toByteArray()
+                } ?: error("File unavailable")
+                ExternalPatchPreview.Snapshot.fromFrame(bytes)
+            }
+            loaded.onSuccess { snapshot = it; result = null; fileStatus = "Local snapshot loaded; OS and Program identity unverified" }
+                .onFailure { snapshot = null; result = null; fileStatus = "Invalid or unsupported local snapshot" }
+        }
+    }
     val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             val imported = runCatching {
-                context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { reader ->
+                context.contentResolver.openInputStream(uri)?.let { input ->
+                    InputStreamReader(input, Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT))
+                }?.buffered()?.use { reader ->
                     val text = StringBuilder(); val buffer = CharArray(1024)
                     while (true) {
                         val count = reader.read(buffer); if (count < 0) break
@@ -148,14 +168,14 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                 } ?: error("File unavailable")
             }
             imported.onSuccess { proposal = it; result = null; fileStatus = "File loaded locally" }
-                .onFailure { fileStatus = "Unable to load file or file too large" }
+                .onFailure { proposal = ""; result = null; fileStatus = "Unable to load file or file too large" }
         }
     }
     val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
             fileStatus = runCatching {
                 context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use {
-                    it.write(ExternalPatchPreview.registryText(catalog))
+                    it.write(ExternalPatchPreview.registryText(catalog, snapshot))
                 } ?: error("File unavailable")
                 "Registry metadata saved locally"
             }.getOrElse { "Unable to save registry metadata" }
@@ -163,8 +183,13 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
     }
     OutlinedButton(onClick = { open = !open }) { Text(if (open) "Close external proposal" else "External JSON proposal") }
     if (open) {
-        Text("Offline preview only. No source Program imported; changes cannot be applied. Share only if you choose.")
-        OutlinedButton(onClick = { clipboard.setText(AnnotatedString(ExternalPatchPreview.registryText(catalog))) }) {
+        Text("Offline preview only. No changes can be applied. Share exported metadata only if you choose.")
+        Text(if (snapshot == null) "Local snapshot: none" else "Local snapshot: checksum verified · ${snapshot!!.layers} layers · OS and identity UNKNOWN")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { openSnapshot.launch(arrayOf("application/octet-stream", "*/*")) }) { Text("Open local snapshot") }
+            OutlinedButton(onClick = { snapshot = null; result = null }) { Text("Clear snapshot") }
+        }
+        OutlinedButton(onClick = { clipboard.setText(AnnotatedString(ExternalPatchPreview.registryText(catalog, snapshot))) }) {
             Text("Copy read-only registry metadata")
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -175,7 +200,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
         OutlinedTextField(value = proposal, onValueChange = { if (it.length <= 65536) { proposal = it; result = null } },
             label = { Text("Paste proposal JSON") }, modifier = Modifier.fillMaxWidth(), maxLines = 6)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { result = ExternalPatchPreview.inspect(proposal, catalog) }) { Text("Preview") }
+            Button(onClick = { result = ExternalPatchPreview.inspect(proposal, catalog, snapshot) }) { Text("Preview") }
             OutlinedButton(onClick = { proposal = ""; result = null }) { Text("Clear") }
         }
         result?.let { report ->

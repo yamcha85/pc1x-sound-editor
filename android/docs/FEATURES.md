@@ -519,5 +519,5 @@ Advanced → PARAMS opens a generated, read-only catalog of the 56 candidate lay
 ### Offline typed edit scaffold (TEST ONLY)
 A separate, non-user-facing fixture exercises typed values, dependencies, preview, revisions, diff and undo/redo. It never accepts PC1X descriptors or Program bytes; it does not unlock any real parameter.
 
-### External JSON proposal preview (work in progress)
-The catalog can load local JSON or pasted text, inspect a blocked dry-run proposal, and copy or save read-only registry metadata. No Program snapshot is loaded or shared and no edit is applied. Full reference-validator parity and tablet/SAF UI verification are still pending.
+### External JSON proposal preview
+The catalog can load local JSON or pasted text and inspect blocked dry-run proposals. An optional local research frame is checked read-only and compared by SHA-256; its OS, Program identity and parameter values remain unverified. Registry and optional snapshot metadata can be copied or saved locally; no raw Program bytes are shared or edits applied. Tablet and file-picker UI verification remains pending.

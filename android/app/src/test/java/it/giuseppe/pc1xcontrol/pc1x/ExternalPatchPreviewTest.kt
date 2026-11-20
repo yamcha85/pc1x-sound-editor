@@ -41,4 +41,41 @@ class ExternalPatchPreviewTest {
         assertTrue(result.changes.single().findings.any { it.contains("Unknown parameter") })
         assertTrue(result.changes.single().findings.any { it.contains("Invalid value type") })
     }
+    @Test fun strictJsonRejectsExtensionsDuplicatesAndTrailingInput() {
+        val valid = patch().toString()
+        for (invalid in listOf(valid + " garbage", "{'x':1}", "{\"x\":1,\"x\":2}", "{\"x\":01}", "{\"x\":1,}", "{\"x\":1e999}")) {
+            assertTrue(ExternalPatchPreview.inspect(invalid, catalog).findings.any { it.contains("Invalid JSON") })
+        }
+    }
+    @Test fun referenceConformanceCasesStayBlocked() {
+        val p = patch()
+        p.getJSONArray("changes").getJSONObject(0).put("proposed_value", true).put("raw_offset", 227)
+        p.put("mode", "apply")
+        var result = ExternalPatchPreview.inspect(p.toString(), catalog)
+        assertFalse(result.canApply)
+        assertTrue(result.findings.any { it.contains("mode") })
+        assertTrue(result.changes.single().findings.any { it.contains("Unexpected") })
+        assertTrue(result.changes.single().findings.any { it.contains("types differ") })
+        p.put("changes", JSONArray())
+        result = ExternalPatchPreview.inspect(p.toString(), catalog)
+        assertTrue(result.findings.any { it.contains("No changes") })
+        assertFalse(result.canApply)
+    }
+    @Test fun syntheticSnapshotChecksHashAndLayerWithoutClaimingValuesOrOs() {
+        val line = File("src/test/resources/research-codec-vectors.tsv").readLines().first { it.startsWith("frame1\t") }
+        val hex = line.split('\t').last(); val bytes = hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(bytes)
+        val p = patch(); p.getJSONObject("source_program").put("sha256", snapshot.sha256)
+        var result = ExternalPatchPreview.inspect(p.toString(), catalog, snapshot)
+        assertTrue(result.findings.any { it.contains("hash matches") }); assertFalse(result.canApply)
+        assertTrue(result.findings.any { it.contains("not verified") })
+        assertTrue(result.changes.single().findings.any { it.contains("UNKNOWN") })
+        p.getJSONObject("source_program").put("sha256", "b".repeat(64))
+        p.getJSONArray("changes").getJSONObject(0).put("layer_index", 1)
+        result = ExternalPatchPreview.inspect(p.toString(), catalog, snapshot)
+        assertTrue(result.findings.any { it.contains("differs") })
+        assertTrue(result.changes.single().findings.any { it.contains("absent") })
+        bytes[bytes.lastIndex - 1] = (bytes[bytes.lastIndex - 1].toInt() xor 1).toByte()
+        try { ExternalPatchPreview.Snapshot.fromFrame(bytes); fail("corrupt checksum accepted") } catch (_: IllegalArgumentException) { }
+    }
 }
