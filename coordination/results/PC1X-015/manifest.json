@@ -3,26 +3,26 @@
   "artifacts": [
     {
       "path": "coordination/results/PC1X-015/REPORT.md",
-      "sha256": "7f3b75d8c708df034514c055c19189a18e1286ea90c57195ee1c7126cbd58e97",
-      "size": 1337,
+      "sha256": "c971e9a006cd0eb8bbae2a45c510f09058ec062dcefc8bd2ad5e8bb396d01357",
+      "size": 1281,
       "storage": "git"
     },
     {
       "path": "coordination/results/PC1X-015/codec-portrait.log",
-      "sha256": "4de3425cf0618f7ea4f5c701045110683b4382aeb924e8701476d779e902a32a",
-      "size": 2127,
+      "sha256": "e844dbd8919dd0a3ab9066df84e071597e1b0b3111ac9375584fffa940d76f6b",
+      "size": 2802,
       "storage": "git"
     },
     {
       "path": "coordination/results/PC1X-015/codec-landscape.log",
-      "sha256": "495d0ee7e9a11b6cd0a2731b40d937a35b9af2df6ff0a5d8b3e1c1d9720ee884",
-      "size": 2127,
+      "sha256": "ceb255484212c2a690553107945c75d0bcae876cf9f491aab0a1c674a1d75a0d",
+      "size": 2802,
       "storage": "git"
     },
     {
       "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ResearchLayerViewTest.kt",
-      "sha256": "b33d46fb9c0e110d5961e9688aaf4c3acf2ea23b46a05497fc5586144b66228c",
-      "size": 4342,
+      "sha256": "298d26ef558d25347b7846da25a646b221d33d34514562a891218563db357540",
+      "size": 4977,
       "storage": "git"
     }
   ]

@@ -24,6 +24,17 @@ import java.io.File
 class ResearchLayerViewTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test fun invalidFrameIsRenderedAsErrorWithoutPartialProgram() {
+        val state = ResearchProgramImport.parse(byteArrayOf(1, 2, 3))
+        assertTrue(state is ResearchProgramImport.Result.Error)
+        compose.setContent { MaterialTheme { when (state) {
+            is ResearchProgramImport.Result.Success -> ResearchLayerView(state.program)
+            is ResearchProgramImport.Result.Error -> Text(state.message)
+        } } }
+        compose.onNodeWithText("Unsupported or invalid Program frame", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("LAYER 1", substring = true).assertDoesNotExist()
+    }
+
     @Test fun syntheticFrameFlowsThroughImporterCodecStateAndUi() {
         val body = ByteArray(522); body[290 + 183] = 2
         val packed = mutableListOf<Byte>(); var accumulator = 0; var bits = 0
