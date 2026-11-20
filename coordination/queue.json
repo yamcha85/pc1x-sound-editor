@@ -685,7 +685,7 @@
       "id": "PC1X-038",
       "title": "Import/export e preview di patch JSON da ChatGPT o qualunque AI esterna",
       "priority": 2,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-036",
         "PC1X-037"
@@ -694,10 +694,10 @@
       "result_dir": "coordination/results/PC1X-038",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-20T19:47:17Z",
-      "submitted_at_utc": null,
-      "result_commit": "9025dcd",
+      "submitted_at_utc": "2026-11-20T19:57:37Z",
+      "result_commit": "7b24405",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T19:51:08Z",
+      "updated_at_utc": "2026-11-20T19:57:37Z",
       "result_branch": "codex/pc1x-038-external-patch"
     },
     {
