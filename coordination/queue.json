@@ -153,13 +153,13 @@
       ],
       "task_file": "coordination/tasks/PC1X-009-algorithm-structure.md",
       "result_dir": "coordination/results/PC1X-009",
-      "status": "pending",
+      "status": "in_progress",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-20T21:19:49Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T19:35:00Z"
+      "updated_at_utc": "2026-11-20T21:19:49Z"
     },
     {
       "id": "PC1X-010",
@@ -623,9 +623,9 @@
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-20T21:05:57Z",
       "submitted_at_utc": "2026-11-20T21:16:55Z",
-      "result_commit": "98c3262",
+      "result_commit": "b59f36d",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T21:16:55Z"
+      "updated_at_utc": "2026-11-20T21:19:49Z"
     },
     {
       "id": "PC1X-035",
