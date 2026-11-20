@@ -1,0 +1,15 @@
+{
+  "task_id": "C-PC1X-025",
+  "source_commit": "5290f1ece4f22b5247b9172017c3df03ec2e1600",
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "storage": "git"
+    },
+    {
+      "path": "inspection-projection.json",
+      "storage": "git"
+    }
+  ],
+  "verification": "110 JS assertions executed; CI unverified"
+}
