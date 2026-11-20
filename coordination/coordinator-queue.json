@@ -359,6 +359,18 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-026",
       "evidence": "31 JS assertions; no Android or hardware; 0/56 writable",
       "result_commit": "f7c41ec8250c4b37b51c8da270768f41de013c24"
+    },
+    {
+      "id": "C-PC1X-027",
+      "title": "Contratto ricerca read-only senza perdita delle identità contestuali",
+      "priority": 1,
+      "status": "in_progress",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-026"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-027-readonly-search-identity.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-027"
     }
   ]
 }
