@@ -1,0 +1,13 @@
+{
+  "task_id": "C-PC1X-027",
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "storage": "git"
+    }
+  ],
+  "assertions": 12,
+  "hardware_tested": false,
+  "android_tested": false,
+  "allowlist": 0
+}
