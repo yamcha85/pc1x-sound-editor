@@ -152,12 +152,13 @@
       ],
       "task_file": "coordination/tasks/PC1X-009-algorithm-structure.md",
       "result_dir": "coordination/results/PC1X-009",
-      "status": "blocked",
+      "status": "pending",
       "owner": "PC1X Next",
-      "claimed_at_utc": "2026-11-14T13:03:46Z",
+      "claimed_at_utc": null,
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": "PC2 Manager isolated Wine window is not reachable through available desktop controls; Algorithm 3 and rollback remain untested."
+      "blocking_reason": null,
+      "updated_at_utc": "2026-11-20T19:35:00Z"
     },
     {
       "id": "PC1X-010",
@@ -233,23 +234,24 @@
       "id": "PC1X-014",
       "title": "Android tablet QA UI con emulatore e screenshot reali",
       "priority": 1,
-      "status": "blocked",
+      "status": "pending",
       "depends_on": [
         "PC1X-012"
       ],
       "task_file": "coordination/tasks/PC1X-014-android-ui-qa.md",
       "result_dir": "coordination/results/PC1X-014",
       "owner": "PC1X Next",
-      "claimed_at_utc": "2026-11-14T15:45:47Z",
+      "claimed_at_utc": null,
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": "No Android emulator installed or authorized tablet detected; instrumented UI tests compiled but not executed."
+      "blocking_reason": null,
+      "updated_at_utc": "2026-11-20T19:35:00Z"
     },
     {
       "id": "PC1X-015",
       "title": "Integrare codec read-only Kotlin nella UI tablet",
       "priority": 1,
-      "status": "blocked",
+      "status": "pending",
       "depends_on": [
         "PC1X-011",
         "PC1X-013"
@@ -257,10 +259,11 @@
       "task_file": "coordination/tasks/PC1X-015-codec-ui.md",
       "result_dir": "coordination/results/PC1X-015",
       "owner": "PC1X Next",
-      "claimed_at_utc": "2026-11-14T15:49:23Z",
+      "claimed_at_utc": null,
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": "Instrumented end-to-end UI test could not run: no emulator installed and no authorized tablet detected."
+      "blocking_reason": null,
+      "updated_at_utc": "2026-11-20T19:35:00Z"
     },
     {
       "id": "PC1X-016",
@@ -607,17 +610,18 @@
       "id": "PC1X-034",
       "title": "Esperimenti A/B offline PC2 Manager su keymap/DSP/inviluppi/LFO e modulazione",
       "priority": 1,
-      "status": "blocked",
+      "status": "pending",
       "depends_on": [
         "PC1X-033"
       ],
       "task_file": "coordination/tasks/PC1X-034-pc2-timbre-experiments.md",
       "result_dir": "coordination/results/PC1X-034",
       "owner": "PC1X Next",
-      "claimed_at_utc": "2026-11-15T10:27:02Z",
+      "claimed_at_utc": null,
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": "GUI PC2 Manager non controllabile: GetCursorPos accesso negato 0x80070005; occorre una sessione desktop interattiva accessibile"
+      "blocking_reason": null,
+      "updated_at_utc": "2026-11-20T19:35:00Z"
     },
     {
       "id": "PC1X-035",
