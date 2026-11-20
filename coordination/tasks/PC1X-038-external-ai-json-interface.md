@@ -1,6 +1,6 @@
 # PC1X-038 — import/export JSON per proposte di AI esterne, senza AI integrata
 
-**Owner esclusivo PC1X Next / Codex · Priorità 2.** Dipende da PC1X-036 e PC1X-037. Prerequisiti di contratto del coordinatore: `schemas/pc1x-ai-parameter-patch.schema.json`, `schemas/pc1x-parameter-registry.schema.json`; per i controlli di sicurezza attendere anche il validatore `C-PC1X-008` o implementare porte fail-closed equivalenti.
+**Owner esclusivo PC1X Next / Codex · Priorità 2.** Dipende da PC1X-036 e PC1X-037. Prerequisiti di contratto del coordinatore: `schemas/pc1x-ai-parameter-patch.schema.json`, `schemas/pc1x-parameter-registry.schema.json`; per i controlli di sicurezza riusare il validatore `C-PC1X-008` completato come riferimento di conformità, con implementazione Android fail-closed equivalente.
 
 ## Obiettivo
 
