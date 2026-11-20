@@ -1,0 +1,29 @@
+{
+  "task_id": "PC1X-039",
+  "artifacts": [
+    {
+      "path": "tools/audit_pc1x_coverage.py",
+      "sha256": "1998a0d9714a219fc6af55eceb74e91b5af298eddc9c27bea13e338b90706faa",
+      "size": 3631,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc1x_coverage_audit.py",
+      "sha256": "2aa2fd53ebde02e68262c45bc81e56c2485fdc12ebd1b1c7cb2042328fe78aeb",
+      "size": 1489,
+      "storage": "git"
+    },
+    {
+      "path": "evidence/pc1x-field-proof-cards-v0.1.json",
+      "sha256": "0e56028e1bb01507aca7f75d3c5f2d53884ff637ae394276d6806b9d2bc16bf2",
+      "size": 132255,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-039/REPORT.md",
+      "sha256": "128e4ccdd5701b1b100212964fb6634a5b03ae1e63867167564a8cdafe834ee8",
+      "size": 1740,
+      "storage": "git"
+    }
+  ]
+}

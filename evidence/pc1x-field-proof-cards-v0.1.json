@@ -1,0 +1,2786 @@
+{
+  "status": "metadata only; not an editing authorization",
+  "candidate_count": 56,
+  "writable_count": 0,
+  "category_counts": {
+    "amplifier": 22,
+    "dsp": 3,
+    "envelope": 2,
+    "filter": 7,
+    "keymap": 2,
+    "lfo": 10,
+    "modulation": 7,
+    "pitch": 2,
+    "stereo": 1
+  },
+  "candidate_covered_layer_positions": 58,
+  "positions_without_candidate": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    53,
+    54,
+    55,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    116,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    160,
+    161,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    178,
+    179,
+    180,
+    181,
+    182,
+    185,
+    186,
+    187,
+    194,
+    195,
+    196,
+    197,
+    198,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    228,
+    229,
+    230,
+    231
+  ],
+  "position_note": "Not in candidate list does not mean unused or individually unknown.",
+  "program_header": "290-byte observed prefix; not a fully mapped structure",
+  "applicability": "Solar Lead alignment candidate; OS 1.01 reported observations only, OS 2.02 untested",
+  "cards": [
+    {
+      "id": "keymap_id_candidate",
+      "category": "keymap",
+      "role": "stereo keymap selector A; Left/Right assignment unknown",
+      "relative_offset_candidate": 162,
+      "width_candidate": 2,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead / official GM; field-specific experiment",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "big",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "two-byte unsigned big-endian keymap IDs consistent with official PC2 keymap table, including ID 999"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Stereo Grand PC2 editor A changes 'Piano mp Left' ID5→'Piano mp Right' ID6 at extracted PC2 357 / PC1X candidate 453 only; B stays ID6."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "low byte 453 changed 174→177, returned byte-identically on OS 1.01; raw bytes locally validated by collaborator; high byte 452 not independently examined here"
+        }
+      ],
+      "missing_proof": "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "stereo_keymap_selector_b_candidate",
+      "category": "keymap",
+      "role": "second stereo keymap selector; no Left/Right assignment",
+      "relative_offset_candidate": 158,
+      "width_candidate": 2,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Stereo Grand and/or Solar Lead stereo observations",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "big",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "293 official PC2 candidate layers analyzed: B uses only 20 distinct 16-bit IDs (0 in 56, documented 999 Silence in 186); in Grand Piano layers IDs pair 5/6, 3/4, 1/2. Structural support, not an enable flag."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC2 Stereo Grand selector B changes 'Piano mp Right' ID6→'Piano 3Vel L' ID7, one byte at PC2 extracted 353 / PC1X candidate 449; A unchanged."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "PC1X OS 1.01 backup was read offline and B pair 448-449 = 00 00; no device write/echo or stereo test."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "category": "filter",
+      "role": "filter_coarse_candidate_unverified",
+      "relative_offset_candidate": 184,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead / official GM; field-specific experiment",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "byte relative 184 has 88 values across 293 records and follows structured region at relative 182-183"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC2 Solar Lead editor C2/C3/C4/C5 isolates one byte: E8/F4/00/0C at PC2 extracted offset 378 (candidate PC1X 474); C#3 F5 in previous test; 16-byte descriptor changes in third byte; signed semitone hypothesis relative C4 only for these labels."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "PC1X OS 1.01 Solar Lead byte 474 F4→00 returned byte-identically and rollback, local validator passed by collaborator; conversion/physical unit and audible effect not objectively established."
+        }
+      ],
+      "missing_proof": "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "stereo_enable_mask_candidate",
+      "category": "stereo",
+      "role": "bit 0x20 candidate Stereo ON in layer flags; PC2 editor-controlled only",
+      "relative_offset_candidate": 7,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead Stereo OFF/ON; specific layers",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "0x20",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official GM corpus: 17/293 layers with 0x20 set all have B !=0 and !=999; 276 clear-bit layers include B=0 (56), B=999 (186), B=other (34). Grand Piano 0x26 with stereo-associated pairs."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Two isolated Solar Lead PC2 editor Stereo OFF→ON differences: layer1 02→22, layer3 06→26, one byte each and XOR 0x20"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "not tested; PC1X OS 1.01 currently has only original backup field B=0, not Stereo ON/OFF device echo"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_natural_flag_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Natural",
+      "relative_offset_candidate": 72,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Official PC2 GM corpus, 293 candidate layers: 2 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "env_control_attack_adjust_candidate",
+      "category": "envelope",
+      "role": "Env Control / Attack / Adjust",
+      "relative_offset_candidate": 73,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Official PC2 GM corpus, 293 candidate layers: 33 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "env_control_release_adjust_candidate",
+      "category": "envelope",
+      "role": "Env Control / Release / Adjust",
+      "relative_offset_candidate": 82,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Official PC2 GM corpus, 293 candidate layers: 32 distinct raw values; Natural control observed only as 0 or 1 (238 OFF/55 ON). Semantics of other code values cannot be inferred from distributions."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_attack1_segment_time_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Attack 1",
+      "relative_offset_candidate": 105,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 27 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_release1_segment_time_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Release 1",
+      "relative_offset_candidate": 113,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 56 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC1X Next reports isolated PC2 Manager value changes affecting this single extracted byte, with proper Natural ON/OFF reference and local manifest validation"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "not tested by modifying this field on PC1X; reported unchanged baseline cross-device byte match in compared layer regions only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_attack1_level_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Attack 1 level",
+      "relative_offset_candidate": 104,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 24 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_attack2_level_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Attack 2 level",
+      "relative_offset_candidate": 106,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 48 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_attack2_segment_time_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Attack 2 time",
+      "relative_offset_candidate": 107,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 56 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_attack3_level_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Attack 3 level",
+      "relative_offset_candidate": 108,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 34 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_attack3_segment_time_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Attack 3 time",
+      "relative_offset_candidate": 109,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 47 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_decay3_level_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Decay 3 level",
+      "relative_offset_candidate": 110,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 37 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_decay3_segment_time_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Decay 3 time",
+      "relative_offset_candidate": 111,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 85 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_release1_level_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Release 1 level",
+      "relative_offset_candidate": 112,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 12 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_release2_level_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Release 2 level",
+      "relative_offset_candidate": 114,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 2 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_release2_segment_time_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Release 2 time",
+      "relative_offset_candidate": 115,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 14 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_release3_segment_time_candidate",
+      "category": "amplifier",
+      "role": "Ampenv / Release 3 time",
+      "relative_offset_candidate": 117,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 candidate layer records, 25 distinct raw values at this relative byte. Statistics support field variation only; musical role from PC2 editor."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Three isolated edits to this Ampenv control in PC2 Manager, Natural OFF; collaborator verified whole-body single-byte diffs"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on PC1X; only baseline byte comparison with PC1X Next OS 1.01 Solar Lead Program"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "ampenv_loop_selector_and_count_candidate",
+      "category": "amplifier",
+      "role": "Ampenv Loop selector AND Loop Counter in a single shared byte",
+      "relative_offset_candidate": 103,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "{\"loop_selector_hex\":\"07\",\"count_samples_appear_as_bit_shift\":3,\"count_maximum\":\"unknown\",\"unidentified_selector_code\":\"04\"}",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent 293-layer official PC2 GM scan: relative 103 = raw 00 in ALL 293 layers, both Natural=0 (238) and Natural=1 (55). Thus corpus provides NO variation to corroborate nonzero Loop/Count codes."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "13 samples including 6 Loop, 3 count, one combination and 3 resets; low-bit 0x07 selectors, 8*n counter contribution, combined 0x13 observed; reported locally verified"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X hardware write, readback or audible test of candidate byte 393"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo1_rate_control_candidate",
+      "category": "lfo",
+      "role": "LFO 1 / Rate Control",
+      "relative_offset_candidate": 48,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 8 distinct raw codes, 63 occurrences of raw 00; raw range 0..118. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo1_min_rate_candidate",
+      "category": "lfo",
+      "role": "LFO 1 / Min Rate",
+      "relative_offset_candidate": 49,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 34 distinct raw codes, 13 occurrences of raw 00; raw range 0..158. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo1_max_rate_candidate",
+      "category": "lfo",
+      "role": "LFO 1 / Max Rate",
+      "relative_offset_candidate": 50,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 23 distinct raw codes, 62 occurrences of raw 00; raw range 0..145. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo1_phase_candidate",
+      "category": "lfo",
+      "role": "LFO 1 / Phase",
+      "relative_offset_candidate": 51,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 3 distinct raw codes, 279 occurrences of raw 00; raw range 0..2. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo1_shape_candidate",
+      "category": "lfo",
+      "role": "LFO 1 / Shape",
+      "relative_offset_candidate": 52,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 13 distinct raw codes, 29 occurrences of raw 00; raw range 0..26. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo2_rate_control_candidate",
+      "category": "lfo",
+      "role": "LFO 2 / Rate Control",
+      "relative_offset_candidate": 56,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 5 distinct raw codes, 247 occurrences of raw 00; raw range 0..98. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo2_min_rate_candidate",
+      "category": "lfo",
+      "role": "LFO 2 / Min Rate",
+      "relative_offset_candidate": 57,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 28 distinct raw codes, 99 occurrences of raw 00; raw range 0..134. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo2_max_rate_candidate",
+      "category": "lfo",
+      "role": "LFO 2 / Max Rate",
+      "relative_offset_candidate": 58,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 9 distinct raw codes, 245 occurrences of raw 00; raw range 0..93. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo2_phase_candidate",
+      "category": "lfo",
+      "role": "LFO 2 / Phase",
+      "relative_offset_candidate": 59,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 4 distinct raw codes, 288 occurrences of raw 00; raw range 0..3. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "lfo2_shape_candidate",
+      "category": "lfo",
+      "role": "LFO 2 / Shape",
+      "relative_offset_candidate": 60,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent PC2 GM corpus across 293 candidate layers: 11 distinct raw codes, 102 occurrences of raw 00; raw range 0..25. Distribution does not establish Hz conversion or audio semantics."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "One original and 3 isolated variants of this PC2 Manager control; each changed only its own byte, and one exact reset passed. PC1X Next local validation reported."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X device write/echo or measured LFO modulation effects; only prior baseline structural alignment."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "filter_source1_candidate",
+      "category": "filter",
+      "role": "Frequency (2POLE LOWPASS), DSP1 / Source 1",
+      "relative_offset_candidate": 188,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 18 distinct raw values, raw 00 in 159; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "filter_source1_depth_candidate",
+      "category": "filter",
+      "role": "Frequency (2POLE LOWPASS), DSP1 / Source 1 numeric Depth (cents)",
+      "relative_offset_candidate": 189,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 64 distinct raw values, raw 00 in 164; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "pitch_source1_candidate",
+      "category": "modulation",
+      "role": "Pitch / Source 1",
+      "relative_offset_candidate": 172,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 12 distinct raw values, raw 00 in 182; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "pitch_source1_depth_candidate",
+      "category": "modulation",
+      "role": "Pitch / Source 1 numeric Depth (cents)",
+      "relative_offset_candidate": 173,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 49 distinct raw values, raw 00 in 185; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "amp_source1_candidate",
+      "category": "amplifier",
+      "role": "Amplification (FINAL AMP) / Source 1",
+      "relative_offset_candidate": 220,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 16 distinct raw values, raw 00 in 194; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "amp_source1_depth_candidate",
+      "category": "amplifier",
+      "role": "Amplification (FINAL AMP) / Source 1 numeric Depth (dB)",
+      "relative_offset_candidate": 221,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 39 distinct raw values, raw 00 in 192; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "fun1_function_candidate",
+      "category": "modulation",
+      "role": "FUN 1 / Function",
+      "relative_offset_candidate": 39,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 15 distinct raw values, raw 00 in 107; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "fun1_input_a_candidate",
+      "category": "modulation",
+      "role": "FUN 1 / Input a",
+      "relative_offset_candidate": 40,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 31 distinct raw values, raw 00 in 148; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "fun1_input_b_candidate",
+      "category": "modulation",
+      "role": "FUN 1 / Input b",
+      "relative_offset_candidate": 41,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent GM PC2 Program corpus: 293 layer records, 31 distinct raw values, raw 00 in 146; sampled editor source names remain independent evidence, not verified sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 controlled variants of this editor field, one byte changed against its correct baseline; nine accepted resets across nine fields, collaborator-reported"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device write/readback/audio for this modulation parameter; original Program baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "pitch_source2_candidate",
+      "category": "modulation",
+      "role": "Pitch / Source 2",
+      "relative_offset_candidate": 177,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 9 raw codes, raw 00 in 19, most common 72 in 171 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "pitch_depth_source_selector_candidate",
+      "category": "modulation",
+      "role": "Pitch / Depth (source selector)",
+      "relative_offset_candidate": 174,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 19, most common 01 in 188 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "filter_source2_candidate",
+      "category": "filter",
+      "role": "Frequency 2POLE LOWPASS DSP1 / Source 2",
+      "relative_offset_candidate": 193,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 221, most common 00 in 221 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "filter_depth_source_selector_candidate",
+      "category": "filter",
+      "role": "Frequency 2POLE LOWPASS DSP1 / Depth (source selector)",
+      "relative_offset_candidate": 190,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 14 raw codes, raw 00 in 230, most common 00 in 230 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "amp_source2_candidate",
+      "category": "amplifier",
+      "role": "Amplification FINAL AMP / Source 2",
+      "relative_offset_candidate": 225,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 13 raw codes, raw 00 in 142, most common 00 in 142 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "amp_depth_source_selector_candidate",
+      "category": "amplifier",
+      "role": "Amplification FINAL AMP / Depth (source selector)",
+      "relative_offset_candidate": 222,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 15 raw codes, raw 00 in 188, most common 00 in 188 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "pitch_min_depth_candidate",
+      "category": "pitch",
+      "role": "Pitch / Min Depth",
+      "relative_offset_candidate": 175,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 16 raw codes, raw 00 in 248, most common 00 in 248 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "pitch_max_depth_candidate",
+      "category": "pitch",
+      "role": "Pitch / Max Depth",
+      "relative_offset_candidate": 176,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 35 raw codes, raw 00 in 22, most common 1D in 172 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "filter_min_depth_candidate",
+      "category": "filter",
+      "role": "Frequency 2POLE LOWPASS DSP1 / Min Depth",
+      "relative_offset_candidate": 191,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 20 raw codes, raw 00 in 263, most common 00 in 263 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "filter_max_depth_candidate",
+      "category": "filter",
+      "role": "Frequency 2POLE LOWPASS DSP1 / Max Depth",
+      "relative_offset_candidate": 192,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 38 raw codes, raw 00 in 231, most common 00 in 231 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "amp_min_depth_candidate",
+      "category": "amplifier",
+      "role": "Amplification FINAL AMP / Min Depth",
+      "relative_offset_candidate": 223,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 8 raw codes, raw 00 in 273, most common 00 in 273 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "amp_max_depth_candidate",
+      "category": "amplifier",
+      "role": "Amplification FINAL AMP / Max Depth",
+      "relative_offset_candidate": 224,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "Independent official PC2 GM corpus: 293 layer records, 22 raw codes, raw 00 in 196, most common 00 in 196 layers. Descriptive statistics only; no PC1X engine test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "3 isolated PC2 Manager variants changing only this byte plus exact full-body reset; locally reported verified by PC1X Next"
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No edits/echo/audio on PC1X; baseline alignment only"
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "dsp1_function_selector_candidate",
+      "category": "dsp",
+      "role": "PC2 Manager DSP1 function menu selector, Solar Lead layer1, normalized saved Program",
+      "relative_offset_candidate": 183,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "Solar Lead; PC2 Algorithm 1; Natural ON",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "293 official PC2 GM layer records contain 19 codes for DSP1 rel183, 15 for rel227, and 79 raw pairs. DSP1 rel183=02 has 103 layers with eight distinct rel227 codes (01 in9,05 in0,06 in5), rel183=03 has 17 (227 raw05 in13), rel183=04 has14 (227 raw01 in6). Descriptive distribution only, not verified Clipping labels or PC1X sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Previous isolated A1→B raw02→03 (one byte); new A1→F raw02→04 (two bytes total: rel183 and rel227) after independent GUI choice, saved and reopened. No full DSP function enumeration."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "Not tested on actual PC1X: neither write/echo nor audio, and not OS 2.02 validated"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC1X-003 reports A1→PARA MID rel183 02→33, rel227 05→00. Save/reopen successful, rollback only to old C state; PC2 source bytes unavailable for independent verification."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "dsp1_clipping_related_byte_candidate",
+      "category": "dsp",
+      "role": "PC2 Manager DSP Clipping control-associated storage for 2POLE LOWPASS; algorithm transitions may also change this byte",
+      "relative_offset_candidate": 227,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "Solar Lead; PC2 DSP1 LOWPASS and Algorithm-dependent examples; Natural ON",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "STAT_PC2",
+          "description": "293 official PC2 GM layer records contain 19 codes for DSP1 rel183, 15 for rel227, and 79 raw pairs. DSP1 rel183=02 has 103 layers with eight distinct rel227 codes (01 in9,05 in0,06 in5), rel183=03 has 17 (227 raw05 in13), rel183=04 has14 (227 raw01 in6). Descriptive distribution only, not verified Clipping labels or PC1X sound behavior."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Isolated GUI control under Solar Lead DSP1 raw02, Natural ON, A1→D 05→06 and D→E 06→05, full file A1=E. Algorithm change A1→F raw183 02→04 also resets raw227 05→01. Previous C displays Medium with raw01."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X OS1.01/2.02 device write, echo or audio of this field"
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "New PC1X Next report README (10): C0 raw01 Medium→C1 raw02 None→C2 raw01 Medium with exact reported rollback; F0 NOTCH and B0 BANDPASS lack visible Clipping on observed DSP1 pages. Manifest-only verification; raw binaries not independently checked."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "dsp2_function_selector_candidate",
+      "category": "dsp",
+      "role": "PC2 GUI DSP2 function chooser under Solar Lead Algorithm 2, not a universal DSP2 enum",
+      "relative_offset_candidate": 199,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "Solar Lead; PC2 Algorithm 2; Natural ON",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "EDITOR_PC2",
+          "description": "Isolated GUI change SHAPER=13→DIST=14 at rel199, saved and reopened; the entire file delta was reported as one byte."
+        },
+        {
+          "tier": "STAT_PC2",
+          "description": "13 distinct relative199 codes in 293 GM PC2 layers; descriptive statistics, not DSP2 labels."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No PC1X real-device DSP2 test."
+        },
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC1X-006 new third DSP2 SW+SHP raw1B via GUI saved/reopened, with rel227 07→03 autochange; all binary diffs reported but raw PC2 files local_only."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    },
+    {
+      "id": "amplification_pad_candidate",
+      "category": "amplifier",
+      "role": "Amplification Pad GUI control in Solar Lead Natural ON Algorithm1, byte rel226",
+      "relative_offset_candidate": 226,
+      "width_candidate": 1,
+      "context": {
+        "pc2_gui": {
+          "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+          "program_and_algorithm": "Solar Lead; PC2 Algorithm 1; Natural ON",
+          "source": "schema atlas v0.14, exact per-field evidence_levels"
+        },
+        "pc1x_projection": {
+          "model": "Kurzweil PC1X",
+          "reported_os": "1.01 (not derivable from the SysEx bytes)",
+          "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+          "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+          "os_202": "untested"
+        }
+      },
+      "mask": "unknown; do not assume whole-byte mask is safe",
+      "endianness": "not applicable to single byte",
+      "range": "NOT ESTABLISHED: observed PC2 examples are not a PC1X write range",
+      "evidence": [
+        {
+          "tier": "EDITOR_PC2",
+          "description": "PC1X-005 GUI saved/reopened 0dB/6dB/12dB, each isolated at relative226; exact return 0dB reported."
+        },
+        {
+          "tier": "STAT_PC2",
+          "description": "No independent corpus-based parameter decoding for Pad established here."
+        },
+        {
+          "tier": "DEVICE_PC1X",
+          "description": "No device test or audio measurement."
+        }
+      ],
+      "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+      "required_validation": [
+        "one controlled parameter A/B per context and all-byte decoded diff",
+        "verify observed packing and checksum without assuming fixed payload offset",
+        "verify isolated device readback and byte-identical rollback only after explicit authorization",
+        "establish range, masks, side effects and model/OS/algorithm dependencies before review"
+      ],
+      "editable": false
+    }
+  ]
+}
