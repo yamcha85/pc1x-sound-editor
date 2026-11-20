@@ -695,9 +695,10 @@
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-20T19:47:17Z",
       "submitted_at_utc": null,
-      "result_commit": null,
+      "result_commit": "9025dcd",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T19:47:17Z"
+      "updated_at_utc": "2026-11-20T19:51:08Z",
+      "result_branch": "codex/pc1x-038-external-patch"
     },
     {
       "id": "PC1X-039",
