@@ -1,0 +1,609 @@
+{
+  "source_commit": "5290f1ece4f22b5247b9172017c3df03ec2e1600",
+  "records": [
+    {
+      "id": "surface.timbre.mod-wheel",
+      "label": "Mod Wheel",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 1,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.timbre.knob-c",
+      "label": "Knob C",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 6,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.timbre.knob-d",
+      "label": "Knob D",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 13,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.timbre.sw2",
+      "label": "SW2",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 9,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.timbre.sw4",
+      "label": "SW4",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 29,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.000.knob-a",
+      "label": "Knob A",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "000"
+      },
+      "kind": "fx_mix_assignment",
+      "documentedEffect": "Stereo Grand factory FX mix; exact routing unknown",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed C-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.000.knob-b",
+      "label": "Knob B",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "000"
+      },
+      "kind": "fx_mix_assignment",
+      "documentedEffect": "Stereo Grand factory FX mix; exact routing unknown",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed C-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.080.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "080"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "low-pass filter",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-12",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.080.knob-d",
+      "label": "knob-d",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "080"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "resonance",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-12",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.080.mod-wheel",
+      "label": "mod-wheel",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "080"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "vibrato",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-12",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.080.pressure",
+      "label": "pressure",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "080"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "vibrato",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-12",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.088.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "088"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "filter",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.088.knob-d",
+      "label": "knob-d",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "088"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "LFO rate",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.088.sw2",
+      "label": "sw2",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "088"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "release",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.088.pressure",
+      "label": "pressure",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "088"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "layer 3 swell",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.000.knob-d",
+      "label": "knob-d",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "000"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "vibrato rate",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-1",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.000.sw4",
+      "label": "sw4",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "000"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "vibrato",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-1",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.050.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "050"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "percussion crossfade",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-9",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.050.sw4",
+      "label": "sw4",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "050"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "rotary",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-9",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.050.mod-wheel",
+      "label": "mod-wheel",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "050"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "rotary speed",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-9",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.084.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "084"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "filter",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.084.knob-d",
+      "label": "knob-d",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "084"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "resonance",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.084.sw2",
+      "label": "sw2",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "084"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "release",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.084.sw4",
+      "label": "sw4",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "084"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "octave layer",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.064.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "064"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "brightness",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-10",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.064.sw4",
+      "label": "sw4",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "064"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "envelope",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-10",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.064.mod-wheel",
+      "label": "mod-wheel",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "064"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "attack switch",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-10",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    }
+  ]
+}
