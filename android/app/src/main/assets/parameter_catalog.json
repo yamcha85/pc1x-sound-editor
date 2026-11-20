@@ -1,0 +1,5085 @@
+{
+  "registry": {
+    "schema_version": "0.1",
+    "instrument": "Kurzweil PC1X internal sound engine",
+    "generated_from": "evidence/pc1x-edit-allowlist-matrix-v0.14.json",
+    "supported_scope": "candidate layers 1..4 in observed Program frame; firmware/user Program semantics NOT established",
+    "candidate_count": 56,
+    "writable_count": 0,
+    "parameters": [
+      {
+        "id": "keymap_id_candidate",
+        "display_name": "stereo keymap selector A; Left/Right assignment unknown",
+        "category": "keymap",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 162,
+          "width_bytes_candidate": 2,
+          "candidate_offsets_per_layer": [
+            [
+              452,
+              453
+            ],
+            [
+              684,
+              685
+            ],
+            [
+              916,
+              917
+            ],
+            [
+              1148,
+              1149
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Single observed byte change does not validate 16-bit widths, other Programs/firmware or sound semantics",
+          "missing_proof": "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead / official GM; field-specific experiment",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00AE",
+              "label": "Sawtooth Wave"
+            },
+            {
+              "hex": "00AF",
+              "label": "Saw Wave Dull"
+            },
+            {
+              "hex": "00B0",
+              "label": "Saw Wave Duller"
+            },
+            {
+              "hex": "00B1",
+              "label": "Saw Wave Dullest"
+            },
+            {
+              "hex": "0112",
+              "label": "Marimba"
+            },
+            {
+              "hex": "0118",
+              "label": "Layer Vibes"
+            },
+            {
+              "hex": "03E7",
+              "label": "Silence"
+            }
+          ]
+        }
+      },
+      {
+        "id": "stereo_keymap_selector_b_candidate",
+        "display_name": "second stereo keymap selector; no Left/Right assignment",
+        "category": "keymap",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 158,
+          "width_bytes_candidate": 2,
+          "candidate_offsets_per_layer": [
+            [
+              448,
+              449
+            ],
+            [
+              680,
+              681
+            ],
+            [
+              912,
+              913
+            ],
+            [
+              1144,
+              1145
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Stereo Grand and/or Solar Lead stereo observations",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": []
+        }
+      },
+      {
+        "id": "filter_coarse_candidate_unverified",
+        "display_name": "filter_coarse_candidate_unverified",
+        "category": "filter",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 184,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              474,
+              474
+            ],
+            [
+              706,
+              706
+            ],
+            [
+              938,
+              938
+            ],
+            [
+              1170,
+              1170
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Single observed byte change does not validate 16-bit widths, other Programs/firmware or sound semantics",
+          "missing_proof": "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead / official GM; field-specific experiment",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": []
+        }
+      },
+      {
+        "id": "stereo_enable_mask_candidate",
+        "display_name": "bit 0x20 candidate Stereo ON in layer flags; PC2 editor-controlled only",
+        "category": "stereo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 7,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              297,
+              297
+            ],
+            [
+              529,
+              529
+            ],
+            [
+              761,
+              761
+            ],
+            [
+              993,
+              993
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead Stereo OFF/ON; specific layers",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": []
+        }
+      },
+      {
+        "id": "ampenv_natural_flag_candidate",
+        "display_name": "Ampenv / Natural",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 72,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              362,
+              362
+            ],
+            [
+              594,
+              594
+            ],
+            [
+              826,
+              826
+            ],
+            [
+              1058,
+              1058
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "01",
+              "label": "ON"
+            },
+            {
+              "hex": "00",
+              "label": "OFF"
+            }
+          ]
+        }
+      },
+      {
+        "id": "env_control_attack_adjust_candidate",
+        "display_name": "Env Control / Attack / Adjust",
+        "category": "envelope",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 73,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              363,
+              363
+            ],
+            [
+              595,
+              595
+            ],
+            [
+              827,
+              827
+            ],
+            [
+              1059,
+              1059
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "E6",
+              "label": "0.090×"
+            },
+            {
+              "hex": "E7",
+              "label": "0.100×"
+            },
+            {
+              "hex": "F1",
+              "label": "0.250×"
+            },
+            {
+              "hex": "FD",
+              "label": "0.730×"
+            }
+          ]
+        }
+      },
+      {
+        "id": "env_control_release_adjust_candidate",
+        "display_name": "Env Control / Release / Adjust",
+        "category": "envelope",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 82,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              372,
+              372
+            ],
+            [
+              604,
+              604
+            ],
+            [
+              836,
+              836
+            ],
+            [
+              1068,
+              1068
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "0E",
+              "label": "3.600×"
+            },
+            {
+              "hex": "0D",
+              "label": "3.300×"
+            },
+            {
+              "hex": "08",
+              "label": "2.000×"
+            },
+            {
+              "hex": "01",
+              "label": "1.100×"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_attack1_segment_time_candidate",
+        "display_name": "Ampenv / Attack 1",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 105,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              395,
+              395
+            ],
+            [
+              627,
+              627
+            ],
+            [
+              859,
+              859
+            ],
+            [
+              1091,
+              1091
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "19",
+              "label": "0.44 s"
+            },
+            {
+              "hex": "1A",
+              "label": "0.46 s"
+            },
+            {
+              "hex": "1E",
+              "label": "0.54 s"
+            },
+            {
+              "hex": "2A",
+              "label": "0.78 s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_release1_segment_time_candidate",
+        "display_name": "Ampenv / Release 1",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 113,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              403,
+              403
+            ],
+            [
+              635,
+              635
+            ],
+            [
+              867,
+              867
+            ],
+            [
+              1099,
+              1099
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "20",
+              "label": "0.58 s"
+            },
+            {
+              "hex": "21",
+              "label": "0.60 s"
+            },
+            {
+              "hex": "25",
+              "label": "0.68 s"
+            },
+            {
+              "hex": "31",
+              "label": "0.92 s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_attack1_level_candidate",
+        "display_name": "Ampenv / Attack 1 level",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 104,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              394,
+              394
+            ],
+            [
+              626,
+              626
+            ],
+            [
+              858,
+              858
+            ],
+            [
+              1090,
+              1090
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "64",
+              "label": "100%"
+            },
+            {
+              "hex": "63",
+              "label": "99%"
+            },
+            {
+              "hex": "5F",
+              "label": "95%"
+            },
+            {
+              "hex": "53",
+              "label": "83%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_attack2_level_candidate",
+        "display_name": "Ampenv / Attack 2 level",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 106,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              396,
+              396
+            ],
+            [
+              628,
+              628
+            ],
+            [
+              860,
+              860
+            ],
+            [
+              1092,
+              1092
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "64",
+              "label": "100%"
+            },
+            {
+              "hex": "63",
+              "label": "99%"
+            },
+            {
+              "hex": "5F",
+              "label": "95%"
+            },
+            {
+              "hex": "53",
+              "label": "83%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_attack2_segment_time_candidate",
+        "display_name": "Ampenv / Attack 2 time",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 107,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              397,
+              397
+            ],
+            [
+              629,
+              629
+            ],
+            [
+              861,
+              861
+            ],
+            [
+              1093,
+              1093
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0.000 s"
+            },
+            {
+              "hex": "04",
+              "label": "0.02 s"
+            },
+            {
+              "hex": "08",
+              "label": "0.10 s"
+            },
+            {
+              "hex": "14",
+              "label": "0.34 s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_attack3_level_candidate",
+        "display_name": "Ampenv / Attack 3 level",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 108,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              398,
+              398
+            ],
+            [
+              630,
+              630
+            ],
+            [
+              862,
+              862
+            ],
+            [
+              1094,
+              1094
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "64",
+              "label": "100%"
+            },
+            {
+              "hex": "63",
+              "label": "99%"
+            },
+            {
+              "hex": "5F",
+              "label": "95%"
+            },
+            {
+              "hex": "53",
+              "label": "83%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_attack3_segment_time_candidate",
+        "display_name": "Ampenv / Attack 3 time",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 109,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              399,
+              399
+            ],
+            [
+              631,
+              631
+            ],
+            [
+              863,
+              863
+            ],
+            [
+              1095,
+              1095
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0.000 s"
+            },
+            {
+              "hex": "04",
+              "label": "0.02 s"
+            },
+            {
+              "hex": "08",
+              "label": "0.10 s"
+            },
+            {
+              "hex": "14",
+              "label": "0.34 s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_decay3_level_candidate",
+        "display_name": "Ampenv / Decay 3 level",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 110,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              400,
+              400
+            ],
+            [
+              632,
+              632
+            ],
+            [
+              864,
+              864
+            ],
+            [
+              1096,
+              1096
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "4C",
+              "label": "76%"
+            },
+            {
+              "hex": "4B",
+              "label": "75%"
+            },
+            {
+              "hex": "47",
+              "label": "71%"
+            },
+            {
+              "hex": "3B",
+              "label": "59%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_decay3_segment_time_candidate",
+        "display_name": "Ampenv / Decay 3 time",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 111,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              401,
+              401
+            ],
+            [
+              633,
+              633
+            ],
+            [
+              865,
+              865
+            ],
+            [
+              1097,
+              1097
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "24",
+              "label": "0.66 s"
+            },
+            {
+              "hex": "25",
+              "label": "0.68 s"
+            },
+            {
+              "hex": "29",
+              "label": "0.76 s"
+            },
+            {
+              "hex": "35",
+              "label": "1.00 s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_release1_level_candidate",
+        "display_name": "Ampenv / Release 1 level",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 112,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              402,
+              402
+            ],
+            [
+              634,
+              634
+            ],
+            [
+              866,
+              866
+            ],
+            [
+              1098,
+              1098
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0%"
+            },
+            {
+              "hex": "01",
+              "label": "1%"
+            },
+            {
+              "hex": "05",
+              "label": "5%"
+            },
+            {
+              "hex": "11",
+              "label": "17%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_release2_level_candidate",
+        "display_name": "Ampenv / Release 2 level",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 114,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              404,
+              404
+            ],
+            [
+              636,
+              636
+            ],
+            [
+              868,
+              868
+            ],
+            [
+              1100,
+              1100
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0%"
+            },
+            {
+              "hex": "01",
+              "label": "1%"
+            },
+            {
+              "hex": "05",
+              "label": "5%"
+            },
+            {
+              "hex": "11",
+              "label": "17%"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_release2_segment_time_candidate",
+        "display_name": "Ampenv / Release 2 time",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 115,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              405,
+              405
+            ],
+            [
+              637,
+              637
+            ],
+            [
+              869,
+              869
+            ],
+            [
+              1101,
+              1101
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0.000 s"
+            },
+            {
+              "hex": "04",
+              "label": "0.02 s"
+            },
+            {
+              "hex": "08",
+              "label": "0.10 s"
+            },
+            {
+              "hex": "14",
+              "label": "0.34 s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_release3_segment_time_candidate",
+        "display_name": "Ampenv / Release 3 time",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 117,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              407,
+              407
+            ],
+            [
+              639,
+              639
+            ],
+            [
+              871,
+              871
+            ],
+            [
+              1103,
+              1103
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0.000 s"
+            },
+            {
+              "hex": "04",
+              "label": "0.02 s"
+            },
+            {
+              "hex": "08",
+              "label": "0.10 s"
+            },
+            {
+              "hex": "14",
+              "label": "0.34 s"
+            }
+          ]
+        }
+      },
+      {
+        "id": "ampenv_loop_selector_and_count_candidate",
+        "display_name": "Ampenv Loop selector AND Loop Counter in a single shared byte",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 103,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              393,
+              393
+            ],
+            [
+              625,
+              625
+            ],
+            [
+              857,
+              857
+            ],
+            [
+              1089,
+              1089
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; Natural ON/OFF as recorded per field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": []
+        }
+      },
+      {
+        "id": "lfo1_rate_control_candidate",
+        "display_name": "LFO 1 / Rate Control",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 48,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              338,
+              338
+            ],
+            [
+              570,
+              570
+            ],
+            [
+              802,
+              802
+            ],
+            [
+              1034,
+              1034
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "70",
+              "label": "FUN1"
+            },
+            {
+              "hex": "71",
+              "label": "FUN2"
+            },
+            {
+              "hex": "72",
+              "label": "LFO1"
+            },
+            {
+              "hex": "73",
+              "label": "LFO1ph"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo1_min_rate_candidate",
+        "display_name": "LFO 1 / Min Rate",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 49,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              339,
+              339
+            ],
+            [
+              571,
+              571
+            ],
+            [
+              803,
+              803
+            ],
+            [
+              1035,
+              1035
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "49",
+              "label": "4.7"
+            },
+            {
+              "hex": "4A",
+              "label": "4.8"
+            },
+            {
+              "hex": "4D",
+              "label": "5.1"
+            },
+            {
+              "hex": "54",
+              "label": "5.8"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo1_max_rate_candidate",
+        "display_name": "LFO 1 / Max Rate",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 50,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              340,
+              340
+            ],
+            [
+              572,
+              572
+            ],
+            [
+              804,
+              804
+            ],
+            [
+              1036,
+              1036
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "54",
+              "label": "5.8"
+            },
+            {
+              "hex": "55",
+              "label": "5.9"
+            },
+            {
+              "hex": "58",
+              "label": "6.2"
+            },
+            {
+              "hex": "5F",
+              "label": "6.9"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo1_phase_candidate",
+        "display_name": "LFO 1 / Phase",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 51,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              341,
+              341
+            ],
+            [
+              573,
+              573
+            ],
+            [
+              805,
+              805
+            ],
+            [
+              1037,
+              1037
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0"
+            },
+            {
+              "hex": "01",
+              "label": "90"
+            },
+            {
+              "hex": "02",
+              "label": "180"
+            },
+            {
+              "hex": "03",
+              "label": "270"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo1_shape_candidate",
+        "display_name": "LFO 1 / Shape",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 52,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              342,
+              342
+            ],
+            [
+              574,
+              574
+            ],
+            [
+              806,
+              806
+            ],
+            [
+              1038,
+              1038
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "14",
+              "label": "Triangle"
+            },
+            {
+              "hex": "15",
+              "label": "1/4 +Tri"
+            },
+            {
+              "hex": "16",
+              "label": "1/2 +Tri"
+            },
+            {
+              "hex": "17",
+              "label": "3/4 +Tri"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo2_rate_control_candidate",
+        "display_name": "LFO 2 / Rate Control",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 56,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              346,
+              346
+            ],
+            [
+              578,
+              578
+            ],
+            [
+              810,
+              810
+            ],
+            [
+              1042,
+              1042
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "OFF"
+            },
+            {
+              "hex": "01",
+              "label": "MWheel"
+            },
+            {
+              "hex": "02",
+              "label": "Breath"
+            },
+            {
+              "hex": "03",
+              "label": "MIDI03"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo2_min_rate_candidate",
+        "display_name": "LFO 2 / Min Rate",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 57,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              347,
+              347
+            ],
+            [
+              579,
+              579
+            ],
+            [
+              811,
+              811
+            ],
+            [
+              1043,
+              1043
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "2E",
+              "label": "2"
+            },
+            {
+              "hex": "2F",
+              "label": "2.1"
+            },
+            {
+              "hex": "32",
+              "label": "2.4"
+            },
+            {
+              "hex": "39",
+              "label": "3.1"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo2_max_rate_candidate",
+        "display_name": "LFO 2 / Max Rate",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 58,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              348,
+              348
+            ],
+            [
+              580,
+              580
+            ],
+            [
+              812,
+              812
+            ],
+            [
+              1044,
+              1044
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0"
+            },
+            {
+              "hex": "01",
+              "label": "0.01"
+            },
+            {
+              "hex": "04",
+              "label": "0.04"
+            },
+            {
+              "hex": "0B",
+              "label": "0.11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo2_phase_candidate",
+        "display_name": "LFO 2 / Phase",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 59,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              349,
+              349
+            ],
+            [
+              581,
+              581
+            ],
+            [
+              813,
+              813
+            ],
+            [
+              1045,
+              1045
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0"
+            },
+            {
+              "hex": "01",
+              "label": "90"
+            },
+            {
+              "hex": "02",
+              "label": "180"
+            },
+            {
+              "hex": "03",
+              "label": "270"
+            }
+          ]
+        }
+      },
+      {
+        "id": "lfo2_shape_candidate",
+        "display_name": "LFO 2 / Shape",
+        "category": "lfo",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 60,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              350,
+              350
+            ],
+            [
+              582,
+              582
+            ],
+            [
+              814,
+              814
+            ],
+            [
+              1046,
+              1046
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "04",
+              "label": "Sine"
+            },
+            {
+              "hex": "05",
+              "label": "1/4 +Sine"
+            },
+            {
+              "hex": "06",
+              "label": "1/2 +Sine"
+            },
+            {
+              "hex": "07",
+              "label": "3/4 +Sine"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_source1_candidate",
+        "display_name": "Frequency (2POLE LOWPASS), DSP1 / Source 1",
+        "category": "filter",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 188,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              478,
+              478
+            ],
+            [
+              710,
+              710
+            ],
+            [
+              942,
+              942
+            ],
+            [
+              1174,
+              1174
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "79",
+              "label": "ENV2"
+            },
+            {
+              "hex": "72",
+              "label": "LFO1"
+            },
+            {
+              "hex": "73",
+              "label": "LFO1ph"
+            },
+            {
+              "hex": "74",
+              "label": "LFO2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_source1_depth_candidate",
+        "display_name": "Frequency (2POLE LOWPASS), DSP1 / Source 1 numeric Depth (cents)",
+        "category": "filter",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 189,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              479,
+              479
+            ],
+            [
+              711,
+              711
+            ],
+            [
+              943,
+              943
+            ],
+            [
+              1175,
+              1175
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "D3",
+              "label": "-1700"
+            },
+            {
+              "hex": "D4",
+              "label": "-1600"
+            },
+            {
+              "hex": "D7",
+              "label": "-1300"
+            },
+            {
+              "hex": "DE",
+              "label": "-600"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitch_source1_candidate",
+        "display_name": "Pitch / Source 1",
+        "category": "modulation",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 172,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              462,
+              462
+            ],
+            [
+              694,
+              694
+            ],
+            [
+              926,
+              926
+            ],
+            [
+              1158,
+              1158
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "OFF"
+            },
+            {
+              "hex": "01",
+              "label": "MWheel"
+            },
+            {
+              "hex": "02",
+              "label": "Breath"
+            },
+            {
+              "hex": "03",
+              "label": "MIDI03"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitch_source1_depth_candidate",
+        "display_name": "Pitch / Source 1 numeric Depth (cents)",
+        "category": "modulation",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 173,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              463,
+              463
+            ],
+            [
+              695,
+              695
+            ],
+            [
+              927,
+              927
+            ],
+            [
+              1159,
+              1159
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0"
+            },
+            {
+              "hex": "01",
+              "label": "1"
+            },
+            {
+              "hex": "04",
+              "label": "4"
+            },
+            {
+              "hex": "0B",
+              "label": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "amp_source1_candidate",
+        "display_name": "Amplification (FINAL AMP) / Source 1",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 220,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              510,
+              510
+            ],
+            [
+              742,
+              742
+            ],
+            [
+              974,
+              974
+            ],
+            [
+              1206,
+              1206
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "0D",
+              "label": "MIDI13"
+            },
+            {
+              "hex": "0E",
+              "label": "MIDI14"
+            },
+            {
+              "hex": "0F",
+              "label": "MIDI15"
+            },
+            {
+              "hex": "10",
+              "label": "Ctl A"
+            }
+          ]
+        }
+      },
+      {
+        "id": "amp_source1_depth_candidate",
+        "display_name": "Amplification (FINAL AMP) / Source 1 numeric Depth (dB)",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 221,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              511,
+              511
+            ],
+            [
+              743,
+              743
+            ],
+            [
+              975,
+              975
+            ],
+            [
+              1207,
+              1207
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "FB",
+              "label": "-5"
+            },
+            {
+              "hex": "FC",
+              "label": "-4"
+            },
+            {
+              "hex": "FF",
+              "label": "-1"
+            },
+            {
+              "hex": "06",
+              "label": "6"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fun1_function_candidate",
+        "display_name": "FUN 1 / Function",
+        "category": "modulation",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 39,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              329,
+              329
+            ],
+            [
+              561,
+              561
+            ],
+            [
+              793,
+              793
+            ],
+            [
+              1025,
+              1025
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "01",
+              "label": "a+b"
+            },
+            {
+              "hex": "02",
+              "label": "a-b"
+            },
+            {
+              "hex": "03",
+              "label": "(a+b)/2"
+            },
+            {
+              "hex": "04",
+              "label": "a/2+b"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fun1_input_a_candidate",
+        "display_name": "FUN 1 / Input a",
+        "category": "modulation",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 40,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              330,
+              330
+            ],
+            [
+              562,
+              562
+            ],
+            [
+              794,
+              794
+            ],
+            [
+              1026,
+              1026
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "01",
+              "label": "MWheel"
+            },
+            {
+              "hex": "02",
+              "label": "Breath"
+            },
+            {
+              "hex": "03",
+              "label": "MIDI03"
+            },
+            {
+              "hex": "04",
+              "label": "Foot"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fun1_input_b_candidate",
+        "display_name": "FUN 1 / Input b",
+        "category": "modulation",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 41,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              331,
+              331
+            ],
+            [
+              563,
+              563
+            ],
+            [
+              795,
+              795
+            ],
+            [
+              1027,
+              1027
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "21",
+              "label": "MPress"
+            },
+            {
+              "hex": "22",
+              "label": "BMPress"
+            },
+            {
+              "hex": "23",
+              "label": "PWheel"
+            },
+            {
+              "hex": "24",
+              "label": "Bi-Mwl"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitch_source2_candidate",
+        "display_name": "Pitch / Source 2",
+        "category": "modulation",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 177,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              467,
+              467
+            ],
+            [
+              699,
+              699
+            ],
+            [
+              931,
+              931
+            ],
+            [
+              1163,
+              1163
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "72",
+              "label": "LFO1"
+            },
+            {
+              "hex": "70",
+              "label": "FUN1"
+            },
+            {
+              "hex": "73",
+              "label": "LFO1ph"
+            },
+            {
+              "hex": "01",
+              "label": "MWheel"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitch_depth_source_selector_candidate",
+        "display_name": "Pitch / Depth (source selector)",
+        "category": "modulation",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 174,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              464,
+              464
+            ],
+            [
+              696,
+              696
+            ],
+            [
+              928,
+              928
+            ],
+            [
+              1160,
+              1160
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "70",
+              "label": "FUN1"
+            },
+            {
+              "hex": "72",
+              "label": "LFO1"
+            },
+            {
+              "hex": "73",
+              "label": "LFO1ph"
+            },
+            {
+              "hex": "01",
+              "label": "MWheel"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_source2_candidate",
+        "display_name": "Frequency 2POLE LOWPASS DSP1 / Source 2",
+        "category": "filter",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 193,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              483,
+              483
+            ],
+            [
+              715,
+              715
+            ],
+            [
+              947,
+              947
+            ],
+            [
+              1179,
+              1179
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "7F",
+              "label": "ON"
+            },
+            {
+              "hex": "70",
+              "label": "FUN1"
+            },
+            {
+              "hex": "72",
+              "label": "LFO1"
+            },
+            {
+              "hex": "01",
+              "label": "MWheel"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_depth_source_selector_candidate",
+        "display_name": "Frequency 2POLE LOWPASS DSP1 / Depth (source selector)",
+        "category": "filter",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 190,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              480,
+              480
+            ],
+            [
+              712,
+              712
+            ],
+            [
+              944,
+              944
+            ],
+            [
+              1176,
+              1176
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "06",
+              "label": "Data"
+            },
+            {
+              "hex": "70",
+              "label": "FUN1"
+            },
+            {
+              "hex": "72",
+              "label": "LFO1"
+            },
+            {
+              "hex": "01",
+              "label": "MWheel"
+            }
+          ]
+        }
+      },
+      {
+        "id": "amp_source2_candidate",
+        "display_name": "Amplification FINAL AMP / Source 2",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 225,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              515,
+              515
+            ],
+            [
+              747,
+              747
+            ],
+            [
+              979,
+              979
+            ],
+            [
+              1211,
+              1211
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "OFF"
+            },
+            {
+              "hex": "70",
+              "label": "FUN1"
+            },
+            {
+              "hex": "72",
+              "label": "LFO1"
+            },
+            {
+              "hex": "01",
+              "label": "MWheel"
+            }
+          ]
+        }
+      },
+      {
+        "id": "amp_depth_source_selector_candidate",
+        "display_name": "Amplification FINAL AMP / Depth (source selector)",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 222,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              512,
+              512
+            ],
+            [
+              744,
+              744
+            ],
+            [
+              976,
+              976
+            ],
+            [
+              1208,
+              1208
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "OFF"
+            },
+            {
+              "hex": "70",
+              "label": "FUN1"
+            },
+            {
+              "hex": "72",
+              "label": "LFO1"
+            },
+            {
+              "hex": "01",
+              "label": "MWheel"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitch_min_depth_candidate",
+        "display_name": "Pitch / Min Depth",
+        "category": "pitch",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 175,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              465,
+              465
+            ],
+            [
+              697,
+              697
+            ],
+            [
+              929,
+              929
+            ],
+            [
+              1161,
+              1161
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0"
+            },
+            {
+              "hex": "01",
+              "label": "1"
+            },
+            {
+              "hex": "04",
+              "label": "4"
+            },
+            {
+              "hex": "0B",
+              "label": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitch_max_depth_candidate",
+        "display_name": "Pitch / Max Depth",
+        "category": "pitch",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 176,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              466,
+              466
+            ],
+            [
+              698,
+              698
+            ],
+            [
+              930,
+              930
+            ],
+            [
+              1162,
+              1162
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "23",
+              "label": "50"
+            },
+            {
+              "hex": "24",
+              "label": "55"
+            },
+            {
+              "hex": "27",
+              "label": "70"
+            },
+            {
+              "hex": "2E",
+              "label": "110"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_min_depth_candidate",
+        "display_name": "Frequency 2POLE LOWPASS DSP1 / Min Depth",
+        "category": "filter",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 191,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              481,
+              481
+            ],
+            [
+              713,
+              713
+            ],
+            [
+              945,
+              945
+            ],
+            [
+              1177,
+              1177
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0"
+            },
+            {
+              "hex": "01",
+              "label": "2"
+            },
+            {
+              "hex": "04",
+              "label": "8"
+            },
+            {
+              "hex": "0B",
+              "label": "22"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter_max_depth_candidate",
+        "display_name": "Frequency 2POLE LOWPASS DSP1 / Max Depth",
+        "category": "filter",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 192,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              482,
+              482
+            ],
+            [
+              714,
+              714
+            ],
+            [
+              946,
+              946
+            ],
+            [
+              1178,
+              1178
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "64",
+              "label": "7200"
+            },
+            {
+              "hex": "63",
+              "label": "7100"
+            },
+            {
+              "hex": "60",
+              "label": "6800"
+            },
+            {
+              "hex": "59",
+              "label": "6100"
+            }
+          ]
+        }
+      },
+      {
+        "id": "amp_min_depth_candidate",
+        "display_name": "Amplification FINAL AMP / Min Depth",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 223,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              513,
+              513
+            ],
+            [
+              745,
+              745
+            ],
+            [
+              977,
+              977
+            ],
+            [
+              1209,
+              1209
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0"
+            },
+            {
+              "hex": "01",
+              "label": "1"
+            },
+            {
+              "hex": "04",
+              "label": "4"
+            },
+            {
+              "hex": "0B",
+              "label": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "amp_max_depth_candidate",
+        "display_name": "Amplification FINAL AMP / Max Depth",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 224,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              514,
+              514
+            ],
+            [
+              746,
+              746
+            ],
+            [
+              978,
+              978
+            ],
+            [
+              1210,
+              1210
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "PC2 Solar Lead; GUI page context varies by field",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0"
+            },
+            {
+              "hex": "01",
+              "label": "1"
+            },
+            {
+              "hex": "04",
+              "label": "4"
+            },
+            {
+              "hex": "0B",
+              "label": "11"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dsp1_function_selector_candidate",
+        "display_name": "PC2 Manager DSP1 function menu selector, Solar Lead layer1, normalized saved Program",
+        "category": "dsp",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 183,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              473,
+              473
+            ],
+            [
+              705,
+              705
+            ],
+            [
+              937,
+              937
+            ],
+            [
+              1169,
+              1169
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X",
+            "EDITOR_PC2"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "Solar Lead; PC2 Algorithm 1; Natural ON",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "02",
+              "label": "2POLE LOWPASS"
+            },
+            {
+              "hex": "03",
+              "label": "BANDPASS FILT"
+            },
+            {
+              "hex": "04",
+              "label": "NOTCH FILTER"
+            },
+            {
+              "hex": "33",
+              "label": "PARA MID"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dsp1_clipping_related_byte_candidate",
+        "display_name": "PC2 Manager DSP Clipping control-associated storage for 2POLE LOWPASS; algorithm transitions may also change this byte",
+        "category": "dsp",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 227,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              517,
+              517
+            ],
+            [
+              749,
+              749
+            ],
+            [
+              981,
+              981
+            ],
+            [
+              1213,
+              1213
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "STAT_PC2",
+            "EDITOR_PC2",
+            "DEVICE_PC1X",
+            "EDITOR_PC2"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "Solar Lead; PC2 DSP1 LOWPASS and Algorithm-dependent examples; Natural ON",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "01",
+              "label": "Medium"
+            },
+            {
+              "hex": "02",
+              "label": "None"
+            },
+            {
+              "hex": "05",
+              "label": "Medium"
+            },
+            {
+              "hex": "06",
+              "label": "None"
+            }
+          ]
+        }
+      },
+      {
+        "id": "dsp2_function_selector_candidate",
+        "display_name": "PC2 GUI DSP2 function chooser under Solar Lead Algorithm 2, not a universal DSP2 enum",
+        "category": "dsp",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 199,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              489,
+              489
+            ],
+            [
+              721,
+              721
+            ],
+            [
+              953,
+              953
+            ],
+            [
+              1185,
+              1185
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "EDITOR_PC2",
+            "STAT_PC2",
+            "DEVICE_PC1X",
+            "EDITOR_PC2"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "Solar Lead; PC2 Algorithm 2; Natural ON",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "13",
+              "label": "SHAPER"
+            },
+            {
+              "hex": "14",
+              "label": "DIST"
+            },
+            {
+              "hex": "1B",
+              "label": "SW+SHP"
+            }
+          ]
+        }
+      },
+      {
+        "id": "amplification_pad_candidate",
+        "display_name": "Amplification Pad GUI control in Solar Lead Natural ON Algorithm1, byte rel226",
+        "category": "amplifier",
+        "scope": "layer",
+        "location": {
+          "layer_relative_offset_candidate": 226,
+          "width_bytes_candidate": 1,
+          "candidate_offsets_per_layer": [
+            [
+              516,
+              516
+            ],
+            [
+              748,
+              748
+            ],
+            [
+              980,
+              980
+            ],
+            [
+              1212,
+              1212
+            ]
+          ]
+        },
+        "value_encoding": "candidate raw value; no general verified PC1X type/scale",
+        "value_constraints": {
+          "valid_write_range": null,
+          "enum_verified_pc1x": null,
+          "units_verified_pc1x": null
+        },
+        "access": {
+          "mode": "candidate_read_only",
+          "can_stage_edit": false,
+          "can_export_installable": false,
+          "can_transmit": false
+        },
+        "evidence": {
+          "levels": [
+            "EDITOR_PC2",
+            "STAT_PC2",
+            "DEVICE_PC1X"
+          ],
+          "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
+          "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
+          "context": {
+            "pc2_gui": {
+              "model": "Kurzweil PC2 (PC2 Manager 1.1)",
+              "program_and_algorithm": "Solar Lead; PC2 Algorithm 1; Natural ON",
+              "source": "schema atlas v0.14, exact per-field evidence_levels"
+            },
+            "pc1x_projection": {
+              "model": "Kurzweil PC1X",
+              "reported_os": "1.01 (not derivable from the SysEx bytes)",
+              "program": "Solar Lead, Bank 1 User 001 only for reported hardware sample; NOT all Programs",
+              "layers": "1–4 offset projection 290 + 232*n + rel; no universal codec",
+              "os_202": "untested"
+            }
+          },
+          "pc2_samples_only": [
+            {
+              "hex": "00",
+              "label": "0 dB"
+            },
+            {
+              "hex": "01",
+              "label": "6 dB"
+            },
+            {
+              "hex": "02",
+              "label": "12 dB"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "documentary_controls": [
+    {
+      "id": "surface.timbre.mod-wheel",
+      "label": "Mod Wheel",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 1,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.timbre.knob-c",
+      "label": "Knob C",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 6,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.timbre.knob-d",
+      "label": "Knob D",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 13,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.timbre.sw2",
+      "label": "SW2",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 9,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.timbre.sw4",
+      "label": "SW4",
+      "context": {
+        "type": "program_dependent"
+      },
+      "kind": "initial_controller_value",
+      "documentedEffect": "program_dependent",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed 4-8 and 5-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": {
+        "min": 0,
+        "max": 127,
+        "unit": "MIDI controller value"
+      },
+      "documentaryCC": 29,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.000.knob-a",
+      "label": "Knob A",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "000"
+      },
+      "kind": "fx_mix_assignment",
+      "documentedEffect": "Stereo Grand factory FX mix; exact routing unknown",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed C-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.000.knob-b",
+      "label": "Knob B",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "000"
+      },
+      "kind": "fx_mix_assignment",
+      "documentedEffect": "Stereo Grand factory FX mix; exact routing unknown",
+      "source": "PC1 Musician’s Guide Rev. B ver.4, printed C-1, via docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": null,
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.080.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "080"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "low-pass filter",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-12",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.080.knob-d",
+      "label": "knob-d",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "080"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "resonance",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-12",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.080.mod-wheel",
+      "label": "mod-wheel",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "080"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "vibrato",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-12",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.080.pressure",
+      "label": "pressure",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "080"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "vibrato",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-12",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.088.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "088"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "filter",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.088.knob-d",
+      "label": "knob-d",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "088"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "LFO rate",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.088.sw2",
+      "label": "sw2",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "088"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "release",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.088.pressure",
+      "label": "pressure",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "088"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "layer 3 swell",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.000.knob-d",
+      "label": "knob-d",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "000"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "vibrato rate",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-1",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.000.sw4",
+      "label": "sw4",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "000"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "vibrato",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-1",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.050.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "050"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "percussion crossfade",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-9",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.050.sw4",
+      "label": "sw4",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "050"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "rotary",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-9",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.050.mod-wheel",
+      "label": "mod-wheel",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "050"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "rotary speed",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-9",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.084.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "084"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "filter",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.084.knob-d",
+      "label": "knob-d",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "084"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "resonance",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.084.sw2",
+      "label": "sw2",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "084"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "release",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.084.sw4",
+      "label": "sw4",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "084"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "octave layer",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-13",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.064.knob-c",
+      "label": "knob-c",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "064"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "brightness",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-10",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.064.sw4",
+      "label": "sw4",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "064"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "envelope",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-10",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    },
+    {
+      "id": "surface.factory.064.mod-wheel",
+      "label": "mod-wheel",
+      "context": {
+        "type": "factory",
+        "bank": 0,
+        "program": "064"
+      },
+      "kind": "factory_assignment",
+      "documentedEffect": "attack switch",
+      "source": "docs/pc1x-sound-capability-inventory.md",
+      "sourcePage": "C-10",
+      "evidence": "DOCUMENTED_PC1X_SECONDARY_REPOSITORY",
+      "documentaryDomain": null,
+      "documentaryCC": null,
+      "os": null,
+      "currentValue": null,
+      "binaryOffset": null,
+      "editable": false,
+      "writeAuthorized": false,
+      "deviceReadVerified": false
+    }
+  ]
+}

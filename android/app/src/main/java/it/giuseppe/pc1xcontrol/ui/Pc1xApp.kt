@@ -378,6 +378,7 @@ fun Pc1xApp(controller: Pc1xController) {
                 }
 
                 if (!showAllSounds && showAdvanced && advancedTab == "SOUND DESIGN") SoundDesignBriefPanel()
+                if (!showAllSounds && showAdvanced && advancedTab == "PARAMETERS") ParameterCatalogPanel()
                 if (!showAllSounds && showAdvanced && advancedTab == "MIDI SETUP") AdvancedControlsCard(
                     programText, enabled = state.transmitReady, onProgramChanged = { programText = it },
                     onSend = {
@@ -1033,16 +1034,16 @@ private fun AdvancedHeader(selectedTab: String, onTabSelected: (String) -> Unit,
         ) {
             Column(Modifier.weight(1f)) {
                 Text("ADVANCED CONTROL", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text(when (selectedTab) { "ZONES" -> "Keyboard splits and layers"; "ARPEGGIATOR" -> "Rhythmic performance"; "SYSEX" -> "Capture and compare object dumps"; "SOUND DESIGN" -> "Describe a sound"; else -> "MIDI configuration and diagnostics" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(when (selectedTab) { "ZONES" -> "Keyboard splits and layers"; "ARPEGGIATOR" -> "Rhythmic performance"; "SYSEX" -> "Capture and compare object dumps"; "SOUND DESIGN" -> "Describe a sound"; "PARAMETERS" -> "Program parameters · read-only"; else -> "MIDI configuration and diagnostics" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("ZONES", "ARPEGGIATOR", "MIDI SETUP", "SYSEX").forEach { tab ->
+                listOf("PARAMETERS", "ZONES", "ARPEGGIATOR", "MIDI SETUP", "SYSEX").forEach { tab ->
                     FilledTonalButton(
                         onClick = { onTabSelected(tab) },
                         colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (selectedTab == tab) Color(0xFF176078) else Color(0xFF202A36)),
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.height(44.dp),
-                    ) { Text(tab, fontWeight = FontWeight.Bold) }
+                    ) { Text(if (tab == "PARAMETERS") "PARAMS" else tab, fontWeight = FontWeight.Bold) }
                 }
                 OutlinedButton(onClick = onBack, shape = RoundedCornerShape(10.dp), modifier = Modifier.height(44.dp)) {
                     Text("PROGRAMS")

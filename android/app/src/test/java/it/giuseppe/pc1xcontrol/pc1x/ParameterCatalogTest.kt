@@ -1,0 +1,48 @@
+package it.giuseppe.pc1xcontrol.pc1x
+
+import java.io.File
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Test
+
+class ParameterCatalogTest {
+    private fun source(): String = File("src/main/assets/parameter_catalog.json").readText(Charsets.UTF_8)
+
+    @Test fun allCandidatesAreSearchableAndHaveFourLayerProjections() {
+        val catalog = ParameterCatalog.parse(source())
+        assertEquals(56, catalog.candidates.size)
+        assertEquals(56, catalog.search("", "All").size)
+        assertEquals(56, catalog.candidates.map { it.id }.distinct().size)
+        catalog.candidates.forEach { candidate ->
+            assertEquals(candidate.id, catalog.search(candidate.id, "All").single().id)
+            assertEquals(4, candidate.offsets.size)
+            assertEquals(candidate.offsets[0].first() + 232, candidate.offsets[1].first())
+        }
+        assertTrue(catalog.search("does-not-exist", "All").isEmpty())
+        val category = catalog.candidates.first().category
+        assertTrue(catalog.search("", category).all { it.category == category })
+    }
+
+    @Test fun documentaryGroupsRequireExactFactoryContext() {
+        val catalog = ParameterCatalog.parse(source())
+        assertEquals(27, catalog.controls.size)
+        assertEquals(5, catalog.genericControls().size)
+        assertTrue(catalog.factoryControls(null, "080").isEmpty())
+        assertTrue(catalog.factoryControls(0, "80").isEmpty())
+        assertTrue(catalog.factoryControls(1, "080").isEmpty())
+        assertTrue(catalog.factoryControls(0, "080").isNotEmpty())
+        assertTrue(catalog.factoryControls(0, "080").all { it.bank == 0 && it.program == "080" })
+    }
+
+    @Test fun writableOrFabricatedDocumentaryDataFailsClosed() {
+        val root = JSONObject(source())
+        root.getJSONObject("registry").getJSONArray("parameters").getJSONObject(0)
+            .getJSONObject("access").put("can_stage_edit", true)
+        try { ParameterCatalog.parse(root.toString()); fail("writable catalog accepted") }
+        catch (_: IllegalArgumentException) { }
+        val root2 = JSONObject(source())
+        root2.getJSONArray("documentary_controls").getJSONObject(0).put("currentValue", 12)
+        try { ParameterCatalog.parse(root2.toString()); fail("fake value accepted") }
+        catch (_: IllegalArgumentException) { }
+    }
+}

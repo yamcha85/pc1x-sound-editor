@@ -511,3 +511,7 @@ L'Inspector del SysEx Vault riconosce tramite SHA-256 completo il backup Solar L
 ### Motore offline di bozze Solar Lead di ricerca
 
 Aggiunto un generatore interno, non collegato a UI, export o MIDI, per combinare solo valori già restituiti dalla PC1X nel Solar Lead User 001. Include la keymap candidata del layer 1, filtro, risonanza e campi candidati ENV2, con selezione di valori discreti; accetta solo il backup originale vincolato per hash, rifiuta scelte contraddittorie e controlla il round trip dei dati mantenendo invariati gli altri byte. Le combinazioni nuove non sono state provate sulla tastiera e il motore non è un editor universale. Build debug e test Android superati; non installata né inviata.
+# Parameter catalog (PC1X-036)
+
+Advanced → PARAMS opens a generated, read-only catalog of the 56 candidate layer fields, with search, category, pagination, layer projection and evidence details. All field values remain UNKNOWN until a separately verified read-only data source is connected; no editing, raw patch or MIDI operation is provided. PC2 samples are not device validation. Documentary controls are shown separately, and factory assignments require exact numeric bank and three-digit Program. Generate or check the bundled catalog from the repository root with `python tools/generate_android_parameter_catalog.py` / `--check`.
+

@@ -1,0 +1,66 @@
+{
+  "task_id": "PC1X-036",
+  "baseline_commit": "0b45c6f",
+  "artifacts": [
+    {
+      "path": "android/app/build.gradle.kts",
+      "sha256": "f063b25d146f6bbe56ed7b129c5223dfdadefc0384c4a047ae42b8db3cfc33f5",
+      "size": 1932,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/assets/parameter_catalog.json",
+      "sha256": "c9efa1b41081bb07bb525345c9f3b5b31626008fad0068101e704ab8919d6431",
+      "size": 158888,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ParameterCatalog.kt",
+      "sha256": "37263d448fd013f58cbb68dbbea830fede6ea9b235c30fb1b4814b4e3128d767",
+      "size": 4338,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "sha256": "7185f95cd728c7a6bbc756a1a3f4aed55967995fd3d107758efe3f609693e4dd",
+      "size": 7213,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "fe611b5d7b7d0cfc0c215903b442c7bc134d8cdf0ddb8da8ec9b3922f32e17e8",
+      "size": 121252,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ParameterCatalogTest.kt",
+      "sha256": "08b7f055ea471da32c4534519718fe15d27c0de4b41940fe288f74c721393742",
+      "size": 2342,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/FEATURES.md",
+      "sha256": "95a00d2442636425903ca354e4a77ca031592c18b0b9bf0204d4527f48b0892b",
+      "size": 42394,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_android_catalog_generation.py",
+      "sha256": "f288fd1ae79a9777667b528c84fe6d5faaafe49ad1fee99baeaa9c720e2dd1d8",
+      "size": 997,
+      "storage": "git"
+    },
+    {
+      "path": "tools/generate_android_parameter_catalog.py",
+      "sha256": "23f7b3f6500de273f378455b97b0966a74ba189f4347397316e81c50bb5d7ef8",
+      "size": 1693,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-036/REPORT.md",
+      "sha256": "d8ff87ea64d2b9a47ebbc2ae9522d665c939d8efd69b49fa326e99bc86724fcc",
+      "size": 1383,
+      "storage": "git"
+    }
+  ]
+}
