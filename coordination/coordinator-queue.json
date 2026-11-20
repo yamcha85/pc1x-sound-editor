@@ -392,13 +392,15 @@
       "id": "C-PC1X-029",
       "title": "Validazione densa e limiti della rappresentazione raw read-only",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "depends_on": [
         "C-PC1X-028"
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-029-raw-boundary.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-029"
+      "result_dir": "coordination/coordinator-results/C-PC1X-029",
+      "evidence": "16 synthetic JS cases, equivalent implementation; no Android/hardware",
+      "result_commit": "01bacf06fea49039855e160418a1ef498e98093e"
     }
   ]
 }
