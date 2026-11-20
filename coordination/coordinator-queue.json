@@ -345,6 +345,20 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-025",
       "evidence": "110 JS assertions executed; 27 read-only records; no Android/hardware; 0/56 writable",
       "result_commit": "83889f04f8e304a66d37b16eb0791049cf981b23"
+    },
+    {
+      "id": "C-PC1X-026",
+      "title": "Separare controlli generici e assegnazioni factory nella UI",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-025"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-026-context-group-separation.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-026",
+      "evidence": "31 JS assertions; no Android or hardware; 0/56 writable",
+      "result_commit": "f7c41ec8250c4b37b51c8da270768f41de013c24"
     }
   ]
 }
