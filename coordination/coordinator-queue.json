@@ -401,6 +401,20 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-029",
       "evidence": "16 synthetic JS cases, equivalent implementation; no Android/hardware",
       "result_commit": "01bacf06fea49039855e160418a1ef498e98093e"
+    },
+    {
+      "id": "C-PC1X-030",
+      "title": "Delimitare l'evidenza del backup originale nell'editor read-only",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-009"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-030-original-backup-evidence.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-030",
+      "result_commit": "3bc0aa32e57d8fb015e5b2b06369aa36b8a076cc",
+      "evidence": "Documentary evidence gates only; no Android or hardware tests; 0/56 writable"
     }
   ]
 }
