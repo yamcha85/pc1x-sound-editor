@@ -702,7 +702,7 @@
       "id": "PC1X-039",
       "title": "Audit offline dell'editabilità PC1X e delle lacune nella mappatura profonda",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-033",
         "PC1X-019"
@@ -711,10 +711,10 @@
       "result_dir": "coordination/results/PC1X-039",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-20T19:45:26Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-20T19:47:05Z",
+      "result_commit": "54e9147",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T19:45:26Z"
+      "updated_at_utc": "2026-11-20T19:47:05Z"
     }
   ]
 }
