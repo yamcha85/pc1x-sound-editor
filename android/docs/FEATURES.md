@@ -515,3 +515,6 @@ Aggiunto un generatore interno, non collegato a UI, export o MIDI, per combinare
 
 Advanced → PARAMS opens a generated, read-only catalog of the 56 candidate layer fields, with search, category, pagination, layer projection and evidence details. All field values remain UNKNOWN until a separately verified read-only data source is connected; no editing, raw patch or MIDI operation is provided. PC2 samples are not device validation. Documentary controls are shown separately, and factory assignments require exact numeric bank and three-digit Program. Generate or check the bundled catalog from the repository root with `python tools/generate_android_parameter_catalog.py` / `--check`.
 
+
+### Offline typed edit scaffold (TEST ONLY)
+A separate, non-user-facing fixture exercises typed values, dependencies, preview, revisions, diff and undo/redo. It never accepts PC1X descriptors or Program bytes; it does not unlock any real parameter.

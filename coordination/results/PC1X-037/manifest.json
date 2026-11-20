@@ -1,0 +1,30 @@
+{
+  "task_id": "PC1X-037",
+  "depends_on_branch": "codex/pc1x-036-parameter-catalog",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticTypedEditor.kt",
+      "sha256": "85fd4bbb2efb069e0c66ee1dda36901a3ffd03b08d42550ea1a22f91d78c313d",
+      "size": 3890,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticTypedEditorTest.kt",
+      "sha256": "192a566383b954b3c5577d36f555a5ceec1c285b82ebbb0f60efc097e938ccf0",
+      "size": 1916,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/FEATURES.md",
+      "sha256": "0024a6cd88ae2847d7a28bddac234e50bcc658430ea931fc1701577c20bc5d22",
+      "size": 42644,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-037/REPORT.md",
+      "sha256": "b98bf60da1d8acdaf9dc7a21b0baf87bb398647e530e6ed8d79d8a3f0503f387",
+      "size": 945,
+      "storage": "git"
+    }
+  ]
+}
