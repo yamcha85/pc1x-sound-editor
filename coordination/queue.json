@@ -136,13 +136,16 @@
       ],
       "task_file": "coordination/tasks/PC1X-008-real-backup-readonly-audit.md",
       "result_dir": "coordination/results/PC1X-008",
-      "status": "submitted",
+      "status": "accepted",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-20T21:17:31Z",
       "submitted_at_utc": "2026-11-20T21:19:26Z",
       "result_commit": "263d2d0",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T21:19:26Z"
+      "updated_at_utc": "2026-11-20T21:19:26Z",
+      "review_file": "coordination/reviews/PC1X-008.md",
+      "review_scope": "Accepted metadata-only original-backup read audit; 224 raw projections reported, shared decoder limits independence; OS1.01 external evidence, no hardware or write proof",
+      "completed_at_utc": "2026-11-20T21:42:52Z"
     },
     {
       "id": "PC1X-009",
