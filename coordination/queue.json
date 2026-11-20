@@ -613,18 +613,18 @@
       "id": "PC1X-034",
       "title": "Esperimenti A/B offline PC2 Manager su keymap/DSP/inviluppi/LFO e modulazione",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-033"
       ],
       "task_file": "coordination/tasks/PC1X-034-pc2-timbre-experiments.md",
       "result_dir": "coordination/results/PC1X-034",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-20T21:05:57Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T19:35:00Z"
+      "updated_at_utc": "2026-11-20T21:05:57Z"
     },
     {
       "id": "PC1X-035",
