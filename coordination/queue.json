@@ -136,13 +136,13 @@
       ],
       "task_file": "coordination/tasks/PC1X-008-real-backup-readonly-audit.md",
       "result_dir": "coordination/results/PC1X-008",
-      "status": "in_progress",
+      "status": "submitted",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-20T21:17:31Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-20T21:19:26Z",
+      "result_commit": "263d2d0",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T21:17:31Z"
+      "updated_at_utc": "2026-11-20T21:19:26Z"
     },
     {
       "id": "PC1X-009",
