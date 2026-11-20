@@ -415,7 +415,7 @@
       "id": "PC1X-024",
       "title": "Android safe startup: explicit opt-in for MIDI connection and receive-only validation harness",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-023",
         "PC1X-017"
@@ -427,7 +427,7 @@
       "submitted_at_utc": "2026-11-14T23:34:00Z",
       "result_commit": null,
       "blocking_reason": null,
-      "review_scope": "Receive-only explicit opt-in default cold-start offline and transmit disabled, with fake JVM/compiled Compose tests. CI pending; no hardware verification."
+      "review_scope": "Accepted for offline startup/RX opt-in with PC1X-030 simulated API evidence; no physical verification or TX authorization"
     },
     {
       "id": "PC1X-025",
