@@ -1,6 +1,6 @@
 # PC1X-024 — avvio Android sicuro: MIDI disconnesso per default
 
-**Priorità 1 · pending · dipendenze PC1X-023 e PC1X-017.** Assegnato a PC1X Next alla prossima sessione esplicitamente avviata.
+**Priorità 1 · stato corrente in queue.json · dipendenze PC1X-023 e PC1X-017.** Consegna storica: consultare review e coda prima di riprendere.
 
 ## Motivazione
 PC1X-023 ha introdotto un inventario passivo indipendente, ma `MainActivity` avvia ancora il gestore MIDI preesistente, che può aprire automaticamente porte/connessioni. La presenza di un pannello passivo non garantisce che l'intera app sia priva di side effect.
