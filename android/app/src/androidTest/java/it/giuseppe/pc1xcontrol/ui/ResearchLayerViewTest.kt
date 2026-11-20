@@ -21,6 +21,15 @@ import java.io.File
 class ResearchLayerViewTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test fun singleLayerShowsRawCandidateWithoutOtherLayers() {
+        val body = ByteArray(522); body[290 + 183] = 2
+        val decoded = ResearchProgramCodec.body(body).copy(name = "Synthetic")
+        compose.setContent { MaterialTheme { ResearchLayerView(decoded) } }
+        compose.onNodeWithText("LAYER 1", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("DSP1  473 / +183   02", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("L2", substring = true).assertDoesNotExist()
+    }
+
     @Test fun layerSelectionAndRawEvidenceAreVisible() {
         val body = ByteArray(1218)
         for (i in 0..3) {

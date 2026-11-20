@@ -30,4 +30,11 @@ class ParameterCatalogPanelTabletTest {
         compose.onNodeWithText("Clear").performScrollTo().performClick()
         compose.onNodeWithText("NOT APPLICABLE", substring = true).assertDoesNotExist()
     }
+    @Test fun emptySearchAndLongDocumentationRemainReachable() {
+        compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
+        compose.onNodeWithText("Search ID, name or category").performScrollTo().performTextInput("no-such-pc1x-candidate")
+        compose.onNodeWithText("0 fields · page 1/1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("DOCUMENTED CONTROLS", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("No fallback to User or other banks", substring = true).performScrollTo().assertIsDisplayed()
+    }
 }
