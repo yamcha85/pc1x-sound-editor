@@ -12,6 +12,9 @@ import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramCodec
+import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramImport
+import androidx.compose.material3.Text
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,6 +23,28 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class ResearchLayerViewTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun syntheticFrameFlowsThroughImporterCodecStateAndUi() {
+        val body = ByteArray(522); body[290 + 183] = 2
+        val packed = mutableListOf<Byte>(); var accumulator = 0; var bits = 0
+        for (b in body) {
+            accumulator = (accumulator shl 8) or (b.toInt() and 255); bits += 8
+            while (bits >= 7) { bits -= 7; packed.add(((accumulator shr bits) and 127).toByte()); accumulator = accumulator and ((1 shl bits) - 1) }
+        }
+        if (bits > 0) packed.add(((accumulator shl (7 - bits)) and 127).toByte())
+        val prefix = byteArrayOf(0xf0.toByte(), 7, 0, 0x78, 9, 1, 10, 1, 2, 0, 4, 10, 0) + "Synthetic".toByteArray() + byteArrayOf(0, 1)
+        val checksum = (packed.sumOf { it.toInt() and 255 } and 127).toByte()
+        val input = prefix + packed.toByteArray() + byteArrayOf(checksum, 0xf7.toByte())
+        val state = ResearchProgramImport.parse(input)
+        assertTrue(state is ResearchProgramImport.Result.Success)
+        compose.setContent { MaterialTheme { when (state) {
+            is ResearchProgramImport.Result.Success -> ResearchLayerView(state.program)
+            is ResearchProgramImport.Result.Error -> Text(state.message)
+        } } }
+        compose.onNodeWithText("DSP1  473 / +183   02", substring = true).assertIsDisplayed()
+        val corrupt = input.copyOf(); corrupt[corrupt.lastIndex - 1] = (checksum.toInt() xor 1).toByte()
+        assertTrue(ResearchProgramImport.parse(corrupt) is ResearchProgramImport.Result.Error)
+    }
 
     @Test fun singleLayerShowsRawCandidateWithoutOtherLayers() {
         val body = ByteArray(522); body[290 + 183] = 2
