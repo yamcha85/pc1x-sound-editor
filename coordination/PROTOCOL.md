@@ -1,8 +1,8 @@
 # Protocollo di collaborazione PC1X via GitHub — v2.0
 
-## Addendum v2 — missione sonora e code esclusive
+## Missione V3 e code esclusive
 
-La fonte di successo è [docs/SOUND-DESIGN-MISSION.md](../docs/SOUND-DESIGN-MISSION.md), valida per **ogni** timbro/artista/brano, non un artista prestabilito. Le [regole vincolanti](DUAL-QUEUE-RULES.md) dividono la precedente coda unica: `coordination/queue.json` è SOLO l'esecuzione PC1X Next/Codex; `coordination/coordinator-queue.json` è SOLO l'esecuzione del coordinatore ChatGPT. Il protocollo storico sotto rimane applicabile alla coda Codex, non conferisce all'altro agente accesso operativo alla coda C-PC1X. Chi ha un task `in_progress` non deve perderlo.
+La fonte di successo è [docs/SOUND-DESIGN-MISSION.md](../docs/SOUND-DESIGN-MISSION.md), editor parametrico Android indipendente dall'AI; la scelta artistica è esterna. Le [regole vincolanti](DUAL-QUEUE-RULES.md) dividono la precedente coda unica: `coordination/queue.json` è SOLO l'esecuzione PC1X Next/Codex; `coordination/coordinator-queue.json` è SOLO l'esecuzione del coordinatore ChatGPT. Il protocollo storico sotto rimane applicabile alla coda Codex, non conferisce all'altro agente accesso operativo alla coda C-PC1X. Chi ha un task `in_progress` non deve perderlo.
 
 ## Perché
 
@@ -42,7 +42,7 @@ Il repository può cambiare mentre l'esecutore lavora. Fare **un commit per task
 - Confronti PC2: file originale e file variante devono avere lo stesso formato normalizzato; hash SHA-256 del file intero, numero totale di byte, screenshot salvato e riaperto, differenze byte per byte e rollback. Non chiamare "verificato indipendentemente" un diff copiato da un altro report.
 - Nessun esperimento invasivo su hardware. I test editor non provano compatibilità su PC1X, né algoritmi del motore reale. No patch su byte sconosciuti e nessuna alterazione del firmware.
 - Niente token GitHub, password, dati personali, dump Sound ROM, firmware proprietario, `.syx`, archivi `.zip` o altri contenuti non autorizzati nei commit. Rispettare `.gitignore`; se lo stato non permette il caricamento di un originale, indicarlo chiaramente nel manifest.
-- Gli **artefatti grezzi** che non possono stare nel Git possono essere depositati **solo se l'utente ne possiede il diritto, il repository resta privato e il software dell'agente lo permette** come asset di una **bozza di release privata** GitHub, senza renderla pubblica. Registrare URL, hash e scadenza/visibilità. Se non è possibile o autorizzato, lasciare `storage: local_only` e riportare che la verifica indipendente resta impossibile; mai forzare la pubblicazione.
+- Gli artefatti proprietari, dump, ROM, firmware, SysEx e audio non devono essere caricati su GitHub, neppure come asset di release privata. Registrare `storage: local_only`, hash e limiti della verifica.
 - Le immagini/screenshot ammissibili e non sensibili possono essere versionati nella cartella di risultato. Evitare materiali non necessari.
 - I dati binari dei Program PC1X con copyright non si condividono per aggirare limitazioni o licenze. I manifest dovrebbero essere sufficienti per passaggi intermedi.
 
@@ -57,6 +57,6 @@ Il repository può cambiare mentre l'esecutore lavora. Fare **un commit per task
 
 **PC1X Next, su «lavora»:** consulta `AGENTS.md` e `coordination/queue.json`, esegue e carica i risultati. Non deve attendere che l'utente copi file in chat.
 
-**Coordinatore, su «controlla PC1X su GitHub»:** legge `queue.json`, report e diff del commit/PR, esegue le verifiche disponibili, accetta/contesta via review e aggiunge task. Il coordinatore non effettua automaticamente polling in background.
+**Coordinatore, su «controlla PC1X su GitHub»:** legge `queue.json`, report e diff del commit/PR, esegue le verifiche disponibili, accetta/contesta via review e aggiunge task. Il coordinatore opera nelle sessioni attive o nelle esecuzioni pianificate esplicitamente dall'utente.
 
 Il primo accesso al repository privato può richiedere all'utente di autorizzare GitHub all'altro agente; una volta connesso, gli stessi comandi valgono per ogni nuova sessione.
