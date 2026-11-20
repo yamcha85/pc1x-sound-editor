@@ -1,5 +1,7 @@
 # PC1X Next
 
+**Missione corrente:** [editor parametrico completo V3](../docs/SOUND-DESIGN-MISSION.md). Le precedenti funzioni performance sono contesto storico, non priorità di sviluppo.
+
 Questa cartella è la sorgente Android canonica dell'app PC1X Next, package `it.giuseppe.pc1xcontrol`, che l'utente ha sul tablet. I dump e le fixture SysEx reali non sono inclusi nel repository. I test che richiedono tali fixture vengono dichiarati **saltati** quando i file non sono disponibili; i test con dati sintetici continuano a essere eseguiti. Per ripetere i test sulle proprie catture autorizzate, inserirle solo in locale sotto `app/src/test/resources/pc1x-fixtures/`, mantenendole escluse da Git. Le osservazioni sull'hardware nei documenti sono storiche, non attestano la versione attualmente installata.
 
 **PC1X Next** è un'app Android nativa che trasforma un tablet in una superficie touch moderna per
@@ -17,7 +19,9 @@ tablet, un trasporto USB Host compatibile. L'obiettivo è una control surface is
 lavorare delle workstation moderne, in particolare Korg Kronos 3, senza attribuire alla PC1X
 funzioni o protocolli che non possiede.
 
-## Stato attuale
+## Funzionalità storiche (non attestano il comportamento della build corrente)
+
+Le capacità TX, autoconnection, preset e performance elencate qui descrivono versioni precedenti o componenti conservati nel sorgente. La sessione attuale deve restare offline/receive-only secondo PC1X-024; nessuna prova hardware nuova è autorizzata.
 
 - collegamento MIDI bidirezionale PC1X/tablet verificato sull'hardware reale;
 - rilevamento automatico, connessione, scollegamento e riconnessione dell'interfaccia;
@@ -73,7 +77,7 @@ APK prodotto:
 app\build\outputs\apk\debug\app-debug.apk
 ```
 
-Installazione e avvio via Wi-Fi, sostituendo l'endpoint con quello mostrato dal tablet:
+Installazione e avvio via Wi-Fi, solo con consenso specifico e verifica di compatibilità firma/dispositivo, sostituendo l'endpoint con quello mostrato dal tablet:
 
 ```powershell
 adb connect TABLET_IP:DEBUG_PORT
@@ -98,7 +102,7 @@ può cambiare dopo un riavvio. Consultare la guida di sviluppo per pairing e ris
 3. Non viene inventato alcun protocollo SysEx Kurzweil.
 4. I preset di My Library sono configurazioni temporanee lato app: non sovrascrivono la memoria
    interna della tastiera.
-5. Ogni nuova funzione viene provata prima sulla catena reale PC1X ⇄ USB-MIDI ⇄ Android.
+5. Ogni nuova funzione viene verificata offline/CI; prove sulla catena reale soltanto con autorizzazione specifica.
 6. Ogni nuova funzione aggiorna `docs/FEATURES.md`, manuale, limiti e test applicabili.
 
 ## Identità applicazione
