@@ -373,6 +373,18 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-027",
       "evidence": "12 synthetic JS assertions; no Android/hardware; allowlist unchanged",
       "result_commit": "a5e780de28acb9933c39f6722d64b6e70a0e4e65"
+    },
+    {
+      "id": "C-PC1X-028",
+      "title": "Distinguere valore raw zero, assente e non compatibile",
+      "priority": 1,
+      "status": "in_progress",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-027"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-028-readonly-raw-display.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-028"
     }
   ]
 }
