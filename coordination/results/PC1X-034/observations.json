@@ -1,0 +1,67 @@
+{
+  "context": "EDITOR_PC2 only; PC2 Manager 1.1; Solar Lead, algorithm 1, layer 1, Single Layer Edit, Natural ON, DSP1 2POLE LOWPASS",
+  "baseline_sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+  "container_bytes": 82752,
+  "pc2_solar_body_container_offset": 50374,
+  "pc2_layer_body_offset": 194,
+  "pc1x_layer_candidate_body_offset": 290,
+  "samples": [
+    {
+      "control": "Output Gain",
+      "before": "12 dB",
+      "after": "18 dB",
+      "file_offset": 50796,
+      "pc2_body_offset": 422,
+      "layer_relative": 228,
+      "pc1x_candidate_layer1_offset": 518,
+      "hex_before": "03",
+      "hex_after": "02",
+      "sha256": "78e32be2b0af1c12c37b25eac0ff8a90d1d1613199369baf90c866c0ab70ebaa",
+      "reopened_value": "18 dB",
+      "rollback_sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
+    },
+    {
+      "control": "Output Mode",
+      "before": "Revrs",
+      "after": "Fixed",
+      "file_offset": 50797,
+      "pc2_body_offset": 423,
+      "layer_relative": 229,
+      "pc1x_candidate_layer1_offset": 519,
+      "hex_before": "CF",
+      "hex_after": "C3",
+      "sha256": "e3f5f5467879b6e9f4327cc09107358eacea849cf0f2d9b0901961165a3cd9d6",
+      "reopened_value": "Fixed",
+      "rollback_sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
+    },
+    {
+      "control": "Playb Mode",
+      "before": "Normal",
+      "after": "Reverse",
+      "file_offset": 50747,
+      "pc2_body_offset": 373,
+      "layer_relative": 179,
+      "pc1x_candidate_layer1_offset": 469,
+      "hex_before": "00",
+      "hex_after": "02",
+      "sha256": "a8075070e17b4e89d9fde4238c37de42598d7949f0e303511307295fe5b2dd95",
+      "reopened_value": "Reverse",
+      "rollback_sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
+    },
+    {
+      "control": "Output Pan",
+      "before": "L *",
+      "after": "* R",
+      "file_offset": 50797,
+      "pc2_body_offset": 423,
+      "layer_relative": 229,
+      "pc1x_candidate_layer1_offset": 519,
+      "hex_before": "CF",
+      "hex_after": "DF",
+      "sha256": "e5e6692683e2fd46f8aef60dbb61ee070539be119c350ff0147d20601c924a01",
+      "reopened_value": "L *",
+      "rollback_sha256": null
+    }
+  ],
+  "note": "Each variant differs from baseline in exactly the one listed container byte. Pan raw persistence with UI disagreement; no rollback claim. No general range, encoding, or PC1X compatibility established."
+}
