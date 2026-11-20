@@ -26,6 +26,11 @@ Il motore che genera il suono resta **quello della PC1X**, non un synthesizer so
 
 Tutto ciò che non serve direttamente alla scoperta, ispezione, modifica, validazione o trasferimento sicuro dei parametri sonori è secondario. Split/layer di performance gestiti via routing MIDI Android, arpeggiatore, loop/sequencer, demo, preset performance e ottimizzazione della loro latenza non devono sottrarre risorse all'editor. Conservare il codice esistente senza svilupparlo ulteriormente in questa fase; non confondere i layer interni del Program con le zone performance dell'app. Le Setup native e i controller restano pertinenti solo nella misura in cui servono alla configurazione sonora. Trasporto e sicurezza necessari all'editor restano prioritari secondo le dipendenze della missione. Nessuna prova hardware senza consenso specifico.
 
+
+## Continuità di utilizzo Android
+
+Requisito del proprietario: mantenere main utilizzabile su tablet Android in ogni fase, per quanto tecnicamente possibile. Rilasciare incrementi piccoli e coerenti; nuove funzioni incomplete dietro flag disattivati o in sola lettura, senza rompere navigazione, import, dati locali o funzionalità già supportate. Prima di integrare modifiche Android, eseguire build APK, test JVM e regressioni pertinenti; quando disponibile usare CI/emulatore. Se non verificabile, tenere il lavoro su branch/PR e non dichiararlo pronto. Conservare un APK/commit stabile identificabile e compatibilità di aggiornamento; nessuna installazione o prova hardware senza consenso specifico. La continuità non autorizza TX o editing non verificati né rende prioritarie le funzioni performance. Non dichiarare verificato su tablet ciò che è stato provato solo in CI.
+
 ## Definition of Done per il prodotto
 
 - L'utente può **vedere, cercare e navigare ogni parametro identificato**, suddiviso per Program/layer/algoritmo e con stato di accessibilità.
