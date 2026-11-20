@@ -1,19 +1,35 @@
 {
-  "task": "PC1X-008",
+  "task_id": "PC1X-008",
   "artifacts": [
     {
-      "path": "tests/test_pc1x_viewer.py",
-      "sha256": "e73a9b434d2d553f20c274572133a457354dd31c884bc9c0d75878b290d6af06",
-      "size_bytes": 5571,
+      "path": "coordination/results/PC1X-008/REPORT.md",
+      "sha256": "0e929a870a01ff672c67c695de87a54fbfaa81d23fa119467409fc1e1bd7b723",
+      "size": 1588,
       "storage": "git"
     },
     {
-      "path": "coordination/results/PC1X-008/REPORT.md",
-      "sha256": "41eb9b50e9d6e6593ecfb1e0055dc8e1528bc1e1707ed2f05eab3fc4fc8f1ce6",
-      "size_bytes": 897,
+      "path": "coordination/results/PC1X-008/audit-metadata.json",
+      "sha256": "d772def795e86d92267a4c8f14017072a9656812c86d717e0da304a374a87d43",
+      "size": 609,
       "storage": "git"
+    },
+    {
+      "path": "tools/audit_pc1x_backup_metadata.py",
+      "sha256": "5b167ff22dca45d1869b4a73659633d91da417ae759c3ad2059ae8b6252a7a23",
+      "size": 2708,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc1x_backup_metadata.py",
+      "sha256": "2475a20afae158f68af349b284646a45cb2f7b3834cd3458d96352e089b7078f",
+      "size": 1121,
+      "storage": "git"
+    },
+    {
+      "name": "authorized original backup",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "size": 1419,
+      "storage": "local_only"
     }
-  ],
-  "original_backup": "not identified",
-  "real_backup_audit": "not performed"
+  ]
 }

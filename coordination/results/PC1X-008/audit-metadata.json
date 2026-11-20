@@ -1,0 +1,19 @@
+{
+  "sha256_before": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+  "sha256_after": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+  "frame_bytes": 1419,
+  "decoded_body_bytes": 1218,
+  "candidate_layers": 4,
+  "program_name_present": true,
+  "viewer_checksum_passed": true,
+  "legacy_checksum_passed": true,
+  "legacy_layer_count": 4,
+  "candidate_rows_compared_per_layer": [
+    56,
+    56,
+    56,
+    56
+  ],
+  "raw_row_mismatches": 0,
+  "caveat": "Viewer and legacy tools share the low-level decoder; not an independent decoder. OS not determined by bytes."
+}
