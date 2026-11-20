@@ -1,0 +1,17 @@
+{
+  "task_id": "C-PC1X-029",
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "storage": "git"
+    },
+    {
+      "path": "reference.js",
+      "storage": "git"
+    }
+  ],
+  "assertions": 16,
+  "android_tested": false,
+  "hardware_tested": false,
+  "allowlist": 0
+}
