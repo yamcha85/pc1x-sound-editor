@@ -1,0 +1,7 @@
+# PC1X-038 — work in progress, not a completed delivery
+
+Review branch `codex/pc1x-038-external-patch` depends on unmerged branches PC1X-036 and PC1X-037. It implements local JSON open/paste, bounded preview, cancellation/clear, and copy/save of read-only registry metadata, without raw Program data or network. Proposals remain non-applicable; the catalog supplies known IDs and no JSON may grant access. Candidate values, range, source identity and OS remain unverified.
+
+Validation: Android `testDebugUnitTest assembleDebug` PASS, with JVM tests for invalid/oversized/deep inputs, unknown IDs, duplicate rows, invalid layer/type/source and attempted extra capabilities. No emulator/tablet was available: SAF interaction, cancellation, layout and navigation not tested. No hardware, firmware, MIDI, or actual Program snapshot used.
+
+**Remaining before submission:** complete Android conformance against coordinator C-PC1X-008 including strict schema/duplicate-key/trailing-input handling and its shared test vectors; implement and test locally verified snapshot identity/hash and value-conflict comparison without disclosing raw data; verify file picker flows on emulator and review the UX on tablet. Export presently contains registry metadata only, not a source Program snapshot. Current validator is conservative preview, not a claim of equivalent reference validation. Task remains in_progress.

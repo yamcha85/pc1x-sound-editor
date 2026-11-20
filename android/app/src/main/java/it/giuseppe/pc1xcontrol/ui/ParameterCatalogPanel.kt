@@ -21,8 +21,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.ParameterCatalog
+import it.giuseppe.pc1xcontrol.pc1x.ExternalPatchPreview
 
 @Composable
 internal fun ParameterCatalogPanel() {
@@ -50,6 +55,7 @@ internal fun ParameterCatalogPanel() {
     val detail = catalog.candidates.firstOrNull { it.id == selected }
     Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("PROGRAM / LAYER / PARAMETERS", style = MaterialTheme.typography.titleLarge)
+        ExternalPatchPanel(catalog)
         Text("Program: not imported · raw values UNKNOWN. All ${catalog.candidates.size} candidate fields are read-only; 0 editable.")
         Text("PC2 observations are research evidence, not verified PC1X sound behavior. OS 1.01 alignment is candidate; OS 2.02 UNKNOWN.")
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -115,6 +121,69 @@ internal fun ParameterCatalogPanel() {
                     Text("${control.label} · ${control.id}")
                 }
                 if (selectedDoc == control.id) Text(control.detail)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExternalPatchPanel(catalog: ParameterCatalog) {
+    var open by remember { mutableStateOf(false) }
+    var proposal by remember { mutableStateOf("") }
+    var result by remember { mutableStateOf<ExternalPatchPreview.Report?>(null) }
+    val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
+    var fileStatus by remember { mutableStateOf("") }
+    val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            val imported = runCatching {
+                context.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { reader ->
+                    val text = StringBuilder(); val buffer = CharArray(1024)
+                    while (true) {
+                        val count = reader.read(buffer); if (count < 0) break
+                        require(text.length + count <= 65536) { "File too large" }
+                        text.append(buffer, 0, count)
+                    }
+                    text.toString()
+                } ?: error("File unavailable")
+            }
+            imported.onSuccess { proposal = it; result = null; fileStatus = "File loaded locally" }
+                .onFailure { fileStatus = "Unable to load file or file too large" }
+        }
+    }
+    val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        if (uri != null) {
+            fileStatus = runCatching {
+                context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use {
+                    it.write(ExternalPatchPreview.registryText(catalog))
+                } ?: error("File unavailable")
+                "Registry metadata saved locally"
+            }.getOrElse { "Unable to save registry metadata" }
+        }
+    }
+    OutlinedButton(onClick = { open = !open }) { Text(if (open) "Close external proposal" else "External JSON proposal") }
+    if (open) {
+        Text("Offline preview only. No source Program imported; changes cannot be applied. Share only if you choose.")
+        OutlinedButton(onClick = { clipboard.setText(AnnotatedString(ExternalPatchPreview.registryText(catalog))) }) {
+            Text("Copy read-only registry metadata")
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { openFile.launch(arrayOf("application/json", "text/plain")) }) { Text("Open JSON") }
+            OutlinedButton(onClick = { saveFile.launch("pc1x-registry.json") }) { Text("Save registry") }
+        }
+        if (fileStatus.isNotEmpty()) Text(fileStatus)
+        OutlinedTextField(value = proposal, onValueChange = { if (it.length <= 65536) { proposal = it; result = null } },
+            label = { Text("Paste proposal JSON") }, modifier = Modifier.fillMaxWidth(), maxLines = 6)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { result = ExternalPatchPreview.inspect(proposal, catalog) }) { Text("Preview") }
+            OutlinedButton(onClick = { proposal = ""; result = null }) { Text("Clear") }
+        }
+        result?.let { report ->
+            Text("NOT APPLICABLE · no changes sent or staged", color = MaterialTheme.colorScheme.error)
+            report.findings.forEach { Text(it) }
+            report.changes.forEach { change ->
+                Text("${change.id} · layer index ${change.layer} · expected ${change.expected} → proposed ${change.proposed}")
+                Text(change.findings.joinToString(" · "))
             }
         }
     }
