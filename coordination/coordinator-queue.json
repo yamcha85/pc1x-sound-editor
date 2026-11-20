@@ -378,13 +378,15 @@
       "id": "C-PC1X-028",
       "title": "Distinguere valore raw zero, assente e non compatibile",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "depends_on": [
         "C-PC1X-027"
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-028-readonly-raw-display.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-028"
+      "result_dir": "coordination/coordinator-results/C-PC1X-028",
+      "evidence": "10 synthetic JS cases passed; no Android/hardware",
+      "result_commit": "b5e7763de5807a6d5c84628f8f2cb8b1dd99300e"
     }
   ]
 }
