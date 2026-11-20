@@ -641,7 +641,7 @@
       "id": "PC1X-036",
       "title": "UI Android parametrica Program/Layer: catalogare e ispezionare tutti i 56 campi candidati",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-022",
         "PC1X-033"
@@ -649,7 +649,7 @@
       "task_file": "coordination/tasks/PC1X-036-parameter-registry-ui.md",
       "result_dir": "coordination/results/PC1X-036",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-20T19:30:09Z",
       "submitted_at_utc": null,
       "result_commit": null,
       "blocking_reason": null
