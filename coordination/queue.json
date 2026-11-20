@@ -665,7 +665,7 @@
       "id": "PC1X-037",
       "title": "Editor typed offline fail-closed: staged param edits, diff, undo/redo e capability",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-036",
         "PC1X-025",
@@ -675,10 +675,11 @@
       "result_dir": "coordination/results/PC1X-037",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-20T19:42:13Z",
-      "submitted_at_utc": null,
-      "result_commit": null,
+      "submitted_at_utc": "2026-11-20T19:45:14Z",
+      "result_commit": "3949422",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T19:42:13Z"
+      "updated_at_utc": "2026-11-20T19:45:14Z",
+      "result_branch": "codex/pc1x-037-typed-editor"
     },
     {
       "id": "PC1X-038",
