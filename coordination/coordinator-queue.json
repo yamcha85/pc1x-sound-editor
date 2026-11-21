@@ -497,6 +497,23 @@
       "completed_at_utc": "2026-11-21T02:42:04Z",
       "updated_at_utc": "2026-11-21T02:42:04Z",
       "evidence": "GitHub branch reports/manifests reviewed; no local Gradle/CI rerun, Android device or hardware tests; submissions remain pending review"
+    },
+    {
+      "id": "C-PC1X-036",
+      "title": "Audit indipendente isolamento editor typed sintetico PC1X-037",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-035"
+      ],
+      "task_file": "coordination/reviews/PC1X-037.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-036",
+      "created_at_utc": "2026-11-21T04:34:52Z",
+      "claimed_at_utc": "2026-11-21T04:34:52Z",
+      "updated_at_utc": "2026-11-21T04:34:52Z",
+      "completed_at_utc": "2026-11-21T04:34:52Z",
+      "evidence": "Source inspection and GitHub branch compare; 3 ahead / 44 behind main, no Gradle or device execution, 0/56 writable"
     }
   ]
 }
