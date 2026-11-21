@@ -1,0 +1,3 @@
+# C-PC1X-050 — test eseguibili del contratto semantico (P0)
+
+Eseguire localmente e riportare risultati riproducibili di `python -m unittest discover -s tests -p 'test_pc1x_semantic*.py' -v` e `python -m tools.validate_pc1x_semantic_document schemas/examples/pc1x-semantic-contract-v1-synthetic.json` con dipendenza `jsonschema` disponibile. Verificare schema, CLI, invarianti, fixture negative, codici di uscita e messaggi. Correggere errori reali senza indebolire fail-closed; aggiungere manifest e report con comandi, ambiente, pass/fail. Non modificare Android o test Codex PC1X-041. Nessuna autorizzazione alla scrittura.
