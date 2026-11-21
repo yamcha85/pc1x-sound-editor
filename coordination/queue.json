@@ -835,6 +835,22 @@
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-045",
+      "title": "Pubblicare APK Android installabile per prova offline su tablet",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [],
+      "task_file": "coordination/tasks/PC1X-045-android-apk-distribution.md",
+      "result_dir": "coordination/results/PC1X-045",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T17:32:00Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T17:32:00Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
