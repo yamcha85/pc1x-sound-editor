@@ -226,8 +226,63 @@
       "midi_or_sysex_sent": false
     },
     "latest_github_actions": {
-      "state": "to be checked after push",
-      "previous_block": "Billing/spending-limit annotations blocked all checks before steps on earlier PR commits"
+      "head": "22b60418f2c807758130037700f01365cc1f06ba",
+      "total": 7,
+      "conclusion": "7 failure before workflow steps; no source test was executed remotely",
+      "all_jobs_steps_empty": true,
+      "annotations_per_job": 1,
+      "job_logs": "not available through GitHub API (404)",
+      "runs": [
+        {
+          "name": "validate",
+          "run_id": 44926054365,
+          "job_id": 136912270793,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "unittest",
+          "run_id": 44926054382,
+          "job_id": 136912270744,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "build",
+          "run_id": 44926054331,
+          "job_id": 136912270637,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "validate-queue",
+          "run_id": 44926054338,
+          "job_id": 136912270584,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "tablet-offline-ux",
+          "run_id": 44926054286,
+          "job_id": 136912270432,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "emulator-fake-lifecycle",
+          "run_id": 44926054292,
+          "job_id": 136912270387,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "external-patch-conformance",
+          "run_id": 44926054302,
+          "job_id": 136912270297,
+          "conclusion": "failure",
+          "steps": 0
+        }
+      ]
     },
     "full_python_after_main_merge": {
       "run": 295,
@@ -255,8 +310,8 @@
     {
       "path": "coordination/results/PC1X-041/REPORT.md",
       "storage": "git",
-      "size_bytes": 16074,
-      "sha256": "7b6408c247a12e0188d96b5be5295f4bfd5e1a2e70d15a3be66ccd8698faa57c"
+      "size_bytes": 16594,
+      "sha256": "f3f458238d67a9244beaf73cbf93ff76be538527389c00520629899fb932f087"
     },
     {
       "path": "android/app/build/outputs/apk/debug/app-debug.apk",
@@ -375,7 +430,9 @@
     "merge_conflicts": [
       "coordination/queue.json; resolved keeping latest main version"
     ],
-    "github_mergeability": "query after push; do not merge PR"
+    "github_mergeability": "mergeable=true after push; PR remains draft and unmerged",
+    "github_pr_head_checked": "22b60418f2c807758130037700f01365cc1f06ba",
+    "github_pr_base_checked": "a9648cda227c80bfd4c22a1de8af5000c9e41773"
   },
   "latest_reexecution": {
     "date_utc": "2026-11-21",
@@ -428,6 +485,15 @@
       "file_picker_roundtrip": "pass; same exported metadata file reopened; temporary download deleted after validation",
       "visible_midi_status": "OFFLINE / No MIDI interface during UI review"
     },
-    "github_pr_state_after_push": "pending query"
+    "github_pr_state_after_push": {
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "head": "22b60418f2c807758130037700f01365cc1f06ba",
+      "base": "a9648cda227c80bfd4c22a1de8af5000c9e41773",
+      "merged": false,
+      "workflow_check_runs": 7,
+      "workflow_checks_executed_steps": 0
+    }
   }
 }

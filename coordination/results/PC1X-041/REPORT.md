@@ -142,4 +142,8 @@ In questa esecuzione non ho aperto sessioni MIDI, inviato messaggi MIDI/SysEx, m
 
 ### Stato consegna
 
-La PR #1 resta draft e senza merge, come richiesto dal protocollo. Il branch PR è stato aggiornato con il merge ordinario di `main`, le correzioni ai test e questo report. PC1X-041 passa a `submitted` per la review del coordinatore; non dichiaro `accepted`. Il report e il manifest registrano il commit sorgente verificato, gli hash e l'esito effettivo della PR dopo il push.
+La PR #1 resta draft e senza merge, come richiesto dal protocollo. Dopo il push del branch, GitHub la riporta `open`, `draft=true`, `mergeable=true`; base `main` `a9648cda227c80bfd4c22a1de8af5000c9e41773` e head `22b60418f2c807758130037700f01365cc1f06ba` al momento del controllo.
+
+GitHub Actions ha creato tutti e sette i check sul head `22b6041`, ma li ha conclusi `failure` prima di eseguire step: per ciascun job l'API restituisce `steps=[]`, un'annotazione e log non disponibili (404). Quindi non è un risultato di test rosso sul codice. Le verifiche locali complete e la strumentazione sul tablet sono verdi; il limite della CI remota resta esplicito per la review.
+
+Il branch PR è stato aggiornato con il merge ordinario di `main`, le correzioni ai test e le evidenze. PC1X-041 passa a `submitted` per la review del coordinatore; non dichiaro `accepted` e non ho effettuato il merge.
