@@ -769,6 +769,21 @@
       "claimed_at_utc": null,
       "updated_at_utc": "2026-11-21T15:06:46.437Z",
       "completed_at_utc": null
+    },
+    {
+      "id": "C-PC1X-052",
+      "title": "Specificare preset originale e gate delle due prove PC1X",
+      "priority": 0,
+      "status": "done",
+      "depends_on": [],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-052-two-trial-readiness.md",
+      "result_dir": "docs/sound-design",
+      "owner": "ChatGPT coordinator",
+      "created_at_utc": "2026-11-21T15:25:37.505Z",
+      "claimed_at_utc": "2026-11-21T15:25:37.505Z",
+      "updated_at_utc": "2026-11-21T15:25:37.505Z",
+      "completed_at_utc": "2026-11-21T15:25:37.505Z",
+      "blocking_reason": null
     }
   ]
 }
