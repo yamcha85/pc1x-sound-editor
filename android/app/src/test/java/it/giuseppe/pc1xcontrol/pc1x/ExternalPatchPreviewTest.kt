@@ -21,7 +21,7 @@ class ExternalPatchPreviewTest {
         val result = ExternalPatchPreview.inspect(sample, catalog)
         assertFalse(result.canApply)
         assertTrue(result.findings.any { it.contains("cannot be verified locally") })
-        assertTrue(result.findings.any { it.contains("UNKNOWN") || it.contains("unknown") })
+        assertTrue(result.changes.single().findings.any { it.contains("UNKNOWN") })
         assertTrue(result.changes.single().findings.any { it.contains("not authorized") })
 
         val unsupportedSchema = sample.replace("\"schema_version\": \"0.1\"", "\"schema_version\": \"99.0\"")

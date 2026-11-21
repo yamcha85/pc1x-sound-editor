@@ -9,10 +9,12 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,13 +49,17 @@ class ParameterCatalogPanelTabletTest {
             .performScrollTo()
             .performClick()
         compose.onNodeWithText("Editing unavailable:", substring = true).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Layer 2").performScrollTo().performClick()
+        compose.onNodeWithTag("catalog-layer-2").performScrollTo().performClick()
+        compose.onAllNodesWithText("keymap_id_candidate", substring = true).get(1).performScrollTo().performClick()
         compose.onNodeWithText("684, 685", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test fun evidenceOsAndAccessFiltersKeepEveryFieldReadOnly() {
         compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
         compose.onNodeWithText("PROGRAM IDENTITY UNKNOWN", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("OS: All", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("PC1X OS 2.02 untested", substring = false).performClick()
+        compose.onNodeWithText("56 fields · page 1/10", substring = false).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Evidence: All", substring = true).performScrollTo().performClick()
         compose.onNodeWithText("PC2 editor", substring = false).performClick()
         compose.onNodeWithText("Evidence tags describe source material", substring = true).performScrollTo().assertIsDisplayed()
@@ -63,5 +69,17 @@ class ParameterCatalogPanelTabletTest {
         compose.onNodeWithText("Access: writable", substring = true).performScrollTo().performClick()
         compose.onNodeWithText("Read-only only", substring = false).performClick()
         compose.onNodeWithText("56 fields · page 1/10", substring = false).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun syntheticExternalJsonShowsBlockedPreview() {
+        val proposal = InstrumentationRegistry.getInstrumentation().context.assets
+            .open("external-patch-synthetic.json").bufferedReader().use { it.readText() }
+        compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
+        compose.onNodeWithText("External JSON proposal").performClick()
+        compose.onNodeWithText("Paste proposal JSON").performScrollTo().performTextInput(proposal)
+        compose.onNodeWithText("Preview", useUnmergedTree = true).performScrollTo().performClick()
+        compose.onNodeWithText("NOT APPLICABLE", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Current value and range UNKNOWN", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("not authorized", substring = true).performScrollTo().assertIsDisplayed()
     }
 }

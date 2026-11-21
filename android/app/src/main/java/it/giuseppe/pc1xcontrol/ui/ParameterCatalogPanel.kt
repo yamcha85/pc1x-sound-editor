@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
@@ -81,7 +82,7 @@ internal fun ParameterCatalogPanel() {
         Text("PROGRAM IDENTITY UNKNOWN  ›  LAYER $layer  ›  FAMILY $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             (1..4).forEach { n ->
-                androidx.compose.material3.FilterChip(selected = layer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f))
+                androidx.compose.material3.FilterChip(selected = layer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f).testTag("catalog-layer-$n"))
             }
         }
         OutlinedTextField(value = query, onValueChange = { query = it; page = 0; selected = "" },
