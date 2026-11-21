@@ -1,0 +1,587 @@
+{
+  "task_id": "PC1X-041",
+  "date_utc": "2026-11-21",
+  "branch": "codex/pc1x-android-integrated-review",
+  "pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/1",
+  "base_commit_before_task_changes": "8f38e3fba71b5d01de0df9a795a2857203941364",
+  "scope": {
+    "queue_priority_p0_test": "pass",
+    "coordinator_queue_legacy_task_path_test": "pass",
+    "external_patch_json_depth_guard": "pass",
+    "parameter_write_allowlist_verified": "0/56",
+    "can_apply": false,
+    "midi_or_sysex_sent": true,
+    "pc1x_hardware_connected_by_user": true,
+    "midi_session_authorized": true,
+    "midi_outbound_sent": true,
+    "pc1x_communication_verified": false,
+    "pc1x_midi_out_verified_by_audible_note": true,
+    "pc1x_midi_in_verified": false,
+    "sysex_sent": false
+  },
+  "tests": {
+    "targeted_python": {
+      "run": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "full_python": {
+      "run": 289,
+      "passed": 289,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "environment": "Python 3.12.14; isolated PYTHONPATH with jsonschema 4.26.0 and capstone 5.0.9"
+    },
+    "android_catalog_generator_check": "pass on PC1X-041 test commit 7c37ca20479a49f2d77dadca4cac37e9613e4df8",
+    "gradle_tasks": [
+      "testDebugUnitTest",
+      "assembleDebug",
+      "assembleDebugAndroidTest"
+    ],
+    "gradle_jvm": {
+      "run": 117,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 32
+    },
+    "previous_ci": {
+      "head": "ca5890390ce8836d4c419720ad4d0aa99a2031a8",
+      "device": "GitHub Actions Android 11 emulator",
+      "instrumentation_tests": {
+        "run": 11,
+        "failed": 1
+      },
+      "failure": "TabletMainActivityTest.kt:85; OFFLINE status not in viewport after Activity recreation",
+      "evidence_artifact_id": 14707655604
+    },
+    "current_branch_ci": {
+      "head": "bdc842eec9483a3698046532cf67ff7a75b0146e",
+      "result": "pass",
+      "jobs": [
+        "build",
+        "unittest",
+        "validate",
+        "validate-queue",
+        "external-patch-conformance",
+        "tablet-offline-ux",
+        "emulator-fake-lifecycle"
+      ]
+    },
+    "test_changes_after_ci": "Two Compose test robustness fixes are included in ecf65afa72bfb347bbc91e5123910da693a2934c and passed on Lenovo tablet; GitHub Actions did not start jobs for billing/spending-limit failure.",
+    "latest_ci_block": {
+      "head": "ecf65afa72bfb347bbc91e5123910da693a2934c",
+      "result": "blocked_before_steps",
+      "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+      "scope": "All GitHub Actions jobs on this push; no source test failure reported."
+    },
+    "android_ui_fixes": [
+      "Responsive AdvancedHeader: title row plus 3-column tab rows below 900 dp",
+      "After Activity recreation, scroll status into view and assert full tab label visibility"
+    ],
+    "physical_tablet_instrumentation": {
+      "device": "Lenovo TB370FU Android 15",
+      "instrumentation_tests": {
+        "run": 25,
+        "passed": 25,
+        "failed": 0
+      },
+      "result": "pass",
+      "launch_method": "adb shell am instrument",
+      "notes": "First runs exposed and led to fixes for a duplicate Compose text selector and persisted synthetic archive assumptions."
+    },
+    "tablet_install_and_launch": {
+      "device": "Lenovo TB370FU Android 15",
+      "debug_apk": "installed_and_started",
+      "android_test_apk": "installed",
+      "result": "pass"
+    },
+    "tablet_visual_qa": {
+      "result": "screenshots_captured",
+      "screenshots_dir": "coordination/results/PC1X-041/screenshots",
+      "coverage": [
+        "program browser landscape",
+        "program browser portrait",
+        "SysEx compare landscape",
+        "SysEx compare portrait",
+        "synthetic history",
+        "sound design brief"
+      ]
+    },
+    "usb_midi_observation": {
+      "device_seen_by_android": "CME Pro C2MIDI Pro",
+      "transport": "USB",
+      "ports": {
+        "device_input": 1,
+        "device_output": 1
+      },
+      "source": "Android MidiManager dumpsys and app Passive MIDI Inventory screenshot",
+      "ports_opened": true,
+      "receive_only_session": true,
+      "midi_messages_sent": true,
+      "pc1x_connection_verified": false
+    },
+    "remaining_gates": [],
+    "directional_midi_hardware_test": {
+      "date": "2026-11-21",
+      "device": "Lenovo TB370FU Android 15",
+      "interface": "CME Pro C2MIDI Pro (USB; 1 Android receive port, 1 Android send port)",
+      "app_receive_only_session": "Opened; UI showed MIDI reception ready, IN OK, OUT disabled",
+      "pc1x_keypress_rx": {
+        "attempts": "Several after interface reconnect",
+        "messages_received": 0,
+        "logcat_tag": "PC1X-MIDI"
+      },
+      "android_to_pc1x": [
+        {
+          "bytes": [
+            "90 3C 50",
+            "80 3C 00"
+          ],
+          "note": "Channel 1, note 60, velocity 80; held 350 ms",
+          "result": "Android MidiInputPort send succeeded; user later confirmed the five-second rendition was audible"
+        },
+        {
+          "bytes": [
+            "90 3C 50",
+            "80 3C 00"
+          ],
+          "note": "Channel 1, note 60, velocity 80; held 5 seconds",
+          "result": "Android MidiInputPort send succeeded; user confirmed audible"
+        }
+      ],
+      "loopback": {
+        "tx_bytes": [
+          "90 3C 40",
+          "80 3C 00"
+        ],
+        "note": "Channel 1, note 60, velocity 64; held 200 ms",
+        "received_return_bytes": 0,
+        "user_heard_note": true
+      },
+      "reconnection": "CME was re-enumerated after unplug/replug; receive-only session reopened; PC1X keypresses still produced no RX bytes",
+      "selector": "User reports rear THRU/OUT selector seems faulty, cannot move it, current physical position unknown",
+      "conclusion": "Android→CME→PC1X MIDI OUT path verified by audible note. PC1X→CME→Android MIDI IN remains unverified. No echo is insufficient to prove selector fault or position; selector, DIN return leg, and PC1X transmit/configuration remain possible blockers.",
+      "sysex_sent": false
+    },
+    "local_replacement_build": {
+      "validated_head": "7c37ca20479a49f2d77dadca4cac37e9613e4df8",
+      "main_sha_merged": "a9648cda227c80bfd4c22a1de8af5000c9e41773",
+      "merge_commit": "c6a3b3a4dcb5a6e9bc5de0b3a30dd575e317ade9",
+      "host": "Windows 11",
+      "gradle": "8.9",
+      "android_sdk": "C:\\Users\\Giuseppe\\AppData\\Local\\Android\\Sdk",
+      "command": ":app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon",
+      "result": "pass",
+      "gradle_jvm": {
+        "run": 117,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 32
+      },
+      "actionable_tasks": 73,
+      "device_instrumentation_tests": {
+        "run": 25,
+        "passed": 25,
+        "failed": 0
+      },
+      "python": "3.12.14",
+      "python_dependencies": {
+        "jsonschema": "4.26.0",
+        "capstone": "5.0.9"
+      },
+      "full_python_suite": {
+        "run": 289,
+        "passed": 289,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "catalog_generator_check": "pass",
+      "compileall_viewer_tools": "pass",
+      "json_depth_negative_suite": {
+        "run": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "git_diff_check": "pass",
+      "ci": "not used as replacement; local and tablet evidence recorded directly"
+    },
+    "saf_document_picker_roundtrip": {
+      "device": "Lenovo TB370FU Android 15 / API 35",
+      "export_picker": "Android DocumentsUI CreateDocument",
+      "import_picker": "Android DocumentsUI OpenDocument",
+      "result": "pass",
+      "roundtrip_same_document": true,
+      "json_valid": true,
+      "parameter_count": 56,
+      "size_bytes": 7194,
+      "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734",
+      "app_confirmations": [
+        "Registry metadata saved locally",
+        "File loaded locally"
+      ],
+      "temporary_device_file_removed": true,
+      "local_copy": "coordination/results/PC1X-041/saf-roundtrip-export.json",
+      "midi_or_sysex_sent": false
+    },
+    "latest_github_actions": {
+      "head": "22b60418f2c807758130037700f01365cc1f06ba",
+      "total": 7,
+      "conclusion": "7 failure before workflow steps; no source test was executed remotely",
+      "all_jobs_steps_empty": true,
+      "annotations_per_job": 1,
+      "job_logs": "not available through GitHub API (404)",
+      "runs": [
+        {
+          "name": "validate",
+          "run_id": 44926054365,
+          "job_id": 136912270793,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "unittest",
+          "run_id": 44926054382,
+          "job_id": 136912270744,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "build",
+          "run_id": 44926054331,
+          "job_id": 136912270637,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "validate-queue",
+          "run_id": 44926054338,
+          "job_id": 136912270584,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "tablet-offline-ux",
+          "run_id": 44926054286,
+          "job_id": 136912270432,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "emulator-fake-lifecycle",
+          "run_id": 44926054292,
+          "job_id": 136912270387,
+          "conclusion": "failure",
+          "steps": 0
+        },
+        {
+          "name": "external-patch-conformance",
+          "run_id": 44926054302,
+          "job_id": 136912270297,
+          "conclusion": "failure",
+          "steps": 0
+        }
+      ]
+    },
+    "full_python_after_main_merge": {
+      "run": 295,
+      "passed": 295,
+      "failed": 0,
+      "subtests_passed": 743,
+      "result": "pass"
+    },
+    "catalog_generator_after_main_merge": "pass",
+    "compileall_viewer_tools_after_main_merge": "pass",
+    "gradle_after_main_merge": {
+      "tasks": [
+        ":app:testDebugUnitTest",
+        ":app:assembleDebug",
+        ":app:assembleDebugAndroidTest"
+      ],
+      "result": "pass",
+      "actionable_tasks": 73,
+      "all_up_to_date": true
+    },
+    "diff_check_after_main_merge": "pass",
+    "json_validation_after_main_merge": "pass"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-041/REPORT.md",
+      "storage": "git",
+      "size_bytes": 17946,
+      "sha256": "85831cdc5574ff117a3cf8b44d3c076fe4a8b9449c5c78158fdd67054a4a9cb9"
+    },
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "storage": "local_only",
+      "size_bytes": 9354890,
+      "sha256": "98d066e95ce772bada85c8f16bccd93f5810387e7f01778651c85bc898862f86"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "storage": "local_only",
+      "size_bytes": 5181348,
+      "sha256": "e68c3d730c5b2b7ef92e36e9d9dfc999337a34ad488cff8ecf0e419927e7f57b"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-midi-inventory.png",
+      "storage": "git",
+      "size_bytes": 261785,
+      "sha256": "584ea6511ffc4cc8fb019201fa218c868fa7abe2df375da8c89b980a7e3181e4"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-browser-landscape.png",
+      "storage": "git",
+      "size_bytes": 231878,
+      "sha256": "1c795ea0204da4e5656921ba39adbf5109c864a40ab7d5b0fa89f60ff725efd9"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-browser-portrait.png",
+      "storage": "git",
+      "size_bytes": 519829,
+      "sha256": "f05527b2986f8b17e2beb6cf0c0044283dfb1f8b19b41b81a63030ef4a0fe524"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-diff-landscape.png",
+      "storage": "git",
+      "size_bytes": 243028,
+      "sha256": "8b1e283831ffaaae09eee53ab508046e05105b5109bce09c10b1cc7fc8bad7b8"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-diff-portrait.png",
+      "storage": "git",
+      "size_bytes": 539211,
+      "sha256": "66b2bdfedd9babeff82dd6658135a0a327efcfbe5263f4ef1e25cd5ac317ac30"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-history-portrait.png",
+      "storage": "git",
+      "size_bytes": 549947,
+      "sha256": "237600a0f6bf4541aecefbb04d2bf9c5f6c9f6ebd722ed3419ca2e464a6d5793"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-sound-brief-landscape.png",
+      "storage": "git",
+      "size_bytes": 250484,
+      "sha256": "36736b60d112789b8af7e0d8a4cf585eb9588501a2f76b7f0fe98b7c13140c8d"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-sound-brief-preview-landscape.png",
+      "storage": "git",
+      "size_bytes": 160102,
+      "sha256": "6fff8845f0738c40e1d580ff2f9a26587a89ba9edcc60bd8909e6f19cfbad61f"
+    },
+    {
+      "path": "coordination/results/PC1X-041/saf-roundtrip-export.json",
+      "storage": "git",
+      "size_bytes": 7194,
+      "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734",
+      "description": "Synthetic parameter registry used for SAF save/reopen roundtrip; no proprietary dump."
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-json-roundtrip.png",
+      "storage": "git",
+      "size_bytes": 244640,
+      "sha256": "0a18417a0956180221ff394ca7e802bf66db71d30b066a9664940627498eeacb"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/python-suite.log",
+      "storage": "git",
+      "size_bytes": 41008,
+      "sha256": "d96408a40eddb72cfcee61578dee80332c9712f7475078620d1a0244dd1c6e1f"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/json-depth-tests.log",
+      "storage": "git",
+      "size_bytes": 2496,
+      "sha256": "db74cdcdab89d85fe36820cf03e7c0505c6f29dd05b6d5640e3206015ebee87d"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/gradle-build.log",
+      "storage": "git",
+      "size_bytes": 4720,
+      "sha256": "e237e59fe4560ef7592b747392d83f431e67f27a91e8e2b19e47263372b35bae"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/tablet-instrumentation.log",
+      "storage": "git",
+      "size_bytes": 18084,
+      "sha256": "27fbeae75343f8246b9d51c0febcbc0305a769ac89d208f44af044265f00de1c"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/python-suite-latest.log",
+      "storage": "git",
+      "size_bytes": 41008,
+      "sha256": "2b54088ec7d47d256e963c28e49e7cf37ff9a1f8867453d2e21bcded05b40a47"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/json-depth-tests-latest.log",
+      "storage": "git",
+      "size_bytes": 2496,
+      "sha256": "4ff92dbd77d21f8b78dbd287f2a3b7dcfcb3f8b95648f4d42f82ee5a2309edee"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/gradle-build-latest.log",
+      "storage": "git",
+      "size_bytes": 4721,
+      "sha256": "c7d9acc8910141faca646af5181228b85d9585fc830c7e766436cc438c2f22ab"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/tablet-instrumentation-latest.log",
+      "storage": "git",
+      "size_bytes": 18084,
+      "sha256": "838b18efcf7ba85ce5804164872a3a25bfaa0692c4bfa748adb850fac2ee54b8"
+    }
+  ],
+  "supplemental_hardware_evidence": {
+    "report_commit": "823b5e23b4201460566e286da898978fe8098416",
+    "repo_path": "coordination/results/PC1X-041/REPORT.md",
+    "note": "No raw MIDI logs/screenshots persisted as artifacts; report records exact transmitted bytes and outcomes."
+  },
+  "accessibility_review": {
+    "status": "out_of_scope_by_updated_task_and_user_request",
+    "talkback_enabled_for_review": false,
+    "initial_tablet_state_restored": true,
+    "note": "User said TalkBack is not needed; updated PC1X-041 task explicitly excludes screen-reader review from gates."
+  },
+  "branch_alignment": {
+    "base_branch": "main",
+    "base_head": "a9648cda227c80bfd4c22a1de8af5000c9e41773",
+    "merge_method": "ordinary git merge",
+    "merge_commit": "c6a3b3a4dcb5a6e9bc5de0b3a30dd575e317ade9",
+    "merge_conflicts": [
+      "coordination/queue.json; resolved keeping latest main version"
+    ],
+    "github_mergeability": "mergeable=true after push; PR remains draft and unmerged",
+    "github_pr_head_checked": "22b60418f2c807758130037700f01365cc1f06ba",
+    "github_pr_base_checked": "a9648cda227c80bfd4c22a1de8af5000c9e41773"
+  },
+  "latest_reexecution": {
+    "date_utc": "2026-11-21",
+    "pr": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/1",
+    "branch": "codex/pc1x-android-integrated-review",
+    "pr_head_before": "c6f254e0d38299c1f7f020b48b05791047458523",
+    "main_head_before": "a9648cda227c80bfd4c22a1de8af5000c9e41773",
+    "merge_commit": "c6a3b3a4dcb5a6e9bc5de0b3a30dd575e317ade9",
+    "merge_method": "ordinary merge; queue.json conflict resolved by keeping latest main queue; no source conflicts; no force push",
+    "tested_commit": "7c37ca20479a49f2d77dadca4cac37e9613e4df8",
+    "fixes": {
+      "coordinator_p0_test": "Accept integer priority 0..3 (P0 unchanged); reject bool/non-int.",
+      "coordinator_result_path": "Accept only coordinator-results/, reviews/, or exact docs/sound-design; require a non-empty Markdown artifact for the latter.",
+      "json_depth": "Existing maximum 32 retained; 16 conformance tests pass, including nested input rejection and brackets-in-string handling."
+    },
+    "safety_invariants": {
+      "parameter_candidates": 56,
+      "read_only": 56,
+      "writable": 0,
+      "can_apply": false,
+      "can_stage_edit": false,
+      "can_export_installable": false,
+      "can_transmit": false,
+      "receive_only_tx_gate_tested": true,
+      "synthetic_preview_offline_only": true,
+      "this_run_midi_or_sysex_sent": false,
+      "pc1x_hardware_test_run": false
+    },
+    "tablet": {
+      "model": "Lenovo TB370FU",
+      "android": "15",
+      "api": 35,
+      "connection": "ADB Wi-Fi (192.168.1.79:45705)",
+      "debug_apk_installed": true,
+      "android_test_apk_installed": true,
+      "instrumentation": {
+        "run": 25,
+        "passed": 25,
+        "failed": 0
+      },
+      "coverage": [
+        "catalog search",
+        "layer selection/details",
+        "portrait and landscape",
+        "program browser",
+        "offline safety panel",
+        "JSON invalid preview",
+        "synthetic session UI"
+      ],
+      "file_picker_roundtrip": "pass; same exported metadata file reopened; temporary download deleted after validation",
+      "visible_midi_status": "OFFLINE / No MIDI interface during UI review"
+    },
+    "github_pr_state_after_push": {
+      "state": "open",
+      "draft": true,
+      "mergeable": true,
+      "head": "22b60418f2c807758130037700f01365cc1f06ba",
+      "base": "a9648cda227c80bfd4c22a1de8af5000c9e41773",
+      "merged": false,
+      "workflow_check_runs": 7,
+      "workflow_checks_executed_steps": 0
+    }
+  },
+  "final_post_review_alignment": {
+    "main_head": "a208f497df40d78135501810e2540d7438c862ae",
+    "branch": "codex/pc1x-android-integrated-review",
+    "merge_commit": "4bff7e08c51adeaa066e2ab55469cfac3c8d15e5",
+    "merge_method": "ordinary merge; no conflicts; main unchanged",
+    "status": "submitted_for_coordinator_review",
+    "tests": {
+      "python_full": {
+        "run": 289,
+        "passed": 289,
+        "failed": 0,
+        "errors": 0
+      },
+      "json_conformance": {
+        "run": 16,
+        "passed": 16
+      },
+      "catalog_generator_check": "pass",
+      "compileall_viewer_tools": "pass",
+      "git_diff_check": "pass",
+      "gradle": {
+        "result": "BUILD SUCCESSFUL",
+        "jvm_tests": 117,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 32,
+        "tasks_up_to_date": 73
+      },
+      "tablet_instrumentation": {
+        "device": "Lenovo TB370FU Android 15 via ADB Wi-Fi",
+        "run": 25,
+        "passed": 25,
+        "failed": 0
+      }
+    },
+    "apk_sha256": {
+      "debug": "98d066e95ce772bada85c8f16bccd93f5810387e7f01778651c85bc898862f86",
+      "android_test": "e68c3d730c5b2b7ef92e36e9d9dfc999337a34ad488cff8ecf0e419927e7f57b"
+    },
+    "hardware_midi_or_sysex_sent": false,
+    "pc1x_hardware_test_run": false,
+    "logs": [
+      {
+        "path": "coordination/results/PC1X-041/logs/python-suite-latest.log",
+        "size_bytes": 41008,
+        "sha256": "2b54088ec7d47d256e963c28e49e7cf37ff9a1f8867453d2e21bcded05b40a47"
+      },
+      {
+        "path": "coordination/results/PC1X-041/logs/json-depth-tests-latest.log",
+        "size_bytes": 2496,
+        "sha256": "4ff92dbd77d21f8b78dbd287f2a3b7dcfcb3f8b95648f4d42f82ee5a2309edee"
+      },
+      {
+        "path": "coordination/results/PC1X-041/logs/gradle-build-latest.log",
+        "size_bytes": 4721,
+        "sha256": "c7d9acc8910141faca646af5181228b85d9585fc830c7e766436cc438c2f22ab"
+      },
+      {
+        "path": "coordination/results/PC1X-041/logs/tablet-instrumentation-latest.log",
+        "size_bytes": 18084,
+        "sha256": "838b18efcf7ba85ce5804164872a3a25bfaa0692c4bfa748adb850fac2ee54b8"
+      }
+    ]
+  }
+}

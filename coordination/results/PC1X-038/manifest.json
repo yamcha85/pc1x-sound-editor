@@ -1,0 +1,53 @@
+{
+  "task_id": "PC1X-038",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreview.kt",
+      "sha256": "9e892f445a875518676960bc555bb86e43beda357566bf81519bf004b9a8f3ad",
+      "size": 6787,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/StrictProposalJson.kt",
+      "sha256": "44a4ac7bc6d22f7cf39b2fabc6465f599061752539b8bfed42f7b1640650c651",
+      "size": 3424,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "sha256": "bc56bccf58a66261db164341e3d130989bd973314e758697f391e0931fb26850",
+      "size": 12977,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreviewTest.kt",
+      "sha256": "0dac621dc617f394ba38094d1225a5cba7da885269c74e8105c38019f74c5acd",
+      "size": 5597,
+      "storage": "git"
+    },
+    {
+      "path": "android/docs/FEATURES.md",
+      "sha256": "691cda876f7c4e7558e82c8dd171941176389c5f3acf38f5f33a5721daf800cb",
+      "size": 43088,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-038/REPORT.md",
+      "sha256": "4d23d6f590f7cffa5c4d82cf7ec690cd31ef3552562d3c0c1c92a5683000283e",
+      "size": 2053,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanelTabletTest.kt",
+      "sha256": "9edac612b2a83a15abe7b1f702afa76aee783d3d2004af5b5322b7ee99452e73",
+      "size": 1760,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-038/TABLET-QA.md",
+      "sha256": "7d6f46a2cc40e629b7358e1cd03943729e41687a033a968bc1d8f4d9df563d2b",
+      "size": 1477,
+      "storage": "git"
+    }
+  ]
+}
