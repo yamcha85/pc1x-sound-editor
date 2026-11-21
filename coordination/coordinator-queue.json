@@ -461,6 +461,25 @@
       "completed_at_utc": "2026-11-21T00:38:00Z",
       "result_commit": "4ce6f50a2286c2490fe2dd93217291d386550f3f",
       "evidence": "11 JS arithmetic assertions passed; documentary PC2-only collision analysis; no Android/device/MIDI test"
+    },
+    {
+      "id": "C-PC1X-034",
+      "title": "Contratto fail-closed per collisioni di byte packed nelle patch esterne",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-033",
+        "C-PC1X-032"
+      ],
+      "task_file": "coordination/coordinator-results/C-PC1X-034/REPORT.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-034",
+      "created_at_utc": "2026-11-21T01:39:13Z",
+      "claimed_at_utc": "2026-11-21T01:39:13Z",
+      "updated_at_utc": "2026-11-21T01:39:13Z",
+      "completed_at_utc": "2026-11-21T01:39:13Z",
+      "result_commit": "bd8e7322931a9877ce47500d21c258d02d2071f0",
+      "evidence": "Documentary contract, eight synthetic vectors specified but not executed; no Android or hardware tests; 0/56 writable"
     }
   ]
 }
