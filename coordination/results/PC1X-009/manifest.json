@@ -1,25 +1,77 @@
 {
-  "task": "PC1X-009",
+  "task_id": "PC1X-009",
   "artifacts": [
     {
       "path": "coordination/results/PC1X-009/REPORT.md",
-      "sha256": "0ef0b8960bf3a4e6074d3cf708bf78dc57f1064ac0f443878d65df606277bc9a",
-      "size_bytes": 1674,
+      "sha256": "00a64a075ea7df031622d76f8620aa8cc301e33e93a27b5e11860cf6583656a3",
+      "size": 2220,
       "storage": "git"
-    }
-  ],
-  "samples": [
-    {
-      "storage": "local_only",
-      "bytes": 82752,
-      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d"
     },
     {
-      "storage": "local_only",
-      "bytes": 82752,
-      "sha256": "8c71fbd2cdb92cdacfe844857989dbb2063e44d873a20641eb91020fb0837f9b"
+      "path": "coordination/results/PC1X-009/observations.json",
+      "sha256": "5a681a625270d73a8dd650d3eea68fdae39484961ebc6a034af0199b0c35a145",
+      "size": 2172,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-009/algorithm2-dsp1.png",
+      "sha256": "f27ae431c830808c792a7cdda3ac1a745fa737c2874764f103755133dcfd9c65",
+      "size": 29767,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-009/algorithm2-dsp2.png",
+      "sha256": "3dd54cd54c8c0b1ba609d1259461dac62c3d9ea95082b117ee58ba77b3568f7e",
+      "size": 29705,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-009/algorithm2-reopened.png",
+      "sha256": "8f1b62e528db6a6a1de9e044af856654e45c420744c8041f57d199ab937a3ed0",
+      "size": 28900,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-009/algorithm3-dsp1.png",
+      "sha256": "5f88d1441fbac335cf3a5c2a6d581f8493233f7bb6ae242476617cf81f2ac2d3",
+      "size": 29133,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-009/algorithm3-dsp2.png",
+      "sha256": "6f439c807befac258d442ffec86ce0c483ccb45f38047cfa7b8c4d62a1b47fb4",
+      "size": 28838,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-009/algorithm3-reopened.png",
+      "sha256": "765bebe868433b324951d93547cfb4c6c1b3e51380933b3e3d96e297653859a9",
+      "size": 28266,
+      "storage": "git"
+    },
+    {
+      "name": "baseline PC2 container",
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+      "size": 82752,
+      "storage": "local_only"
+    },
+    {
+      "name": "algorithm2 PC2 container",
+      "sha256": "8c71fbd2cdb92cdacfe844857989dbb2063e44d873a20641eb91020fb0837f9b",
+      "size": 82752,
+      "storage": "local_only"
+    },
+    {
+      "name": "algorithm3 PC2 container",
+      "sha256": "dd5950ec216bfd7b29ea059f15acb2771cfdeb49748071e921cc1c78a5f7e29a",
+      "size": 82752,
+      "storage": "local_only"
+    },
+    {
+      "name": "rollback PC2 container",
+      "sha256": "f31deed07ca9b0c73453c03d97ac904b3843b198f8e280d0ed7ab0452e33abcf",
+      "size": 82752,
+      "storage": "local_only"
     }
-  ],
-  "algorithm3": "not tested",
-  "hardware_tested": false
+  ]
 }

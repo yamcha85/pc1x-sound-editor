@@ -1,0 +1,82 @@
+{
+  "context": "EDITOR_PC2 only, PC2 Manager 1.1, Solar Lead layer 1, Single Layer Edit, Natural ON",
+  "baseline_sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+  "container_bytes": 82752,
+  "pc2_solar_body_offset": 50374,
+  "pc2_layer_offset": 194,
+  "pc1x_candidate_layer_offset": 290,
+  "algorithm2_sha256": "8c71fbd2cdb92cdacfe844857989dbb2063e44d873a20641eb91020fb0837f9b",
+  "algorithm3_sha256": "dd5950ec216bfd7b29ea059f15acb2771cfdeb49748071e921cc1c78a5f7e29a",
+  "rollback_sha256": "f31deed07ca9b0c73453c03d97ac904b3843b198f8e280d0ed7ab0452e33abcf",
+  "differences": {
+    "algorithm2": [
+      {
+        "file_offset": 50748,
+        "pc2_body_offset": 374,
+        "layer_relative": 180,
+        "before_hex": "01",
+        "after_hex": "02"
+      },
+      {
+        "file_offset": 50751,
+        "pc2_body_offset": 377,
+        "layer_relative": 183,
+        "before_hex": "02",
+        "after_hex": "0F"
+      },
+      {
+        "file_offset": 50795,
+        "pc2_body_offset": 421,
+        "layer_relative": 227,
+        "before_hex": "05",
+        "after_hex": "07"
+      }
+    ],
+    "algorithm3": [
+      {
+        "file_offset": 50748,
+        "pc2_body_offset": 374,
+        "layer_relative": 180,
+        "before_hex": "01",
+        "after_hex": "03"
+      },
+      {
+        "file_offset": 50751,
+        "pc2_body_offset": 377,
+        "layer_relative": 183,
+        "before_hex": "02",
+        "after_hex": "0F"
+      },
+      {
+        "file_offset": 50767,
+        "pc2_body_offset": 393,
+        "layer_relative": 199,
+        "before_hex": "13",
+        "after_hex": "20"
+      },
+      {
+        "file_offset": 50795,
+        "pc2_body_offset": 421,
+        "layer_relative": 227,
+        "before_hex": "05",
+        "after_hex": "07"
+      }
+    ],
+    "rollback2_and_3": [
+      {
+        "file_offset": 50767,
+        "pc2_body_offset": 393,
+        "layer_relative": 199,
+        "before_hex": "13",
+        "after_hex": "3C"
+      },
+      {
+        "file_offset": 50795,
+        "pc2_body_offset": 421,
+        "layer_relative": 227,
+        "before_hex": "05",
+        "after_hex": "01"
+      }
+    ]
+  }
+}

@@ -1,15 +1,11 @@
-# PC1X-009 — confronto algoritmi: parziale, bloccato
+# PC1X-009 — Algorithm 1 / 2 / 3 in PC2 Manager
 
-È stato ricalcolato indipendentemente il confronto tra i file locali dell'esperimento PC1X-002, senza modificarli: `research/pc2-dsp-abc-2026-11-13/A1.pc2` e `tmp/pc2-wine-sandbox/p002-base.pc2`. Entrambi misurano 82752 byte; gli SHA-256 coincidono con il manifest PC1X-002. Il confronto completo trova esattamente tre differenze:
+PC2 Manager 1.1, Wine in network-isolated container, no `/dev/snd`, simulated MIDI. Solar Lead layer 1, Single Layer Edit, Natural ON, baseline A1 copied from the previously normalized file; baseline SHA-256 `d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d`, 82752 bytes. Both alternatives were produced independently from copies of this baseline, saved and reopened in the editor. No PC1X or firmware was touched.
 
-| Offset file | Relativo layer | A1 → base |
-|---:|---:|---|
-| 50748 | 180 | 01 → 02 |
-| 50751 | 183 | 02 → 0F |
-| 50795 | 227 | 05 → 07 |
+- Algorithm 1 displayed `PITCH → 2POLE LOWPASS → AMP`; the combined block exposed Frequency DSP1 and Resonance DSP2 pages.
+- Algorithm 2 reopened as `PITCH → LOPASS → SHAPER → AMP`. DSP1 page: Frequency (LOPASS); DSP2 page: Amount (SHAPER). Full-file A1→2 changes: file 50748 `01→02` (layer +180), 50751 `02→0F` (+183), 50795 `05→07` (+227); no other byte changed. SHA-256 `8c71fbd2cdb92cdacfe844857989dbb2063e44d873a20641eb91020fb0837f9b`.
+- Algorithm 3 exists and reopened with `PITCH`, `LOPASS`, `AMP L*`, `AMP` and the visible branching in the screenshot. DSP1 page: Frequency (LOPASS); DSP2 page: Amplification (AMP L*). Full-file A1→3 changes: 50748 `01→03` (+180), 50751 `02→0F` (+183), 50767 `13→20` (+199), 50795 `05→07` (+227); no other byte changed. SHA-256 `dd5950ec216bfd7b29ea059f15acb2771cfdeb49748071e921cc1c78a5f7e29a`.
 
-Gli screenshot e il rapporto PC1X-002 documentano rispettivamente `PITCH → 2POLE LOWPASS → AMP` per Algorithm 1 e `PITCH → LOPASS → SHAPER → AMP` per Algorithm 2. Il ricalcolo conferma i byte, non ripete la prova GUI né dimostra il comportamento PC1X. Raw180 non è un ID universale dimostrato.
+Returning either variant to Algorithm 1 via GUI restored 2POLE LOWPASS but reset Clipping to None; after manually returning Clipping to Medium both saved files had identical SHA-256 `f31deed07ca9b0c73453c03d97ac904b3843b198f8e280d0ed7ab0452e33abcf`, **not baseline-identical**. Full diff vs A1: 50767 `13→3C` (+199) and 50795 `05→01` (+227). No raw byte was patched to force identity; the remaining difference and any further GUI restoration path remain unresolved.
 
-Il container PC2 Manager risulta attivo con rete `none` e una finestra Wine sulla display virtuale :118. Tale finestra non è raggiungibile dal controllo desktop Windows disponibile. La cattura del viewer Windows restituisce `IGraphicsCaptureItemInterop.CreateForMonitor failed (0x80070057)`; non si è potuto ripetere interattivamente la sequenza o verificare la presenza di Algorithm 3, salvare/riaprire un nuovo campione o provare il rollback dell'algoritmo. Algorithm 3 rimane **non verificato**, non assente. Non sono state inviate informazioni alla PC1X né modificati firmware o byte sconosciuti.
-
-Per completare occorre accesso interattivo affidabile alla finestra PC2 Manager isolata e ripetere il protocollo del task partendo da A1, includendo salvataggi, riaperture, diff e ripristino. I file originali restano locali.
+These are contextual PC2 observations, not universal algorithm IDs, byte masks, PC1X sound engine proof, or write authorization. Binary variants and baseline remain local only; screenshots, hashes and complete diffs are provided. Offsets: PC2 body `file−50374`, layer relative `body−194`; PC1X projection, where applicable, is merely a previously observed Solar Lead candidate, not proven here.
