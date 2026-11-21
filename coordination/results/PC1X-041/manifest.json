@@ -11,7 +11,10 @@
     "parameter_write_allowlist_verified": "0/56",
     "can_apply": false,
     "midi_or_sysex_sent": false,
-    "pc1x_hardware_connected": false
+    "pc1x_hardware_connected_by_user": true,
+    "midi_session_authorized": false,
+    "midi_outbound_sent": false,
+    "pc1x_communication_verified": false
   },
   "tests": {
     "targeted_python": {"run": 22, "passed": 22, "failed": 0},
@@ -26,21 +29,45 @@
       "failure": "TabletMainActivityTest.kt:85; OFFLINE status not in viewport after Activity recreation",
       "evidence_artifact_id": 14707655604
     },
-    "current_branch_ci": "pending_after_push",
+    "current_branch_ci": {
+      "head": "bdc842eec9483a3698046532cf67ff7a75b0146e",
+      "result": "pass",
+      "jobs": ["build", "unittest", "validate", "validate-queue", "external-patch-conformance", "tablet-offline-ux", "emulator-fake-lifecycle"]
+    },
+    "test_changes_after_ci": "Two Compose test robustness fixes are local and require a new CI run after push.",
     "android_ui_fixes": [
       "Responsive AdvancedHeader: title row plus 3-column tab rows below 900 dp",
       "After Activity recreation, scroll status into view and assert full tab label visibility"
     ],
-    "connected_android_test": {
-      "status": "blocked",
+    "physical_tablet_instrumentation": {
       "device": "Lenovo TB370FU Android 15",
-      "reason": "UTP DeviceProviderProfileManager.writeToFile failed with FileNotFoundException: Invalid file path; 0 device tests ran"
+      "instrumentation_tests": {"run": 25, "passed": 25, "failed": 0},
+      "result": "pass",
+      "launch_method": "adb shell am instrument",
+      "notes": "First runs exposed and led to fixes for a duplicate Compose text selector and persisted synthetic archive assumptions."
     },
-    "tablet_install": {
-      "status": "blocked",
-      "reason": "ADB Wi-Fi transfer failed with EOF; APK not installed"
+    "tablet_install_and_launch": {
+      "device": "Lenovo TB370FU Android 15",
+      "debug_apk": "installed_and_started",
+      "android_test_apk": "installed",
+      "result": "pass"
     },
-    "tablet_visual_qa": "not_run"
+    "tablet_visual_qa": {
+      "result": "screenshots_captured",
+      "screenshots_dir": "coordination/results/PC1X-041/screenshots",
+      "coverage": ["program browser landscape", "program browser portrait", "SysEx compare landscape", "SysEx compare portrait", "synthetic history", "sound design brief"]
+    },
+    "usb_midi_observation": {
+      "device_seen_by_android": "CME Pro C2MIDI Pro",
+      "transport": "USB",
+      "ports": {"device_input": 1, "device_output": 1},
+      "source": "Android MidiManager dumpsys and app Passive MIDI Inventory screenshot",
+      "ports_opened": false,
+      "receive_only_session": false,
+      "midi_messages_sent": false,
+      "pc1x_connection_verified": false
+    },
+    "remaining_gates": ["rerun CI after local Compose test changes", "real SAF document picker import/export roundtrip", "full TalkBack accessibility review"]
   },
   "artifacts": [
     {
@@ -56,8 +83,56 @@
     {
       "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
       "storage": "local_only",
-      "size_bytes": 5217982,
-      "sha256": "2adf71498d30fc7c24e5adcea064e30ebf4aa502ad1b22b6c7791008f0e11727"
+      "size_bytes": 5204803,
+      "sha256": "1cca7f797c8638ba21f297e3fb0f7f64ac35ba49fa55cf10c492936dc155a26e"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-midi-inventory.png",
+      "storage": "git",
+      "size_bytes": 261785,
+      "sha256": "584ea6511ffc4cc8fb019201fa218c868fa7abe2df375da8c89b980a7e3181e4"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-browser-landscape.png",
+      "storage": "git",
+      "size_bytes": 229801,
+      "sha256": "0b87424f9e5427c4fb8a507df976be0db3628028b15642b578fdd672f7a71cf5"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-browser-portrait.png",
+      "storage": "git",
+      "size_bytes": 519829,
+      "sha256": "f05527b2986f8b17e2beb6cf0c0044283dfb1f8b19b41b81a63030ef4a0fe524"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-diff-landscape.png",
+      "storage": "git",
+      "size_bytes": 243028,
+      "sha256": "8b1e283831ffaaae09eee53ab508046e05105b5109bce09c10b1cc7fc8bad7b8"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-diff-portrait.png",
+      "storage": "git",
+      "size_bytes": 539211,
+      "sha256": "66b2bdfedd9babeff82dd6658135a0a327efcfbe5263f4ef1e25cd5ac317ac30"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-history-portrait.png",
+      "storage": "git",
+      "size_bytes": 550122,
+      "sha256": "fe72106b9c8ad43bd2f7a90e618f135c66555c4d51865638894accdd61396082"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-sound-brief-landscape.png",
+      "storage": "git",
+      "size_bytes": 189289,
+      "sha256": "b36d31e6044306a9efe595194d127b1097ad1515ddc25229a8cd4aef0f18d586"
+    },
+    {
+      "path": "coordination/results/PC1X-041/screenshots/tablet-sound-brief-preview-landscape.png",
+      "storage": "git",
+      "size_bytes": 160108,
+      "sha256": "b7386bf0d473bba53cf0ee8de1aec5780074cc6cf53aeea1a435047236c69337"
     }
   ]
 }

@@ -73,7 +73,15 @@ class TabletMainActivityTest {
         compose.onNodeWithText("CHOOSE B").performScrollTo().assertIsDisplayed()
         screenshot("tablet-diff-landscape.png")
         compose.onNodeWithText("OPEN SIMULATION").performScrollTo().performClick()
-        compose.waitUntil(10_000) { compose.onAllNodes(hasText("New session: no saved simulation.")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(
+                hasText("New session: no saved simulation.") or hasText("Saved simulation restored.")
+            ).fetchSemanticsNodes().isNotEmpty()
+        }
+        // Tests may be rerun on a tablet that already contains the synthetic archive
+        // from a previous run. Reset the in-memory draft so assertions stay repeatable.
+        compose.onNodeWithText("RESET", substring = false).performScrollTo().performClick()
+        compose.onNodeWithText("Synthetic slots: 0 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("CHANGE SLOT 1").performScrollTo().performClick()
         compose.onNodeWithText("Synthetic slots: 1 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("UNDO").performScrollTo().performClick()

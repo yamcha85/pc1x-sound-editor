@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -41,7 +42,10 @@ class ParameterCatalogPanelTabletTest {
         compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
         compose.onNodeWithText("Search ID, name or category").performScrollTo().performTextInput("keymap_id_candidate")
         compose.onNodeWithText("1 fields · page 1/1").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("keymap_id_candidate", substring = true).performScrollTo().performClick()
+        compose.onAllNodesWithText("keymap_id_candidate", substring = true)
+            .get(1) // The first match is the search field's entered text; the second is the result card.
+            .performScrollTo()
+            .performClick()
         compose.onNodeWithText("Editing unavailable / missing proof", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Layer 2").performScrollTo().performClick()
         compose.onNodeWithText("684, 685", substring = true).performScrollTo().assertIsDisplayed()
