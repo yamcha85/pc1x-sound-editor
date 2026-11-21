@@ -443,6 +443,24 @@
       "claimed_at_utc": "2026-11-20T23:38:37Z",
       "updated_at_utc": "2026-11-20T23:38:37Z",
       "completed_at_utc": "2026-11-20T23:38:37Z"
+    },
+    {
+      "id": "C-PC1X-033",
+      "title": "Verificare confine evidenze PC2 e collisione byte Output Mode/Pan",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-032"
+      ],
+      "task_file": "coordination/coordinator-results/C-PC1X-033/REPORT.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-033",
+      "created_at_utc": "2026-11-21T00:38:00Z",
+      "claimed_at_utc": "2026-11-21T00:38:00Z",
+      "updated_at_utc": "2026-11-21T00:38:00Z",
+      "completed_at_utc": "2026-11-21T00:38:00Z",
+      "result_commit": "4ce6f50a2286c2490fe2dd93217291d386550f3f",
+      "evidence": "11 JS arithmetic assertions passed; documentary PC2-only collision analysis; no Android/device/MIDI test"
     }
   ]
 }
