@@ -101,3 +101,45 @@ Dopo il merge di `origin/main` (`ecf77dcd983eb4cd1b7de7ba7889acbe71ff6ff7`), ho 
 La GitHub Actions sul vecchio head `b874867` è stata consultata: tutti e sette i check sono bloccati prima dell'esecuzione dal billing/spending limit, senza errori di test riportati. La mergeability GitHub non è esposta dal connettore; il merge locale di main è riuscito senza conflitti.
 
 Esito PC1X-041: **submitted** per review del coordinatore. Il task non è accettato automaticamente e la PR #1 resta draft; nessun merge è stato eseguito.
+
+## Riesecuzione PC1X-041 sul main aggiornato — 2026-11-21
+
+Ho ripreso il task perché `main` era avanzato rispetto al controllo precedente e la queue pubblicata segnava ancora PC1X-041 come `in_progress`.
+
+### Riallineamento e correzioni
+
+- HEAD iniziale PR #1: `c6f254e0d38299c1f7f020b48b05791047458523`.
+- HEAD di `main` acquisito prima del merge: `a9648cda227c80bfd4c22a1de8af5000c9e41773`.
+- Merge ordinario creato sul branch esistente `codex/pc1x-android-integrated-review`: `c6a3b3a4dcb5a6e9bc5de0b3a30dd575e317ade9`. Nessun force push e nessuna modifica a `main`.
+- L'unico conflitto era `coordination/queue.json`: ho conservato integralmente la versione più recente di `main`, inclusi i task PC1X-042/043/044 e le voci della coda coordinatore. I conflitti sul codice erano zero.
+- Test delle priorità: `tests/test_coordinator_queue.py` ora accetta priorità intere 0–3; P0 resta 0. Non ho cambiato la priorità dei task.
+- Percorsi coordinatore: il test ammette i result dir canonici `coordination/coordinator-results/` e `docs/sound-design`; per il secondo richiede almeno un Markdown non vuoto. Il controllo ha individuato l'artefatto previsto C-PC1X-052 `docs/sound-design/original-preset-001-aurora-lead.md`.
+- Profondità JSON: il limite fail-closed di 32 livelli resta invariato. Il test CLI rifiuta un input annidato oltre il limite con exit 2 e `can_apply=false`; parentesi dentro una stringa non vengono confuse con nesting strutturale.
+
+La sola modifica di codice aggiunta in questo riesame è il test della coda coordinatore. Commit: `7c37ca20479a49f2d77dadca4cac37e9613e4df8`.
+
+### Verifiche ripetute
+
+| Controllo sul codice consegnato | Esito |
+|---|---|
+| `python -m unittest discover -s tests -v` — Python 3.12.14, jsonschema 4.26.0, capstone 5.0.9 | 289 test passati, 0 fallimenti, 0 errori |
+| `python -m unittest tests.test_external_patch_conformance -v` | 16/16 passati, inclusi JSON troppo profondo, JSON malformato, UTF-8 invalido e parentesi dentro stringhe |
+| `python tools/generate_android_parameter_catalog.py --check` | PASS |
+| `python -m compileall -q viewer tools` | PASS |
+| `git diff --check` | PASS |
+| `:app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon` — Android SDK da `C:\Users\Giuseppe\AppData\Local\Android\Sdk`, Gradle 8.9 | BUILD SUCCESSFUL; 117 test JVM, 0 fallimenti/errori, 32 skip; 73 task up-to-date alla seconda build |
+| Android instrumentation via ADB Wi-Fi | Lenovo TB370FU, Android 15/API 35: 25/25 test passati |
+
+I test sul tablet hanno coperto browser, orientamento portrait/landscape, navigazione, ricerca e dettaglio layer nel catalogo, stato read-only, proposta JSON non valida e sessione sintetica offline. Il roundtrip SAF è stato ripetuto sul build aggiornato: `CreateDocument` ha salvato `pc1x-041-registry-verification.json` in Download; `OpenDocument` ha ricaricato lo stesso file e l'app ha mostrato `File loaded locally`. L'esportazione contiene 56 record, 7.194 byte, SHA-256 `7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734`. La copia locale è conservata in `saf-roundtrip-export.json`; il file temporaneo sul tablet è stato rimosso.
+
+Screenshot aggiornati e log completi sono in `screenshots/` e `logs/`. Gli APK debug installati via ADB Wi-Fi sono conservati localmente, non nel repository; SHA-256: debug `98d066e95ce772bada85c8f16bccd93f5810387e7f01778651c85bc898862f86`, AndroidTest `e68c3d730c5b2b7ef92e36e9d9dfc999337a34ad488cffaecf0e419927e7f57b`.
+
+### Verifica dei limiti di sicurezza
+
+Il catalogo corrente dichiara 56 candidati e zero scrivibili; ogni record è `candidate_read_only`, `can_stage_edit=false`, `can_export_installable=false` e `can_transmit=false`. L'anteprima patch espone `canApply=false`; i test rifiutano i casi negativi. La sessione MIDI validata resta offline/receive-only: il cold start non apre porte, l'opt-in apre solo il percorso RX, il trasporto rifiuta `send()` con `receiveOnly=true` e la funzione SysEx di ricerca richiede una sessione TX che l'opt-in non può creare. I test di isolamento verificano che non venga aperta la porta Android MIDI usata per trasmettere verso il dispositivo.
+
+In questa esecuzione non ho aperto sessioni MIDI, inviato messaggi MIDI/SysEx, modificato Program, usato firmware o fatto prove fisiche sulla PC1X. La UI osservata durante il roundtrip mostrava `OFFLINE` e `No MIDI interface`. La simulazione sintetica resta etichettata come offline e privata; non altera Program reali.
+
+### Stato consegna
+
+La PR #1 resta draft e senza merge, come richiesto dal protocollo. Il branch PR è stato aggiornato con il merge ordinario di `main`, le correzioni ai test e questo report. PC1X-041 passa a `submitted` per la review del coordinatore; non dichiaro `accepted`. Il report e il manifest registrano il commit sorgente verificato, gli hash e l'esito effettivo della PR dopo il push.
