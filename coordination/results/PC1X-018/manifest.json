@@ -106,5 +106,7 @@
       "storage": "local_only"
     }
   },
-  "ci_note": "Current GitHub Actions on PR #1 blocked before steps by account billing/spending limit; latest runnable code verification is local as above."
+  "ci_note": "Current GitHub Actions on PR #1 blocked before steps by account billing/spending limit; latest runnable code verification is local as above.",
+  "pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/2",
+  "result_branch": "codex/pc1x-018-offline-edit-preview"
 }
