@@ -582,6 +582,23 @@
       "updated_at_utc": "2026-11-21T08:38:16Z",
       "completed_at_utc": "2026-11-21T08:38:16Z",
       "evidence": "Five local Python unittest tests passed; 39-task queue audit, three dependency findings; no Android/device/MIDI tests"
+    },
+    {
+      "id": "C-PC1X-041",
+      "title": "Validazione aciclicità delle code e correzione dipendenza storica invertita",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-040"
+      ],
+      "task_file": "coordination/coordinator-results/C-PC1X-041/REPORT.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-041",
+      "created_at_utc": "2026-11-21T09:34:34Z",
+      "claimed_at_utc": "2026-11-21T09:34:34Z",
+      "updated_at_utc": "2026-11-21T09:34:34Z",
+      "completed_at_utc": "2026-11-21T09:34:34Z",
+      "evidence": "One real four-node dependency cycle discovered in Codex queue and corrected by removing inverted PC1X-019 -> PC1X-018 edge; seven equivalent local synthetic tests passed; no Android/hardware/MIDI test; 0/56 writable"
     }
   ]
 }
