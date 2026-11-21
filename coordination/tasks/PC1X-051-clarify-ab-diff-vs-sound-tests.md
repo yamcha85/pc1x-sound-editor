@@ -1,25 +1,24 @@
-# PC1X-051 — Correggere ambiguità «Suono A/B» nel comparatore SysEx Android
+# PC1X-051 — Due suoni A/B direttamente nell'app, senza selettore file
 
-**Priorità P0 · Codex · dipendenze: PC1X-043 (accepted) · indipendente da PC1X-044.**
+**P0 · Codex · dipendenze PC1X-043 accepted; coordinarsi con PC1X-044 in_progress, senza duplicarlo.**
 
-## Problema riprodotto e causa nel sorgente
-L'utente preme A e B aspettandosi due suoni da provare, ma si apre il selettore documenti Android. In `android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt`:
-- righe circa 209–210: `diffPickerA` e `diffPickerB` usano `LocalOpenDocument()`;
-- riga circa 427: `ResearchDiffPanel(onSelect=...)` avvia `launch(arrayOf("*/*"))`.
-Questo è **confronto di due file locali**, non trasferimento o scelta di preset. Non alterare la logica dei picker né abilitarne l'invio.
+## Requisito dell'utente
+L'utente NON vuole scegliere file A e B. Vuole due pulsanti chiari **«Suono A — originale»** e **«Suono B — nuovo»** per ascoltare sulla propria Kurzweil PC1X i due Program della prova. L'attuale `ResearchDiffPanel` in `Pc1xApp.kt` apre `LocalOpenDocument()`: è un comparatore di file, non la funzione richiesta. Non risolvere limitandosi a rinominare «Seleziona file A/B».
 
-## Intervento richiesto
-1. Ispezionare `ResearchDiffPanel` e tutte le stringhe, descrizioni e bottoni collegati; non fidarsi dei numeri di riga se main è cambiato.
-2. Rinominare le etichette e l'intestazione in modo inequivocabile: «Confronta file SysEx», «Seleziona file A», «Seleziona file B», «Confronta file». Aggiungere una spiegazione breve e visibile **prima** dei bottoni: «A e B sono file locali da confrontare, non suoni da caricare sulla tastiera».
-3. Se esiste già una sezione per i due test di suono PC1X-044, distinguerla esplicitamente e mostrarla come «Prova suono originale» / «Prova suono nuovo» **solo** se realmente implementata. Altrimenti inserire una nota non interattiva «Le due prove sonore non sono ancora disponibili»; non aggiungere bottoni finti o trasferimento.
-4. Conservare accessibilità visiva, layout tablet, selezione SAF e confronto esistenti. Nessun nuovo permesso.
-5. Aggiungere test Compose/stringhe dove possibile: le etichette non chiamano A/B «suoni»; il tap su «Seleziona file A/B» continua ad aprire il picker; nessun MIDI outbound è richiamato da questa UI.
-6. Build APK e test pertinenti, screenshot prima/dopo se disponibili. Se non si dispone dell'ambiente Android, consegnare PR senza merge e documentare la mancata verifica.
+## Attività
+1. Fare audit di `Pc1xApp.kt`, `ResearchDiffPanel`, delle risorse e dell'eventuale codice del task PC1X-044. Non modificare la coda o i file di PC1X-044 in_progress.
+2. Definire nella UI principale Sound Design una sezione distinta **«Prova due suoni»** con due schede: A Program originale noto, B nuovo timbro progettato. Ogni scheda mostra nome, origine, disponibilità, compatibilità OS1.01, eventuale destinazione e motivi per cui la prova non è ancora possibile. Non richiedere all'utente di selezionare manualmente file SysEx per questa esperienza.
+3. Preparare il flusso end-to-end con stati espliciti `not_ready`, `ready_for_review`, `awaiting_user_confirmation`, `verified`, `blocked`; lo stato deve provenire da dati reali del workflow, non da testo hardcoded che finga disponibilità.
+4. Riutilizzare i payload solo quando esistono, sono verificati per PC1X OS1.01 e possono essere forniti localmente senza inserire dump proprietari nel repository. Se il Program originale è disponibile soltanto in locale, descrivere l'unico passaggio indispensabile di acquisizione/backup; non inventare byte né ricostruirli da hash.
+5. **Non attivare invio MIDI/SysEx o scrittura Program.** Il pulsante «Invia/Prova» rimane disabilitato finché PC1X-044 non ha superato i gate tecnici e non è stato ottenuto consenso specifico per payload e slot per ciascuna prova. Un mock non deve apparire come suono realmente pronto.
+6. Il comparatore SysEx A/B resta eventualmente accessibile in Diagnostica, chiaramente secondario, senza confonderlo con i due suoni. Non eliminarne la funzionalità se usata da altri flussi.
+7. Test Compose/stati UI: nessun file picker al tap delle schede dei suoni, due schede sempre distinguibili, stato bloccato accurato, nessun MIDI TX, regressioni sul comparatore e build APK. Screenshot tablet se disponibili.
 
-## Criteri di accettazione
-- [ ] A/B sono chiaramente identificati come **file SysEx locali**, non preset pronti.
-- [ ] La nota sullo stato delle due prove sonore è veritiera e non abilita funzionalità incomplete.
-- [ ] Picker e comparazione mantengono il comportamento originale; zero MIDI TX.
-- [ ] Report e manifest in `coordination/results/PC1X-051/` con test reali, commit e limiti; `submitted` dopo consegna, review coordinatore prima dell'accettazione.
+## Accettazione
+- [ ] L'utente trova «Suono A» e «Suono B» nella sezione dedicata senza navigare tra file.
+- [ ] Se i due suoni non sono ancora trasferibili, l'app ne mostra esattamente il motivo e disabilita l'azione, senza false promesse.
+- [ ] I file picker esistenti non sono collegati ai pulsanti dei due suoni; comparatore isolato nella diagnostica.
+- [ ] Test/build e prove riportati in `coordination/results/PC1X-051/REPORT.md` e `manifest.json`; stato `submitted` solo dopo consegna.
+- [ ] Nessun MIDI outbound, SysEx, modifica slot o prova fisica senza autorizzazione esplicita.
 
-**Vincoli:** PC1X OS1.01, 0/56 writable. Nessun dump proprietario, nessun test hardware o invio SysEx. Non sovrapporsi al task PC1X-044 in_progress.
+**Priorità di prodotto:** l'utente deve poter scegliere un suono e provarlo sulla PC1X, non manipolare file. Questa UI è una preparazione sicura; il trasferimento reale dipende dai risultati di PC1X-044.
