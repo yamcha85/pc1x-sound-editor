@@ -1,7 +1,7 @@
 # PC1X-042 — suite semantica su checkout aggiornato
 
 Data: 2026-11-21
-Checkout testato: `2eade50fa293d3d0b5d160240aba9166369805f3` (`origin/main` al momento della prova)
+Checkout source testato: `0ccf0ef25998d83de00d9f74d74fc80b3241c22a` (main aggiornato). Riesecuzione effettuata sul merge `b264b90b59611d0c549d4121189d731a2a3fac1b`, con gli stessi file di schema, test e CLI di main.
 Ambiente: Python 3.12.14, `jsonschema` 4.26.0, Windows 11 x64.
 
 ## Risultati
@@ -16,6 +16,8 @@ Ambiente: Python 3.12.14, `jsonschema` 4.26.0, Windows 11 x64.
 I tre casi CLI sono stati eseguiti tramite il modulo, non modificando né schema né fixture ufficiale. I documenti negativi sono stati creati in una directory temporanea e rimossi automaticamente; solo i log restano versionati. La suite copre schema, invarianti, campi sconosciuti, contesto OS, identità duplicate, domini invertiti e rifiuto della scrittura.
 
 ## Artefatti e riproducibilità
+
+Consegna GitHub: [PR #3](https://github.com/yamcha85/kurzweil-pc1x-research/pull/3), branch `codex/pc1x-042-semantic-validation-execution`, draft per review coordinatore.
 
 I comandi completi e le rispettive uscite sono in `unittest.log` e `cli-cases.log`; versioni ambiente in `environment.txt`. `manifest.json` contiene SHA-256 e dimensioni di schema, fixture sintetica, validatori, test e log.
 
