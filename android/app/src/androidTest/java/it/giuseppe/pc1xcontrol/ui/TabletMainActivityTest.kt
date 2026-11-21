@@ -152,7 +152,8 @@ class TabletMainActivityTest {
         }
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
         compose.onNodeWithText("ADVANCED", substring = false).performClick()
-        compose.onNodeWithText("PARAMETERS", substring = false).performClick()
+        // On compact/tablet layout the tab's visible label is shortened to PARAMS.
+        compose.onNodeWithText("PARAMS", substring = false).performClick()
         compose.onNodeWithText("READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("PROGRAM IDENTITY UNKNOWN", substring = true).performScrollTo().assertIsDisplayed()
         screenshot("tablet-parameters-landscape.png")

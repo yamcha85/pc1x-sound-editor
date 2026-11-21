@@ -15,6 +15,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import android.os.ParcelFileDescriptor
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -81,5 +82,10 @@ class ParameterCatalogPanelTabletTest {
         compose.onNodeWithText("NOT APPLICABLE", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Current value and range UNKNOWN", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("not authorized", substring = true).performScrollTo().assertIsDisplayed()
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val screenshotName = "tablet-json-preview-landscape.png"
+        ParcelFileDescriptor.AutoCloseInputStream(
+            instrumentation.uiAutomation.executeShellCommand("screencap -p /data/local/tmp/$screenshotName")
+        ).close()
     }
 }

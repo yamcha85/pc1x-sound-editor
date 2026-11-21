@@ -4,14 +4,30 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-val sourceCommit = runCatching {
-    val process = ProcessBuilder(
-        "git", "-C", rootProject.projectDir.parentFile.absolutePath,
+val sourceCommit = System.getenv("PC1X_SOURCE_COMMIT")
+    ?.takeIf { it.matches(Regex("[0-9a-f]{12}")) }
+    ?: runCatching {
+    val gitCommand = if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) {
+        "${System.getenv("ProgramFiles") ?: "C:\\Program Files"}\\Git\\cmd\\git.exe"
+    } else "git"
+    val gitProcess = ProcessBuilder(
+        gitCommand, "-C", rootProject.projectDir.absolutePath,
         "rev-parse", "--short=12", "HEAD",
-    ).redirectErrorStream(true).start()
+    ).redirectErrorStream(true)
+    // The desktop app injects indexed Git config environment variables. Empty values
+    // are dropped when Gradle launches a child process on Windows, leaving an invalid
+    // GIT_CONFIG_COUNT and making git fail before it can report the revision.
+    gitProcess.environment().keys.removeIf { it.startsWith("GIT_CONFIG_") }
+    val process = gitProcess.start()
     val output = process.inputStream.bufferedReader().readText().trim()
-    if (process.waitFor() == 0 && output.matches(Regex("[0-9a-f]{12}"))) output else "unknown"
-}.getOrDefault("unknown")
+    if (process.waitFor() == 0 && output.matches(Regex("[0-9a-f]{12}"))) output else {
+        logger.warn("PC1X_SOURCE_COMMIT: git exited without a 12-character revision: $output")
+        "unknown"
+    }
+}.getOrElse {
+    logger.warn("PC1X_SOURCE_COMMIT: could not run git: ${it.message}")
+    "unknown"
+}
 
 android {
     namespace = "it.giuseppe.pc1xcontrol"
