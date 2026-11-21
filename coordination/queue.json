@@ -1003,6 +1003,35 @@
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-053",
+      "title": "QA end-to-end SAF JSON e backup su tablet",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-048",
+        "PC1X-050"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-053-saf-end-to-end-qa.md",
+      "result_dir": "coordination/results/PC1X-053"
+    },
+    {
+      "id": "PC1X-054",
+      "title": "Adapter editor typed per contratto semantico e dipendenze",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-037",
+        "PC1X-038",
+        "PC1X-040",
+        "PC1X-049",
+        "C-PC1X-060"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-054-editor-contract-adapter.md",
+      "result_dir": "coordination/results/PC1X-054"
     }
   ]
 }
