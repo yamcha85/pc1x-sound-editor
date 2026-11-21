@@ -876,6 +876,40 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-058-json-ux-parity.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-058",
       "evidence": "7 machine-readable invariants; static review only; no Android build or hardware"
+    },
+    {
+      "id": "C-PC1X-059",
+      "title": "Matrice copertura profonda motore sonoro e lacune",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-059-engine-coverage-gap-matrix.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-059"
+    },
+    {
+      "id": "C-PC1X-060",
+      "title": "Grafo semantico dipendenze e tipi parametrici",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "C-PC1X-059"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-060-semantic-parameter-dependencies.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-060"
+    },
+    {
+      "id": "C-PC1X-061",
+      "title": "Conformità offline JSON esterna e catalogo Android",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "C-PC1X-058"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-061-android-contract-conformance.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-061"
     }
   ]
 }
