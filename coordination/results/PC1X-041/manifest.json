@@ -346,8 +346,8 @@
     {
       "path": "coordination/results/PC1X-041/logs/gradle-build.log",
       "storage": "git",
-      "size_bytes": 4721,
-      "sha256": "c7d9acc8910141faca646af5181228b85d9585fc830c7e766436cc438c2f22ab"
+      "size_bytes": 4720,
+      "sha256": "e237e59fe4560ef7592b747392d83f431e67f27a91e8e2b19e47263372b35bae"
     },
     {
       "path": "coordination/results/PC1X-041/logs/tablet-instrumentation.log",
