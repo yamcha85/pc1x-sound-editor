@@ -565,6 +565,23 @@
       "updated_at_utc": "2026-11-21T07:37:19Z",
       "completed_at_utc": "2026-11-21T07:37:19Z",
       "evidence": "Automated JSON dependency-status audit: 7 pending/submitted tasks, 16 dependency edges, none missing; no Android/device test"
+    },
+    {
+      "id": "C-PC1X-040",
+      "title": "Guardia eseguibile per dipendenze e accettazioni circoscritte",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-039"
+      ],
+      "task_file": "coordination/coordinator-results/C-PC1X-040/REPORT.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-040",
+      "created_at_utc": "2026-11-21T08:38:16Z",
+      "claimed_at_utc": "2026-11-21T08:38:16Z",
+      "updated_at_utc": "2026-11-21T08:38:16Z",
+      "completed_at_utc": "2026-11-21T08:38:16Z",
+      "evidence": "Five local Python unittest tests passed; 39-task queue audit, three dependency findings; no Android/device/MIDI tests"
     }
   ]
 }
