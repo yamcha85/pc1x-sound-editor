@@ -760,7 +760,7 @@
       "id": "PC1X-041",
       "title": "Sbloccare PR #1 Android: riallineamento main, 3 regressioni Python e QA UI",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-040"
       ],
@@ -768,11 +768,11 @@
       "result_dir": "coordination/results/PC1X-041",
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T12:22:00Z",
-      "claimed_at_utc": null,
-      "updated_at_utc": "2026-11-21T12:22:00Z",
+      "claimed_at_utc": "2026-11-21T12:23:59Z",
+      "updated_at_utc": "2026-11-21T12:23:59Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
   ]
-}
+}\n\n
