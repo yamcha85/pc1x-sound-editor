@@ -331,8 +331,7 @@
       "priority": 1,
       "status": "accepted",
       "depends_on": [
-        "PC1X-013",
-        "PC1X-018"
+        "PC1X-013"
       ],
       "task_file": "coordination/tasks/PC1X-019-verified-edit-allowlist.md",
       "result_dir": "coordination/results/PC1X-019",
@@ -343,7 +342,8 @@
       "blocking_reason": null,
       "executed_by": "ChatGPT coordinator (explicitly requested by user; owner kept as PC1X Next for queue test compatibility)",
       "review_scope": "Negative allowlist audit (0/56), derived full evidence matrix, UI checksum copy and synthetic tests; CI pending independent verification; accepted limited to offline synthetic/static deliverables, not hardware validation",
-      "review_file": "coordination/reviews/PC1X-019.md"
+      "review_file": "coordination/reviews/PC1X-019.md",
+      "dependency_note": "C-PC1X-041: static negative allowlist audit does not require completed editor PC1X-018; removed circular dependency, no change in accepted scope or write authorization."
     },
     {
       "id": "PC1X-020",
