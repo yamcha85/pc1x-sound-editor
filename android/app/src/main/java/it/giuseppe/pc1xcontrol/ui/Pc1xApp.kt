@@ -304,7 +304,6 @@ fun Pc1xApp(controller: Pc1xController) {
                             ) { Text("ADVANCED", fontWeight = FontWeight.Bold) }
                         }
                     }
-                    OutlinedButton(onClick = { showAllSounds = false; showAdvanced = true; advancedTab = "SOUND DESIGN" }, modifier = Modifier.fillMaxWidth()) { Text("CREATE SOUND BRIEF") }
                     if (demoMode) {
                         DemoModeCard(
                             modifier = Modifier.weight(1f),
@@ -350,7 +349,9 @@ fun Pc1xApp(controller: Pc1xController) {
                                 currentBank = bank
                                 currentProgram = program
                                 programText = program.toString()
-                                sendFeedback = if (bank == 8) {
+                                sendFeedback = if (!state.transmitReady) {
+                                    "Selected locally · connect MIDI OUT to send"
+                                } else if (bank == 8) {
                                     val preset = libraryPresets.firstOrNull { it.slot == program }
                                     if (preset == null) {
                                         "My Library slot is empty"
@@ -1299,15 +1300,17 @@ private fun AllSoundsCard(
                     }
                 }
             }
+            if (!enabled) {
+                Text("OFFLINE BROWSING · selection stays local; MIDI OUT is required to change the keyboard sound", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val columns = if (maxWidth < 1000.dp) 4 else 8
+                val columns = if (maxWidth < 700.dp) 4 else 8
                 val pages = (0 until pageCount.coerceAtMost(8)).toList()
                 Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                    pages.chunked(columns).forEachIndexed { rowIndex, row ->
+                    pages.chunked(columns).forEach { row ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Text(if (rowIndex == 0) "PAGE" else "", modifier = Modifier.width(32.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             row.forEach { index ->
-                                FilledTonalButton(onClick = { page = index }, modifier = Modifier.weight(1f).height(62.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp), shape = RoundedCornerShape(9.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (page == index) Color(0xFF164C5C) else Color(0xFF202A36))) {
+                                FilledTonalButton(onClick = { page = index }, modifier = Modifier.weight(1f).height(56.dp), contentPadding = PaddingValues(horizontal = 4.dp, vertical = 3.dp), shape = RoundedCornerShape(9.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (page == index) Color(0xFF164C5C) else Color(0xFF202A36))) {
                                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                         Text("${index + 1}", fontWeight = FontWeight.Bold)
                                         Text(pageLabel(bank, index), style = MaterialTheme.typography.labelSmall, maxLines = 1)
@@ -1326,22 +1329,25 @@ private fun AllSoundsCard(
                     }
                 }
             }
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                pagePrograms.chunked(4).forEach { row ->
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+              val soundColumns = 4
+              Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                pagePrograms.chunked(soundColumns).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         row.forEach { program ->
                             val knownName = if (bank == 8) libraryPresets.firstOrNull { it.slot == program }?.name ?: "Empty library slot" else programName(bank, program)
                             val available = bank != 8 || libraryPresets.any { it.slot == program }
-                            FilledTonalButton(onClick = { onProgramSelected(bank, program) }, enabled = enabled && available, modifier = Modifier.weight(1f).height(62.dp), shape = RoundedCornerShape(10.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (bank == activeBank && program == selectedProgram) Color(0xFF164C5C) else Color(0xFF202A36))) {
+                            FilledTonalButton(onClick = { onProgramSelected(bank, program) }, enabled = available, modifier = Modifier.weight(1f).height(72.dp), shape = RoundedCornerShape(10.dp), colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (bank == activeBank && program == selectedProgram) Color(0xFF164C5C) else Color(0xFF202A36))) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(program.toString().padStart(3, '0'), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                                    Text(if (available) knownName else "EMPTY", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
+                                    Text(if (available) knownName else "EMPTY", style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                                 }
                             }
                         }
-                        repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
+                        repeat(soundColumns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
+              }
             }
         }
     }

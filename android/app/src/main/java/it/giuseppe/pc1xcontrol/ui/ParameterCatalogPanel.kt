@@ -1,9 +1,14 @@
 package it.giuseppe.pc1xcontrol.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -56,14 +61,20 @@ internal fun ParameterCatalogPanel() {
     val pages = maxOf(1, (filtered.size + 5) / 6)
     val currentPage = page.coerceIn(0, pages - 1)
     val detail = catalog.candidates.firstOrNull { it.id == selected }
-    Column(Modifier.fillMaxWidth().padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("PROGRAM / LAYER / PARAMETERS", style = MaterialTheme.typography.titleLarge)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("PROGRAM PARAMETERS", style = MaterialTheme.typography.headlineSmall)
         ExternalPatchPanel(catalog)
-        Text("Program: not imported · raw values UNKNOWN. All ${catalog.candidates.size} candidate fields are read-only; 0 editable.")
-        Text("PC2 observations are research evidence, not verified PC1X sound behavior. OS 1.01 alignment is candidate; OS 2.02 UNKNOWN.")
-        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), shape = RoundedCornerShape(14.dp)) {
+            Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("READ ONLY · ${catalog.candidates.size} CANDIDATE FIELDS · 0 EDITABLE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                Text("Program not imported · current raw values unknown", style = MaterialTheme.typography.bodyMedium)
+                Text("PC2 observations are research evidence, not verified PC1X behavior. OS 1.01 offsets remain candidates; OS 2.02 is unknown.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Text("LAYER", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             (1..4).forEach { n ->
-                TextButton(onClick = { layer = n }) { Text(if (n == layer) "Layer $n ●" else "Layer $n") }
+                androidx.compose.material3.FilterChip(selected = layer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f))
             }
         }
         OutlinedTextField(value = query, onValueChange = { query = it; page = 0; selected = "" },
@@ -79,27 +90,25 @@ internal fun ParameterCatalogPanel() {
             }
             Text("${filtered.size} fields · page ${currentPage + 1}/$pages", modifier = Modifier.padding(top = 14.dp))
         }
-        if (detail == null) {
-            filtered.drop(currentPage * 6).take(6).forEach { p ->
-                TextButton(onClick = { selected = p.id }, modifier = Modifier.fillMaxWidth()) {
-                    Text("${p.label}  ·  ${p.id}  ·  +${p.relativeOffset}  ·  UNKNOWN  ·  read-only")
+        val resultItems = filtered.drop(currentPage * 6).take(6)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val sideBySide = maxWidth >= 900.dp && detail != null
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (sideBySide) {
+                        CandidateResults(resultItems, selected, onSelect = { selected = it }, modifier = Modifier.weight(0.9f))
+                        detail?.let { CandidateDetail(it, layer, modifier = Modifier.weight(1.1f)) }
+                    } else if (detail == null) {
+                        CandidateResults(resultItems, selected, onSelect = { selected = it }, modifier = Modifier.weight(1f))
+                    } else {
+                        CandidateDetail(detail, layer, modifier = Modifier.weight(1f))
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = { page = currentPage - 1 }, enabled = currentPage > 0) { Text("PREVIOUS") }
+                    OutlinedButton(onClick = { page = currentPage + 1 }, enabled = currentPage + 1 < pages) { Text("NEXT") }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { page = currentPage - 1 }, enabled = currentPage > 0) { Text("Previous") }
-                OutlinedButton(onClick = { page = currentPage + 1 }, enabled = currentPage + 1 < pages) { Text("Next") }
-            }
-        } else {
-            TextButton(onClick = { selected = "" }) { Text("← Back to results") }
-            Text(detail.label, style = MaterialTheme.typography.titleMedium)
-            Text("ID: ${detail.id} · Category: ${detail.category} · Layer $layer")
-            Text("Candidate body offset(s): ${detail.offsets[layer - 1].joinToString()} · layer +${detail.relativeOffset} · width ${detail.width} byte(s)")
-            Text("Current raw: UNKNOWN · PC1X units/range: UNKNOWN · candidate_read_only")
-            Text("Evidence: ${detail.evidence.joinToString().ifBlank { "UNKNOWN" }}")
-            Text("Editing unavailable / missing proof: ${detail.missingProof}")
-            Text("Ambiguity: ${detail.ambiguity}")
-            Text("Evidence context (PC2 / PC1X): ${detail.context}")
-            Text("PC2 samples only: ${detail.samples}")
         }
         Text("DOCUMENTED CONTROLS — separate from binary candidates", style = MaterialTheme.typography.titleMedium)
         Text("Generic controls: documented controller range only; actual Program value and DSP effect are UNKNOWN.")
@@ -125,6 +134,49 @@ internal fun ParameterCatalogPanel() {
                 }
                 if (selectedDoc == control.id) Text(control.detail)
             }
+        }
+    }
+}
+
+@Composable
+private fun CandidateResults(
+    items: List<it.giuseppe.pc1xcontrol.pc1x.ParameterCandidate>,
+    selected: String,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text("CANDIDATES", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        items.forEach { candidate ->
+            Card(
+                onClick = { onSelect(candidate.id) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = if (selected == candidate.id) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface),
+            ) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 9.dp)) {
+                    Text(candidate.label, style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                    Text("${candidate.id}  ·  +${candidate.relativeOffset}  ·  UNVERIFIED / READ ONLY", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CandidateDetail(candidate: it.giuseppe.pc1xcontrol.pc1x.ParameterCandidate, layer: Int, modifier: Modifier = Modifier) {
+    Card(modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("FIELD DETAILS · READ ONLY", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+            Text(candidate.label, style = MaterialTheme.typography.titleLarge)
+            Text("${candidate.id} · ${candidate.category} · Layer $layer", style = MaterialTheme.typography.bodyMedium)
+            Text("Candidate body offsets: ${candidate.offsets[layer - 1].joinToString()} · layer +${candidate.relativeOffset} · width ${candidate.width} byte(s)")
+            Text("Current raw: UNKNOWN · units/range: UNKNOWN", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("Evidence: ${candidate.evidence.joinToString().ifBlank { "UNKNOWN" }}")
+            Text("Editing unavailable: ${candidate.missingProof}")
+            Text("Ambiguity: ${candidate.ambiguity}")
+            Text("Context: ${candidate.context}")
+            Text("PC2 samples: ${candidate.samples}")
         }
     }
 }
