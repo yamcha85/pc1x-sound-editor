@@ -1,0 +1,70 @@
+{
+  "schema_version": "pc1x-parameter-promotion-gate/1.0",
+  "scope": "policy_only_no_device_action",
+  "target": {
+    "instrument": "Kurzweil PC1X",
+    "os": "1.01"
+  },
+  "baseline": {
+    "candidate_fields": 56,
+    "verified_writable_fields": 0
+  },
+  "default": {
+    "visibility": "read_only",
+    "write_allowed": false,
+    "unknown_means": "blocked"
+  },
+  "evidence_required": [
+    {
+      "id": "target_identity",
+      "description": "Device model, firmware OS and device ID confirmed by independent evidence"
+    },
+    {
+      "id": "program_identity",
+      "description": "Program bank/slot and algorithm/layer context identified"
+    },
+    {
+      "id": "baseline",
+      "description": "Authorized original capture fingerprint, exact byte length, framing and checksum verified"
+    },
+    {
+      "id": "isolated_change",
+      "description": "Single field delta with repeatable before/after and no unexplained byte changes"
+    },
+    {
+      "id": "semantics",
+      "description": "PC1X OS1.01 field meaning, type, units, bounds and dependencies established"
+    },
+    {
+      "id": "readback",
+      "description": "Same target readback confirms exact expected change and persistence"
+    },
+    {
+      "id": "rollback",
+      "description": "Verified original backup and recovery path for same target"
+    },
+    {
+      "id": "review",
+      "description": "Independent coordinator review of per-field evidence and scope"
+    },
+    {
+      "id": "consent",
+      "description": "Specific user consent for any proposed real device transmission; not implied by catalog approval"
+    }
+  ],
+  "prohibited_inferences": [
+    "PC2 editor proves PC1X write support",
+    "PC1X OS2.02 proves OS1.01 support",
+    "Frame hash proves OS/slot identity",
+    "Successful MIDI send proves Program persistence",
+    "Audio similarity proves byte mapping"
+  ],
+  "decision_logic": {
+    "all_required_evidence_must_be_verified": true,
+    "missing_or_conflicting": "blocked",
+    "unknown_os_or_algorithm": "blocked",
+    "automatic_allowlist_promotion": false,
+    "device_tx_authorization": "separate_per_action"
+  },
+  "notes": "No evidence promoted by this policy. No device operations."
+}
