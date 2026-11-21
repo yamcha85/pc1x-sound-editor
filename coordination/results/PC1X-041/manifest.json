@@ -17,8 +17,20 @@
     "targeted_python": {"run": 22, "passed": 22, "failed": 0},
     "full_python": {"run": 273, "passed": 273, "failed": 0, "environment": "PYTHONPATH=.local-test-deps"},
     "android_catalog_generator_check": "pass",
-    "gradle_clean_tasks": ["testDebugUnitTest", "assembleDebug", "assembleDebugAndroidTest"],
+    "gradle_tasks": ["testDebugUnitTest", "assembleDebug", "assembleDebugAndroidTest"],
     "gradle_jvm": {"run": 117, "failed": 0, "errors": 0, "skipped": 32},
+    "previous_ci": {
+      "head": "ca5890390ce8836d4c419720ad4d0aa99a2031a8",
+      "device": "GitHub Actions Android 11 emulator",
+      "instrumentation_tests": {"run": 11, "failed": 1},
+      "failure": "TabletMainActivityTest.kt:85; OFFLINE status not in viewport after Activity recreation",
+      "evidence_artifact_id": 14707655604
+    },
+    "current_branch_ci": "pending_after_push",
+    "android_ui_fixes": [
+      "Responsive AdvancedHeader: title row plus 3-column tab rows below 900 dp",
+      "After Activity recreation, scroll status into view and assert full tab label visibility"
+    ],
     "connected_android_test": {
       "status": "blocked",
       "device": "Lenovo TB370FU Android 15",
@@ -38,14 +50,14 @@
     {
       "path": "android/app/build/outputs/apk/debug/app-debug.apk",
       "storage": "local_only",
-      "size_bytes": 9338507,
-      "sha256": "4db6b5cd75be2826e9c6856bf9ddb198f41b58fbffb1018084782fab766ed988"
+      "size_bytes": 9722900,
+      "sha256": "88e8c54095e5ca8fc4af0a62a7a2a79427874300dea9c106f6a50bb971f972bd"
     },
     {
       "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
       "storage": "local_only",
-      "size_bytes": 5180954,
-      "sha256": "b13b09a181b53a39cd181c424f4a717b5730dc8ef158d58b8a404a5f91742938"
+      "size_bytes": 5217982,
+      "sha256": "2adf71498d30fc7c24e5adcea064e30ebf4aa502ad1b22b6c7791008f0e11727"
     }
   ]
 }
