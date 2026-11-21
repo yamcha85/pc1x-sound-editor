@@ -747,12 +747,12 @@
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-050-run-semantic-tests.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-050",
-      "status": "in_progress",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "created_at_utc": "2026-11-21T15:06:46.437Z",
       "claimed_at_utc": "2026-11-21T15:08:42.246Z",
-      "updated_at_utc": "2026-11-21T15:08:42.246Z",
-      "completed_at_utc": null
+      "updated_at_utc": "2026-11-21T17:32:00Z",
+      "completed_at_utc": "2026-11-21T17:32:00Z"
     },
     {
       "id": "C-PC1X-051",
@@ -763,12 +763,12 @@
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-051-evidence-priority.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-051",
-      "status": "pending",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "created_at_utc": "2026-11-21T15:06:46.437Z",
-      "claimed_at_utc": null,
-      "updated_at_utc": "2026-11-21T15:06:46.437Z",
-      "completed_at_utc": null
+      "claimed_at_utc": "2026-11-21T17:32:00Z",
+      "updated_at_utc": "2026-11-21T17:32:00Z",
+      "completed_at_utc": "2026-11-21T17:32:00Z"
     },
     {
       "id": "C-PC1X-052",
