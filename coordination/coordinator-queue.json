@@ -514,6 +514,23 @@
       "updated_at_utc": "2026-11-21T04:34:52Z",
       "completed_at_utc": "2026-11-21T04:34:52Z",
       "evidence": "Source inspection and GitHub branch compare; 3 ahead / 44 behind main, no Gradle or device execution, 0/56 writable"
+    },
+    {
+      "id": "C-PC1X-037",
+      "title": "Revisione sicurezza e QA tablet dell'anteprima JSON PC1X-038",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-036"
+      ],
+      "task_file": "coordination/reviews/PC1X-038.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-037",
+      "created_at_utc": "2026-11-21T05:36:49Z",
+      "claimed_at_utc": "2026-11-21T05:36:49Z",
+      "updated_at_utc": "2026-11-21T05:36:49Z",
+      "completed_at_utc": "2026-11-21T05:36:49Z",
+      "evidence": "Source/report/manifest/branch compare reviewed; tablet QA reported by Codex, not independently rerun; 0/56 writable"
     }
   ]
 }
