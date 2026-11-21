@@ -34,7 +34,13 @@
       "result": "pass",
       "jobs": ["build", "unittest", "validate", "validate-queue", "external-patch-conformance", "tablet-offline-ux", "emulator-fake-lifecycle"]
     },
-    "test_changes_after_ci": "Two Compose test robustness fixes are local and require a new CI run after push.",
+    "test_changes_after_ci": "Two Compose test robustness fixes are included in ecf65afa72bfb347bbc91e5123910da693a2934c and passed on Lenovo tablet; GitHub Actions did not start jobs for billing/spending-limit failure.",
+    "latest_ci_block": {
+      "head": "ecf65afa72bfb347bbc91e5123910da693a2934c",
+      "result": "blocked_before_steps",
+      "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+      "scope": "All GitHub Actions jobs on this push; no source test failure reported."
+    },
     "android_ui_fixes": [
       "Responsive AdvancedHeader: title row plus 3-column tab rows below 900 dp",
       "After Activity recreation, scroll status into view and assert full tab label visibility"
@@ -67,7 +73,7 @@
       "midi_messages_sent": false,
       "pc1x_connection_verified": false
     },
-    "remaining_gates": ["rerun CI after local Compose test changes", "real SAF document picker import/export roundtrip", "full TalkBack accessibility review"]
+    "remaining_gates": ["restore GitHub Actions billing/spending limit and rerun CI on current head", "real SAF document picker import/export roundtrip", "full TalkBack accessibility review"]
   },
   "artifacts": [
     {
