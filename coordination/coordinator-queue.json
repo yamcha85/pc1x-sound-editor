@@ -635,6 +635,23 @@
       "updated_at_utc": "2026-11-21T11:42:00Z",
       "completed_at_utc": "2026-11-21T11:42:00Z",
       "evidence": "GitHub compare: Android branches 036 1/74, 037 3/69, 038 8/63 ahead/behind; report and integration gate; no Gradle/device tests; 0/56 writes"
+    },
+    {
+      "id": "C-PC1X-044",
+      "title": "Diagnosi indipendente CI e regressione emulator PR #1",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-043"
+      ],
+      "task_file": "coordination/coordinator-results/C-PC1X-044/REPORT.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-044",
+      "created_at_utc": "2026-11-21T12:38:10.052Z",
+      "claimed_at_utc": "2026-11-21T12:38:10.052Z",
+      "updated_at_utc": "2026-11-21T12:38:10.052Z",
+      "completed_at_utc": "2026-11-21T12:38:10.052Z",
+      "evidence": "Actual GitHub Actions logs: Python queue validator P0 and coordinator path errors; emulator 11 tests, one Compose isDisplayed assertion failure; Codex PC1X-041 owns fixes."
     }
   ]
 }
