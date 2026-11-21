@@ -315,7 +315,7 @@
       "id": "PC1X-018",
       "title": "Editor Android offline: anteprima modifiche e rollback senza esportazione o MIDI",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-016",
         "PC1X-017",
@@ -324,10 +324,12 @@
       "task_file": "coordination/tasks/PC1X-018-offline-edit-preview.md",
       "result_dir": "coordination/results/PC1X-018",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
+      "claimed_at_utc": "2026-11-21T15:11:47Z",
       "submitted_at_utc": null,
       "result_commit": null,
-      "blocking_reason": "No sufficiently verified general PC1X parameter mapping and allowlist for editing; only read-only in-memory preview delivered."
+      "blocking_reason": "Review existing offline preview against task; no verified general write allowlist (0/56), so controls remain disabled per fail-closed requirement.",
+      "updated_at_utc": "2026-11-21T15:11:47Z",
+      "result_branch": "codex/pc1x-018-offline-edit-preview"
     },
     {
       "id": "PC1X-019",
