@@ -1,0 +1,16 @@
+$ python -m tools.validate_pc1x_semantic_document schemas/examples/pc1x-semantic-contract-v1-synthetic.json
+exit=0
+VALID: semantic metadata only; NOT authorization to write PC1X
+
+
+
+$ python -m tools.validate_pc1x_semantic_document <synthetic capability.writable=true>
+exit=1
+
+INVALID: schema: False was expected at ['parameters', 0, 'capability', 'writable']
+
+
+$ python -m tools.validate_pc1x_semantic_document <malformed JSON>
+exit=2
+
+VALIDATION ERROR: Expecting value: line 1 column 19 (char 18)
