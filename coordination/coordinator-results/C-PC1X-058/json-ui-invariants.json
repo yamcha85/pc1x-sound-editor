@@ -1,0 +1,83 @@
+{
+  "contract": "pc1x-json-ui-parity/1",
+  "target": {
+    "instrument": "Kurzweil PC1X",
+    "os": "1.01",
+    "other_os_verified": false
+  },
+  "baseline": {
+    "candidate_fields": 56,
+    "writable_fields": 0
+  },
+  "invariants": [
+    {
+      "id": "C01",
+      "when": "field.access == candidate_read_only",
+      "then": [
+        "field.visible == true",
+        "field.can_edit == false",
+        "field.can_apply == false"
+      ]
+    },
+    {
+      "id": "C02",
+      "when": "source.sha256 matches local frame",
+      "then": [
+        "frame_bytes_identical == true",
+        "instrument_identity_verified == false",
+        "os_identity_verified == false",
+        "program_identity_verified == false"
+      ]
+    },
+    {
+      "id": "C03",
+      "when": "field.evidence == PC2 or source.os == 2.02",
+      "then": [
+        "pc1x_os101_write_verified == false",
+        "field.can_apply == false"
+      ]
+    },
+    {
+      "id": "C04",
+      "when": "patch.mode == dry_run",
+      "then": [
+        "patch.can_apply == false",
+        "patch.can_transmit == false",
+        "patch.can_serialize_installable == false"
+      ]
+    },
+    {
+      "id": "C05",
+      "when": "source identity or range or dependencies are unknown",
+      "then": [
+        "validation.status == blocked",
+        "field.can_edit == false"
+      ]
+    },
+    {
+      "id": "C06",
+      "when": "patch has duplicate field-layer keys or malformed JSON or unknown schema",
+      "then": [
+        "validation.status == rejected",
+        "midi_tx_count == 0"
+      ]
+    },
+    {
+      "id": "C07",
+      "when": "candidate is promoted to writable",
+      "then": [
+        "require evidence gate C-PC1X-057",
+        "require separate hardware consent",
+        "do not infer from this contract"
+      ]
+    }
+  ],
+  "scope": "documentation_only",
+  "prohibited": [
+    "hardware_write",
+    "MIDI_TX",
+    "SysEx_TX",
+    "firmware_flash",
+    "publishing_proprietary_dump"
+  ]
+}
