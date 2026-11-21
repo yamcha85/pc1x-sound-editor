@@ -4,21 +4,46 @@
   "result_branch": "main",
   "app_source_commit": "2af075b5b29a149b3b6574ee78952f09cbd09496",
   "generated_at_utc": "2026-11-21T18:56:02Z",
+  "review_follow_up_base_commit": "2e34b2f8c130ace070cc3ecee097210023376a83",
+  "review_follow_up_at_utc": "2026-11-21T22:49:04Z",
+  "review_status": "partial; real SAF picker and CreateDocument roundtrip remain unverified; task remains submitted and not accepted",
   "artifacts": [
     {
       "path": "EXTERNAL-AI-PROMPT.md",
-      "bytes": 939,
-      "sha256": "be93186fe5d5c643fc043572fb1b24f9a5f5937aeffaf168ee50e1c0326613f7"
+      "bytes": 1711,
+      "sha256": "7d08cff3055e74d1a4b9cd63daccce177f9dc45d87876f08c698f991c270a2b6"
     },
     {
       "path": "REPORT.md",
-      "bytes": 2021,
-      "sha256": "906e6c73cf911806f294b3bae59bac8c23f747c50be60bd62e739fd5f0e99547"
+      "bytes": 3549,
+      "sha256": "ed45214aeb7e19f01dd31a2a2c98ec39daaeb47b8b1bee1d46b96668addf6105"
     },
     {
       "path": "sample-patch.synthetic.json",
       "bytes": 792,
       "sha256": "a022ec364d2ea722085ed66116c94dce8b710ee3341a6e9271c1aaf69240758b"
+    },
+    {
+      "path": "review-correction-python.log",
+      "bytes": 317,
+      "sha256": "fc5a2546749702511b0ded074af441ac88a7c4489f8d007c000f1ac86d61330e"
+    },
+    {
+      "path": "review-correction-gradle.log",
+      "bytes": 1685,
+      "sha256": "d7b8caedee628ed162c043f68b34589514c0f0af6497e19c4d27203b150f5fe4"
+    },
+    {
+      "path": "../../../tests/test_external_patch_schema_prompt_parity.py",
+      "bytes": 2863,
+      "sha256": "8d85b2afc8197311ddc34caf8f3de684cb18e7e48e46329c17f2bd5f5d7303b6"
     }
-  ]
+  ],
+  "verification": {
+    "schema_prompt_example_android_preview_parity": "passed; 1 Python unittest",
+    "android_unit_tests": {"total": 128, "failures": 0, "errors": 0, "skipped": 32},
+    "tablet_or_emulator_saf_test": "not run; neither device nor emulator is available",
+    "midi_tx": false,
+    "pc1x_connected": false
+  }
 }
