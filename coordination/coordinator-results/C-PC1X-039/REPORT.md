@@ -1,7 +1,7 @@
 # C-PC1X-039 — Dependency gate (21/11/2026)
 
 ## Controllo effettivamente eseguito
-Lette entrambe le code JSON su main e costruita una mappa id→status; risolte tutte le dipendenze dei task Codex pending/submitted (7 task, 17 archi). Nessun riferimento mancante tra gli archi controllati.
+Lette entrambe le code JSON su main e costruita una mappa id→status; risolte tutte le dipendenze dei task Codex pending/submitted (7 task, 16 archi). Nessun riferimento mancante tra gli archi controllati.
 
 ## Risultati
 - PC1X-018 **pending**: PC1X-016, PC1X-017 e PC1X-039 risultano tutti **accepted**. È quindi pronto *per dipendenze di coda*, non per integrazione o esecuzione sicura; il suo scope va comunque letto prima di claim.
