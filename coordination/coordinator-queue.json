@@ -863,6 +863,19 @@
       "updated_at_utc": "2026-11-21T20:41:36Z",
       "completed_at_utc": "2026-11-21T20:41:36Z",
       "evidence": "Machine-readable fail-closed policy; no hardware or Android tests"
+    },
+    {
+      "id": "C-PC1X-058",
+      "title": "Contratto di parità JSON esterna e UI Android read-only",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-057"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-058-json-ux-parity.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-058",
+      "evidence": "7 machine-readable invariants; static review only; no Android build or hardware"
     }
   ]
 }
