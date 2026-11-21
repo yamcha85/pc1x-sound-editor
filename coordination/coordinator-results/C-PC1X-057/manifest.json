@@ -1,0 +1,19 @@
+{
+  "task_id": "C-PC1X-057",
+  "status": "done",
+  "artifacts": [
+    {
+      "path": "parameter-promotion-gate.json",
+      "storage": "git"
+    },
+    {
+      "path": "REPORT.md",
+      "storage": "git"
+    }
+  ],
+  "tests": {
+    "static_review": "passed",
+    "android_build": "not_run",
+    "hardware": "not_run"
+  }
+}
