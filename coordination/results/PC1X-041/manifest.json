@@ -1,0 +1,51 @@
+{
+  "task_id": "PC1X-041",
+  "date_utc": "2026-11-21",
+  "branch": "codex/pc1x-android-integrated-review",
+  "pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/1",
+  "base_commit_before_task_changes": "8f38e3fba71b5d01de0df9a795a2857203941364",
+  "scope": {
+    "queue_priority_p0_test": "pass",
+    "coordinator_queue_legacy_task_path_test": "pass",
+    "external_patch_json_depth_guard": "pass",
+    "parameter_write_allowlist_verified": "0/56",
+    "can_apply": false,
+    "midi_or_sysex_sent": false,
+    "pc1x_hardware_connected": false
+  },
+  "tests": {
+    "targeted_python": {"run": 22, "passed": 22, "failed": 0},
+    "full_python": {"run": 273, "passed": 273, "failed": 0, "environment": "PYTHONPATH=.local-test-deps"},
+    "android_catalog_generator_check": "pass",
+    "gradle_clean_tasks": ["testDebugUnitTest", "assembleDebug", "assembleDebugAndroidTest"],
+    "gradle_jvm": {"run": 117, "failed": 0, "errors": 0, "skipped": 32},
+    "connected_android_test": {
+      "status": "blocked",
+      "device": "Lenovo TB370FU Android 15",
+      "reason": "UTP DeviceProviderProfileManager.writeToFile failed with FileNotFoundException: Invalid file path; 0 device tests ran"
+    },
+    "tablet_install": {
+      "status": "blocked",
+      "reason": "ADB Wi-Fi transfer failed with EOF; APK not installed"
+    },
+    "tablet_visual_qa": "not_run"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-041/REPORT.md",
+      "storage": "git"
+    },
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "storage": "local_only",
+      "size_bytes": 9338507,
+      "sha256": "4db6b5cd75be2826e9c6856bf9ddb198f41b58fbffb1018084782fab766ed988"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "storage": "local_only",
+      "size_bytes": 5180954,
+      "sha256": "b13b09a181b53a39cd181c424f4a717b5730dc8ef158d58b8a404a5f91742938"
+    }
+  ]
+}

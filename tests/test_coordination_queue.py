@@ -17,7 +17,9 @@ class CoordinationQueueTests(unittest.TestCase):
         self.assertEqual(len(ids), len(q["tasks"]))
         for t in q["tasks"]:
             self.assertIn(t["status"], ALLOWED_STATES)
-            self.assertGreaterEqual(t["priority"], 1)
+            # 0 is the queue's valid P0 (highest urgency) priority.
+            self.assertIs(type(t["priority"]), int)
+            self.assertIn(t["priority"], range(0, 4))
             self.assertIn(t["owner"], ("PC1X Next", "ChatGPT coordinator"))
             self.assertTrue((ROOT / t["task_file"]).is_file(), t["id"])
             self.assertTrue(t["result_dir"].startswith("coordination/results/"))

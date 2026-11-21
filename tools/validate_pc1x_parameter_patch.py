@@ -19,6 +19,35 @@ ROOT_KEYS = {"schema_version", "instrument", "mode", "source_program", "changes"
 SOURCE_KEYS = {"os_version", "program_identity", "sha256"}
 CHANGE_KEYS = {"parameter_id", "layer_index", "expected_current_value", "proposed_value", "reason"}
 SHA = re.compile(r"^[a-f0-9]{64}$")
+MAX_JSON_DEPTH = 32
+
+def _exceeds_json_depth(text, maximum=MAX_JSON_DEPTH):
+    """Bound JSON container nesting before calling the recursive stdlib parser.
+
+    Braces inside quoted strings are data, not structure. Syntax validation is
+    still delegated to json.loads; this scan only enforces the resource limit.
+    """
+    depth = 0
+    quoted = False
+    escaped = False
+    for char in text:
+        if quoted:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                quoted = False
+            continue
+        if char == '"':
+            quoted = True
+        elif char in "[{":
+            depth += 1
+            if depth > maximum:
+                return True
+        elif char in "]}":
+            depth -= 1
+    return False
 
 def _kind(value):
     if type(value) is bool:
@@ -172,8 +201,11 @@ def main():
     parser.add_argument("patch", type=Path, help="JSON file supplied by user or external AI")
     args = parser.parse_args()
     try:
-        data = json.loads(args.patch.read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError, RecursionError) as exc:
+        raw = args.patch.read_text(encoding="utf-8")
+        if _exceeds_json_depth(raw):
+            raise ValueError("JSON nesting exceeds the supported limit")
+        data = json.loads(raw)
+    except (OSError, UnicodeError, ValueError, RecursionError) as exc:
         result = {"schema_version": "0.1", "can_apply": False, "status": "invalid",
                   "issues": [_issue("invalid_json", "Patch file is not readable valid JSON")],
                   "changes": []}
