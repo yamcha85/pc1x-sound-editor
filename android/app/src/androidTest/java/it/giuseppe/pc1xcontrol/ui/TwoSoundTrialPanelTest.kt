@@ -23,7 +23,7 @@ class TwoSoundTrialPanelTest {
         compose.onNodeWithText("Solar Lead · User 001").assertIsDisplayed()
         compose.onNodeWithText("SOUND B · NEW DESIGN").assertIsDisplayed()
         compose.onNodeWithText("Aurora Lead").assertIsDisplayed()
-        compose.onNodeWithText("No files to choose here", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("no files to choose here", substring = true).assertIsDisplayed()
         compose.onNodeWithText("WHY THE TEST IS DISABLED").assertIsDisplayed()
         compose.onNodeWithTag("disabled-trial-sound-a").assertIsNotEnabled()
         compose.onNodeWithTag("disabled-trial-sound-b").assertIsNotEnabled()
