@@ -38,3 +38,8 @@ No proprietary Program, dump, SysEx, audio or firmware data is included.
 ## Limits
 
 QA covered the real tablet UI and offline navigation. It did not validate MIDI, PC1X audio, SysEx, Program writes, or editable parameter behavior. All 56 parameter fields remain read-only; the generic write allowlist remains zero.
+
+
+## Riesecuzione dopo il consolidamento — 2026-11-21
+
+Dopo il merge del main aggiornato nel branch PC1X-043, ho rieseguito la suite Python completa (**289/289** passati) e la build Android completa: \`:app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest\` — **BUILD SUCCESSFUL**, 117 test JVM (85 passati, 32 skip), zero errori/fallimenti. La build ha completato 73 task, tutti up-to-date. I log aggiornati sono \`integrated-python-suite.log\` e \`integrated-gradle-build.log\`. La QA visiva sul Lenovo TB370FU già descritta sopra resta la verifica tablet di questo task; non ho reinstallato né eseguito nuove prove MIDI.

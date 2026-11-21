@@ -116,6 +116,42 @@
       "path": "coordination/results/PC1X-043/screenshots/parameter-detail-landscape.png",
       "bytes": 256615,
       "sha256": "0c66d985db189fd895baae447f429e764d005f952565274d2bd9dd5e292f86e7"
+    },
+    {
+      "path": "coordination/results/PC1X-043/integrated-python-suite.log",
+      "size_bytes": 41008,
+      "sha256": "95248384d9b64a01c4333bddfe01a3786cd501d91ed0cb537707774df121611a",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-043/integrated-gradle-build.log",
+      "size_bytes": 4721,
+      "sha256": "4cf1ca92d835e6d4aecc2d054d8aa4c29001d4c15952861207256acaf7dde8d8",
+      "storage": "git"
     }
-  ]
+  ],
+  "integrated_main_revalidation": {
+    "source_commit": "5b204cbfa91edecc41b88dc5c53d2253822b90fd",
+    "python": {
+      "command": "python -m unittest discover -s tests -v",
+      "run": 289,
+      "passed": 289,
+      "failed": 0,
+      "errors": 0,
+      "sha256": "95248384d9b64a01c4333bddfe01a3786cd501d91ed0cb537707774df121611a"
+    },
+    "gradle": {
+      "command": ":app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon",
+      "result": "BUILD SUCCESSFUL",
+      "tests": 117,
+      "passed": 85,
+      "skipped": 32,
+      "failed": 0,
+      "errors": 0,
+      "tasks": "73 up-to-date",
+      "sha256": "4cf1ca92d835e6d4aecc2d054d8aa4c29001d4c15952861207256acaf7dde8d8"
+    },
+    "hardware_midi_or_sysex_sent": false,
+    "pc1x_test_run": false
+  }
 }
