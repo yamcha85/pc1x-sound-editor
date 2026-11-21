@@ -799,6 +799,22 @@
       "updated_at_utc": "2026-11-21T15:38:34Z",
       "completed_at_utc": "2026-11-21T15:38:34Z",
       "evidence": "56 distinct IDs, 58 byte positions, grouped families, OS1.01 evidence priority; metadata only; 0 writable"
+    },
+    {
+      "id": "C-PC1X-054",
+      "title": "Revisionare e decidere consegne Android PC1X-041/042/043 integrate",
+      "priority": 0,
+      "depends_on": [
+        "C-PC1X-050"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-054-review-merged-android.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-054",
+      "status": "in_progress",
+      "owner": "ChatGPT coordinator",
+      "created_at_utc": "2026-11-21T17:42:14Z",
+      "claimed_at_utc": "2026-11-21T17:42:14Z",
+      "updated_at_utc": "2026-11-21T17:42:14Z",
+      "completed_at_utc": null
     }
   ]
 }
