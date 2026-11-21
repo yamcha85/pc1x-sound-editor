@@ -1,49 +1,29 @@
 {
-  "task": "PC1X-015",
+  "task_id": "PC1X-015",
   "artifacts": [
     {
-      "path": ".github/workflows/android.yml",
-      "sha256": "5de98003a797ee9d77dd34bd4631842e793adef0a9e33b58322b54a82bb77992",
-      "size_bytes": 1416,
-      "storage": "git"
-    },
-    {
-      "path": "android/README.md",
-      "sha256": "fb2f8944c7bcffca2259bc9e0b4f84c6ea714727c814a5de88379ca06c739d06",
-      "size_bytes": 1977,
-      "storage": "git"
-    },
-    {
-      "path": "android/app/src/androidTest/java/it/pc1x/offline/OfflineViewerTest.kt",
-      "sha256": "968ee7afe9026dc0ee439230439f1c1983255ad5159f2be96aefc1f7fb686176",
-      "size_bytes": 2403,
-      "storage": "git"
-    },
-    {
-      "path": "android/app/src/main/java/it/pc1x/offline/MainActivity.kt",
-      "sha256": "cf23053b449a2a1e91bb806e039f1a596f6cc2a663f914a22513ee06a45dc156",
-      "size_bytes": 3877,
-      "storage": "git"
-    },
-    {
-      "path": "android/app/src/main/java/it/pc1x/offline/SyntheticRepository.kt",
-      "sha256": "e0e1cadc838590ca0c3db9b22e2bc35556c14fb3e62c0c300f9c568e5f738ed4",
-      "size_bytes": 1405,
-      "storage": "git"
-    },
-    {
-      "path": "android/app/src/test/java/it/pc1x/offline/SyntheticRepositoryTest.kt",
-      "sha256": "c22486f59cb8f3d51ec6a65b2b11ccc8e974c9ea420527c5c6bbaf8c643400aa",
-      "size_bytes": 973,
-      "storage": "git"
-    },
-    {
       "path": "coordination/results/PC1X-015/REPORT.md",
-      "sha256": "e43a16f90e3e5fbf1ac48763837957d1bbbbf4943754af3e3d651e2c5903eec3",
-      "size_bytes": 1368,
+      "sha256": "c971e9a006cd0eb8bbae2a45c510f09058ec062dcefc8bd2ad5e8bb396d01357",
+      "size": 1281,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-015/codec-portrait.log",
+      "sha256": "e844dbd8919dd0a3ab9066df84e071597e1b0b3111ac9375584fffa940d76f6b",
+      "size": 2802,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-015/codec-landscape.log",
+      "sha256": "ceb255484212c2a690553107945c75d0bcae876cf9f491aab0a1c674a1d75a0d",
+      "size": 2802,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ResearchLayerViewTest.kt",
+      "sha256": "298d26ef558d25347b7846da25a646b221d33d34514562a891218563db357540",
+      "size": 4977,
       "storage": "git"
     }
-  ],
-  "ui_tests": "compiled but not run",
-  "hardware_tested": false
+  ]
 }

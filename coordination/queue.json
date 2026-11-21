@@ -163,7 +163,7 @@
       "result_commit": "e115def",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-21T11:42:00Z",
-      "result_branch": "codex/pc1x-009-algorithm-contexts",
+      "result_branch": "main",
       "review_file": "coordination/reviews/PC1X-009.md",
       "review_scope": "PC2 Manager offline contextual algorithm 1/2/3 observations only; rollback not byte-identical; no PC1X write proof.",
       "completed_at_utc": "2026-11-21T11:42:00Z"
@@ -254,7 +254,7 @@
       "result_commit": "c217764",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T21:01:45Z",
-      "result_branch": "codex/pc1x-014-tablet-qa"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-015",
@@ -273,7 +273,7 @@
       "result_commit": "7fca749",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T21:05:46Z",
-      "result_branch": "codex/pc1x-015-tablet-codec"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-016",
@@ -315,7 +315,7 @@
       "id": "PC1X-018",
       "title": "Editor Android offline: anteprima modifiche e rollback senza esportazione o MIDI",
       "priority": 1,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [
         "PC1X-016",
         "PC1X-017",
@@ -324,10 +324,12 @@
       "task_file": "coordination/tasks/PC1X-018-offline-edit-preview.md",
       "result_dir": "coordination/results/PC1X-018",
       "owner": "PC1X Next",
-      "claimed_at_utc": null,
-      "submitted_at_utc": null,
-      "result_commit": null,
-      "blocking_reason": "No sufficiently verified general PC1X parameter mapping and allowlist for editing; only read-only in-memory preview delivered."
+      "claimed_at_utc": "2026-11-21T15:11:47Z",
+      "submitted_at_utc": "2026-11-21T15:15:45Z",
+      "result_commit": "1ae97d60874bc4e9ffea0c963b88c0559e58af61",
+      "blocking_reason": null,
+      "updated_at_utc": "2026-11-21T15:15:45Z",
+      "result_branch": "codex/pc1x-018-offline-edit-preview"
     },
     {
       "id": "PC1X-019",
@@ -672,7 +674,7 @@
       "result_commit": "e5fc886",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T19:42:01Z",
-      "result_branch": "codex/pc1x-036-parameter-catalog"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-037",
@@ -692,7 +694,7 @@
       "result_commit": "3949422",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T19:45:14Z",
-      "result_branch": "codex/pc1x-037-typed-editor"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-038",
@@ -711,7 +713,7 @@
       "result_commit": "91b1317",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T20:55:17Z",
-      "result_branch": "codex/pc1x-038-external-patch"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-039",
@@ -754,13 +756,13 @@
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_commit": "ca58903",
-      "result_branch": "codex/pc1x-android-integrated-review"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-041",
       "title": "Sbloccare PR #1 Android: riallineamento main, 3 regressioni Python e QA UI",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-040"
       ],
@@ -769,10 +771,12 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T12:22:00Z",
       "claimed_at_utc": "2026-11-21T12:23:59Z",
-      "updated_at_utc": "2026-11-21T12:23:59Z",
-      "submitted_at_utc": null,
+      "updated_at_utc": "2026-11-21T17:00:58Z",
+      "submitted_at_utc": "2026-11-21T17:00:58Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_commit": "4bff7e08c51adeaa066e2ab55469cfac3c8d15e5",
+      "result_branch": "main"
     },
     {
       "id": "PC1X-042",
@@ -808,6 +812,24 @@
       "created_at_utc": "2026-11-21T15:20:06.131Z",
       "claimed_at_utc": null,
       "updated_at_utc": "2026-11-21T15:20:06.131Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-044",
+      "title": "Preparare due prove controllate: preset originale e nuovo suono PC1X",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-041"
+      ],
+      "task_file": "coordination/tasks/PC1X-044-two-preset-safe-transfer.md",
+      "result_dir": "coordination/results/PC1X-044",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T15:24:05.615Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:24:05.615Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null

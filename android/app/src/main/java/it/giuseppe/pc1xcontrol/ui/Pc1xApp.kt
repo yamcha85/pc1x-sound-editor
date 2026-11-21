@@ -378,6 +378,7 @@ fun Pc1xApp(controller: Pc1xController) {
                 }
 
                 if (!showAllSounds && showAdvanced && advancedTab == "SOUND DESIGN") SoundDesignBriefPanel()
+                if (!showAllSounds && showAdvanced && advancedTab == "PARAMETERS") ParameterCatalogPanel()
                 if (!showAllSounds && showAdvanced && advancedTab == "MIDI SETUP") AdvancedControlsCard(
                     programText, enabled = state.transmitReady, onProgramChanged = { programText = it },
                     onSend = {
@@ -1026,26 +1027,51 @@ private fun AdvancedHeader(selectedTab: String, onTabSelected: (String) -> Unit,
         shape = RoundedCornerShape(18.dp),
         colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = Color(0xFF142A35)),
     ) {
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text("ADVANCED CONTROL", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text(when (selectedTab) { "ZONES" -> "Keyboard splits and layers"; "ARPEGGIATOR" -> "Rhythmic performance"; "SYSEX" -> "Capture and compare object dumps"; "SOUND DESIGN" -> "Describe a sound"; else -> "MIDI configuration and diagnostics" }, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("ZONES", "ARPEGGIATOR", "MIDI SETUP", "SYSEX").forEach { tab ->
-                    FilledTonalButton(
-                        onClick = { onTabSelected(tab) },
-                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (selectedTab == tab) Color(0xFF176078) else Color(0xFF202A36)),
-                        shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.height(44.dp),
-                    ) { Text(tab, fontWeight = FontWeight.Bold) }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val compact = maxWidth < 900.dp
+            val tabs = listOf("PARAMETERS", "ZONES", "ARPEGGIATOR", "MIDI SETUP", "SYSEX")
+            val rows = if (compact) tabs.chunked(3) else listOf(tabs)
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 8.dp)) {
+                        Text("ADVANCED CONTROL", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Text(
+                            when (selectedTab) {
+                                "ZONES" -> "Keyboard splits and layers"
+                                "ARPEGGIATOR" -> "Rhythmic performance"
+                                "SYSEX" -> "Capture and compare object dumps"
+                                "SOUND DESIGN" -> "Describe a sound"
+                                "PARAMETERS" -> "Program parameters · read-only"
+                                else -> "MIDI configuration and diagnostics"
+                            },
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                        )
+                    }
+                    OutlinedButton(onClick = onBack, shape = RoundedCornerShape(10.dp), modifier = Modifier.height(44.dp)) {
+                        Text("PROGRAMS")
+                    }
                 }
-                OutlinedButton(onClick = onBack, shape = RoundedCornerShape(10.dp), modifier = Modifier.height(44.dp)) {
-                    Text("PROGRAMS")
+                rows.forEach { rowTabs ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        rowTabs.forEach { tab ->
+                            FilledTonalButton(
+                                onClick = { onTabSelected(tab) },
+                                colors = ButtonDefaults.filledTonalButtonColors(containerColor = if (selectedTab == tab) Color(0xFF176078) else Color(0xFF202A36)),
+                                shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.weight(1f).height(44.dp),
+                            ) { Text(if (tab == "PARAMETERS") "PARAMS" else tab, fontWeight = FontWeight.Bold, maxLines = 1) }
+                        }
+                        repeat(3 - rowTabs.size) { Spacer(Modifier.weight(1f)) }
+                    }
                 }
             }
         }

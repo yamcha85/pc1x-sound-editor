@@ -1,0 +1,12 @@
+# Android integration review — 2026-11-21
+
+Branch `codex/pc1x-android-integrated-review`, based on `main` 365522b, cherry-picks 036 → 037 → 038 in dependency order and the physical-tablet tests/reports for 014/015. Main is not modified. Historical manifests were independently checked against their corresponding commit snapshots: 036 `27cd4da`, 037 `57047da`, 038 `87861b8`, 014 `3c89ae0`, 015 `a8a334b`; all git artifact hashes/lengths matched. Later commits intentionally alter shared files, so old manifests attest their own snapshots, not the integrated tip.
+
+- `python tools/generate_android_parameter_catalog.py --check`: PASS.
+- `test_android_catalog_generation.py` and `test_pc1x_backup_metadata.py`: PASS.
+- `gradlew testDebugUnitTest assembleDebug assembleDebugAndroidTest`: PASS.
+- 272 Python tests: 270 PASS, two failures reproduced on untouched base `365522b` (271 tests, same two failures). `test_ext12_excessive_json_depth_cli_fails_closed`: on Windows Python 3.12.14, stdlib accepts the 2000-deep JSON array; CLI returns exit 0, `status=invalid`, `can_apply=false`, whereas test expects exit 2. Android `StrictProposalJson` independently rejects nesting >32. `test_coordinator_tasks_belong_here_and_files_exist`: coordinator queue records C-PC1X-033/034/036/037/040/041/043 use review or results paths instead of the test's required `coordination/coordinator-tasks/` prefix. The coordinator queue is owned by the coordinator and was not modified.
+- `SyntheticTypedEditor` has no production source references outside its own TEST_ONLY object; real `OfflineEditSession` has no reference to it, no write or export API, and registry enforces 0/56 writable. This is a source-reference check and unit-test evidence, not a proof against all future changes.
+- Prior physical tablet tests are documented in PC1X-014/015/038. A new integrated-branch tablet run was attempted; wireless ADB disconnected during installation twice, so no fresh tablet run or accessibility certification is claimed. The tablet was previously successfully tested and was asked to be kept awake. A new instrumented search/layer read-only test has been added but remains unexecuted on device. File picker complete save/open and compact/no-scroll UX remain pending.
+
+No merge, PC1X device test, MIDI output, firmware operation, raw Program publication or audio. Coordinator review and the unresolved integration gates remain required.

@@ -128,6 +128,19 @@ class ExternalPatchConformance(unittest.TestCase):
         self.assertFalse(result["can_apply"])
         self.assertIn("invalid_json", codes(result))
 
+    def test_ext12_brackets_inside_json_strings_do_not_count_as_nesting(self):
+        script = Path(__file__).resolve().parents[1] / "tools" / "validate_pc1x_parameter_patch.py"
+        value = patch(); value["notes"] = "[" * 2000 + "]" * 2000
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "brackets_in_string.json"
+            target.write_text(json.dumps(value), encoding="utf-8")
+            process = subprocess.run([sys.executable, str(script), str(target)],
+                                     capture_output=True, text=True, timeout=15)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        result = json.loads(process.stdout)
+        self.assertFalse(result["can_apply"])
+        self.assertEqual(result["status"], "blocked")
+
     def test_ext12_invalid_utf8_cli_fails_closed(self):
         script = Path(__file__).resolve().parents[1] / "tools" / "validate_pc1x_parameter_patch.py"
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,31 +1,59 @@
 {
-  "task": "PC1X-014",
+  "task_id": "PC1X-014",
   "artifacts": [
     {
-      "path": "android/app/build.gradle.kts",
-      "sha256": "5ee32d7db6aec98da8f14abb2820fd4aea969a770aad090a7d001023b2bb0b28",
-      "size_bytes": 1354,
-      "storage": "git"
-    },
-    {
-      "path": "android/app/src/androidTest/java/it/pc1x/offline/OfflineViewerTest.kt",
-      "sha256": "cf6a482c38ad34665a3c8bfef27a17be215e92946b67ed7fd9ebe258ee535c97",
-      "size_bytes": 2086,
-      "storage": "git"
-    },
-    {
-      "path": "android/app/src/main/java/it/pc1x/offline/MainActivity.kt",
-      "sha256": "6d21f960a7761841314b2231d67b9d859f0fccdb49c9268857da203e501dcce6",
-      "size_bytes": 3785,
-      "storage": "git"
-    },
-    {
       "path": "coordination/results/PC1X-014/REPORT.md",
-      "sha256": "21658ca3e81bbb7f7da2e73a8180bb5b0522e1d4c8e92feafb1d9eb86642c75f",
-      "size_bytes": 1101,
+      "sha256": "805b16ea4289c5c872759b3f11ffbdb9103121b47f25c4833bfbca7ed8b545bc",
+      "size": 1289,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-014/tablet-portrait.png",
+      "sha256": "bf9c7165f27f06bc2da25e910aa96b349fadd82b6863e870a6cd797fcc5b45c2",
+      "size": 90298,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-014/tablet-landscape.png",
+      "sha256": "35ebf4a70dbb25776fd38628321ab60b1fdb62b2ebb864638f344c05d030781b",
+      "size": 96567,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-014/tablet-portrait.log",
+      "sha256": "ac9e4495b88e1b78217b29793725ea1f7711943bdc3ade379420ae197fad1470",
+      "size": 1454,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-014/tablet-landscape.log",
+      "sha256": "8ff56c19d6b349b481d06f17461894432829fd494074e237e5e275025ede7341",
+      "size": 1454,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-014/catalog-portrait.log",
+      "sha256": "9b63ee4df07b4fdca92e70adec0413ec796988cbcbee9e63970d8644e7d2634a",
+      "size": 1500,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-014/catalog-landscape.log",
+      "sha256": "8beda55ef0b37bfe1ac4c7e777fbce3e237f845bcfb571415dd5c0040f455d54",
+      "size": 1500,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ResearchLayerViewTest.kt",
+      "sha256": "ad96363cc0720351a9657a11d2ffbcc42fa6276d2be4798ad8a6c2780936c2f8",
+      "size": 2701,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanelTabletTest.kt",
+      "sha256": "7c6471ab4bb2d28d85f43e50ebfc164aa36ca0bc815ff7bf184dd9b5cf8e0b61",
+      "size": 2414,
       "storage": "git"
     }
-  ],
-  "ui_tests": "compiled but not run",
-  "hardware_tested": false
+  ]
 }

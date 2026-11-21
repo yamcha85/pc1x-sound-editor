@@ -14,3 +14,19 @@ TalkBack e verifiche dedicate con lettore di schermo sono fuori ambito per quest
 
 ## Vincoli
 Conservare 56/56 read-only e 0/56 writable, `canApply=false` per patch non provate; niente TX MIDI, SysEx outbound, firmware, device PC1X o prova fisica senza consenso. Main resta stabile. Nessun lavoro su split/loop o AI integrata.
+
+
+## Istruzione esecutiva del coordinatore — priorità immediata
+
+**Obiettivo unico:** consegnare PR #1 in stato revisionabile, con evidenza riproducibile e senza modificare main. Non aprire nuovi task/branch e non attendere altre istruzioni per attività software autorizzate. Completa PC1X-041 prima di lavori cosmetici o di nuove feature.
+
+**Ordine obbligatorio e criteri di uscita:**
+1. Prima di qualsiasi modifica acquisisci HEAD di main e HEAD della PR, confronta commit e diff, poi esegui merge ordinario di main nel branch PR. Se ci sono conflitti, risolvili senza perdere modifiche di altri agenti, documentando file e decisioni. Ricontrolla HEAD remoto prima del push. Non usare force-push. Verifica stato reale della PR dopo aggiornamento, non interpretare un mergeability temporaneamente unknown come conflitto.
+2. Esegui la suite Python completa e identifica nominalmente ogni failure. Correggi le tre anomalie note (P0, path dei coordinator-task, JSON depth) alla radice, con test negativi che dimostrino che input profondi non vengono mai accettati/applicati. Non cambiare P0 né allentare le guardie. Se la suite ha nuove failure, includile e risolvile o dichiara blocker preciso.
+3. Sul commit definitivo esegui e registra esiti/comandi: Python suite completa, generatore catalogo `--check`, Gradle `testDebugUnitTest assembleDebug assembleDebugAndroidTest`, test negativi JSON. Non usare un vecchio log per dichiarare PASS del nuovo HEAD.
+4. Esegui test strumentali reali su tablet/emulatore disponibile per apertura catalogo, ricerca, selezione layer, rotazione portrait/landscape, picker import, annullamento, export/roundtrip JSON e assenza di controlli di applicazione attivi. Registra modello/API, comandi, log e risultati. Se manca dispositivo/ADB, descrivi esattamente blocker e consegna la parte software senza spacciare compilazione per esecuzione; non installare su dispositivi senza autorizzazione specifica.
+5. Conferma esplicitamente da codice e test che 56/56 candidati sono read-only, 0/56 writable, `canApply=false`, nessun percorso di MIDI TX/SysEx outbound, nessun editor sintetico raggiungibile dalla sessione reale. Niente hardware PC1X.
+6. Aggiorna REPORT.md e manifest nel result_dir di 041 con commit SHA testato, main SHA incorporato, stato mergeability, conteggi PASS/FAIL/SKIP, differenze dal report precedente e limitazioni. Includi link alla PR #1. Non modificare le revisioni/stati di 036/037/038/040, che spettano al coordinatore.
+7. Imposta 041 a `submitted` **solo quando** report e manifest riflettono il commit effettivamente consegnato. Se una condizione impedisce di finire, imposta `blocked` con causa tecnica e prossimo passo verificabile. Non lasciare `in_progress` senza progresso.
+
+**Definizione di successo:** PR aggiornata rispetto a main, build Android riuscita, test software senza regressioni non spiegate, safety invariants intatti, QA strumentale documentata oppure blocco esplicito. Il merge in main resta riservato alla review del coordinatore. TalkBack non è un gate.

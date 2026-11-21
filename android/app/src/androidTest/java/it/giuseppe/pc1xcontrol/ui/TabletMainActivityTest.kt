@@ -49,6 +49,13 @@ class TabletMainActivityTest {
         ).bufferedReader().use { it.readText() }
         assertTrue("Emulator screenshot failed: $result $listing", listing.trimStart().startsWith("-") && listing.contains(name))
     }
+    private fun assertFullyVisibleText(label: String) {
+        val layouts = mutableListOf<TextLayoutResult>()
+        val action = compose.onNodeWithText(label, useUnmergedTree = true)
+            .fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action
+        assertTrue("Text layout unavailable: $label", action?.invoke(layouts) == true && layouts.isNotEmpty())
+        assertEquals("Text is truncated: $label", label.length, layouts.last().getLineEnd(0, visibleEnd = true))
+    }
     private fun openSysEx() {
         compose.onNodeWithText("ADVANCED").performClick()
         compose.onNodeWithText("SYSEX", substring = false).performClick()
@@ -66,7 +73,15 @@ class TabletMainActivityTest {
         compose.onNodeWithText("CHOOSE B").performScrollTo().assertIsDisplayed()
         screenshot("tablet-diff-landscape.png")
         compose.onNodeWithText("OPEN SIMULATION").performScrollTo().performClick()
-        compose.waitUntil(10_000) { compose.onAllNodes(hasText("New session: no saved simulation.")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(
+                hasText("New session: no saved simulation.") or hasText("Saved simulation restored.")
+            ).fetchSemanticsNodes().isNotEmpty()
+        }
+        // Tests may be rerun on a tablet that already contains the synthetic archive
+        // from a previous run. Reset the in-memory draft so assertions stay repeatable.
+        compose.onNodeWithText("RESET", substring = false).performScrollTo().performClick()
+        compose.onNodeWithText("Synthetic slots: 0 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("CHANGE SLOT 1").performScrollTo().performClick()
         compose.onNodeWithText("Synthetic slots: 1 / 0 / 0 / 0").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("UNDO").performScrollTo().performClick()
@@ -82,7 +97,12 @@ class TabletMainActivityTest {
         compose.activityRule.scenario.recreate()
         compose.waitForIdle()
         orientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, Configuration.ORIENTATION_PORTRAIT)
-        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+        // The SysEx screen is vertically scrolled before Activity recreation.
+        // Scroll to the status/header instead of assuming it remains in viewport.
+        compose.onNodeWithText("OFFLINE", substring = false).performScrollTo().assertIsDisplayed()
+        assertFullyVisibleText("ADVANCED CONTROL")
+        assertFullyVisibleText("ARPEGGIATOR")
+        assertFullyVisibleText("PROGRAMS")
         compose.onNodeWithText("COMPARE LOCAL PROGRAMS · READ ONLY").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("Orchestra · 128 sounds").assertIsDisplayed()
