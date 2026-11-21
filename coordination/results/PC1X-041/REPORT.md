@@ -172,3 +172,10 @@ Su richiesta dell'utente sono state integrate le quattro PR di consegna nell'ord
 Sull'insieme finale del codice Android/UI ho rieseguito la suite Python completa: **289/289 PASS**; generator check, compileall e `git diff --check`: PASS; Gradle `:app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest`: **BUILD SUCCESSFUL**, 117 test JVM (85 passati, 32 skip), 0 fallimenti/errori. I log finali sono `logs/final-main-python-suite.log` e `logs/final-main-gradle-build.log`. I controlli semantici PC1X-042 sono 16/16 passati con gli exit code CLI 0/1/2 già riportati nel relativo risultato.
 
 Il codice di scrittura resta fail-closed: 0/56 parametri scrivibili. Nessun MIDI/SysEx è stato inviato e non sono state effettuate prove sulla PC1X durante il consolidamento.
+
+
+## Pulizia branch completata — 2026-11-21
+
+Controllo finale GitHub: l'unico branch remoto rimasto è `main` (HEAD prima di questo aggiornamento: `44d10f2f1d73af24d6d63286c1fa62b16900114a`); non ci sono PR aperte. Le PR #1–#4 sono tutte merged. Ho eliminato i branch remoti 009, 014, 015, 018, 036, 037, 038, 041-integration, 042 e 043: i rispettivi commit sono già raggiungibili dalla storia di `main`. Ho eliminato anche i branch locali duplicati e ripulito i riferimenti remoti locali obsoleti.
+
+I checkout temporanei restano presenti come worktree detached su `main`; non li ho cancellati perché il worktree PC1X-018 contiene file locali di QA non tracciati, che ho preservato. Non sono branch attivi e non modificano il repository remoto.

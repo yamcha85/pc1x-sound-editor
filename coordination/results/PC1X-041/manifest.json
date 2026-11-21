@@ -310,8 +310,8 @@
     {
       "path": "coordination/results/PC1X-041/REPORT.md",
       "storage": "git",
-      "size_bytes": 19874,
-      "sha256": "52a3d2dc4c173ed85563a3a40744b03554ddce2301fa9a94c128a2ad22be5013"
+      "size_bytes": 20632,
+      "sha256": "eb981cde1592411d8a246f317af3466c84472eda93842e1e7f83b848b425fea4"
     },
     {
       "path": "android/app/build/outputs/apk/debug/app-debug.apk",
@@ -614,9 +614,12 @@
       "codex/pc1x-009-algorithm-contexts",
       "codex/pc1x-014-tablet-qa",
       "codex/pc1x-015-tablet-codec",
+      "codex/pc1x-018-offline-edit-preview",
       "codex/pc1x-036-parameter-catalog",
       "codex/pc1x-037-typed-editor",
       "codex/pc1x-038-external-patch",
+      "codex/pc1x-042-semantic-validation-execution",
+      "codex/pc1x-043-android-ui-polish",
       "codex/pc1x-android-integrated-review"
     ],
     "preserved_open_task_branches": [
@@ -649,7 +652,25 @@
       }
     ],
     "open_task_branches": [],
-    "task_acceptance": "All listed Codex tasks remain submitted pending coordinator review; merging PRs does not mark them accepted."
+    "task_acceptance": "All listed Codex tasks remain submitted pending coordinator review; merging PRs does not mark them accepted.",
+    "main_head_before_cleanup_documentation": "44d10f2f1d73af24d6d63286c1fa62b16900114a",
+    "remote_branch_inventory_after_cleanup": [
+      "main"
+    ],
+    "open_pull_requests_after_cleanup": [],
+    "deleted_local_branches": [
+      "codex/pc1x-018-offline-edit-preview",
+      "codex/pc1x-041-local-review",
+      "codex/pc1x-042-semantic-validation-execution",
+      "codex/pc1x-043-android-ui-polish",
+      "codex/pc1x-android-integrated-review"
+    ],
+    "detached_worktrees_preserved": [
+      "tmp/pc1x-041-local",
+      "tmp/pc1x-042-main",
+      "tmp/pc1x-043-ui-polish"
+    ],
+    "detached_worktree_note": "Kept checkout directories; PC1X-018 worktree contains untracked local QA captures. All are detached at main."
   },
   "final_main_verification": {
     "main_source": "bf073e599a60f46858118c2f92b07a87c0953866",
