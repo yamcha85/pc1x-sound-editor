@@ -1,0 +1,98 @@
+{
+  "task_id": "PC1X-045",
+  "status": "submitted",
+  "result_branch": "main",
+  "app_source_commit": "2af075b5b29a149b3b6574ee78952f09cbd09496",
+  "generated_at_utc": "2026-11-21T18:56:02Z",
+  "artifacts": [
+    {
+      "path": "logs/adb-instrumentation-direct.log",
+      "bytes": 858,
+      "sha256": "e4586d7a9017581e592fc334358a748929f02bff78036773125dc6de1343de10"
+    },
+    {
+      "path": "logs/adb-instrumentation-final.log",
+      "bytes": 858,
+      "sha256": "6847519691c9bf882bc641f02fbe750431ab341fadabf2e132ac09ec1213fb15"
+    },
+    {
+      "path": "logs/build-final.log",
+      "bytes": 4685,
+      "sha256": "90c4bd4302471cfeb848236262360991662f4dd5676396667640d4db101543c2"
+    },
+    {
+      "path": "logs/final-gradle-and-tablet.log",
+      "bytes": 6179,
+      "sha256": "36b36962858f4d1104b3d85ea9139da2a47c488823aeb32a26b4860fb6f0034e"
+    },
+    {
+      "path": "logs/gradle-build.log",
+      "bytes": 4769,
+      "sha256": "f8bf6e9ef64324557d7ec39f24cb4a318a40685254af46f766e17e8185eeaea7"
+    },
+    {
+      "path": "logs/instrumentation-screenshot-build.log",
+      "bytes": 3451,
+      "sha256": "342947e5469286805be737587a179d3675df7fcca5eb737514d4a0ec4da24eec"
+    },
+    {
+      "path": "logs/tablet-instrumentation-final.log",
+      "bytes": 8920,
+      "sha256": "6126f3c8b7c7ad519e6e502810f00e45a8b4a335addb23199f823632b198b39e"
+    },
+    {
+      "path": "logs/tablet-instrumentation.log",
+      "bytes": 6872,
+      "sha256": "0f0ccadc93b4781b5283d8e23f0b0c351cf337266c7bd5e35476a257fb5c47f6"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 3589,
+      "sha256": "39898b3acb6ccdff43d6e59568c4edb35af9e35f29d40a564b57566ebdc3e529"
+    },
+    {
+      "path": "screenshots/tablet-browser-landscape.png",
+      "bytes": 244364,
+      "sha256": "34e73886d72bf70f23ada7f96c26b76cbb819ec8b847cb8ea552d2e139261691"
+    },
+    {
+      "path": "screenshots/tablet-json-preview-landscape.png",
+      "bytes": 253634,
+      "sha256": "52d35a8dbd70ca2e7204f1ba506f41415c9c0a1fa3abca31e34f92810b6f7bc3"
+    },
+    {
+      "path": "screenshots/tablet-parameters-landscape.png",
+      "bytes": 235842,
+      "sha256": "2178dd0d080ec142661a31f893cd982bbf2a54036c4c59a16d9b994505a81884"
+    },
+    {
+      "path": "screenshots/tablet-startup-latest.png",
+      "bytes": 242202,
+      "sha256": "a73e2aabe691c22dbcf3a6f0cdc8b0caa1d3bf593238e551c8289ad74ae26c79"
+    },
+    {
+      "path": "tablet-startup.png",
+      "bytes": 242202,
+      "sha256": "a73e2aabe691c22dbcf3a6f0cdc8b0caa1d3bf593238e551c8289ad74ae26c79"
+    },
+    {
+      "path": "USER-INSTALL.md",
+      "bytes": 1419,
+      "sha256": "bfe2bc944e9c92994dcedb460f8f6e81ea698185033a513cf4bd061e1b5eb14f"
+    }
+  ],
+  "release": {
+    "url": "https://github.com/yamcha85/kurzweil-pc1x-research/releases/tag/pc1x-next-v0.1.0-debug-r2-20261121",
+    "asset": "pc1x-next-v0.1.0-debug.apk",
+    "bytes": 9750537,
+    "sha256": "b3074405a7b00bcffaa560f20ce80ede5a9abe94d9ebfb2620c61d0b1bfc5f8c",
+    "download_sha256_verified": true,
+    "local_copy": "C:\\Users\\Giuseppe\\Downloads\\PC1X-Next\\pc1x-next-v0.1.0-debug.apk"
+  },
+  "safety": {
+    "midi_tx": false,
+    "sysex_tx": false,
+    "pc1x_program_write": false,
+    "firmware_modified": false
+  }
+}

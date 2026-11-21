@@ -1,0 +1,565 @@
+{
+  "schema_version": "pc1x-parameter-gap-inventory/1.0",
+  "task_id": "PC1X-047",
+  "base_commit": "2af075b5b29a149b3b6574ee78952f09cbd09496",
+  "scope": "Gap analysis only; no new PC1X captures, dumps, edits, MIDI, or firmware work executed.",
+  "inputs": [
+    {
+      "path": "schemas/pc1x-layer-field-atlas-v0.14.json",
+      "scope": "56 candidate IDs and per-field context/evidence."
+    },
+    {
+      "path": "evidence/pc1x-edit-allowlist-matrix-v0.14.json",
+      "scope": "Per-field evidence and write gate."
+    },
+    {
+      "path": "evidence/pc1x-field-proof-cards-v0.1.json",
+      "scope": "Candidate groups, missing proof, and context."
+    },
+    {
+      "path": "docs/pc1x-codec-contract.md",
+      "scope": "Read-only parser limits."
+    },
+    {
+      "path": "docs/pc1x-next-os101-direct-observations.md",
+      "scope": "Reported OS1.01 observations; proprietary original bytes not present in the repository."
+    }
+  ],
+  "coverage": {
+    "known_category_denominator": 9,
+    "categories_catalogued": 9,
+    "source_candidate_fields": 56,
+    "linked_field_ids": 56,
+    "general_android_writable_fields": 0,
+    "interpretation": "9/9 describes only the categories represented in the current 56-field proof-card index. It is not sound-engine completeness. Program-common, comprehensive FX, Setup, and undocumented DSP groups lack a complete candidate denominator."
+  },
+  "groups": [
+    {
+      "group_id": "amplifier",
+      "label": "Amplification and amplitude envelope",
+      "field_ids": [
+        "ampenv_natural_flag_candidate",
+        "ampenv_attack1_segment_time_candidate",
+        "ampenv_release1_segment_time_candidate",
+        "ampenv_attack1_level_candidate",
+        "ampenv_attack2_level_candidate",
+        "ampenv_attack2_segment_time_candidate",
+        "ampenv_attack3_level_candidate",
+        "ampenv_attack3_segment_time_candidate",
+        "ampenv_decay3_level_candidate",
+        "ampenv_decay3_segment_time_candidate",
+        "ampenv_release1_level_candidate",
+        "ampenv_release2_level_candidate",
+        "ampenv_release2_segment_time_candidate",
+        "ampenv_release3_segment_time_candidate",
+        "ampenv_loop_selector_and_count_candidate",
+        "amp_source1_candidate",
+        "amp_source1_depth_candidate",
+        "amp_source2_candidate",
+        "amp_depth_source_selector_candidate",
+        "amp_min_depth_candidate",
+        "amp_max_depth_candidate",
+        "amplification_pad_candidate"
+      ],
+      "field_count": 22,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "no_isolated_device_write_reported": 22
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 22,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P1",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    },
+    {
+      "group_id": "dsp",
+      "label": "DSP algorithm and clipping",
+      "field_ids": [
+        "dsp1_function_selector_candidate",
+        "dsp1_clipping_related_byte_candidate",
+        "dsp2_function_selector_candidate"
+      ],
+      "field_count": 3,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "no_isolated_device_write_reported": 3
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 3,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P0",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    },
+    {
+      "group_id": "envelope",
+      "label": "Envelope controls",
+      "field_ids": [
+        "env_control_attack_adjust_candidate",
+        "env_control_release_adjust_candidate"
+      ],
+      "field_count": 2,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "no_isolated_device_write_reported": 2
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 2,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P0",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    },
+    {
+      "group_id": "filter",
+      "label": "Pitch and filter",
+      "field_ids": [
+        "filter_coarse_candidate_unverified",
+        "filter_source1_candidate",
+        "filter_source1_depth_candidate",
+        "filter_source2_candidate",
+        "filter_depth_source_selector_candidate",
+        "filter_min_depth_candidate",
+        "filter_max_depth_candidate"
+      ],
+      "field_count": 7,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "reported_isolated_echo_and_rollback": 1,
+        "no_isolated_device_write_reported": 6
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 7,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P0",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    },
+    {
+      "group_id": "keymap",
+      "label": "Keymap",
+      "field_ids": [
+        "keymap_id_candidate",
+        "stereo_keymap_selector_b_candidate"
+      ],
+      "field_count": 2,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "reported_isolated_echo_and_rollback": 1,
+        "no_isolated_device_write_reported": 1
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 2,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P0",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    },
+    {
+      "group_id": "lfo",
+      "label": "LFO",
+      "field_ids": [
+        "lfo1_rate_control_candidate",
+        "lfo1_min_rate_candidate",
+        "lfo1_max_rate_candidate",
+        "lfo1_phase_candidate",
+        "lfo1_shape_candidate",
+        "lfo2_rate_control_candidate",
+        "lfo2_min_rate_candidate",
+        "lfo2_max_rate_candidate",
+        "lfo2_phase_candidate",
+        "lfo2_shape_candidate"
+      ],
+      "field_count": 10,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "no_isolated_device_write_reported": 10
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 10,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P1",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    },
+    {
+      "group_id": "modulation",
+      "label": "Modulation and FUN",
+      "field_ids": [
+        "pitch_source1_candidate",
+        "pitch_source1_depth_candidate",
+        "fun1_function_candidate",
+        "fun1_input_a_candidate",
+        "fun1_input_b_candidate",
+        "pitch_source2_candidate",
+        "pitch_depth_source_selector_candidate"
+      ],
+      "field_count": 7,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "no_isolated_device_write_reported": 7
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 7,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P1",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    },
+    {
+      "group_id": "pitch",
+      "label": "Pitch",
+      "field_ids": [
+        "pitch_min_depth_candidate",
+        "pitch_max_depth_candidate"
+      ],
+      "field_count": 2,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "no_isolated_device_write_reported": 2
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 2,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P0",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    },
+    {
+      "group_id": "stereo",
+      "label": "Stereo mode",
+      "field_ids": [
+        "stereo_enable_mask_candidate"
+      ],
+      "field_count": 1,
+      "source_ref": {
+        "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json",
+        "proof_cards": "evidence/pc1x-field-proof-cards-v0.1.json",
+        "write_gate": "evidence/pc1x-edit-allowlist-matrix-v0.14.json"
+      },
+      "context_source": "Context is field-specific; read the linked source by field ID.",
+      "observed_vs_hypothesized": {
+        "evidence_tiers_present": [
+          "DEVICE_PC1X",
+          "EDITOR_PC2",
+          "STAT_PC2"
+        ],
+        "pc2_observations_are_not_pc1x_write_proof": true,
+        "pc1x_semantics_must_be_read_per_field": true,
+        "pc1x_os202": "untested unless the linked field explicitly states otherwise"
+      },
+      "semantic_status": "mixed; field-specific PC2 evidence; PC1X meanings are unverified except narrowly reported cases linked per field",
+      "readback_status": {
+        "no_isolated_device_write_reported": 1
+      },
+      "write_status": {
+        "general_android_allowlist": false,
+        "writable_count": 0,
+        "candidate_count": 1,
+        "status": "blocked_read_only"
+      },
+      "missing_evidence": [
+        "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics"
+      ],
+      "priority": "P0",
+      "dependencies": [
+        "Exact source file and device/OS/Program/layer context for a reproducible decoded comparison.",
+        "Field-specific isolated readback and byte-identical rollback before any write enablement.",
+        "Verified serializer, packing, checksum, and compatibility for the same context before device transfer."
+      ]
+    }
+  ],
+  "planned_read_only_verifications": [
+    {
+      "id": "V01",
+      "topic": "Repeat capture stability",
+      "conditions": "Same identified device, OS, Program, and slot; two read-only captures without edits.",
+      "pass_criterion": "Normalized decoded bytes and frame metadata match; only independently explained volatile bytes may differ.",
+      "stop_criterion": "Stop if identity, frame, or checksum differs.",
+      "executed": false
+    },
+    {
+      "id": "V02",
+      "topic": "Program/layer structure",
+      "conditions": "Compare independently identified Programs with 1–4 layers using read-only captures.",
+      "pass_criterion": "Observed body sizes match supported forms; layer boundaries remain hypotheses until cross-checked.",
+      "stop_criterion": "Stop on unsupported body size or ambiguous source/slot.",
+      "executed": false
+    },
+    {
+      "id": "V03",
+      "topic": "Keymap A retention",
+      "conditions": "Exact backup; isolated selector variation only on a backed-up user copy, then readback.",
+      "pass_criterion": "Only intended decoded field changes, readback retains it, rollback is byte-identical.",
+      "stop_criterion": "Stop if other bytes vary or slot/audible outcome is unclear.",
+      "executed": false
+    },
+    {
+      "id": "V04",
+      "topic": "Keymap B and stereo enable",
+      "conditions": "Compare mono/stereo equivalents, then isolated B only with a verified safe slot and consent.",
+      "pass_criterion": "Separate selector from enable field; do not infer a flag from 0 or 999.",
+      "stop_criterion": "Stop without verified baseline and user consent.",
+      "executed": false
+    },
+    {
+      "id": "V05",
+      "topic": "Filter Coarse",
+      "conditions": "Same Program, algorithm, and OS; isolated displayed values and full decoded diff.",
+      "pass_criterion": "Record label, raw bytes, dependency, and reset; assume no units.",
+      "stop_criterion": "Stop on co-varying unexplained fields or failed rollback.",
+      "executed": false
+    },
+    {
+      "id": "V06",
+      "topic": "Envelope control vs Ampenv segments",
+      "conditions": "Separate each visible control; retain model/OS/source provenance.",
+      "pass_criterion": "Per-control identity, layer offset, exact reset; Env Control distinct from Ampenv.",
+      "stop_criterion": "Stop if GUI label or body alignment is uncertain.",
+      "executed": false
+    },
+    {
+      "id": "V07",
+      "topic": "LFO representation",
+      "conditions": "Same layer and natural state; one parameter at a time with reference reset.",
+      "pass_criterion": "Isolated byte diff and exact return; PC1X remains read-only until directly observed.",
+      "stop_criterion": "Stop on unexplained co-varying fields.",
+      "executed": false
+    },
+    {
+      "id": "V08",
+      "topic": "Modulation Source 1/2",
+      "conditions": "One DSP block; isolate source, depth source, Min Depth, and Max Depth.",
+      "pass_criterion": "Keep each field and DSP context distinct; infer no universal codes or destination IDs.",
+      "stop_criterion": "Stop if enabling Source 2 changes other controls unexpectedly.",
+      "executed": false
+    },
+    {
+      "id": "V09",
+      "topic": "DSP1/DSP2 selector and parameters",
+      "conditions": "One identified Program/algorithm; compare GUI labels against decoded readback.",
+      "pass_criterion": "Separate selector identity from algorithm-specific parameter bytes.",
+      "stop_criterion": "Stop on editor normalization or unverified source Program.",
+      "executed": false
+    },
+    {
+      "id": "V10",
+      "topic": "FX, Setup, Program-common coverage",
+      "conditions": "Read-only documented panel/data inventory with exact model, OS, and source provenance.",
+      "pass_criterion": "Enumerate missing atlas coverage; infer no address or writable parameter.",
+      "stop_criterion": "Stop PC1X claims when evidence is PC2/OS2.02 only.",
+      "executed": false
+    }
+  ],
+  "global_rules": {
+    "pc2_vs_pc1x_os101_vs_pc1x_os202_separate": true,
+    "pc2_data_does_not_promote_pc1x_write": true,
+    "unknown_ranges_remain_unknown": true,
+    "no_candidate_is_writable": true,
+    "historical_device_readback_is_reported_not_independently_reproduced": true
+  }
+}

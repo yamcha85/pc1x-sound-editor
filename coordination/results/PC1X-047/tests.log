@@ -1,0 +1,17 @@
+test_coverage_denominator_is_narrowly_scoped (tests.test_parameter_discovery_inventory.ParameterDiscoveryInventoryTest.test_coverage_denominator_is_narrowly_scoped) ... ok
+test_groups_cover_each_source_field_once (tests.test_parameter_discovery_inventory.ParameterDiscoveryInventoryTest.test_groups_cover_each_source_field_once) ... ok
+test_no_field_is_promoted_to_writable (tests.test_parameter_discovery_inventory.ParameterDiscoveryInventoryTest.test_no_field_is_promoted_to_writable) ... ok
+test_read_only_plan_has_ten_stop_gated_checks (tests.test_parameter_discovery_inventory.ParameterDiscoveryInventoryTest.test_read_only_plan_has_ten_stop_gated_checks) ... ok
+test_sources_and_context_are_explicit (tests.test_parameter_discovery_inventory.ParameterDiscoveryInventoryTest.test_sources_and_context_are_explicit) ... ok
+test_all_candidate_fields_visible_but_none_editable (tests.test_pc1x_parameter_registry.ParameterRegistryTests.test_all_candidate_fields_visible_but_none_editable) ... ok
+test_contract_schemas_are_well_formed_and_explicitly_no_device_execution (tests.test_pc1x_parameter_registry.ParameterRegistryTests.test_contract_schemas_are_well_formed_and_explicitly_no_device_execution) ... ok
+test_duplicates_rejected (tests.test_pc1x_parameter_registry.ParameterRegistryTests.test_duplicates_rejected) ... ok
+test_future_allowlist_must_be_reviewed (tests.test_pc1x_parameter_registry.ParameterRegistryTests.test_future_allowlist_must_be_reviewed) ... ok
+test_keymap_candidate_offsets_and_provenance_preserved (tests.test_pc1x_parameter_registry.ParameterRegistryTests.test_keymap_candidate_offsets_and_provenance_preserved) ... ok
+test_no_verified_units_or_inferred_range (tests.test_pc1x_parameter_registry.ParameterRegistryTests.test_no_verified_units_or_inferred_range) ... ok
+test_unreviewed_field_cannot_promote_itself (tests.test_pc1x_parameter_registry.ParameterRegistryTests.test_unreviewed_field_cannot_promote_itself) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.131s
+
+OK

@@ -1,0 +1,24 @@
+{
+  "task_id": "PC1X-048",
+  "status": "submitted",
+  "result_branch": "main",
+  "app_source_commit": "2af075b5b29a149b3b6574ee78952f09cbd09496",
+  "generated_at_utc": "2026-11-21T18:56:02Z",
+  "artifacts": [
+    {
+      "path": "EXTERNAL-AI-PROMPT.md",
+      "bytes": 939,
+      "sha256": "be93186fe5d5c643fc043572fb1b24f9a5f5937aeffaf168ee50e1c0326613f7"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 2021,
+      "sha256": "906e6c73cf911806f294b3bae59bac8c23f747c50be60bd62e739fd5f0e99547"
+    },
+    {
+      "path": "sample-patch.synthetic.json",
+      "bytes": 792,
+      "sha256": "a022ec364d2ea722085ed66116c94dce8b710ee3341a6e9271c1aaf69240758b"
+    }
+  ]
+}

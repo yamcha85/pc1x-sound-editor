@@ -1,0 +1,21 @@
+
+it.giuseppe.pc1xcontrol.midi.AndroidMidiApiIsolationTest:...
+it.giuseppe.pc1xcontrol.pc1x.AndroidResearchProgramImporterTest:.
+it.giuseppe.pc1xcontrol.pc1x.AndroidSyntheticArchiveStoreTest:.
+it.giuseppe.pc1xcontrol.ui.MidiLifecycleEmulatorTest:...
+it.giuseppe.pc1xcontrol.ui.MidiReceiveOnlyOptInPanelTest:.
+it.giuseppe.pc1xcontrol.ui.OfflineEditPreviewTest:.
+it.giuseppe.pc1xcontrol.ui.ParameterCatalogPanelTabletTest:.....
+it.giuseppe.pc1xcontrol.ui.PassiveMidiInventoryPanelTest:.
+it.giuseppe.pc1xcontrol.ui.ResearchDiffPanelTest:.
+it.giuseppe.pc1xcontrol.ui.ResearchLayerViewTest:....
+it.giuseppe.pc1xcontrol.ui.RxDiagnosticsPanelTest:.
+it.giuseppe.pc1xcontrol.ui.SoundDesignBriefPanelTest:.
+it.giuseppe.pc1xcontrol.ui.SyntheticHistoryPanelTest:.
+it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest:....
+
+Time: 53,104
+
+OK (28 tests)
+
+
