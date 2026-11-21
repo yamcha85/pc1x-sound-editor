@@ -120,7 +120,6 @@
       "pc1x_connection_verified": false
     },
     "remaining_gates": [
-      "restore GitHub Actions billing/spending limit and rerun CI on current head",
       "real SAF document picker import/export roundtrip",
       "full TalkBack accessibility review"
     ],
@@ -165,6 +164,54 @@
       "selector": "User reports rear THRU/OUT selector seems faulty, cannot move it, current physical position unknown",
       "conclusion": "Android→CME→PC1X MIDI OUT path verified by audible note. PC1X→CME→Android MIDI IN remains unverified. No echo is insufficient to prove selector fault or position; selector, DIN return leg, and PC1X transmit/configuration remain possible blockers.",
       "sysex_sent": false
+    },
+    "local_replacement_build": {
+      "validated_head": "9670a44567850675a187c524871d3b0c8e4d0e6f",
+      "source_commit": "ecf65afa72bfb347bbc91e5123910da693a2934c",
+      "host": "Windows 11",
+      "gradle": "8.9",
+      "jdk": "21.0.10 (Android Studio JBR)",
+      "python": "3.12.14",
+      "python_dependencies": {
+        "capstone": "5.0.9",
+        "jsonschema": "4.26.0"
+      },
+      "gradle_command": ":app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon",
+      "gradle_result": "pass",
+      "gradle_jvm": {
+        "run": 117,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 32
+      },
+      "full_python_suite": {
+        "run": 273,
+        "passed": 273,
+        "failed": 0,
+        "errors": 0
+      },
+      "compileall_viewer_tools": "pass",
+      "focused_suites": {
+        "external_patch_conformance": {
+          "run": 16,
+          "passed": 16
+        },
+        "catalog_coverage": {
+          "run": 6,
+          "passed": 6
+        },
+        "coordination_queue": {
+          "run": 2,
+          "passed": 2
+        },
+        "coordinator_queue": {
+          "run": 4,
+          "passed": 4
+        }
+      },
+      "git_diff_check": "pass",
+      "device_tests_rerun": false,
+      "note": "Local build replaces the GitHub billing-blocked build/unit-test gate. Not a Linux GitHub Actions or emulator run."
     }
   },
   "artifacts": [
@@ -175,14 +222,14 @@
     {
       "path": "android/app/build/outputs/apk/debug/app-debug.apk",
       "storage": "local_only",
-      "size_bytes": 9722900,
-      "sha256": "88e8c54095e5ca8fc4af0a62a7a2a79427874300dea9c106f6a50bb971f972bd"
+      "size_bytes": 9354890,
+      "sha256": "98d066e95ce772bada85c8f16bccd93f5810387e7f01778651c85bc898862f86"
     },
     {
       "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
       "storage": "local_only",
-      "size_bytes": 5204803,
-      "sha256": "1cca7f797c8638ba21f297e3fb0f7f64ac35ba49fa55cf10c492936dc155a26e"
+      "size_bytes": 5181348,
+      "sha256": "e68c3d730c5b2b7ef92e36e9d9dfc999337a34ad488cffaecf0e419927e7f57b"
     },
     {
       "path": "coordination/results/PC1X-041/screenshots/tablet-midi-inventory.png",

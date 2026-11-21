@@ -769,10 +769,10 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T12:22:00Z",
       "claimed_at_utc": "2026-11-21T12:23:59Z",
-      "updated_at_utc": "2026-11-21T13:44:08Z",
+      "updated_at_utc": "2026-11-21T14:43:16Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
-      "blocking_reason": "GitHub Actions did not start on head ecf65afa72bfb347bbc91e5123910da693a2934c because recent account payments failed or the spending limit must be increased. Local suite and 25/25 instrumented tests on Lenovo pass; SAF picker roundtrip and full TalkBack review also remain unverified.",
+      "blocking_reason": "Build Android e suite Python sono state rieseguite localmente con esito positivo sul nuovo head. Restano non verificati il roundtrip end-to-end del file chooser SAF e la revisione TalkBack completa.",
       "result_commit": "ecf65afa72bfb347bbc91e5123910da693a2934c",
       "result_branch": "codex/pc1x-android-integrated-review"
     }

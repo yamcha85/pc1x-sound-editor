@@ -63,4 +63,23 @@ La review visuale è basata sugli screenshot raccolti; non è stata svolta una v
 
 Gli APK debug e strumentazione restano locali e non sono committati; dimensioni e SHA-256 sono nel manifest.
 
-Esito: le tre regressioni Python sono corrette; la CI sul commit `bdc842e` e 25/25 test Android strumentati eseguiti sul tablet passano. Due test Compose sono stati stabilizzati e verificati sul tablet; la CI del nuovo head non parte per il blocco billing GitHub. Restano anche il roundtrip del file chooser SAF e la verifica TalkBack. La PR resta draft e il task è bloccato in attesa dello sblocco billing/review.
+## Sostituzione della build CI con verifica locale — 2026-11-21
+
+La CI GitHub sul commit sorgente `ecf65afa72bfb347bbc91e5123910da693a2934c` non è partita per il limite di billing/spesa. Per non lasciare la build in attesa di GitHub Actions, ho verificato localmente il branch aggiornato `codex/pc1x-android-integrated-review`, HEAD `9670a44567850675a187c524871d3b0c8e4d0e6f`, in un worktree isolato.
+
+| Verifica locale sul worktree | Esito |
+|---|---|
+| `:app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon` | PASS, Gradle 8.9 / JDK 21 |
+| Test JVM Gradle | 117 totali, 0 fallimenti, 0 errori, 32 skip |
+| APK debug | Creato, 9.354.890 byte, SHA-256 `98d066e95ce772bada85c8f16bccd93f5810387e7f01778651c85bc898862f86` |
+| APK AndroidTest | Creato, 5.181.348 byte, SHA-256 `e68c3d730c5b2b7ef92e36e9d9dfc999337a34ad488cffaecf0e419927e7f57b` |
+| Suite Python completa | PASS, 273 test, Python 3.12.14, `capstone 5.0.9`, `jsonschema 4.26.0` |
+| `compileall -q viewer tools` | PASS |
+| Suite esterna patch / catalog coverage / code queue / coordinator queue | PASS, rispettivamente 16 / 6 / 2 / 4 test |
+| `git diff --check` | PASS |
+
+La compilazione ha emesso solo warning già non bloccanti: API Android deprecate e librerie native non stripabili, che vengono incluse nell'APK. La build locale sostituisce la verifica build/test che GitHub Actions non ha avviato; non viene presentata come esecuzione Linux o emulator CI. I 25/25 test strumentati sul Lenovo TB370FU e la QA visiva restano quelli già registrati sopra; non ho reinstallato l'app né eseguito nuovi test sul tablet in questa build locale.
+
+Il dispositivo ADB Wi-Fi risultava collegato durante il controllo, ma non è stato modificato. La build non invia MIDI o SysEx.
+
+Esito aggiornato: regressioni Python corrette, suite Python completa verde e build Android locale riuscita sul nuovo head. Il problema di billing GitHub non è più un blocco tecnico per compilazione e unit test. Il task resta **blocked esclusivamente** finché non sono verificati il roundtrip end-to-end del file chooser SAF e la revisione TalkBack completa. La PR #1 resta draft; nessun merge effettuato.
