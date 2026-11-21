@@ -147,3 +147,12 @@ La PR #1 resta draft e senza merge, come richiesto dal protocollo. Dopo il push 
 GitHub Actions ha creato tutti e sette i check sul head `22b6041`, ma li ha conclusi `failure` prima di eseguire step: per ciascun job l'API restituisce `steps=[]`, un'annotazione e log non disponibili (404). Quindi non è un risultato di test rosso sul codice. Le verifiche locali complete e la strumentazione sul tablet sono verdi; il limite della CI remota resta esplicito per la review.
 
 Il branch PR è stato aggiornato con il merge ordinario di `main`, le correzioni ai test e le evidenze. PC1X-041 passa a `submitted` per la review del coordinatore; non dichiaro `accepted` e non ho effettuato il merge.
+
+
+## Chiusura richiesta dalla review del coordinatore — 2026-11-21
+
+La review su `main` era positiva con riserva e richiedeva di integrare l'ultimo `main`, ripetere i controlli sul risultato e aggiornare il riferimento del task. Ho eseguito un merge Git ordinario di `origin/main` sul branch `codex/pc1x-android-integrated-review`: `main` era `a208f497df40d78135501810e2540d7438c862ae`; il merge commit locale risultante è `4bff7e08c51adeaa066e2ab55469cfac3c8d15e5`. Il merge non ha conflitti. Nessun commit è stato inviato su `main` e la PR non è stata fusa.
+
+Sul risultato riallineato ho ripetuto: suite Python completa (289/289), suite di conformance JSON (16/16), generatore catalogo `--check`, `compileall -q viewer tools`, `git diff --check`, build/test Gradle (`BUILD SUCCESSFUL`; 117 test JVM, 0 fallimenti, 0 errori, 32 skip) e instrumentation ADB Wi-Fi sul Lenovo TB370FU (25/25). I log riproducibili di questa esecuzione sono nella cartella `logs/` con suffisso `-latest`. Gli APK risultano invariati rispetto agli hash documentati.
+
+La PR #1 è ancora draft e non fusa. Il task resta `submitted`, non `accepted`: la decisione finale e l'eventuale merge spettano al coordinatore. Non sono state avviate sessioni MIDI, inviati MIDI/SysEx o fatte prove sulla PC1X in questa riesecuzione.

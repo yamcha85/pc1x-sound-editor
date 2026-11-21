@@ -769,11 +769,11 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T12:22:00Z",
       "claimed_at_utc": "2026-11-21T12:23:59Z",
-      "updated_at_utc": "2026-11-21T16:40:31Z",
-      "submitted_at_utc": "2026-11-21T16:40:31Z",
+      "updated_at_utc": "2026-11-21T17:00:58Z",
+      "submitted_at_utc": "2026-11-21T17:00:58Z",
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_commit": "7c37ca20479a49f2d77dadca4cac37e9613e4df8",
+      "result_commit": "4bff7e08c51adeaa066e2ab55469cfac3c8d15e5",
       "result_branch": "codex/pc1x-android-integrated-review"
     },
     {

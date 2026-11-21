@@ -310,8 +310,8 @@
     {
       "path": "coordination/results/PC1X-041/REPORT.md",
       "storage": "git",
-      "size_bytes": 16594,
-      "sha256": "f3f458238d67a9244beaf73cbf93ff76be538527389c00520629899fb932f087"
+      "size_bytes": 17946,
+      "sha256": "85831cdc5574ff117a3cf8b44d3c076fe4a8b9449c5c78158fdd67054a4a9cb9"
     },
     {
       "path": "android/app/build/outputs/apk/debug/app-debug.apk",
@@ -409,6 +409,30 @@
       "storage": "git",
       "size_bytes": 18084,
       "sha256": "27fbeae75343f8246b9d51c0febcbc0305a769ac89d208f44af044265f00de1c"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/python-suite-latest.log",
+      "storage": "git",
+      "size_bytes": 41008,
+      "sha256": "2b54088ec7d47d256e963c28e49e7cf37ff9a1f8867453d2e21bcded05b40a47"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/json-depth-tests-latest.log",
+      "storage": "git",
+      "size_bytes": 2496,
+      "sha256": "4ff92dbd77d21f8b78dbd287f2a3b7dcfcb3f8b95648f4d42f82ee5a2309edee"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/gradle-build-latest.log",
+      "storage": "git",
+      "size_bytes": 4721,
+      "sha256": "c7d9acc8910141faca646af5181228b85d9585fc830c7e766436cc438c2f22ab"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/tablet-instrumentation-latest.log",
+      "storage": "git",
+      "size_bytes": 18084,
+      "sha256": "838b18efcf7ba85ce5804164872a3a25bfaa0692c4bfa748adb850fac2ee54b8"
     }
   ],
   "supplemental_hardware_evidence": {
@@ -495,5 +519,69 @@
       "workflow_check_runs": 7,
       "workflow_checks_executed_steps": 0
     }
+  },
+  "final_post_review_alignment": {
+    "main_head": "a208f497df40d78135501810e2540d7438c862ae",
+    "branch": "codex/pc1x-android-integrated-review",
+    "merge_commit": "4bff7e08c51adeaa066e2ab55469cfac3c8d15e5",
+    "merge_method": "ordinary merge; no conflicts; main unchanged",
+    "status": "submitted_for_coordinator_review",
+    "tests": {
+      "python_full": {
+        "run": 289,
+        "passed": 289,
+        "failed": 0,
+        "errors": 0
+      },
+      "json_conformance": {
+        "run": 16,
+        "passed": 16
+      },
+      "catalog_generator_check": "pass",
+      "compileall_viewer_tools": "pass",
+      "git_diff_check": "pass",
+      "gradle": {
+        "result": "BUILD SUCCESSFUL",
+        "jvm_tests": 117,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 32,
+        "tasks_up_to_date": 73
+      },
+      "tablet_instrumentation": {
+        "device": "Lenovo TB370FU Android 15 via ADB Wi-Fi",
+        "run": 25,
+        "passed": 25,
+        "failed": 0
+      }
+    },
+    "apk_sha256": {
+      "debug": "98d066e95ce772bada85c8f16bccd93f5810387e7f01778651c85bc898862f86",
+      "android_test": "e68c3d730c5b2b7ef92e36e9d9dfc999337a34ad488cff8ecf0e419927e7f57b"
+    },
+    "hardware_midi_or_sysex_sent": false,
+    "pc1x_hardware_test_run": false,
+    "logs": [
+      {
+        "path": "coordination/results/PC1X-041/logs/python-suite-latest.log",
+        "size_bytes": 41008,
+        "sha256": "2b54088ec7d47d256e963c28e49e7cf37ff9a1f8867453d2e21bcded05b40a47"
+      },
+      {
+        "path": "coordination/results/PC1X-041/logs/json-depth-tests-latest.log",
+        "size_bytes": 2496,
+        "sha256": "4ff92dbd77d21f8b78dbd287f2a3b7dcfcb3f8b95648f4d42f82ee5a2309edee"
+      },
+      {
+        "path": "coordination/results/PC1X-041/logs/gradle-build-latest.log",
+        "size_bytes": 4721,
+        "sha256": "c7d9acc8910141faca646af5181228b85d9585fc830c7e766436cc438c2f22ab"
+      },
+      {
+        "path": "coordination/results/PC1X-041/logs/tablet-instrumentation-latest.log",
+        "size_bytes": 18084,
+        "sha256": "838b18efcf7ba85ce5804164872a3a25bfaa0692c4bfa748adb850fac2ee54b8"
+      }
+    ]
   }
 }
