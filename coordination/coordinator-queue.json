@@ -809,12 +809,12 @@
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-054-review-merged-android.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-054",
-      "status": "in_progress",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "created_at_utc": "2026-11-21T17:42:14Z",
       "claimed_at_utc": "2026-11-21T17:42:14Z",
       "updated_at_utc": "2026-11-21T17:42:14Z",
-      "completed_at_utc": null
+      "completed_at_utc": "2026-11-21T17:42:14Z"
     }
   ]
 }
