@@ -1,7 +1,7 @@
 # PC1X-042 — suite semantica su checkout aggiornato
 
-Data: 2026-11-21  
-Checkout testato: `2eade50fa293d3d0b5d160240aba9166369805f3` (`origin/main` al momento della prova)  
+Data: 2026-11-21
+Checkout testato: `2eade50fa293d3d0b5d160240aba9166369805f3` (`origin/main` al momento della prova)
 Ambiente: Python 3.12.14, `jsonschema` 4.26.0, Windows 11 x64.
 
 ## Risultati
