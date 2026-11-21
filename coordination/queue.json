@@ -778,7 +778,7 @@
       "id": "PC1X-042",
       "title": "Eseguire suite semantica C-PC1X-050 su checkout reale e consegnare log",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-041"
       ],
@@ -787,11 +787,12 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T15:11:38.642Z",
       "claimed_at_utc": "2026-11-21T15:20:05Z",
-      "updated_at_utc": "2026-11-21T15:20:05Z",
-      "submitted_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:21:26Z",
+      "submitted_at_utc": "2026-11-21T15:21:26Z",
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_branch": "codex/pc1x-042-semantic-validation-execution"
+      "result_branch": "codex/pc1x-042-semantic-validation-execution",
+      "result_commit": "30fd09688221215cae45bbe346eeb9b1e3bc8af8"
     }
   ]
 }
