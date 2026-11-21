@@ -10,29 +10,61 @@
     "external_patch_json_depth_guard": "pass",
     "parameter_write_allowlist_verified": "0/56",
     "can_apply": false,
-    "midi_or_sysex_sent": false,
+    "midi_or_sysex_sent": true,
     "pc1x_hardware_connected_by_user": true,
-    "midi_session_authorized": false,
-    "midi_outbound_sent": false,
-    "pc1x_communication_verified": false
+    "midi_session_authorized": true,
+    "midi_outbound_sent": true,
+    "pc1x_communication_verified": false,
+    "pc1x_midi_out_verified_by_audible_note": true,
+    "pc1x_midi_in_verified": false,
+    "sysex_sent": false
   },
   "tests": {
-    "targeted_python": {"run": 22, "passed": 22, "failed": 0},
-    "full_python": {"run": 273, "passed": 273, "failed": 0, "environment": "PYTHONPATH=.local-test-deps"},
+    "targeted_python": {
+      "run": 22,
+      "passed": 22,
+      "failed": 0
+    },
+    "full_python": {
+      "run": 273,
+      "passed": 273,
+      "failed": 0,
+      "environment": "PYTHONPATH=.local-test-deps"
+    },
     "android_catalog_generator_check": "pass",
-    "gradle_tasks": ["testDebugUnitTest", "assembleDebug", "assembleDebugAndroidTest"],
-    "gradle_jvm": {"run": 117, "failed": 0, "errors": 0, "skipped": 32},
+    "gradle_tasks": [
+      "testDebugUnitTest",
+      "assembleDebug",
+      "assembleDebugAndroidTest"
+    ],
+    "gradle_jvm": {
+      "run": 117,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 32
+    },
     "previous_ci": {
       "head": "ca5890390ce8836d4c419720ad4d0aa99a2031a8",
       "device": "GitHub Actions Android 11 emulator",
-      "instrumentation_tests": {"run": 11, "failed": 1},
+      "instrumentation_tests": {
+        "run": 11,
+        "failed": 1
+      },
       "failure": "TabletMainActivityTest.kt:85; OFFLINE status not in viewport after Activity recreation",
       "evidence_artifact_id": 14707655604
     },
     "current_branch_ci": {
       "head": "bdc842eec9483a3698046532cf67ff7a75b0146e",
       "result": "pass",
-      "jobs": ["build", "unittest", "validate", "validate-queue", "external-patch-conformance", "tablet-offline-ux", "emulator-fake-lifecycle"]
+      "jobs": [
+        "build",
+        "unittest",
+        "validate",
+        "validate-queue",
+        "external-patch-conformance",
+        "tablet-offline-ux",
+        "emulator-fake-lifecycle"
+      ]
     },
     "test_changes_after_ci": "Two Compose test robustness fixes are included in ecf65afa72bfb347bbc91e5123910da693a2934c and passed on Lenovo tablet; GitHub Actions did not start jobs for billing/spending-limit failure.",
     "latest_ci_block": {
@@ -47,7 +79,11 @@
     ],
     "physical_tablet_instrumentation": {
       "device": "Lenovo TB370FU Android 15",
-      "instrumentation_tests": {"run": 25, "passed": 25, "failed": 0},
+      "instrumentation_tests": {
+        "run": 25,
+        "passed": 25,
+        "failed": 0
+      },
       "result": "pass",
       "launch_method": "adb shell am instrument",
       "notes": "First runs exposed and led to fixes for a duplicate Compose text selector and persisted synthetic archive assumptions."
@@ -61,19 +97,75 @@
     "tablet_visual_qa": {
       "result": "screenshots_captured",
       "screenshots_dir": "coordination/results/PC1X-041/screenshots",
-      "coverage": ["program browser landscape", "program browser portrait", "SysEx compare landscape", "SysEx compare portrait", "synthetic history", "sound design brief"]
+      "coverage": [
+        "program browser landscape",
+        "program browser portrait",
+        "SysEx compare landscape",
+        "SysEx compare portrait",
+        "synthetic history",
+        "sound design brief"
+      ]
     },
     "usb_midi_observation": {
       "device_seen_by_android": "CME Pro C2MIDI Pro",
       "transport": "USB",
-      "ports": {"device_input": 1, "device_output": 1},
+      "ports": {
+        "device_input": 1,
+        "device_output": 1
+      },
       "source": "Android MidiManager dumpsys and app Passive MIDI Inventory screenshot",
-      "ports_opened": false,
-      "receive_only_session": false,
-      "midi_messages_sent": false,
+      "ports_opened": true,
+      "receive_only_session": true,
+      "midi_messages_sent": true,
       "pc1x_connection_verified": false
     },
-    "remaining_gates": ["restore GitHub Actions billing/spending limit and rerun CI on current head", "real SAF document picker import/export roundtrip", "full TalkBack accessibility review"]
+    "remaining_gates": [
+      "restore GitHub Actions billing/spending limit and rerun CI on current head",
+      "real SAF document picker import/export roundtrip",
+      "full TalkBack accessibility review"
+    ],
+    "directional_midi_hardware_test": {
+      "date": "2026-11-21",
+      "device": "Lenovo TB370FU Android 15",
+      "interface": "CME Pro C2MIDI Pro (USB; 1 Android receive port, 1 Android send port)",
+      "app_receive_only_session": "Opened; UI showed MIDI reception ready, IN OK, OUT disabled",
+      "pc1x_keypress_rx": {
+        "attempts": "Several after interface reconnect",
+        "messages_received": 0,
+        "logcat_tag": "PC1X-MIDI"
+      },
+      "android_to_pc1x": [
+        {
+          "bytes": [
+            "90 3C 50",
+            "80 3C 00"
+          ],
+          "note": "Channel 1, note 60, velocity 80; held 350 ms",
+          "result": "Android MidiInputPort send succeeded; user later confirmed the five-second rendition was audible"
+        },
+        {
+          "bytes": [
+            "90 3C 50",
+            "80 3C 00"
+          ],
+          "note": "Channel 1, note 60, velocity 80; held 5 seconds",
+          "result": "Android MidiInputPort send succeeded; user confirmed audible"
+        }
+      ],
+      "loopback": {
+        "tx_bytes": [
+          "90 3C 40",
+          "80 3C 00"
+        ],
+        "note": "Channel 1, note 60, velocity 64; held 200 ms",
+        "received_return_bytes": 0,
+        "user_heard_note": true
+      },
+      "reconnection": "CME was re-enumerated after unplug/replug; receive-only session reopened; PC1X keypresses still produced no RX bytes",
+      "selector": "User reports rear THRU/OUT selector seems faulty, cannot move it, current physical position unknown",
+      "conclusion": "Android→CME→PC1X MIDI OUT path verified by audible note. PC1X→CME→Android MIDI IN remains unverified. No echo is insufficient to prove selector fault or position; selector, DIN return leg, and PC1X transmit/configuration remain possible blockers.",
+      "sysex_sent": false
+    }
   },
   "artifacts": [
     {
@@ -140,5 +232,10 @@
       "size_bytes": 160108,
       "sha256": "b7386bf0d473bba53cf0ee8de1aec5780074cc6cf53aeea1a435047236c69337"
     }
-  ]
+  ],
+  "supplemental_hardware_evidence": {
+    "report_commit": "823b5e23b4201460566e286da898978fe8098416",
+    "repo_path": "coordination/results/PC1X-041/REPORT.md",
+    "note": "No raw MIDI logs/screenshots persisted as artifacts; report records exact transmitted bytes and outcomes."
+  }
 }
