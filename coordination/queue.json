@@ -873,12 +873,12 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T17:32:00Z",
       "claimed_at_utc": "2026-11-21T18:56:25Z",
-      "updated_at_utc": "2026-11-21T22:51:33Z",
+      "updated_at_utc": "2026-11-21T18:57:27Z",
       "submitted_at_utc": "2026-11-21T18:56:25Z",
       "completed_at_utc": null,
-      "blocking_reason": "Review correction: schema/prompt/Android preview parity is now covered by a regression, but the required real SAF picker/CreateDocument roundtrip remains unverified because no tablet or emulator is available.",
+      "blocking_reason": null,
       "result_branch": "main",
-      "result_commit": "8c895928b1bb1d5dff4abdfbf2dea8582c266764"
+      "result_commit": "800071f9aad26ac25fbd16c2b4ed3c415347cc20"
     },
     {
       "id": "PC1X-047",
@@ -912,12 +912,12 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T17:32:00Z",
       "claimed_at_utc": "2026-11-21T18:56:25Z",
-      "updated_at_utc": "2026-11-21T18:57:27Z",
+      "updated_at_utc": "2026-11-21T22:51:33Z",
       "submitted_at_utc": "2026-11-21T18:56:25Z",
       "completed_at_utc": null,
-      "blocking_reason": null,
+      "blocking_reason": "Review correction: schema/prompt/Android preview parity is now covered by a regression, but the required real SAF picker/CreateDocument roundtrip remains unverified because no tablet or emulator is available.",
       "result_branch": "main",
-      "result_commit": "800071f9aad26ac25fbd16c2b4ed3c415347cc20"
+      "result_commit": "8c895928b1bb1d5dff4abdfbf2dea8582c266764"
     },
     {
       "id": "PC1X-049",
