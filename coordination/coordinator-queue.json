@@ -691,7 +691,7 @@
       "id": "C-PC1X-047",
       "title": "Schema additivo del contratto semantico PC1X con unknown fail-closed e test sintetici",
       "priority": 1,
-      "status": "pending",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "depends_on": [
         "C-PC1X-046"
@@ -700,8 +700,9 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-047",
       "created_at_utc": "2026-11-21T14:40:17.860Z",
       "claimed_at_utc": null,
-      "updated_at_utc": "2026-11-21T14:40:17.860Z",
-      "completed_at_utc": null
+      "updated_at_utc": "2026-11-21T15:01:33.857Z",
+      "completed_at_utc": "2026-11-21T15:01:33.857Z",
+      "evidence": "Additive JSON Schema v1 + synthetic fixture + six Python tests committed; tests not executed, independent schema validation pending; 0 writable"
     }
   ]
 }
