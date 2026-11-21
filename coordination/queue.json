@@ -958,7 +958,7 @@
       "id": "PC1X-051",
       "title": "UI prova diretta Suono A/B senza selezione file",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-043"
       ],
@@ -967,11 +967,12 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T00:00:00Z",
       "claimed_at_utc": "2026-11-21T19:01:07Z",
-      "updated_at_utc": "2026-11-21T19:01:07Z",
-      "submitted_at_utc": null,
+      "updated_at_utc": "2026-11-21T19:14:50Z",
+      "submitted_at_utc": "2026-11-21T19:14:50Z",
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_branch": "main"
+      "result_branch": "main",
+      "result_commit": "d2c2a9ed7395acc625c168ecf008e0767ffbe247"
     }
   ]
 }
