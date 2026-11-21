@@ -1,0 +1,59 @@
+{
+  "task": "PC1X-051",
+  "status": "submitted",
+  "branch": "main",
+  "source_commit": "c53e1f05201597d841c913983482c94c42d49c9c",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-051/REPORT.md",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-051/screenshots/tablet-two-sound-test-landscape.png",
+      "storage": "git",
+      "size_bytes": 277203,
+      "sha256": "0a85b193a2e88b554501bdaDEC19c37188c304223bbf70d822cbe352b6e27453"
+    },
+    {
+      "path": "coordination/results/PC1X-051/gradle-build-final.log",
+      "storage": "git",
+      "size_bytes": 4685,
+      "sha256": "3c52be40bd3ffb9da18d425ab132ae93d72bc4a05ce1b0fe7ff17e1f38733a79"
+    },
+    {
+      "path": "coordination/results/PC1X-051/instrumentation-final.log",
+      "storage": "git",
+      "size_bytes": 21629,
+      "sha256": "d0a5686b5f0fc0c33e00161fcda916aaf1de711644cf2560a7e8f59f504792df"
+    },
+    {
+      "path": "coordination/results/PC1X-051/instrumentation-first-attempt.log",
+      "storage": "git",
+      "size_bytes": 22823,
+      "sha256": "99e2587bce75873e6f8dc456ff77d26d5bfcd6317d8822ab4d094a021d1f2fbc",
+      "note": "Initial run failed one assertion due to case mismatch; final run passed after correction."
+    },
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "storage": "local_only",
+      "size_bytes": 9761200,
+      "sha256": "fa139e15ad68bea415c27450748977a61a2e8d94d8c356f7af84043ba8769ef3",
+      "version_name": "0.1.0",
+      "application_id": "it.giuseppe.pc1xcontrol"
+    },
+    {
+      "path": "android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "storage": "local_only",
+      "size_bytes": 5213707,
+      "sha256": "3c323f5b705488be5ee5056f02092cdf8dfb5530b95402d0c45007450bfff801"
+    }
+  ],
+  "verification": {
+    "gradle_build": "passed",
+    "jvm_tests": {"total": 128, "failures": 0, "errors": 0, "skipped": 32},
+    "tablet_instrumentation": {"total": 30, "failures": 0, "result": "OK (30 tests)"},
+    "tablet": "Lenovo TB370FU, Android 15/API 35, connected through ADB Wi-Fi",
+    "midi_tx": false,
+    "keyboard_connected": false
+  }
+}
