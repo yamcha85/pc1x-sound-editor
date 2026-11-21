@@ -652,6 +652,23 @@
       "updated_at_utc": "2026-11-21T12:38:10.052Z",
       "completed_at_utc": "2026-11-21T12:38:10.052Z",
       "evidence": "Actual GitHub Actions logs: Python queue validator P0 and coordinator path errors; emulator 11 tests, one Compose isDisplayed assertion failure; Codex PC1X-041 owns fixes."
+    },
+    {
+      "id": "C-PC1X-045",
+      "title": "Verificare indipendentemente parità atlante/matrice/catalogo Android e blocco scrittura",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-044"
+      ],
+      "task_file": "coordination/coordinator-results/C-PC1X-045/REPORT.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-045",
+      "created_at_utc": "2026-11-21T13:37:19.306Z",
+      "claimed_at_utc": "2026-11-21T13:37:19.306Z",
+      "updated_at_utc": "2026-11-21T13:37:19.306Z",
+      "completed_at_utc": "2026-11-21T13:37:19.306Z",
+      "evidence": "56/56 IDs, widths, relative offsets and four decoded layer positions consistent; 0 writable; structural-only, no Android/hardware testing"
     }
   ]
 }
