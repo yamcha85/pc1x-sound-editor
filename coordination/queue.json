@@ -782,33 +782,40 @@
       "id": "PC1X-042",
       "title": "Eseguire suite semantica C-PC1X-050 su checkout reale e consegnare log",
       "priority": 1,
-      "status": "pending",
-      "depends_on": ["PC1X-041"],
+      "status": "submitted",
+      "depends_on": [
+        "PC1X-041"
+      ],
       "task_file": "coordination/tasks/PC1X-042-semantic-validation-execution.md",
       "result_dir": "coordination/results/PC1X-042",
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T15:11:38.642Z",
       "claimed_at_utc": null,
-      "updated_at_utc": "2026-11-21T15:11:38.642Z",
-      "submitted_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:23:58Z",
+      "submitted_at_utc": "2026-11-21T15:23:58Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_commit": "3979e132a2b9c140259cabcef5d40d32670aa444",
+      "result_branch": "codex/pc1x-042-semantic-validation-execution"
     },
     {
       "id": "PC1X-043",
       "title": "Migliorare grafica e UX dell'app Android su tablet",
       "priority": 1,
-      "status": "pending",
-      "depends_on": ["PC1X-041"],
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-041"
+      ],
       "task_file": "coordination/tasks/PC1X-043-android-ui-polish.md",
       "result_dir": "coordination/results/PC1X-043",
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T15:20:06.131Z",
-      "claimed_at_utc": null,
-      "updated_at_utc": "2026-11-21T15:20:06.131Z",
+      "claimed_at_utc": "2026-11-21T15:27:01Z",
+      "updated_at_utc": "2026-11-21T15:27:01Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-043-android-ui-polish"
     }
   ]
 }
