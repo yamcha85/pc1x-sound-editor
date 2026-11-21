@@ -145,6 +145,8 @@ class TabletMainActivityTest {
 
     @Test fun soundBriefIsReachableOfflineFromBrowser() {
         orientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
+        // The prior instrumentation test may have left saveable navigation in Advanced.
+        compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
         compose.onNodeWithText("CREATE SOUND BRIEF").performClick()
         compose.onNodeWithText("SOUND DESIGN BRIEF").assertIsDisplayed()

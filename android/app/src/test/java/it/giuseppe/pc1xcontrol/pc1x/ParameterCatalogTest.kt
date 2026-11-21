@@ -34,6 +34,16 @@ class ParameterCatalogTest {
         assertTrue(catalog.factoryControls(0, "080").all { it.bank == 0 && it.program == "080" })
     }
 
+    @Test fun evidenceOsAndAccessFiltersNeverPromoteCandidates() {
+        val catalog = ParameterCatalog.parse(source())
+        assertTrue(catalog.search("", "All", evidenceFilter = "PC2 editor").all { "EDITOR_PC2" in it.evidence })
+        assertTrue(catalog.search("", "All", osFilter = "PC1X OS 1.01 report context").all { it.reportedOs.contains("1.01") })
+        assertTrue(catalog.search("", "All", accessFilter = "Writable only").isEmpty())
+        assertTrue(catalog.search("", "All", accessFilter = "Read-only only").all { it.deviceReadbackStatus.isNotBlank() })
+        assertTrue(catalog.search("", "All", evidenceFilter = "No isolated PC1X write report")
+            .all { !it.deviceReadbackStatus.contains("single-byte echo and rollback REPORTED") })
+    }
+
     @Test fun writableOrFabricatedDocumentaryDataFailsClosed() {
         val root = JSONObject(source())
         root.getJSONObject("registry").getJSONArray("parameters").getJSONObject(0)

@@ -80,6 +80,7 @@ import it.giuseppe.pc1xcontrol.pc1x.ObservedSolarLeadFrames
 import it.giuseppe.pc1xcontrol.pc1x.ExperimentalDspInspector
 import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramCodec
 import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramImport
+import it.giuseppe.pc1xcontrol.pc1x.LocalProgramBackup
 import it.giuseppe.pc1xcontrol.pc1x.AndroidResearchProgramImporter
 import it.giuseppe.pc1xcontrol.pc1x.AndroidResearchDiffReader
 import it.giuseppe.pc1xcontrol.pc1x.ResearchDiffModel
@@ -561,7 +562,9 @@ private fun SysExVaultCard(
     onExportPayload: (SysExCaptureRecord) -> Unit,
     onExportMetadata: (SysExCaptureRecord) -> Unit,
 ) {
+    val localContext = LocalContext.current
     var operationNote by remember { mutableStateOf("PC1X Program dump") }
+    var backupFeedback by remember { mutableStateOf("") }
     var firstId by remember { mutableStateOf<String?>(null) }
     var secondId by remember { mutableStateOf<String?>(null) }
     var comparison by remember { mutableStateOf<String?>(null) }
@@ -577,6 +580,17 @@ private fun SysExVaultCard(
     var researchMultiField by remember { mutableStateOf(false) }
     var researchBusy by remember { mutableStateOf(false) }
     var researchFeedback by remember { mutableStateOf<String?>(null) }
+    val saveOriginalBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val session = (importedProgram as? ResearchProgramImport.Result.Success)?.session
+        if (uri != null && session != null) {
+            backupFeedback = runCatching {
+                val json = LocalProgramBackup.encode(session)
+                localContext.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use { it.write(json) }
+                    ?: error("Selected backup destination is unavailable")
+                "Original bytes saved to the location you selected. Model, OS and slots remain UNKNOWN."
+            }.getOrElse { "Could not save a verified local backup. Original file was not changed." }
+        } else if (uri == null) backupFeedback = "Local backup cancelled."
+    }
     val first = state.records.firstOrNull { it.id == firstId }
     val second = state.records.firstOrNull { it.id == secondId }
 
@@ -619,6 +633,12 @@ private fun SysExVaultCard(
             diffContent()
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = onImport, enabled = !importLoading) { Text("OPEN LOCAL PROGRAM") }
+                if (importedProgram is ResearchProgramImport.Result.Success) {
+                    OutlinedButton(onClick = {
+                        val name = importedProgram.program.name?.replace(Regex("[^A-Za-z0-9_-]"), "-") ?: "PC1X-Program"
+                        saveOriginalBackup.launch("$name-original-local-backup.json")
+                    }) { Text("SAVE LOCAL BACKUP") }
+                }
                 if (importedProgram != null || importLoading) TextButton(onClick = onClearImport) { Text("CLEAR") }
                 Text(if (importLoading) "Reading…" else "Experimental · read-only", style = MaterialTheme.typography.bodySmall)
             }
@@ -627,10 +647,12 @@ private fun SysExVaultCard(
                 is ResearchProgramImport.Result.Success -> {
                     OfflineEditPreview(imported.session)
                     ResearchLayerView(imported.program)
+                    Text("Backup saves only the validated original frame to the SAF location you choose. It is not a modified Program and cannot be sent from this feature.", style = MaterialTheme.typography.bodySmall)
                 }
                 is ResearchProgramImport.Result.Error -> Text(imported.message, color = MaterialTheme.colorScheme.error)
                 null -> Unit
             }
+            if (backupFeedback.isNotEmpty()) Text(backupFeedback, style = MaterialTheme.typography.bodySmall)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(
                     value = operationNote,

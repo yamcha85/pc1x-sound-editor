@@ -16,6 +16,19 @@ class ExternalPatchPreviewTest {
         assertTrue(result.findings.any { it.contains("cannot be verified") })
         assertTrue(result.changes.single().findings.any { it.contains("not authorized") })
     }
+    @Test fun syntheticContractExampleAndUnverifiableOsStayReadOnly() {
+        val sample = File("src/test/resources/external-patch-synthetic.json").readText()
+        val result = ExternalPatchPreview.inspect(sample, catalog)
+        assertFalse(result.canApply)
+        assertTrue(result.findings.any { it.contains("cannot be verified locally") })
+        assertTrue(result.findings.any { it.contains("UNKNOWN") || it.contains("unknown") })
+        assertTrue(result.changes.single().findings.any { it.contains("not authorized") })
+
+        val unsupportedSchema = sample.replace("\"schema_version\": \"0.1\"", "\"schema_version\": \"99.0\"")
+        val unsupported = ExternalPatchPreview.inspect(unsupportedSchema, catalog)
+        assertFalse(unsupported.canApply)
+        assertTrue(unsupported.findings.any { it.contains("Wrong schema") })
+    }
     @Test fun rejectsTamperingDuplicatesLayerAndOversizedInput() {
         val p = patch(); val rows = p.getJSONArray("changes"); val r = rows.getJSONObject(0)
         r.put("can_apply", true).put("layer_index", 6); rows.put(JSONObject(r.toString()))

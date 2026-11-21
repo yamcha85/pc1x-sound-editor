@@ -52,6 +52,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "single-byte echo and rollback REPORTED on PC1X OS1.01; semantic audio behavior NOT confirmed",
           "ambiguity": "Single observed byte change does not validate 16-bit widths, other Programs/firmware or sound semantics",
           "missing_proof": "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
           "context": {
@@ -145,6 +146,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -209,6 +211,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "single-byte echo and rollback REPORTED on PC1X OS1.01; semantic audio behavior NOT confirmed",
           "ambiguity": "Single observed byte change does not validate 16-bit widths, other Programs/firmware or sound semantics",
           "missing_proof": "Independent raw .syx inspection and same-baseline retest with OS/Program guard; output audio/keymap validation where claimed; all other values unknown",
           "context": {
@@ -273,6 +276,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -337,6 +341,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -410,6 +415,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -491,6 +497,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -572,6 +579,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -653,6 +661,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -734,6 +743,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -815,6 +825,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -896,6 +907,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -977,6 +989,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1058,6 +1071,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1139,6 +1153,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1220,6 +1235,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1301,6 +1317,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1382,6 +1399,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1463,6 +1481,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1544,6 +1563,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1625,6 +1645,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1689,6 +1710,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1770,6 +1792,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1851,6 +1874,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -1932,6 +1956,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2013,6 +2038,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2094,6 +2120,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2175,6 +2202,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2256,6 +2284,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2337,6 +2366,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2418,6 +2448,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2499,6 +2530,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2580,6 +2612,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2661,6 +2694,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2742,6 +2776,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2823,6 +2858,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2904,6 +2940,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -2985,6 +3022,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3066,6 +3104,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3147,6 +3186,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3228,6 +3268,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3309,6 +3350,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3390,6 +3432,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3471,6 +3514,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3552,6 +3596,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3633,6 +3678,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3714,6 +3760,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3795,6 +3842,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3876,6 +3924,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -3957,6 +4006,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -4038,6 +4088,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -4119,6 +4170,7 @@
             "EDITOR_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -4201,6 +4253,7 @@
             "DEVICE_PC1X",
             "EDITOR_PC2"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -4283,6 +4336,7 @@
             "DEVICE_PC1X",
             "EDITOR_PC2"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -4365,6 +4419,7 @@
             "DEVICE_PC1X",
             "EDITOR_PC2"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {
@@ -4442,6 +4497,7 @@
             "STAT_PC2",
             "DEVICE_PC1X"
           ],
+          "device_readback_status": "no independently verified isolated real-device write for this full field",
           "ambiguity": "Context dependence and raw unknowns; PC2 GUI changes are not PC1X audio verification",
           "missing_proof": "Per-file original PC1X byte values + program/OS identification + isolated readback/rollback + verified DSP/audio semantics",
           "context": {

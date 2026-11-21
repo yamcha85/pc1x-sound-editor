@@ -64,6 +64,7 @@ def create_registry(matrix):
             },
             "evidence": {
                 "levels": [e["tier"] for e in f.get("evidence_declared_in_atlas", [])],
+                    "device_readback_status": f.get("device_field_level_status") or "Not established",
                 "ambiguity": f.get("ambiguity") or "unknown",
                 "missing_proof": f.get("missing_proof") or "not established",
                 "context": f.get("context") or {},

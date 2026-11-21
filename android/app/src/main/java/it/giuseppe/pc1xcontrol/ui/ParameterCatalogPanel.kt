@@ -51,13 +51,19 @@ internal fun ParameterCatalogPanel() {
     var layer by rememberSaveable { mutableStateOf(1) }
     var query by rememberSaveable { mutableStateOf("") }
     var category by rememberSaveable { mutableStateOf("All") }
+    var evidenceFilter by rememberSaveable { mutableStateOf("All") }
+    var osFilter by rememberSaveable { mutableStateOf("All") }
+    var accessFilter by rememberSaveable { mutableStateOf("Read-only only") }
     var page by rememberSaveable { mutableStateOf(0) }
     var selected by rememberSaveable { mutableStateOf("") }
     var menu by remember { mutableStateOf(false) }
+    var evidenceMenu by remember { mutableStateOf(false) }
+    var osMenu by remember { mutableStateOf(false) }
+    var accessMenu by remember { mutableStateOf(false) }
     var bank by rememberSaveable { mutableStateOf("") }
     var program by rememberSaveable { mutableStateOf("") }
     var selectedDoc by rememberSaveable { mutableStateOf("") }
-    val filtered = catalog.search(query, category)
+    val filtered = catalog.search(query, category, evidenceFilter, osFilter, accessFilter)
     val pages = maxOf(1, (filtered.size + 5) / 6)
     val currentPage = page.coerceIn(0, pages - 1)
     val detail = catalog.candidates.firstOrNull { it.id == selected }
@@ -72,6 +78,7 @@ internal fun ParameterCatalogPanel() {
             }
         }
         Text("LAYER", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("PROGRAM IDENTITY UNKNOWN  ›  LAYER $layer  ›  FAMILY $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             (1..4).forEach { n ->
                 androidx.compose.material3.FilterChip(selected = layer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f))
@@ -90,6 +97,33 @@ internal fun ParameterCatalogPanel() {
             }
             Text("${filtered.size} fields · page ${currentPage + 1}/$pages", modifier = Modifier.padding(top = 14.dp))
         }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Column(Modifier.weight(1f)) {
+                OutlinedButton(onClick = { osMenu = true }, modifier = Modifier.fillMaxWidth()) { Text("OS: ${osFilter}", maxLines = 1) }
+                DropdownMenu(expanded = osMenu, onDismissRequest = { osMenu = false }) {
+                    listOf("All", "PC1X OS 1.01 report context", "PC1X OS 2.02 untested").forEach { value ->
+                        DropdownMenuItem(text = { Text(value) }, onClick = { osFilter = value; page = 0; selected = ""; osMenu = false })
+                    }
+                }
+            }
+            Column(Modifier.weight(1f)) {
+                OutlinedButton(onClick = { evidenceMenu = true }, modifier = Modifier.fillMaxWidth()) { Text("Evidence: $evidenceFilter", maxLines = 1) }
+                DropdownMenu(expanded = evidenceMenu, onDismissRequest = { evidenceMenu = false }) {
+                    listOf("All", "PC2 editor", "PC2 statistics", "PC1X device evidence tag", "No isolated PC1X write report").forEach { value ->
+                        DropdownMenuItem(text = { Text(value) }, onClick = { evidenceFilter = value; page = 0; selected = ""; evidenceMenu = false })
+                    }
+                }
+            }
+            Column(Modifier.weight(1f)) {
+                OutlinedButton(onClick = { accessMenu = true }, modifier = Modifier.fillMaxWidth()) { Text("Access: ${if (accessFilter == "All") "all" else if (accessFilter == "Writable only") "writable" else "read-only"}", maxLines = 1) }
+                DropdownMenu(expanded = accessMenu, onDismissRequest = { accessMenu = false }) {
+                    listOf("All", "Read-only only", "Writable only").forEach { value ->
+                        DropdownMenuItem(text = { Text(value) }, onClick = { accessFilter = value; page = 0; selected = ""; accessMenu = false })
+                    }
+                }
+            }
+        }
+        Text("Evidence tags describe source material; they do not grant write access. OS 1.01 is reported context, not inferred from bytes.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         val resultItems = filtered.drop(currentPage * 6).take(6)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val sideBySide = maxWidth >= 900.dp && detail != null
@@ -173,6 +207,7 @@ private fun CandidateDetail(candidate: it.giuseppe.pc1xcontrol.pc1x.ParameterCan
             Text("Candidate body offsets: ${candidate.offsets[layer - 1].joinToString()} · layer +${candidate.relativeOffset} · width ${candidate.width} byte(s)")
             Text("Current raw: UNKNOWN · units/range: UNKNOWN", color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text("Evidence: ${candidate.evidence.joinToString().ifBlank { "UNKNOWN" }}")
+            Text("Device readback status: ${candidate.deviceReadbackStatus}")
             Text("Editing unavailable: ${candidate.missingProof}")
             Text("Ambiguity: ${candidate.ambiguity}")
             Text("Context: ${candidate.context}")

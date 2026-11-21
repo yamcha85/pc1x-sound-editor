@@ -8,7 +8,8 @@ data class ParameterCandidate(
     val id: String, val label: String, val category: String,
     val relativeOffset: Int, val width: Int, val offsets: List<List<Int>>,
     val evidence: List<String>, val context: String, val samples: String,
-    val missingProof: String, val ambiguity: String,
+    val missingProof: String, val ambiguity: String, val deviceReadbackStatus: String,
+    val reportedOs: String, val os202Status: String,
 )
 
 data class DocumentaryControl(
@@ -17,9 +18,28 @@ data class DocumentaryControl(
 )
 
 data class ParameterCatalog(val candidates: List<ParameterCandidate>, val controls: List<DocumentaryControl>) {
-    fun search(query: String, category: String): List<ParameterCandidate> = candidates.filter {
+    fun search(
+        query: String,
+        category: String,
+        evidenceFilter: String = "All",
+        osFilter: String = "All",
+        accessFilter: String = "Read-only only",
+    ): List<ParameterCandidate> = candidates.filter {
         (category == "All" || it.category == category) &&
-            (query.isBlank() || "${it.id} ${it.label} ${it.category}".contains(query.trim(), ignoreCase = true))
+            (query.isBlank() || "${it.id} ${it.label} ${it.category} ${it.evidence.joinToString()}".contains(query.trim(), ignoreCase = true)) &&
+            when (evidenceFilter) {
+                "PC2 editor" -> "EDITOR_PC2" in it.evidence
+                "PC2 statistics" -> "STAT_PC2" in it.evidence
+                "PC1X device evidence tag" -> "DEVICE_PC1X" in it.evidence
+                "No isolated PC1X write report" -> !it.deviceReadbackStatus.contains("single-byte echo and rollback REPORTED")
+                else -> true
+            } &&
+            when (osFilter) {
+                "PC1X OS 1.01 report context" -> it.reportedOs.contains("1.01")
+                "PC1X OS 2.02 untested" -> it.os202.contains("untested", ignoreCase = true)
+                else -> true
+            } &&
+            (accessFilter != "Writable only")
     }
     fun genericControls(): List<DocumentaryControl> = controls.filter { it.contextType == "program_dependent" }
     fun factoryControls(bank: Int?, program: String): List<DocumentaryControl> {
@@ -50,10 +70,15 @@ data class ParameterCatalog(val candidates: List<ParameterCandidate>, val contro
                     }
                 }
                 val levels = ev.getJSONArray("levels")
+                val evidenceContext = ev.getJSONObject("context")
+                val pc1xContext = evidenceContext.optJSONObject("pc1x_projection")
                 ParameterCandidate(p.getString("id"), p.getString("display_name"), p.getString("category"),
                     loc.getInt("layer_relative_offset_candidate"), loc.getInt("width_bytes_candidate"), offsets,
-                    (0 until levels.length()).map { levels.getString(it) }, ev.getJSONObject("context").toString(2),
-                    ev.getJSONArray("pc2_samples_only").toString(2), ev.getString("missing_proof"), ev.getString("ambiguity"))
+                    (0 until levels.length()).map { levels.getString(it) }, evidenceContext.toString(2),
+                    ev.getJSONArray("pc2_samples_only").toString(2), ev.getString("missing_proof"), ev.getString("ambiguity"),
+                    ev.optString("device_readback_status", "Not established"),
+                    pc1xContext?.optString("reported_os", "UNKNOWN") ?: "UNKNOWN",
+                    pc1xContext?.optString("os_202", "UNKNOWN") ?: "UNKNOWN")
             }
             require(candidates.map { it.id }.distinct().size == candidates.size)
             require(candidates.all { it.offsets.size == 4 && it.width > 0 && it.relativeOffset in 0..231 })

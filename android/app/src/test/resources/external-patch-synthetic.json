@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1",
+  "instrument": "Kurzweil PC1X internal sound engine",
+  "mode": "dry_run",
+  "source_program": {
+    "os_version": "1.01 (synthetic placeholder; unverified)",
+    "program_identity": "SYNTHETIC QA FIXTURE — not a real Program",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "changes": [
+    {
+      "parameter_id": "filter_coarse_candidate_unverified",
+      "layer_index": 0,
+      "expected_current_value": "UNKNOWN",
+      "proposed_value": "illustrative value only",
+      "reason": "Exercise the offline preview contract; do not interpret as a PC1X value"
+    }
+  ],
+  "author": "synthetic test fixture",
+  "notes": "No Program dump, device hash, confirmed parameter value, or write permission is represented."
+}

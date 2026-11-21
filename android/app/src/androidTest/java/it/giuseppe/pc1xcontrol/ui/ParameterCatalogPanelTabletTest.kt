@@ -22,7 +22,7 @@ class ParameterCatalogPanelTabletTest {
     @get:Rule val compose = createComposeRule()
     @Test fun catalogAndInvalidProposalAreReadOnly() {
         compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
-        compose.onNodeWithText("All 56 candidate fields are read-only", substring = true).assertExists()
+        compose.onNodeWithText("READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE", substring = true).assertExists()
         compose.onNodeWithText("External JSON proposal").performClick()
         compose.onNodeWithText("Paste proposal JSON").performScrollTo().performTextInput("not json")
         compose.onNodeWithText("Preview", useUnmergedTree = true).performScrollTo().performClick()
@@ -46,8 +46,22 @@ class ParameterCatalogPanelTabletTest {
             .get(1) // The first match is the search field's entered text; the second is the result card.
             .performScrollTo()
             .performClick()
-        compose.onNodeWithText("Editing unavailable / missing proof", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Editing unavailable:", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Layer 2").performScrollTo().performClick()
         compose.onNodeWithText("684, 685", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun evidenceOsAndAccessFiltersKeepEveryFieldReadOnly() {
+        compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
+        compose.onNodeWithText("PROGRAM IDENTITY UNKNOWN", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Evidence: All", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("PC2 editor", substring = false).performClick()
+        compose.onNodeWithText("Evidence tags describe source material", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Access: read-only", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Writable only", substring = false).performClick()
+        compose.onNodeWithText("0 fields · page 1/1", substring = false).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Access: writable", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Read-only only", substring = false).performClick()
+        compose.onNodeWithText("56 fields · page 1/10", substring = false).performScrollTo().assertIsDisplayed()
     }
 }

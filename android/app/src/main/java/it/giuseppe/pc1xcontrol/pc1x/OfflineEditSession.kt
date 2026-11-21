@@ -26,6 +26,8 @@ class OfflineEditSession private constructor(input: ByteArray, val program: Rese
     fun reset() { draft = original.copyOf() }
     internal fun originalDigest(): ByteArray = MessageDigest.getInstance("SHA-256").digest(original)
     internal fun draftDigest(): ByteArray = MessageDigest.getInstance("SHA-256").digest(draft)
+    /** A defensive copy for a user-requested local backup; never the draft and never transmitted. */
+    internal fun originalBytesForLocalBackup(): ByteArray = original.copyOf()
 
     companion object {
         fun open(input: ByteArray): OfflineEditSession {
