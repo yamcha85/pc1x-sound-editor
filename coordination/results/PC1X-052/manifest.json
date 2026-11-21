@@ -1,0 +1,69 @@
+{
+  "task_id": "PC1X-052",
+  "status": "submitted",
+  "result_branch": "main",
+  "source_commit": "49ad34fd930bcd952d4db3c4045b6868b5a4a693",
+  "release": {
+    "url": "https://github.com/yamcha85/kurzweil-pc1x-research/releases/tag/pc1x-next-v0.1.0-debug-r3-20261121",
+    "asset_url": "https://github.com/yamcha85/kurzweil-pc1x-research/releases/download/pc1x-next-v0.1.0-debug-r3-20261121/pc1x-next-v0.1.0-debug-r3-20261121.apk",
+    "asset_name": "pc1x-next-v0.1.0-debug-r3-20261121.apk",
+    "private_prerelease": true,
+    "asset_id": 777040782,
+    "bytes": 9761199,
+    "sha256": "29c1c9a641fa4ca4f30147efb01001eb15f2792587764494ed8fbef95d0737c3",
+    "downloaded_from_release_and_verified": true
+  },
+  "application": {
+    "application_id": "it.giuseppe.pc1xcontrol",
+    "version_name": "0.1.0",
+    "version_code": 1,
+    "min_sdk": 23,
+    "target_sdk": 35,
+    "signing": "debug",
+    "signer_certificate_sha256": "d94a2513fbdd9f48165b613a3ebb827c8bc27af3cbf1aaf85bf3f0129989d8fe"
+  },
+  "verification": {
+    "gradle_build": "passed",
+    "jvm_tests": {"total": 128, "failures": 0, "errors": 0, "skipped": 32},
+    "tablet_connected_during_r3_build": false,
+    "prior_tablet_instrumentation_same_app_code": {"task": "PC1X-051", "passed": 30, "failed": 0},
+    "release_asset_download": "passed; hash and byte count match local APK",
+    "midi_tx": false,
+    "sysex_tx": false,
+    "pc1x_hardware_test": false
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-052/REPORT.md",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-052/USER-INSTALL.md",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-052/gradle-build.log",
+      "storage": "git",
+      "bytes": 4685,
+      "sha256": "bc9ee597fa5e1877c9ea4c7d64ad41740843fee8394a8bf6e2dabe3cefad9204"
+    },
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "storage": "local_only",
+      "bytes": 9761199,
+      "sha256": "29c1c9a641fa4ca4f30147efb01001eb15f2792587764494ed8fbef95d0737c3"
+    },
+    {
+      "path": "C:/Users/Giuseppe/Downloads/PC1X-Next/pc1x-next-v0.1.0-debug-r3-20261121.apk",
+      "storage": "local_only",
+      "bytes": 9761199,
+      "sha256": "29c1c9a641fa4ca4f30147efb01001eb15f2792587764494ed8fbef95d0737c3"
+    },
+    {
+      "path": "C:/Users/Giuseppe/AppData/Local/Temp/pc1x-next-v0.1.0-debug-r3-20261121-verify.apk",
+      "storage": "local_only",
+      "bytes": 9761199,
+      "sha256": "29c1c9a641fa4ca4f30147efb01001eb15f2792587764494ed8fbef95d0737c3"
+    }
+  ]
+}
