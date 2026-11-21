@@ -44,9 +44,20 @@ La CI GitHub sul commit `bdc842eec9483a3698046532cf67ff7a75b0146e` ha completato
 | Installazione APK via ADB Wi-Fi | PASS: APK debug installato e avviato; installato anche APK AndroidTest per la suite sul Lenovo |
 | File chooser SAF end-to-end | Ancora da verificare: la suite copre import/parser e pannelli, ma non il ciclo reale apri/seleziona/esporta/riapri del picker di sistema |
 
-Il tablet ha inoltre rilevato passivamente `CME Pro C2MIDI Pro` come dispositivo USB con 1 input e 1 output; la schermata Passive MIDI Inventory mostra entrambe le porte. La connessione MIDI foreground resta OFFLINE/non autorizzata, quindi non sono stati aperti porti, ricevuti messaggi o inviati MIDI/SysEx. Questo conferma soltanto che Android vede l'interfaccia, non ancora la comunicazione con la PC1X.
+## Verifica MIDI fisica supplementare — 2026-11-21
 
-La review visuale è basata sugli screenshot raccolti; non è stata svolta una verifica TalkBack completa. Il test end-to-end del picker SAF resta da eseguire. La tastiera è stata collegata dall'utente; Android vede passivamente la CME, ma per questo task non è stata avviata una sessione MIDI.
+La sessione foreground sul Lenovo TB370FU è stata autorizzata in modalità **receive-only**. Android ha rilevato la CME Pro C2MIDI Pro e l'app ha mostrato `IN OK`, 1 porta MIDI IN disponibile e “MIDI reception ready”; l'app non ha aperto la porta TX durante la sessione read-only. Su più prove l'utente ha premuto tasti sulla PC1X, ma il log `PC1X-MIDI` non ha registrato messaggi RX.
+
+Per verificare il percorso inverso, con autorizzazione esplicita dell'utente, ho aperto temporaneamente MIDI OUT via Android MIDI API e inviato:
+- `90 3C 50` (Note On, canale 1, nota 60, velocity 80), tenuta 350 ms, poi `80 3C 00` (Note Off);
+- la stessa nota tenuta 5 secondi, poi Note Off. L'utente ha confermato di averla sentita.
+- test eco: `90 3C 40`, tenuta 200 ms, poi `80 3C 00`. Un ricevitore aperto sul MIDI IN della CME ha osservato **0 byte di ritorno**; l'utente ha confermato di aver sentito la nota.
+
+Dopo lo scollegamento e ricollegamento dell'interfaccia, Android ha nuovamente enumerato la CME; la sessione receive-only è stata riaperta e le prove dei tasti PC1X non hanno comunque prodotto byte RX. Al termine la porta TX temporanea è stata chiusa; l'app PC1X Next è stata riportata alla sessione receive-only. Nessun SysEx o Program Change è stato inviato.
+
+L'esito dimostra **MIDI OUT Android → CME → PC1X** con risposta udibile. **PC1X → CME → Android non è dimostrato**: nessun tasto PC1X è apparso in RX e il test eco non ha ricevuto dati. L'utente riferisce che il selettore fisico THRU/OUT sul retro della PC1X sembra guasto, non può essere spostato e la posizione attuale è sconosciuta. Perciò il selettore è un possibile limite del test RX, ma la causa non è isolata: la posizione non è stata osservata e restano possibili problemi del selettore, del percorso DIN di ritorno o della trasmissione/configurazione PC1X. L'eco assente non prova da solo un guasto del selettore.
+
+La review visuale è basata sugli screenshot raccolti; non è stata svolta una verifica TalkBack completa. Il test end-to-end del picker SAF resta da eseguire.
 
 ## Artefatti
 
