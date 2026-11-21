@@ -1,0 +1,13 @@
+# C-PC1X-044 — independent PR #1 CI triage
+
+Date UTC: 2026-11-21T12:38:04.896Z. Scope: inspect actual GitHub Actions logs; **no Android source edits** (PC1X-041 is in_progress and owned by Codex).
+
+## Verified on PR #1 commit ca5890390ce8836d4c419720ad4d0aa99a2031a8
+
+- Workflow runs: [44903499359](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/44903499359), [44903499259](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/44903499259), [44903499312](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/44903499312): all fail on `tests/test_coordination_queue.py` line 20, `assertGreaterEqual(t["priority"], 1)`, because PC1X-040/041 have priority 0. The full unittest job additionally fails on `tests/test_coordinator_queue.py` line 37 because some coordinator task_file paths point outside `coordination/coordinator-tasks/`. CI Linux 3.11 reported **272 tests, 2 failures**; Codex local Windows Python 3.12 reported 3 failures including JSON-depth test. Thus the JSON-depth failure is not reproduced by this Linux CI run, but remains an important cross-version discrepancy.
+- Workflow [44903499269](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/44903499269), job 136844129284: emulator actually started and ran **11 instrumentation tests, 1 failed**. The failure is `TabletMainActivityTest.tabletPortraitLandscapeNavigationAndPrivateSyntheticRestore`, `AssertionError: The component is not displayed!`. The job also reported transient ADB connection errors and a Kotlin daemon startup restart; these do **not** explain away the actual UI assertion failure. CI uploaded [test evidence artifact](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/44903499269/artifacts/14707655604). The reported result is not simply "tablet QA unavailable": there is a reproducible test failure requiring investigation.
+- Two other PR workflow runs succeeded; no conclusion that all checks passed. At inspection, compare main...codex/pc1x-android-integrated-review was **11 ahead, 6 behind**; PC1X-041 remains `in_progress`. Main stable, PR draft not merge-ready.
+
+## Coordinator decision
+
+Keep PR #1 in draft and PC1X-040/036/037/038 submitted until fresh green CI + reviewed UI regression. Codex PC1X-041 already owns the fixes; **do not duplicate or edit its branch**. Important diagnosis to incorporate in PC1X-041 report: investigate the specific portrait/landscape assertion, not just ADB; preserve P0 semantics when fixing validator; verify cross-version JSON nesting fail-closed. No physical PC1X test, MIDI TX or parameter write; 0/56 writable.
