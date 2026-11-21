@@ -1,12 +1,23 @@
-# PC1X-045 — Distribuire APK Android di prova offline (P0)
+# PC1X-045 — Pubblicare APK Android installabile per prova offline su tablet
 
-**Obiettivo utente immediato:** poter installare e provare l'app Android sul proprio tablet, senza compilazione manuale e senza attendere il completamento della ricerca dei parametri.
+**Priorità:** P0. **Responsabile:** PC1X Next / Codex. **Dipendenze:** Indipendente da nuove mappature e dal task PC1X-044.
 
-## Implementazione
-1. Da `main` aggiornato, verificare Gradle e costruire un APK **debug installabile** (non AndroidTest); registrare SHA-256, dimensione, versione, applicationId e commit sorgente. Non pubblicare file proprietari o dump.
-2. Pubblicare il binario tramite **GitHub Actions artifact** con retention ragionevole o release prerelease privata nel repository; scegliere un canale realmente accessibile all'utente. Se Actions è bloccato per billing, non dichiarare pubblicato: valutare upload tramite un canale consentito e documentare il blocco. Non committare APK nel repository sorgente per aggirare il problema.
-3. Fornire URL esatto alla pagina di download, nome APK, SHA-256, requisiti Android, procedura essenziale d'installazione, cosa funziona offline e cosa è disabilitato. Attenzione: l'utente non deve installare l'APK androidTest.
-4. Smoke test offline sul tablet/emulatore disponibile: apertura, catalogo 56 read-only, preview JSON sintetico, navigazione migliorata PC1X-043; nessuna scrittura o TX MIDI/SysEx. Non installare sul dispositivo dell'utente senza richiesta separata.
-5. Salvare `coordination/results/PC1X-045/REPORT.md` e `manifest.json`, aggiornare la propria queue a submitted; distinguere build esistente, artifact pubblicato e download realmente verificato.
+## Obiettivo e risultato atteso
+Consegnare all'utente un APK installabile sul proprio tablet Android, con download diretto e istruzioni verificabili. Il task è completato solo quando il file è effettivamente disponibile, non quando Gradle dice BUILD SUCCESSFUL.
 
-**Vincoli:** 0/56 writable; nessun MIDI outbound, SysEx, test PC1X fisica, flash o modifica Program. Non esporre segreti o dati proprietari. Non alterare le PR già integrate. Se il canale di distribuzione è bloccato, consegnare esattamente il blocker e il passo minimo richiesto, senza simulare disponibilità.
+## Attività operative
+1. Sincronizzare main e identificare commit, applicationId, minSdk, versione, signing debug e percorso esatto dell'APK.
+2. Eseguire build Gradle pertinente e test unitari; distinguere APK app-debug.apk da APK androidTest; raccogliere hash SHA-256 e dimensioni.
+3. Scegliere un canale di distribuzione accessibile all'utente: artifact GitHub Actions o prerelease privata; verificare che URL e permessi permettano il download. Se Actions è bloccato da billing, registrare blocco reale e un'alternativa sicura, senza inventare URL.
+4. Eseguire smoke test offline su dispositivo/emulatore disponibile, incluse apertura, catalogo read-only, JSON sintetico, cambio orientamento.
+5. Scrivere guida installazione Android con passaggi essenziali, upgrade/disinstallazione, nome pacchetto, verifica SHA, eventuale avviso per installazione da fonte autorizzata.
+
+## Criteri di accettazione
+- [ ] APK realmente scaricabile, nome/versione/hash/commit documentati e link verificato.
+- [ ] Build e test con log; nessun dump, firmware o dato proprietario incluso.
+- [ ] Funzioni non verificate disabilitate; nessun MIDI outbound o SysEx.
+- [ ] `REPORT.md` e `manifest.json` in `coordination/results/PC1X-045/` con commit, comandi, ambiente, risultati, artefatti e limiti; file grandi/binari non versionati nel sorgente.
+- [ ] Stato `submitted` solo dopo consegna; accettazione riservata al coordinatore.
+
+## Vincoli di sicurezza e qualità
+PC1X OS 1.01 è il target reale; non inferire PC1X da PC2/OS2.02. Tutti i 56 campi restano read-only finché non esistono prove e autorizzazioni. Niente MIDI outbound, SysEx, modifica Program, flash, test sulla tastiera o installazione sul dispositivo dell'utente senza consenso specifico. Nessun dump, firmware, audio proprietario o segreto nel repository. Conservare l'app Android funzionante, testare prima del merge, evitare codice duplicato e documentare i blocchi reali senza dichiarare successi non verificati.
