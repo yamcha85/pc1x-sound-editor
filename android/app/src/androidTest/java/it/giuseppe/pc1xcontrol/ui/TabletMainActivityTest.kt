@@ -144,26 +144,18 @@ class TabletMainActivityTest {
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
     }
 
-    @Test fun soundBriefIsReachableOfflineFromBrowser() {
+    @Test fun parameterCatalogIsReachableOfflineFromBrowser() {
         orientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
         // The prior instrumentation test may have left saveable navigation in Advanced.
         if (compose.onAllNodesWithText("ADVANCED CONTROL", substring = false).fetchSemanticsNodes().isNotEmpty()) {
             compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
         }
-        compose.onNodeWithText("PROGRAMS", substring = false).performClick()
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
-        compose.onNodeWithText("CREATE SOUND BRIEF").performClick()
-        compose.onNodeWithText("SOUND DESIGN BRIEF").assertIsDisplayed()
-        compose.onNodeWithText("Desired sound (required)")
-            .performScrollTo()
-            .performTextInput("A slow, cinematic pad with a soft attack")
-        screenshot("tablet-sound-brief-landscape.png")
-        compose.onNodeWithText("CREATE BRIEF", substring = false).performScrollTo().performClick()
-        compose.onNodeWithText("IN-MEMORY BRIEF · RESEARCH ONLY").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("schema_version", substring = true).performScrollTo().assertIsDisplayed()
-        screenshot("tablet-sound-brief-preview-landscape.png")
-        compose.onNodeWithText("PROGRAMS", substring = false).performScrollTo().performClick()
-        compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
+        compose.onNodeWithText("ADVANCED", substring = false).performClick()
+        compose.onNodeWithText("PARAMETERS", substring = false).performClick()
+        compose.onNodeWithText("READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("PROGRAM IDENTITY UNKNOWN", substring = true).performScrollTo().assertIsDisplayed()
+        screenshot("tablet-parameters-landscape.png")
     }
 
     @Test fun aboutDiagnosticsAreLocalAndDoNotOpenMidi() {
