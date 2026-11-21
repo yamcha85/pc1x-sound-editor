@@ -380,6 +380,10 @@ fun Pc1xApp(controller: Pc1xController) {
 
                 if (!showAllSounds && showAdvanced && advancedTab == "SOUND DESIGN") SoundDesignBriefPanel()
                 if (!showAllSounds && showAdvanced && advancedTab == "PARAMETERS") ParameterCatalogPanel()
+                if (!showAllSounds && showAdvanced && advancedTab == "ABOUT") {
+                    val phase = RxDiagnosticView.from(midiStartupState, state).phase.name.replace('_', ' ')
+                    AboutDiagnosticsPanel(phase)
+                }
                 if (!showAllSounds && showAdvanced && advancedTab == "MIDI SETUP") AdvancedControlsCard(
                     programText, enabled = state.transmitReady, onProgramChanged = { programText = it },
                     onSend = {
@@ -1030,7 +1034,7 @@ private fun AdvancedHeader(selectedTab: String, onTabSelected: (String) -> Unit,
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val compact = maxWidth < 900.dp
-            val tabs = listOf("PARAMETERS", "ZONES", "ARPEGGIATOR", "MIDI SETUP", "SYSEX")
+            val tabs = listOf("PARAMETERS", "ABOUT", "ZONES", "ARPEGGIATOR", "MIDI SETUP", "SYSEX")
             val rows = if (compact) tabs.chunked(3) else listOf(tabs)
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),

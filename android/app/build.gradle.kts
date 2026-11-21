@@ -4,6 +4,15 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val sourceCommit = runCatching {
+    val process = ProcessBuilder(
+        "git", "-C", rootProject.projectDir.parentFile.absolutePath,
+        "rev-parse", "--short=12", "HEAD",
+    ).redirectErrorStream(true).start()
+    val output = process.inputStream.bufferedReader().readText().trim()
+    if (process.waitFor() == 0 && output.matches(Regex("[0-9a-f]{12}"))) output else "unknown"
+}.getOrDefault("unknown")
+
 android {
     namespace = "it.giuseppe.pc1xcontrol"
     compileSdk = 35
@@ -14,6 +23,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+        buildConfigField("String", "SOURCE_COMMIT", "\"$sourceCommit\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

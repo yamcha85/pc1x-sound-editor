@@ -160,4 +160,15 @@ class TabletMainActivityTest {
         compose.onNodeWithText("PROGRAM BROWSER").assertIsDisplayed()
     }
 
+    @Test fun aboutDiagnosticsAreLocalAndDoNotOpenMidi() {
+        orientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
+        compose.onNodeWithText("ADVANCED").performClick()
+        compose.onNodeWithText("ABOUT", substring = false).performClick()
+        compose.onNodeWithText("APP & DEVICE").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Source commit:", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Android API:", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Startup mode: OFFLINE.", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+    }
+
 }
