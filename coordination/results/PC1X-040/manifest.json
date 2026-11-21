@@ -1,0 +1,74 @@
+{
+  "task_id": "PC1X-040",
+  "base_main": "e9ff69d3f17eb9efddd83d7e2b768d8b3cb986ca",
+  "tested_source_commit": "2cfc5a2a4142e44a1ae9b1f91c83753c1e7b933d",
+  "branch": "codex/pc1x-android-integrated-review",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-040/REPORT.md",
+      "sha256": "7ae8b611b6ef5d95fbd05eb04e3b69e53763e01cc58ebdd50aa8ea12694c4515",
+      "size": 3345,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/assets/parameter_catalog.json",
+      "sha256": "c9efa1b41081bb07bb525345c9f3b5b31626008fad0068101e704ab8919d6431",
+      "size": 158888,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ParameterCatalog.kt",
+      "sha256": "37263d448fd013f58cbb68dbbea830fede6ea9b235c30fb1b4814b4e3128d767",
+      "size": 4338,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticTypedEditor.kt",
+      "sha256": "85fd4bbb2efb069e0c66ee1dda36901a3ffd03b08d42550ea1a22f91d78c313d",
+      "size": 3890,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreview.kt",
+      "sha256": "9e892f445a875518676960bc555bb86e43beda357566bf81519bf004b9a8f3ad",
+      "size": 6787,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/StrictProposalJson.kt",
+      "sha256": "44a4ac7bc6d22f7cf39b2fabc6465f599061752539b8bfed42f7b1640650c651",
+      "size": 3424,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "sha256": "bc56bccf58a66261db164341e3d130989bd973314e758697f391e0931fb26850",
+      "size": 12977,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "sha256": "fe611b5d7b7d0cfc0c215903b442c7bc134d8cdf0ddb8da8ec9b3922f32e17e8",
+      "size": 121252,
+      "storage": "git"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanelTabletTest.kt",
+      "sha256": "1ec6f00cbd3054358bcaf9c4a5d30ef1778588fa58e62339b267b4af879bba61",
+      "size": 3221,
+      "storage": "git"
+    },
+    {
+      "name": "prior installed debug APK",
+      "sha256": "5508d0e0eb1baf7687a76809c0d73b13631a2f2738b56975f6d9c5c7c4d24c1d",
+      "size": 9174494,
+      "storage": "local_only"
+    },
+    {
+      "name": "current debug APK",
+      "sha256": "965b04771e2004919bfb48e85c1aa51df8fa2486fa2ef0a0b4cb60e6b1b01d5c",
+      "size": 9647797,
+      "storage": "local_only"
+    }
+  ]
+}
