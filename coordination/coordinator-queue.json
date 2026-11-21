@@ -669,6 +669,39 @@
       "updated_at_utc": "2026-11-21T13:37:19.306Z",
       "completed_at_utc": "2026-11-21T13:37:19.306Z",
       "evidence": "56/56 IDs, widths, relative offsets and four decoded layer positions consistent; 0 writable; structural-only, no Android/hardware testing"
+    },
+    {
+      "id": "C-PC1X-046",
+      "title": "Audit dei metadati semantici machine-readable per i 56 campi PC1X",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-045"
+      ],
+      "task_file": "coordination/coordinator-results/C-PC1X-046/REPORT.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-046",
+      "created_at_utc": "2026-11-21T14:40:17.860Z",
+      "claimed_at_utc": "2026-11-21T14:40:17.860Z",
+      "updated_at_utc": "2026-11-21T14:40:17.860Z",
+      "completed_at_utc": "2026-11-21T14:40:17.860Z",
+      "evidence": "56-field structural key-presence audit: unit/range/default/algorithm/dependencies 0/56, OS2.02 uncertainty 56/56; no device validation"
+    },
+    {
+      "id": "C-PC1X-047",
+      "title": "Schema additivo del contratto semantico PC1X con unknown fail-closed e test sintetici",
+      "priority": 1,
+      "status": "pending",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-046"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-047-semantic-contract.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-047",
+      "created_at_utc": "2026-11-21T14:40:17.860Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T14:40:17.860Z",
+      "completed_at_utc": null
     }
   ]
 }
