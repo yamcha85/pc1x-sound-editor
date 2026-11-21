@@ -945,7 +945,7 @@
       "id": "PC1X-050",
       "title": "Preparazione import Program originale e backup offline",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-045"
       ],
@@ -959,7 +959,9 @@
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "main",
-      "result_commit": "800071f9aad26ac25fbd16c2b4ed3c415347cc20"
+      "result_commit": "800071f9aad26ac25fbd16c2b4ed3c415347cc20",
+      "review_file": "coordination/reviews/PC1X-050-review-2026-11-21.md",
+      "review_note": "Accepted offline backup only; SAF device end-to-end unverified"
     },
     {
       "id": "PC1X-051",
