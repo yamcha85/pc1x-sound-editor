@@ -760,7 +760,7 @@
       "id": "PC1X-041",
       "title": "Sbloccare PR #1 Android: riallineamento main, 3 regressioni Python e QA UI",
       "priority": 0,
-      "status": "blocked",
+      "status": "submitted",
       "depends_on": [
         "PC1X-040"
       ],
@@ -769,11 +769,11 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T12:22:00Z",
       "claimed_at_utc": "2026-11-21T12:23:59Z",
-      "updated_at_utc": "2026-11-21T14:43:16Z",
-      "submitted_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:09:07Z",
+      "submitted_at_utc": "2026-11-21T15:09:07Z",
       "completed_at_utc": null,
-      "blocking_reason": "Build Android e suite Python sono state rieseguite localmente con esito positivo sul nuovo head. Restano non verificati il roundtrip end-to-end del file chooser SAF e la revisione TalkBack completa.",
-      "result_commit": "ecf65afa72bfb347bbc91e5123910da693a2934c",
+      "blocking_reason": null,
+      "result_commit": "fc60a6202a2ae6dee4659b92a05a1b8c02778fb2",
       "result_branch": "codex/pc1x-android-integrated-review"
     }
   ]
