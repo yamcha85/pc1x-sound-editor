@@ -37,4 +37,13 @@ class ParameterCatalogPanelTabletTest {
         compose.onNodeWithText("DOCUMENTED CONTROLS", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("No fallback to User or other banks", substring = true).performScrollTo().assertIsDisplayed()
     }
+    @Test fun searchAndLayerDetailsAreReadOnly() {
+        compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
+        compose.onNodeWithText("Search ID, name or category").performScrollTo().performTextInput("keymap_id_candidate")
+        compose.onNodeWithText("1 fields · page 1/1").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("keymap_id_candidate", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Editing unavailable / missing proof", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Layer 2").performScrollTo().performClick()
+        compose.onNodeWithText("684, 685", substring = true).performScrollTo().assertIsDisplayed()
+    }
 }
