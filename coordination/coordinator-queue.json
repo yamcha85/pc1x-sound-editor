@@ -881,7 +881,7 @@
       "id": "C-PC1X-059",
       "title": "Matrice copertura profonda motore sonoro e lacune",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-059-engine-coverage-gap-matrix.md",
