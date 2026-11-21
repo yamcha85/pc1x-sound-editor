@@ -1,0 +1,100 @@
+{
+  "task_id": "PC1X-042",
+  "task_status": "submitted",
+  "date_utc": "2026-11-21",
+  "checkout_commit": "2eade50fa293d3d0b5d160240aba9166369805f3",
+  "environment": {
+    "python": "3.12.14",
+    "jsonschema": "4.26.0",
+    "platform": "win32"
+  },
+  "tests": {
+    "unittest_command": "python -m unittest discover -s tests -p 'test_pc1x_semantic*.py' -v",
+    "unittest": {
+      "exit_code": 0,
+      "run": 16,
+      "passed": 16,
+      "failed": 0
+    },
+    "valid_fixture": {
+      "exit_code": 0,
+      "message": "VALID: semantic metadata only; NOT authorization to write PC1X"
+    },
+    "writable_true": {
+      "exit_code": 1,
+      "message": "INVALID: schema: False was expected at [parameters, 0, capability, writable]"
+    },
+    "malformed_json": {
+      "exit_code": 2,
+      "message": "VALIDATION ERROR: Expecting value: line 1 column 19 (char 18)"
+    },
+    "unexpected_behavior": false
+  },
+  "hardware": {
+    "pc1x_used": false,
+    "midi_or_sysex_sent": false,
+    "android_changed": false
+  },
+  "artifacts": [
+    {
+      "path": "schemas/pc1x-semantic-contract-v1.schema.json",
+      "size_bytes": 9612,
+      "sha256": "ec6f06501174a48759f0fee764338a8d6a39f54011048161f3b83d859582f279",
+      "storage": "git"
+    },
+    {
+      "path": "schemas/examples/pc1x-semantic-contract-v1-synthetic.json",
+      "size_bytes": 972,
+      "sha256": "cbe5a118ed931bb8791ba13eb1d44c1ea22d5415dd0be8a6dbe1ddcb50b42f84",
+      "storage": "git"
+    },
+    {
+      "path": "tools/validate_pc1x_semantic_document.py",
+      "size_bytes": 1856,
+      "sha256": "5c9ad3d28f0325ef59237aafa17e359544313ced996bc62a439d3831eb3e60bf",
+      "storage": "git"
+    },
+    {
+      "path": "tools/validate_pc1x_semantic_invariants.py",
+      "size_bytes": 1630,
+      "sha256": "52e2911708d6e2c797ed4372c6e505fcd12de5e96012cb3cb786929cf2f4cc72",
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc1x_semantic_contract.py",
+      "size_bytes": 2024,
+      "sha256": "3595ec713eaefe6acd1fd857860464f465a8b460e74149c7395e82f1c1d6b41c",
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc1x_semantic_document.py",
+      "size_bytes": 1858,
+      "sha256": "d7e70aa37156cc9c6b311adaf06c4a6bd18d3ab39e6b930816c931db009ff686",
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc1x_semantic_invariants.py",
+      "size_bytes": 1657,
+      "sha256": "29b5b12de5eec60c4b0ed276a85bacde1060caabc8fc2db895ce6a5bdf090a0b",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-042/environment.txt",
+      "size_bytes": 51,
+      "sha256": "0ec0c05be4931fefb1ec246397606a54236ebc9d0098b8f3e89e4dea71b2f3f4",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-042/unittest.log",
+      "size_bytes": 2250,
+      "sha256": "f387be3ccd768233b8a3a725dfb92d06a3809236b2819d8fc03ba8a0cfb0f9b0",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-042/cli-cases.log",
+      "size_bytes": 514,
+      "sha256": "6d58c2b6ff827a2267b5c397209ba6be5a2ae5babbed1883a4184a422e22d8ce",
+      "storage": "git"
+    }
+  ]
+}
