@@ -4,66 +4,107 @@
   "artifacts": [
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/OfflineEditSession.kt",
-      "sha256": "8fffc5b7906af546b00af41ebfccb90f3fd2c2bd8eb38830fbe57e3082b5fbff",
-      "size_bytes": 1759,
+      "sha256": "84a171f2f78ae1f7826681138920d0c7aac006166bad4eb27c06699ed558f532",
+      "size_bytes": 1796,
       "storage": "git"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ResearchProgramImport.kt",
-      "sha256": "02dcfe374cd0f28922c1afbb828be0da968e306a35e82d7cfa060f4bd80c3565",
-      "size_bytes": 1797,
+      "sha256": "b3c966c0f7d7b1c1c5735344df24f8c415905ee5e6e213130053694b61c91b21",
+      "size_bytes": 1844,
       "storage": "git"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/OfflineEditPreview.kt",
-      "sha256": "214f48d9b07be29c6ab8363937e54f666895e307c578bcea3e04649bfa2f0ff5",
-      "size_bytes": 1819,
+      "sha256": "7192934ca98e846b88d7437b1e6a0fa2330f3932b82c3ff6deef34617be99e76",
+      "size_bytes": 2178,
       "storage": "git"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
-      "sha256": "4bd45b8310985e9f95f028fd92a34d4ee6b64dd6ecfc115d51e099037035bb81",
-      "size_bytes": 116951,
+      "sha256": "d72834b9ad403cefb283e5fbcda57be27e20dabb9bc79dc1425603aeaf6a1f13",
+      "size_bytes": 124219,
       "storage": "git"
     },
     {
       "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/OfflineEditSessionTest.kt",
-      "sha256": "b5c809aa002757b431e6f4dfe25284f4e2c177dd0ff800bfef8ad9c6751d5047",
-      "size_bytes": 1942,
+      "sha256": "667a5a959d975630afb0114ceb51bc5d74804ff00435055c4643503e9e02aa6d",
+      "size_bytes": 1983,
       "storage": "git"
     },
     {
       "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/OfflineEditPreviewTest.kt",
-      "sha256": "f6f5385985c7874816b2573e5f87afe9481fde4dbb8ab7398a12d6baea18f726",
-      "size_bytes": 1363,
+      "sha256": "705e43ca726fdd428e36606e9bcd1e7a430df646211ace4e0259c3ce4408ee47",
+      "size_bytes": 1491,
       "storage": "git"
     },
     {
       "path": "android/docs/FEATURES.md",
-      "sha256": "47f42c270f2e2fc94dc15f26b29a01e1c4f37b0c66dc04b936cb1d66e4a5fb1a",
-      "size_bytes": 40535,
+      "sha256": "755427e3bd9129486cb06ceba498a7e29cf13e2521648e42f650c45c1ffe3f6c",
+      "size_bytes": 43611,
       "storage": "git"
     },
     {
       "path": "android/docs/USER_GUIDE.md",
-      "sha256": "41ba450e38eee121b5d01081d1214ebe1ebb6e61808fef65512a45486ef0c458",
-      "size_bytes": 18389,
+      "sha256": "cb2633d58be5ecca5cf0f7857de942fd824c35b0fdad30598552f06ede081db2",
+      "size_bytes": 20977,
       "storage": "git"
     },
     {
       "path": "docs/android-offline-edit-preview.md",
-      "sha256": "6ea07673be2da949f6ae025d4b3241f5e6a61c583757031cd4bfa55706fa6c7c",
-      "size_bytes": 2458,
+      "sha256": "cec82ead8cf4da29ebc6792285f8a99f1eacd185aed4a9315fce99bf7ffe63c1",
+      "size_bytes": 2474,
       "storage": "git"
     },
     {
       "path": "coordination/results/PC1X-018/REPORT.md",
-      "sha256": "ac02b85585c78b8f94c64e6ca84f9513455ec1b59e91719fb2be53e5c89d552e",
-      "size_bytes": 1935,
+      "sha256": "7bbf92c7c8f1131e145930e8f270ef816906a87f8ea1179993a48cf240a13115",
+      "size_bytes": 3152,
       "storage": "git"
     }
   ],
   "ci": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/43634542375",
   "editable": false,
-  "tablet_ui": "not tested"
+  "tablet_ui": "not separately tested for OfflineEditPreview; SAF registration roundtrip from PC1X-041 is not a Program-edit test",
+  "task_status": "submitted_read_only_fallback",
+  "source_tree_head_before_results": "c6f254e0d38299c1f7f020b48b05791047458523",
+  "allowlist": {
+    "candidate_fields": 56,
+    "writable_fields": 0,
+    "can_apply": false
+  },
+  "hardware_or_midi": {
+    "pc1x_connected": false,
+    "midi_or_sysex_sent": false,
+    "real_program_modified": false
+  },
+  "tests_current": {
+    "gradle_command": ":app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --rerun-tasks",
+    "gradle": "pass",
+    "gradle_tasks_executed": 73,
+    "jvm": {
+      "run": 117,
+      "passed": 117,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 32
+    },
+    "full_python": {
+      "run": 295,
+      "passed": 295,
+      "failed": 0,
+      "subtests_passed": 743
+    },
+    "apk_debug": {
+      "size_bytes": 9354890,
+      "sha256": "98d066e95ce772bada85c8f16bccd93f5810387e7f01778651c85bc898862f86",
+      "storage": "local_only"
+    },
+    "apk_android_test": {
+      "size_bytes": 5181348,
+      "sha256": "e68c3d730c5b2b7ef92e36e9d9dfc999337a34ad488cff8ecf0e419927e7f57b",
+      "storage": "local_only"
+    }
+  },
+  "ci_note": "Current GitHub Actions on PR #1 blocked before steps by account billing/spending limit; latest runnable code verification is local as above."
 }
