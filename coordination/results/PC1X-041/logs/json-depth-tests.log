@@ -1,0 +1,21 @@
+test_ext01_empty_patch_is_rejected_not_noop (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext01_empty_patch_is_rejected_not_noop) ... ok
+test_ext02_unknown_parameter (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext02_unknown_parameter) ... ok
+test_ext03_duplicate_target (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext03_duplicate_target) ... ok
+test_ext04_candidate_not_editable (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext04_candidate_not_editable) ... ok
+test_ext05_boolean_integer_mismatch (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext05_boolean_integer_mismatch) ... ok
+test_ext06_invalid_nonfinite_value (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext06_invalid_nonfinite_value) ... ok
+test_ext07_os_is_unverified (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext07_os_is_unverified) ... ok
+test_ext08_precondition_mismatch (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext08_precondition_mismatch) ... ok
+test_ext09_raw_offset_rejected (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext09_raw_offset_rejected) ... ok
+test_ext10_apply_operation_rejected (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext10_apply_operation_rejected) ... ok
+test_ext11_mixed_patch_never_applies (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext11_mixed_patch_never_applies) ... ok
+test_ext12_brackets_inside_json_strings_do_not_count_as_nesting (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext12_brackets_inside_json_strings_do_not_count_as_nesting) ... ok
+test_ext12_excessive_json_depth_cli_fails_closed (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext12_excessive_json_depth_cli_fails_closed) ... ok
+test_ext12_invalid_utf8_cli_fails_closed (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext12_invalid_utf8_cli_fails_closed) ... ok
+test_ext12_malformed_json_cli_fails_closed (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext12_malformed_json_cli_fails_closed) ... ok
+test_ext12_nonobject_rejected_without_crash (tests.test_external_patch_conformance.ExternalPatchConformance.test_ext12_nonobject_rejected_without_crash) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.707s
+
+OK

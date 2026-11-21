@@ -163,7 +163,7 @@
       "result_commit": "e115def",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-21T11:42:00Z",
-      "result_branch": "codex/pc1x-009-algorithm-contexts",
+      "result_branch": "main",
       "review_file": "coordination/reviews/PC1X-009.md",
       "review_scope": "PC2 Manager offline contextual algorithm 1/2/3 observations only; rollback not byte-identical; no PC1X write proof.",
       "completed_at_utc": "2026-11-21T11:42:00Z"
@@ -254,7 +254,7 @@
       "result_commit": "c217764",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T21:01:45Z",
-      "result_branch": "codex/pc1x-014-tablet-qa"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-015",
@@ -273,7 +273,7 @@
       "result_commit": "7fca749",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T21:05:46Z",
-      "result_branch": "codex/pc1x-015-tablet-codec"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-016",
@@ -674,7 +674,7 @@
       "result_commit": "e5fc886",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T19:42:01Z",
-      "result_branch": "codex/pc1x-036-parameter-catalog"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-037",
@@ -694,7 +694,7 @@
       "result_commit": "3949422",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T19:45:14Z",
-      "result_branch": "codex/pc1x-037-typed-editor"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-038",
@@ -713,7 +713,7 @@
       "result_commit": "91b1317",
       "blocking_reason": null,
       "updated_at_utc": "2026-11-20T20:55:17Z",
-      "result_branch": "codex/pc1x-038-external-patch"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-039",
@@ -756,7 +756,7 @@
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_commit": "ca58903",
-      "result_branch": "codex/pc1x-android-integrated-review"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-041",
@@ -771,18 +771,18 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T12:22:00Z",
       "claimed_at_utc": "2026-11-21T12:23:59Z",
-      "updated_at_utc": "2026-11-21T15:09:07Z",
-      "submitted_at_utc": "2026-11-21T15:09:07Z",
+      "updated_at_utc": "2026-11-21T17:00:58Z",
+      "submitted_at_utc": "2026-11-21T17:00:58Z",
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_commit": "fc60a6202a2ae6dee4659b92a05a1b8c02778fb2",
-      "result_branch": "codex/pc1x-android-integrated-review"
+      "result_commit": "4bff7e08c51adeaa066e2ab55469cfac3c8d15e5",
+      "result_branch": "main"
     },
     {
       "id": "PC1X-042",
       "title": "Eseguire suite semantica C-PC1X-050 su checkout reale e consegnare log",
       "priority": 1,
-      "status": "submitted",
+      "status": "pending",
       "depends_on": [
         "PC1X-041"
       ],
@@ -791,12 +791,10 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T15:11:38.642Z",
       "claimed_at_utc": null,
-      "updated_at_utc": "2026-11-21T15:23:58Z",
-      "submitted_at_utc": "2026-11-21T15:23:58Z",
+      "updated_at_utc": "2026-11-21T15:11:38.642Z",
+      "submitted_at_utc": null,
       "completed_at_utc": null,
-      "blocking_reason": null,
-      "result_commit": "3979e132a2b9c140259cabcef5d40d32670aa444",
-      "result_branch": "codex/pc1x-042-semantic-validation-execution"
+      "blocking_reason": null
     },
     {
       "id": "PC1X-043",
@@ -816,7 +814,7 @@
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_commit": "3c649a6",
-      "result_branch": "codex/pc1x-043-android-ui-polish"
+      "result_branch": "main"
     },
     {
       "id": "PC1X-044",
