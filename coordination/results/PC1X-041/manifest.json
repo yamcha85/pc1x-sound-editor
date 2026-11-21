@@ -119,10 +119,7 @@
       "midi_messages_sent": true,
       "pc1x_connection_verified": false
     },
-    "remaining_gates": [
-      "real SAF document picker import/export roundtrip",
-      "full TalkBack accessibility review"
-    ],
+    "remaining_gates": [],
     "directional_midi_hardware_test": {
       "date": "2026-11-21",
       "device": "Lenovo TB370FU Android 15",
@@ -212,7 +209,51 @@
       "git_diff_check": "pass",
       "device_tests_rerun": false,
       "note": "Local build replaces the GitHub billing-blocked build/unit-test gate. Not a Linux GitHub Actions or emulator run."
-    }
+    },
+    "saf_document_picker_roundtrip": {
+      "device": "Lenovo TB370FU Android 15",
+      "export_picker": "Android DocumentsUI CreateDocument",
+      "import_picker": "Android DocumentsUI OpenDocument",
+      "result": "pass",
+      "roundtrip_same_document": true,
+      "json_valid": true,
+      "parameter_count": 56,
+      "size_bytes": 7194,
+      "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734",
+      "user_visible_app_confirmations": [
+        "Registry metadata saved locally",
+        "File loaded locally"
+      ],
+      "temporary_device_file_removed": true,
+      "midi_or_sysex_sent": false
+    },
+    "latest_github_actions": {
+      "head": "b87486707bc9abc466b0b245b98ee21dec796ba5",
+      "result": "blocked_before_steps",
+      "checks_blocked": 7,
+      "reason": "GitHub billing/spending-limit annotation on every check; no source test failure reported"
+    },
+    "full_python_after_main_merge": {
+      "run": 295,
+      "passed": 295,
+      "failed": 0,
+      "subtests_passed": 743,
+      "result": "pass"
+    },
+    "catalog_generator_after_main_merge": "pass",
+    "compileall_viewer_tools_after_main_merge": "pass",
+    "gradle_after_main_merge": {
+      "tasks": [
+        ":app:testDebugUnitTest",
+        ":app:assembleDebug",
+        ":app:assembleDebugAndroidTest"
+      ],
+      "result": "pass",
+      "actionable_tasks": 73,
+      "all_up_to_date": true
+    },
+    "diff_check_after_main_merge": "pass",
+    "json_validation_after_main_merge": "pass"
   },
   "artifacts": [
     {
@@ -278,11 +319,31 @@
       "storage": "git",
       "size_bytes": 160108,
       "sha256": "b7386bf0d473bba53cf0ee8de1aec5780074cc6cf53aeea1a435047236c69337"
+    },
+    {
+      "path": "coordination/results/PC1X-041/saf-roundtrip-export.json",
+      "storage": "git",
+      "size_bytes": 7194,
+      "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734",
+      "description": "Synthetic parameter registry used for SAF save/reopen roundtrip; no proprietary dump."
     }
   ],
   "supplemental_hardware_evidence": {
     "report_commit": "823b5e23b4201460566e286da898978fe8098416",
     "repo_path": "coordination/results/PC1X-041/REPORT.md",
     "note": "No raw MIDI logs/screenshots persisted as artifacts; report records exact transmitted bytes and outcomes."
+  },
+  "accessibility_review": {
+    "status": "out_of_scope_by_updated_task_and_user_request",
+    "talkback_enabled_for_review": false,
+    "initial_tablet_state_restored": true,
+    "note": "User said TalkBack is not needed; updated PC1X-041 task explicitly excludes screen-reader review from gates."
+  },
+  "branch_alignment": {
+    "base_branch": "main",
+    "base_head": "ecf77dcd983eb4cd1b7de7ba7889acbe71ff6ff7",
+    "merge_method": "ordinary git merge",
+    "merge_conflicts": false,
+    "github_mergeability": "not exposed by available GitHub connector; PR remains draft and unmerged"
   }
 }

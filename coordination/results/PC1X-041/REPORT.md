@@ -4,6 +4,8 @@ Data: 2026-11-21
 
 Branch: `codex/pc1x-android-integrated-review`
 
+Allineamento: merge ordinario di `origin/main` al commit `ecf77dcd983eb4cd1b7de7ba7889acbe71ff6ff7`; merge Git locale senza conflitti. La mergeability calcolata da GitHub non è esposta dagli strumenti disponibili; PR non fusa.
+
 PR: [#1](https://github.com/yamcha85/kurzweil-pc1x-research/pull/1) (draft; nessun merge)
 
 Base sincronizzata prima delle modifiche: `8f38e3fba71b5d01de0df9a795a2857203941364`.
@@ -42,7 +44,7 @@ La CI GitHub sul commit `bdc842eec9483a3698046532cf67ff7a75b0146e` ha completato
 | Suite strumentata sul Lenovo TB370FU Android 15 | PASS: 25 test su 25. La prima esecuzione aveva individuato un selettore Compose ambiguo; la seconda ha trovato un test che assumeva archivio sintetico assente. Entrambi i test sono stati resi ripetibili; l'ultima esecuzione completa è verde |
 | QA visiva tablet | Screenshot reali landscape/portrait del Program Browser, pagina SysEx/diff, archivio sintetico e Sound Design Brief raccolti in `screenshots/` |
 | Installazione APK via ADB Wi-Fi | PASS: APK debug installato e avviato; installato anche APK AndroidTest per la suite sul Lenovo |
-| File chooser SAF end-to-end | Ancora da verificare: la suite copre import/parser e pannelli, ma non il ciclo reale apri/seleziona/esporta/riapri del picker di sistema |
+| File chooser SAF end-to-end | PASS sul Lenovo TB370FU Android 15: export con CreateDocument e reimport con OpenDocument del JSON di test; file selezionato tramite DocumentsUI |
 
 ## Verifica MIDI fisica supplementare — 2026-11-21
 
@@ -57,11 +59,18 @@ Dopo lo scollegamento e ricollegamento dell'interfaccia, Android ha nuovamente e
 
 L'esito dimostra **MIDI OUT Android → CME → PC1X** con risposta udibile. **PC1X → CME → Android non è dimostrato**: nessun tasto PC1X è apparso in RX e il test eco non ha ricevuto dati. L'utente riferisce che il selettore fisico THRU/OUT sul retro della PC1X sembra guasto, non può essere spostato e la posizione attuale è sconosciuta. Perciò il selettore è un possibile limite del test RX, ma la causa non è isolata: la posizione non è stata osservata e restano possibili problemi del selettore, del percorso DIN di ritorno o della trasmissione/configurazione PC1X. L'eco assente non prova da solo un guasto del selettore.
 
-La review visuale è basata sugli screenshot raccolti; non è stata svolta una verifica TalkBack completa. Il test end-to-end del picker SAF resta da eseguire.
+La review visuale è basata sugli screenshot raccolti. La scheda PC1X-041 aggiornata su main esclude TalkBack e le verifiche con screen reader dall’ambito e dai gate su richiesta dell’utente; i controlli UI ordinari restano coperti.
 
 ## Artefatti
 
 Gli APK debug e strumentazione restano locali e non sono committati; dimensioni e SHA-256 sono nel manifest.
+
+
+## Roundtrip reale del picker SAF — 2026-11-21
+
+Sul Lenovo TB370FU Android 15 ho eseguito nell’app `PARAMS` → `External JSON proposal` → `Save registry`, creato `pc1x-registry.json` in Download tramite il picker Android `CreateDocument`, poi `Open JSON` e selezionato lo stesso documento tramite `OpenDocument`. L’app ha confermato rispettivamente `Registry metadata saved locally` e `File loaded locally`. Il contenuto riletto è JSON valido con 56 parametri, 7.194 byte, SHA-256 `7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734`. La copia di verifica è conservata in `saf-roundtrip-export.json`; il file temporaneo nella cartella Download del tablet è stato rimosso dopo la prova. Nessun MIDI/SysEx è stato inviato e nessun Program è stato modificato.
+
+TalkBack non è stato sottoposto a revisione: la scheda aggiornata del task lo esclude esplicitamente dall’ambito e l’utente ha confermato che non gli serve. L’accessibilità screen-reader non è quindi un gate pendente. Il servizio sul tablet è stato lasciato disattivato come prima della prova.
 
 ## Sostituzione della build CI con verifica locale — 2026-11-21
 
@@ -82,4 +91,13 @@ La compilazione ha emesso solo warning già non bloccanti: API Android deprecate
 
 Il dispositivo ADB Wi-Fi risultava collegato durante il controllo, ma non è stato modificato. La build non invia MIDI o SysEx.
 
-Esito aggiornato: regressioni Python corrette, suite Python completa verde e build Android locale riuscita sul nuovo head. Il problema di billing GitHub non è più un blocco tecnico per compilazione e unit test. Il task resta **blocked esclusivamente** finché non sono verificati il roundtrip end-to-end del file chooser SAF e la revisione TalkBack completa. La PR #1 resta draft; nessun merge effettuato.
+Esito aggiornato: regressioni Python corrette, suite Python completa verde e build Android locale riuscita sul nuovo head. Il problema di billing GitHub non è più un blocco tecnico per compilazione e unit test. Il roundtrip SAF è stato verificato; TalkBack è fuori ambito per la scheda aggiornata e per indicazione dell’utente. La PR #1 resta draft; nessun merge effettuato.
+
+
+## Verifica finale sul merge a main — 2026-11-21
+
+Dopo il merge di `origin/main` (`ecf77dcd983eb4cd1b7de7ba7889acbe71ff6ff7`), ho rieseguito la suite Python completa: **295 passed, 743 subtests passed**. Il generatore catalogo `--check`, `compileall` per `viewer`/`tools`, JSON validation e `git diff --check` sono PASS. Gradle `:app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon` è PASS sul branch aggiornato (73 task up-to-date; gli APK restano identici agli hash nel manifest). L'integrazione a main aggiungeva schema e fixture sintetici; non ha modificato il codice Android.
+
+La GitHub Actions sul vecchio head `b874867` è stata consultata: tutti e sette i check sono bloccati prima dell'esecuzione dal billing/spending limit, senza errori di test riportati. La mergeability GitHub non è esposta dal connettore; il merge locale di main è riuscito senza conflitti.
+
+Esito PC1X-041: **submitted** per review del coordinatore. Il task non è accettato automaticamente e la PR #1 resta draft; nessun merge è stato eseguito.
