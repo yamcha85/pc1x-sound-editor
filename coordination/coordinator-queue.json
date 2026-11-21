@@ -848,6 +848,21 @@
       "claimed_at_utc": "2026-11-21T19:39:59Z",
       "updated_at_utc": "2026-11-21T19:39:59Z",
       "completed_at_utc": "2026-11-21T19:39:59Z"
+    },
+    {
+      "id": "C-PC1X-057",
+      "title": "Contratto di promozione evidenze per parametri PC1X",
+      "priority": 0,
+      "status": "done",
+      "depends_on": [],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-057-evidence-gate-contract.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-057",
+      "created_at_utc": "2026-11-21T20:41:36Z",
+      "claimed_at_utc": "2026-11-21T20:41:36Z",
+      "updated_at_utc": "2026-11-21T20:41:36Z",
+      "completed_at_utc": "2026-11-21T20:41:36Z",
+      "evidence": "Machine-readable fail-closed policy; no hardware or Android tests"
     }
   ]
 }
