@@ -691,7 +691,7 @@
       "id": "C-PC1X-047",
       "title": "Schema additivo del contratto semantico PC1X con unknown fail-closed e test sintetici",
       "priority": 1,
-      "status": "pending",
+      "status": "done",
       "owner": "ChatGPT coordinator",
       "depends_on": [
         "C-PC1X-046"
@@ -700,7 +700,74 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-047",
       "created_at_utc": "2026-11-21T14:40:17.860Z",
       "claimed_at_utc": null,
-      "updated_at_utc": "2026-11-21T14:40:17.860Z",
+      "updated_at_utc": "2026-11-21T15:01:33.857Z",
+      "completed_at_utc": "2026-11-21T15:01:33.857Z",
+      "evidence": "Additive JSON Schema v1 + synthetic fixture + six Python tests committed; tests not executed, independent schema validation pending; 0 writable"
+    },
+    {
+      "id": "C-PC1X-048",
+      "title": "Rafforzare test fail-closed contratto semantico: intervalli e identità contestuale",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-047"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-048-semantic-hardening.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-048",
+      "created_at_utc": "2026-11-21T15:04:18.526Z",
+      "claimed_at_utc": "2026-11-21T15:04:18.526Z",
+      "updated_at_utc": "2026-11-21T15:04:52.627Z",
+      "completed_at_utc": "2026-11-21T15:04:52.627Z",
+      "evidence": "New fail-closed semantic invariant validator + 5 synthetic tests; 5 equivalent local Python checks PASS; repository suite not executed"
+    },
+    {
+      "id": "C-PC1X-049",
+      "title": "Integrare validazione schema e invarianti in CLI offline fail-closed",
+      "priority": 1,
+      "status": "done",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-048"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-049-semantic-cli.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-049",
+      "created_at_utc": "2026-11-21T15:05:26.013Z",
+      "claimed_at_utc": "2026-11-21T15:05:26.013Z",
+      "updated_at_utc": "2026-11-21T15:05:55.055Z",
+      "completed_at_utc": "2026-11-21T15:05:55.055Z",
+      "evidence": "Unified schema + invariants CLI, five synthetic tests committed, not executed; no PC1X writes"
+    },
+    {
+      "id": "C-PC1X-050",
+      "title": "Eseguire e correggere test schema/invarianti/CLI PC1X con prova riproducibile",
+      "priority": 0,
+      "depends_on": [
+        "C-PC1X-049"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-050-run-semantic-tests.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-050",
+      "status": "in_progress",
+      "owner": "ChatGPT coordinator",
+      "created_at_utc": "2026-11-21T15:06:46.437Z",
+      "claimed_at_utc": "2026-11-21T15:08:42.246Z",
+      "updated_at_utc": "2026-11-21T15:08:42.246Z",
+      "completed_at_utc": null
+    },
+    {
+      "id": "C-PC1X-051",
+      "title": "Matrice di evidenza prioritaria per parametri PC1X OS 1.01 senza inferenze PC2",
+      "priority": 1,
+      "depends_on": [
+        "C-PC1X-050"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-051-evidence-priority.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-051",
+      "status": "pending",
+      "owner": "ChatGPT coordinator",
+      "created_at_utc": "2026-11-21T15:06:46.437Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:06:46.437Z",
       "completed_at_utc": null
     }
   ]
