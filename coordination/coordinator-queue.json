@@ -485,7 +485,7 @@
       "id": "C-PC1X-035",
       "title": "Audit tracciabilità consegne Android submitted e gate di review",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-034"
       ],
@@ -493,7 +493,10 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-035.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-035",
       "claimed_at_utc": "2026-11-21T02:42:04Z",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "completed_at_utc": "2026-11-21T02:42:04Z",
+      "updated_at_utc": "2026-11-21T02:42:04Z",
+      "evidence": "GitHub branch reports/manifests reviewed; no local Gradle/CI rerun, Android device or hardware tests; submissions remain pending review"
     }
   ]
 }
