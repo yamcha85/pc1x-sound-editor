@@ -617,7 +617,7 @@
       "id": "PC1X-034",
       "title": "Esperimenti A/B offline PC2 Manager su keymap/DSP/inviluppi/LFO e modulazione",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-033"
       ],
@@ -628,7 +628,10 @@
       "submitted_at_utc": "2026-11-20T21:16:55Z",
       "result_commit": "b59f36d",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T21:19:49Z"
+      "updated_at_utc": "2026-11-21T00:38:00Z",
+      "review_file": "coordination/reviews/PC1X-034.md",
+      "review_scope": "PC2-only A/B observations accepted; Pan reopen contradiction unresolved; no PC1X write evidence",
+      "completed_at_utc": "2026-11-21T00:38:00Z"
     },
     {
       "id": "PC1X-035",
