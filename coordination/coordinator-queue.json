@@ -737,6 +737,38 @@
       "updated_at_utc": "2026-11-21T15:05:55.055Z",
       "completed_at_utc": "2026-11-21T15:05:55.055Z",
       "evidence": "Unified schema + invariants CLI, five synthetic tests committed, not executed; no PC1X writes"
+    },
+    {
+      "id": "C-PC1X-050",
+      "title": "Eseguire e correggere test schema/invarianti/CLI PC1X con prova riproducibile",
+      "priority": 0,
+      "depends_on": [
+        "C-PC1X-049"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-050-run-semantic-tests.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-050",
+      "status": "pending",
+      "owner": "ChatGPT coordinator",
+      "created_at_utc": "2026-11-21T15:06:46.437Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:06:46.437Z",
+      "completed_at_utc": null
+    },
+    {
+      "id": "C-PC1X-051",
+      "title": "Matrice di evidenza prioritaria per parametri PC1X OS 1.01 senza inferenze PC2",
+      "priority": 1,
+      "depends_on": [
+        "C-PC1X-050"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-051-evidence-priority.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-051",
+      "status": "pending",
+      "owner": "ChatGPT coordinator",
+      "created_at_utc": "2026-11-21T15:06:46.437Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:06:46.437Z",
+      "completed_at_utc": null
     }
   ]
 }
