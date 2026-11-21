@@ -480,6 +480,20 @@
       "completed_at_utc": "2026-11-21T01:39:13Z",
       "result_commit": "bd8e7322931a9877ce47500d21c258d02d2071f0",
       "evidence": "Documentary contract, eight synthetic vectors specified but not executed; no Android or hardware tests; 0/56 writable"
+    },
+    {
+      "id": "C-PC1X-035",
+      "title": "Audit tracciabilità consegne Android submitted e gate di review",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-034"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-035.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-035",
+      "claimed_at_utc": "2026-11-21T02:42:04Z",
+      "blocking_reason": null
     }
   ]
 }
