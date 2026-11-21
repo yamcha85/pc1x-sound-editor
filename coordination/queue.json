@@ -943,7 +943,7 @@
     },
     {
       "id": "PC1X-051",
-      "title": "Chiarire UI Android: file SysEx A/B non sono i due suoni da provare",
+      "title": "UI prova diretta Suono A/B senza selezione file",
       "priority": 0,
       "status": "pending",
       "depends_on": [
