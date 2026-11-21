@@ -791,6 +791,24 @@
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-043",
+      "title": "Migliorare grafica e UX dell'app Android su tablet",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-041"
+      ],
+      "task_file": "coordination/tasks/PC1X-043-android-ui-polish.md",
+      "result_dir": "coordination/results/PC1X-043",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T15:20:06.131Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:20:06.131Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
