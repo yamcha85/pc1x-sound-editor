@@ -310,8 +310,8 @@
     {
       "path": "coordination/results/PC1X-041/REPORT.md",
       "storage": "git",
-      "size_bytes": 18648,
-      "sha256": "bb122e3095e3f130c496e11d29e815103370640a76911fa620f661d4aaf1b2c1"
+      "size_bytes": 19874,
+      "sha256": "52a3d2dc4c173ed85563a3a40744b03554ddce2301fa9a94c128a2ad22be5013"
     },
     {
       "path": "android/app/build/outputs/apk/debug/app-debug.apk",
@@ -433,6 +433,18 @@
       "storage": "git",
       "size_bytes": 18084,
       "sha256": "838b18efcf7ba85ce5804164872a3a25bfaa0692c4bfa748adb850fac2ee54b8"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/final-main-python-suite.log",
+      "size_bytes": 41008,
+      "sha256": "8611fd6a8e6475fcce0e89e833222f3c554769aa1cbd2c105f79d54f3a32b569",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-041/logs/final-main-gradle-build.log",
+      "size_bytes": 4634,
+      "sha256": "ba6a5d702c6e3e8b4eb78d00ffe419bd940dc6ecab02fdcbac82277974f5f686",
+      "storage": "git"
     }
   ],
   "supplemental_hardware_evidence": {
@@ -612,6 +624,55 @@
       "codex/pc1x-042-semantic-validation-execution",
       "codex/pc1x-043-android-ui-polish"
     ],
-    "reason": "Each deleted branch tip is an ancestor of main; task commits/reports remain in main. Preserved refs are heads/bases of open PRs."
+    "reason": "Each deleted branch tip is an ancestor of main; task commits/reports remain in main. Preserved refs are heads/bases of open PRs.",
+    "main_head_before_final_documentation": "bf073e599a60f46858118c2f92b07a87c0953866",
+    "merged_pull_requests": [
+      {
+        "number": 1,
+        "task": "PC1X-041",
+        "merge_commit": "42f873b5e8a9b013ae10a1766299d1a5c42ecfb0"
+      },
+      {
+        "number": 2,
+        "task": "PC1X-018",
+        "merge_commit": "1445a505e7446a38d9cadfbaa143e0376904859b"
+      },
+      {
+        "number": 4,
+        "task": "PC1X-043",
+        "merge_commit": "f7b7f7d3914298c9d3ae7d3e8103d23884115859"
+      },
+      {
+        "number": 3,
+        "task": "PC1X-042",
+        "merge_commit": "bf073e599a60f46858118c2f92b07a87c0953866"
+      }
+    ],
+    "open_task_branches": [],
+    "task_acceptance": "All listed Codex tasks remain submitted pending coordinator review; merging PRs does not mark them accepted."
+  },
+  "final_main_verification": {
+    "main_source": "bf073e599a60f46858118c2f92b07a87c0953866",
+    "python": {
+      "run": 289,
+      "passed": 289,
+      "failed": 0,
+      "errors": 0,
+      "log": "coordination/results/PC1X-041/logs/final-main-python-suite.log"
+    },
+    "gradle": {
+      "result": "BUILD SUCCESSFUL",
+      "jvm_tests": 117,
+      "passed": 85,
+      "skipped": 32,
+      "failed": 0,
+      "errors": 0,
+      "log": "coordination/results/PC1X-041/logs/final-main-gradle-build.log"
+    },
+    "catalog_generator_check": "pass",
+    "compileall_viewer_tools": "pass",
+    "git_diff_check": "pass",
+    "midi_or_sysex_sent": false,
+    "pc1x_hardware_test_run": false
   }
 }

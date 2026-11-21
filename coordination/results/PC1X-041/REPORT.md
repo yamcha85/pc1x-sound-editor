@@ -163,3 +163,12 @@ La PR #1 è ancora draft e non fusa. Il task resta `submitted`, non `accepted`: 
 La PR #1 è stata integrata su `main` con merge commit `42f873b5e8a9b013ae10a1766299d1a5c42ecfb0`. Il task PC1X-041 resta `submitted` in attesa della review del coordinatore. Il checkout locale principale è stato portato allo stesso commit remoto.
 
 Ho verificato che i branch remoti PC1X-009, 014, 015, 036, 037, 038 e `codex/pc1x-android-integrated-review` puntassero a commit già contenuti nella storia di `main`; non hanno PR aperte proprie. Gli altri branch di lavoro sono ancora necessari: PC1X-018 (base della PR #2), PC1X-042 (PR #3) e PC1X-043 (PR #4). La PR #2 è stata riallineata direttamente a `main` dopo il merge della #1.
+
+
+## Consolidamento completo su main — 2026-11-21
+
+Su richiesta dell'utente sono state integrate le quattro PR di consegna nell'ordine delle dipendenze: PR #1 / PC1X-041 (`42f873b5`), PR #2 / PC1X-018 (`1445a505`), PR #4 / PC1X-043 (`f7b7f7d`), PR #3 / PC1X-042 (`bf073e5`). Tutte risultano chiuse come merged; `main` è stato aggiornato nel checkout locale. La queue conserva gli stati `submitted` per le consegne in attesa della decisione di accettazione del coordinatore e ora indirizza a `main` i risultati consolidati.
+
+Sull'insieme finale del codice Android/UI ho rieseguito la suite Python completa: **289/289 PASS**; generator check, compileall e `git diff --check`: PASS; Gradle `:app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest`: **BUILD SUCCESSFUL**, 117 test JVM (85 passati, 32 skip), 0 fallimenti/errori. I log finali sono `logs/final-main-python-suite.log` e `logs/final-main-gradle-build.log`. I controlli semantici PC1X-042 sono 16/16 passati con gli exit code CLI 0/1/2 già riportati nel relativo risultato.
+
+Il codice di scrittura resta fail-closed: 0/56 parametri scrivibili. Nessun MIDI/SysEx è stato inviato e non sono state effettuate prove sulla PC1X durante il consolidamento.
