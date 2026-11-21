@@ -427,7 +427,8 @@
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-031.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-031",
-      "completed_at_utc": "2026-11-20T22:41:00Z"
+      "completed_at_utc": "2026-11-20T22:41:00Z",
+      "owner": "ChatGPT coordinator"
     },
     {
       "id": "C-PC1X-032",
@@ -442,7 +443,8 @@
       "created_at_utc": "2026-11-20T23:38:37Z",
       "claimed_at_utc": "2026-11-20T23:38:37Z",
       "updated_at_utc": "2026-11-20T23:38:37Z",
-      "completed_at_utc": "2026-11-20T23:38:37Z"
+      "completed_at_utc": "2026-11-20T23:38:37Z",
+      "owner": "ChatGPT coordinator"
     },
     {
       "id": "C-PC1X-033",
