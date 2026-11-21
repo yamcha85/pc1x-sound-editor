@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "device": {
+    "model": "Kurzweil PC1X",
+    "os_version": "1.01"
+  },
+  "parameters": [
+    {
+      "id": "SYNTHETIC_ONLY_001",
+      "source": "synthetic test fixture, not atlas evidence",
+      "context": {
+        "model": "Kurzweil PC1X",
+        "os_version": "1.01",
+        "program": null,
+        "layer": 1
+      },
+      "data_type": {
+        "status": "unknown"
+      },
+      "unit": {
+        "status": "unknown"
+      },
+      "domain": {
+        "status": "unknown"
+      },
+      "default": {
+        "status": "unknown"
+      },
+      "algorithm_applicability": {
+        "status": "unknown"
+      },
+      "dependencies": {
+        "status": "unknown"
+      },
+      "capability": {
+        "inspectable": true,
+        "writable": false,
+        "verification": "unknown"
+      },
+      "evidence": [
+        "synthetic example only; no device claim"
+      ]
+    }
+  ]
+}
