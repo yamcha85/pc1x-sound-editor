@@ -832,6 +832,22 @@
       "updated_at_utc": "2026-11-21T18:37:44Z",
       "submitted_at_utc": null,
       "completed_at_utc": "2026-11-21T18:37:44Z"
+    },
+    {
+      "id": "C-PC1X-056",
+      "title": "Review A/B e coerenza APK distribuito; gate di freschezza release",
+      "priority": 0,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-055"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-056-review-ab-release.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-056",
+      "created_at_utc": "2026-11-21T19:39:59Z",
+      "claimed_at_utc": "2026-11-21T19:39:59Z",
+      "updated_at_utc": "2026-11-21T19:39:59Z",
+      "completed_at_utc": "2026-11-21T19:39:59Z"
     }
   ]
 }
