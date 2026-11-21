@@ -851,6 +851,94 @@
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-046",
+      "title": "Primo avvio Android: checklist utente e diagnosi problemi",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-045"
+      ],
+      "task_file": "coordination/tasks/PC1X-046-android-first-run-qa.md",
+      "result_dir": "coordination/results/PC1X-046",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T17:32:00Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T17:32:00Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-047",
+      "title": "Catalogo parametri completo: gap analysis e roadmap misurabile",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [],
+      "task_file": "coordination/tasks/PC1X-047-android-parameter-discovery.md",
+      "result_dir": "coordination/results/PC1X-047",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T17:32:00Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T17:32:00Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-048",
+      "title": "Flusso AI esterna → JSON → anteprima Android senza scrittura",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-045"
+      ],
+      "task_file": "coordination/tasks/PC1X-048-android-json-user-flow.md",
+      "result_dir": "coordination/results/PC1X-048",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T17:32:00Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T17:32:00Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-049",
+      "title": "Editor tablet: navigazione gerarchica e filtri di evidenza",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-045"
+      ],
+      "task_file": "coordination/tasks/PC1X-049-android-editor-ux.md",
+      "result_dir": "coordination/results/PC1X-049",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T17:32:00Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T17:32:00Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-050",
+      "title": "Preparazione import Program originale e backup offline",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-045"
+      ],
+      "task_file": "coordination/tasks/PC1X-050-safe-program-readiness.md",
+      "result_dir": "coordination/results/PC1X-050",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T17:32:00Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T17:32:00Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
