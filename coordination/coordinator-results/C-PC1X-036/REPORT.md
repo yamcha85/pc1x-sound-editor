@@ -1,0 +1,3 @@
+# C-PC1X-036 — Audit isolamento editor typed sintetico
+
+Completata ispezione sorgente `SyntheticTypedEditor.kt` e report/manifest PC1X-037 nel branch Codex. Quattro descrittori `TEST_ONLY` hardcoded, senza ingresso per Program bytes o capability esterne; preview, dipendenze, revision check e undo/redo lavorano su fixture sintetiche. Il confronto GitHub segnala branch 3 commit avanti e 44 indietro rispetto a main. Test Gradle PASS dichiarati dal report Codex, non rieseguiti dal coordinatore. La review è in `coordination/reviews/PC1X-037.md`; PC1X-037 rimane submitted. Nessun test Android fisico, MIDI, hardware o scrittura. Allowlist 0/56.
