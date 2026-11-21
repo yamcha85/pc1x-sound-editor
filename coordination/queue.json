@@ -989,7 +989,7 @@
       "id": "PC1X-052",
       "title": "Pubblicare APK aggiornato con schermata SOUND TEST A/B",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-045",
         "PC1X-051"
@@ -1004,7 +1004,9 @@
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "main",
-      "result_commit": "248a7d9"
+      "result_commit": "248a7d9",
+      "review_file": "coordination/reviews/PC1X-052-review-2026-11-22.md",
+      "review_note": "APK r3 release accepted on supplied build/hash evidence; exact r3 tablet test not repeated"
     },
     {
       "id": "PC1X-053",
