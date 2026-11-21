@@ -795,8 +795,8 @@
       "submitted_at_utc": "2026-11-21T15:23:58Z",
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_branch": "codex/pc1x-042-semantic-validation-execution",
-      "result_commit": "3979e132a2b9c140259cabcef5d40d32670aa444"
+      "result_branch": "main",
+      "result_commit": "a1d2999"
     },
     {
       "id": "PC1X-043",

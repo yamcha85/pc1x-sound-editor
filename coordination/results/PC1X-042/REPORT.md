@@ -22,3 +22,8 @@ Consegna GitHub: [PR #3](https://github.com/yamcha85/kurzweil-pc1x-research/pull
 I comandi completi e le rispettive uscite sono in `unittest.log` e `cli-cases.log`; versioni ambiente in `environment.txt`. `manifest.json` contiene SHA-256 e dimensioni di schema, fixture sintetica, validatori, test e log.
 
 Nessuna anomalia: exit code osservati 0/1/2 come atteso. Non sono stati modificati file Android o test PC1X-041; nessun MIDI, device, Program reale o file proprietario è stato usato. La validazione dimostra il comportamento del contratto metadata sul checkout indicato, non autorizza scritture sullo strumento.
+
+
+## Riesecuzione finale dopo riallineamento a main — 2026-11-21
+
+Dopo aver integrato l'ultimo \`main\` nel branch del task (sorgente verificata: \`a1d2999\`), ho rieseguito la suite semantica: **16/16 PASS**. La fixture sintetica valida termina con exit 0; la variante temporanea \`writable=true\` è rifiutata con exit 1; il JSON malformato termina con exit 2. I log aggiornati sono \`final-semantic-tests.log\` e \`final-cli-cases.log\`. Nessun file Android, firmware o Program è stato modificato; nessun device/MIDI/SysEx è stato usato.

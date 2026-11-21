@@ -1,0 +1,3 @@
+VALID exit=0: VALID: semantic metadata only; NOT authorization to write PC1X
+WRITABLE_TRUE exit=1: INVALID: schema: False was expected at ['parameters', 0, 'capability', 'writable']
+MALFORMED_JSON exit=2: VALIDATION ERROR: Expecting value: line 1 column 19 (char 18)

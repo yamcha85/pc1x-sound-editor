@@ -98,12 +98,43 @@
     },
     {
       "path": "coordination/results/PC1X-042/REPORT.md",
-      "size_bytes": 2175,
-      "sha256": "ccb4edeffb0366e7e6185269396b7199af8516383a2abd19a428636bb8d6341f",
+      "size_bytes": 2725,
+      "sha256": "06c3865660699f4de65bce7a1e1ee0f7e030263a749540527bd435f1d849fd56",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-042/final-semantic-tests.log",
+      "size_bytes": 2173,
+      "sha256": "3624e9674287243d946167739557aebb1ee9025afba8539ad5143e91bcf51643",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-042/final-cli-cases.log",
+      "size_bytes": 270,
+      "sha256": "3a3d50c5de893a36455ffe3fb643464a8ee818a3e191494edd2b777105137a9b",
       "storage": "git"
     }
   ],
   "test_execution_commit": "b264b90b59611d0c549d4121189d731a2a3fac1b",
   "result_branch": "codex/pc1x-042-semantic-validation-execution",
-  "pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/3"
+  "pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/3",
+  "final_main_revalidation": {
+    "source_commit": "a1d2999",
+    "suite": {
+      "run": 16,
+      "passed": 16,
+      "failed": 0,
+      "errors": 0,
+      "sha256": "3624e9674287243d946167739557aebb1ee9025afba8539ad5143e91bcf51643"
+    },
+    "cli_cases": {
+      "valid_exit": 0,
+      "writable_true_exit": 1,
+      "malformed_json_exit": 2,
+      "sha256": "3a3d50c5de893a36455ffe3fb643464a8ee818a3e191494edd2b777105137a9b"
+    },
+    "pc1x_device_used": false,
+    "midi_or_sysex_sent": false,
+    "android_source_changed": false
+  }
 }
