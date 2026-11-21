@@ -170,4 +170,16 @@ class TabletMainActivityTest {
         compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
     }
 
+    @Test fun soundTestTabShowsTwoBlockedSoundsWithoutOpeningFiles() {
+        orientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE, Configuration.ORIENTATION_LANDSCAPE)
+        compose.onNodeWithText("ADVANCED", substring = false).performClick()
+        compose.onNodeWithText("SOUND TEST", substring = false).performClick()
+        compose.onNodeWithText("Solar Lead · User 001", substring = false).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Aurora Lead", substring = false).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("PC1X-044 preflight", substring = true).performScrollTo().assertIsDisplayed()
+        assertEquals(2, compose.onAllNodesWithText("STATUS · NOT READY", substring = true).fetchSemanticsNodes().size)
+        screenshot("tablet-two-sound-test-landscape.png")
+        compose.onNodeWithText("OFFLINE", substring = false).assertIsDisplayed()
+    }
+
 }

@@ -89,6 +89,7 @@ import it.giuseppe.pc1xcontrol.pc1x.ResearchTransferStatus
 import it.giuseppe.pc1xcontrol.pc1x.PresetBank
 import it.giuseppe.pc1xcontrol.pc1x.LibraryPreset
 import it.giuseppe.pc1xcontrol.pc1x.LibraryPresetStore
+import it.giuseppe.pc1xcontrol.pc1x.CurrentPc1xSoundTrials
 import it.giuseppe.pc1xcontrol.pc1x.MidiControl
 import it.giuseppe.pc1xcontrol.pc1x.SolarLeadTuning
 import it.giuseppe.pc1xcontrol.pc1x.ArpDivision
@@ -380,6 +381,12 @@ fun Pc1xApp(controller: Pc1xController) {
                 }
 
                 if (!showAllSounds && showAdvanced && advancedTab == "SOUND DESIGN") SoundDesignBriefPanel()
+                if (!showAllSounds && showAdvanced && advancedTab == "SOUND TEST") {
+                    TwoSoundTrialPanel(
+                        original = CurrentPc1xSoundTrials.original,
+                        newSound = CurrentPc1xSoundTrials.newSound,
+                    )
+                }
                 if (!showAllSounds && showAdvanced && advancedTab == "PARAMETERS") ParameterCatalogPanel()
                 if (!showAllSounds && showAdvanced && advancedTab == "ABOUT") {
                     val phase = RxDiagnosticView.from(midiStartupState, state).phase.name.replace('_', ' ')
@@ -1056,7 +1063,7 @@ private fun AdvancedHeader(selectedTab: String, onTabSelected: (String) -> Unit,
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val compact = maxWidth < 900.dp
-            val tabs = listOf("PARAMETERS", "ABOUT", "ZONES", "ARPEGGIATOR", "MIDI SETUP", "SYSEX")
+            val tabs = listOf("PARAMETERS", "ABOUT", "ZONES", "ARPEGGIATOR", "SOUND TEST", "MIDI SETUP", "SYSEX")
             val rows = if (compact) tabs.chunked(3) else listOf(tabs)
             Column(
                 Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
@@ -1075,6 +1082,7 @@ private fun AdvancedHeader(selectedTab: String, onTabSelected: (String) -> Unit,
                                 "ARPEGGIATOR" -> "Rhythmic performance"
                                 "SYSEX" -> "Capture and compare object dumps"
                                 "SOUND DESIGN" -> "Describe a sound"
+                                "SOUND TEST" -> "Original versus new Program · gated"
                                 "PARAMETERS" -> "Program parameters · read-only"
                                 else -> "MIDI configuration and diagnostics"
                             },
