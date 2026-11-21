@@ -9,8 +9,9 @@
 ## Decisioni e follow-up
 1. **PC1X-044:** accettazione limitata a preparazione offline; non soddisfa alcun gate di trasferimento.
 2. **PC1X-051:** accettazione limitata alla UI sicura A/B, con pulsanti disabilitati; non è una prova di ascolto.
-3. **PC1X-045:** lasciare `submitted` fino ad aggiornamento documentato della release oppure accettare come snapshot storico solo se il proprietario non necessita UI A/B. Qui si sceglie **richiesta correzione**, senza alterare il task Codex: occorre una release successiva basata almeno su `c53e1f`, build/test/hash e controllo di download, mantenendo r2 intatta come storico.
-4. **Gate permanente:** ogni affermazione «scarica l'ultima app con funzione X» richiede `source_commit` APK che includa il commit X, SHA-256 asset scaricato e confronto con hash del manifest, build/install test e nota su limiti hardware. Vietato equiparare una build locale alla release pubblicata.
+3. **PC1X-045:** accettare **solo come distribuzione dello snapshot storico r2**, con caveat obbligatorio che NON include la UI A/B. La pubblicazione di una versione aggiornata è un nuovo task **PC1X-052** P0, specificato dettagliatamente, senza cancellare o sostituire la release r2.
+4. **PC1X-052:** pubblicare un APK aggiornato contenente almeno `c53e1f`, verificare hash del download e mostrare chiaramente A/B non pronti. La scheda è `coordination/tasks/PC1X-052-publish-current-ab-apk.md`.
+5. **Gate permanente:** ogni affermazione «scarica l'ultima app con funzione X» richiede `source_commit` APK che includa il commit X, SHA-256 asset scaricato e confronto con hash del manifest, build/install test e nota su limiti hardware. Vietato equiparare una build locale alla release pubblicata.
 
 ## Limiti
 Nessuna compilazione o installazione eseguita dal coordinatore; nessun accesso a payload proprietari. I log e i manifest sono evidenze dell'esecutore, non ripetizione indipendente.
