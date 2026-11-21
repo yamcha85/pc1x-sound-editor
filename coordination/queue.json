@@ -816,6 +816,24 @@
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "codex/pc1x-043-android-ui-polish"
+    },
+    {
+      "id": "PC1X-044",
+      "title": "Preparare due prove controllate: preset originale e nuovo suono PC1X",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-041"
+      ],
+      "task_file": "coordination/tasks/PC1X-044-two-preset-safe-transfer.md",
+      "result_dir": "coordination/results/PC1X-044",
+      "owner": "PC1X Next",
+      "created_at_utc": "2026-11-21T15:24:05.615Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-21T15:24:05.615Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
