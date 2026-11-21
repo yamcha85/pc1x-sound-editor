@@ -1,0 +1,157 @@
+{
+  "task_id": "PC1X-043",
+  "status": "submitted",
+  "result_branch": "codex/pc1x-043-android-ui-polish",
+  "device": {
+    "model": "Lenovo TB370FU",
+    "android": "15",
+    "transport": "ADB Wi-Fi",
+    "midi_status": "offline during visual QA",
+    "midi_messages_sent": 0,
+    "talkback_used": false
+  },
+  "build": {
+    "command": ":app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest",
+    "result": "BUILD SUCCESSFUL",
+    "debug_apk_sha256": "5213229c1547ef330fb7163937a679bff52aa9f44389b213e8f34b4eee55df53",
+    "debug_apk_bytes": 9749215,
+    "instrumentation_executed": false,
+    "gradle_unit_tests": {
+      "passed": 85,
+      "skipped": 32,
+      "failed": 0,
+      "total_reported": 117
+    }
+  },
+  "regression": {
+    "python_full_suite": {
+      "tests": 289,
+      "passed": 288,
+      "failed": 1,
+      "failure": "tests/test_coordinator_queue.py::test_coordinator_tasks_belong_here_and_files_exist; coordinator-owned C-PC1X-050 has priority 0; test requires >=1"
+    },
+    "python_excluding_coordinator_queue_module": {
+      "tests": 285,
+      "passed": 285,
+      "failed": 0
+    },
+    "gradle_unit_tests": "passed"
+  },
+  "safety": {
+    "pc1x_connected_for_test": false,
+    "midi_tx": false,
+    "sysex_tx": false,
+    "firmware_modified": false,
+    "parameter_fields_read_only": 56,
+    "writable_fields": 0
+  },
+  "screenshots": [
+    {
+      "path": "screenshots/advanced-landscape.png",
+      "bytes": 280138,
+      "width": 2944,
+      "height": 1840,
+      "sha256": "d8ac957f5452109c76e2099aca8192a5ab713aaa49e7e774f7cbbc013d3d22df"
+    },
+    {
+      "path": "screenshots/after-landscape.png",
+      "bytes": 242309,
+      "width": 2944,
+      "height": 1840,
+      "sha256": "4c1d1adb5386e208f4ebc36bd54e22d34c240e71274d49542a2fb196129f719b"
+    },
+    {
+      "path": "screenshots/after-portrait.png",
+      "bytes": 247641,
+      "width": 1840,
+      "height": 2944,
+      "sha256": "7dc8ac404ea4f6dd4316474ebfcb0cd125e71b10addf15a308195546ba64e442"
+    },
+    {
+      "path": "screenshots/before-landscape.png",
+      "bytes": 227629,
+      "width": 2944,
+      "height": 1840,
+      "sha256": "f3a01f040c4d9a81ae1a3b9bc4dad01befbe7ef63c633a83d085d9fe814195cf"
+    },
+    {
+      "path": "screenshots/offline-selection-landscape.png",
+      "bytes": 243088,
+      "width": 2944,
+      "height": 1840,
+      "sha256": "e412271828a6d55a2633d60aa417dc4a9457253e5fa22c084d327d1d0b92f02f"
+    },
+    {
+      "path": "screenshots/parameters-landscape.png",
+      "bytes": 224410,
+      "width": 2944,
+      "height": 1840,
+      "sha256": "f74bbe630a903867a5319f428624819d866b14aa6dfe2a8456f81b7cad25842c"
+    },
+    {
+      "path": "screenshots/parameter-detail-landscape.png",
+      "bytes": 256615,
+      "width": 2944,
+      "height": 1840,
+      "sha256": "0c66d985db189fd895baae447f429e764d005f952565274d2bd9dd5e292f86e7"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "bytes": 3935,
+      "sha256": "67ae26d8abfa876b5c75349aa9a1893ae6eb690898d9648e76f2c1b8780fe8fc"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "bytes": 124410,
+      "sha256": "fea62d452aa95d1ec12903086da3b2a299d9af7e66ce337e9d948fb9fe465749"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "bytes": 16760,
+      "sha256": "6f86426a6675c316e0d932b1b61f377a128d6aea20f90f6d5ab42920fd34787a"
+    },
+    {
+      "path": "coordination/results/PC1X-043/screenshots/parameter-detail-landscape.png",
+      "bytes": 256615,
+      "sha256": "0c66d985db189fd895baae447f429e764d005f952565274d2bd9dd5e292f86e7"
+    },
+    {
+      "path": "coordination/results/PC1X-043/integrated-python-suite.log",
+      "size_bytes": 41008,
+      "sha256": "95248384d9b64a01c4333bddfe01a3786cd501d91ed0cb537707774df121611a",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-043/integrated-gradle-build.log",
+      "size_bytes": 4721,
+      "sha256": "4cf1ca92d835e6d4aecc2d054d8aa4c29001d4c15952861207256acaf7dde8d8",
+      "storage": "git"
+    }
+  ],
+  "integrated_main_revalidation": {
+    "source_commit": "5b204cbfa91edecc41b88dc5c53d2253822b90fd",
+    "python": {
+      "command": "python -m unittest discover -s tests -v",
+      "run": 289,
+      "passed": 289,
+      "failed": 0,
+      "errors": 0,
+      "sha256": "95248384d9b64a01c4333bddfe01a3786cd501d91ed0cb537707774df121611a"
+    },
+    "gradle": {
+      "command": ":app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon",
+      "result": "BUILD SUCCESSFUL",
+      "tests": 117,
+      "passed": 85,
+      "skipped": 32,
+      "failed": 0,
+      "errors": 0,
+      "tasks": "73 up-to-date",
+      "sha256": "4cf1ca92d835e6d4aecc2d054d8aa4c29001d4c15952861207256acaf7dde8d8"
+    },
+    "hardware_midi_or_sysex_sent": false,
+    "pc1x_test_run": false
+  }
+}
