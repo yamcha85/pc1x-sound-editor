@@ -310,8 +310,8 @@
     {
       "path": "coordination/results/PC1X-041/REPORT.md",
       "storage": "git",
-      "size_bytes": 17946,
-      "sha256": "85831cdc5574ff117a3cf8b44d3c076fe4a8b9449c5c78158fdd67054a4a9cb9"
+      "size_bytes": 18648,
+      "sha256": "bb122e3095e3f130c496e11d29e815103370640a76911fa620f661d4aaf1b2c1"
     },
     {
       "path": "android/app/build/outputs/apk/debug/app-debug.apk",
@@ -583,5 +583,35 @@
         "sha256": "838b18efcf7ba85ce5804164872a3a25bfaa0692c4bfa748adb850fac2ee54b8"
       }
     ]
+  },
+  "main_consolidation": {
+    "merge_commit": "42f873b5e8a9b013ae10a1766299d1a5c42ecfb0",
+    "pc1x_041_status": "submitted_pending_coordinator_review",
+    "pr1": {
+      "state": "closed",
+      "merged": true,
+      "draft": false
+    },
+    "pr2": {
+      "state": "open",
+      "draft": true,
+      "base": "main",
+      "mergeable": true
+    },
+    "deleted_remote_branches": [
+      "codex/pc1x-009-algorithm-contexts",
+      "codex/pc1x-014-tablet-qa",
+      "codex/pc1x-015-tablet-codec",
+      "codex/pc1x-036-parameter-catalog",
+      "codex/pc1x-037-typed-editor",
+      "codex/pc1x-038-external-patch",
+      "codex/pc1x-android-integrated-review"
+    ],
+    "preserved_open_task_branches": [
+      "codex/pc1x-018-offline-edit-preview",
+      "codex/pc1x-042-semantic-validation-execution",
+      "codex/pc1x-043-android-ui-polish"
+    ],
+    "reason": "Each deleted branch tip is an ancestor of main; task commits/reports remain in main. Preserved refs are heads/bases of open PRs."
   }
 }

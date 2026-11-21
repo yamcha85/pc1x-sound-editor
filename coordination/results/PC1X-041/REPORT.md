@@ -156,3 +156,10 @@ La review su `main` era positiva con riserva e richiedeva di integrare l'ultimo 
 Sul risultato riallineato ho ripetuto: suite Python completa (289/289), suite di conformance JSON (16/16), generatore catalogo `--check`, `compileall -q viewer tools`, `git diff --check`, build/test Gradle (`BUILD SUCCESSFUL`; 117 test JVM, 0 fallimenti, 0 errori, 32 skip) e instrumentation ADB Wi-Fi sul Lenovo TB370FU (25/25). I log riproducibili di questa esecuzione sono nella cartella `logs/` con suffisso `-latest`. Gli APK risultano invariati rispetto agli hash documentati.
 
 La PR #1 è ancora draft e non fusa. Il task resta `submitted`, non `accepted`: la decisione finale e l'eventuale merge spettano al coordinatore. Non sono state avviate sessioni MIDI, inviati MIDI/SysEx o fatte prove sulla PC1X in questa riesecuzione.
+
+
+## Consolidamento su main — 2026-11-21
+
+La PR #1 è stata integrata su `main` con merge commit `42f873b5e8a9b013ae10a1766299d1a5c42ecfb0`. Il task PC1X-041 resta `submitted` in attesa della review del coordinatore. Il checkout locale principale è stato portato allo stesso commit remoto.
+
+Ho verificato che i branch remoti PC1X-009, 014, 015, 036, 037, 038 e `codex/pc1x-android-integrated-review` puntassero a commit già contenuti nella storia di `main`; non hanno PR aperte proprie. Gli altri branch di lavoro sono ancora necessari: PC1X-018 (base della PR #2), PC1X-042 (PR #3) e PC1X-043 (PR #4). La PR #2 è stata riallineata direttamente a `main` dopo il merge della #1.
