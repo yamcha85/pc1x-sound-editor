@@ -6,6 +6,7 @@ import java.security.MessageDigest
 /** Versioned, user-selected local backup envelope. It cannot edit or send a Program. */
 internal object LocalProgramBackup {
     private const val SCHEMA = "pc1x-local-program-backup/1"
+    private const val NOTICE = "Local backup of original bytes only; not an installable patch. Model, OS and slots are unknown unless separately documented."
     private const val MAX_FRAME_BYTES = ResearchProgramImport.MAX_BYTES
     private const val MAX_ENVELOPE_CHARS = 12_000
 
@@ -27,7 +28,7 @@ internal object LocalProgramBackup {
         val digest = sha256(original)
         return JSONObject().apply {
             put("schema_version", SCHEMA)
-            put("notice", "Local backup of original bytes only; not an installable patch. Model, OS and slots are unknown unless separately documented.")
+            put("notice", NOTICE)
             put("metadata", JSONObject().apply {
                 put("source", source)
                 put("model", "UNKNOWN")
@@ -43,9 +44,10 @@ internal object LocalProgramBackup {
 
     fun parse(input: String): Record {
         require(input.length <= MAX_ENVELOPE_CHARS) { "backup too large" }
-        val root = JSONObject(input)
+        val root = StrictProposalJson.parse(input)
         require(root.keys().asSequence().toSet() == setOf("schema_version", "notice", "metadata", "original_frame_hex")) { "unexpected backup fields" }
         require(root.getString("schema_version") == SCHEMA) { "unsupported backup version" }
+        require(root.getString("notice") == NOTICE) { "invalid backup notice" }
         val metadata = root.getJSONObject("metadata")
         require(metadata.keys().asSequence().toSet() == setOf("source", "model", "source_os", "program_name_from_frame", "source_slot", "proposed_destination_slot", "sha256")) { "invalid backup metadata" }
         val frame = metadataFrame(root.getString("original_frame_hex"))
@@ -61,6 +63,16 @@ internal object LocalProgramBackup {
             metadata.getString("source_os"), metadata.getString("source_slot"),
             metadata.getString("proposed_destination_slot"), digest, frame,
         )
+    }
+
+    /** Compatibility preflight is informational only; no restore or MIDI writer exists. */
+    fun preflight(record: Record, targetModel: String, targetOs: String): List<String> = buildList {
+        if (record.model == "UNKNOWN") add("Source model is unknown")
+        else if (record.model != targetModel) add("Source model does not match target model")
+        if (record.sourceOs == "UNKNOWN") add("Source OS is unknown")
+        else if (record.sourceOs != targetOs) add("Source OS does not match target OS")
+        if (record.proposedDestinationSlot == "UNKNOWN") add("Destination slot is not selected")
+        add("Restore is unavailable: no verified Program serializer or write path exists")
     }
 
     private fun metadataFrame(hex: String): ByteArray {

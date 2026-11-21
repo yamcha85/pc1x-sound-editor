@@ -36,7 +36,7 @@ data class ParameterCatalog(val candidates: List<ParameterCandidate>, val contro
             } &&
             when (osFilter) {
                 "PC1X OS 1.01 report context" -> it.reportedOs.contains("1.01")
-                "PC1X OS 2.02 untested" -> it.os202.contains("untested", ignoreCase = true)
+                "PC1X OS 2.02 untested" -> it.os202Status.contains("untested", ignoreCase = true)
                 else -> true
             } &&
             (accessFilter != "Writable only")
