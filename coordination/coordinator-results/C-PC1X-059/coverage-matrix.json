@@ -1,0 +1,314 @@
+{
+  "schema_version": "pc1x-engine-coverage/1",
+  "source": {
+    "catalog": "android/app/src/main/assets/parameter_catalog.json",
+    "baseline": "schemas/pc1x-layer-field-atlas-v0.14.json",
+    "audit": "coordination/results/PC1X-047/REPORT.md",
+    "device_os": "1.01 reported; not established from bytes"
+  },
+  "candidate_total": 56,
+  "write_verified_total": 0,
+  "completeness_denominator": null,
+  "families": [
+    {
+      "id": "program_common",
+      "source_categories": [],
+      "candidate_count": 0,
+      "candidate_ids": [],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Program-global settings and identity",
+      "dependencies_verified": false,
+      "priority": "P0",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "layer",
+      "source_categories": [],
+      "candidate_count": 0,
+      "candidate_ids": [],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Layer topology and per-layer dependencies",
+      "dependencies_verified": false,
+      "priority": "P0",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "keymap",
+      "source_categories": [
+        "keymap",
+        "stereo"
+      ],
+      "candidate_count": 3,
+      "candidate_ids": [
+        "keymap_id_candidate",
+        "stereo_keymap_selector_b_candidate",
+        "stereo_enable_mask_candidate"
+      ],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Keymap selection, stereo linkage and resources",
+      "dependencies_verified": false,
+      "priority": "P0",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "algorithm_dsp",
+      "source_categories": [
+        "dsp"
+      ],
+      "candidate_count": 3,
+      "candidate_ids": [
+        "dsp1_function_selector_candidate",
+        "dsp1_clipping_related_byte_candidate",
+        "dsp2_function_selector_candidate"
+      ],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Algorithm identity, DSP block topology and parameters",
+      "dependencies_verified": false,
+      "priority": "P0",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "filter",
+      "source_categories": [
+        "filter"
+      ],
+      "candidate_count": 7,
+      "candidate_ids": [
+        "filter_coarse_candidate_unverified",
+        "filter_source1_candidate",
+        "filter_source1_depth_candidate",
+        "filter_source2_candidate",
+        "filter_depth_source_selector_candidate",
+        "filter_min_depth_candidate",
+        "filter_max_depth_candidate"
+      ],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Filter semantics, units, modulation and algorithm binding",
+      "dependencies_verified": false,
+      "priority": "P0",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "envelope",
+      "source_categories": [
+        "envelope"
+      ],
+      "candidate_count": 2,
+      "candidate_ids": [
+        "env_control_attack_adjust_candidate",
+        "env_control_release_adjust_candidate"
+      ],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Envelope segment types, times and trigger dependencies",
+      "dependencies_verified": false,
+      "priority": "P1",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "lfo",
+      "source_categories": [
+        "lfo"
+      ],
+      "candidate_count": 10,
+      "candidate_ids": [
+        "lfo1_rate_control_candidate",
+        "lfo1_min_rate_candidate",
+        "lfo1_max_rate_candidate",
+        "lfo1_phase_candidate",
+        "lfo1_shape_candidate",
+        "lfo2_rate_control_candidate",
+        "lfo2_min_rate_candidate",
+        "lfo2_max_rate_candidate",
+        "lfo2_phase_candidate",
+        "lfo2_shape_candidate"
+      ],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "LFO waveform, rate, phase and modulation routes",
+      "dependencies_verified": false,
+      "priority": "P1",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "modulation",
+      "source_categories": [
+        "modulation",
+        "pitch"
+      ],
+      "candidate_count": 9,
+      "candidate_ids": [
+        "pitch_source1_candidate",
+        "pitch_source1_depth_candidate",
+        "fun1_function_candidate",
+        "fun1_input_a_candidate",
+        "fun1_input_b_candidate",
+        "pitch_source2_candidate",
+        "pitch_depth_source_selector_candidate",
+        "pitch_min_depth_candidate",
+        "pitch_max_depth_candidate"
+      ],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Modulation sources, FUN and pitch routing",
+      "dependencies_verified": false,
+      "priority": "P1",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "amp",
+      "source_categories": [
+        "amplifier"
+      ],
+      "candidate_count": 22,
+      "candidate_ids": [
+        "ampenv_natural_flag_candidate",
+        "ampenv_attack1_segment_time_candidate",
+        "ampenv_release1_segment_time_candidate",
+        "ampenv_attack1_level_candidate",
+        "ampenv_attack2_level_candidate",
+        "ampenv_attack2_segment_time_candidate",
+        "ampenv_attack3_level_candidate",
+        "ampenv_attack3_segment_time_candidate",
+        "ampenv_decay3_level_candidate",
+        "ampenv_decay3_segment_time_candidate",
+        "ampenv_release1_level_candidate",
+        "ampenv_release2_level_candidate",
+        "ampenv_release2_segment_time_candidate",
+        "ampenv_release3_segment_time_candidate",
+        "ampenv_loop_selector_and_count_candidate",
+        "amp_source1_candidate",
+        "amp_source1_depth_candidate",
+        "amp_source2_candidate",
+        "amp_depth_source_selector_candidate",
+        "amp_min_depth_candidate",
+        "amp_max_depth_candidate",
+        "amplification_pad_candidate"
+      ],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Amplitude, PAD and gain/envelope dependencies",
+      "dependencies_verified": false,
+      "priority": "P1",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "fx",
+      "source_categories": [],
+      "candidate_count": 0,
+      "candidate_ids": [],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Program and global FX chain, routing and algorithm settings",
+      "dependencies_verified": false,
+      "priority": "P0",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "controller",
+      "source_categories": [],
+      "candidate_count": 0,
+      "candidate_ids": [],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Controller mappings, source ranges and context",
+      "dependencies_verified": false,
+      "priority": "P1",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "routing",
+      "source_categories": [],
+      "candidate_count": 0,
+      "candidate_ids": [],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Program/layer outputs and effect sends",
+      "dependencies_verified": false,
+      "priority": "P1",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    },
+    {
+      "id": "setup",
+      "source_categories": [],
+      "candidate_count": 0,
+      "candidate_ids": [],
+      "evidence_status": "mixed PC2 editor/statistics and reported PC1X device tags; field-level proof required",
+      "pc1x_os101_write_verified_count": 0,
+      "unknown_total": true,
+      "access": "candidate_read_only_or_unknown",
+      "missing_scope": "Setup-specific controls separated from Program editing",
+      "dependencies_verified": false,
+      "priority": "P2",
+      "source_refs": [
+        "android/app/src/main/assets/parameter_catalog.json",
+        "coordination/results/PC1X-047/REPORT.md"
+      ]
+    }
+  ]
+}
