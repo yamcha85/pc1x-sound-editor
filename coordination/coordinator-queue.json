@@ -747,11 +747,11 @@
       ],
       "task_file": "coordination/coordinator-tasks/C-PC1X-050-run-semantic-tests.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-050",
-      "status": "pending",
+      "status": "in_progress",
       "owner": "ChatGPT coordinator",
       "created_at_utc": "2026-11-21T15:06:46.437Z",
-      "claimed_at_utc": null,
-      "updated_at_utc": "2026-11-21T15:06:46.437Z",
+      "claimed_at_utc": "2026-11-21T15:08:42.246Z",
+      "updated_at_utc": "2026-11-21T15:08:42.246Z",
       "completed_at_utc": null
     },
     {
