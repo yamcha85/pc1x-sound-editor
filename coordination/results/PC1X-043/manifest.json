@@ -87,13 +87,20 @@
       "width": 2944,
       "height": 1840,
       "sha256": "f74bbe630a903867a5319f428624819d866b14aa6dfe2a8456f81b7cad25842c"
+    },
+    {
+      "path": "screenshots/parameter-detail-landscape.png",
+      "bytes": 256615,
+      "width": 2944,
+      "height": 1840,
+      "sha256": "0c66d985db189fd895baae447f429e764d005f952565274d2bd9dd5e292f86e7"
     }
   ],
   "artifacts": [
     {
       "path": "REPORT.md",
-      "bytes": 3809,
-      "sha256": "3aa58d5873f6b79e395675635a169c3dc727c7d5d574e4f1d36727c9b0194745"
+      "bytes": 3935,
+      "sha256": "67ae26d8abfa876b5c75349aa9a1893ae6eb690898d9648e76f2c1b8780fe8fc"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
@@ -104,6 +111,11 @@
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
       "bytes": 16760,
       "sha256": "6f86426a6675c316e0d932b1b61f377a128d6aea20f90f6d5ab42920fd34787a"
+    },
+    {
+      "path": "coordination/results/PC1X-043/screenshots/parameter-detail-landscape.png",
+      "bytes": 256615,
+      "sha256": "0c66d985db189fd895baae447f429e764d005f952565274d2bd9dd5e292f86e7"
     }
   ]
 }

@@ -31,6 +31,7 @@ The existing tablet UI used a dark teal/amber palette, but the Program browser w
 | `screenshots/offline-selection-landscape.png` | Selected Classic Grand locally while MIDI OUT was unavailable. |
 | `screenshots/advanced-landscape.png` | Advanced navigation and zones page open. |
 | `screenshots/parameters-landscape.png` | PARAMS catalogue and read-only status in landscape. |
+| `screenshots/parameter-detail-landscape.png` | Selected candidate with results and read-only field evidence side by side. |
 
 No proprietary Program, dump, SysEx, audio or firmware data is included.
 
