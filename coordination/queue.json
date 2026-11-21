@@ -762,7 +762,7 @@
       "id": "PC1X-041",
       "title": "Sbloccare PR #1 Android: riallineamento main, 3 regressioni Python e QA UI",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-040"
       ],
@@ -771,9 +771,9 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T12:22:00Z",
       "claimed_at_utc": "2026-11-21T12:23:59Z",
-      "updated_at_utc": "2026-11-21T17:00:58Z",
+      "updated_at_utc": "2026-11-21T17:42:14Z",
       "submitted_at_utc": "2026-11-21T17:00:58Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-21T17:42:14Z",
       "blocking_reason": null,
       "result_commit": "4bff7e08c51adeaa066e2ab55469cfac3c8d15e5",
       "result_branch": "main"
@@ -782,7 +782,7 @@
       "id": "PC1X-042",
       "title": "Eseguire suite semantica C-PC1X-050 su checkout reale e consegnare log",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-041"
       ],
@@ -791,9 +791,9 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T15:11:38.642Z",
       "claimed_at_utc": "2026-11-21T15:20:05Z",
-      "updated_at_utc": "2026-11-21T15:23:58Z",
+      "updated_at_utc": "2026-11-21T17:42:14Z",
       "submitted_at_utc": "2026-11-21T15:23:58Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-21T17:42:14Z",
       "blocking_reason": null,
       "result_branch": "main",
       "result_commit": "a1d2999"
@@ -802,7 +802,7 @@
       "id": "PC1X-043",
       "title": "Migliorare grafica e UX dell'app Android su tablet",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-041"
       ],
@@ -811,9 +811,9 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T15:20:06.131Z",
       "claimed_at_utc": "2026-11-21T15:27:01Z",
-      "updated_at_utc": "2026-11-21T15:48:48Z",
+      "updated_at_utc": "2026-11-21T17:42:14Z",
       "submitted_at_utc": "2026-11-21T15:48:48Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-21T17:42:14Z",
       "blocking_reason": null,
       "result_commit": "3c649a6",
       "result_branch": "main"
