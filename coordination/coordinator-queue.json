@@ -720,6 +720,22 @@
       "updated_at_utc": "2026-11-21T15:04:52.627Z",
       "completed_at_utc": "2026-11-21T15:04:52.627Z",
       "evidence": "New fail-closed semantic invariant validator + 5 synthetic tests; 5 equivalent local Python checks PASS; repository suite not executed"
+    },
+    {
+      "id": "C-PC1X-049",
+      "title": "Integrare validazione schema e invarianti in CLI offline fail-closed",
+      "priority": 1,
+      "status": "in_progress",
+      "owner": "ChatGPT coordinator",
+      "depends_on": [
+        "C-PC1X-048"
+      ],
+      "task_file": "coordination/coordinator-tasks/C-PC1X-049-semantic-cli.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-049",
+      "created_at_utc": "2026-11-21T15:05:26.013Z",
+      "claimed_at_utc": "2026-11-21T15:05:26.013Z",
+      "updated_at_utc": "2026-11-21T15:05:26.013Z",
+      "completed_at_utc": null
     }
   ]
 }
