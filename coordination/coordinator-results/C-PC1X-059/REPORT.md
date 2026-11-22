@@ -17,3 +17,9 @@ Controllo JavaScript **eseguito sulla matrice GitHub attuale**: baseline PASS; t
 ## Verifica Python aggiuntiva 22/11/2026
 
 Eseguito Python nel runtime su **ricostruzione fedele dei campi controllati** della matrice letta via GitHub (13 famiglie e 56 ID candidati, stessi invarianti del validatore): baseline PASS, quattro mutazioni negative respinte (write authorization, duplicate family, candidate count mismatch, verified dependency). **Non è stata eseguita la CLI sul file JSON originale**, perché la copia GitHub privata non è montata nel runtime Python: il gate finale resta aperto. Nessuna compilazione, MIDI o prova fisica. Le verifiche Python non costituiscono conferma byte-per-byte del file originale.
+
+## Gate automatizzato su GitHub Actions (22/11/2026)
+
+Aggiunto workflow dedicato `.github/workflows/pc1x-coverage-validation.yml` (commit `26d120b`) per eseguire **sul file originale checkout da GitHub** il comando `python3 coordination/coordinator-results/C-PC1X-059/validate_coverage.py coordination/coordinator-results/C-PC1X-059/coverage-matrix.json --self-test`. Trigger push/PR limitato ai file C-PC1X-059 e dispatch manuale; job Ubuntu, timeout 5 minuti, permessi contents read.
+
+**Non dichiarare PASS:** l'API disponibile per i workflow filtra i run collegati ai pull request e non conferma l'esito del push. Il gate finale rimane aperto fino a un log Actions con exit code 0 o a esecuzione diretta verificata. Nessun MIDI o dato proprietario coinvolto.
