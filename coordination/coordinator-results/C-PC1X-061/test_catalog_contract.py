@@ -112,7 +112,7 @@ class CatalogContract(unittest.TestCase):
                 # an unchanged baseline can hide a broken mutation fixture.
                 self.assertTrue(matrix != self.matrix or catalog != self.catalog,
                                 msg=f"mutation did not change fixture: {name}")
-                with self.assertRaises((AssertionError, KeyError, TypeError, ValueError)):
+                # Reject only explicit contract assertions or missing required keys.\n                # TypeError/ValueError can indicate a broken fixture or validator bug,\n                # and must fail the test instead of counting as a safe rejection.\n                with self.assertRaises((AssertionError, KeyError)):
                     check(matrix, catalog)
 
     def test_malformed_json(self):
