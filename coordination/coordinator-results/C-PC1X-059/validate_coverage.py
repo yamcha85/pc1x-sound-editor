@@ -22,8 +22,37 @@ def validate(data):
         assert g["priority"] in ("P0", "P1", "P2")
         ids.extend(g["candidate_ids"])
     assert len(ids) == 56 and len(set(ids)) == 56
+    assert all(isinstance(x, str) and x for x in ids)
     return True
 
+def self_test(data):
+    import copy
+    validate(data)
+    mutations = {
+        "write authorization": lambda x: x.update(write_verified_total=1),
+        "duplicate family": lambda x: x["families"][1].update(id=x["families"][0]["id"]),
+        "candidate count mismatch": lambda x: x["families"][2].update(candidate_count=x["families"][2]["candidate_count"] + 1),
+        "verified dependency": lambda x: x["families"][0].update(dependencies_verified=True),
+    }
+    for label, mutate in mutations.items():
+        bad = copy.deepcopy(data)
+        mutate(bad)
+        try:
+            validate(bad)
+        except (AssertionError, KeyError, TypeError, ValueError):
+            continue
+        raise AssertionError("unsafe mutation accepted: " + label)
+    return len(mutations)
+
 if __name__ == "__main__":
-    validate(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")))
-    print("PASS: 56 unique candidates, 13 families, zero writable, unknown total")
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("usage: validate_coverage.py MATRIX.json [--self-test]")
+    data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    validate(data)
+    if len(sys.argv) == 3:
+        if sys.argv[2] != "--self-test":
+            raise SystemExit("unknown option")
+        count = self_test(data)
+        print(f"PASS: baseline and {count} negative mutations")
+    else:
+        print("PASS: 56 unique candidates, 13 families, zero writable, unknown total")
