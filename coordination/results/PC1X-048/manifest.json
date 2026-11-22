@@ -2,11 +2,11 @@
   "task_id": "PC1X-048",
   "status": "submitted",
   "result_branch": "main",
-  "app_source_commit": "2af075b5b29a149b3b6574ee78952f09cbd09496",
-  "generated_at_utc": "2026-11-21T18:56:02Z",
+  "app_source_commit": "49ad34fd930b",
+  "generated_at_utc": "2026-11-22T09:01:25Z",
   "review_follow_up_base_commit": "2e34b2f8c130ace070cc3ecee097210023376a83",
-  "review_follow_up_at_utc": "2026-11-21T22:49:04Z",
-  "review_status": "partial; real SAF picker and CreateDocument roundtrip remain unverified; task remains submitted and not accepted",
+  "review_follow_up_at_utc": "2026-11-22T09:01:25Z",
+  "review_status": "real tablet SAF flow and CreateDocument metadata export verified; unit and connected Android tests pass; awaiting coordinator acceptance",
   "artifacts": [
     {
       "path": "EXTERNAL-AI-PROMPT.md",
@@ -15,8 +15,8 @@
     },
     {
       "path": "REPORT.md",
-      "bytes": 3549,
-      "sha256": "ed45214aeb7e19f01dd31a2a2c98ec39daaeb47b8b1bee1d46b96668addf6105"
+      "bytes": 7225,
+      "sha256": "f2394c86c2214c1f14a92a6664eaee0dea2b422007134ca7be95ab1dd7f8170a"
     },
     {
       "path": "sample-patch.synthetic.json",
@@ -37,13 +37,99 @@
       "path": "../../../tests/test_external_patch_schema_prompt_parity.py",
       "bytes": 2863,
       "sha256": "8d85b2afc8197311ddc34caf8f3de684cb18e7e48e46329c17f2bd5f5d7303b6"
+    },
+    {
+      "path": "tablet-qa-gradle.log",
+      "bytes": 2417,
+      "sha256": "9a6739cac3a97791471d60aa0d28d1b6c8351c83cd9d4bba3d0618e7abb84b50"
+    },
+    {
+      "path": "tablet-midi-logcat.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tablet-connected-android-test-summary.txt",
+      "bytes": 419,
+      "sha256": "99aeaaa979b9b21f6705cc246bf5a43d8b00499e53692b46bef9e10dd522975d"
+    },
+    {
+      "path": "tablet-registry-roundtrip.synthetic.json",
+      "bytes": 7194,
+      "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734"
+    },
+    {
+      "path": "saf-valid-preview.png",
+      "bytes": 241216,
+      "sha256": "61258565fb82104aac9377aebcde244b40dbd6511857b18e90b61b36f979538a"
+    },
+    {
+      "path": "saf-malformed-preview.png",
+      "bytes": 218703,
+      "sha256": "b6a65c2c3313552b9dd9c6d4f753203447b4de89fb2928c689fe38aa40a586d4"
+    },
+    {
+      "path": "saf-oversize-loaded.png",
+      "bytes": 217543,
+      "sha256": "0c319fcb6a3b84dc315f41b4e0a9b3d37a2e4ddc797e03aa77a2d1540a32bb1d"
+    },
+    {
+      "path": "saf-after-rotation.png",
+      "bytes": 337363,
+      "sha256": "b0ca91ca97dc95d3d9992bd38978086c8c098e32f912f60426830584b0ea8985"
+    },
+    {
+      "path": "saf-cancel-picker.png",
+      "bytes": 241216,
+      "sha256": "61258565fb82104aac9377aebcde244b40dbd6511857b18e90b61b36f979538a"
+    },
+    {
+      "path": "saf-registry-saved.png",
+      "bytes": 214736,
+      "sha256": "24fbf61e633f159c8fef056edc3c761b0609fe23a219d49add4faa21f107d2f0"
+    },
+    {
+      "path": "tablet-connected-android-test-retry.log",
+      "bytes": 4433,
+      "sha256": "a2a53a36f8ccc6ea7c031b4b38819edd02a385772855c5de8a8cefa8f6b82eed"
     }
   ],
   "verification": {
     "schema_prompt_example_android_preview_parity": "passed; 1 Python unittest",
-    "android_unit_tests": {"total": 128, "failures": 0, "errors": 0, "skipped": 32},
-    "tablet_or_emulator_saf_test": "not run; neither device nor emulator is available",
+    "tablet_or_emulator_saf_test": "passed manually on Lenovo TB370FU using real Android DocumentsUI picker and CreateDocument",
+    "tablet": {
+      "model": "Lenovo TB370FU",
+      "android": "15",
+      "api": 35,
+      "app_version": "0.1.0",
+      "build_variant": "debug",
+      "adb_transport": "wireless"
+    },
+    "saf_real_picker": "passed: valid synthetic JSON blocked preview; malformed rejected; 66,052-byte JSON rejected; picker cancellation returned to app; preview retained across rotation; CreateDocument metadata registry saved and validated",
+    "connected_android_test": {
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "gradle": "BUILD SUCCESSFUL on retry with one mDNS ADB transport",
+      "first_attempt": "UTP result collection failed with duplicate direct-IP and mDNS ADB entries",
+      "apk_reinstalled_after_test": true
+    },
+    "android_unit_tests": {
+      "total": 128,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 32,
+      "gradle": "BUILD SUCCESSFUL"
+    },
     "midi_tx": false,
-    "pc1x_connected": false
-  }
+    "pc1x_connected": false,
+    "registry_export": {
+      "bytes": 7194,
+      "sha256": "7263262BFE5D2031615244CB61248C98D395B825C565A785DE29C6903BDA8734",
+      "synthetic": true,
+      "validated_json": true
+    }
+  },
+  "repository_head_at_test": "967b750ae73eae576b9c0c5c706868c378edbb25"
 }

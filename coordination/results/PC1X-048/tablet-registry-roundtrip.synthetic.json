@@ -1,0 +1,287 @@
+{
+  "schema_version": "0.1",
+  "instrument": "Kurzweil PC1X internal sound engine",
+  "notice": "Read-only metadata; no raw bytes or verified parameter values. OS and Program identity unverified.",
+  "parameters": [
+    {
+      "id": "keymap_id_candidate",
+      "category": "keymap",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "stereo_keymap_selector_b_candidate",
+      "category": "keymap",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "category": "filter",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "stereo_enable_mask_candidate",
+      "category": "stereo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_natural_flag_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "env_control_attack_adjust_candidate",
+      "category": "envelope",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "env_control_release_adjust_candidate",
+      "category": "envelope",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_attack1_segment_time_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_release1_segment_time_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_attack1_level_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_attack2_level_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_attack2_segment_time_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_attack3_level_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_attack3_segment_time_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_decay3_level_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_decay3_segment_time_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_release1_level_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_release2_level_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_release2_segment_time_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_release3_segment_time_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "ampenv_loop_selector_and_count_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo1_rate_control_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo1_min_rate_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo1_max_rate_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo1_phase_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo1_shape_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo2_rate_control_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo2_min_rate_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo2_max_rate_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo2_phase_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "lfo2_shape_candidate",
+      "category": "lfo",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "filter_source1_candidate",
+      "category": "filter",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "filter_source1_depth_candidate",
+      "category": "filter",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "pitch_source1_candidate",
+      "category": "modulation",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "pitch_source1_depth_candidate",
+      "category": "modulation",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "amp_source1_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "amp_source1_depth_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "fun1_function_candidate",
+      "category": "modulation",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "fun1_input_a_candidate",
+      "category": "modulation",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "fun1_input_b_candidate",
+      "category": "modulation",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "pitch_source2_candidate",
+      "category": "modulation",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "pitch_depth_source_selector_candidate",
+      "category": "modulation",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "filter_source2_candidate",
+      "category": "filter",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "filter_depth_source_selector_candidate",
+      "category": "filter",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "amp_source2_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "amp_depth_source_selector_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "pitch_min_depth_candidate",
+      "category": "pitch",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "pitch_max_depth_candidate",
+      "category": "pitch",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "filter_min_depth_candidate",
+      "category": "filter",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "filter_max_depth_candidate",
+      "category": "filter",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "amp_min_depth_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "amp_max_depth_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "dsp1_function_selector_candidate",
+      "category": "dsp",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "dsp1_clipping_related_byte_candidate",
+      "category": "dsp",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "dsp2_function_selector_candidate",
+      "category": "dsp",
+      "access": "candidate_read_only"
+    },
+    {
+      "id": "amplification_pad_candidate",
+      "category": "amplifier",
+      "access": "candidate_read_only"
+    }
+  ]
+}
