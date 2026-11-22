@@ -84,6 +84,9 @@ class CatalogContract(unittest.TestCase):
             "family_access": lambda m, c: m["families"][0].update(access="verified_writable"),
             "os101_write_verified": lambda m, c: m["families"][0].update(pc1x_os101_write_verified_count=1),
             "family_id_collision": lambda m, c: m["families"][1]["candidate_ids"].append(m["families"][0]["candidate_ids"][0]),
+            "wrong_schema_version": lambda m, c: m.update(schema_version="unknown"),
+            "invented_completeness": lambda m, c: m.update(completeness_denominator=56),
+            "candidate_total_mismatch": lambda m, c: m.update(candidate_total=57),
         }
         for name, mutate in mutations.items():
             with self.subTest(name=name):
