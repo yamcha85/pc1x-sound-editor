@@ -23,3 +23,7 @@ Eseguito Python nel runtime su **ricostruzione fedele dei campi controllati** de
 Aggiunto workflow dedicato `.github/workflows/pc1x-coverage-validation.yml` (commit `26d120b`) per eseguire **sul file originale checkout da GitHub** il comando `python3 coordination/coordinator-results/C-PC1X-059/validate_coverage.py coordination/coordinator-results/C-PC1X-059/coverage-matrix.json --self-test`. Trigger push/PR limitato ai file C-PC1X-059 e dispatch manuale; job Ubuntu, timeout 5 minuti, permessi contents read.
 
 **Non dichiarare PASS:** l'API disponibile per i workflow filtra i run collegati ai pull request e non conferma l'esito del push. Il gate finale rimane aperto fino a un log Actions con exit code 0 o a esecuzione diretta verificata. Nessun MIDI o dato proprietario coinvolto.
+
+## Verifica diretta del blob originale GitHub — 22/11/2026
+
+Letto e parsato direttamente tramite GitHub Contents API il blob `coverage-matrix.json` SHA `e0093b61f5a56841ae363937fa66e2748abfcbb0` (11.245 caratteri). Controlli JavaScript effettivamente eseguiti sui dati originali: 13 famiglie, 56 ID, 56 ID distinti, totale scritture verificate 0, conteggi di famiglia coerenti, nessuna dipendenza verificata e nessuna scrittura OS1.01 verificata: **PASS**. Questo controllo **non** equivale all'esecuzione del file `validate_coverage.py` via CLI; il gate Python/Actions rimane aperto. Il controllo GitHub commit status non fornisce un risultato di workflow conclusivo. Nessun dato hardware o MIDI coinvolto.
