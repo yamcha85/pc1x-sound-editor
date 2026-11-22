@@ -878,7 +878,9 @@
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "main",
-      "result_commit": "800071f9aad26ac25fbd16c2b4ed3c415347cc20"
+      "result_commit": "800071f9aad26ac25fbd16c2b4ed3c415347cc20",
+      "review_file": "coordination/reviews/PC1X-046-review-2026-11-22.md",
+      "review_note": "Corrections requested: SAF picker current-version evidence and in-place upgrade preserving synthetic local data; remain submitted pending re-review"
     },
     {
       "id": "PC1X-047",
