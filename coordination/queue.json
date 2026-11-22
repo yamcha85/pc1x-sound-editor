@@ -1014,7 +1014,7 @@
       "id": "PC1X-053",
       "title": "QA end-to-end SAF JSON e backup su tablet",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-048",
         "PC1X-050"
