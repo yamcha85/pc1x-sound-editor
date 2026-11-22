@@ -19,3 +19,7 @@ Creare test riproducibile nel repo che verifichi le stesse invarianti insieme al
 - **Non eseguita** la nuova suite Python in checkout; GitHub Actions non ha restituito run associati al commit interrogato (l'API consultata copre soltanto un sottoinsieme di trigger). Non dichiarare CI verde.
 - Il test è volutamente limitato ai candidati del catalogo attuale: non dimostra copertura completa PC1X, compatibilità OS, editing hardware né conformità end-to-end del JSON esterno.
 - Prossimo gate: eseguire `python3 coordination/coordinator-results/C-PC1X-061/test_catalog_contract.py` nel checkout/CI e controllare l'esito; poi estendere a schema/fixture patch esterne con preflight atomico.
+
+## Verifica indipendente aggiuntiva — 2026-11-22
+
+Riletti direttamente dal connettore GitHub gli asset originali ai blob `e0093b61f5a56841ae363937fa66e2748abfcbb0` (matrice) e `f447327abee1f602cab2413fd4b25578a436853d` (catalogo Android). Eseguito nel runtime JavaScript un controllo indipendente sui 56 ID, conteggi 0 writable, access mode read-only, assenza di staged edit/TX/export installabile e vincoli range/enum/units null: **PASS**. Cinque mutazioni sintetiche negative (TX, staged edit, range inventato, writable count, ID duplicato tra famiglie) sono state tutte respinte (**5/5**). Queste cinque prove sono una regressione parziale, **non** una esecuzione della suite Python nel repository. CI, Gradle, dispositivo fisico e compatibilità Program restano non verificati da questa esecuzione. Nessun MIDI inviato.
