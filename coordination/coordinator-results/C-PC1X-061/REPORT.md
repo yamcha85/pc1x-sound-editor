@@ -68,3 +68,7 @@ Riletta la suite Python su GitHub: `family_id_collision` aggiungeva un ID alla f
 ## Rafforzamento harness mutazioni — 22/11/2026
 
 Corretto il test delle 29 mutazioni: `assertRaises` ora ammette soltanto `AssertionError` e `KeyError` (contratto violato o chiave obbligatoria mancante). In precedenza `TypeError` e `ValueError` potevano trasformare bug della fixture o del validatore in falsi PASS. Commit `ce602b8`. Modifica sorgente verificata via GitHub; **suite Python non eseguita in questa sessione**, CI push non confermata. Rimane `in_progress` fino a esecuzione osservabile; nessuna modifica ad allowlist, MIDI o hardware.
+
+## Correzione sintattica e diagnosi CI — 23/11/2026
+
+Rilevato un difetto concreto nel commit `ce602b8`: il blocco dei commenti che precede `assertRaises` conteneva sequenze letterali `\\n` anziché veri ritorni a capo, rendendo il file Python non valido. Corretto in `07f72df` senza cambiare le 29 mutazioni o la logica del validatore. Consultata la API Actions `actions/runs`: i tre workflow sul precedente HEAD `1d1089d` risultano **failure** (run 45079108883, 45079108819, 45079108814); non sono dunque CI non osservabili. Sul nuovo HEAD `07f72df` i run 45084517515, 45084517500 e 45084517486 erano **queued** al controllo. Non dichiarare CI verde né suite completa eseguita. Il task resta in_progress. Nessuna operazione MIDI/hardware e 0/56 scrivibili.
