@@ -25,6 +25,31 @@ def validate(data):
     assert all(isinstance(x, str) and x for x in ids)
     return True
 
+def validate_against_catalog(matrix, catalog):
+    """Reject stale or misclassified matrix entries against the Android source of truth."""
+    registry = catalog["registry"]
+    parameters = registry["parameters"]
+    assert registry["candidate_count"] == len(parameters) == matrix["candidate_total"]
+    assert registry["writable_count"] == 0
+    by_id = {p["id"]: p for p in parameters}
+    assert len(by_id) == len(parameters)
+    mapped = []
+    for family in matrix["families"]:
+        categories = set(family["source_categories"])
+        for candidate_id in family["candidate_ids"]:
+            assert candidate_id in by_id
+            assert by_id[candidate_id]["category"] in categories
+            mapped.append(candidate_id)
+    assert len(mapped) == len(set(mapped)) == len(by_id)
+    assert set(mapped) == set(by_id)
+    for p in parameters:
+        access = p["access"]
+        assert access["mode"] == "candidate_read_only"
+        assert not access["can_stage_edit"]
+        assert not access["can_export_installable"]
+        assert not access["can_transmit"]
+    return True
+
 def self_test(data):
     import copy
     validate(data)
@@ -45,8 +70,8 @@ def self_test(data):
     return len(mutations)
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3):
-        raise SystemExit("usage: validate_coverage.py MATRIX.json [--self-test]")
+    if len(sys.argv) not in (2, 3, 4):
+        raise SystemExit("usage: validate_coverage.py MATRIX.json [--self-test] [CATALOG.json]")
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     validate(data)
     if len(sys.argv) == 3:
