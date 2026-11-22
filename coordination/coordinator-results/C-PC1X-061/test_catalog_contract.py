@@ -102,6 +102,10 @@ class CatalogContract(unittest.TestCase):
             with self.subTest(name=name):
                 matrix, catalog = copy.deepcopy(self.matrix), copy.deepcopy(self.catalog)
                 mutate(matrix, catalog)
+                # A negative vector must actually change its input, otherwise
+                # an unchanged baseline can hide a broken mutation fixture.
+                self.assertTrue(matrix != self.matrix or catalog != self.catalog,
+                                msg=f"mutation did not change fixture: {name}")
                 with self.assertRaises((AssertionError, KeyError, TypeError, ValueError)):
                     check(matrix, catalog)
 
