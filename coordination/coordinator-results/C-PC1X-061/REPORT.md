@@ -36,3 +36,9 @@ Aggiunti cinque casi negativi sintetici alla suite `test_catalog_contract.py`: I
 - Aggiunte alla suite Python tre mutazioni negative (`wrong_schema_version`, `invented_completeness`, `candidate_total_mismatch`): ora **22 mutazioni definite**. Non si dichiara la loro esecuzione Python.
 - Consultazione CI per commit `cf4cf9d`: combined statuses vuoti e workflow runs PR vuoti; questo endpoint non consente di concludere che il workflow push sia passato o fallito.
 - Nessuna trasmissione MIDI, scrittura o prova hardware. Il task resta `in_progress` finché non si esegue la suite nel checkout/CI con esito osservabile.
+
+## Avanzamento — metadati mancanti (2026-11-22)
+
+Aggiunte quattro mutazioni negative sintetiche alla suite Python: flag `can_transmit` assente, vincolo `valid_write_range` assente, ID parametro `null`, lista `candidate_ids` famiglia assente. Il totale dei casi di mutazione definiti passa da 25 a **29** (più baseline e JSON malformato). I nuovi casi sono pensati per impedire che metadati incompleti siano interpretati come capability positive; nessuna modifica al catalogo o all'allowlist. Commit `c851069`.
+
+**Limite:** modifica del test effettuata tramite connettore GitHub; la suite Python non è stata eseguita in questa esecuzione. Il test non copre ancora il contratto JSON esterno end-to-end e non prova Android/OS/hardware. Task ancora in_progress.
