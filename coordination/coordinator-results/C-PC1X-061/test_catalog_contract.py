@@ -27,7 +27,10 @@ def check(matrix, catalog):
     mapped = {}
     for family in families:
         ids = family["candidate_ids"]
-        assert isinstance(family["source_categories"], list) and family["source_categories"]
+        assert isinstance(family["source_categories"], list)
+        # Zero-candidate families legitimately have no source categories.
+        # Nonempty families must retain evidence provenance.
+        assert family["source_categories"] or not ids
         assert all(isinstance(category, str) and category for category in family["source_categories"])
         assert len(ids) == family["candidate_count"]
         assert family["pc1x_os101_write_verified_count"] == 0
@@ -91,8 +94,8 @@ class CatalogContract(unittest.TestCase):
             "invented_completeness": lambda m, c: m.update(completeness_denominator=56),
             "candidate_total_mismatch": lambda m, c: m.update(candidate_total=57),
             "empty_family_id": lambda m, c: m["families"][0].update(id=""),
-            "empty_source_categories": lambda m, c: m["families"][0].update(source_categories=[]),
-            "empty_source_category": lambda m, c: m["families"][0].update(source_categories=[""]),
+            "empty_source_categories": lambda m, c: m["families"][2].update(source_categories=[]),
+            "empty_source_category": lambda m, c: m["families"][2].update(source_categories=[""]),
             "missing_access_flag": lambda m, c: c["registry"]["parameters"][0]["access"].pop("can_transmit"),
             "missing_constraint": lambda m, c: c["registry"]["parameters"][0]["value_constraints"].pop("valid_write_range"),
             "null_parameter_id": lambda m, c: c["registry"]["parameters"][0].update(id=None),
