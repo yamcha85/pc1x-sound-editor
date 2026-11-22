@@ -79,6 +79,11 @@ class CatalogContract(unittest.TestCase):
             "invented_units": lambda m, c: c["registry"]["parameters"][0]["value_constraints"].update(units_verified_pc1x="Hz"),
             "verified_dependency": lambda m, c: m["families"][0].update(dependencies_verified=True),
             "write_verified": lambda m, c: m.update(write_verified_total=1),
+            "family_duplicate": lambda m, c: m["families"][1].update(id=m["families"][0]["id"]),
+            "family_count": lambda m, c: m["families"][0].update(candidate_count=-1),
+            "family_access": lambda m, c: m["families"][0].update(access="verified_writable"),
+            "os101_write_verified": lambda m, c: m["families"][0].update(pc1x_os101_write_verified_count=1),
+            "family_id_collision": lambda m, c: m["families"][1]["candidate_ids"].append(m["families"][0]["candidate_ids"][0]),
         }
         for name, mutate in mutations.items():
             with self.subTest(name=name):
