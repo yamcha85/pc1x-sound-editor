@@ -1014,7 +1014,7 @@
       "id": "PC1X-053",
       "title": "QA end-to-end SAF JSON e backup su tablet",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-048",
         "PC1X-050"
@@ -1026,7 +1026,9 @@
       "submitted_at_utc": "2026-11-22T10:35:05Z",
       "updated_at_utc": "2026-11-22T10:35:05Z",
       "result_branch": "main",
-      "result_commit": "7a368e5"
+      "result_commit": "7a368e5",
+      "review_file": "coordination/reviews/PC1X-053-review-2026-11-22.md",
+      "review_note": "Accepted synthetic SAF roundtrip; device denied-provider and invalid-SysEx error gates unverified"
     },
     {
       "id": "PC1X-054",
@@ -1048,7 +1050,7 @@
       "id": "PC1X-055",
       "title": "Aurora Lead: prova utente offline immediata e gate sicuri per futuro test PC1X",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-052"
       ],
@@ -1061,7 +1063,9 @@
       "submitted_at_utc": "2026-11-22T10:35:05Z",
       "updated_at_utc": "2026-11-22T10:35:05Z",
       "result_branch": "main",
-      "result_commit": "7a368e5"
+      "result_commit": "7a368e5",
+      "review_file": "coordination/reviews/PC1X-055-review-2026-11-22.md",
+      "review_note": "Accepted offline UI only; Aurora has no playable Program payload and hardware gate remains closed"
     }
   ]
 }
