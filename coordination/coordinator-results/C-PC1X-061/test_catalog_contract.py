@@ -23,9 +23,12 @@ def check(matrix, catalog):
     families = matrix["families"]
     assert len(families) == 13
     assert len({f["id"] for f in families}) == 13
+    assert all(isinstance(f["id"], str) and f["id"] for f in families)
     mapped = {}
     for family in families:
         ids = family["candidate_ids"]
+        assert isinstance(family["source_categories"], list) and family["source_categories"]
+        assert all(isinstance(category, str) and category for category in family["source_categories"])
         assert len(ids) == family["candidate_count"]
         assert family["pc1x_os101_write_verified_count"] == 0
         assert family["dependencies_verified"] is False
@@ -87,6 +90,9 @@ class CatalogContract(unittest.TestCase):
             "wrong_schema_version": lambda m, c: m.update(schema_version="unknown"),
             "invented_completeness": lambda m, c: m.update(completeness_denominator=56),
             "candidate_total_mismatch": lambda m, c: m.update(candidate_total=57),
+            "empty_family_id": lambda m, c: m["families"][0].update(id=""),
+            "empty_source_categories": lambda m, c: m["families"][0].update(source_categories=[]),
+            "empty_source_category": lambda m, c: m["families"][0].update(source_categories=[""]),
         }
         for name, mutate in mutations.items():
             with self.subTest(name=name):
