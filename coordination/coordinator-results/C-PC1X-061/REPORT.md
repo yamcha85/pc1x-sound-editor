@@ -54,3 +54,9 @@ Riletti i due asset GitHub originali (SHA `e0093b61` e `f447327a`); audit JavaSc
 Individuato un difetto concreto nella suite: sei famiglie a zero candidati hanno legittimamente `source_categories: []`, ma `check()` richiedeva sempre una lista non vuota. Inoltre le mutazioni `empty_source_categories` e `empty_source_category` agivano su `families[0]`, già vuota, producendo rispettivamente un no-op e un errore non mirato. Corretto il controllo: la provenienza è obbligatoria solo per famiglie con candidati; entrambe le mutazioni ora colpiscono `families[2]` (keymap, tre candidati). Commit `e4f2d6c`.
 
 **Eseguito** controllo JavaScript indipendente sui due asset GitHub originali: baseline PASS (56 candidati, 13 famiglie, sei famiglie vuote, zero writable) e **2/2** mutazioni di provenienza respinte. Non equivale alla suite Python: esecuzione Python e Actions push restano da verificare; task in_progress. Nessuna trasmissione MIDI o prova hardware.
+
+## Correzione fixture collisione fra famiglie — 22/11/2026
+
+Audit statico della suite: la mutazione `family_id_collision` prendeva un ID da `families[0]`, ma `program_common` e `layer` hanno entrambe `candidate_ids: []` nella baseline. Il test sollevava quindi `IndexError` **prima** di arrivare al controllo `check()`, falsando la regressione. Corretto il vettore per inserire il primo ID della famiglia `keymap` (indice 2, 3 candidati) nella famiglia `algorithm_dsp` (indice 3, 3 candidati). La guardia `len(ids) == candidate_count` deve ora respingere la mutazione. Commit `ab0b327`.
+
+Questa è una **correzione verificata staticamente rispetto alla matrice originale**; non è una esecuzione della suite Python. Non dichiarare suite o CI verdi. È prioritario eseguire l'intero file nel checkout prima di ulteriori ampliamenti. Nessun cambiamento alle capability, nessuna scrittura hardware.
