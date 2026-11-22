@@ -1,0 +1,61 @@
+{
+  "schema_version": "pc1x-external-patch-preflight-cases/1",
+  "scope": "synthetic safety contract cases; not executable hardware payloads",
+  "baseline": {
+    "writable_count": 0,
+    "pc1x_os": "1.01",
+    "device_identity_verified": false,
+    "source_snapshot_verified": false
+  },
+  "cases": [
+    {
+      "id": "no_change_preview",
+      "operation": "preview",
+      "patch": [],
+      "expected": "read_only_preview_allowed"
+    },
+    {
+      "id": "candidate_edit_rejected",
+      "operation": "stage",
+      "target": "candidate-id-from-catalog",
+      "value": 42,
+      "expected": "reject_unverified_write_capability"
+    },
+    {
+      "id": "transmit_rejected",
+      "operation": "transmit",
+      "patch": [],
+      "expected": "reject_no_device_consent_or_payload"
+    },
+    {
+      "id": "os_claim_not_trust",
+      "operation": "stage",
+      "claimed_os": "2.02",
+      "expected": "reject_unverified_device_os"
+    },
+    {
+      "id": "unknown_target",
+      "operation": "stage",
+      "target": "invented.parameter",
+      "value": 1,
+      "expected": "reject_unknown_parameter"
+    },
+    {
+      "id": "no_snapshot_identity",
+      "operation": "stage",
+      "target": "candidate-id-from-catalog",
+      "expected": "reject_missing_source_snapshot"
+    },
+    {
+      "id": "export_installable_rejected",
+      "operation": "export_installable",
+      "patch": [],
+      "expected": "reject_no_verified_serializer"
+    }
+  ],
+  "notes": [
+    "These are machine-readable requirements, not results of an executed Android or Python test.",
+    "Do not infer candidate editability from PC2 or OS2.02.",
+    "A future validator must map synthetic target placeholders to real fixture IDs without enabling writes."
+  ]
+}
