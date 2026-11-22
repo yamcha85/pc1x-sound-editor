@@ -29,3 +29,10 @@ Riletti direttamente dal connettore GitHub gli asset originali ai blob `e0093b61
 Aggiunti cinque casi negativi sintetici alla suite `test_catalog_contract.py`: ID famiglia duplicato, conteggio famiglia incoerente, promozione accesso famiglia non autorizzata, falsa verifica scrittura PC1X OS 1.01, collisione di ID fra famiglie. Il totale delle mutazioni definite nella suite passa da 14 a **19**. Ogni mutazione è mirata a una guardia già presente in `check()`, senza cambiare i dati o abilitare scritture. Commit `8716628`.
 
 **Limite:** modifica verificata testualmente sul sorgente GitHub; la suite Python completa non è stata eseguita in questa sessione e l'esito Actions push non è verificato. Il task rimane in_progress. Nessuna prova hardware, SysEx o scrittura.
+
+## Avanzamento successivo — 3 guardie addizionali
+
+- Riesaminati via connettore GitHub gli asset originali: matrice `e0093b61f5a56841ae363937fa66e2748abfcbb0`, catalogo Android `f447327abee1f602cab2413fd4b25578a436853d`. Audit JavaScript indipendente **PASS** su 56 ID, 13 famiglie, parità di ID, accesso read-only e 0/56 scrivibili.
+- Aggiunte alla suite Python tre mutazioni negative (`wrong_schema_version`, `invented_completeness`, `candidate_total_mismatch`): ora **22 mutazioni definite**. Non si dichiara la loro esecuzione Python.
+- Consultazione CI per commit `cf4cf9d`: combined statuses vuoti e workflow runs PR vuoti; questo endpoint non consente di concludere che il workflow push sia passato o fallito.
+- Nessuna trasmissione MIDI, scrittura o prova hardware. Il task resta `in_progress` finché non si esegue la suite nel checkout/CI con esito osservabile.
