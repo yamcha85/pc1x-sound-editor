@@ -1,0 +1,37 @@
+{
+  "task": "PC1X-055",
+  "status": "submitted",
+  "source_commit": "e36257eff50de1d0c91707c29d3505361c4c75a8",
+  "apk": {
+    "file": "pc1x-next-v0.1.0-debug-r3-20261121.apk",
+    "version_name": "0.1.0",
+    "version_code": 1,
+    "sha256": "29C1C9A641FA4CA4F30147EFB01001EB15F2792587764494ED8FBEF95D0737C3"
+  },
+  "aurora_payload": {
+    "kind": "design brief only",
+    "program_sysex_present": false,
+    "pc1x_os_1_01_compatibility_verified": false,
+    "writable_fields": 0,
+    "destination_slot_confirmed": false
+  },
+  "offline_ui_test": {
+    "path": "Advanced > SOUND TEST > Aurora Lead",
+    "card_visible": true,
+    "try_button_enabled": false,
+    "audio_or_midi_sent": false
+  },
+  "regressions": {
+    "unit": {"total": 128, "failures": 0, "errors": 0, "skipped": 32},
+    "android_instrumented": {"total": 30, "failures": 0, "skipped": 0},
+    "build": "BUILD SUCCESSFUL"
+  },
+  "evidence": [
+    {
+      "path": "coordination/results/PC1X-055/aurora-sound-test.png",
+      "sha256": "F9413AEF0D4F6A8ACEB469F2AE9A0C86D3B8A79EE023C1E08D186C8561A51B53"
+    }
+  ],
+  "hardware_gate": "blocked pending verified original backup, OS1.01 field allowlist/serializer, safe destination and explicit user consent",
+  "report_sha256": "9492B58180F007F0F3004A3F20C4F12410F6FAF58A090A7E6578DBB8B40D98B7"
+}

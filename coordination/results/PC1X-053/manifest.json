@@ -1,0 +1,46 @@
+{
+  "task": "PC1X-053",
+  "status": "submitted",
+  "source_commit": "e36257eff50de1d0c91707c29d3505361c4c75a8",
+  "device": {
+    "model": "Lenovo TB370FU",
+    "android": "15",
+    "api": 35,
+    "transport": "ADB wireless"
+  },
+  "app": {
+    "version_name": "0.1.0",
+    "version_code": 1,
+    "variant": "debug",
+    "artifact": "pc1x-next-v0.1.0-debug-r3-20261121.apk",
+    "sha256": "29C1C9A641FA4CA4F30147EFB01001EB15F2792587764494ED8FBEF95D0737C3"
+  },
+  "debug_build_apk_sha256": "1F73E0392D04C6CE14E2B75CA49623EF9BE0E47A735514B6E265A82CFF585EA8",
+  "synthetic_program": {
+    "source": "android/app/src/test/resources/research-codec-vectors.tsv#frame1",
+    "program_name": "Synthetic",
+    "frame_bytes": 623,
+    "source_sha256": "F4B7827A85304113DFE25CE5B004CE25C5A61B193EF0600DDB30C43F608E574B",
+    "backup_schema": "pc1x-local-program-backup/1",
+    "backup_bytes": 1782,
+    "backup_json_sha256": "4D5ADC891E3F600BB0F26B8047E8E98C8EEAD6C1B2735F38E2260997694723B8",
+    "frame_roundtrip_exact": true
+  },
+  "tests": {
+    "unit": {"total": 128, "failures": 0, "errors": 0, "skipped": 32},
+    "android_instrumented": {"total": 30, "failures": 0, "skipped": 0},
+    "build": "BUILD SUCCESSFUL"
+  },
+  "evidence": [
+    {
+      "path": "coordination/results/PC1X-053/screenshots/synthetic-program-imported.png",
+      "sha256": "C069AC608C0CA70DE83586E7ED6E82FC436167F4D029E03C13569E66C0FEAB84"
+    }
+  ],
+  "limitations": [
+    "No SAF provider denying CreateDocument writes was available.",
+    "Device-side invalid SysEx error was not asserted; JVM importer tests cover invalid frames and failures.",
+    "No real PC1X Program, MIDI TX, restore, or hardware test."
+  ],
+  "report_sha256": "1D4B0E39DED44A58E1E1E1EB135AA91E9C7C8D163414B8FA34217FA9179A661F"
+}

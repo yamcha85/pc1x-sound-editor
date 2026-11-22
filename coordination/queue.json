@@ -1014,14 +1014,19 @@
       "id": "PC1X-053",
       "title": "QA end-to-end SAF JSON e backup su tablet",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-048",
         "PC1X-050"
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-053-saf-end-to-end-qa.md",
-      "result_dir": "coordination/results/PC1X-053"
+      "result_dir": "coordination/results/PC1X-053",
+      "claimed_at_utc": "2026-11-22T10:35:05Z",
+      "submitted_at_utc": "2026-11-22T10:35:05Z",
+      "updated_at_utc": "2026-11-22T10:35:05Z",
+      "result_branch": "main",
+      "result_commit": null
     },
     {
       "id": "PC1X-054",
@@ -1043,7 +1048,7 @@
       "id": "PC1X-055",
       "title": "Aurora Lead: prova utente offline immediata e gate sicuri per futuro test PC1X",
       "priority": 0,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [
         "PC1X-052"
       ],
@@ -1051,7 +1056,12 @@
       "task_file": "coordination/tasks/PC1X-055-aurora-lead-user-test-readiness.md",
       "result_dir": "coordination/results/PC1X-055",
       "created_at_utc": "2026-11-22T10:05:00Z",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-11-22T10:35:05Z",
+      "submitted_at_utc": "2026-11-22T10:35:05Z",
+      "updated_at_utc": "2026-11-22T10:35:05Z",
+      "result_branch": "main",
+      "result_commit": null
     }
   ]
 }
