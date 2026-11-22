@@ -4,10 +4,12 @@ on:
     paths:
       - 'coordination/coordinator-results/C-PC1X-059/**'
       - '.github/workflows/pc1x-coverage-validation.yml'
+      - 'android/app/src/main/assets/parameter_catalog.json'
   pull_request:
     paths:
       - 'coordination/coordinator-results/C-PC1X-059/**'
       - '.github/workflows/pc1x-coverage-validation.yml'
+      - 'android/app/src/main/assets/parameter_catalog.json'
   workflow_dispatch:
 
 permissions:
@@ -19,7 +21,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Validate original matrix and four negative mutations
+      - name: Validate original matrix, negative mutations and Android catalog parity
         run: |
           python3 coordination/coordinator-results/C-PC1X-059/validate_coverage.py \
-            coordination/coordinator-results/C-PC1X-059/coverage-matrix.json --self-test
+            coordination/coordinator-results/C-PC1X-059/coverage-matrix.json --self-test \\
+            android/app/src/main/assets/parameter_catalog.json
