@@ -48,3 +48,9 @@ Aggiunte quattro mutazioni negative sintetiche alla suite Python: flag `can_tran
 Aggiunta alla suite una guardia che richiede a ciascuna delle 29 mutazioni negative di modificare davvero almeno uno dei due oggetti sintetici isolati rispetto alla baseline. Questo evita falsi risultati utili quando una fixture diventa un no-op a seguito di refactoring. Commit `28e0b60`.
 
 Riletti i due asset GitHub originali (SHA `e0093b61` e `f447327a`); audit JavaScript indipendente di 56 candidati/13 famiglie, ID univoci, capability read-only, assenza di trasmissione e range/enum/unità non verificati: **PASS**. L'audit JS non sostituisce l'esecuzione della suite Python. La consultazione Actions sul commit `c282032` ha restituito zero workflow PR; l'endpoint non copre i push e non prova CI verde. La suite Python aggiornata rimane **non eseguita** da questa sessione, così come il test end-to-end Android. Nessuna operazione su hardware o MIDI.
+
+## Correzione regressione baseline — 22/11/2026
+
+Individuato un difetto concreto nella suite: sei famiglie a zero candidati hanno legittimamente `source_categories: []`, ma `check()` richiedeva sempre una lista non vuota. Inoltre le mutazioni `empty_source_categories` e `empty_source_category` agivano su `families[0]`, già vuota, producendo rispettivamente un no-op e un errore non mirato. Corretto il controllo: la provenienza è obbligatoria solo per famiglie con candidati; entrambe le mutazioni ora colpiscono `families[2]` (keymap, tre candidati). Commit `e4f2d6c`.
+
+**Eseguito** controllo JavaScript indipendente sui due asset GitHub originali: baseline PASS (56 candidati, 13 famiglie, sei famiglie vuote, zero writable) e **2/2** mutazioni di provenienza respinte. Non equivale alla suite Python: esecuzione Python e Actions push restano da verificare; task in_progress. Nessuna trasmissione MIDI o prova hardware.
