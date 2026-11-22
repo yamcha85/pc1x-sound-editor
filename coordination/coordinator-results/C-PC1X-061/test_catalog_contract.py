@@ -10,6 +10,9 @@ import json
 import unittest
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("PC1X conformance checks require Python assertions; do not run with -O/-OO")
+
 ROOT = Path(__file__).resolve().parents[3]
 MATRIX = ROOT / "coordination/coordinator-results/C-PC1X-059/coverage-matrix.json"
 CATALOG = ROOT / "android/app/src/main/assets/parameter_catalog.json"
