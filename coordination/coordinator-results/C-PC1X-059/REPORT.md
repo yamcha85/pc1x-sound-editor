@@ -27,3 +27,11 @@ Aggiunto workflow dedicato `.github/workflows/pc1x-coverage-validation.yml` (com
 ## Verifica diretta del blob originale GitHub — 22/11/2026
 
 Letto e parsato direttamente tramite GitHub Contents API il blob `coverage-matrix.json` SHA `e0093b61f5a56841ae363937fa66e2748abfcbb0` (11.245 caratteri). Controlli JavaScript effettivamente eseguiti sui dati originali: 13 famiglie, 56 ID, 56 ID distinti, totale scritture verificate 0, conteggi di famiglia coerenti, nessuna dipendenza verificata e nessuna scrittura OS1.01 verificata: **PASS**. Questo controllo **non** equivale all'esecuzione del file `validate_coverage.py` via CLI; il gate Python/Actions rimane aperto. Il controllo GitHub commit status non fornisce un risultato di workflow conclusivo. Nessun dato hardware o MIDI coinvolto.
+
+## Controllo incrociato Android e matrice — 22/11/2026
+
+Confrontati **direttamente via GitHub Contents API** i JSON originali `coverage-matrix.json` e `android/app/src/main/assets/parameter_catalog.json` con codice JavaScript: 56 candidati per ciascuno, insiemi ID identici, nessun ID mancante o extra, categorie coerenti nelle 13 famiglie, nessuna capability di editing/export installabile/trasmissione concessa: **PASS**. Non è un test Python.
+
+Esteso `validate_coverage.py` con `validate_against_catalog`: verifica esatta degli ID, classificazione categoria/famiglia e access flag fail-closed; parametro CLI opzionale del catalogo dopo `--self-test`. Aggiornato il workflow GitHub Actions affinché usi entrambi i file originali e si attivi anche quando cambia l'asset Android. Commit `419896c`, `0fb452d`. HEAD letto prima del report: `0fb452d1d577640e43396b3286a12da2e91f38c3`.
+
+**Limite:** non è ancora disponibile una conferma conclusiva di esecuzione Python/Actions dopo questa modifica. Il task resta in_progress; nessuna prova hardware, SysEx o scrittura Program. Il confronto JSON non dimostra completezza dell'intero motore sonoro.
