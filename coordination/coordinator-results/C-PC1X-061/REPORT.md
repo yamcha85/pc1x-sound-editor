@@ -64,3 +64,7 @@ Questa è una **correzione verificata staticamente rispetto alla matrice origina
 ## Correzione mirata del vettore collisione — 22/11/2026
 
 Riletta la suite Python su GitHub: `family_id_collision` aggiungeva un ID alla famiglia `algorithm_dsp`, incrementando la lunghezza senza aggiornare `candidate_count`. Il controllo `len(ids) == candidate_count` avrebbe respinto il caso **prima** della guardia di unicità, dando una copertura fuorviante. Il vettore ora **sostituisce** il primo ID di `algorithm_dsp` con un ID di `keymap`, mantenendo invariato il conteggio e facendo raggiungere la guardia `key not in mapped`. Commit `22ef3c6`. Verifica statica del flusso di controllo; esecuzione Python completa ancora non osservata, CI push non confermata. Nessun MIDI, dispositivo o write-enable.
+
+## Rafforzamento harness mutazioni — 22/11/2026
+
+Corretto il test delle 29 mutazioni: `assertRaises` ora ammette soltanto `AssertionError` e `KeyError` (contratto violato o chiave obbligatoria mancante). In precedenza `TypeError` e `ValueError` potevano trasformare bug della fixture o del validatore in falsi PASS. Commit `ce602b8`. Modifica sorgente verificata via GitHub; **suite Python non eseguita in questa sessione**, CI push non confermata. Rimane `in_progress` fino a esecuzione osservabile; nessuna modifica ad allowlist, MIDI o hardware.
