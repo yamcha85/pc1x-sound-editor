@@ -23,3 +23,9 @@ Creare test riproducibile nel repo che verifichi le stesse invarianti insieme al
 ## Verifica indipendente aggiuntiva — 2026-11-22
 
 Riletti direttamente dal connettore GitHub gli asset originali ai blob `e0093b61f5a56841ae363937fa66e2748abfcbb0` (matrice) e `f447327abee1f602cab2413fd4b25578a436853d` (catalogo Android). Eseguito nel runtime JavaScript un controllo indipendente sui 56 ID, conteggi 0 writable, access mode read-only, assenza di staged edit/TX/export installabile e vincoli range/enum/units null: **PASS**. Cinque mutazioni sintetiche negative (TX, staged edit, range inventato, writable count, ID duplicato tra famiglie) sono state tutte respinte (**5/5**). Queste cinque prove sono una regressione parziale, **non** una esecuzione della suite Python nel repository. CI, Gradle, dispositivo fisico e compatibilità Program restano non verificati da questa esecuzione. Nessun MIDI inviato.
+
+## Estensione regressioni delle famiglie e OS 1.01 — 22/11/2026
+
+Aggiunti cinque casi negativi sintetici alla suite `test_catalog_contract.py`: ID famiglia duplicato, conteggio famiglia incoerente, promozione accesso famiglia non autorizzata, falsa verifica scrittura PC1X OS 1.01, collisione di ID fra famiglie. Il totale delle mutazioni definite nella suite passa da 14 a **19**. Ogni mutazione è mirata a una guardia già presente in `check()`, senza cambiare i dati o abilitare scritture. Commit `8716628`.
+
+**Limite:** modifica verificata testualmente sul sorgente GitHub; la suite Python completa non è stata eseguita in questa sessione e l'esito Actions push non è verificato. Il task rimane in_progress. Nessuna prova hardware, SysEx o scrittura.
