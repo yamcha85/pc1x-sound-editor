@@ -1038,6 +1038,20 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-054-editor-contract-adapter.md",
       "result_dir": "coordination/results/PC1X-054"
+    },
+    {
+      "id": "PC1X-055",
+      "title": "Aurora Lead: prova utente offline immediata e gate sicuri per futuro test PC1X",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-052"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-055-aurora-lead-user-test-readiness.md",
+      "result_dir": "coordination/results/PC1X-055",
+      "created_at_utc": "2026-11-22T10:05:00Z",
+      "blocking_reason": null
     }
   ]
 }
