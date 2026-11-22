@@ -50,6 +50,29 @@ def validate_against_catalog(matrix, catalog):
         assert not access["can_transmit"]
     return True
 
+def catalog_self_test(matrix, catalog):
+    """Ensure parity and capability gates reject malicious catalog mutations."""
+    import copy
+    validate_against_catalog(matrix, catalog)
+    mutations = {
+        "catalog extra parameter": lambda x: x["registry"]["parameters"].append(copy.deepcopy(x["registry"]["parameters"][0])),
+        "catalog writable count": lambda x: x["registry"].update(writable_count=1),
+        "catalog stage edit": lambda x: x["registry"]["parameters"][0]["access"].update(can_stage_edit=True),
+        "catalog transmit": lambda x: x["registry"]["parameters"][0]["access"].update(can_transmit=True),
+        "catalog installable export": lambda x: x["registry"]["parameters"][0]["access"].update(can_export_installable=True),
+        "catalog category mismatch": lambda x: x["registry"]["parameters"][0].update(category="unsupported_category"),
+        "catalog missing candidate": lambda x: x["registry"]["parameters"].pop(),
+    }
+    for label, mutate in mutations.items():
+        bad = copy.deepcopy(catalog)
+        mutate(bad)
+        try:
+            validate_against_catalog(matrix, bad)
+        except (AssertionError, KeyError, TypeError, ValueError):
+            continue
+        raise AssertionError("unsafe catalog mutation accepted: " + label)
+    return len(mutations)
+
 def self_test(data):
     import copy
     validate(data)
@@ -80,11 +103,14 @@ if __name__ == "__main__":
         raise SystemExit("invalid catalog path or option")
     data = json.loads(Path(matrix_path).read_text(encoding="utf-8"))
     validate(data)
+    catalog_negative_count = 0
     if args:
         catalog = json.loads(Path(args[0]).read_text(encoding="utf-8"))
         validate_against_catalog(data, catalog)
+        if run_self_test:
+            catalog_negative_count = catalog_self_test(data, catalog)
     if run_self_test:
         count = self_test(data)
-        print(f"PASS: baseline, {count} negative mutations, catalog parity={bool(args)}")
+        print(f"PASS: baseline, {count} matrix negative mutations, {catalog_negative_count} catalog negative mutations, catalog parity={bool(args)}")
     else:
         print(f"PASS: 56 unique candidates, 13 families, zero writable, catalog parity={bool(args)}")
