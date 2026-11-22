@@ -13,3 +13,7 @@ Creati `coverage-matrix.json` (13 famiglie, 56 candidati unici, 0 writable, deno
 Rafforzato `validate_coverage.py` con controllo ID non vuoti e opzione `--self-test`: baseline più quattro mutazioni negative (autorizzazione scrittura, famiglia duplicata, conteggio candidato errato, dipendenza impropriamente verificata). Commit `5439185`.
 
 Controllo JavaScript **eseguito sulla matrice GitHub attuale**: baseline PASS; tre mutazioni negative REJECT (scrittura, duplicato famiglia, conteggio). Il validatore Python aggiornato **non è ancora stato eseguito sulla matrice originale**: non considerare concluso C-PC1X-059. Prossimo gate: scaricare matrice e script nello stesso runtime, eseguire `python3 validate_coverage.py coverage-matrix.json --self-test`, registrare stdout/exit code, quindi chiudere la coda.
+
+## Verifica Python aggiuntiva 22/11/2026
+
+Eseguito Python nel runtime su **ricostruzione fedele dei campi controllati** della matrice letta via GitHub (13 famiglie e 56 ID candidati, stessi invarianti del validatore): baseline PASS, quattro mutazioni negative respinte (write authorization, duplicate family, candidate count mismatch, verified dependency). **Non è stata eseguita la CLI sul file JSON originale**, perché la copia GitHub privata non è montata nel runtime Python: il gate finale resta aperto. Nessuna compilazione, MIDI o prova fisica. Le verifiche Python non costituiscono conferma byte-per-byte del file originale.
