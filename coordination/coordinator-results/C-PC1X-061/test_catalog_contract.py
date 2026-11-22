@@ -93,6 +93,10 @@ class CatalogContract(unittest.TestCase):
             "empty_family_id": lambda m, c: m["families"][0].update(id=""),
             "empty_source_categories": lambda m, c: m["families"][0].update(source_categories=[]),
             "empty_source_category": lambda m, c: m["families"][0].update(source_categories=[""]),
+            "missing_access_flag": lambda m, c: c["registry"]["parameters"][0]["access"].pop("can_transmit"),
+            "missing_constraint": lambda m, c: c["registry"]["parameters"][0]["value_constraints"].pop("valid_write_range"),
+            "null_parameter_id": lambda m, c: c["registry"]["parameters"][0].update(id=None),
+            "missing_family_candidate_ids": lambda m, c: m["families"][0].pop("candidate_ids"),
         }
         for name, mutate in mutations.items():
             with self.subTest(name=name):
