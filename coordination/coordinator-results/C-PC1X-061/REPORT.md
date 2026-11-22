@@ -42,3 +42,9 @@ Aggiunti cinque casi negativi sintetici alla suite `test_catalog_contract.py`: I
 Aggiunte quattro mutazioni negative sintetiche alla suite Python: flag `can_transmit` assente, vincolo `valid_write_range` assente, ID parametro `null`, lista `candidate_ids` famiglia assente. Il totale dei casi di mutazione definiti passa da 25 a **29** (più baseline e JSON malformato). I nuovi casi sono pensati per impedire che metadati incompleti siano interpretati come capability positive; nessuna modifica al catalogo o all'allowlist. Commit `c851069`.
 
 **Limite:** modifica del test effettuata tramite connettore GitHub; la suite Python non è stata eseguita in questa esecuzione. Il test non copre ancora il contratto JSON esterno end-to-end e non prova Android/OS/hardware. Task ancora in_progress.
+
+## Controllo integrità delle fixture negative — 22/11/2026
+
+Aggiunta alla suite una guardia che richiede a ciascuna delle 29 mutazioni negative di modificare davvero almeno uno dei due oggetti sintetici isolati rispetto alla baseline. Questo evita falsi risultati utili quando una fixture diventa un no-op a seguito di refactoring. Commit `28e0b60`.
+
+Riletti i due asset GitHub originali (SHA `e0093b61` e `f447327a`); audit JavaScript indipendente di 56 candidati/13 famiglie, ID univoci, capability read-only, assenza di trasmissione e range/enum/unità non verificati: **PASS**. L'audit JS non sostituisce l'esecuzione della suite Python. La consultazione Actions sul commit `c282032` ha restituito zero workflow PR; l'endpoint non copre i push e non prova CI verde. La suite Python aggiornata rimane **non eseguita** da questa sessione, così come il test end-to-end Android. Nessuna operazione su hardware o MIDI.
