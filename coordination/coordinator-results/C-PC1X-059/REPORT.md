@@ -35,3 +35,9 @@ Confrontati **direttamente via GitHub Contents API** i JSON originali `coverage-
 Esteso `validate_coverage.py` con `validate_against_catalog`: verifica esatta degli ID, classificazione categoria/famiglia e access flag fail-closed; parametro CLI opzionale del catalogo dopo `--self-test`. Aggiornato il workflow GitHub Actions affinché usi entrambi i file originali e si attivi anche quando cambia l'asset Android. Commit `419896c`, `0fb452d`. HEAD letto prima del report: `0fb452d1d577640e43396b3286a12da2e91f38c3`.
 
 **Limite:** non è ancora disponibile una conferma conclusiva di esecuzione Python/Actions dopo questa modifica. Il task resta in_progress; nessuna prova hardware, SysEx o scrittura Program. Il confronto JSON non dimostra completezza dell'intero motore sonoro.
+
+## Correzione gate CI — 22/11/2026
+
+Audit del workflow e della CLI: rilevati due difetti concreti. (1) Il ramo CLI con 4 argomenti accettava `--self-test` e il percorso catalogo ma **non eseguiva** `validate_against_catalog`; quindi la parità annunciata nel workflow non veniva realmente verificata. (2) La riga shell del workflow conteneva due backslash terminali prima della newline, non una singola continuazione Bash, rendendo il comando inaffidabile.
+
+Corretti il parser CLI (ora esegue insieme validazione matrice, quattro mutazioni negative e parità col catalogo Android) e il workflow con un solo backslash di continuazione. Commit script `ea234a8`, workflow finale `493348c`. Audit testuale della riga di comando effettuato via GitHub Contents API; **nessuna esecuzione Python o CI verificata in questa sessione**. La API workflow-runs sul commit HEAD non restituisce run PR; non prova assenza o esito dei run push. Il gate resta aperto fino a un esito effettivo. Nessuna autorizzazione alla scrittura concessa.
