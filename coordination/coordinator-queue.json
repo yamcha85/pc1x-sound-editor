@@ -903,13 +903,15 @@
       "id": "C-PC1X-061",
       "title": "Conformità offline JSON esterna e catalogo Android",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C-PC1X-058"
       ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-061-android-contract-conformance.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-061"
+      "result_dir": "coordination/coordinator-results/C-PC1X-061",
+      "claimed_at_utc": "2026-11-22T07:41:54Z",
+      "updated_at_utc": "2026-11-22T07:41:54Z"
     }
   ]
 }
