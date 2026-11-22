@@ -7,3 +7,9 @@ Creati `coverage-matrix.json` (13 famiglie, 56 candidati unici, 0 writable, deno
 **Test eseguiti:** parsing e controlli JavaScript sulla matrice letta da GitHub: 1 caso positivo e 3 mutazioni negative respinte (write_verified_total=1, ID famiglia duplicato, candidato duplicato). **Non eseguiti:** comando Python del validatore, Gradle, emulatori, MIDI/SysEx, prove fisiche. Prima di chiudere il task, eseguire il validatore Python sul JSON scaricato e testare casi negativi equivalenti, poi registrare output e manifest.
 
 **Rischio principale:** l'atlante contiene solo un sottoinsieme di campi layer. Non esiste ancora un denominatore affidabile per la copertura totale del motore, in particolare Program-common, FX, controller, routing e Setup. Nessun campo diventa editabile.
+
+## Aggiornamento 22/11/2026
+
+Rafforzato `validate_coverage.py` con controllo ID non vuoti e opzione `--self-test`: baseline più quattro mutazioni negative (autorizzazione scrittura, famiglia duplicata, conteggio candidato errato, dipendenza impropriamente verificata). Commit `5439185`.
+
+Controllo JavaScript **eseguito sulla matrice GitHub attuale**: baseline PASS; tre mutazioni negative REJECT (scrittura, duplicato famiglia, conteggio). Il validatore Python aggiornato **non è ancora stato eseguito sulla matrice originale**: non considerare concluso C-PC1X-059. Prossimo gate: scaricare matrice e script nello stesso runtime, eseguire `python3 validate_coverage.py coverage-matrix.json --self-test`, registrare stdout/exit code, quindi chiudere la coda.
