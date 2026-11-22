@@ -10,3 +10,12 @@ Stato: **avanzamento parziale**, non completato. Baseline verificata tramite Jav
 
 ## Prossimo passo
 Creare test riproducibile nel repo che verifichi le stesse invarianti insieme al contratto JSON esterno e lo esegua in CI; distinguere il catalogo di sola ispezione da una allowlist di scrittura hardware, che resta vuota. Non duplicare i task Codex 048/054.
+
+## Avanzamento 2026-11-22 — suite riproducibile
+
+- Aggiunto `test_catalog_contract.py` (unittest Python standard library): baseline dei due asset originali, 14 mutazioni negative, JSON malformato. Nessun payload MIDI o dato proprietario.
+- Workflow `.github/workflows/pc1x-coverage-validation.yml` esteso per eseguire la suite su push/PR, inclusi cambi della directory C-PC1X-061.
+- Eseguita separatamente verifica JavaScript sui **due JSON originali restituiti dal connettore GitHub** (blob matrice `e0093b61`, catalogo `f447327a`): PASS per parità 56 ID e gate read-only/null constraints.
+- **Non eseguita** la nuova suite Python in checkout; GitHub Actions non ha restituito run associati al commit interrogato (l'API consultata copre soltanto un sottoinsieme di trigger). Non dichiarare CI verde.
+- Il test è volutamente limitato ai candidati del catalogo attuale: non dimostra copertura completa PC1X, compatibilità OS, editing hardware né conformità end-to-end del JSON esterno.
+- Prossimo gate: eseguire `python3 coordination/coordinator-results/C-PC1X-061/test_catalog_contract.py` nel checkout/CI e controllare l'esito; poi estendere a schema/fixture patch esterne con preflight atomico.
