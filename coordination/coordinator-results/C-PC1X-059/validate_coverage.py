@@ -70,14 +70,21 @@ def self_test(data):
     return len(mutations)
 
 if __name__ == "__main__":
-    if len(sys.argv) not in (2, 3, 4):
+    args = sys.argv[1:]
+    if not args or len(args) > 3:
         raise SystemExit("usage: validate_coverage.py MATRIX.json [--self-test] [CATALOG.json]")
-    data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    matrix_path = args.pop(0)
+    run_self_test = "--self-test" in args
+    args = [a for a in args if a != "--self-test"]
+    if len(args) > 1 or (len(args) == 1 and args[0].startswith("--")):
+        raise SystemExit("invalid catalog path or option")
+    data = json.loads(Path(matrix_path).read_text(encoding="utf-8"))
     validate(data)
-    if len(sys.argv) == 3:
-        if sys.argv[2] != "--self-test":
-            raise SystemExit("unknown option")
+    if args:
+        catalog = json.loads(Path(args[0]).read_text(encoding="utf-8"))
+        validate_against_catalog(data, catalog)
+    if run_self_test:
         count = self_test(data)
-        print(f"PASS: baseline and {count} negative mutations")
+        print(f"PASS: baseline, {count} negative mutations, catalog parity={bool(args)}")
     else:
-        print("PASS: 56 unique candidates, 13 families, zero writable, unknown total")
+        print(f"PASS: 56 unique candidates, 13 families, zero writable, catalog parity={bool(args)}")
