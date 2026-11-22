@@ -15,8 +15,8 @@
     },
     {
       "path": "REPORT.md",
-      "bytes": 7225,
-      "sha256": "f2394c86c2214c1f14a92a6664eaee0dea2b422007134ca7be95ab1dd7f8170a"
+      "bytes": 7252,
+      "sha256": "72e9126ebbb7f5e9b34afcb935cf4351a6265a45961f3bffa44ddf9369f78a83"
     },
     {
       "path": "sample-patch.synthetic.json",
@@ -55,8 +55,8 @@
     },
     {
       "path": "tablet-registry-roundtrip.synthetic.json",
-      "bytes": 7194,
-      "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734"
+      "bytes": 7480,
+      "sha256": "e8a21eaec6df84750a5065c799e78ab105588fa279df448fa246149ea8f11edd"
     },
     {
       "path": "saf-valid-preview.png",

@@ -913,11 +913,11 @@
       "created_at_utc": "2026-11-21T17:32:00Z",
       "claimed_at_utc": "2026-11-21T18:56:25Z",
       "updated_at_utc": "2026-11-21T22:51:33Z",
-      "submitted_at_utc": "2026-11-21T18:56:25Z",
+      "submitted_at_utc": "2026-11-22T09:02:38Z",
       "completed_at_utc": null,
-      "blocking_reason": "Review correction: schema/prompt/Android preview parity is now covered by a regression, but the required real SAF picker/CreateDocument roundtrip remains unverified because no tablet or emulator is available.",
+      "blocking_reason": "Awaiting coordinator acceptance. Real tablet SAF OpenDocument, blocked preview, invalid/oversized JSON, picker cancel, rotation/background, and CreateDocument metadata export verified; unit and connected Android tests pass.",
       "result_branch": "main",
-      "result_commit": "8c895928b1bb1d5dff4abdfbf2dea8582c266764"
+      "result_commit": "7ff4d691bf4c3607d85cb2686e1df4546e26185a"
     },
     {
       "id": "PC1X-049",
