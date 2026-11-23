@@ -7,6 +7,8 @@ from pathlib import Path
 EXPECTED = {"program_common", "layer", "keymap", "algorithm_dsp", "filter", "envelope", "lfo", "modulation", "amp", "fx", "controller", "routing", "setup"}
 
 def validate(data):
+    if not __debug__:
+        raise RuntimeError("coverage validation requires Python assertions enabled (no -O/-OO)")
     assert data["schema_version"] == "pc1x-engine-coverage/1"
     assert data["candidate_total"] == 56 and data["write_verified_total"] == 0
     assert data["completeness_denominator"] is None
