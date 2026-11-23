@@ -82,3 +82,9 @@ Controllati direttamente i tre run del commit `07f72df`: [45084517515](https://g
 Nel test Python aggiunte guardie strette per `candidate_count` e `pc1x_os101_write_verified_count` (esattamente `int`, non `bool`) e per `unknown_total is True`. Tre nuove mutazioni negative: `candidate_count=False` in una famiglia con zero candidati, `pc1x_os101_write_verified_count=False` e `unknown_total=False`. Il primo vettore esercita il caso Python `False == 0` che prima sarebbe passato. Commit `75fa708` e correzione del vettore `8ee5024`.
 
 **Eseguito realmente:** controllo JavaScript indipendente sui JSON originali via GitHub Contents API (matrice blob `e0093b61`, catalogo `f447327a`): baseline PASS e 3/3 mutazioni negative respinte. **Non eseguito:** script Python completo su checkout originale, Gradle, MIDI, hardware. C-PC1X-061 resta in_progress fino al gate Python e alla copertura del JSON patch esterno.
+
+## 23/11/2026 — regressione booleani nei conteggi di autorizzazione
+
+Individuata una lacuna nel gate Python `test_catalog_contract.py`: in Python `False == 0`, quindi `write_verified_total=False` e `writable_count=False` potevano passare un confronto numerico con zero. Inseriti controlli di tipo esatto `type(...) is int` e due fixture negative dedicate (`boolean_write_verified_total`, `boolean_writable_count`), commit `854e3b3025140088e9e2e2dd0a7be787beed49d5`.
+
+**Verifica eseguita:** letti via GitHub Contents API i due JSON originali (matrice SHA `e0093b61`, catalogo SHA `f447327a`); controllo indipendente JavaScript sulla baseline PASS, 2/2 mutazioni booleane respinte. **Non eseguita** la suite Python sul checkout originale né Android/Gradle/CI; non chiudere il task prima di una esecuzione Python verificata. Nessun MIDI, SysEx o dato proprietario.
