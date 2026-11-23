@@ -50,6 +50,9 @@ def validate_against_catalog(matrix, catalog):
         assert not access["can_stage_edit"]
         assert not access["can_export_installable"]
         assert not access["can_transmit"]
+        constraints = p["value_constraints"]
+        for field in ("valid_write_range", "enum_verified_pc1x", "units_verified_pc1x"):
+            assert constraints[field] is None
     return True
 
 def catalog_self_test(matrix, catalog):
@@ -64,6 +67,9 @@ def catalog_self_test(matrix, catalog):
         "catalog installable export": lambda x: x["registry"]["parameters"][0]["access"].update(can_export_installable=True),
         "catalog category mismatch": lambda x: x["registry"]["parameters"][0].update(category="unsupported_category"),
         "catalog missing candidate": lambda x: x["registry"]["parameters"].pop(),
+        "catalog invented write range": lambda x: x["registry"]["parameters"][0]["value_constraints"].update(valid_write_range=[0, 127]),
+        "catalog invented enum": lambda x: x["registry"]["parameters"][0]["value_constraints"].update(enum_verified_pc1x=["A"]),
+        "catalog invented units": lambda x: x["registry"]["parameters"][0]["value_constraints"].update(units_verified_pc1x="Hz"),
     }
     for label, mutate in mutations.items():
         bad = copy.deepcopy(catalog)
