@@ -61,3 +61,8 @@ Audit statico di `validate_coverage.py`: `self_test()` e `catalog_self_test()` a
 Il controllo CLI `validate_against_catalog()` non respingeva `valid_write_range`, `enum_verified_pc1x` o `units_verified_pc1x` inventati: il test C-PC1X-061 li respingeva, ma la CLI C-PC1X-059 era meno rigorosa. Aggiunti tre controlli null fail-closed e tre mutazioni negative corrispondenti in `catalog_self_test()`. Commit `5d9bfd2918776cfe737ab2aa508ea44f16c34f4d`.
 
 **Eseguito:** controllo JavaScript equivalente sui blob originali GitHub della matrice (`e0093b61`) e del catalogo Android (`f447327a`): baseline dei tre vincoli PASS; 3/3 mutazioni (range, enum, unità) respinte. **Non eseguito:** il file Python originale via CLI, suite Python integrale, CI/Gradle, hardware e MIDI. Non dichiarare chiuso il gate Python; allowlist 0/56 invariata. La modifica non prova supporto di scrittura PC1X.
+
+
+## Hardening fail-closed — 23/11/2026
+
+Commit `887ff73`: il validatore Python richiede ora `False` booleano esatto per i tre permessi di editing/export/trasmissione (prima `not` accettava anche `0`), interi esatti per i conteggi di scrittura, e categorie di provenienza non vuote per famiglie con candidati. Aggiunti quattro vettori negativi: flag numerico 0, conteggio writable booleano False, famiglia non vuota senza categorie e conteggio candidato booleano True. Controllo statico del sorgente e della presenza di una famiglia con conteggio 1 eseguito via GitHub Contents API; **non** è stata eseguita la CLI Python né il workflow GitHub Actions in questa esecuzione. Nessuna nuova capability PC1X: 0/56 scrivibili. Gate C-PC1X-059 ancora aperto.
