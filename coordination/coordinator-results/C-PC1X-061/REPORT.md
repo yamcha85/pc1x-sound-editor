@@ -76,3 +76,9 @@ Rilevato un difetto concreto nel commit `ce602b8`: il blocco dei commenti che pr
 ## Verifica Actions — 23/11/2026, 00:37 UTC
 
 Controllati direttamente i tre run del commit `07f72df`: [45084517515](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/45084517515) (`validate-coverage`), [45084517500](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/45084517500) (`validate`) e [45084517486](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/45084517486) (`validate-queue`). **Tutti e tre i job risultano completed/failure**, non più queued. L'endpoint dei log dei tre job restituisce `BlobNotFound` (404), e quello dei passi restituisce lista vuota: la causa del fallimento non è diagnosticabile dai dati disponibili. Non attribuire il fallimento alla suite Python senza prova. Nessun test locale eseguito; task ancora in_progress. Prossimo passo: ottenere log Actions o eseguire la suite Python in un checkout e correggere la prima causa riproducibile. Nessuna attività MIDI/hardware.
+
+## Rafforzamento tipi e stato di copertura — 23/11/2026
+
+Nel test Python aggiunte guardie strette per `candidate_count` e `pc1x_os101_write_verified_count` (esattamente `int`, non `bool`) e per `unknown_total is True`. Tre nuove mutazioni negative: `candidate_count=False` in una famiglia con zero candidati, `pc1x_os101_write_verified_count=False` e `unknown_total=False`. Il primo vettore esercita il caso Python `False == 0` che prima sarebbe passato. Commit `75fa708` e correzione del vettore `8ee5024`.
+
+**Eseguito realmente:** controllo JavaScript indipendente sui JSON originali via GitHub Contents API (matrice blob `e0093b61`, catalogo `f447327a`): baseline PASS e 3/3 mutazioni negative respinte. **Non eseguito:** script Python completo su checkout originale, Gradle, MIDI, hardware. C-PC1X-061 resta in_progress fino al gate Python e alla copertura del JSON patch esterno.
