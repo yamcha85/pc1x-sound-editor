@@ -45,3 +45,9 @@ Corretti il parser CLI (ora esegue insieme validazione matrice, quattro mutazion
 ## Estensione test regressione catalogo — 22/11/2026
 
 Aggiunto al validatore Python `catalog_self_test`: 7 mutazioni negative (parametro duplicato, writable_count=1, stage edit, transmit, export installabile, categoria non ammessa, candidato mancante), da eseguire insieme ai 4 test matrice con `--self-test` e catalogo. Commit `a6bc261`. Verificato direttamente via GitHub Contents API che la matrice originale e il catalogo originale restano coerenti con controllo JavaScript (13 famiglie, 56 ID distinti, zero capability): PASS. Audit statico dello script Python aggiornato: ramo di invocazione dei nuovi test presente. **Non eseguito Python né verificato esito GitHub Actions**; non chiudere il task finché non esiste output CLI/CI reale. Nessun MIDI o hardware.
+
+## Guardia contro Python ottimizzato — 23/11/2026
+
+Il validatore C-PC1X-059 usa `assert` per tutti i gate; sotto `python -O` gli assert vengono disabilitati e prima della correzione un JSON non valido poteva essere accettato. Inserita una guardia fail-closed all'ingresso di `validate()` che solleva `RuntimeError` quando `__debug__` è falso. Commit `4d9ff0b`.
+
+**Prova effettiva limitata:** eseguito Python locale su snippet equivalente: modalità normale `__debug__=True`, modalità `python3 -O` termina con `RuntimeError` ed exit code 1. Non è stata eseguita la suite completa sul file JSON originale del repository; il workflow GitHub resta da verificare e C-PC1X-059 resta `in_progress`. Nessun MIDI o hardware.
