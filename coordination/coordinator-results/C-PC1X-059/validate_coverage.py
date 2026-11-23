@@ -16,8 +16,12 @@ def validate(data):
     assert {g["id"] for g in groups} == EXPECTED and len(groups) == len(EXPECTED)
     ids = []
     for g in groups:
-        assert g["candidate_count"] == len(g["candidate_ids"])
-        assert g["pc1x_os101_write_verified_count"] == 0
+        assert type(g["candidate_count"]) is int and g["candidate_count"] == len(g["candidate_ids"])
+        assert isinstance(g["candidate_ids"], list)
+        assert isinstance(g["source_categories"], list)
+        assert all(isinstance(category, str) and category for category in g["source_categories"])
+        assert g["source_categories"] or not g["candidate_ids"]
+        assert type(g["pc1x_os101_write_verified_count"]) is int and g["pc1x_os101_write_verified_count"] == 0
         assert g["access"] == "candidate_read_only_or_unknown"
         assert g["unknown_total"] is True and g["dependencies_verified"] is False
         assert g["source_refs"] and all(isinstance(x, str) and x for x in g["source_refs"])
@@ -32,7 +36,7 @@ def validate_against_catalog(matrix, catalog):
     registry = catalog["registry"]
     parameters = registry["parameters"]
     assert registry["candidate_count"] == len(parameters) == matrix["candidate_total"]
-    assert registry["writable_count"] == 0
+    assert type(registry["writable_count"]) is int and registry["writable_count"] == 0
     by_id = {p["id"]: p for p in parameters}
     assert len(by_id) == len(parameters)
     mapped = []
@@ -47,9 +51,9 @@ def validate_against_catalog(matrix, catalog):
     for p in parameters:
         access = p["access"]
         assert access["mode"] == "candidate_read_only"
-        assert not access["can_stage_edit"]
-        assert not access["can_export_installable"]
-        assert not access["can_transmit"]
+        assert access["can_stage_edit"] is False
+        assert access["can_export_installable"] is False
+        assert access["can_transmit"] is False
         constraints = p["value_constraints"]
         for field in ("valid_write_range", "enum_verified_pc1x", "units_verified_pc1x"):
             assert constraints[field] is None
@@ -70,6 +74,8 @@ def catalog_self_test(matrix, catalog):
         "catalog invented write range": lambda x: x["registry"]["parameters"][0]["value_constraints"].update(valid_write_range=[0, 127]),
         "catalog invented enum": lambda x: x["registry"]["parameters"][0]["value_constraints"].update(enum_verified_pc1x=["A"]),
         "catalog invented units": lambda x: x["registry"]["parameters"][0]["value_constraints"].update(units_verified_pc1x="Hz"),
+        "catalog numeric false instead of boolean": lambda x: x["registry"]["parameters"][0]["access"].update(can_transmit=0),
+        "catalog boolean writable count": lambda x: x["registry"].update(writable_count=False),
     }
     for label, mutate in mutations.items():
         bad = copy.deepcopy(catalog)
@@ -89,6 +95,8 @@ def self_test(data):
         "duplicate family": lambda x: x["families"][1].update(id=x["families"][0]["id"]),
         "candidate count mismatch": lambda x: x["families"][2].update(candidate_count=x["families"][2]["candidate_count"] + 1),
         "verified dependency": lambda x: x["families"][0].update(dependencies_verified=True),
+        "missing categories for nonempty family": lambda x: next(g for g in x["families"] if g["candidate_ids"]).update(source_categories=[]),
+        "boolean candidate count": lambda x: next(g for g in x["families"] if g["candidate_count"] == 1).update(candidate_count=True),
     }
     for label, mutate in mutations.items():
         bad = copy.deepcopy(data)
