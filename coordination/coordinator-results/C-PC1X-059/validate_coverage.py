@@ -70,7 +70,7 @@ def catalog_self_test(matrix, catalog):
         mutate(bad)
         try:
             validate_against_catalog(matrix, bad)
-        except (AssertionError, KeyError, TypeError, ValueError):
+        except (AssertionError, KeyError):
             continue
         raise AssertionError("unsafe catalog mutation accepted: " + label)
     return len(mutations)
@@ -89,7 +89,7 @@ def self_test(data):
         mutate(bad)
         try:
             validate(bad)
-        except (AssertionError, KeyError, TypeError, ValueError):
+        except (AssertionError, KeyError):
             continue
         raise AssertionError("unsafe mutation accepted: " + label)
     return len(mutations)
