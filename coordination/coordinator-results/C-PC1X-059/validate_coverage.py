@@ -96,7 +96,7 @@ def self_test(data):
         "candidate count mismatch": lambda x: x["families"][2].update(candidate_count=x["families"][2]["candidate_count"] + 1),
         "verified dependency": lambda x: x["families"][0].update(dependencies_verified=True),
         "missing categories for nonempty family": lambda x: next(g for g in x["families"] if g["candidate_ids"]).update(source_categories=[]),
-        "boolean candidate count": lambda x: next(g for g in x["families"] if g["candidate_count"] == 1).update(candidate_count=True),
+        "boolean candidate count": lambda x: next(g for g in x["families"] if g["candidate_count"] == 0).update(candidate_count=False),
     }
     for label, mutate in mutations.items():
         bad = copy.deepcopy(data)
