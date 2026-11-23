@@ -93,7 +93,7 @@ class CatalogContract(unittest.TestCase):
             "write_verified": lambda m, c: m.update(write_verified_total=1),
             "family_duplicate": lambda m, c: m["families"][1].update(id=m["families"][0]["id"]),
             "family_count": lambda m, c: m["families"][0].update(candidate_count=-1),
-            "boolean_candidate_count": lambda m, c: m["families"][2].update(candidate_count=True),
+            "boolean_candidate_count": lambda m, c: m["families"][0].update(candidate_count=False),
             "boolean_os_write_count": lambda m, c: m["families"][0].update(pc1x_os101_write_verified_count=False),
             "false_unknown_total": lambda m, c: m["families"][0].update(unknown_total=False),
             "family_access": lambda m, c: m["families"][0].update(access="verified_writable"),
