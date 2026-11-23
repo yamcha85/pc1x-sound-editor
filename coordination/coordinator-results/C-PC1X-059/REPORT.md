@@ -55,3 +55,9 @@ Il validatore C-PC1X-059 usa `assert` per tutti i gate; sotto `python -O` gli as
 ## Correzione harness negative — 23/11/2026
 
 Audit statico di `validate_coverage.py`: `self_test()` e `catalog_self_test()` accettavano anche `TypeError`/`ValueError` come rifiuto valido di una mutazione. Questo poteva nascondere errori nelle fixture o nel validatore come falsi PASS. Limitata la cattura a `AssertionError` e `KeyError`, in coerenza con il gate C-PC1X-061. Commit `25f868b9a94e97612d9a7ea84f71b0feb60163b6`. **Verifica effettuata:** lettura sorgente GitHub e sostituzione di entrambe le clausole; **non eseguiti:** suite Python sui file originali, CI, hardware o MIDI. Il task resta in_progress e l'allowlist resta 0/56.
+
+## Gate dei vincoli typed nel validatore standalone — 23/11/2026
+
+Il controllo CLI `validate_against_catalog()` non respingeva `valid_write_range`, `enum_verified_pc1x` o `units_verified_pc1x` inventati: il test C-PC1X-061 li respingeva, ma la CLI C-PC1X-059 era meno rigorosa. Aggiunti tre controlli null fail-closed e tre mutazioni negative corrispondenti in `catalog_self_test()`. Commit `5d9bfd2918776cfe737ab2aa508ea44f16c34f4d`.
+
+**Eseguito:** controllo JavaScript equivalente sui blob originali GitHub della matrice (`e0093b61`) e del catalogo Android (`f447327a`): baseline dei tre vincoli PASS; 3/3 mutazioni (range, enum, unità) respinte. **Non eseguito:** il file Python originale via CLI, suite Python integrale, CI/Gradle, hardware e MIDI. Non dichiarare chiuso il gate Python; allowlist 0/56 invariata. La modifica non prova supporto di scrittura PC1X.
