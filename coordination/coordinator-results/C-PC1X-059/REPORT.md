@@ -51,3 +51,7 @@ Aggiunto al validatore Python `catalog_self_test`: 7 mutazioni negative (paramet
 Il validatore C-PC1X-059 usa `assert` per tutti i gate; sotto `python -O` gli assert vengono disabilitati e prima della correzione un JSON non valido poteva essere accettato. Inserita una guardia fail-closed all'ingresso di `validate()` che solleva `RuntimeError` quando `__debug__` è falso. Commit `4d9ff0b`.
 
 **Prova effettiva limitata:** eseguito Python locale su snippet equivalente: modalità normale `__debug__=True`, modalità `python3 -O` termina con `RuntimeError` ed exit code 1. Non è stata eseguita la suite completa sul file JSON originale del repository; il workflow GitHub resta da verificare e C-PC1X-059 resta `in_progress`. Nessun MIDI o hardware.
+
+## Correzione harness negative — 23/11/2026
+
+Audit statico di `validate_coverage.py`: `self_test()` e `catalog_self_test()` accettavano anche `TypeError`/`ValueError` come rifiuto valido di una mutazione. Questo poteva nascondere errori nelle fixture o nel validatore come falsi PASS. Limitata la cattura a `AssertionError` e `KeyError`, in coerenza con il gate C-PC1X-061. Commit `25f868b9a94e97612d9a7ea84f71b0feb60163b6`. **Verifica effettuata:** lettura sorgente GitHub e sostituzione di entrambe le clausole; **non eseguiti:** suite Python sui file originali, CI, hardware o MIDI. Il task resta in_progress e l'allowlist resta 0/56.
