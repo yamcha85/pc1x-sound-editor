@@ -1,0 +1,136 @@
+{
+  "schema_version": "pc1x-semantic-dependencies/0.1-draft",
+  "status": "synthetic_examples_only",
+  "target": {
+    "instrument": "Kurzweil PC1X",
+    "os": "1.01",
+    "identity_verified": false
+  },
+  "tri_state": [
+    "true",
+    "false",
+    "unknown"
+  ],
+  "policy": {
+    "unknown_visible": true,
+    "unknown_editable": false,
+    "editable_requires": [
+      "pc1x_os101_write_evidence",
+      "typed_bounds_verified",
+      "dependency_resolution_true",
+      "separate_device_consent"
+    ],
+    "automatic_promotion": false
+  },
+  "nodes": [
+    {
+      "parameter_id": "synthetic.program.algorithm",
+      "scope": "program",
+      "requires": [],
+      "visible_when": {
+        "state": "unknown",
+        "refs": []
+      },
+      "editable_when": {
+        "state": "false",
+        "refs": []
+      },
+      "value_type": "unknown",
+      "allowed_values": null,
+      "unknown_reason": "algorithm selection and scope not verified on PC1X OS1.01",
+      "evidence_refs": []
+    },
+    {
+      "parameter_id": "synthetic.layer.enabled",
+      "scope": "layer",
+      "requires": [],
+      "visible_when": {
+        "state": "unknown",
+        "refs": []
+      },
+      "editable_when": {
+        "state": "false",
+        "refs": []
+      },
+      "value_type": "unknown",
+      "allowed_values": null,
+      "unknown_reason": "layer semantics unverified",
+      "evidence_refs": []
+    },
+    {
+      "parameter_id": "synthetic.layer.dsp_block",
+      "scope": "layer",
+      "requires": [
+        "synthetic.program.algorithm",
+        "synthetic.layer.enabled"
+      ],
+      "visible_when": {
+        "state": "unknown",
+        "refs": [
+          "synthetic.program.algorithm",
+          "synthetic.layer.enabled"
+        ]
+      },
+      "editable_when": {
+        "state": "false",
+        "refs": [
+          "synthetic.program.algorithm",
+          "synthetic.layer.enabled"
+        ]
+      },
+      "value_type": "unknown",
+      "allowed_values": null,
+      "unknown_reason": "DSP availability depends on unverified algorithm and layer context",
+      "evidence_refs": []
+    },
+    {
+      "parameter_id": "synthetic.layer.stereo_keymap",
+      "scope": "layer",
+      "requires": [
+        "synthetic.layer.enabled"
+      ],
+      "visible_when": {
+        "state": "unknown",
+        "refs": [
+          "synthetic.layer.enabled"
+        ]
+      },
+      "editable_when": {
+        "state": "false",
+        "refs": [
+          "synthetic.layer.enabled"
+        ]
+      },
+      "value_type": "unknown",
+      "allowed_values": null,
+      "unknown_reason": "left/right keymap identity and stereo coupling unverified",
+      "evidence_refs": []
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "algorithm_change",
+      "affected": [
+        "synthetic.program.algorithm",
+        "synthetic.layer.dsp_block"
+      ],
+      "decision": "blocked"
+    },
+    {
+      "id": "layer_change",
+      "affected": [
+        "synthetic.layer.enabled",
+        "synthetic.layer.dsp_block",
+        "synthetic.layer.stereo_keymap"
+      ],
+      "decision": "blocked"
+    },
+    {
+      "id": "stereo_keymap_change",
+      "affected": [
+        "synthetic.layer.stereo_keymap"
+      ],
+      "decision": "blocked"
+    }
+  ]
+}
