@@ -21,7 +21,7 @@ CATALOG = ROOT / "android/app/src/main/assets/parameter_catalog.json"
 def check(matrix, catalog):
     assert matrix["schema_version"] == "pc1x-engine-coverage/1"
     assert matrix["candidate_total"] == 56
-    assert matrix["write_verified_total"] == 0
+    assert type(matrix["write_verified_total"]) is int and matrix["write_verified_total"] == 0
     assert matrix["completeness_denominator"] is None
     families = matrix["families"]
     assert len(families) == 13
@@ -49,7 +49,7 @@ def check(matrix, catalog):
     registry = catalog["registry"]
     params = registry["parameters"]
     assert registry["candidate_count"] == len(params) == 56
-    assert registry["writable_count"] == 0
+    assert type(registry["writable_count"]) is int and registry["writable_count"] == 0
     actual = {}
     for p in params:
         key = p["id"]
@@ -81,6 +81,8 @@ class CatalogContract(unittest.TestCase):
             "missing_parameter": lambda m, c: c["registry"]["parameters"].pop(),
             "extra_parameter": lambda m, c: c["registry"]["parameters"].append(copy.deepcopy(c["registry"]["parameters"][0])),
             "writable_count": lambda m, c: c["registry"].update(writable_count=1),
+            "boolean_writable_count": lambda m, c: c["registry"].update(writable_count=False),
+            "boolean_write_verified_total": lambda m, c: m.update(write_verified_total=False),
             "stage": lambda m, c: c["registry"]["parameters"][0]["access"].update(can_stage_edit=True),
             "transmit": lambda m, c: c["registry"]["parameters"][0]["access"].update(can_transmit=True),
             "installable": lambda m, c: c["registry"]["parameters"][0]["access"].update(can_export_installable=True),
