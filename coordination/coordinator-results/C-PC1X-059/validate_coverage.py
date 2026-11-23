@@ -10,7 +10,8 @@ def validate(data):
     if not __debug__:
         raise RuntimeError("coverage validation requires Python assertions enabled (no -O/-OO)")
     assert data["schema_version"] == "pc1x-engine-coverage/1"
-    assert data["candidate_total"] == 56 and data["write_verified_total"] == 0
+    assert type(data["candidate_total"]) is int and data["candidate_total"] == 56
+    assert type(data["write_verified_total"]) is int and data["write_verified_total"] == 0
     assert data["completeness_denominator"] is None
     groups = data["families"]
     assert {g["id"] for g in groups} == EXPECTED and len(groups) == len(EXPECTED)
@@ -97,6 +98,8 @@ def self_test(data):
         "verified dependency": lambda x: x["families"][0].update(dependencies_verified=True),
         "missing categories for nonempty family": lambda x: next(g for g in x["families"] if g["candidate_ids"]).update(source_categories=[]),
         "boolean candidate count": lambda x: next(g for g in x["families"] if g["candidate_count"] == 0).update(candidate_count=False),
+        "boolean global candidate total": lambda x: x.update(candidate_total=True),
+        "boolean global write count": lambda x: x.update(write_verified_total=False),
     }
     for label, mutate in mutations.items():
         bad = copy.deepcopy(data)
