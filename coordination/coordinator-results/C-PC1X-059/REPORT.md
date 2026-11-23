@@ -70,3 +70,8 @@ Commit `887ff73`: il validatore Python richiede ora `False` booleano esatto per 
 Correzione successiva `b70b414`: il vettore sul conteggio booleano ora usa una famiglia effettivamente presente con zero candidati (`0` → `False`); la precedente selezione di una famiglia con un candidato non trovava alcun elemento e avrebbe causato `StopIteration`. Rilevato durante una verifica eseguibile JS, prima di dichiarare un PASS Python. Il test Python originale resta da eseguire.
 
 Verifica JavaScript effettivamente eseguita sui due JSON originali GitHub dopo `b70b414`: baseline PASS, 4/4 mutazioni respinte con controllo equivalente delle nuove condizioni (`0` booleano, `False` numerico, categorie assenti, conteggio booleano). **Non è una esecuzione Python**, quindi il gate di completamento resta aperto.
+
+
+## 2026-11-23 — conteggi globali tipizzati
+
+Corretto `validate_coverage.py`: `candidate_total` e `write_verified_total` ora richiedono esattamente `int` (non `bool`), evitando la semantica Python `False == 0`. Aggiunte due mutazioni negative al self-test (`candidate_total=True`, `write_verified_total=False`). Verifica JavaScript separata sui dati JSON originali GitHub: baseline PASS e 2/2 mutazioni respinte. **La CLI Python sui file originali non è stata eseguita**, quindi il gate finale resta aperto. Nessun cambiamento di accessibilità: 0/56 writable.
