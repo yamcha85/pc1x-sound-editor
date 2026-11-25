@@ -27,5 +27,6 @@
   "base": "dc9e9eb",
   "task": "PC1X-054",
   "python_result": "295 tests, 1 pre-existing cross-queue failure",
-  "ui_test_result": "compiled, not executed: no device or emulator image"
+  "ui_test_result": "compiled, not executed: no device or emulator image",
+  "source_commit": "3d87c76ebbed55881a9efea5fc6de92d30565f00"
 }
