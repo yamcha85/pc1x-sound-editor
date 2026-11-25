@@ -1078,7 +1078,13 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-056-cross-queue-dependency-validation.md",
       "result_dir": "coordination/results/PC1X-056",
-      "created_at_utc": "2026-11-25T10:24:38.452Z"
+      "created_at_utc": "2026-11-25T10:24:38.452Z",
+      "result_branch": "codex/pc1x-056-057",
+      "result_commit": "c5d9fdc",
+      "submitted_at_utc": "2026-11-25T10:31:39Z",
+      "review_file": "coordination/reviews/PC1X-056-057-review-2026-11-25.md",
+      "review_note": "Code review positive; synchronize PR #5 with current main and rerun regressions/build before acceptance. No hardware required.",
+      "updated_at_utc": "2026-11-25T10:35:45.020Z"
     },
     {
       "id": "PC1X-057",
@@ -1089,7 +1095,13 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-057-android-json-version-strict.md",
       "result_dir": "coordination/results/PC1X-057",
-      "created_at_utc": "2026-11-25T10:24:38.456Z"
+      "created_at_utc": "2026-11-25T10:24:38.456Z",
+      "result_branch": "codex/pc1x-056-057",
+      "result_commit": "c5d9fdc",
+      "submitted_at_utc": "2026-11-25T10:31:39Z",
+      "review_file": "coordination/reviews/PC1X-056-057-review-2026-11-25.md",
+      "review_note": "Code review positive; synchronize PR #5 with current main and rerun regressions/build before acceptance. No hardware required.",
+      "updated_at_utc": "2026-11-25T10:35:45.023Z"
     }
   ]
 }
