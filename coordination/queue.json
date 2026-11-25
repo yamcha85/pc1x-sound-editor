@@ -1044,7 +1044,7 @@
       "id": "PC1X-054",
       "title": "Adapter editor typed per contratto semantico e dipendenze",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-037",
         "PC1X-038",
@@ -1054,7 +1054,8 @@
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-054-editor-contract-adapter.md",
-      "result_dir": "coordination/results/PC1X-054"
+      "result_dir": "coordination/results/PC1X-054",
+      "claimed_at_utc": "2026-11-25T11:20:09Z"
     },
     {
       "id": "PC1X-055",
