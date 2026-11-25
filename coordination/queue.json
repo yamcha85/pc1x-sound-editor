@@ -1073,23 +1073,29 @@
       "id": "PC1X-056",
       "title": "Correggere validazione dipendenze tra code",
       "priority": 0,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-056-cross-queue-dependency-validation.md",
       "result_dir": "coordination/results/PC1X-056",
-      "created_at_utc": "2026-11-25T10:24:38.452Z"
+      "created_at_utc": "2026-11-25T10:24:38.452Z",
+      "result_branch": "codex/pc1x-056-057",
+      "result_commit": "c5d9fdc",
+      "submitted_at_utc": "2026-11-25T10:31:39Z"
     },
     {
       "id": "PC1X-057",
       "title": "Validazione rigorosa versione JSON Android",
       "priority": 0,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-057-android-json-version-strict.md",
       "result_dir": "coordination/results/PC1X-057",
-      "created_at_utc": "2026-11-25T10:24:38.456Z"
+      "created_at_utc": "2026-11-25T10:24:38.456Z",
+      "result_branch": "codex/pc1x-056-057",
+      "result_commit": "c5d9fdc",
+      "submitted_at_utc": "2026-11-25T10:31:39Z"
     }
   ]
 }
