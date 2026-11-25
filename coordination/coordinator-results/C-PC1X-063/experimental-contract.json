@@ -36,5 +36,29 @@
     "Verify local original and historical evidence; no upload of raw data",
     "Synthetic offline preview only; reject wrong context, missing metadata, unknown value, any outbound or export",
     "Require independent review of semantic effect and exact rollback before scoped promotion"
-  ]
+  ],
+  "historical_evidence": {
+    "original_sha256_reported": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "local_isolated_test_reported": {
+      "variant_exact": true,
+      "decoded_offset": 474,
+      "from": "F4",
+      "to": "00",
+      "restore_exact": true
+    },
+    "evidence_level": "Codex local report, not independently rerun by coordinator",
+    "source": "coordination/results/PC1X-058/REPORT.md",
+    "algorithm_and_os_from_frame": "not verifiable"
+  },
+  "milestone_status": "offline synthetic demonstration delivered; physical and semantic verification pending",
+  "next_hardware_decision": {
+    "required_now": false,
+    "proposal": "One comparative listening check only after independent backup/context preflight; no transmission or write authorized",
+    "max_tests": 1,
+    "stop_if": [
+      "No verified backup/restore plan",
+      "Program slot/algorithm unknown",
+      "No specific consent"
+    ]
+  }
 }
