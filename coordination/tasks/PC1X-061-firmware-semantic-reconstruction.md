@@ -1,0 +1,13 @@
+# PC1X-061 — Firmware Semantic Reconstruction (P0)
+Owner: PC1X Next. Depends on PC1X-060 submitted. Pin its result commit e230c15; separate research branch, no unreviewed merge.
+## Mission
+Find independent static PC1X evidence for semantic codecs and discover previously uncatalogued sound-engine controls. Work only with lawfully available local firmware and existing research. No hardware, MIDI, flash, installation, access-control bypass or firmware modification. Never publish firmware, disassembly excerpts, proprietary tables or reversible derivatives.
+## Work
+1. Inventory local firmware versions, hashes, architecture, existing analysis and tool availability. Distinguish OS 2.02 from OS 1.01; never assume equivalent layouts. If unavailable, implement/test the evidence pipeline with original synthetic fixtures and report blocker.
+2. Locate Program parsing and parameter dispatch candidates using static cross-references and data-flow analysis. Establish traceable links from field access to interpretation; distinguish code, data, incidental constants and unsupported guesses.
+3. Prioritize Filter Coarse and Filter Source 1 Depth / Max Depth from PC1X-060. Seek signedness, bias, scaling, piecewise transitions, limits and context conditions. Compare predictions with retained independent observations; report contradictions and alternatives, not just matches.
+4. Extend to DSP algorithm selectors, keymap, envelope, LFO, modulation, amp and FX where evidence permits. Identify new field candidates beyond the existing atlas, deduplicate stable IDs, and distinguish Program-common versus layer/algorithm scope.
+5. Implement reusable offline evidence extraction/validation tooling and a machine-readable evidence schema: stable ID, source version/hash reference, scope, semantic hypothesis, evidence chain, competing interpretations, confidence, missing evidence. Detailed proprietary artifacts remain local_only; publish only reviewed non-sensitive summaries and original synthetic tests.
+6. Rank at most two future discriminating experiments, without executing physical tests.
+## Acceptance
+Executable tool and deterministic tests for false matches, context/version mismatch, ambiguous mappings, contradictory evidence and privacy-safe export. Report actual number of new candidates, independently corroborated relationships and rejected hypotheses; zero is acceptable if evidence is insufficient. No automatic promotion to writable, no allowlist or serializer activation, no Android/MCP scope expansion. Run focused/full regression suites; report actual failures, manifest with hashes/storage and reproducible commands. Keep branch separate pending review.
