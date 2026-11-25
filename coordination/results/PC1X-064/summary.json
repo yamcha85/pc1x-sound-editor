@@ -1,0 +1,156 @@
+{
+  "schema_version": "pc1x-object-provenance/1",
+  "visibility": "aggregate",
+  "os_version": "2.02",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "input_coverage": {
+    "programs": 128,
+    "descriptor_windows": 416,
+    "reference_windows": 8,
+    "bounded_switches": 55,
+    "conditional_dispatch_sites": 34
+  },
+  "runtime_context": {
+    "directory_root_allocators": 1,
+    "installed_tag_slots": 128,
+    "installation_loops": 12,
+    "distinct_initial_handlers": 5,
+    "decoded_size_returns": 128,
+    "startup_reaches_installation": true,
+    "initial_primary_tag": 8,
+    "pre_module_primary_tag_scanner_size": 0,
+    "pre_module_handler_restores_continuation": true
+  },
+  "native_loader": {
+    "compiled_descriptor_tables": 3,
+    "signature_matched_regions_in_factory_table": 3,
+    "container_objects": 1760,
+    "container_programs": 521,
+    "primary_records_in_container": 128,
+    "replayed_original_pointer_insertions": 3,
+    "replayed_holdout_pointer_insertions": 1,
+    "native_initializers": 28,
+    "native_overrides": 23,
+    "registered_initial_tag_length": 16,
+    "initialized_tag8_indirect_transfers": 23,
+    "dsp_tags_with_cursor_only_handlers": 3,
+    "traversal": {
+      "anchor": {
+        "records": 2,
+        "matched_windows": 8,
+        "extra_windows": 0,
+        "exact_records": 2,
+        "reached_terminator": 2,
+        "parsed_sections": 117,
+        "pre_module_control_rejected": 2,
+        "native_header_reads_in_guard": 2
+      },
+      "discovery": {
+        "records": 101,
+        "matched_windows": 329,
+        "extra_windows": 0,
+        "exact_records": 101,
+        "reached_terminator": 101,
+        "parsed_sections": 4719,
+        "pre_module_control_rejected": 101,
+        "native_header_reads_in_guard": 101
+      },
+      "holdout": {
+        "records": 25,
+        "matched_windows": 79,
+        "extra_windows": 0,
+        "exact_records": 25,
+        "reached_terminator": 25,
+        "parsed_sections": 1158,
+        "pre_module_control_rejected": 25,
+        "native_header_reads_in_guard": 25
+      }
+    },
+    "replayed_native_header_reads": 3,
+    "replayed_holdout_native_header_reads": 1
+  },
+  "method_ownership": {
+    "targets": 4,
+    "shared_word_pairs": 2,
+    "distinct_a5_words": 2,
+    "argument_callers": 4,
+    "stack_sources_before_slice": 4,
+    "caller_register_sites_traced": 4,
+    "definition_frontiers": {
+      "unresolved_register_across_call": 16
+    },
+    "anchored_primary_method_arguments": 0
+  },
+  "factory_provenance": {
+    "layout": {
+      "by_partition": {
+        "anchor": {
+          "records": 2,
+          "expected_windows": 8,
+          "matched_windows": 8,
+          "unexpected_windows": 0,
+          "exact_records": 2
+        },
+        "discovery": {
+          "records": 101,
+          "expected_windows": 329,
+          "matched_windows": 329,
+          "unexpected_windows": 0,
+          "exact_records": 101
+        },
+        "holdout": {
+          "records": 25,
+          "expected_windows": 79,
+          "matched_windows": 79,
+          "unexpected_windows": 0,
+          "exact_records": 25
+        }
+      },
+      "controls": {
+        "permuted_layer_rejected": 121,
+        "permuted_layer_trials": 121,
+        "shifted_base_rejected": 128,
+        "shifted_base_trials": 128,
+        "wrong_os_rejected": 128,
+        "wrong_os_trials": 128,
+        "wrong_record_geometry_rejected": 128,
+        "wrong_record_rejected": 128,
+        "wrong_record_trials": 128
+      },
+      "non_dsp_prefix_bytes": 32,
+      "descriptor_group_bytes": 48,
+      "independent_reference_records": 2
+    },
+    "conditional_payload_feeds": 1,
+    "feeds_with_alternate_unbound_path": 1,
+    "replayed_program_tag_reads": 3,
+    "replayed_holdout_tag_reads": 1,
+    "verified_relocation_to_parameter_objects": 0
+  },
+  "copying": {
+    "known_loops": 2,
+    "stack_scratch_destinations": 2,
+    "bounded_widths": [
+      16,
+      32
+    ],
+    "anchored_image_sources": 1,
+    "primary_sources": 0
+  },
+  "alternative_object_lookup": {
+    "distinct_typed_requests": 3,
+    "matched_bounded_records": 3
+  },
+  "evidence": {
+    "verified_filter_coarse_reads": 0,
+    "verified_filter_coarse_conversions": 0,
+    "independent_same_os_semantic_observations": 0,
+    "writable_fields": 0
+  }
+}
