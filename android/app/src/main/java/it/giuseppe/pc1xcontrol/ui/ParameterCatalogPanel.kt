@@ -110,7 +110,7 @@ internal fun ParameterCatalogPanel() {
             }
         }
         Text("LAYER", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text("PROGRAM UNKNOWN  ›  LAYER $layer  ›  ALGORITHM UNKNOWN  ›  BLOCK $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text("PROGRAM IDENTITY UNKNOWN  ›  LAYER $layer  ›  ALGORITHM UNKNOWN  ›  CATEGORY $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             (1..4).forEach { n ->
                 androidx.compose.material3.FilterChip(selected = layer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f).testTag("catalog-layer-$n"))

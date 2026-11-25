@@ -56,6 +56,22 @@ class ParameterCatalogPanelTabletTest {
         compose.onNodeWithText("684, 685", substring = true).performScrollTo().assertIsDisplayed()
     }
 
+    @Test fun syntheticGraphIsInspectableAndCatalogRemainsReadOnly() {
+        compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
+        compose.onNodeWithText("VIEW RESEARCH GRAPH").performScrollTo().performClick()
+        compose.onNodeWithText("Synthetic relationships only", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("synthetic.layer.algorithm").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Algorithm scope and selector domain are unverified on PC1X.", substring = true)
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("HIDE RESEARCH GRAPH").performScrollTo().performClick()
+        compose.onNodeWithText("synthetic.layer.algorithm").assertDoesNotExist()
+        compose.onNodeWithText("READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE", substring = true)
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("catalog-layer-2").performScrollTo().performClick()
+        compose.onNodeWithText("LAYER 2", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("ALGORITHM UNKNOWN", substring = true).performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun evidenceOsAndAccessFiltersKeepEveryFieldReadOnly() {
         compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
         compose.onNodeWithText("PROGRAM IDENTITY UNKNOWN", substring = true).performScrollTo().assertIsDisplayed()

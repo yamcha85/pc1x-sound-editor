@@ -5,7 +5,7 @@
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SemanticDependencyContract.kt"
     },
     {
-      "sha256": "BF1AF3C22FC1D5D76CB396120E8B97C3CFFE977CE0602884C9EF3D0E88C0EEEE",
+      "sha256": "AF0E3DCAA15A76E552C1EF3174ED33DC5314922AAA8F8B95DA4493B51A8B6862",
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt"
     },
     {
@@ -23,7 +23,7 @@
     "tests": 133,
     "failures": 0
   },
-  "apk_sha256": "49D37D0B427C2DB6FB29F2EFD00E81E0FC0931C8093EC912F1A76E458164D84F",
+  "apk_sha256": "30681F98B1B5BDCA8A5C7A51FF6EC5FCCB27A1BA75D7F1B6B7BC25882F39B65B",
   "base": "dc9e9eb",
   "task": "PC1X-054"
 }
