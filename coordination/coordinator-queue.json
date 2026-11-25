@@ -928,7 +928,7 @@
       "id": "C-PC1X-062",
       "title": "Inventario evidenze Program-common, layer e algoritmo/DSP",
       "priority": 0,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-059",
         "C-PC1X-060"
@@ -938,13 +938,15 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-062",
       "created_at_utc": "2026-11-25T10:25:54.725Z",
       "claimed_at_utc": "2026-11-25T10:28:57.806Z",
-      "updated_at_utc": "2026-11-25T10:28:57.806Z"
+      "updated_at_utc": "2026-11-25T13:09:00.013Z",
+      "completed_at_utc": "2026-11-25T13:09:00.013Z",
+      "evidence": "10-entry static inventory validated for unique IDs and read-only gates; no hardware tests"
     },
     {
       "id": "C-PC1X-063",
       "title": "Primo parametro end-to-end: audit e contratto sperimentale",
       "priority": 0,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-059",
         "C-PC1X-061"
@@ -952,7 +954,10 @@
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-063-first-parameter-evidence.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-063",
-      "claimed_at_utc": "2026-11-25T10:48:08.768Z"
+      "claimed_at_utc": "2026-11-25T10:48:08.768Z",
+      "updated_at_utc": "2026-11-25T13:09:00.013Z",
+      "completed_at_utc": "2026-11-25T13:09:00.013Z",
+      "evidence": "Filter Coarse experimental contract, 6 synthetic reference vectors and Codex 058 review accepted offline only; no hardware tests"
     }
   ]
 }
