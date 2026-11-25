@@ -20,10 +20,10 @@
   "status": "in_progress",
   "jvm": {
     "skipped": 32,
-    "tests": 133,
+    "tests": 134,
     "failures": 0
   },
-  "apk_sha256": "30681F98B1B5BDCA8A5C7A51FF6EC5FCCB27A1BA75D7F1B6B7BC25882F39B65B",
+  "apk_sha256": "F15FAB7D982361EEC4DC1125733A8CDED09709426DE1AA9474E5F1095D1B5C4A",
   "base": "dc9e9eb",
   "task": "PC1X-054"
 }
