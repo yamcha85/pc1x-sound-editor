@@ -43,7 +43,7 @@
   "artifacts": [
     {
       "path": "coordination/results/PC1X-060/REPORT.md",
-      "sha256": "8da07b7eeec7616bc2592dc94a02473ece9b1eccbc5ed06d7ee5cdbacbdf14ea"
+      "sha256": "ab027ae14543de6927be38000a43f9abc9954d9d47aabb2344fcb84adddf659d"
     },
     {
       "path": "coordination/results/PC1X-060/summary.json",
@@ -68,6 +68,27 @@
     {
       "path": "tools/pc1x_discovery/README.md",
       "sha256": "d8f49685a764d6991ca53edd11139ac6b8303830d38266155490eba80ca6e1dd"
+    },
+    {
+      "path": "coordination/results/PC1X-060/depth-followup-summary.json",
+      "sha256": "16adbbf2731a7a972f81befdf035f964295c0adfce3febb718d68d5ee56b064d"
+    },
+    {
+      "path": "tools/pc1x_discovery/depth_followup.py",
+      "sha256": "416bc02ecf3856b074fea2f8bf0758b98bb12bfac17b81bef3a34e8d3d2bcf3a"
     }
-  ]
+  ],
+  "depth_followup": {
+    "base_commit": "e230c15",
+    "isolated_pairs": 28,
+    "reopened": 28,
+    "reflected_agreements": 12,
+    "reflected_comparisons": 12,
+    "sign_agreements": 2,
+    "sign_checks": 2,
+    "byte_identical_restores": 2,
+    "excluded_multi_field_saves": 3,
+    "validation": "Discovery and semantic schemas passed; corrupt screenshot hash rejected",
+    "local_ledger": "Pc1xResearch/PC1X-060/depth-2026-11-25/ledger.json under LocalAppData"
+  }
 }
