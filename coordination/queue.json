@@ -1190,13 +1190,16 @@
       "id": "PC1X-062",
       "title": "Factory Program Mining Engine: analisi dei 128 preset",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-061"
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-062-factory-program-mining.md",
-      "result_dir": "coordination/results/PC1X-062"
+      "result_dir": "coordination/results/PC1X-062",
+      "claimed_at_utc": "2026-11-25T18:24:03Z",
+      "updated_at_utc": "2026-11-25T18:24:03Z",
+      "result_branch": "codex/pc1x-062"
     },
     {
       "id": "PC1X-063",
