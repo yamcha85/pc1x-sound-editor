@@ -1,5 +1,5 @@
 {
-  "source_commit": "2375100",
+  "source_commit": "c6ca3e7471eacb03327c982e344e742c13e49f3e",
   "artifacts": [
     {
       "path": "tests/test_coordination_queue.py",
@@ -12,5 +12,9 @@
   ],
   "task": "PC1X-056",
   "tablet": "not connected",
-  "result": "passed"
+  "result": "passed",
+  "python_tests": 296,
+  "jvm_tests": 129,
+  "jvm_skipped": 32,
+  "apk_sha256": "3A5D9054B548125A63A20DC1AA026EC1C600940A8CC149E8CE3B77375B11F942"
 }
