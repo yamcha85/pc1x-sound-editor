@@ -1,0 +1,45 @@
+{
+  "protocol_version": "1",
+  "activation": "explicit_user_request_only",
+  "executor": "PC1X Next",
+  "tasks": [
+    {
+      "id": "H-PC1X-001",
+      "title": "Inventario pannello e capacità di editing native",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [],
+      "owner": "PC1X Next + user",
+      "requires_user": true,
+      "task_file": "coordination/hardware-tasks/H-PC1X-001-panel-inventory.md",
+      "result_dir": "coordination/hardware-results/H-PC1X-001"
+    },
+    {
+      "id": "H-PC1X-002",
+      "title": "Acquisizione comparativa Program originali in sola lettura",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "H-PC1X-001"
+      ],
+      "owner": "PC1X Next + user",
+      "requires_user": true,
+      "task_file": "coordination/hardware-tasks/H-PC1X-002-original-programs.md",
+      "result_dir": "coordination/hardware-results/H-PC1X-002"
+    },
+    {
+      "id": "H-PC1X-003",
+      "title": "Confronto prima/dopo singolo parametro nativo",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "H-PC1X-001",
+        "H-PC1X-002"
+      ],
+      "owner": "PC1X Next + user",
+      "requires_user": true,
+      "task_file": "coordination/hardware-tasks/H-PC1X-003-single-parameter.md",
+      "result_dir": "coordination/hardware-results/H-PC1X-003"
+    }
+  ]
+}
