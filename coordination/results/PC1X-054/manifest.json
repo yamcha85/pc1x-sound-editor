@@ -1,0 +1,29 @@
+{
+  "artifacts": [
+    {
+      "sha256": "7D344D66CE14497F330633BC28F210ACE048C5F62260C2A719D4833208836A00",
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SemanticDependencyContract.kt"
+    },
+    {
+      "sha256": "B0D3738777EEC6183EEE7E35426F3493150FE181A36099533164F97D184051D9",
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt"
+    },
+    {
+      "sha256": "D2CA526E3E014809AFF7384E50F97C52ECBF9F2DDF906A73D4B8224C43A7DAF5",
+      "path": "android/app/src/main/assets/semantic-dependencies.synthetic.json"
+    },
+    {
+      "sha256": "C308CA663CA6AE23FA38ED78CA94E313B9B678EE4EB13336A62E4B69DE3E63D4",
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SemanticDependencyContractTest.kt"
+    }
+  ],
+  "status": "in_progress",
+  "jvm": {
+    "skipped": 32,
+    "tests": 131,
+    "failures": 0
+  },
+  "apk_sha256": "836EB023087340A48614DFC95AB4A21E8517DCE442B0605930EF51887502BF55",
+  "base": "dc9e9eb",
+  "task": "PC1X-054"
+}

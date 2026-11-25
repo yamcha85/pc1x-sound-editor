@@ -15,6 +15,11 @@ internal object SemanticDependencyContract {
     private fun checkKeys(value: JSONObject, expected: Set<String>) {
         require(keys(value) == expected) { "Unexpected or missing fields" }
     }
+    private fun string(value: JSONObject, key: String): String {
+        val item = value.get(key)
+        require(item is String) { "Expected string: $key" }
+        return item
+    }
     private fun strings(array: JSONArray): List<String> {
         val values = (0 until array.length()).map { index ->
             require(array.get(index) is String) { "Expected string" }
@@ -46,15 +51,15 @@ internal object SemanticDependencyContract {
             val node = rawNodes.getJSONObject(index)
             checkKeys(node, setOf("parameter_id", "scope", "requires", "visible_when", "editable_when",
                 "value_type", "allowed_values", "unknown_reason", "evidence_refs"))
-            val id = node.getString("parameter_id")
+            val id = string(node, "parameter_id")
             require(id.matches(Regex("^synthetic\\.[a-z][a-z0-9_.]*$"))) { "Unsupported parameter ID" }
-            val scope = node.getString("scope")
+            val scope = string(node, "scope")
             require(scope in setOf("program", "layer")) { "Invalid scope" }
             val refs = strings(node.getJSONArray("requires"))
             fun condition(name: String, allowed: Set<String>): String {
                 val condition = node.getJSONObject(name)
                 checkKeys(condition, setOf("state", "refs"))
-                val state = condition.getString("state")
+                val state = string(condition, "state")
                 require(state in allowed && strings(condition.getJSONArray("refs")).all { it in refs }) { "Invalid $name" }
                 return state
             }
@@ -77,11 +82,11 @@ internal object SemanticDependencyContract {
                         "decimal" -> value is Number && value.toDouble().isFinite()
                         else -> false
                     }
-                    require(valid && seen.add(type.toString() to value)) { "Invalid typed domain" }
+                    require(valid && value != null && seen.add(type.toString() to value)) { "Invalid typed domain" }
                 }
             }
             require(node.getJSONArray("evidence_refs").length() == 0) { "Unverified evidence" }
-            val reason = node.getString("unknown_reason")
+            val reason = string(node, "unknown_reason")
             require(reason.isNotBlank()) { "Missing unknown reason" }
             Node(id, scope, refs, visible, editable, reason)
         }
@@ -104,8 +109,9 @@ internal object SemanticDependencyContract {
         for (index in 0 until scenarios.length()) {
             val scenario = scenarios.getJSONObject(index)
             checkKeys(scenario, setOf("id", "changed", "affected", "decision"))
-            require(scenarioIds.add(scenario.getString("id"))) { "Duplicate scenario" }
-            val changed = scenario.getString("changed")
+            val scenarioId = string(scenario, "id")
+            require(scenarioId.matches(Regex("^[a-z][a-z0-9_]*$")) && scenarioIds.add(scenarioId)) { "Invalid scenario ID" }
+            val changed = string(scenario, "changed")
             require(changed in byId && scenario.opt("decision") == "blocked") { "Invalid scenario" }
             val affected = mutableSetOf(changed)
             do {

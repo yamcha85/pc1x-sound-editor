@@ -9,6 +9,10 @@ class SemanticDependencyContractTest {
     private fun fixture() = JSONObject(File("src/main/assets/semantic-dependencies.synthetic.json").readText())
 
     @Test fun syntheticGraphHasNoWritableNodes() {
+        assertEquals(
+            JSONObject(File("../../coordination/coordinator-results/C-PC1X-060/semantic-dependencies.synthetic.json").readText()).toString(),
+            fixture().toString()
+        )
         val graph = SemanticDependencyContract.parse(fixture().toString())
         assertEquals(7, graph.nodes.size)
         assertFalse(graph.editable)
@@ -24,7 +28,10 @@ class SemanticDependencyContractTest {
             { it.getJSONArray("nodes").getJSONObject(1).getJSONArray("requires").put("synthetic.missing") },
             { it.getJSONArray("nodes").getJSONObject(0).getJSONArray("requires").put("synthetic.layer.enabled") },
             { it.getJSONArray("nodes").getJSONObject(0).getJSONObject("editable_when").put("state", "true") },
-            { it.getJSONArray("nodes").getJSONObject(0).put("scope", "other") }
+            { it.getJSONArray("nodes").getJSONObject(0).put("scope", "other") },
+            { it.getJSONArray("nodes").getJSONObject(0).put("unknown_reason", 5) },
+            { it.getJSONArray("nodes").getJSONObject(0).put("value_type", "unknown").put("allowed_values", org.json.JSONArray().put(1)) },
+            { it.getJSONArray("scenarios").getJSONObject(0).getJSONArray("affected").remove(0) }
         )
         mutations.forEach { mutate ->
             val value = fixture()
