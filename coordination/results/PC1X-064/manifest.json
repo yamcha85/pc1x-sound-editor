@@ -1,0 +1,91 @@
+{
+  "task": "PC1X-064",
+  "tested_source_commit": "cc288b333fac20bc64b0b8b4fe7849827a187e63",
+  "pinned_pc1x_062_commit": "229d658c070ec55a5d6dc8a40bb749bf8f9bbe1a",
+  "pinned_pc1x_063_commit": "93d0e79a5bde2353a41406fd99541edbabefedcb",
+  "scope": "PC1X OS 2.02 ROM Program provenance, bounded offline CPU32 analysis",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "findings": {
+    "factory_programs": 128,
+    "matched_descriptor_windows": 416,
+    "holdout_programs": 25,
+    "holdout_descriptor_windows": 79,
+    "native_header_witnesses": 3,
+    "anchored_parameter_reads": 0,
+    "verified_parameter_interpretations": 0,
+    "writable_fields": 0
+  },
+  "verification": {
+    "new_synthetic_tests_passed": 15,
+    "focused_passed": 80,
+    "full_passed": 381,
+    "full_failed": 1,
+    "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist",
+    "known_failure_reproduced_in_baseline": true,
+    "aggregate_reproduced": true,
+    "local_evidence_reproduced": true,
+    "both_documents_validated_against_schema": true
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-064/REPORT.md",
+      "storage": "git",
+      "bytes": 7091,
+      "sha256": "5e3aa088d65f0f7e74f48fc0f86c726a4f5b979731ddd38b6f20da04f4639086"
+    },
+    {
+      "path": "coordination/results/PC1X-064/summary.json",
+      "storage": "git",
+      "bytes": 4712,
+      "sha256": "460b2cfb4ed5d56c61495cffe8db1d402eb4dd5a69f05e1fde3248e118d2e5d5"
+    },
+    {
+      "path": "schemas/pc1x-object-provenance.schema.json",
+      "storage": "git",
+      "bytes": 8572,
+      "sha256": "1d6e7ee9a06f6fcc35e60a8f833d5e0c07f452c51b736c9c54bb8b87125f6399"
+    },
+    {
+      "path": "tests/test_pc1x_object_provenance.py",
+      "storage": "git",
+      "bytes": 11881,
+      "sha256": "9dde65fcd9894bfdeb106822a2bf13cc83f83e4c854030d618cc0fc6d24703b0"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_provenance.py",
+      "storage": "git",
+      "bytes": 10209,
+      "sha256": "c25c831376002c24f35e3a95e50598bf5a9221efd0cc45dfa020c78b06debdfc"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_object_provenance.py",
+      "storage": "git",
+      "bytes": 17493,
+      "sha256": "983fbddb2c10d0eb8929d3ee9e5f5268cac11ad6f36f443300cb5731049bac24"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_provenance_paths.py",
+      "storage": "git",
+      "bytes": 21921,
+      "sha256": "45d3f2795236be72c444e85948c870ec366ac4786a1ba43f48d2df4207312272"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_rom_loader.py",
+      "storage": "git",
+      "bytes": 12996,
+      "sha256": "2155b24a4135acd66e6fc8d23b6d4149aec0a7193b30ef837232a39b90ae1493"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    }
+  ]
+}
