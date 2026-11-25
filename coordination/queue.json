@@ -1143,7 +1143,13 @@
       "task_file": "coordination/tasks/PC1X-059-differential-discovery-engine.md",
       "result_dir": "coordination/results/PC1X-059",
       "created_at_utc": "2026-11-25T13:13:44.459Z",
-      "claimed_at_utc": "2026-11-25T13:16:20Z"
+      "result_branch": "codex/pc1x-059",
+      "result_commit": "f20dc13",
+      "submitted_at_utc": "2026-11-25T13:27:33Z",
+      "review_file": "coordination/reviews/PC1X-059-review-2026-11-25.md",
+      "review_note": "Corrections required: full context grouping, confounder exclusion, layer bounds, synthetic provenance/raw output; see review.",
+      "updated_at_utc": "2026-11-25T15:39:27.925Z",
+      "claimed_at_utc": "2026-11-25T16:35:15Z"
     }
   ]
 }
