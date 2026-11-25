@@ -1,0 +1,73 @@
+{
+  "scope": "synthetic reference expectations; not Android tests",
+  "contract_blob": "c6daba0a34651ef750a2f68cb8e49c9cd4cc6834",
+  "results": [
+    {
+      "name": "baseline",
+      "os": "1.01",
+      "layer": 0,
+      "length": 1218,
+      "byte": "F4",
+      "identity": false,
+      "context_match": false,
+      "write_allowed": false,
+      "export_allowed": false
+    },
+    {
+      "name": "wrong_os",
+      "os": "2.02",
+      "layer": 0,
+      "length": 1218,
+      "byte": "F4",
+      "identity": true,
+      "context_match": false,
+      "write_allowed": false,
+      "export_allowed": false
+    },
+    {
+      "name": "wrong_layer",
+      "os": "1.01",
+      "layer": 1,
+      "length": 1218,
+      "byte": "F4",
+      "identity": true,
+      "context_match": false,
+      "write_allowed": false,
+      "export_allowed": false
+    },
+    {
+      "name": "wrong_length",
+      "os": "1.01",
+      "layer": 0,
+      "length": 986,
+      "byte": "F4",
+      "identity": true,
+      "context_match": false,
+      "write_allowed": false,
+      "export_allowed": false
+    },
+    {
+      "name": "wrong_baseline",
+      "os": "1.01",
+      "layer": 0,
+      "length": 1218,
+      "byte": "F5",
+      "identity": true,
+      "context_match": false,
+      "write_allowed": false,
+      "export_allowed": false
+    },
+    {
+      "name": "matching_synthetic",
+      "os": "1.01",
+      "layer": 0,
+      "length": 1218,
+      "byte": "F4",
+      "identity": true,
+      "context_match": true,
+      "write_allowed": false,
+      "export_allowed": false
+    }
+  ],
+  "limitations": "Algorithm unknown; identity flag synthetic only; no actual authorization."
+}
