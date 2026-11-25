@@ -939,6 +939,20 @@
       "created_at_utc": "2026-11-25T10:25:54.725Z",
       "claimed_at_utc": "2026-11-25T10:28:57.806Z",
       "updated_at_utc": "2026-11-25T10:28:57.806Z"
+    },
+    {
+      "id": "C-PC1X-063",
+      "title": "Primo parametro end-to-end: audit e contratto sperimentale",
+      "priority": 0,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-059",
+        "C-PC1X-061"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-063-first-parameter-evidence.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-063",
+      "claimed_at_utc": "2026-11-25T10:48:08.768Z"
     }
   ]
 }
