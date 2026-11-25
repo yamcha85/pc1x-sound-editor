@@ -6,12 +6,22 @@ on:
       - '.github/workflows/pc1x-coverage-validation.yml'
       - 'android/app/src/main/assets/parameter_catalog.json'
       - 'coordination/coordinator-results/C-PC1X-061/**'
+      - 'coordination/coordinator-results/C-PC1X-060/**'
+      - 'schemas/pc1x-ai-parameter-patch.schema.json'
+      - 'schemas/pc1x-layer-field-atlas-v0.14.json'
+      - 'evidence/pc1x-edit-allowlist-matrix-v0.14.json'
+      - 'android/app/src/test/resources/external-patch-synthetic.json'
   pull_request:
     paths:
       - 'coordination/coordinator-results/C-PC1X-059/**'
       - '.github/workflows/pc1x-coverage-validation.yml'
       - 'android/app/src/main/assets/parameter_catalog.json'
       - 'coordination/coordinator-results/C-PC1X-061/**'
+      - 'coordination/coordinator-results/C-PC1X-060/**'
+      - 'schemas/pc1x-ai-parameter-patch.schema.json'
+      - 'schemas/pc1x-layer-field-atlas-v0.14.json'
+      - 'evidence/pc1x-edit-allowlist-matrix-v0.14.json'
+      - 'android/app/src/test/resources/external-patch-synthetic.json'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +33,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install offline validation dependencies
+        run: python3 -m pip install -r coordination/coordinator-results/C-PC1X-061/requirements.txt
       - name: Validate offline catalog contract and reject unsafe typed metadata
         run: python3 coordination/coordinator-results/C-PC1X-061/test_catalog_contract.py
       - name: Validate original matrix, negative mutations and Android catalog parity
@@ -30,3 +45,8 @@ jobs:
           python3 coordination/coordinator-results/C-PC1X-059/validate_coverage.py \
             coordination/coordinator-results/C-PC1X-059/coverage-matrix.json --self-test \
             android/app/src/main/assets/parameter_catalog.json
+      - name: Validate synthetic semantic dependencies
+        run: |
+          graph=coordination/coordinator-results/C-PC1X-060
+          python3 "$graph/validate_semantic_dependencies.py" "$graph/semantic-dependencies.synthetic.json"
+          python3 "$graph/test_semantic_dependencies.py"

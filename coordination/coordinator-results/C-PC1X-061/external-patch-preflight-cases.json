@@ -54,8 +54,8 @@
     }
   ],
   "notes": [
-    "These are machine-readable requirements, not results of an executed Android or Python test.",
+    "The Python suite consumes these operation expectations. They are not Android execution results.",
     "Do not infer candidate editability from PC2 or OS2.02.",
-    "A future validator must map synthetic target placeholders to real fixture IDs without enabling writes."
+    "The catalog placeholder maps to the ID in the checked-in synthetic Android patch fixture."
   ]
 }

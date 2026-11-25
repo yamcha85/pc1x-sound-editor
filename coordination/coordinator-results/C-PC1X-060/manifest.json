@@ -1,0 +1,40 @@
+{
+  "task": "C-PC1X-060",
+  "input_revision": "6710d9f0436a43fde58984d49d2fa71c7774cc81",
+  "python": "3.12.14",
+  "environment": "Windows, local isolated virtual environment",
+  "scope": "offline metadata, no MIDI or device operations",
+  "results": [
+    {
+      "command": [
+        "python",
+        "coordination/coordinator-results/C-PC1X-060/validate_semantic_dependencies.py",
+        "coordination/coordinator-results/C-PC1X-060/semantic-dependencies.synthetic.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"identity_verified\": false,\n  \"node_count\": 7,\n  \"parameters\": {\n    \"synthetic.layer.algorithm\": {\n      \"editability\": \"false\",\n      \"editable\": false,\n      \"visibility\": \"unknown\",\n      \"visible\": true\n    },\n    \"synthetic.layer.controller_route\": {\n      \"editability\": \"false\",\n      \"editable\": false,\n      \"visibility\": \"unknown\",\n      \"visible\": true\n    },\n    \"synthetic.layer.dsp_block\": {\n      \"editability\": \"false\",\n      \"editable\": false,\n      \"visibility\": \"unknown\",\n      \"visible\": true\n    },\n    \"synthetic.layer.enabled\": {\n      \"editability\": \"false\",\n      \"editable\": false,\n      \"visibility\": \"unknown\",\n      \"visible\": true\n    },\n    \"synthetic.layer.stereo_keymap\": {\n      \"editability\": \"false\",\n      \"editable\": false,\n      \"visibility\": \"unknown\",\n      \"visible\": true\n    },\n    \"synthetic.program.context\": {\n      \"editability\": \"false\",\n      \"editable\": false,\n      \"visibility\": \"unknown\",\n      \"visible\": true\n    },\n    \"synthetic.program.fx_routing\": {\n      \"editability\": \"false\",\n      \"editable\": false,\n      \"visibility\": \"unknown\",\n      \"visible\": true\n    }\n  },\n  \"scenario_count\": 3,\n  \"status\": \"valid_read_only\",\n  \"target_os\": \"1.01\",\n  \"writable_count\": 0\n}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "coordination/coordinator-results/C-PC1X-060/test_semantic_dependencies.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_original_graph_and_order_independence (__main__.SemanticDependenciesTest.test_original_graph_and_order_independence) ... ok\ntest_rejects_invalid_graphs (__main__.SemanticDependenciesTest.test_rejects_invalid_graphs) ... ok\ntest_typed_synthetic_domain_does_not_allow_edit (__main__.SemanticDependenciesTest.test_typed_synthetic_domain_does_not_allow_edit) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.604s\n\nOK"
+    }
+  ],
+  "sha256_lf_normalized": {
+    "coordination/coordinator-results/C-PC1X-059/coverage-matrix.json": "d246acff37b08e08387d54a829465de4551061f1b784ecd845d31cd3dd546eb2",
+    "coordination/coordinator-results/C-PC1X-059/validate_coverage.py": "8203808c24515961804b1e3d60c14e48e074a0e8c33b967951c30c129787de2c",
+    "coordination/coordinator-results/C-PC1X-060/REPORT.md": "b159a679a30e1408af11b6217ff7ff5fdafe37bfb828dfece519e82678af7da3",
+    "coordination/coordinator-results/C-PC1X-060/semantic-dependencies-draft.json": "01228803689984ce8f53dd80947a103d8f704ae473ebcffff75b1f29e8e039a8",
+    "coordination/coordinator-results/C-PC1X-060/semantic-dependencies.schema.json": "2afb981a058ef8dfd63411312114416ee16e3a742ad998540cc517d5a6313004",
+    "coordination/coordinator-results/C-PC1X-060/semantic-dependencies.synthetic.json": "b722faff3dd8fac5157b6f87ffb4cdd1f12aa7238d7c9eb426d888c0e05232bb",
+    "coordination/coordinator-results/C-PC1X-060/test_semantic_dependencies.py": "649555fd2c425c69016c51f43f124544fa6f2140d5469de5200ffe83d1f00298",
+    "coordination/coordinator-results/C-PC1X-060/validate_semantic_dependencies.py": "7fb8ef2e301da79489a767a3dfb222f4b99b4726fea05b3323ee87df77bf219b",
+    "coordination/coordinator-results/C-PC1X-061/requirements.txt": "44ff0dc2f1e40311b8239e83146749ab9d9cee2a650e699f5464755d552ee20d",
+    "schemas/pc1x-semantic-contract-v1.schema.json": "0672986b6fd5cabb2bd7aedeaa6ca2014f9cb3fe1b9addd610780e0576af624b"
+  }
+}

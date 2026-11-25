@@ -1,0 +1,37 @@
+{
+  "task": "C-PC1X-061",
+  "input_revision": "6710d9f0436a43fde58984d49d2fa71c7774cc81",
+  "python": "3.12.14",
+  "environment": "Windows, local isolated virtual environment",
+  "scope": "offline metadata, no MIDI or device operations",
+  "results": [
+    {
+      "command": [
+        "python",
+        "coordination/coordinator-results/C-PC1X-061/test_catalog_contract.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"errors\": 0, \"failures\": 0, \"passed\": true, \"skipped\": 0, \"tests_run\": 5}",
+      "stderr": "test_external_schema_and_ordered_layer_targets (__main__.CatalogContract.test_external_schema_and_ordered_layer_targets) ... ok\ntest_malformed_json (__main__.CatalogContract.test_malformed_json) ... ok\ntest_operation_vectors (__main__.CatalogContract.test_operation_vectors) ... ok\ntest_original_assets (__main__.CatalogContract.test_original_assets) ... ok\ntest_unsafe_mutations_rejected (__main__.CatalogContract.test_unsafe_mutations_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.512s\n\nOK"
+    }
+  ],
+  "sha256_lf_normalized": {
+    "android/app/src/main/assets/parameter_catalog.json": "4fd93dbafb0dbb77c8cff65582df0950feee6270fb343eb106d1f198234ed40d",
+    "android/app/src/test/resources/external-patch-synthetic.json": "a022ec364d2ea722085ed66116c94dce8b710ee3341a6e9271c1aaf69240758b",
+    "coordination/coordinator-results/C-PC1X-059/coverage-matrix.json": "d246acff37b08e08387d54a829465de4551061f1b784ecd845d31cd3dd546eb2",
+    "coordination/coordinator-results/C-PC1X-061/external-patch-preflight-cases.json": "6350bb10175e3a6a4dd40e2f56e3583d7d2b7b4ace63a3c2f658f3fa8ac4534f",
+    "coordination/coordinator-results/C-PC1X-061/REPORT.md": "84d89db5201677a990e20ba4572f465450c32b32248ee950519b2cffe379c647",
+    "coordination/coordinator-results/C-PC1X-061/requirements.txt": "44ff0dc2f1e40311b8239e83146749ab9d9cee2a650e699f5464755d552ee20d",
+    "coordination/coordinator-results/C-PC1X-061/test_catalog_contract.py": "fc4e49a95e1f4e47a7d3cb290cac47fe5b170da5cedebc47620ad375bf0e92a0",
+    "evidence/pc1x-edit-allowlist-matrix-v0.14.json": "89a6e2114f89b00f247b27e317067ed18ac99d6dfef2bc1090dff323e74f75ea",
+    "schemas/pc1x-ai-parameter-patch.schema.json": "d0e17c82fa091141fbcdd78f44d6d6d3f5a30d704a4d3090f8bbabebb737db07",
+    "schemas/pc1x-layer-field-atlas-v0.14.json": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4"
+  },
+  "general_python_suite": {
+    "command": "python -m unittest discover -s tests -q",
+    "tests_run": 295,
+    "failures": 1,
+    "errors": 0,
+    "failure": "test_coordination_queue rejects the existing cross-queue dependency PC1X-054 -> C-PC1X-060"
+  }
+}

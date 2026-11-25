@@ -88,3 +88,18 @@ Nel test Python aggiunte guardie strette per `candidate_count` e `pc1x_os101_wri
 Individuata una lacuna nel gate Python `test_catalog_contract.py`: in Python `False == 0`, quindi `write_verified_total=False` e `writable_count=False` potevano passare un confronto numerico con zero. Inseriti controlli di tipo esatto `type(...) is int` e due fixture negative dedicate (`boolean_write_verified_total`, `boolean_writable_count`), commit `854e3b3025140088e9e2e2dd0a7be787beed49d5`.
 
 **Verifica eseguita:** letti via GitHub Contents API i due JSON originali (matrice SHA `e0093b61`, catalogo SHA `f447327a`); controllo indipendente JavaScript sulla baseline PASS, 2/2 mutazioni booleane respinte. **Non eseguita** la suite Python sul checkout originale né Android/Gradle/CI; non chiudere il task prima di una esecuzione Python verificata. Nessun MIDI, SysEx o dato proprietario.
+
+## Verifica Python del 25 novembre 2026
+
+La suite originale falliva su quattro mutazioni booleane perché l'uguaglianza Python equipara False e 0. Il controllo ora confronta le rappresentazioni JSON prima di invocare il validatore. Gli assert di tipo esatto vengono quindi esercitati.
+
+Verificati matrice, atlante, catalogo Android, allowlist e fixture proposta originali. La parità degli offset usa gli estremi inclusivi nell'asset Android. Per un campo di un byte, l'atlante elenca una sola posizione e l'asset ripete lo stesso estremo. Il preflight Python verifica lo schema effettivo, duplicati ID/layer, ordine indipendente, indice fuori dal contesto, campi sconosciuti, metadati incompleti, tipi incompatibili e claim OS 2.02. I casi sintattici invalidi, duplicati e non finiti sono rifiutati. Con una proposta valida, valore corrente e range rimangono sconosciuti e ogni operazione di modifica resta bloccata. I sette vettori operativi del task ora vengono eseguiti dalla suite.
+
+```sh
+python -m pip install -r coordination/coordinator-results/C-PC1X-061/requirements.txt
+python coordination/coordinator-results/C-PC1X-061/test_catalog_contract.py
+```
+
+Esito: **5 test passati**, zero failure, error e skip. Il comando stampa anche un riepilogo JSON. Le decisioni sono quelle del riferimento Python, non del runtime Android. Dal sorgente Android su main risulta ancora l'uso di optString per la versione, che può convertire il numero 0.1 nella stringa prevista. Per il fix Android usare un confronto con il valore JSON originale e un test di regressione JVM. Per distinguere meglio la compatibilità nel pannello, esporre il claim OS divergente come tale mantenendo l'identità non verificata.
+
+Suite Python generale: 295 casi, un fallimento antecedente in test_coordination_queue. Il test cerca la dipendenza C-PC1X-060 di PC1X-054 solo nella coda Codex. Nessun file di governance o coda è stato modificato.
