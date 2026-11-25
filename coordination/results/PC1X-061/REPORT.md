@@ -1,5 +1,32 @@
 # PC1X-061 — Ricostruzione semantica statica
 
+## Riesame del 25 novembre 2026
+
+**Abbiamo localizzato il banco Primary nell'aggiornamento PC1 v2.02.** Per Solar Lead e Piano & Strings, tutti e quattro i gruppi DSP di 48 byte coincidono integralmente, nello stesso ordine, con i rispettivi dump Program PC1X archiviati. Il primo audit aveva cercato le firme in sei rappresentazioni tutte costruite a partire dallo stesso confine errato. Il suo risultato negativo è riproducibile solo entro quel perimetro.
+
+| Prova offline | Risultato sul file ufficiale |
+|---|---|
+| Framing dei 31 blocchi distinti | Decodificando MSB-first dal byte zero-based 10 del frame fino a prima di F7, ciascun blocco contiene 65.544 byte e quattro bit finali a zero. La ricodifica riproduce esattamente il campo impacchettato in 31 casi su 31. I primi quattro byte, big-endian, avanzano da 65.536 con passo 65.536. Prendendo i successivi 65.536 byte si ricostruisce il contenuto sotto esame. Il significato degli ultimi quattro byte è ancora aperto. |
+| Controllo sulla fase dei bit | La fase scelta recupera 86/86 finestre Solar Lead e i due nomi univoci. Le altre sette fasi, confrontate su immagini della stessa dimensione, restituiscono zero finestre e zero nomi. Le finestre sono sovrapposte. La conta descrive la copertura, senza attribuire indipendenza statistica a 86 osservazioni. |
+| Confini dei Program | Da Stereo Grand, la lunghezza big-endian nell'intestazione di ogni record porta all'intestazione successiva. I 128 record hanno identificativi consecutivi e nomi distinti e terminati. L'ultimo passo arriva all'intestazione della serie seguente. |
+| Solar Lead | Nel suo record delimitato dalla lunghezza, quattro gruppi DSP non sovrapposti su quattro sono identici ai gruppi del dump, nell'ordine dei layer. Ognuno comprende i byte relativi 182–229 inclusi del layer nel dump. |
+| Piano & Strings | Stessa verifica su un secondo Program e una cattura differente. Quattro gruppi su quattro corrispondono. Scambiando le catture fra i due Program, zero gruppi nella posizione corrispondente in entrambe le direzioni. Nessuna delle 23 permutazioni alternative dei quattro layer per Program riproduce l'intera sequenza. |
+| Controllo preliminare CPU32 | Con il nuovo allineamento, dei 55 possibili salti o chiamate assolute, 52 hanno una destinazione pari nell'immagine secondo l'indirizzamento candidato. Otto puntano a una parola compatibile con un prologo. Questo controllo non identifica il lettore dei Program. |
+
+**Implicazione per l'editor.** I descrittori che contengono Filter Coarse e le profondità di modulazione hanno ora una corrispondenza diretta fra due preset del pacchetto 2.02 e due catture precedenti. La posizione dei gruppi nel record di fabbrica varia. Il passo di 232 byte rimane un riferimento per il dump espanso. Per attribuire al motore una formula in cent o in note serve ancora seguire la lettura del campo fino alla sua conversione. Nessun nuovo parametro è stato abilitato in scrittura.
+
+Il [riepilogo numerico](alignment-summary.json) identifica i tre ingressi tramite SHA-256. Il [verificatore](../../../tools/pc1x_discovery/preset_alignment.py) genera solo metadati. L'immagine e i record vengono confrontati in memoria. Esecuzione dal worktree di ricerca:
+
+```sh
+python -m tools.pc1x_discovery.preset_alignment PC1X_COMB202.zip solar-baseline.syx piano-baseline.syx
+python -m unittest tests.test_pc1x_preset_alignment tests.test_pc1x_firmware_evidence tests.test_pc1x_discovery tests.test_pc1x_semantic tests.test_triage_firmware tests.test_analyze_firmware -q
+python -m unittest discover -s tests -q
+```
+
+44/44 test mirati superati. Suite completa 332/333, con lo stesso errore preesistente sulle dipendenze fra code documentato sotto. Il prossimo riscontro utile è una traccia statica dalla lettura di un descrittore di uno dei due record alla trasformazione di Filter Coarse. L'identità dei descrittori fornisce un punto di partenza verificato.
+
+## Primo audit, prima della correzione del framing
+
 **Esito:** zero nuovi campi dell'atlante e zero relazioni semantiche corroborate dal firmware. Due ipotesi operative hanno dato esito negativo nel perimetro misurato. La ricerca ha usato il firmware ufficiale PC1 v2.02 e una cattura Program PC1X OS 1.01 già conservata. [Fonte del pacchetto](https://kurzweil.com/pc1x/#downloads)
 
 ## Fonti e perimetro

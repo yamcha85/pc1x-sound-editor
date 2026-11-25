@@ -7,11 +7,17 @@
   "findings": {
     "new_candidates": 0,
     "independent_semantic_correlations": 0,
-    "rejected_scoped_hypotheses": 2
+    "rejected_scoped_hypotheses": 2,
+    "alignment_followup": {
+      "exact_packed_roundtrips": 31,
+      "primary_record_chain": 128,
+      "cross_version_presets_with_all_four_exact_dsp_groups": 2,
+      "new_semantic_codecs": 0
+    }
   },
   "verification": {
-    "focused_passed": 40,
-    "full_passed": 328,
+    "focused_passed": 44,
+    "full_passed": 332,
     "full_failed": 1,
     "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist"
   },
@@ -32,7 +38,7 @@
   "artifacts": [
     {
       "path": "coordination/results/PC1X-061/REPORT.md",
-      "sha256": "059b0b063c5a92cfcbd22bcecfc798ed9498c6c2dac4e52af0635cef9c557183"
+      "sha256": "4880e14899ed3e71c649a23e5660517bf0d8e08bc540e610cc19fb4ebc9fbf9b"
     },
     {
       "path": "coordination/results/PC1X-061/probe-summary.json",
@@ -49,6 +55,18 @@
     {
       "path": "tests/test_pc1x_firmware_evidence.py",
       "sha256": "b96b304b9cd6d3fc65ad4e87841746c822058d2d432be9ebe60fc868cfd5d7a3"
+    },
+    {
+      "path": "tools/pc1x_discovery/preset_alignment.py",
+      "sha256": "99399a367eb604ecacb582c44872b9531c9aa0bbede2f927fb03e548ae4347a9"
+    },
+    {
+      "path": "tests/test_pc1x_preset_alignment.py",
+      "sha256": "301f0cca0f7029f9b38b18e44f80475c5b8fd77c441ea9e1b55a2bf7fa5c4a49"
+    },
+    {
+      "path": "coordination/results/PC1X-061/alignment-summary.json",
+      "sha256": "c76dac2184ca869fce026628dd8f1ec9a96e1d03aa9e06697465abbc898e696b"
     }
   ]
 }

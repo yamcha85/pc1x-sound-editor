@@ -1,0 +1,67 @@
+{
+  "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+  "solar_sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+  "piano_sha256": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+  "unique_blocks": 31,
+  "exact_packed_roundtrips": 31,
+  "terminal_padding_bits": 4,
+  "primary_length_chained_records": 128,
+  "reference_windows": 86,
+  "phase_controls": {
+    "0": {
+      "solar_windows": 86,
+      "unique_names": 2
+    },
+    "1": {
+      "solar_windows": 0,
+      "unique_names": 0
+    },
+    "2": {
+      "solar_windows": 0,
+      "unique_names": 0
+    },
+    "3": {
+      "solar_windows": 0,
+      "unique_names": 0
+    },
+    "4": {
+      "solar_windows": 0,
+      "unique_names": 0
+    },
+    "5": {
+      "solar_windows": 0,
+      "unique_names": 0
+    },
+    "6": {
+      "solar_windows": 0,
+      "unique_names": 0
+    },
+    "7": {
+      "solar_windows": 0,
+      "unique_names": 0
+    }
+  },
+  "objects": {
+    "Solar Lead": {
+      "marker_groups": 4,
+      "ordered_exact_matches": 4,
+      "full_ordered_match": true,
+      "non_overlapping": true,
+      "permuted_full_matches": 0,
+      "swapped_program_exact_matches": 0
+    },
+    "Piano & Strings": {
+      "marker_groups": 4,
+      "ordered_exact_matches": 4,
+      "full_ordered_match": true,
+      "non_overlapping": true,
+      "permuted_full_matches": 0,
+      "swapped_program_exact_matches": 0
+    }
+  },
+  "cpu32_address_screen": {
+    "opcode_words": 55,
+    "aligned_in_image": 52,
+    "prologue_shaped": 8
+  }
+}
