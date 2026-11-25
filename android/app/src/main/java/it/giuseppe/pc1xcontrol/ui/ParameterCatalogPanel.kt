@@ -34,6 +34,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.ParameterCatalog
 import it.giuseppe.pc1xcontrol.pc1x.ExternalPatchPreview
+import it.giuseppe.pc1xcontrol.pc1x.SemanticDependencyContract
 import java.io.ByteArrayOutputStream
 import java.io.InputStreamReader
 import java.nio.charset.CodingErrorAction
@@ -70,6 +71,18 @@ internal fun ParameterCatalogPanel() {
     val detail = catalog.candidates.firstOrNull { it.id == selected }
     Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("PROGRAM PARAMETERS", style = MaterialTheme.typography.headlineSmall)
+        val semantic = remember {
+            runCatching {
+                context.assets.open("semantic-dependencies.synthetic.json").bufferedReader(Charsets.UTF_8).use {
+                    SemanticDependencyContract.parse(it.readText())
+                }
+            }
+        }
+        Text(
+            if (semantic.isSuccess) "RESEARCH GRAPH · synthetic examples only · no editable parameters"
+            else "Research graph unavailable · editing disabled",
+            style = MaterialTheme.typography.bodySmall
+        )
         ExternalPatchPanel(catalog)
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), shape = RoundedCornerShape(14.dp)) {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -79,7 +92,7 @@ internal fun ParameterCatalogPanel() {
             }
         }
         Text("LAYER", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text("PROGRAM IDENTITY UNKNOWN  ›  LAYER $layer  ›  FAMILY $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text("PROGRAM UNKNOWN  ›  LAYER $layer  ›  ALGORITHM UNKNOWN  ›  BLOCK $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             (1..4).forEach { n ->
                 androidx.compose.material3.FilterChip(selected = layer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f).testTag("catalog-layer-$n"))
