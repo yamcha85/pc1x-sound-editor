@@ -1,0 +1,88 @@
+{
+  "task": "PC1X-065",
+  "tested_source_commit": "8c67899a728fde4bf78605ad844a8f129abab710",
+  "pinned_pc1x_063_commit": "93d0e79a5bde2353a41406fd99541edbabefedcb",
+  "pinned_pc1x_064_commit": "2b6e8f463b8a540b2a81e7897550ebb9d5097027",
+  "scope": "OS 2.02 Program Flash/SRAM provenance and MABEL/LISA interface boundary for the documented board revision",
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/pc1x_engine.pdf",
+      "storage": "local_only",
+      "bytes": 151208,
+      "sha256": "4c7ae6eb07fb30fed29196b9ff62361020318c7266fb4f2648830bcec7e6abb5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/pc1_block.pdf",
+      "storage": "local_only",
+      "bytes": 51391,
+      "sha256": "d2a5b9df9b6ec97c7140d6b4a590b94eab229c14dd93ee05e293424418db8853"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/MC68331UM.pdf",
+      "storage": "local_only",
+      "bytes": 2780887,
+      "sha256": "d5d71f87309b4d8d5a5af76b9bff79ed82b3a58dd697f513ebeedca9f1ec17eb"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/MC68331TS.pdf",
+      "storage": "local_only",
+      "bytes": 1002852,
+      "sha256": "e840bc8f8941b7efa897298e8456cce3b786cee81f325224c9f200f758027a71"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    }
+  ],
+  "verification": {
+    "new_synthetic_tests_passed": 5,
+    "focused_passed": 39,
+    "full_passed": 386,
+    "full_failed": 1,
+    "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist",
+    "known_failure_reproduced_in_baseline": true,
+    "wrong_os_rejected": true,
+    "aggregate_reproduced": true,
+    "local_evidence_reproduced": true
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-065/REPORT.md",
+      "storage": "git",
+      "bytes": 5782,
+      "sha256": "64d7bbf32ff9538ae99afd6653d3b6313d758b9feb27edc45ee05d50e82b4693"
+    },
+    {
+      "path": "coordination/results/PC1X-065/summary.json",
+      "storage": "git",
+      "bytes": 829,
+      "sha256": "35799b8b41d55a73a82c5b0714a967e770288fada86ddb9a5b4029fdf3888de6"
+    },
+    {
+      "path": "tests/test_pc1x_memory_edges.py",
+      "storage": "git",
+      "bytes": 2586,
+      "sha256": "1b55fc65870faf769b0c0b9edc0311b33e0549e85326699cc8cb064e058959f9"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_memory_edges.py",
+      "storage": "git",
+      "bytes": 14774,
+      "sha256": "a61b79923e67276e6b14cb66e04b1291cb47c9cb4574b247076efd3320edc439"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/memory-edges-v1.json",
+      "storage": "local_only",
+      "bytes": 3710,
+      "sha256": "a9f169f0db68771799211377a0c55168214fa145f2c493b7b39084ac4c954574"
+    }
+  ]
+}
