@@ -1185,6 +1185,30 @@
       "result_commit": "f058b3d",
       "submitted_at_utc": "2026-11-25T17:38:59Z",
       "updated_at_utc": "2026-11-25T17:38:59Z"
+    },
+    {
+      "id": "PC1X-062",
+      "title": "Factory Program Mining Engine: analisi dei 128 preset",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-061"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-062-factory-program-mining.md",
+      "result_dir": "coordination/results/PC1X-062"
+    },
+    {
+      "id": "PC1X-063",
+      "title": "CPU32 Parameter Interpretation Tracing",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-061"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-063-cpu32-parameter-tracing.md",
+      "result_dir": "coordination/results/PC1X-063"
     }
   ]
 }
