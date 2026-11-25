@@ -8,3 +8,6 @@ Leggi la [missione V3](docs/SOUND-DESIGN-MISSION.md) e le [regole delle due code
 4. Campi non provati read-only; PC2 non prova PC1X. Nessuna scrittura, MIDI outbound, flash, installazione o prova fisica senza consenso specifico. Mai pubblicare dump, firmware, audio proprietari o segreti.
 
 Priorità: editor dei suoni, non performance o AI integrata. Evita lavoro e documentazione duplicati.
+
+## Sessioni con presenza utente (opt-in)
+La coda supplementare `coordination/hardware-queue.json` è separata dalle due code ordinarie. Codex la consulta ed esegue solo quando l'utente chiede esplicitamente una sessione di prove fisiche. In tale sessione seleziona il primo task pronto per priorità, concorda le singole operazioni e richiede consenso specifico prima di ogni operazione fisica o trasmissione; registra risultati in hardware-results/. ChatGPT pianifica e revisiona. Nessuna attivazione automatica, nessuna attesa bloccante per la coda ordinaria. Restano invariati tutti i vincoli di sicurezza e la separazione delle due code ordinarie.
