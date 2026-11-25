@@ -1155,14 +1155,15 @@
       "id": "PC1X-060",
       "title": "Semantic Codec Inference Lab: ricostruzione matematica dei parametri",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-059"
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-060-semantic-codec-inference.md",
       "result_dir": "coordination/results/PC1X-060",
-      "created_at_utc": "2026-11-25T16:45:00Z"
+      "created_at_utc": "2026-11-25T16:45:00Z",
+      "claimed_at_utc": "2026-11-25T16:45:32Z"
     }
   ]
 }
