@@ -76,6 +76,7 @@
         "semantic identity unknown",
         "no write capability inferred"
       ],
+      "body_bytes": 1218,
       "candidate_id": "filter_coarse_candidate_unverified",
       "cochanged_offsets": [],
       "confidence": "unverified_correlation",
@@ -102,10 +103,10 @@
   ],
   "next_experiments": [
     {
-      "discriminates": "Stable offset versus contextual or induced changes.",
-      "preflight": "Use existing read-only captures; establish provenance before proposing new hardware work.",
+      "discriminates": "An eligible pair can show whether the offset follows the isolated action.",
+      "preflight": "Reuse retained local captures and verify baseline hashes and isolation before comparison.",
       "priority": 1,
-      "proposal": "Compare already retained isolated examples across contexts."
+      "proposal": "SYNTHETIC offset 474 (1218 bytes). Review the retained pairs for missing context or isolate the change using existing records."
     }
   ],
   "notice": "Research correlations only; no automatic atlas or allowlist promotion.",

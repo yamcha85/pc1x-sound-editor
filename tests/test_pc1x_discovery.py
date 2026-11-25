@@ -168,6 +168,44 @@ class DiscoveryTest(unittest.TestCase):
         schema = json.loads(Path("schemas/pc1x-discovery-report.schema.json").read_text(encoding="utf-8"))
         Draft202012Validator(schema).validate(result)
 
+    def test_different_body_sizes_do_not_produce_counterexamples(self):
+        body = bytes(522)
+        self.write("single.body", body)
+        other = self.experiment()
+        other.update(id="smaller", before=self.spec("single.body", body), after=self.spec("single.body", body))
+        self.manifest["experiments"].append(other)
+        hypothesis = analyze(self.manifest, self.root)["hypotheses"][0]
+        self.assertEqual(hypothesis["body_bytes"], 1218)
+        self.assertEqual(hypothesis["support"], ["one"])
+        self.assertEqual(hypothesis["counterexamples"], [])
+        self.assertEqual(hypothesis["non_comparable"], ["smaller"])
+
+    def test_pc2_body_with_unknown_layer_geometry_supports_absolute_offset(self):
+        before, after = bytes(1096), self.after[:1096]
+        self.write("pc2_a.body", before)
+        self.write("pc2_b.body", after)
+        experiment = self.manifest["experiments"][0]
+        experiment.update(source="PC2_GUI", layout="UNKNOWN", before=self.spec("pc2_a.body", before),
+                          after=self.spec("pc2_b.body", after))
+        report = analyze(self.manifest, self.root)
+        change = report["experiments"][0]["changes"][0]
+        hypothesis = report["hypotheses"][0]
+        self.assertEqual(change["offset"], 474)
+        self.assertIsNone(change["layer_relative_offset"])
+        self.assertIsNone(hypothesis["candidate_id"])
+        self.assertEqual(hypothesis["support"], ["one"])
+
+    def test_proposals_distinguish_counterexamples_from_replication(self):
+        first = self.manifest["experiments"][0]
+        repeated = analyze(self.manifest, self.root)["next_experiments"]
+        self.assertIn("second independent pair", repeated[0]["proposal"])
+        unchanged = copy.deepcopy(first)
+        unchanged.update(id="unchanged", after=copy.deepcopy(first["before"]))
+        self.manifest["experiments"].append(unchanged)
+        counter = analyze(self.manifest, self.root)["next_experiments"]
+        self.assertIn("opposing pairs", counter[0]["proposal"])
+        self.assertNotEqual(repeated, counter)
+
     def test_confounded_and_unknown_are_not_support_or_counterexamples(self):
         first = self.manifest["experiments"][0]
         second = copy.deepcopy(first)

@@ -2,7 +2,7 @@
   "focused_tests": {
     "failures": 0,
     "skipped": 0,
-    "tests": 15
+    "tests": 18
   },
   "python": "3.12.14",
   "device": "not used",
@@ -10,7 +10,7 @@
   "suite": {
     "failures": 1,
     "reason": "Existing cross-queue dependency assertion in test_coordination_queue; not changed by this task",
-    "tests": 310
+    "tests": 313
   },
   "task": "PC1X-059",
   "artifacts": [
@@ -24,7 +24,7 @@
     },
     {
       "path": "tools/pc1x_discovery/engine.py",
-      "sha256": "9ec869a51d10dcb7d66afb06b9150bbeeafde5f6643450a48bac94ebc7c9cb60"
+      "sha256": "a00a789922ae6dbc395b091cf831622bf9f0c360fa884a5b3a983e49855c1f90"
     },
     {
       "path": "tools/pc1x_discovery/synthetic_example.py",
@@ -32,19 +32,19 @@
     },
     {
       "path": "tools/pc1x_discovery/README.md",
-      "sha256": "8e3f9319e6c342a6f43828bf76c4f99af108165d507c7852959a1a35b535c9a3"
+      "sha256": "974afbc47adef1d90e523c9ac2db3c68d65c15970b2b9d21e7eada5624406580"
     },
     {
       "path": "tests/test_pc1x_discovery.py",
-      "sha256": "c6a6d740c4e8d36e00068ca3a82ebabb73ee9eb4047636068dd531ca1cbed293"
+      "sha256": "0b848fcaae7d76feb66c4488219c6c40c8f38b42d717687989b23d4300b739a4"
     },
     {
       "path": "schemas/pc1x-discovery-report.schema.json",
-      "sha256": "20ece1bb1f91d4ed3cfa73b5c633fe6e40d5f4cb4aaba9fb646b2e2fbe54cb66"
+      "sha256": "53267988061371be67aef46a4bb7d62289a85260f593c40d39990baa66ee7cac"
     },
     {
       "path": "coordination/results/PC1X-059/REPORT.md",
-      "sha256": "aa1ec54c83db4aba7ba512aaeda60beca5de1bba9042e833032c1075dd2b0628"
+      "sha256": "d101a42aabd4c6a45acf4316880f84541ff558854372766303e3605ab6b49c12"
     },
     {
       "path": "coordination/results/PC1X-059/historical-observations.json",
@@ -52,10 +52,10 @@
     },
     {
       "path": "coordination/results/PC1X-059/synthetic-report.json",
-      "sha256": "67bf398098ebe31a4367a8247b8f688acb71a9b96aee36e6df540dbc485fcd4a"
+      "sha256": "99f4f84520ad19d0f164f997c785fb8a9865a6a456a84608212e61b72d549718"
     }
   ],
   "hash_convention": "SHA-256 of Git LF-normalized file content",
-  "review_base_commit": "39ce79f",
+  "review_base_commit": "ccf2821",
   "schema_validation": "Synthetic report validated against Draft 2020-12"
 }

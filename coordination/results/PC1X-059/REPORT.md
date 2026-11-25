@@ -28,3 +28,13 @@ Prossimo lavoro offline: confrontare più casi DSP2 con diverso algoritmo eviden
 Le ipotesi sono generate per ogni combinazione di fonte, azione, layout, contesto prima/dopo e offset. Campioni con contesto o layout ignoto, parametri cambiati, confondenti dichiarati o variazioni in altri layer sono separati come uncertain, esclusi da supporto e controesempi. Il layer dichiarato deve esistere nel body. La sorgente è una dichiarazione non verificata: nessuna etichetta abilita valori raw; le maschere XOR restano metadati da valutare prima della pubblicazione. Il report sintetico è stato rigenerato e validato dallo schema nel test mirato. Nessun dato hardware o proprietario è stato acquisito.
 
 Suite completa: l’unico fallimento è `test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist`, relativo a dipendenze tra code; non è una verifica del motore differenziale.
+
+## Seconda revisione
+
+La dimensione del corpo decodificato entra nel raggruppamento ed è esposta per ogni ipotesi. La regressione usa due corpi da 522 e 1.218 byte con la stessa azione e lo stesso contesto dichiarato. Il corpo invariato di dimensione diversa risulta non comparabile.
+
+Una coppia di body PC2 GUI con layout `UNKNOWN` può contribuire all'ipotesi sull'offset assoluto nel corpo, se il contesto è completo e la coppia è priva di confondenti. Il test con un body sintetico da 1.096 byte verifica la presenza del supporto e l'assenza di coordinate relative al layer o di un candidato dell'atlante PC1X.
+
+Le proposte offline dipendono dalle lacune rilevate. Una correlazione con controesempi richiede un confronto delle condizioni iniziali, una correlazione con un solo caso richiede una replica e un gruppo senza coppie idonee richiede di chiarire il contesto. Il motore propone fino a due confronti e indica il risultato discriminante e le verifiche sulle acquisizioni esistenti.
+
+La riesecuzione ha dato 18 test mirati superati e 312 su 313 nella suite generale. L'unico errore resta l'asserzione sulle dipendenze tra le code già riportata sopra. Report sintetico rigenerato e validato. Nessuna operazione MIDI o hardware.

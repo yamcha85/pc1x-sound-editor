@@ -80,6 +80,41 @@ def sample(spec, directory):
     return body
 
 
+def next_experiments(hypotheses):
+    preflight = "Reuse retained local captures and verify baseline hashes and isolation before comparison."
+    proposals = []
+    cases = (
+        (lambda h: h["support"] and h["counterexamples"],
+         "Compare the original control values and actions for the supporting and opposing pairs.",
+         "A repeatable split by initial value distinguishes a conditional change from an inconsistent correlation."),
+        (lambda h: not h["support"] and h["uncertain"],
+         "Review the retained pairs for missing context or isolate the change using existing records.",
+         "An eligible pair can show whether the offset follows the isolated action."),
+        (lambda h: len(h["support"]) == 1 and not h["counterexamples"],
+         "Look for a second independent pair with the same action and context.",
+         "A consistent change supports replication; an eligible unchanged offset is a counterexample."),
+    )
+    for matches, proposal, discriminates in cases:
+        target = next((h for h in hypotheses if matches(h)), None)
+        if target is not None:
+            proposals.append({
+                "priority": len(proposals) + 1,
+                "proposal": f"{target['source']} offset {target['offset']} ({target['body_bytes']} bytes). {proposal}",
+                "discriminates": discriminates,
+                "preflight": preflight,
+            })
+        if len(proposals) == 2:
+            break
+    if not hypotheses:
+        proposals.append({
+            "priority": 1,
+            "proposal": "Find a retained pair with a documented isolated change. No changed offsets were observed.",
+            "discriminates": "A changed body distinguishes a persisted edit from a no-change comparison.",
+            "preflight": preflight,
+        })
+    return proposals
+
+
 def analyze(manifest, directory):
     require_keys(manifest, ("schema_version", "experiments"), "manifest")
     if manifest["schema_version"] != "pc1x-discovery-experiments/1":
@@ -110,7 +145,9 @@ def analyze(manifest, directory):
             if any(spec["layer"] >= layer_count for spec in (before_spec, after_spec)):
                 raise ValueError(f"{ident}: declared layer outside decoded body")
         confounders = list(experiment["confounders"])
-        if experiment["layout"] == "UNKNOWN":
+        pc2_absolute_only = (experiment["source"] == "PC2_GUI"
+                             and before_spec["codec"] == after_spec["codec"] == "decoded_body")
+        if experiment["layout"] == "UNKNOWN" and not pc2_absolute_only:
             confounders.append("layout_unknown")
         for key in ("program", "slot", "os", "layer", "algorithm"):
             if before_spec[key] != after_spec[key]:
@@ -160,18 +197,19 @@ def analyze(manifest, directory):
     groups = {}
     for item in reports:
         key = (item["source"], item["action"], item["layout"],
+               item["before_metadata"]["body_bytes"],
                tuple(item["context"].items()), tuple(item["after_context"].items()))
         groups.setdefault(key, []).append(item)
     for key, experiments in sorted(groups.items()):
-        source = key[0]
+        source, _, _, body_bytes, _, _ = key
+        comparable = [item for item in experiments if not item["confounders"]]
+        uncertain = [item["id"] for item in experiments if item["confounders"]]
+        other_context = [item["id"] for item in reports if item not in experiments]
         offsets = sorted({change["offset"] for item in experiments for change in item["changes"]})
         for offset in offsets:
             support = [item["id"] for item in experiments if any(c["offset"] == offset for c in item["changes"])]
             reference = next(item for item in experiments if item["id"] == support[0])
-            comparable = [item for item in experiments if not item["confounders"]]
             counter = [item["id"] for item in comparable if not any(c["offset"] == offset for c in item["changes"])]
-            uncertain = [item["id"] for item in experiments if item["confounders"]]
-            other_context = [item["id"] for item in reports if item not in experiments]
             comparable_support = [item["id"] for item in comparable if any(c["offset"] == offset for c in item["changes"])]
             masks = sorted({change["xor_mask"] for item in comparable for change in item["changes"]
                             if change["offset"] == offset})
@@ -184,7 +222,8 @@ def analyze(manifest, directory):
                                 and type(field.get("relative_offset")) is int
                                 and type(field.get("width_bytes")) is int
                                 and field["relative_offset"] <= relative < field["relative_offset"] + field["width_bytes"])
-            hypotheses.append({"source": source, "offset": offset, "support": comparable_support, "counterexamples": counter,
+            hypotheses.append({"source": source, "offset": offset, "body_bytes": body_bytes,
+                               "support": comparable_support, "counterexamples": counter,
                                "non_comparable": other_context, "uncertain": uncertain,
                                "action": reference["action"], "layout": reference["layout"],
                                "context": reference["context"], "after_context": reference["after_context"],
@@ -195,7 +234,5 @@ def analyze(manifest, directory):
                                "candidate_id": candidates[0] if len(candidates) == 1 else None})
     hypotheses.sort(key=lambda item: (-len(item["support"]), len(item["counterexamples"]), item["source"], item["offset"]))
     return {"schema_version": "pc1x-discovery-report/1", "experiments": reports, "hypotheses": hypotheses,
-            "next_experiments": [{"priority": 1, "proposal": "Compare already retained isolated examples across contexts.",
-                                  "discriminates": "Stable offset versus contextual or induced changes.",
-                                  "preflight": "Use existing read-only captures; establish provenance before proposing new hardware work."}],
+            "next_experiments": next_experiments(hypotheses),
             "writable_fields": 0, "notice": "Research correlations only; no automatic atlas or allowlist promotion."}
