@@ -881,29 +881,37 @@
       "id": "C-PC1X-059",
       "title": "Matrice copertura profonda motore sonoro e lacune",
       "priority": 0,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-059-engine-coverage-gap-matrix.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-059"
+      "result_dir": "coordination/coordinator-results/C-PC1X-059",
+      "completed_at_utc": "2026-11-25T10:23:58.865Z",
+      "updated_at_utc": "2026-11-25T10:23:58.865Z",
+      "evidence": "Accepted after delegated local Python execution: original matrix/catalog parity, 22 negative mutations rejected; denominator unknown, 0 writable.",
+      "blocking_reason": null
     },
     {
       "id": "C-PC1X-060",
       "title": "Grafo semantico dipendenze e tipi parametrici",
       "priority": 1,
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "C-PC1X-059"
       ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-060-semantic-parameter-dependencies.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-060"
+      "result_dir": "coordination/coordinator-results/C-PC1X-060",
+      "completed_at_utc": "2026-11-25T10:23:58.868Z",
+      "updated_at_utc": "2026-11-25T10:23:58.868Z",
+      "evidence": "Accepted synthetic-only overlay: 7 nodes, 3 scenarios, 3 Python tests passed; no real parameter promotion.",
+      "blocking_reason": null
     },
     {
       "id": "C-PC1X-061",
       "title": "Conformità offline JSON esterna e catalogo Android",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-058"
       ],
@@ -911,7 +919,10 @@
       "task_file": "coordination/coordinator-tasks/C-PC1X-061-android-contract-conformance.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-061",
       "claimed_at_utc": "2026-11-22T07:41:54Z",
-      "updated_at_utc": "2026-11-22T07:41:54Z"
+      "updated_at_utc": "2026-11-25T10:23:58.868Z",
+      "completed_at_utc": "2026-11-25T10:23:58.868Z",
+      "evidence": "Accepted offline Python reference: 5 tests passed including 7 operational vectors; Android runtime parity not certified; general suite 294/295, cross-queue dependency defect remains.",
+      "blocking_reason": null
     }
   ]
 }
