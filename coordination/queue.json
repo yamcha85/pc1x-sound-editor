@@ -1207,13 +1207,16 @@
       "id": "PC1X-063",
       "title": "CPU32 Parameter Interpretation Tracing",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-061"
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-063-cpu32-parameter-tracing.md",
-      "result_dir": "coordination/results/PC1X-063"
+      "result_dir": "coordination/results/PC1X-063",
+      "claimed_at_utc": "2026-11-25T18:46:37Z",
+      "updated_at_utc": "2026-11-25T18:46:37Z",
+      "result_branch": "codex/pc1x-063"
     }
   ]
 }
