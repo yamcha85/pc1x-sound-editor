@@ -2,7 +2,19 @@
   "experiments": [
     {
       "action": "change one toy byte",
+      "after_metadata": {
+        "body_bytes": 1218,
+        "bytes": 1218,
+        "codec": "decoded_body",
+        "timestamp": null
+      },
       "after_sha256": "7087d45b6497221ed7862de9a38b9c368a27f3188c75f0d0fd71ca2924a7defe",
+      "before_metadata": {
+        "body_bytes": 1218,
+        "bytes": 1218,
+        "codec": "decoded_body",
+        "timestamp": null
+      },
       "before_sha256": "170df23d4d726d53d0141e46eec0b2f3795c7d9120bd8a3b57b466eee20186e7",
       "bitfield_hypothesis": true,
       "changes": [

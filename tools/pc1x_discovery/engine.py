@@ -146,6 +146,8 @@ def analyze(manifest, directory):
                                        "little_endian_after": int.from_bytes(b, "little")})
         reports.append({"id": ident, "source": experiment["source"], "action": experiment["action"],
                         "before_sha256": before_spec["sha256"], "after_sha256": after_spec["sha256"],
+                        "before_metadata": {k: before_spec[k] for k in ("codec", "bytes", "body_bytes", "timestamp")},
+                        "after_metadata": {k: after_spec[k] for k in ("codec", "bytes", "body_bytes", "timestamp")},
                         "context": {k: before_spec[k] for k in ("program", "slot", "os", "layer", "algorithm")},
                         "layout": experiment["layout"], "changes": changes, "intervals": intervals,
                         "confounders": sorted(set(confounders)),

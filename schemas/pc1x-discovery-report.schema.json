@@ -1,6 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "PC1X offline differential discovery report",
+  "$defs": {
+    "sampleMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["codec", "bytes", "body_bytes", "timestamp"],
+      "properties": {
+        "codec": { "enum": ["decoded_body", "pc1x_observed_form1"] },
+        "bytes": { "type": "integer", "minimum": 1 },
+        "body_bytes": { "type": "integer", "minimum": 1 },
+        "timestamp": { "type": ["string", "null"] }
+      }
+    }
+  },
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -26,6 +39,8 @@
           "action",
           "before_sha256",
           "after_sha256",
+        "before_metadata",
+        "after_metadata",
           "context",
           "layout",
           "changes",
@@ -60,9 +75,11 @@
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
           },
+          "before_metadata": { "$ref": "#/$defs/sampleMetadata" },
+          "after_metadata": { "$ref": "#/$defs/sampleMetadata" },
           "context": {
             "type": "object",
-            "additionalProperties": false,
+  "additionalProperties": false,
             "required": [
               "program",
               "slot",

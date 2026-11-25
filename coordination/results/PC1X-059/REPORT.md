@@ -11,7 +11,7 @@ Indice metadata in historical-observations.json. Test eseguiti in sola lettura:
 - PC1X Solar Lead User001, filtro isolato: offset decodificato 474, relativo 184, variante e baseline con hash riportati nell'indice. Originale e rollback già verificati identici dal verificatore storico locale.
 - PC1X Solar Lead User001, keymap: offset 453, relativo 163, byte basso del campo candidato che inizia a 162.
 - PC2 Manager Solar Lead: body estratto localmente dall'archivio A1 e B, differenza offset PC2 377, relativo PC2 183. A1 e C differiscono a offset PC2 421, relativo 227. C0→C1 conferma una differenza a 421 per il controllo Clipping nel contesto LOWPASS. I body PC2 usano layout UNKNOWN: gli offset relativi sono quelli documentati dalla sessione PC2, non una conversione universale.
-- DSP2 relativo 199 e byte 227 associato: evidenza documentale PC1X-006, non riprodotta dai file originali in questa esecuzione.
+- PC2 DSP2 SHAPER→SW+SHP: ritrovati gli archivi originali con hash coerenti con PC1X-002/006. Dai body estratti risultano due cambi, offset PC2 393 e 421, documentati come relativi 199 e 227. L'effetto del cambio congiunto sulla PC1X non è dimostrato.
 
 OS e identità sono riferiti dalla sessione storica, non verificati dai byte. PC1X_AUDIO non è stato acquisito o analizzato. Gli hash si riferiscono ai frame per PC1X e ai body estratti per PC2.
 
@@ -19,6 +19,6 @@ OS e identità sono riferiti dalla sessione storica, non verificati dai byte. PC
 
 `python -m unittest discover -s tests -p test_pc1x_discovery.py -v`: 10 test passati. Esempio sintetico e CLI eseguiti. Suite generale: 305 test, 1 failure preesistente test_coordination_queue dovuto alla dipendenza tra code, corretto separatamente nel task PC1X-056 in revisione.
 
-Limiti del prototipo: la correlazione raggruppa per fonte, azione e contesto dichiarato; non identifica autonomamente effetti indotti, normalizzazione, scala o causalità. Non estrae automaticamente un body da archivi PC2 .pc2: l'estrazione locale richiede offset e provenienza documentati. L'output segnala cambi congiunti e casi non comparabili, ma le raccomandazioni di studio sono generiche. La voce DSP2 resta document-only. Non è un sostituto del riesame delle prove né uno strumento di editing.
+Limiti del prototipo: la correlazione raggruppa per fonte, azione e contesto dichiarato; non identifica autonomamente effetti indotti, normalizzazione, scala o causalità. Non estrae automaticamente un body da archivi PC2 .pc2: l'estrazione locale richiede offset e provenienza documentati. L'output segnala cambi congiunti e casi non comparabili, ma le raccomandazioni di studio sono generiche. Non è un sostituto del riesame delle prove né uno strumento di editing.
 
-Prossimo lavoro offline: analizzare gli A/B DSP2 già conservati, se individuabili e con metadata affidabili, e confrontare casi con diverso algoritmo evidenziando i controesempi. Per PC1X, una sola sessione fisica eventuale va proposta dopo l'audit dei dati già disponibili e il consenso specifico dell'utente.
+Prossimo lavoro offline: confrontare più casi DSP2 con diverso algoritmo evidenziando i controesempi e identificare le cause dei cambi congiunti nei dati già disponibili. Per PC1X, una sola sessione fisica eventuale va proposta dopo l'audit dei dati già disponibili e il consenso specifico dell'utente.

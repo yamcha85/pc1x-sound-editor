@@ -43,12 +43,23 @@
       "limitations": "PC2 Solar Lead LOWPASS only; the separate bit 0x04 remains unexplained."
     },
     {
-      "case": "dsp2_function",
+      "case": "pc1x_algorithm_selector_semantics",
       "source": "PC2_GUI",
       "status": "document_only",
+      "reported_pc2_layer_relative_offsets": [180, 183, 227],
+      "reference": "coordination/results/PC1X-002/REPORT.md",
+      "limitations": "The report attributes this set to a PC2 Algorithm 1 to 2 selection; PC1X algorithm identity is not established."
+    },
+    {
+      "case": "dsp2_function",
+      "source": "PC2_GUI",
+      "status": "reproduced_extracted_local_pc2_body",
+      "before_sha256": "9aea4dfad3818afed9476e6a0557e061b55e71a286ef37af2f779cd632c077e9",
+      "after_sha256": "ac59c5a8cae83b747402b6cd1d76938e1c5867a0c15c8145bfaedd070c2bbf5d",
+      "pc2_decoded_offsets": [393, 421],
       "reported_pc2_layer_relative_offsets": [199, 227],
       "reference": "coordination/results/PC1X-006/REPORT.md",
-      "limitations": "GUI observations and side effects are reported; raw A/B were not processed in this run."
+      "limitations": "PC2 Algorithm 2 SHAPER to SW+SHP; GUI observations are reported and the co-change is not proven causal on PC1X."
     }
   ],
   "writable_fields": 0

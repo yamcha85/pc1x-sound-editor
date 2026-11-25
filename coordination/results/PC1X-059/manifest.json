@@ -16,43 +16,44 @@
   "artifacts": [
     {
       "path": "tools/pc1x_discovery/__init__.py",
-      "sha256": "A4B870C51693867322E92BF480B2F360E4A201346B6EAA4B7398B7D998ADB7D1"
+      "sha256": "a4b870c51693867322e92bf480b2f360e4a201346b6eaa4b7398b7d998adb7d1"
     },
     {
       "path": "tools/pc1x_discovery/__main__.py",
-      "sha256": "77845B92C16D00F600DB6AE11A55C66CEDE15F4DF100FB279EB27BCD5368BFD5"
+      "sha256": "77845b92c16d00f600db6ae11a55c66cede15f4df100fb279eb27bcd5368bfd5"
     },
     {
       "path": "tools/pc1x_discovery/engine.py",
-      "sha256": "F9FA40759E13849907417C5B4C249E31F06B473544BDC2DEBB9A2A4D497EDD8A"
+      "sha256": "b57d4284bc4fd0292ba81f6f7a3d43a1671a61538c9ced89d51a7cd1d29a9f32"
     },
     {
       "path": "tools/pc1x_discovery/synthetic_example.py",
-      "sha256": "A7D21E2FA447B592058AB62175B252892748A7B06436CA732D947D4DFB015E93"
+      "sha256": "a7d21e2fa447b592058ab62175b252892748a7b06436ca732d947d4dfb015e93"
     },
     {
       "path": "tools/pc1x_discovery/README.md",
-      "sha256": "A42F15DEED8BBD243AEB98729C5F10B881A0D695E937B759D8900CC876F604E5"
+      "sha256": "a42f15deed8bbd243aeb98729c5f10b881a0d695e937b759d8900cc876f604e5"
     },
     {
       "path": "tests/test_pc1x_discovery.py",
-      "sha256": "DF957F1C6CFB49B1212CB280ACBB77932E8AF41BF1211C90AD56A1AA8677F93E"
+      "sha256": "df957f1c6cfb49b1212cb280acbb77932e8af41bf1211c90ad56a1aa8677f93e"
     },
     {
       "path": "schemas/pc1x-discovery-report.schema.json",
-      "sha256": "481072291AA1DE4C46E5D5453D0F8BDAA90583EB0FBEFC62EC2DDB78C0761923"
+      "sha256": "84b13a88b64b1986fcfb78963603c7225afdc1798e414e14e192e9dc0e490d83"
     },
     {
       "path": "coordination/results/PC1X-059/REPORT.md",
-      "sha256": "3172386A605BF58C9BB33A7A95CE344FF8A187BAD7A89C75D218B4435BB22266"
+      "sha256": "2ff4a4b7a13e16deb7238ef21e9fa343eec6089cd155c5a1f59289d71bd19d6c"
     },
     {
       "path": "coordination/results/PC1X-059/historical-observations.json",
-      "sha256": "795DE9712C1B84A6ED42B436ADF5FDD1778A06022CFE36330AAD52D7D51A6CB1"
+      "sha256": "f5aa450d2b7e2edc7c94376036f93a656418f3e9bda8c73745ee99b1d6906670"
     },
     {
       "path": "coordination/results/PC1X-059/synthetic-report.json",
-      "sha256": "79DD994FE2776F5487AE6DAAD05F7E521497A3F487D9F05F969F1B806837965A"
+      "sha256": "c185772e819b8c929476521f882fc8deae58e66be63d51ce9fe99fa643da15a9"
     }
-  ]
+  ],
+  "hash_convention": "SHA-256 of Git LF-normalized file content"
 }
