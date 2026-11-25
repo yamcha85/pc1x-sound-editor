@@ -1,0 +1,20 @@
+{
+  "source_commit": "2375100",
+  "artifacts": [
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreview.kt",
+      "sha256": "123A9DD0DABD3D95AA1BBF23EAA15B1F6DDF05456C8BD4FE0287B93B64C6A0A2"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreviewTest.kt",
+      "sha256": "566D922FB28B24C6BC4156E362B6AD4C6269F982B5B3A46B783B44C104CAE480"
+    },
+    {
+      "path": "android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "B52968048121B247AF4D98DEC9522D82D80EBD724D15B46AE77CDFCCD9B7BBCE"
+    }
+  ],
+  "task": "PC1X-057",
+  "tablet": "not connected",
+  "result": "passed"
+}

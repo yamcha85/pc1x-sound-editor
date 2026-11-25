@@ -1,0 +1,16 @@
+{
+  "source_commit": "2375100",
+  "artifacts": [
+    {
+      "path": "tests/test_coordination_queue.py",
+      "sha256": "3EC0961E1D2C3D1E852E1F3C1970FB91DE0EFC1F06C25C9008B50DCB98E34CE8"
+    },
+    {
+      "path": "tests/test_coordinator_queue.py",
+      "sha256": "E9B3AEAE316B97D0CEB8A3E26DED436D49F5B63FFCD489D70AF4F97FF20849D8"
+    }
+  ],
+  "task": "PC1X-056",
+  "tablet": "not connected",
+  "result": "passed"
+}
