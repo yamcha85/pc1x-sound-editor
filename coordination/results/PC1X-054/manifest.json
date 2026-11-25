@@ -1,11 +1,11 @@
 {
   "artifacts": [
     {
-      "sha256": "7D344D66CE14497F330633BC28F210ACE048C5F62260C2A719D4833208836A00",
+      "sha256": "2070F8A04B485EB403B6D153A2FDD34A2655C026B33C071012B96503214986C7",
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SemanticDependencyContract.kt"
     },
     {
-      "sha256": "B0D3738777EEC6183EEE7E35426F3493150FE181A36099533164F97D184051D9",
+      "sha256": "BF1AF3C22FC1D5D76CB396120E8B97C3CFFE977CE0602884C9EF3D0E88C0EEEE",
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt"
     },
     {
@@ -13,17 +13,17 @@
       "path": "android/app/src/main/assets/semantic-dependencies.synthetic.json"
     },
     {
-      "sha256": "C308CA663CA6AE23FA38ED78CA94E313B9B678EE4EB13336A62E4B69DE3E63D4",
+      "sha256": "E3D93BE003F51EC98C5994D20FF17D74FA400AC0DED5172AC1ED9B746C5BC1F3",
       "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SemanticDependencyContractTest.kt"
     }
   ],
   "status": "in_progress",
   "jvm": {
     "skipped": 32,
-    "tests": 131,
+    "tests": 133,
     "failures": 0
   },
-  "apk_sha256": "836EB023087340A48614DFC95AB4A21E8517DCE442B0605930EF51887502BF55",
+  "apk_sha256": "49D37D0B427C2DB6FB29F2EFD00E81E0FC0931C8093EC912F1A76E458164D84F",
   "base": "dc9e9eb",
   "task": "PC1X-054"
 }

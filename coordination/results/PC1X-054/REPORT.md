@@ -5,3 +5,5 @@ Il grafo C-PC1X-060 contiene soltanto ID sintetici. L'adattatore ne valida versi
 Build `gradlew.bat :app:testDebugUnitTest :app:assembleDebug` riuscita. 131 test JVM, 0 failure/error, 32 skipped per fixture private. APK SHA256 836EB023087340A48614DFC95AB4A21E8517DCE442B0605930EF51887502BF55. AndroidTest compilati, dispositivo ADB assente, nessun test UI eseguito.
 
 Restano da completare: mapping dei blocchi reali con evidenze, navigazione gerarchica completa e test Compose su tablet/emulatore. Il contratto C-PC1X-060 non collega gli ID sintetici a quelli reali e non dimostra l'applicabilità degli algoritmi, quindi tale mapping non può essere derivato da questo grafo. Il task resta in_progress e il codice su branch.
+
+Aggiornamento: aggiunta la consultazione del grafo sintetico con dipendenze e motivi di incertezza. I valori numerici duplicati nei domini decimali sono rifiutati e le stringhe sono controllate nel tipo originale. Build debug e 133 test JVM riusciti, 32 skipped. AndroidTest assemblati ma non eseguiti: tablet non disponibile. La navigazione dei blocchi reali dipende ancora da evidenza non presente nel grafo.

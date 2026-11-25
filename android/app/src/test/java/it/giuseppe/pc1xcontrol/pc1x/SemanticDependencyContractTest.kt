@@ -55,4 +55,25 @@ class SemanticDependencyContractTest {
             fail("Boolean accepted as integer")
         } catch (_: IllegalArgumentException) { }
     }
+
+    @Test fun decimalDomainsRejectNumericallyDuplicateValues() {
+        val value = fixture()
+        val node = value.getJSONArray("nodes").getJSONObject(0)
+        node.put("value_type", "decimal")
+        node.put("allowed_values", org.json.JSONArray().put(1).put(1.0))
+        try {
+            SemanticDependencyContract.parse(value.toString())
+            fail("Duplicate numeric values accepted")
+        } catch (_: IllegalArgumentException) { }
+    }
+
+    @Test fun unknownVisibilityIsShownAndFalseVisibilityIsHidden() {
+        val value = fixture()
+        val node = value.getJSONArray("nodes").getJSONObject(0)
+        node.getJSONObject("visible_when").put("state", "false")
+        val graph = SemanticDependencyContract.parse(value.toString())
+        assertEquals(6, graph.visibleNodes().size)
+        assertTrue(graph.visibleNodes().all { it.visibility == "unknown" })
+        assertFalse(graph.editable)
+    }
 }

@@ -83,6 +83,24 @@ internal fun ParameterCatalogPanel() {
             else "Research graph unavailable · editing disabled",
             style = MaterialTheme.typography.bodySmall
         )
+        var showResearchGraph by rememberSaveable { mutableStateOf(false) }
+        OutlinedButton(onClick = { showResearchGraph = !showResearchGraph }) {
+            Text(if (showResearchGraph) "HIDE RESEARCH GRAPH" else "VIEW RESEARCH GRAPH")
+        }
+        if (showResearchGraph) {
+            val graph = semantic.getOrNull()
+            if (graph == null) {
+                Text("Unable to validate the research graph. Editing remains disabled.")
+            } else {
+                Text("Synthetic relationships only · not a map of the PC1X sound engine.")
+                graph.visibleNodes().forEach { node ->
+                    Text(node.id, style = MaterialTheme.typography.labelLarge)
+                    Text("Scope: ${node.scope} · visibility: ${node.visibility} · editing: disabled")
+                    Text("Dependencies: ${node.requires.joinToString().ifEmpty { "none" }}")
+                    Text(node.reason, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
         ExternalPatchPanel(catalog)
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), shape = RoundedCornerShape(14.dp)) {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {

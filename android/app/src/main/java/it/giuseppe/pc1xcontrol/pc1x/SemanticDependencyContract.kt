@@ -9,6 +9,7 @@ internal object SemanticDependencyContract {
                     val visibility: String, val editability: String, val reason: String)
     data class Graph(val nodes: List<Node>) {
         val editable = false
+        fun visibleNodes(): List<Node> = nodes.filter { it.visibility != "false" }
     }
 
     private fun keys(value: JSONObject) = value.keys().asSequence().toSet()
@@ -66,7 +67,7 @@ internal object SemanticDependencyContract {
             val visible = condition("visible_when", setOf("true", "false", "unknown"))
             val editable = condition("editable_when", setOf("false", "unknown"))
             require(refs.isEmpty() || visible == "unknown") { "Unverified dependencies" }
-            val type = node.opt("value_type")
+            val type = string(node, "value_type")
             require(type in setOf("unknown", "string", "boolean", "integer", "decimal")) { "Invalid value type" }
             if (type == "unknown") require(node.isNull("allowed_values")) { "Unknown domain must be null" }
             else {
@@ -82,7 +83,8 @@ internal object SemanticDependencyContract {
                         "decimal" -> value is Number && value.toDouble().isFinite()
                         else -> false
                     }
-                    require(valid && value != null && seen.add(type.toString() to value)) { "Invalid typed domain" }
+                    val normalized = if (type == "decimal" && value is Number) value.toDouble() else value
+                    require(valid && normalized != null && seen.add(type to normalized)) { "Invalid typed domain" }
                 }
             }
             require(node.getJSONArray("evidence_refs").length() == 0) { "Unverified evidence" }
