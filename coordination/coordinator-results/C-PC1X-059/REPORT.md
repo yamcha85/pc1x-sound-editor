@@ -75,3 +75,17 @@ Verifica JavaScript effettivamente eseguita sui due JSON originali GitHub dopo `
 ## 2026-11-23 — conteggi globali tipizzati
 
 Corretto `validate_coverage.py`: `candidate_total` e `write_verified_total` ora richiedono esattamente `int` (non `bool`), evitando la semantica Python `False == 0`. Aggiunte due mutazioni negative al self-test (`candidate_total=True`, `write_verified_total=False`). Verifica JavaScript separata sui dati JSON originali GitHub: baseline PASS e 2/2 mutazioni respinte. **La CLI Python sui file originali non è stata eseguita**, quindi il gate finale resta aperto. Nessun cambiamento di accessibilità: 0/56 writable.
+
+## Verifica Python del 25 novembre 2026
+
+Il validatore ha letto la matrice e il catalogo Android originali con Python 3.12.14. Esito PASS, exit 0, con 10 mutazioni della matrice e 12 del catalogo rifiutate. La parità copre 56 ID unici in 13 famiglie, categorie sorgente e 0 campi scrivibili. Il denominatore per il motore resta sconosciuto.
+
+La matrice di ricerca è invariata. Il validatore ora controlla che i riferimenti puntino a file effettivi del repository, che lo stato dell'evidenza e le lacune siano espliciti e che l'OS 1.01 resti qualificato come riportato. Il caricamento rifiuta chiavi JSON duplicate e costanti non finite. Letture necessarie per interpretare la matrice: PC1X-047, C-PC1X-053, C-PC1X-057/058 e GAP-ANALYSIS.md.
+
+Comando dalla radice:
+
+```sh
+python coordination/coordinator-results/C-PC1X-059/validate_coverage.py coordination/coordinator-results/C-PC1X-059/coverage-matrix.json --self-test android/app/src/main/assets/parameter_catalog.json
+```
+
+Questi risultati sostituiscono i limiti di esecuzione Python annotati nelle sezioni storiche sopra. Dati e risultati riproducibili nel manifest. La verifica è statica e non verifica l'identità OS o una capacità hardware.

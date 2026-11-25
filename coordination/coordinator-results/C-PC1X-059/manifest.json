@@ -1,0 +1,29 @@
+{
+  "task": "C-PC1X-059",
+  "input_revision": "6710d9f0436a43fde58984d49d2fa71c7774cc81",
+  "python": "3.12.14",
+  "environment": "Windows, local isolated virtual environment",
+  "scope": "offline metadata, no MIDI or device operations",
+  "results": [
+    {
+      "command": [
+        "python",
+        "coordination/coordinator-results/C-PC1X-059/validate_coverage.py",
+        "coordination/coordinator-results/C-PC1X-059/coverage-matrix.json",
+        "--self-test",
+        "android/app/src/main/assets/parameter_catalog.json"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: baseline, 10 matrix negative mutations, 12 catalog negative mutations, catalog parity=True",
+      "stderr": ""
+    }
+  ],
+  "sha256_lf_normalized": {
+    "android/app/src/main/assets/parameter_catalog.json": "4fd93dbafb0dbb77c8cff65582df0950feee6270fb343eb106d1f198234ed40d",
+    "coordination/coordinator-results/C-PC1X-059/coverage-matrix.json": "d246acff37b08e08387d54a829465de4551061f1b784ecd845d31cd3dd546eb2",
+    "coordination/coordinator-results/C-PC1X-059/GAP-ANALYSIS.md": "83acf82ac4163f61ae7d6f017ac91f08722c87cc0b6d230ec11ac3629c965402",
+    "coordination/coordinator-results/C-PC1X-059/REPORT.md": "3d1547b31ca7eae2818a127a412db47803499901e055324eca9750f41c97e2bf",
+    "coordination/coordinator-results/C-PC1X-059/validate_coverage.py": "8203808c24515961804b1e3d60c14e48e074a0e8c33b967951c30c129787de2c",
+    "schemas/pc1x-layer-field-atlas-v0.14.json": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4"
+  }
+}
