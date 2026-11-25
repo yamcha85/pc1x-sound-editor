@@ -1107,13 +1107,16 @@
       "id": "PC1X-058",
       "title": "Filter Coarse: audit locale e prototipo offline end-to-end",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-058-first-parameter-offline.md",
       "result_dir": "coordination/results/PC1X-058",
       "created_at_utc": "2026-11-25T10:48:49.555Z",
-      "claimed_at_utc": "2026-11-25T10:50:33Z"
+      "claimed_at_utc": "2026-11-25T10:50:33Z",
+      "result_branch": "codex/pc1x-058",
+      "result_commit": "51285f4",
+      "submitted_at_utc": "2026-11-25T10:53:27Z"
     }
   ]
 }
