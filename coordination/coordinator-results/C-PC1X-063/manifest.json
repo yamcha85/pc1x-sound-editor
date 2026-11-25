@@ -1,0 +1,26 @@
+{
+  "task": "C-PC1X-063",
+  "scope": "offline evidence contract only",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-063/experimental-contract.json",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-063/preflight-vectors.json",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-063/REPORT.md",
+      "storage": "git"
+    }
+  ],
+  "review": "coordination/reviews/PC1X-058-review-2026-11-25.md",
+  "checks": {
+    "synthetic_reference_vectors": 6,
+    "write_enabled": false,
+    "hardware_tests": 0,
+    "independent_gradle_tests": 0
+  },
+  "next_gate": "specific user consent plus verified backup and algorithm context"
+}
