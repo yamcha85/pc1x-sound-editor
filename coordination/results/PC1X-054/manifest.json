@@ -17,13 +17,15 @@
       "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SemanticDependencyContractTest.kt"
     }
   ],
-  "status": "in_progress",
+  "status": "submitted",
   "jvm": {
     "skipped": 32,
     "tests": 134,
     "failures": 0
   },
-  "apk_sha256": "F15FAB7D982361EEC4DC1125733A8CDED09709426DE1AA9474E5F1095D1B5C4A",
+  "apk_sha256": "7F8FE6F959F3F1F54767F3C823E7C843603A9F5F753DBEE2779DA2C36F8058DC",
   "base": "dc9e9eb",
-  "task": "PC1X-054"
+  "task": "PC1X-054",
+  "python_result": "295 tests, 1 pre-existing cross-queue failure",
+  "ui_test_result": "compiled, not executed: no device or emulator image"
 }
