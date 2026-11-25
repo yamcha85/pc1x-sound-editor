@@ -1,0 +1,330 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X offline differential discovery report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiments",
+    "hypotheses",
+    "next_experiments",
+    "writable_fields",
+    "notice"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "pc1x-discovery-report/1"
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "action",
+          "before_sha256",
+          "after_sha256",
+          "context",
+          "layout",
+          "changes",
+          "intervals",
+          "confounders",
+          "multi_offset",
+        "contiguous_multibyte_hypothesis",
+        "synthetic_multibyte_hypotheses",
+          "bitfield_hypothesis",
+          "writable"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "PC2_GUI",
+              "PC1X_READBACK",
+              "PC1X_AUDIO",
+              "SYNTHETIC"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "before_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "after_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "program",
+              "slot",
+              "os",
+              "layer",
+              "algorithm"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "algorithm": {
+                "type": "string"
+              }
+            }
+          },
+          "layout": {
+            "enum": [
+              "UNKNOWN",
+              "pc1x_observed_290_232"
+            ]
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "offset",
+                "xor_mask",
+                "region",
+                "layer_index",
+                "layer_relative_offset"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "xor_mask": {
+                  "type": "string",
+                  "pattern": "^[0-9A-F]{2}$"
+                },
+                "region": {
+                  "enum": [
+                    "unclassified",
+                    "common_candidate",
+                    "layer_candidate"
+                  ]
+                },
+                "layer_index": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "layer_relative_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "before": {
+                  "type": "string"
+                },
+                "after": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "intervals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "end"
+              ],
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "confounders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "multi_offset": {
+            "type": "boolean"
+          },
+          "contiguous_multibyte_hypothesis": {
+            "type": "boolean"
+          },
+          "synthetic_multibyte_hypotheses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["start", "end", "big_endian_before", "big_endian_after", "little_endian_before", "little_endian_after"],
+              "properties": {
+                "start": { "type": "integer", "minimum": 0 },
+                "end": { "type": "integer", "minimum": 0 },
+                "big_endian_before": { "type": "integer", "minimum": 0 },
+                "big_endian_after": { "type": "integer", "minimum": 0 },
+                "little_endian_before": { "type": "integer", "minimum": 0 },
+                "little_endian_after": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          "bitfield_hypothesis": {
+            "type": "boolean"
+          },
+          "writable": {
+            "const": false
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "offset",
+          "support",
+          "counterexamples",
+          "non_comparable",
+          "observed_xor_masks",
+          "cochanged_offsets",
+          "synthetic_value_pairs",
+          "confidence",
+          "reason",
+          "blockers",
+          "candidate_id"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "PC2_GUI",
+              "PC1X_READBACK",
+              "PC1X_AUDIO",
+              "SYNTHETIC"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "support": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counterexamples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "non_comparable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observed_xor_masks": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^[0-9A-F]{2}$" }
+          },
+          "cochanged_offsets": {
+            "type": "array",
+            "items": { "type": "integer", "minimum": 0 }
+          },
+          "synthetic_value_pairs": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "string", "pattern": "^[0-9A-F]{2}$" }
+            }
+          },
+          "confidence": {
+            "const": "unverified_correlation"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "next_experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "priority",
+          "proposal",
+          "discriminates",
+          "preflight"
+        ],
+        "properties": {
+          "priority": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "proposal": {
+            "type": "string"
+          },
+          "discriminates": {
+            "type": "string"
+          },
+          "preflight": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "writable_fields": {
+      "const": 0
+    },
+    "notice": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "focused_tests": {
+    "failures": 0,
+    "skipped": 0,
+    "tests": 10
+  },
+  "python": "3.12.14",
+  "device": "not used",
+  "base_commit": "60cfce3",
+  "suite": {
+    "failures": 1,
+    "reason": "pre-existing cross-queue test, correction in PC1X-056",
+    "tests": 305
+  },
+  "task": "PC1X-059",
+  "artifacts": [
+    {
+      "path": "tools/pc1x_discovery/__init__.py",
+      "sha256": "A4B870C51693867322E92BF480B2F360E4A201346B6EAA4B7398B7D998ADB7D1"
+    },
+    {
+      "path": "tools/pc1x_discovery/__main__.py",
+      "sha256": "77845B92C16D00F600DB6AE11A55C66CEDE15F4DF100FB279EB27BCD5368BFD5"
+    },
+    {
+      "path": "tools/pc1x_discovery/engine.py",
+      "sha256": "F9FA40759E13849907417C5B4C249E31F06B473544BDC2DEBB9A2A4D497EDD8A"
+    },
+    {
+      "path": "tools/pc1x_discovery/synthetic_example.py",
+      "sha256": "A7D21E2FA447B592058AB62175B252892748A7B06436CA732D947D4DFB015E93"
+    },
+    {
+      "path": "tools/pc1x_discovery/README.md",
+      "sha256": "A42F15DEED8BBD243AEB98729C5F10B881A0D695E937B759D8900CC876F604E5"
+    },
+    {
+      "path": "tests/test_pc1x_discovery.py",
+      "sha256": "DF957F1C6CFB49B1212CB280ACBB77932E8AF41BF1211C90AD56A1AA8677F93E"
+    },
+    {
+      "path": "schemas/pc1x-discovery-report.schema.json",
+      "sha256": "481072291AA1DE4C46E5D5453D0F8BDAA90583EB0FBEFC62EC2DDB78C0761923"
+    },
+    {
+      "path": "coordination/results/PC1X-059/REPORT.md",
+      "sha256": "3172386A605BF58C9BB33A7A95CE344FF8A187BAD7A89C75D218B4435BB22266"
+    },
+    {
+      "path": "coordination/results/PC1X-059/historical-observations.json",
+      "sha256": "795DE9712C1B84A6ED42B436ADF5FDD1778A06022CFE36330AAD52D7D51A6CB1"
+    },
+    {
+      "path": "coordination/results/PC1X-059/synthetic-report.json",
+      "sha256": "79DD994FE2776F5487AE6DAAD05F7E521497A3F487D9F05F969F1B806837965A"
+    }
+  ]
+}

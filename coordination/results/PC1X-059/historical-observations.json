@@ -1,0 +1,55 @@
+{
+  "schema_version": "pc1x-discovery-historical-index/1",
+  "scope": "Metadata only; PC2 and PC1X evidence remain separate.",
+  "observations": [
+    {
+      "case": "filter_coarse",
+      "source": "PC1X_READBACK",
+      "status": "reproduced_local_frames",
+      "before_sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "after_sha256": "ee43422a839917bbbc5a23136abfb0901e26998fb19ab54f7097e66ad8ec6566",
+      "decoded_offsets": [474],
+      "layer_relative_offsets": [184],
+      "limitations": "Solar Lead User 001 and OS 1.01 reported externally; audio semantics and units remain unknown."
+    },
+    {
+      "case": "keymap_low_byte",
+      "source": "PC1X_READBACK",
+      "status": "reproduced_local_frames",
+      "before_sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "after_sha256": "e0e5e021e428c035a88b80452d1b9d3b2172923d89e2c85a313db030800c1626",
+      "decoded_offsets": [453],
+      "layer_relative_offsets": [163],
+      "limitations": "This is the low byte within the candidate two-byte field starting at relative 162; identity and semantics remain scoped."
+    },
+    {
+      "case": "dsp1_function",
+      "source": "PC2_GUI",
+      "status": "reproduced_extracted_local_pc2_body",
+      "before_sha256": "4a72cf7805b310af8e596bc4a1d2b73eb54b0a96d83f155f39c6d17f2e701efa",
+      "after_sha256": "7d054de5162c07212529a43250b1bc0a206814999ed5956f141dcdad74bbef64",
+      "pc2_decoded_offsets": [377],
+      "reported_pc2_layer_relative_offsets": [183],
+      "limitations": "PC2 Solar Lead only. The PC1X layout projection is not established by this comparison."
+    },
+    {
+      "case": "clipping_control",
+      "source": "PC2_GUI",
+      "status": "reproduced_extracted_local_pc2_body",
+      "before_sha256": "8b440b7bbdde299662ca6e8b46d59e35811a56051f4d4cf4628e1991bd4df083",
+      "after_sha256": "507913d141199fc61974e8afe5ce4bdfc4443c727f87e95d7d3c029863fe48b2",
+      "pc2_decoded_offsets": [421],
+      "reported_pc2_layer_relative_offsets": [227],
+      "limitations": "PC2 Solar Lead LOWPASS only; the separate bit 0x04 remains unexplained."
+    },
+    {
+      "case": "dsp2_function",
+      "source": "PC2_GUI",
+      "status": "document_only",
+      "reported_pc2_layer_relative_offsets": [199, 227],
+      "reference": "coordination/results/PC1X-006/REPORT.md",
+      "limitations": "GUI observations and side effects are reported; raw A/B were not processed in this run."
+    }
+  ],
+  "writable_fields": 0
+}
