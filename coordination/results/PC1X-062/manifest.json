@@ -1,0 +1,67 @@
+{
+  "task": "PC1X-062",
+  "tested_source_commit": "570a6a959194ab868b260f2fa8a8cf74705af46c",
+  "pinned_pc1x_061_commit": "f058b3ddf85e9aefd8cce18095ed58308c9b6d39",
+  "scope": "OS 2.02 Primary factory bank, offline",
+  "findings": {
+    "records": 128,
+    "descriptor_windows": 416,
+    "new_candidates": 0,
+    "writable_fields": 0
+  },
+  "verification": {
+    "focused_passed": 52,
+    "full_passed": 340,
+    "full_failed": 1,
+    "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist",
+    "outputs_valid_against_schema": true,
+    "repeatable_aggregate": true
+  },
+  "inputs": {
+    "storage": "local_only except atlas",
+    "sha256": {
+      "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+      "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+      "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-062/REPORT.md",
+      "storage": "git",
+      "bytes": 5581,
+      "sha256": "8c7eea7fc4c19d968a199e041c7d65c847fb980080c0001eb0a8f3840bfc495d"
+    },
+    {
+      "path": "coordination/results/PC1X-062/summary.json",
+      "storage": "git",
+      "bytes": 1810,
+      "sha256": "c6bba6a2184e6265b948611017053b9a154e284c5ef1c2accbd85c3b432c5b17"
+    },
+    {
+      "path": "schemas/pc1x-factory-mining.schema.json",
+      "storage": "git",
+      "bytes": 10341,
+      "sha256": "f9620a0722cb852c1e5dbff1e11e28a17e3e4204435c0664dcadbd4e6e0cefe0"
+    },
+    {
+      "path": "tests/test_pc1x_factory_miner.py",
+      "storage": "git",
+      "bytes": 8099,
+      "sha256": "c85c0576159ed77ba605a559a9cbed086a89573d9d73e085bf5b1c88d6014084"
+    },
+    {
+      "path": "tools/pc1x_discovery/factory_miner.py",
+      "storage": "git",
+      "bytes": 14862,
+      "sha256": "0722397e0c81a57887d9023becbad794c85d461245ea65f1b3b16348e7692d0b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/primary-v1-local.json",
+      "storage": "local_only",
+      "bytes": 183049,
+      "sha256": "7f51b78d89ff613c89cac1bade4fa3192df6edc1dea03cd7da348855c640a3dd"
+    }
+  ]
+}

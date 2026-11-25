@@ -1,0 +1,73 @@
+{
+  "task": "PC1X-060",
+  "base_main": "1b6703b",
+  "discovery_commit": "4c3412f600ffbc7e85a58f188418bdebe4bd8c1c",
+  "python": "3.12.14",
+  "hardware_tested": false,
+  "writable_fields": 0,
+  "paired_audit": {
+    "pairs": 20,
+    "contexts": 10,
+    "induced_pairs": 1,
+    "novel_findings": 1,
+    "negative_fit_points": 4,
+    "positive_points": 4,
+    "reflected_matches": 4,
+    "comparison_points": 3,
+    "comparison_matches": 2
+  },
+  "checks": {
+    "focused": {
+      "passed": 26,
+      "failed": 0
+    },
+    "full": {
+      "passed": 320,
+      "failed": 1,
+      "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist"
+    },
+    "detailed_schema": "passed locally",
+    "public_schema": "passed"
+  },
+  "storage": {
+    "published": "aggregate counts and reviewed qualitative results",
+    "local_only": [
+      "annotated-input-local.json",
+      "discovery-local.json",
+      "historical-local.json",
+      "cross-field-local.json",
+      "retained and extracted binary data"
+    ]
+  },
+  "hash_convention": "SHA-256 of LF-normalized Git file content",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-060/REPORT.md",
+      "sha256": "8da07b7eeec7616bc2592dc94a02473ece9b1eccbc5ed06d7ee5cdbacbdf14ea"
+    },
+    {
+      "path": "coordination/results/PC1X-060/summary.json",
+      "sha256": "8a734ae4f16a1cb3ba7ad6ab978aafd1b19592b2497fe314658cdad96d0ca2be"
+    },
+    {
+      "path": "schemas/pc1x-semantic-codec.schema.json",
+      "sha256": "dfadfc52e2f22b417a73e533c638f141f11c6b14ff9fe468bda7419a903fe36d"
+    },
+    {
+      "path": "tests/test_pc1x_semantic.py",
+      "sha256": "4668d659ae76e303fc14564d690cb9b4f0ea9fe770c5d05d5bbe3ce2f3fb7983"
+    },
+    {
+      "path": "tools/pc1x_discovery/semantic.py",
+      "sha256": "c7f71f82b15bbc8368a52425f21e8cfd0bea7e02bb07cf57843f0e06e9329cf7"
+    },
+    {
+      "path": "tools/pc1x_discovery/semantic_audit.py",
+      "sha256": "c624de006127caad6a065a59c99164d41d84ccb461cba436f0d97fbbdfdafca8"
+    },
+    {
+      "path": "tools/pc1x_discovery/README.md",
+      "sha256": "d8f49685a764d6991ca53edd11139ac6b8303830d38266155490eba80ca6e1dd"
+    }
+  ]
+}

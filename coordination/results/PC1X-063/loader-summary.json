@@ -1,0 +1,113 @@
+{
+  "schema_version": "pc1x-cpu32-loader-audit/1",
+  "visibility": "aggregate",
+  "os_version": "2.02",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "source_inventory": {
+    "primary_records": 128,
+    "descriptor_windows": 416
+  },
+  "algorithm_diagnostic": {
+    "status_bit": 15,
+    "control_bit": 12,
+    "counter_limit": 1000,
+    "direct_call_sites": 2,
+    "common_external_status_control_word": true
+  },
+  "runtime_object_lookup": {
+    "root_range": [
+      96,
+      159
+    ],
+    "levels": 2,
+    "entry_width_bytes": 4,
+    "root_write_sites": 1,
+    "directory_caller_sites": 104,
+    "relative_reader_caller_sites": 83,
+    "typed_calls_in_diagnostic_callers": 2,
+    "bounds_and_empty_entries": {
+      "cases": 50,
+      "successful": 50,
+      "populated_routes": 4,
+      "rejected_or_empty_routes": 46
+    },
+    "relative_word_projection": {
+      "cases": 10,
+      "successful": 10,
+      "high_word_cases": 2
+    }
+  },
+  "factory_header_replay": {
+    "normalized_common_type": 138,
+    "records_by_partition": {
+      "adjacent_banks": 393,
+      "anchor": 2,
+      "discovery": 101,
+      "holdout": 25
+    },
+    "full_agreement_by_partition": {
+      "adjacent_banks": 393,
+      "anchor": 2,
+      "discovery": 101,
+      "holdout": 25
+    },
+    "type_matches": 521,
+    "id_matches": 521,
+    "length_matches": 521,
+    "name_aligned_payload_matches": 521
+  },
+  "program_callers": {
+    "lookup_sites_with_literal_program_type": 11,
+    "lookup_returns_forwarded_to_payload_reader": 1,
+    "record_pointer_models": 3,
+    "payload_returns_forwarded_to_scanner": 2
+  },
+  "tag_dispatch_frontier": {
+    "tag_scanners": 2,
+    "scan_targets": [
+      65,
+      104
+    ],
+    "tag_dispatch_slots": 128,
+    "bootstrap_pointer_copy_counts": [
+      253,
+      353
+    ],
+    "bootstrap_slots_pointing_to_illegal": 128,
+    "fixed_tag_bindings": [
+      {
+        "tag": 4,
+        "block_length": 1
+      },
+      {
+        "tag": 65,
+        "block_length": 32
+      }
+    ],
+    "initial_primary_payload_tags": [
+      8
+    ],
+    "primary_payloads_with_known_initial_tag_binding": 0
+  },
+  "factory_layout_controls": {
+    "records_outside_direct_tag_range": 128,
+    "first_descriptor_trials": {
+      "anchor": 2,
+      "discovery": 101,
+      "holdout": 25
+    },
+    "first_descriptor_predictions": {
+      "anchor": 0,
+      "discovery": 0,
+      "holdout": 0
+    }
+  },
+  "verified_filter_coarse_conversions": 0,
+  "writable_fields": 0
+}

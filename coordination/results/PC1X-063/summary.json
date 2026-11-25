@@ -1,0 +1,244 @@
+{
+  "schema_version": "pc1x-cpu32-parameter-audit/1",
+  "visibility": "aggregate",
+  "os_version": "2.02",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "decoder": {
+    "name": "Capstone M68K_020 big-endian subset",
+    "version": "5.0.7"
+  },
+  "source_inventory": {
+    "primary_records": 128,
+    "descriptor_windows": 416,
+    "unclassified_positions": 35,
+    "captured_reference_windows": 8,
+    "adjacent_length_chained_records": [
+      128,
+      128,
+      137
+    ]
+  },
+  "mapping": {
+    "raw_absolute_words": 55,
+    "rooted_absolute_sites": 19,
+    "tested_maps": [
+      {
+        "delta": 0,
+        "raw_targets_at_framed_entries": 7,
+        "rooted_absolute_sites_at_code": 19,
+        "rooted_absolute_sites_at_framed_entries": 6,
+        "absolute_sites_at_diagnostic_text": 17
+      },
+      {
+        "delta": 2,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 5,
+        "rooted_absolute_sites_at_framed_entries": 0,
+        "absolute_sites_at_diagnostic_text": 0
+      },
+      {
+        "delta": -2,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 7,
+        "rooted_absolute_sites_at_framed_entries": 0,
+        "absolute_sites_at_diagnostic_text": 0
+      },
+      {
+        "delta": 256,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 11,
+        "rooted_absolute_sites_at_framed_entries": 0,
+        "absolute_sites_at_diagnostic_text": 3
+      },
+      {
+        "delta": -256,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 6,
+        "rooted_absolute_sites_at_framed_entries": 0,
+        "absolute_sites_at_diagnostic_text": 1
+      },
+      {
+        "delta": 65536,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 7,
+        "rooted_absolute_sites_at_framed_entries": 0,
+        "absolute_sites_at_diagnostic_text": 0
+      },
+      {
+        "delta": -65536,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 3,
+        "rooted_absolute_sites_at_framed_entries": 0,
+        "absolute_sites_at_diagnostic_text": 0
+      },
+      {
+        "delta": 131072,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 5,
+        "rooted_absolute_sites_at_framed_entries": 0,
+        "absolute_sites_at_diagnostic_text": 0
+      },
+      {
+        "delta": -131072,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 0,
+        "rooted_absolute_sites_at_framed_entries": 0,
+        "absolute_sites_at_diagnostic_text": 0
+      }
+    ]
+  },
+  "flow": {
+    "framed_entries": 711,
+    "routine_entries": 1754,
+    "instructions_before_switches": 49509,
+    "rooted_instructions": 55670,
+    "code_spans": 438,
+    "populated_transport_blocks": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "relative_branch_sites": 5060,
+    "decode_stop_sites": 5,
+    "unresolved_transfer_sites": 822
+  },
+  "dispatch": {
+    "bounded_switches": 55,
+    "switch_entries": 612,
+    "switch_targets_reached": 612,
+    "converged": true,
+    "indirect_sites": 822,
+    "same_origin_indirect_targets": 20,
+    "external_pointer_slots": 0,
+    "external_slots_with_candidate_initializers": 0,
+    "static_code_pointer_runs": 56,
+    "rooted_references_to_run_starts": 0
+  },
+  "handler_records": {
+    "five_method_candidates": 56,
+    "referenced_headers": 32,
+    "header_reference_sites": 67,
+    "confirmed_registration_sites": 3,
+    "explicitly_registered_headers": 2,
+    "registry_slots": 1,
+    "registration_sites_on_program_diagnostic_route": 2,
+    "conditional_dispatch_sites": 34,
+    "conditional_dispatch_alternatives": 68,
+    "distinct_conditional_destinations": 4,
+    "referenced_method_indexes": 2
+  },
+  "diagnostics": {
+    "references": {
+      "algorithm_diagnostic": 1,
+      "loading": 2,
+      "object": 1,
+      "program": 5,
+      "sysex": 8
+    },
+    "direct_paths": {
+      "program_to_algorithm_diagnostic": 1,
+      "sysex_to_algorithm_diagnostic": 2,
+      "program_to_loading": 1,
+      "sysex_to_loading": 2,
+      "object_to_algorithm_diagnostic": 0
+    },
+    "direct_path_lengths": {
+      "program_to_algorithm_diagnostic": [
+        9
+      ],
+      "sysex_to_algorithm_diagnostic": [
+        18,
+        20
+      ],
+      "program_to_loading": [
+        8
+      ],
+      "sysex_to_loading": [
+        17,
+        19
+      ],
+      "object_to_algorithm_diagnostic": []
+    },
+    "paths_with_indirect_provenance": {
+      "program_to_algorithm_diagnostic": 1,
+      "sysex_to_algorithm_diagnostic": 2,
+      "program_to_loading": 1,
+      "sysex_to_loading": 2,
+      "object_to_algorithm_diagnostic": 0
+    }
+  },
+  "bank_provenance": {
+    "numeric_pointer_hits": {
+      "program_roots": 3,
+      "descriptors": 1,
+      "filter_coarse": 7
+    },
+    "ordered_table_candidates": {
+      "absolute32": 0,
+      "image_relative32": 0,
+      "bank_relative32": 0,
+      "bank_relative16": 0,
+      "bank_relative_words16": 0,
+      "block_relative16": 0
+    },
+    "rooted_operands_in_primary": 0,
+    "anchored_reads": 0,
+    "memory_copy_loops": 2,
+    "copy_loops_from_primary": 0,
+    "adjacent_byte_displacement_controls": [
+      53,
+      16
+    ],
+    "unclassified_positions_with_displacement_hits": 20
+  },
+  "parameter_loads": {
+    "filter_coarse_candidate_unverified": {
+      "descriptor_displacement": 36,
+      "expanded_layer_displacement": 0,
+      "anchored_reads": 0
+    },
+    "filter_source1_depth_candidate": {
+      "descriptor_displacement": 14,
+      "expanded_layer_displacement": 0,
+      "anchored_reads": 0
+    },
+    "filter_max_depth_candidate": {
+      "descriptor_displacement": 22,
+      "expanded_layer_displacement": 0,
+      "anchored_reads": 0
+    },
+    "dsp1_function_selector_candidate": {
+      "descriptor_displacement": 53,
+      "expanded_layer_displacement": 0,
+      "anchored_reads": 0
+    },
+    "dsp2_function_selector_candidate": {
+      "descriptor_displacement": 6,
+      "expanded_layer_displacement": 0,
+      "anchored_reads": 0
+    },
+    "keymap_id_candidate": {
+      "descriptor_displacement": 0,
+      "expanded_layer_displacement": 1,
+      "anchored_reads": 0
+    }
+  },
+  "filter_coarse_screen": {
+    "unanchored_plus_two_reads_with_immediate_sign_extension": 11,
+    "sign_extended_then_immediate_offset": 0
+  },
+  "evidence": {
+    "verified_parameter_interpretations": 0,
+    "independent_same_os_observations": 0,
+    "claims_by_state": {},
+    "writable_fields": 0
+  }
+}
