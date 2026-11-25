@@ -1182,9 +1182,9 @@
       "result_dir": "coordination/results/PC1X-061",
       "claimed_at_utc": "2026-11-25T17:22:37Z",
       "result_branch": "codex/pc1x-061",
-      "result_commit": "8df305e",
-      "submitted_at_utc": "2026-11-25T17:29:47Z",
-      "updated_at_utc": "2026-11-25T17:29:47Z"
+      "result_commit": "f058b3d",
+      "submitted_at_utc": "2026-11-25T17:38:59Z",
+      "updated_at_utc": "2026-11-25T17:38:59Z"
     }
   ]
 }
