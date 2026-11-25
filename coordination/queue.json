@@ -1173,14 +1173,18 @@
       "id": "PC1X-061",
       "title": "Firmware Semantic Reconstruction: evidenze statiche PC1X e nuovi parametri",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-060"
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-061-firmware-semantic-reconstruction.md",
       "result_dir": "coordination/results/PC1X-061",
-      "claimed_at_utc": "2026-11-25T17:22:37Z"
+      "claimed_at_utc": "2026-11-25T17:22:37Z",
+      "result_branch": "codex/pc1x-061",
+      "result_commit": "8df305e",
+      "submitted_at_utc": "2026-11-25T17:29:47Z",
+      "updated_at_utc": "2026-11-25T17:29:47Z"
     }
   ]
 }
