@@ -1,0 +1,54 @@
+{
+  "task": "PC1X-061",
+  "base_main": "84e2400",
+  "pinned_pc1x_060_commit": "e230c15",
+  "writable_fields": 0,
+  "hardware_tested": false,
+  "findings": {
+    "new_candidates": 0,
+    "independent_semantic_correlations": 0,
+    "rejected_scoped_hypotheses": 2
+  },
+  "verification": {
+    "focused_passed": 40,
+    "full_passed": 328,
+    "full_failed": 1,
+    "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist"
+  },
+  "storage": {
+    "local_only": [
+      "official firmware archive",
+      "original PC1X OS 1.01 reference",
+      "transport detail",
+      "private trace evidence"
+    ],
+    "published": [
+      "count-only measurements, version and source hashes",
+      "original synthetic tests",
+      "schema and reproducible tool"
+    ]
+  },
+  "hash_convention": "SHA-256 of LF-normalized Git file content",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-061/REPORT.md",
+      "sha256": "059b0b063c5a92cfcbd22bcecfc798ed9498c6c2dac4e52af0635cef9c557183"
+    },
+    {
+      "path": "coordination/results/PC1X-061/probe-summary.json",
+      "sha256": "4cb6f1a2167a1b14633a00f274d1366714123d896e85400cb53d900353721175"
+    },
+    {
+      "path": "tools/pc1x_discovery/firmware.py",
+      "sha256": "32e2f34a413411fea71152daf3005535c432a54c6e768895092de2d5f921b350"
+    },
+    {
+      "path": "schemas/pc1x-firmware-evidence.schema.json",
+      "sha256": "d6a686c88399bc24566f95b53d4e74c2d40f83f060c9677352048b9c5f7f2c00"
+    },
+    {
+      "path": "tests/test_pc1x_firmware_evidence.py",
+      "sha256": "b96b304b9cd6d3fc65ad4e87841746c822058d2d432be9ebe60fc868cfd5d7a3"
+    }
+  ]
+}
