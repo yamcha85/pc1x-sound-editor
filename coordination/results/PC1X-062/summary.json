@@ -1,0 +1,74 @@
+{
+  "visibility": "aggregate",
+  "schema_version": "pc1x-factory-mining/1",
+  "os_version": "2.02",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4"
+  },
+  "atlas_version": "0.14",
+  "coverage": {
+    "records": 128,
+    "bounded_windows": 416,
+    "recognized_records": 128,
+    "unknown_records": 0,
+    "unknown_reasons": {},
+    "record_length_distinct": 96,
+    "records_by_window_count": [
+      7,
+      19,
+      37,
+      65
+    ],
+    "programs_per_partition": {
+      "anchor": 2,
+      "discovery": 101,
+      "holdout": 25
+    },
+    "windows_per_partition": {
+      "anchor": 8,
+      "discovery": 329,
+      "holdout": 79
+    },
+    "distinct_descriptor_placements": 119,
+    "distinct_consecutive_descriptor_gaps": 18,
+    "consecutive_gaps_equal_to_dump_stride": 1,
+    "algorithm_cluster_sizes": [
+      219,
+      194,
+      3
+    ]
+  },
+  "anchors": {
+    "programs": 2,
+    "exact_windows": 8,
+    "swapped_matches": 0,
+    "alternative_orders_tested": 46,
+    "permuted_matches": 0,
+    "alternative_marker_hits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "comparison_counts": {
+    "known_positions": 28,
+    "window_positions": 80,
+    "window_invariant": 17,
+    "header_invariant": 1,
+    "name_relative_prefix_invariant": 2
+  },
+  "selector_screen": {
+    "screened_positions": 35,
+    "discovery_hypotheses": 0,
+    "rejected_by_holdout": 0,
+    "reproduced_by_control": 0,
+    "control_trials": 32,
+    "control_trials_with_any_hit": 0,
+    "new_candidates": 0
+  }
+}
