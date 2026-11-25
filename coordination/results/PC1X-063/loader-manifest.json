@@ -1,0 +1,65 @@
+{
+  "task": "PC1X-063",
+  "scope": "OS 2.02 object directory, factory payload pointer, tag dispatch",
+  "prior_result_commit": "44f66d84bc8419c99c23d13c3faac8c27c474bee",
+  "tested_source_commit": "ee3be1edeab63676e823a4da52890e72ad2088ef",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "writable_fields": 0,
+  "verification": {
+    "focused_passed": 79,
+    "full_passed": 366,
+    "full_failed": 1,
+    "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist",
+    "aggregate_and_private_evidence_reproduced": true
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-063/LOADER.md",
+      "storage": "git",
+      "bytes": 5112,
+      "sha256": "01fea0db1675b2d2150f032972f679656bfa6965d356b8533056cf0f348392f4"
+    },
+    {
+      "path": "coordination/results/PC1X-063/loader-summary.json",
+      "storage": "git",
+      "bytes": 2878,
+      "sha256": "c3c2a27261c564fd6153fa2398194fc944e5737c4e1b1bd19e9a9fd11d2b7e90"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_loader_model.py",
+      "storage": "git",
+      "bytes": 9230,
+      "sha256": "bd9509e46cd65c27aecf5423e6fa2486fb325d7eefbb14d3b4ae1bdb69c64360"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_loader_audit.py",
+      "storage": "git",
+      "bytes": 21799,
+      "sha256": "2cbeff713104f48176d4b372f982b9edec90d53783ef44ae5a658fa0fcb18bf5"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_tag_frontier.py",
+      "storage": "git",
+      "bytes": 8973,
+      "sha256": "48d8e708ce2f5170aa277bf31dc6675d4d7ecfb016656617a2cb4bb97be1eb5e"
+    },
+    {
+      "path": "tests/test_pc1x_cpu32_loader.py",
+      "storage": "git",
+      "bytes": 5622,
+      "sha256": "d34be78f5c69883354f88e9ddce678097cf631e4061f777ade3da8305968f448"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/loader-audit-v1.json",
+      "storage": "local_only",
+      "bytes": 237894,
+      "sha256": "8d49820390feee663b41e3d05c9732135db232cfc85c163bba3ef10f9790fd5b"
+    }
+  ]
+}

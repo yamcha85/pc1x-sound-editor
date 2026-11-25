@@ -1,0 +1,59 @@
+{
+  "task": "PC1X-063",
+  "scope": "Bounded offline trace of dispatched 16-bit state and alternate DSP anchors",
+  "prior_result_commit": "4071e42b82a470557342ae878c6e3761a7038742",
+  "tested_source_commit": "ff3237c538dcf017d13e41134859542c634d3b0d",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "writable_fields": 0,
+  "verification": {
+    "focused_passed": 72,
+    "full_passed": 359,
+    "full_failed": 1,
+    "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist",
+    "aggregate_and_private_evidence_reproduced": true
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-063/FOLLOWUP.md",
+      "storage": "git",
+      "bytes": 4013,
+      "sha256": "31efce4411d8068e2026de5524f779a14906adcaa46e3b79acfaa5f27d69cb42"
+    },
+    {
+      "path": "coordination/results/PC1X-063/followup-summary.json",
+      "storage": "git",
+      "bytes": 1828,
+      "sha256": "61d5ebe01e277f1071c4a1ea698904b2afb2072ee59a91eb806f4fe98119dd60"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_arguments.py",
+      "storage": "git",
+      "bytes": 13434,
+      "sha256": "1cdd9e653a196f88d510dbfac233e5c7827901f8c0efa326c9a2375ca314b7b3"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_followup.py",
+      "storage": "git",
+      "bytes": 12199,
+      "sha256": "ac12d533cbee00e2c019e7c25cee64902c063f270dae52fcb565faf67d37958e"
+    },
+    {
+      "path": "tests/test_pc1x_cpu32_followup.py",
+      "storage": "git",
+      "bytes": 5302,
+      "sha256": "37ddcc7bfd8697cedf53dbdac95f3f6115ee930ff4454d671d9a5a603e7aedeb"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/method-arguments-v1.json",
+      "storage": "local_only",
+      "bytes": 6931,
+      "sha256": "5830116fcddb6c6d6295089524a4a3a800341b4cef36daf155ebafd60f9609b0"
+    }
+  ]
+}
