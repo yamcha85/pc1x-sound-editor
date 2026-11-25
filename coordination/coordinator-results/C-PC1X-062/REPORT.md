@@ -1,0 +1,3 @@
+# C-PC1X-062 — inventario completato (statico)
+
+10 voci uniche: Program common prefix, slot, layer topology, algorithm identity/candidate, DSP1/DSP2, clipping, keymap, FX/routing. Sorgente atlante blob bf416221355aa2aebd9e721d668e372bb3a0ce30 e gap matrix C-PC1X-059. Offset 180 è solo candidato da osservazione PC2, non algoritmo PC1X. Validazione JS eseguita in coordinamento: 10 ID unici, tutte le voci read-only, writable_count 0, ogni voce con lacune e prossimo passo. Nessun test hardware, nessun test Android, nessun nuovo campo scrivibile. P0: identità Program/slot e algoritmo, poi DSP; P1: FX/routing senza mapping. Non confondere conteggio inventario con 56 candidati del catalogo.
