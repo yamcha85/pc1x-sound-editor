@@ -1,0 +1,61 @@
+{
+  "focused_tests": {
+    "failures": 0,
+    "skipped": 0,
+    "tests": 18
+  },
+  "python": "3.12.14",
+  "device": "not used",
+  "base_commit": "60cfce3",
+  "suite": {
+    "failures": 1,
+    "reason": "Existing cross-queue dependency assertion in test_coordination_queue; not changed by this task",
+    "tests": 313
+  },
+  "task": "PC1X-059",
+  "artifacts": [
+    {
+      "path": "tools/pc1x_discovery/__init__.py",
+      "sha256": "a4b870c51693867322e92bf480b2f360e4a201346b6eaa4b7398b7d998adb7d1"
+    },
+    {
+      "path": "tools/pc1x_discovery/__main__.py",
+      "sha256": "77845b92c16d00f600db6ae11a55c66cede15f4df100fb279eb27bcd5368bfd5"
+    },
+    {
+      "path": "tools/pc1x_discovery/engine.py",
+      "sha256": "a00a789922ae6dbc395b091cf831622bf9f0c360fa884a5b3a983e49855c1f90"
+    },
+    {
+      "path": "tools/pc1x_discovery/synthetic_example.py",
+      "sha256": "a7d21e2fa447b592058ab62175b252892748a7b06436ca732d947d4dfb015e93"
+    },
+    {
+      "path": "tools/pc1x_discovery/README.md",
+      "sha256": "974afbc47adef1d90e523c9ac2db3c68d65c15970b2b9d21e7eada5624406580"
+    },
+    {
+      "path": "tests/test_pc1x_discovery.py",
+      "sha256": "0b848fcaae7d76feb66c4488219c6c40c8f38b42d717687989b23d4300b739a4"
+    },
+    {
+      "path": "schemas/pc1x-discovery-report.schema.json",
+      "sha256": "53267988061371be67aef46a4bb7d62289a85260f593c40d39990baa66ee7cac"
+    },
+    {
+      "path": "coordination/results/PC1X-059/REPORT.md",
+      "sha256": "d101a42aabd4c6a45acf4316880f84541ff558854372766303e3605ab6b49c12"
+    },
+    {
+      "path": "coordination/results/PC1X-059/historical-observations.json",
+      "sha256": "f5aa450d2b7e2edc7c94376036f93a656418f3e9bda8c73745ee99b1d6906670"
+    },
+    {
+      "path": "coordination/results/PC1X-059/synthetic-report.json",
+      "sha256": "99f4f84520ad19d0f164f997c785fb8a9865a6a456a84608212e61b72d549718"
+    }
+  ],
+  "hash_convention": "SHA-256 of Git LF-normalized file content",
+  "review_base_commit": "ccf2821",
+  "schema_validation": "Synthetic report validated against Draft 2020-12"
+}
