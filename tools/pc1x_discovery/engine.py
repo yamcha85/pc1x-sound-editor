@@ -105,7 +105,13 @@ def analyze(manifest, directory):
             raise ValueError(f"{ident}: incompatible decoded lengths")
         if experiment["layout"] == "pc1x_observed_290_232" and len(before) not in SIZES:
             raise ValueError(f"{ident}: unsupported observed layout size")
+        if experiment["layout"] == "pc1x_observed_290_232":
+            layer_count = (len(before) - 290) // 232
+            if any(spec["layer"] >= layer_count for spec in (before_spec, after_spec)):
+                raise ValueError(f"{ident}: declared layer outside decoded body")
         confounders = list(experiment["confounders"])
+        if experiment["layout"] == "UNKNOWN":
+            confounders.append("layout_unknown")
         for key in ("program", "slot", "os", "layer", "algorithm"):
             if before_spec[key] != after_spec[key]:
                 confounders.append(f"{key}_changed")
@@ -117,8 +123,6 @@ def analyze(manifest, directory):
                 continue
             row = {"offset": offset, "xor_mask": f"{a ^ b:02X}", "region": "unclassified",
                    "layer_index": None, "layer_relative_offset": None}
-            if experiment["source"] == "SYNTHETIC":
-                row.update(before=f"{a:02X}", after=f"{b:02X}")
             if experiment["layout"] == "pc1x_observed_290_232":
                 if offset < 290:
                     row["region"] = "common_candidate"
@@ -126,6 +130,8 @@ def analyze(manifest, directory):
                     row.update(region="layer_candidate", layer_index=(offset - 290) // 232,
                                layer_relative_offset=(offset - 290) % 232)
             changes.append(row)
+        if any(c["region"] == "layer_candidate" and c["layer_index"] != before_spec["layer"] for c in changes):
+            confounders.append("cross_layer_change")
         intervals = []
         for change in changes:
             offset = change["offset"]
@@ -134,21 +140,13 @@ def analyze(manifest, directory):
             else:
                 intervals.append({"start": offset, "end": offset})
         multi_byte = []
-        if experiment["source"] == "SYNTHETIC":
-            for interval in intervals:
-                start, end = interval["start"], interval["end"]
-                if 2 <= end - start + 1 <= 4:
-                    a, b = before[start:end + 1], after[start:end + 1]
-                    multi_byte.append({"start": start, "end": end,
-                                       "big_endian_before": int.from_bytes(a, "big"),
-                                       "big_endian_after": int.from_bytes(b, "big"),
-                                       "little_endian_before": int.from_bytes(a, "little"),
-                                       "little_endian_after": int.from_bytes(b, "little")})
         reports.append({"id": ident, "source": experiment["source"], "action": experiment["action"],
                         "before_sha256": before_spec["sha256"], "after_sha256": after_spec["sha256"],
                         "before_metadata": {k: before_spec[k] for k in ("codec", "bytes", "body_bytes", "timestamp")},
                         "after_metadata": {k: after_spec[k] for k in ("codec", "bytes", "body_bytes", "timestamp")},
                         "context": {k: before_spec[k] for k in ("program", "slot", "os", "layer", "algorithm")},
+                        "after_context": {k: after_spec[k] for k in ("program", "slot", "os", "layer", "algorithm")},
+                        "provenance": "unverified_input_claim",
                         "layout": experiment["layout"], "changes": changes, "intervals": intervals,
                         "confounders": sorted(set(confounders)),
                         "multi_offset": len(changes) > 1,
@@ -159,22 +157,22 @@ def analyze(manifest, directory):
     reports.sort(key=lambda row: row["id"])
     atlas = strict_load(TOOLS.parent / "schemas" / "pc1x-layer-field-atlas-v0.14.json")
     hypotheses = []
-    for source in sorted(SOURCES):
-        experiments = [item for item in reports if item["source"] == source]
+    groups = {}
+    for item in reports:
+        key = (item["source"], item["action"], item["layout"],
+               tuple(item["context"].items()), tuple(item["after_context"].items()))
+        groups.setdefault(key, []).append(item)
+    for key, experiments in sorted(groups.items()):
+        source = key[0]
         offsets = sorted({change["offset"] for item in experiments for change in item["changes"]})
         for offset in offsets:
             support = [item["id"] for item in experiments if any(c["offset"] == offset for c in item["changes"])]
             reference = next(item for item in experiments if item["id"] == support[0])
-            comparable = [item for item in experiments if item["action"] == reference["action"]
-                          and item["context"] == reference["context"] and item["layout"] == reference["layout"]]
+            comparable = [item for item in experiments if not item["confounders"]]
             counter = [item["id"] for item in comparable if not any(c["offset"] == offset for c in item["changes"])]
-            other_context = [item["id"] for item in experiments if item not in comparable]
+            uncertain = [item["id"] for item in experiments if item["confounders"]]
+            other_context = [item["id"] for item in reports if item not in experiments]
             comparable_support = [item["id"] for item in comparable if any(c["offset"] == offset for c in item["changes"])]
-            if source == "SYNTHETIC":
-                table = sorted({(change["before"], change["after"]) for item in comparable
-                                for change in item["changes"] if change["offset"] == offset})
-            else:
-                table = []
             masks = sorted({change["xor_mask"] for item in comparable for change in item["changes"]
                             if change["offset"] == offset})
             cochanged = sorted({change["offset"] for item in comparable if item["id"] in comparable_support
@@ -187,9 +185,11 @@ def analyze(manifest, directory):
                                 and type(field.get("width_bytes")) is int
                                 and field["relative_offset"] <= relative < field["relative_offset"] + field["width_bytes"])
             hypotheses.append({"source": source, "offset": offset, "support": comparable_support, "counterexamples": counter,
-                               "non_comparable": other_context,
+                               "non_comparable": other_context, "uncertain": uncertain,
+                               "action": reference["action"], "layout": reference["layout"],
+                               "context": reference["context"], "after_context": reference["after_context"],
                                "observed_xor_masks": masks, "cochanged_offsets": cochanged,
-                               "synthetic_value_pairs": [list(pair) for pair in table],
+                               "synthetic_value_pairs": [],
                                "confidence": "unverified_correlation", "reason": "Byte co-change only; action and context may differ.",
                                "blockers": ["semantic identity unknown", "no write capability inferred"],
                                "candidate_id": candidates[0] if len(candidates) == 1 else None})

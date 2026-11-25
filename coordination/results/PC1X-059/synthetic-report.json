@@ -2,6 +2,13 @@
   "experiments": [
     {
       "action": "change one toy byte",
+      "after_context": {
+        "algorithm": "UNKNOWN",
+        "layer": 0,
+        "os": "UNKNOWN",
+        "program": "SYNTHETIC",
+        "slot": "UNKNOWN"
+      },
       "after_metadata": {
         "body_bytes": 1218,
         "bytes": 1218,
@@ -19,8 +26,6 @@
       "bitfield_hypothesis": true,
       "changes": [
         {
-          "after": "20",
-          "before": "00",
           "layer_index": 0,
           "layer_relative_offset": 184,
           "offset": 474,
@@ -51,6 +56,7 @@
       ],
       "layout": "pc1x_observed_290_232",
       "multi_offset": false,
+      "provenance": "unverified_input_claim",
       "source": "SYNTHETIC",
       "synthetic_multibyte_hypotheses": [],
       "writable": false
@@ -58,6 +64,14 @@
   ],
   "hypotheses": [
     {
+      "action": "change one toy byte",
+      "after_context": {
+        "algorithm": "UNKNOWN",
+        "layer": 0,
+        "os": "UNKNOWN",
+        "program": "SYNTHETIC",
+        "slot": "UNKNOWN"
+      },
       "blockers": [
         "semantic identity unknown",
         "no write capability inferred"
@@ -65,22 +79,24 @@
       "candidate_id": "filter_coarse_candidate_unverified",
       "cochanged_offsets": [],
       "confidence": "unverified_correlation",
+      "context": {
+        "algorithm": "UNKNOWN",
+        "layer": 0,
+        "os": "UNKNOWN",
+        "program": "SYNTHETIC",
+        "slot": "UNKNOWN"
+      },
       "counterexamples": [],
+      "layout": "pc1x_observed_290_232",
       "non_comparable": [],
-      "observed_xor_masks": [
-        "20"
-      ],
+      "observed_xor_masks": [],
       "offset": 474,
       "reason": "Byte co-change only; action and context may differ.",
       "source": "SYNTHETIC",
-      "support": [
+      "support": [],
+      "synthetic_value_pairs": [],
+      "uncertain": [
         "toy"
-      ],
-      "synthetic_value_pairs": [
-        [
-          "00",
-          "20"
-        ]
       ]
     }
   ],

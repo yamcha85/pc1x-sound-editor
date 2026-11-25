@@ -1,8 +1,8 @@
 # PC1X-059 — motore differenziale offline
 
-Il comando `python -m tools.pc1x_discovery MANIFEST REPORT` legge due file locali per esperimento, verifica hash e dimensioni e supporta body decodificati e il frame PC1X form 1 osservato. Il frame viene controllato per intestazione, nome, packing, checksum e padding usando il decoder esistente. Il nome, quando dichiarato, deve corrispondere al frame. Il manifest richiede fonte, Program, slot, OS, layer, algoritmo, azione e timestamp noto o null. UNKNOWN è esplicito. Il report evita percorsi locali e valori raw non sintetici.
+Il comando `python -m tools.pc1x_discovery MANIFEST REPORT` legge due file locali per esperimento, verifica hash e dimensioni e supporta body decodificati e il frame PC1X form 1 osservato. Il frame viene controllato per intestazione, nome, packing, checksum e padding usando il decoder esistente. Il nome, quando dichiarato, deve corrispondere al frame. Il manifest richiede fonte, Program, slot, OS, layer, algoritmo, azione e timestamp noto o null. UNKNOWN è esplicito. Il report evita percorsi locali e valori raw per qualsiasi fonte.
 
-Il diff registra intervalli, offset e XOR. Prefix 290 e stride 232 sono usati soltanto su layout dichiarato e dimensioni riconosciute. Multi-byte e bit singoli sono ipotesi. I valori big/little endian e le coppie di valori sono mostrati solo per fixture sintetiche. Le correlazioni sono separate per fonte e confrontate entro stessa azione e contesto. Non si promuove alcuna capability. Azione, fonte, identità, layout e OS dichiarati richiedono evidenza indipendente.
+Il diff registra intervalli, offset e XOR. Prefix 290 e stride 232 sono usati soltanto su layout dichiarato e dimensioni riconosciute. Multi-byte e bit singoli sono ipotesi. I valori big/little endian e le coppie di valori non sono esportati: la dichiarazione SYNTHETIC non dimostra la provenienza. Le correlazioni sono separate per fonte e confrontate entro stessa azione e contesto. Non si promuove alcuna capability. Azione, fonte, identità, layout e OS dichiarati richiedono evidenza indipendente.
 
 ## Evidenze locali
 
@@ -17,8 +17,14 @@ OS e identità sono riferiti dalla sessione storica, non verificati dai byte. PC
 
 ## Verifiche e limiti
 
-`python -m unittest discover -s tests -p test_pc1x_discovery.py -v`: 10 test passati. Esempio sintetico e CLI eseguiti. Suite generale: 305 test, 1 failure preesistente test_coordination_queue dovuto alla dipendenza tra code, corretto separatamente nel task PC1X-056 in revisione.
+`python -m unittest discover -s tests -p test_pc1x_discovery.py -v`: 15 test passati. Esempio sintetico e CLI eseguiti. Suite generale: 310 test, 1 failure preesistente test_coordination_queue dovuto alla dipendenza tra code, corretto separatamente nel task PC1X-056 in revisione.
 
 Limiti del prototipo: la correlazione raggruppa per fonte, azione e contesto dichiarato; non identifica autonomamente effetti indotti, normalizzazione, scala o causalità. Non estrae automaticamente un body da archivi PC2 .pc2: l'estrazione locale richiede offset e provenienza documentati. L'output segnala cambi congiunti e casi non comparabili, ma le raccomandazioni di studio sono generiche. Non è un sostituto del riesame delle prove né uno strumento di editing.
 
 Prossimo lavoro offline: confrontare più casi DSP2 con diverso algoritmo evidenziando i controesempi e identificare le cause dei cambi congiunti nei dati già disponibili. Per PC1X, una sola sessione fisica eventuale va proposta dopo l'audit dei dati già disponibili e il consenso specifico dell'utente.
+
+## Correzioni successive alla review
+
+Le ipotesi sono generate per ogni combinazione di fonte, azione, layout, contesto prima/dopo e offset. Campioni con contesto o layout ignoto, parametri cambiati, confondenti dichiarati o variazioni in altri layer sono separati come uncertain, esclusi da supporto e controesempi. Il layer dichiarato deve esistere nel body. La sorgente è una dichiarazione non verificata: nessuna etichetta abilita valori raw; le maschere XOR restano metadati da valutare prima della pubblicazione. Il report sintetico è stato rigenerato e validato dallo schema nel test mirato. Nessun dato hardware o proprietario è stato acquisito.
+
+Suite completa: l’unico fallimento è `test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist`, relativo a dipendenze tra code; non è una verifica del motore differenziale.

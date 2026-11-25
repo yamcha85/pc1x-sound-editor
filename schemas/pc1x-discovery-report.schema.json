@@ -5,12 +5,33 @@
     "sampleMetadata": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["codec", "bytes", "body_bytes", "timestamp"],
+      "required": [
+        "codec",
+        "bytes",
+        "body_bytes",
+        "timestamp"
+      ],
       "properties": {
-        "codec": { "enum": ["decoded_body", "pc1x_observed_form1"] },
-        "bytes": { "type": "integer", "minimum": 1 },
-        "body_bytes": { "type": "integer", "minimum": 1 },
-        "timestamp": { "type": ["string", "null"] }
+        "codec": {
+          "enum": [
+            "decoded_body",
+            "pc1x_observed_form1"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "body_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     }
   },
@@ -39,18 +60,20 @@
           "action",
           "before_sha256",
           "after_sha256",
-        "before_metadata",
-        "after_metadata",
+          "before_metadata",
+          "after_metadata",
           "context",
           "layout",
           "changes",
           "intervals",
           "confounders",
           "multi_offset",
-        "contiguous_multibyte_hypothesis",
-        "synthetic_multibyte_hypotheses",
+          "contiguous_multibyte_hypothesis",
+          "synthetic_multibyte_hypotheses",
           "bitfield_hypothesis",
-          "writable"
+          "writable",
+          "after_context",
+          "provenance"
         ],
         "properties": {
           "id": {
@@ -75,11 +98,15 @@
             "type": "string",
             "pattern": "^[0-9a-f]{64}$"
           },
-          "before_metadata": { "$ref": "#/$defs/sampleMetadata" },
-          "after_metadata": { "$ref": "#/$defs/sampleMetadata" },
+          "before_metadata": {
+            "$ref": "#/$defs/sampleMetadata"
+          },
+          "after_metadata": {
+            "$ref": "#/$defs/sampleMetadata"
+          },
           "context": {
             "type": "object",
-  "additionalProperties": false,
+            "additionalProperties": false,
             "required": [
               "program",
               "slot",
@@ -153,12 +180,6 @@
                     "null"
                   ],
                   "minimum": 0
-                },
-                "before": {
-                  "type": "string"
-                },
-                "after": {
-                  "type": "string"
                 }
               }
             }
@@ -198,25 +219,45 @@
           },
           "synthetic_multibyte_hypotheses": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["start", "end", "big_endian_before", "big_endian_after", "little_endian_before", "little_endian_after"],
-              "properties": {
-                "start": { "type": "integer", "minimum": 0 },
-                "end": { "type": "integer", "minimum": 0 },
-                "big_endian_before": { "type": "integer", "minimum": 0 },
-                "big_endian_after": { "type": "integer", "minimum": 0 },
-                "little_endian_before": { "type": "integer", "minimum": 0 },
-                "little_endian_after": { "type": "integer", "minimum": 0 }
-              }
-            }
+            "maxItems": 0
           },
           "bitfield_hypothesis": {
             "type": "boolean"
           },
           "writable": {
             "const": false
+          },
+          "after_context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "program",
+              "slot",
+              "os",
+              "layer",
+              "algorithm"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "algorithm": {
+                "type": "string"
+              }
+            }
+          },
+          "provenance": {
+            "const": "unverified_input_claim"
           }
         }
       }
@@ -238,7 +279,12 @@
           "confidence",
           "reason",
           "blockers",
-          "candidate_id"
+          "candidate_id",
+          "action",
+          "layout",
+          "context",
+          "after_context",
+          "uncertain"
         ],
         "properties": {
           "source": {
@@ -273,20 +319,21 @@
           },
           "observed_xor_masks": {
             "type": "array",
-            "items": { "type": "string", "pattern": "^[0-9A-F]{2}$" }
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9A-F]{2}$"
+            }
           },
           "cochanged_offsets": {
             "type": "array",
-            "items": { "type": "integer", "minimum": 0 }
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
           },
           "synthetic_value_pairs": {
             "type": "array",
-            "items": {
-              "type": "array",
-              "minItems": 2,
-              "maxItems": 2,
-              "items": { "type": "string", "pattern": "^[0-9A-F]{2}$" }
-            }
+            "maxItems": 0
           },
           "confidence": {
             "const": "unverified_correlation"
@@ -305,6 +352,79 @@
               "string",
               "null"
             ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "layout": {
+            "enum": [
+              "UNKNOWN",
+              "pc1x_observed_290_232"
+            ]
+          },
+          "context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "program",
+              "slot",
+              "os",
+              "layer",
+              "algorithm"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "algorithm": {
+                "type": "string"
+              }
+            }
+          },
+          "after_context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "program",
+              "slot",
+              "os",
+              "layer",
+              "algorithm"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "algorithm": {
+                "type": "string"
+              }
+            }
+          },
+          "uncertain": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }

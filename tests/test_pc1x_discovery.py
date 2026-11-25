@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from jsonschema import Draft202012Validator
 
 from tools.pc1x_discovery.engine import analyze, strict_load
@@ -26,8 +27,8 @@ class DiscoveryTest(unittest.TestCase):
 
     def spec(self, name, data):
         return {"path": name, "sha256": hashlib.sha256(data).hexdigest(), "codec": "decoded_body",
-                "bytes": len(data), "body_bytes": len(data), "program": "synthetic", "slot": "UNKNOWN",
-                "os": "UNKNOWN", "layer": 0, "algorithm": "UNKNOWN", "timestamp": None}
+                "bytes": len(data), "body_bytes": len(data), "program": "synthetic", "slot": "test-slot",
+                "os": "test-os", "layer": 0, "algorithm": "test-algorithm", "timestamp": None}
 
     def experiment(self):
         return {"id": "one", "source": "SYNTHETIC", "action": "single synthetic change",
@@ -43,7 +44,7 @@ class DiscoveryTest(unittest.TestCase):
         self.assertEqual((row["offset"], row["layer_relative_offset"], row["xor_mask"]), (474, 184, "20"))
         self.assertEqual(row["layer_index"], 0)
         self.assertFalse(report["experiments"][0]["writable"])
-        self.assertIn("os_unknown", report["experiments"][0]["confounders"])
+        self.assertEqual([], report["experiments"][0]["confounders"])
 
     def test_four_layers_and_contiguous_multibyte(self):
         for offset in (290 + 232, 290 + 2 * 232, 290 + 3 * 232, 291 + 3 * 232):
@@ -53,7 +54,8 @@ class DiscoveryTest(unittest.TestCase):
         result = analyze(self.manifest, self.root)["experiments"][0]
         self.assertEqual({c["layer_index"] for c in result["changes"]}, {0, 1, 2, 3})
         self.assertIn({"start": 986, "end": 987}, result["intervals"])
-        self.assertEqual(result["synthetic_multibyte_hypotheses"][0]["big_endian_after"], 257)
+        self.assertEqual(result["synthetic_multibyte_hypotheses"], [])
+        self.assertIn("cross_layer_change", result["confounders"])
 
     def test_unproved_layout_and_determinism(self):
         self.manifest["experiments"][0]["layout"] = "UNKNOWN"
@@ -151,6 +153,75 @@ class DiscoveryTest(unittest.TestCase):
         flags = analyze(self.manifest, self.root)["experiments"][0]["confounders"]
         self.assertIn("program_changed", flags)
         self.assertIn("algorithm_changed", flags)
+
+    def test_groups_include_each_action_and_context(self):
+        first = self.manifest["experiments"][0]
+        second = copy.deepcopy(first)
+        second.update(id="second", action="different action")
+        third = copy.deepcopy(first)
+        third["id"] = "third"
+        third["before"]["algorithm"] = third["after"]["algorithm"] = "different algorithm"
+        self.manifest["experiments"] = [first, second, third]
+        result = analyze(self.manifest, self.root)
+        self.assertEqual(len(result["hypotheses"]), 3)
+        self.assertEqual({tuple(h["support"]) for h in result["hypotheses"]}, {("one",), ("second",), ("third",)})
+        schema = json.loads(Path("schemas/pc1x-discovery-report.schema.json").read_text(encoding="utf-8"))
+        Draft202012Validator(schema).validate(result)
+
+    def test_confounded_and_unknown_are_not_support_or_counterexamples(self):
+        first = self.manifest["experiments"][0]
+        second = copy.deepcopy(first)
+        second.update(id="confounded", confounders=["multiple changes"])
+        third = copy.deepcopy(first)
+        third.update(id="confounded-no-change", confounders=["unknown operation"])
+        third["after"] = copy.deepcopy(third["before"])
+        self.manifest["experiments"] = [first, second, third]
+        h = analyze(self.manifest, self.root)["hypotheses"][0]
+        self.assertEqual(h["support"], ["one"])
+        self.assertEqual(h["counterexamples"], [])
+        self.assertEqual(h["uncertain"], ["confounded", "confounded-no-change"])
+        first["before"]["os"] = first["after"]["os"] = "UNKNOWN"
+        unknown = next(h for h in analyze(self.manifest, self.root)["hypotheses"] if h["context"]["os"] == "UNKNOWN")
+        self.assertEqual(unknown["support"], [])
+        self.assertEqual(unknown["uncertain"], ["one"])
+
+    def test_declared_layer_must_exist(self):
+        body = bytes(522)
+        self.write("single.body", body)
+        spec = self.spec("single.body", body)
+        spec["layer"] = 1
+        self.manifest["experiments"][0].update(before=spec, after=copy.deepcopy(spec))
+        with self.assertRaisesRegex(ValueError, "layer outside"):
+            analyze(self.manifest, self.root)
+
+    def test_synthetic_claim_never_exposes_values(self):
+        result = analyze(self.manifest, self.root)
+        row = result["experiments"][0]
+        self.assertEqual(row["provenance"], "unverified_input_claim")
+        self.assertNotIn("before", row["changes"][0])
+        self.assertNotIn("after", row["changes"][0])
+        self.assertEqual(result["hypotheses"][0]["synthetic_value_pairs"], [])
+
+    def test_synthetic_label_on_form1_cannot_enable_raw_output(self):
+        from tools.pc1x_discovery.engine import decode_reported_form1_frame
+        vectors = Path("android/app/src/test/resources/research-codec-vectors.tsv").read_text(encoding="utf-8")
+        frame = bytes.fromhex(next(line for line in vectors.splitlines() if line.startswith("frame1\t")).split("\t")[-1])
+        self.write("frame.syx", frame)
+        spec = self.spec("frame.syx", frame)
+        spec.update(codec="pc1x_observed_form1", body_bytes=522, program="Synthetic")
+        experiment = self.manifest["experiments"][0]
+        experiment["before"] = spec
+        experiment["after"] = copy.deepcopy(spec)
+        parsed = decode_reported_form1_frame(frame, 522)
+        modified = copy.deepcopy(parsed)
+        modified_body = bytearray(modified["decoded_body"])
+        modified_body[474] ^= 0x20
+        modified["decoded_body"] = bytes(modified_body)
+        with patch("tools.pc1x_discovery.engine.decode_reported_form1_frame", side_effect=[parsed, modified]):
+            result = analyze(self.manifest, self.root)
+        self.assertNotIn("before", result["experiments"][0]["changes"][0])
+        self.assertNotIn("after", result["experiments"][0]["changes"][0])
+        self.assertEqual(result["hypotheses"][0]["synthetic_value_pairs"], [])
 
 
 if __name__ == "__main__":
