@@ -661,7 +661,7 @@
       "id": "PC1X-036",
       "title": "UI Android parametrica Program/Layer: catalogare e ispezionare tutti i 56 campi candidati",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-022",
         "PC1X-033"
@@ -673,14 +673,16 @@
       "submitted_at_utc": "2026-11-20T19:42:01Z",
       "result_commit": "e5fc886",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T19:42:01Z",
-      "result_branch": "main"
+      "updated_at_utc": "2026-11-25T11:19:27.399Z",
+      "result_branch": "main",
+      "review_file": "coordination/reviews/PC1X-036-040-scope-review-2026-11-25.md",
+      "review_note": "Accepted reported offline scope only; visual QA and current regression gates remain; no writable promotion."
     },
     {
       "id": "PC1X-037",
       "title": "Editor typed offline fail-closed: staged param edits, diff, undo/redo e capability",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-036",
         "PC1X-025",
@@ -693,14 +695,16 @@
       "submitted_at_utc": "2026-11-20T19:45:14Z",
       "result_commit": "3949422",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T19:45:14Z",
-      "result_branch": "main"
+      "updated_at_utc": "2026-11-25T11:19:27.402Z",
+      "result_branch": "main",
+      "review_file": "coordination/reviews/PC1X-036-040-scope-review-2026-11-25.md",
+      "review_note": "Accepted reported offline scope only; visual QA and current regression gates remain; no writable promotion."
     },
     {
       "id": "PC1X-038",
       "title": "Import/export e preview di patch JSON da ChatGPT o qualunque AI esterna",
       "priority": 2,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-036",
         "PC1X-037"
@@ -712,8 +716,10 @@
       "submitted_at_utc": "2026-11-20T19:57:37Z",
       "result_commit": "91b1317",
       "blocking_reason": null,
-      "updated_at_utc": "2026-11-20T20:55:17Z",
-      "result_branch": "main"
+      "updated_at_utc": "2026-11-25T11:19:27.402Z",
+      "result_branch": "main",
+      "review_file": "coordination/reviews/PC1X-036-040-scope-review-2026-11-25.md",
+      "review_note": "Accepted reported offline scope only; visual QA and current regression gates remain; no writable promotion."
     },
     {
       "id": "PC1X-039",
@@ -740,7 +746,7 @@
       "id": "PC1X-040",
       "title": "Consolidare i branch Android 036/037/038 in un solo ramo di integrazione verificato",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-036",
         "PC1X-037",
@@ -751,12 +757,14 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T11:42:00Z",
       "claimed_at_utc": "2026-11-21T12:14:16Z",
-      "updated_at_utc": "2026-11-21T12:16:32Z",
+      "updated_at_utc": "2026-11-25T11:19:27.402Z",
       "submitted_at_utc": "2026-11-21T12:16:32Z",
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_commit": "ca58903",
-      "result_branch": "main"
+      "result_branch": "main",
+      "review_file": "coordination/reviews/PC1X-036-040-scope-review-2026-11-25.md",
+      "review_note": "Accepted reported offline scope only; visual QA and current regression gates remain; no writable promotion."
     },
     {
       "id": "PC1X-041",
