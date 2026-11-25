@@ -1,0 +1,31 @@
+{
+  "original_sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+  "python": {
+    "reason": "pre-existing cross-queue dependency test",
+    "tests": 295,
+    "failed": 1
+  },
+  "rollback_exact": true,
+  "jvm": {
+    "tests": 130,
+    "failed": 0,
+    "skipped": 32
+  },
+  "files": [
+    {
+      "sha256": "FDE528276733F7F109564FD11D691175433D269D1D4411BF3AAE7DAB1F293926",
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticFilterPreview.kt"
+    },
+    {
+      "sha256": "F3306ECDA8F96CD39B67B39D89B237D915845DFFB7FFDF8A9B5022B6A895C378",
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/OfflineEditPreview.kt"
+    },
+    {
+      "sha256": "434FBA5B5B02EC687587952E7C010D2D82A035E93C306DACDE3FC9FA7B3CC7D0",
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticFilterPreviewTest.kt"
+    }
+  ],
+  "task": "PC1X-058",
+  "apk_sha256": "3B708E19FA72CEE67B733A1ACB97C16838E5034B3B3C088B765DBF47B1813B2C",
+  "source_commit": "f9a194c"
+}
