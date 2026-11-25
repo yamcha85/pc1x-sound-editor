@@ -1165,9 +1165,9 @@
       "created_at_utc": "2026-11-25T16:45:00Z",
       "claimed_at_utc": "2026-11-25T16:45:32Z",
       "result_branch": "codex/pc1x-060",
-      "result_commit": "e230c15",
-      "submitted_at_utc": "2026-11-25T16:55:16Z",
-      "updated_at_utc": "2026-11-25T16:55:16Z"
+      "result_commit": "e4aafef",
+      "submitted_at_utc": "2026-11-25T17:20:58Z",
+      "updated_at_utc": "2026-11-25T17:20:58Z"
     },
     {
       "id": "PC1X-061",
