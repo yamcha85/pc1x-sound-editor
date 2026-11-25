@@ -1,0 +1,40 @@
+{
+  "id": "filter_coarse_candidate_unverified",
+  "status": "experimental_read_only",
+  "source_atlas_blob": "bf416221355aa2aebd9e721d668e372bb3a0ce30",
+  "context": {
+    "os": "1.01",
+    "program": "Solar Lead",
+    "layer_index": 0,
+    "algorithm": null,
+    "identity_verified": false
+  },
+  "candidate": {
+    "decoded_length": 1218,
+    "offset": 474,
+    "width": 1,
+    "observed_pair": [
+      "F4",
+      "00"
+    ],
+    "unit": null,
+    "domain": null,
+    "pc2_hypothesis": "signed semitone relative to C4; not PC1X verified"
+  },
+  "gates": {
+    "original_local_hash_verified": false,
+    "algorithm_verified": false,
+    "isolated_diff_verified": false,
+    "rollback_verified_independently": false,
+    "semantic_effect_verified": false,
+    "consent": false,
+    "writable": false,
+    "export": false,
+    "midi_out": false
+  },
+  "acceptance": [
+    "Verify local original and historical evidence; no upload of raw data",
+    "Synthetic offline preview only; reject wrong context, missing metadata, unknown value, any outbound or export",
+    "Require independent review of semantic effect and exact rollback before scoped promotion"
+  ]
+}
