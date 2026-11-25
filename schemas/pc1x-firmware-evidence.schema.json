@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X firmware semantic evidence",
+  "oneOf": [
+    { "$ref": "#/$defs/privateReport" },
+    { "$ref": "#/$defs/summary" }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "text": { "type": "string", "minLength": 1 },
+    "state": {
+      "enum": ["incompatible_image", "unanchored", "contradicted", "supported", "ambiguous", "insufficient_observations"]
+    },
+    "privateReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "storage", "source", "evidence", "writable_fields"],
+      "properties": {
+        "schema_version": { "const": "pc1x-firmware-evidence/1" },
+        "storage": { "const": "local_only" },
+        "writable_fields": { "const": 0 },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "sha256", "bytes", "verified_code"],
+          "properties": {
+            "version": { "$ref": "#/$defs/text" },
+            "sha256": { "$ref": "#/$defs/sha256" },
+            "bytes": { "type": "integer", "minimum": 1 },
+            "verified_code": {
+              "type": "array",
+              "items": {
+                "type": "array", "minItems": 2, "maxItems": 2,
+                "items": { "$ref": "#/$defs/count" }
+              }
+            }
+          }
+        },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/card" } }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trace", "confidence", "scores", "missing_evidence"],
+      "properties": {
+        "trace": { "$ref": "#/$defs/trace" },
+        "confidence": { "$ref": "#/$defs/state" },
+        "missing_evidence": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["support", "contradictions", "duplicates", "incompatible", "support_groups"],
+          "properties": {
+            "support": { "$ref": "#/$defs/count" },
+            "contradictions": { "$ref": "#/$defs/count" },
+            "duplicates": { "$ref": "#/$defs/count" },
+            "incompatible": { "$ref": "#/$defs/count" },
+            "support_groups": { "$ref": "#/$defs/count" }
+          }
+        }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "parameter", "version", "image_sha256", "scope", "layout", "context", "offset",
+                   "sites", "operations", "alternative"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "parameter": { "$ref": "#/$defs/text" },
+        "version": { "$ref": "#/$defs/text" },
+        "image_sha256": { "$ref": "#/$defs/sha256" },
+        "scope": { "enum": ["common", "layer"] },
+        "layout": { "$ref": "#/$defs/text" },
+        "context": { "$ref": "#/$defs/text" },
+        "offset": { "$ref": "#/$defs/count" },
+        "alternative": { "$ref": "#/$defs/text" },
+        "sites": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["entry", "load", "transform", "sink"],
+          "properties": {
+            "entry": { "$ref": "#/$defs/count" },
+            "load": { "$ref": "#/$defs/count" },
+            "transform": { "$ref": "#/$defs/count" },
+            "sink": { "$ref": "#/$defs/count" }
+          }
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["op", "operand"],
+            "properties": {
+              "op": { "enum": ["sign8", "mask", "add", "multiply"] },
+              "operand": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "writable_fields", "counts"],
+      "properties": {
+        "schema_version": { "const": "pc1x-firmware-evidence-summary/1" },
+        "writable_fields": { "const": 0 },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["incompatible_image", "unanchored", "contradicted", "supported", "ambiguous",
+                       "insufficient_observations"],
+          "properties": {
+            "incompatible_image": { "$ref": "#/$defs/count" },
+            "unanchored": { "$ref": "#/$defs/count" },
+            "contradicted": { "$ref": "#/$defs/count" },
+            "supported": { "$ref": "#/$defs/count" },
+            "ambiguous": { "$ref": "#/$defs/count" },
+            "insufficient_observations": { "$ref": "#/$defs/count" }
+          }
+        }
+      }
+    }
+  }
+}

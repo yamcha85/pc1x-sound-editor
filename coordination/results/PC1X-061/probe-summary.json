@@ -1,0 +1,119 @@
+{
+  "firmware_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+  "firmware_version": "2.02",
+  "reference_sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+  "reference_version": "1.01",
+  "reference_windows": 86,
+  "results": {
+    "7bitstream_lsb": {
+      "cpu32": {
+        "aligned_in_image": 0,
+        "opcode_words": 2,
+        "prologue_shaped": 0
+      },
+      "decoded_bytes": 2031616,
+      "fingerprint_matches": 0,
+      "ordered_marker_hits": 0,
+      "permuted_marker_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeated_at_layer_stride": 0
+    },
+    "7bitstream_msb": {
+      "cpu32": {
+        "aligned_in_image": 0,
+        "opcode_words": 13,
+        "prologue_shaped": 0
+      },
+      "decoded_bytes": 2031616,
+      "fingerprint_matches": 0,
+      "ordered_marker_hits": 0,
+      "permuted_marker_hits": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "repeated_at_layer_stride": 0
+    },
+    "mask_first_lsb": {
+      "cpu32": {
+        "aligned_in_image": 0,
+        "opcode_words": 3,
+        "prologue_shaped": 0
+      },
+      "decoded_bytes": 2031616,
+      "fingerprint_matches": 0,
+      "ordered_marker_hits": 0,
+      "permuted_marker_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeated_at_layer_stride": 0
+    },
+    "mask_first_msb": {
+      "cpu32": {
+        "aligned_in_image": 0,
+        "opcode_words": 4,
+        "prologue_shaped": 0
+      },
+      "decoded_bytes": 2031616,
+      "fingerprint_matches": 0,
+      "ordered_marker_hits": 0,
+      "permuted_marker_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeated_at_layer_stride": 0
+    },
+    "mask_last_lsb": {
+      "cpu32": {
+        "aligned_in_image": 0,
+        "opcode_words": 2,
+        "prologue_shaped": 0
+      },
+      "decoded_bytes": 2031616,
+      "fingerprint_matches": 0,
+      "ordered_marker_hits": 0,
+      "permuted_marker_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeated_at_layer_stride": 0
+    },
+    "mask_last_msb": {
+      "cpu32": {
+        "aligned_in_image": 0,
+        "opcode_words": 1,
+        "prologue_shaped": 0
+      },
+      "decoded_bytes": 2031616,
+      "fingerprint_matches": 0,
+      "ordered_marker_hits": 0,
+      "permuted_marker_hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeated_at_layer_stride": 0
+    }
+  },
+  "schema_version": "pc1x-firmware-probe/1",
+  "writable_fields": 0
+}
