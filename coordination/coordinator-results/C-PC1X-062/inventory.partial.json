@@ -1,0 +1,77 @@
+{
+  "schema_version": "0.1",
+  "status": "partial",
+  "source_blob": "bf416221355aa2aebd9e721d668e372bb3a0ce30",
+  "target_os": "1.01 reported, not independently established",
+  "writable_count": 0,
+  "entries": [
+    {
+      "id": "program.common_prefix",
+      "scope": "program",
+      "kind": "structural_candidate",
+      "candidate_length": 290,
+      "source": "candidate_body_layout",
+      "semantic_mapping": null,
+      "writable": false
+    },
+    {
+      "id": "program.layer_topology",
+      "scope": "program",
+      "kind": "structural_candidate",
+      "candidate_stride": 232,
+      "candidate_max_layers": 4,
+      "candidate_body_sizes": [
+        522,
+        754,
+        986,
+        1218
+      ],
+      "source": "candidate_body_layout",
+      "semantic_mapping": null,
+      "writable": false
+    },
+    {
+      "id": "layer.algorithm_identity",
+      "scope": "layer",
+      "kind": "unknown",
+      "mapping": null,
+      "writable": false
+    },
+    {
+      "id": "dsp1_function_selector_candidate",
+      "scope": "layer",
+      "kind": "existing_candidate_reference",
+      "source": "fields/dsp1_function_selector_candidate",
+      "relative_offset": 183,
+      "width_bytes": 1,
+      "pc2_evidence": "PC2 Manager Solar Lead normalized A/B 02→03 changed one byte only, B reopened BANDPASS; A1→F 02→04 selected NOTCH and changed rel183 plus dependent rel227 05→01; F reopened NOTCH. These are three sampled algorithm codes only. PC1X-003: fourth GUI-selected DSP1 function PARA MID raw hex33 saved/reopened in Solar Lead Algorithm1, with side effect rel227 hex05→00; returning to LOWPASS and Medium leaves rel227 hex01 rather than 05. No universal mapping.",
+      "pc1x_evidence": "Candidate offset from Solar Lead PC2/PC1X OS reported 1.01 baseline structural alignment, no physical device verification of DSP1 algorithm selection",
+      "dependencies_verified": false,
+      "writable": false
+    },
+    {
+      "id": "dsp1_clipping_related_byte_candidate",
+      "scope": "layer",
+      "kind": "existing_candidate_reference",
+      "source": "fields/dsp1_clipping_related_byte_candidate",
+      "relative_offset": 227,
+      "width_bytes": 1,
+      "pc2_evidence": "In Solar Lead Natural ON under DSP1=02 LOWPASS, PC2 Manager separately reports reversible one-byte Clipping edits 01(Medium)↔02(None) in C0/C1/C2 and 05(Medium)↔06(None) in A1/D/E; pairs differ by bit 0x04, unchanged within each edit. Significance of 0x04 UNKNOWN. DSP1=03 BANDPASS and 04 NOTCH do not display Clipping on tested GUI pages. No universal clipping codec is justified.",
+      "pc1x_evidence": "Position aligned to Solar Lead PC1X Next OS1.01 Program baseline; no PC1X hardware DSP or Clipping test",
+      "dependencies_verified": false,
+      "writable": false
+    },
+    {
+      "id": "dsp2_function_selector_candidate",
+      "scope": "layer",
+      "kind": "existing_candidate_reference",
+      "source": "fields/dsp2_function_selector_candidate",
+      "relative_offset": 199,
+      "width_bytes": 1,
+      "pc2_evidence": "PC1X-002: after GUI selecting Algorithm 2, DSP2 SHAPER→DIST changes only rel199 hex13→14 and persists on reopen. Returning to SHAPER also changes rel227 07→0B; exact reset required manual restoring Clipping. Switching Algorithm1→2 alters relative 180, 183 and 227. No general codec. PC1X-006: SHAPER=13→SW+SHP=1B changes rel199 and also rel227 07→03; GUI reopened and displayed Pitch (SW+SHP). DIST→SHAPER changes rel227 07→0B with visible Clipping None; manual restoration yields original full file checksum.",
+      "pc1x_evidence": "Candidate offset projected from Solar Lead alignment; no PC1X DSP2 device write/echo or audio experiment",
+      "dependencies_verified": false,
+      "writable": false
+    }
+  ]
+}
