@@ -1,0 +1,22 @@
+{
+  "task": "C-PC1X-062",
+  "status": "complete_static",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-062/inventory.json",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-062/REPORT.md",
+      "storage": "git"
+    }
+  ],
+  "checks": {
+    "unique_ids": 10,
+    "all_read_only": true,
+    "all_have_gaps": true,
+    "all_have_next_step": true
+  },
+  "hardware_tests": 0,
+  "android_tests": 0
+}
