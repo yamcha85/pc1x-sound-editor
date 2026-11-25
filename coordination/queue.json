@@ -1224,14 +1224,17 @@
       "id": "PC1X-064",
       "title": "Program Object Provenance & Data Flow",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-062",
         "PC1X-063"
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-064-object-provenance.md",
-      "result_dir": "coordination/results/PC1X-064"
+      "result_dir": "coordination/results/PC1X-064",
+      "claimed_at_utc": "2026-11-25T20:55:35Z",
+      "updated_at_utc": "2026-11-25T20:55:35Z",
+      "result_branch": "codex/pc1x-064"
     }
   ]
 }
