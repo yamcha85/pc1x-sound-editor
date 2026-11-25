@@ -1224,7 +1224,7 @@
       "id": "PC1X-064",
       "title": "Program Object Provenance & Data Flow",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-062",
         "PC1X-063"
@@ -1233,8 +1233,10 @@
       "task_file": "coordination/tasks/PC1X-064-object-provenance.md",
       "result_dir": "coordination/results/PC1X-064",
       "claimed_at_utc": "2026-11-25T20:55:35Z",
-      "updated_at_utc": "2026-11-25T20:55:35Z",
-      "result_branch": "codex/pc1x-064"
+      "updated_at_utc": "2026-11-25T21:31:34Z",
+      "result_branch": "codex/pc1x-064",
+      "submitted_at_utc": "2026-11-25T21:31:34Z",
+      "result_commit": "2b6e8f463b8a540b2a81e7897550ebb9d5097027"
     },
     {
       "id": "PC1X-065",
