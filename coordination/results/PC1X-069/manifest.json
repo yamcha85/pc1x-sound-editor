@@ -1,0 +1,116 @@
+{
+  "task": "PC1X-069",
+  "tested_source_commit": "b97c397d2f044fdb0cbc821a263abc3f4e6a8ed8",
+  "base_main": "59c5ed5",
+  "pinned_pc1x_058": "51285f4b70b521421ea8a673c56e67a0126ff61f",
+  "pinned_pc1x_067_merge": "5a7a002c5f76c293e42687e8b90ae2f101a50758",
+  "pinned_pc1x_068_merge": "148b121ba7eeee552c45ccb97bac5a764dd7e02a",
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/memory-edges-v2.json",
+      "storage": "local_only",
+      "bytes": 3841,
+      "sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/strict-final-local.json",
+      "bytes": 3010763,
+      "sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+      "storage": "local_only"
+    },
+    {
+      "path": "../research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx",
+      "bytes": 1419,
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    },
+    {
+      "path": "../research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514479749-edcfb36e-9cbc-4583-8423-079eb69a3137.syx",
+      "bytes": 1419,
+      "sha256": "ee43422a839917bbbc5a23136abfb0901e26998fb19ab54f7097e66ad8ec6566",
+      "storage": "local_only"
+    },
+    {
+      "path": "../research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514569573-89554ae0-e4f8-4187-b576-176405b58711.syx",
+      "bytes": 1419,
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-069/REPORT.md",
+      "bytes": 4774,
+      "sha256": "828306e6a9cd0dc4df7e088a34f08c50f1f0914181eabcb790681fa8bd0e580e",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-069/summary.json",
+      "bytes": 2251,
+      "sha256": "e53d50987565deff9fc5da1fd594cc50e75e8d7b9347d95384860d29405c5d05",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-069/proof-card.json",
+      "bytes": 2751,
+      "sha256": "a044eb86c2346543f7cbf3c10f0d300ca7dd7280cd8e7fd9e31562162a9a0a71",
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_parameter_gate.py",
+      "bytes": 15356,
+      "sha256": "675a704a7fb0a298afbe5b99f0053be79452a18621a50e8b71afe989a428610c",
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc1x_parameter_gate.py",
+      "bytes": 1875,
+      "sha256": "3b615fa380da05bb705280289b0de295c07ac9c78fff016c20f55d3041a4e0c2",
+      "storage": "git"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-069/final-local.json",
+      "bytes": 31471,
+      "sha256": "63bf147f6bfa1256e3af93c09f4710dd6dcc855e4e323b407418eb7338c877e5",
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-069/repeat-local.json",
+      "bytes": 31471,
+      "sha256": "63bf147f6bfa1256e3af93c09f4710dd6dcc855e4e323b407418eb7338c877e5",
+      "storage": "local_only"
+    }
+  ],
+  "verification": {
+    "command": "python tools/run_task_checks.py",
+    "python": "3.12.14",
+    "unittest_total": 433,
+    "unittest_passed": 431,
+    "unittest_skipped": 2,
+    "unittest_failed": 0,
+    "skip_reason": "Windows denied creation of real symlinks",
+    "compact_gate": "PASS 12/12",
+    "android": "PASS JVM, debug APK and instrumentation APK build",
+    "identical_real_replays": 2,
+    "exact_historical_rollback": true,
+    "verified_callee_data_uses": 3
+  },
+  "decisions": {
+    "volatile_editing": "NO-GO",
+    "device_transmission": "NO-GO"
+  },
+  "hardware_tested": false,
+  "midi_transmitted": false
+}

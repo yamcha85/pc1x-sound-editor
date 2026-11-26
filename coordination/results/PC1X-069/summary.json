@@ -1,0 +1,96 @@
+{
+  "algorithm_candidate_contexts": 1,
+  "callee_frontiers": {
+    "first register use": 3
+  },
+  "continuation_steps": [
+    [
+      19,
+      3
+    ]
+  ],
+  "continuations": [
+    [
+      "resolved call boundary",
+      3
+    ]
+  ],
+  "historical_user_readback": {
+    "decoded_offsets": [
+      474
+    ],
+    "os_version_reported": "1.01",
+    "raw_sha256": [
+      "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "ee43422a839917bbbc5a23136abfb0901e26998fb19ab54f7097e66ad8ec6566",
+      "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893"
+    ],
+    "restored_byte_identical": true,
+    "semantic_observations": 0
+  },
+  "os_version": "2.02",
+  "overwrite_rejected": 3,
+  "repeated_baselines": 3,
+  "unknown_word_rejected": 3,
+  "variants": {
+    "adjacent": {
+      "a0_changed": 0,
+      "anchored": 3,
+      "call_a0_changed": 0,
+      "callee_value_changed": 0,
+      "frontier_unchanged": 3,
+      "reads": 0,
+      "sample_sources": {
+        "same_candidate_context": 3
+      },
+      "signed_codec_matches": 3,
+      "trace_unchanged": 3,
+      "unsigned_codec_matches": 3
+    },
+    "coarse": {
+      "a0_changed": 0,
+      "anchored": 3,
+      "call_a0_changed": 0,
+      "callee_value_changed": 0,
+      "frontier_unchanged": 3,
+      "reads": 0,
+      "sample_sources": {
+        "same_candidate_context": 3
+      },
+      "signed_codec_matches": 3,
+      "trace_unchanged": 3,
+      "unsigned_codec_matches": 3
+    },
+    "word_first": {
+      "a0_changed": 3,
+      "anchored": 3,
+      "call_a0_changed": 3,
+      "callee_value_changed": 3,
+      "frontier_unchanged": 3,
+      "reads": 3,
+      "sample_sources": {
+        "same_candidate_context": 3
+      },
+      "signed_codec_matches": 3,
+      "trace_unchanged": 0,
+      "unsigned_codec_matches": 0
+    },
+    "word_second": {
+      "a0_changed": 3,
+      "anchored": 3,
+      "call_a0_changed": 3,
+      "callee_value_changed": 3,
+      "frontier_unchanged": 3,
+      "reads": 3,
+      "sample_sources": {
+        "synthetic_bit_control": 3
+      },
+      "signed_codec_matches": 3,
+      "trace_unchanged": 0,
+      "unsigned_codec_matches": 0
+    }
+  },
+  "verified_semantic_fields": 0,
+  "witnesses": 3,
+  "writable_fields": 0
+}

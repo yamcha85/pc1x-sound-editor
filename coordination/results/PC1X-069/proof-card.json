@@ -1,0 +1,44 @@
+{
+  "task": "PC1X-069",
+  "target_field_id": "filter_coarse_candidate_unverified",
+  "decisions": {"volatile_editing": "NO-GO", "device_transmission": "NO-GO"},
+  "fields": [
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "os_version": "2.02",
+      "context": "Primary factory ROM, three records including one holdout, common candidate selector",
+      "algorithm": null,
+      "coordinate": {"base": "DSP descriptor", "offset": 2, "width": 1},
+      "gates": {"layout": "pass", "encoding": "unknown", "byte_to_consumer": "unknown", "transformation": "unknown", "same_os_independent_semantics": "unknown", "valid_domain": "unknown", "rollback_of_supported_edit": "unknown", "cross_os_compatibility": "unknown", "write_permission": "fail"},
+      "negative_control": "Adjacent DSP byte and target yield no reads and unchanged traces in all three witnesses"
+    },
+    {
+      "id": "filter_coarse_candidate_unverified",
+      "os_version_reported": "1.01",
+      "context": "Solar Lead User001 layer index 0 historical readback",
+      "algorithm": null,
+      "coordinate": {"base": "decoded body", "offset": 474, "width": 1},
+      "gates": {"layout": "pass", "encoding": "unknown", "byte_to_consumer": "unknown", "transformation": "unknown", "same_os_independent_semantics": "unknown", "valid_domain": "unknown", "historical_isolated_diff_and_rollback": "pass", "cross_os_compatibility": "unknown", "write_permission": "fail"},
+      "negative_control": "Exactly one decoded body position changes and the historical restore equals the baseline"
+    },
+    {
+      "id": null,
+      "structural_name": "word compiled from block tag 0x40",
+      "os_version": "2.02",
+      "context": "Same three Primary witnesses and candidate selector as the OS 2.02 filter replay",
+      "algorithm": null,
+      "coordinate": {"base": "block tag 0x40", "offset": 2, "width": 2},
+      "gates": {"layout": "pass", "encoding": "pass", "byte_to_consumer": "pass", "transformation": "pass", "same_os_independent_semantics": "unknown", "valid_domain": "unknown", "rollback_of_supported_edit": "unknown", "cross_os_compatibility": "unknown", "write_permission": "fail"},
+      "negative_control": "Identical overwrite loses last writer, unknown word stops, signed and unsigned predictions diverge"
+    }
+  ],
+  "pc1x_071": {
+    "branch": "NO-GO",
+    "missing_precondition": "Verified same-OS and same-algorithm mapping from encoded value to sonic effect",
+    "validated_unit": null,
+    "validated_values": null,
+    "codec_authorized": false,
+    "fixture_scope": "Existing rejection gate only; preserve original"
+  },
+  "counts": {"structurally_anchored_fields": 2, "verified_consumers": 1, "verified_sonic_semantics": 0, "authorized_writes": 0}
+}
