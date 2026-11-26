@@ -1298,7 +1298,7 @@
       "id": "PC1X-066",
       "title": "Consumo dei parametri DSP nel percorso Note On",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-065"
@@ -1307,13 +1307,14 @@
       "task_file": "coordination/tasks/PC1X-066-note-on-dsp-consumer.md",
       "result_dir": "coordination/results/PC1X-066",
       "created_at_utc": "2026-11-26T10:59:21Z",
-      "updated_at_utc": "2026-11-26T16:43:00Z",
+      "updated_at_utc": "2026-11-26T21:33:00Z",
       "claimed_at_utc": "2026-11-26T11:05:40Z",
       "result_branch": "codex/pc1x-066",
       "submitted_at_utc": "2026-11-26T11:26:52Z",
       "result_commit": "aedc816cef430bf64da44e4f083b4998d0bb16ca",
       "review_file": "coordination/tasks/PC1X-068-note-on-provenance-hardening.md",
-      "review_note": "Corrections required: byte-level last-writer provenance, unknown register/flag state, discriminating negative controls and external scratch output. PC1X-068 owns corrections after PC1X-067 integration. Retain submitted, no semantic or write promotion."
+      "review_note": "Accepted bounded offline OS2.02 provenance model via PR #7 merge 148b121ba7eeee552c45ccb97bac5a764dd7e02a; 066 limitations corrected by 068, 257 word reads with both byte writers checked in model. Coordinator code review and 14/14 independent aggregate/scope checks; Codex reports Linux 430/430, Windows 428 pass + 2 skips and matching local replays, not independently rerun. CI runner_id 0/no steps, CI not certified. Zero semantic/write promotions, no Filter Coarse read or OS1.01 compatibility proof. See PR review comment 7203849893.",
+      "completed_at_utc": "2026-11-26T21:33:00Z"
     },
     {
       "id": "PC1X-067",
@@ -1345,7 +1346,7 @@
       "id": "PC1X-068",
       "title": "Correggere e integrare la prova di provenienza Note On",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-067",
         "PC1X-066"
@@ -1354,14 +1355,14 @@
       "task_file": "coordination/tasks/PC1X-068-note-on-provenance-hardening.md",
       "result_dir": "coordination/results/PC1X-068",
       "created_at_utc": "2026-11-26T16:43:00Z",
-      "updated_at_utc": "2026-11-26T18:04:40Z",
+      "updated_at_utc": "2026-11-26T21:33:00Z",
       "claimed_at_utc": "2026-11-26T17:49:54Z",
       "submitted_at_utc": "2026-11-26T18:04:40Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-26T21:33:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-068",
       "result_commit": "89f022a2121aaee5ff5e0e24049653849eacf881",
-      "review_note": "Pronto dopo merge 067; 066 submitted è input da correggere, non richiede preventiva accettazione. Priorità P0 rispetto al benchmark differito; passare qui al checkpoint sicuro.",
+      "review_note": "Accepted bounded offline OS2.02 provenance model via PR #7 merge 148b121ba7eeee552c45ccb97bac5a764dd7e02a; 066 limitations corrected by 068, 257 word reads with both byte writers checked in model. Coordinator code review and 14/14 independent aggregate/scope checks; Codex reports Linux 430/430, Windows 428 pass + 2 skips and matching local replays, not independently rerun. CI runner_id 0/no steps, CI not certified. Zero semantic/write promotions, no Filter Coarse read or OS1.01 compatibility proof. See PR review comment 7203849893.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/7"
     },
     {
