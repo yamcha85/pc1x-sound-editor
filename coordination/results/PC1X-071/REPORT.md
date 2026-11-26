@@ -1,0 +1,9 @@
+# PC1X-071 — Verifica del gate Android NO-GO
+
+**NO-GO confermato per editing in memoria e trasmissione.** Il campo Filter Coarse resta privo di una relazione verificata fra codifica ed effetto sonoro nello stesso OS, Program, layer e algoritmo. I riscontri sintetici del prototipo e il rollback storico di OS 1.01 documentano rispettivamente il comportamento della preview e il ripristino dei frame. [Scheda PC1X-069](../PC1X-069/proof-card.json) · [Revisione PC1X-058](../../reviews/PC1X-058-review-2026-11-25.md)
+
+Il nuovo test del gate esistente propone due valori interi sintetici per il vero ID di Filter Coarse e presenta l’hash esatto del Program locale. Per le etichette OS 1.01 e 2.02 verifica che il campo sia riconosciuto e che la proposta sia rifiutata con il motivo esatto: valore corrente e dominio ignoti. Verifica inoltre che l’hash non conferisca identità o OS. Il frame in ingresso, la copia di backup e il draft restano bit-identici, senza differenze o operazioni da annullare. I due numeri della fixture non rappresentano valori PC1X verificati. [Test Android](../../../android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreviewTest.kt)
+
+La condizione per una futura riapertura è la prova di un consumatore di Filter Coarse e di una conversione con unità e valori ammessi, nel contesto dello stesso OS e algoritmo, seguita da approvazione esplicita del coordinatore. PC1X-069 propone di distinguere uno spostamento misurabile della frequenza di taglio da una variazione di solo livello su due stati già disponibili, con un solo byte differente. Il requisito attuale è verificato sulla preview in memoria. [Esperimento discriminante](../PC1X-069/REPORT.md)
+
+Il gate locale passa 12/12, con la regressione JVM e le build APK debug e strumentata. In Python passano 431 test, con due skip per la creazione dei symlink di prova su Windows. Il test Android usa solo la fixture sintetica esistente. [Manifest](manifest.json)
