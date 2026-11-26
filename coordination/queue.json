@@ -324,14 +324,13 @@
     },
     {
       "id": "PC1X-018",
-      "title": "Editor Android offline: anteprima modifiche e rollback senza esportazione o MIDI",
+      "title": "Editor Android offline: anteprima read-only integrata (editing trasferito al 071)",
       "priority": 1,
-      "status": "blocked",
+      "status": "accepted",
       "depends_on": [
         "PC1X-016",
         "PC1X-017",
-        "PC1X-039",
-        "PC1X-069"
+        "PC1X-039"
       ],
       "task_file": "coordination/tasks/PC1X-018-offline-edit-preview.md",
       "result_dir": "coordination/results/PC1X-018",
@@ -339,10 +338,12 @@
       "claimed_at_utc": "2026-11-21T15:11:47Z",
       "submitted_at_utc": "2026-11-21T15:15:45Z",
       "result_commit": "1ae97d60874bc4e9ffea0c963b88c0559e58af61",
-      "blocking_reason": "Attende PC1X-069 accepted con decisione GO esplicita per un singolo campo e contesto PC1X verificato; NO-GO non sblocca. Preview read-only già integrata. Contratto minimo, guardie e rollback esatto definiti nella scheda aggiornata.",
-      "updated_at_utc": "2026-11-26T17:42:33Z",
+      "blocking_reason": null,
+      "updated_at_utc": "2026-11-26T17:43:00Z",
       "result_branch": "main",
-      "review_file": "coordination/reviews/PC1X-backlog-triage-2026-11-26.md"
+      "review_file": "coordination/reviews/PC1X-backlog-triage-2026-11-26.md",
+      "completed_at_utc": "2026-11-26T17:43:00Z",
+      "review_note": "Chiusura su richiesta utente limitata alla preview read-only già integrata e documentata. Perimetro di editing reale annullato nel 018 e trasferito al 071; nessun controllo sonoro abilitato, nessuna nuova validazione Android/CI. Non riaprire il 018."
     },
     {
       "id": "PC1X-019",
@@ -1376,14 +1377,14 @@
       "task_file": "coordination/tasks/PC1X-069-first-parameter-evidence-gate.md",
       "result_dir": "coordination/results/PC1X-069",
       "created_at_utc": "2026-11-26T16:54:53Z",
-      "updated_at_utc": "2026-11-26T17:42:33Z",
+      "updated_at_utc": "2026-11-26T17:43:00Z",
       "claimed_at_utc": null,
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": null,
       "result_commit": null,
-      "review_note": "Priorità P0: consegnare GO/NO-GO per il primo parametro modificabile esclusivamente in memoria, con contratto minimo per PC1X-018; nessun gate di trasmissione abilitato. Non attendere benchmark PC3."
+      "review_note": "Priorità P0: consegnare GO/NO-GO per il primo parametro modificabile esclusivamente in memoria, con contratto minimo per il nuovo PC1X-071; nessun gate di trasmissione abilitato. Non attendere benchmark PC3."
     },
     {
       "id": "PC1X-070",
@@ -1403,6 +1404,28 @@
       "result_branch": "codex/pc1x-070",
       "result_commit": null,
       "review_note": "Differito per richiesta utente. Se in_progress, raggiungere checkpoint sicuro, preservare branch e registrare stato parziale; passare a 068 P0, non proseguire il benchmark. Nessuna integrazione. Non cambiare unilateralmente stato della consegna durante il lavoro."
+    },
+    {
+      "id": "PC1X-071",
+      "title": "Primo controllo sonoro PC1X nell'editor offline, con gate di evidenza",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-018",
+        "PC1X-069"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-071-first-scoped-offline-edit.md",
+      "result_dir": "coordination/results/PC1X-071",
+      "created_at_utc": "2026-11-26T17:43:00Z",
+      "updated_at_utc": "2026-11-26T17:43:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Sostituisce editing non realizzato del 018. Dopo 069 accepted, eseguire il ramo GO autorizzato oppure il ramo NO-GO con regressione mirata e report conclusivo; nessuna permanenza indefinita in blocked, nessuna promozione senza prova."
     }
   ]
 }
