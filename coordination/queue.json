@@ -1380,18 +1380,18 @@
       "id": "PC1X-070",
       "title": "Liquid T Lead: benchmark musicale e matrice compatibilità PC3 → PC1X",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-070-liquid-t-lead-compatibility-benchmark.md",
       "result_dir": "coordination/results/PC1X-070",
       "created_at_utc": "2026-11-26T17:30:16Z",
-      "updated_at_utc": "2026-11-26T17:30:16Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-26T17:40:11Z",
+      "claimed_at_utc": "2026-11-26T17:40:11Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_branch": null,
+      "result_branch": "codex/pc1x-070",
       "result_commit": null
     }
   ]
