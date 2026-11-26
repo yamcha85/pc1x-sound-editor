@@ -1,0 +1,43 @@
+{
+  "additional_dsp_cursor_comparisons": 0,
+  "anchored_distinct_program_lengths": 92,
+  "anchored_distinct_programs": 119,
+  "anchored_word_reads_by_partition": {
+    "anchor": 4,
+    "discovery": 204,
+    "holdout": 49
+  },
+  "compile_paths": {
+    "accepted": 386,
+    "competing ROM directory records": 28,
+    "uninitialized scratch read": 2
+  },
+  "control_outcomes": {
+    "rejected": 12
+  },
+  "control_witnesses": {
+    "distinct_discovery_lengths": 2,
+    "expected": 3,
+    "selected": 3,
+    "selected_holdout": 1
+  },
+  "dsp_tail_paths": {
+    "only tag reads": 386
+  },
+  "explicit_dsp_tag_comparisons": 3,
+  "layers": 416,
+  "original_dsp_reads_before_anchored_word": 0,
+  "os_version": "2.02",
+  "rejected_controls": 12,
+  "runtime_paths": {
+    "accepted": 257,
+    "layer rejected": 117,
+    "uninitialized scratch read": 10,
+    "unsupported binary instruction": 2
+  },
+  "tested_controls": 12,
+  "verified_adjusted_continuations": 2,
+  "verified_filter_coarse_reads": 0,
+  "verified_resource_cache_bindings": 6,
+  "visibility": "aggregate"
+}

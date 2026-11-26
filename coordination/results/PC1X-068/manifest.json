@@ -1,0 +1,157 @@
+{
+  "task": "PC1X-068",
+  "tested_source_commit": "d88dde1ca601b6c30ae7d406392e0184df79e565",
+  "base_main": "88b0bb1354c73bea8c67214b9a11b89a907e131c",
+  "pinned_pc1x_066_commit": "aedc816cef430bf64da44e4f083b4998d0bb16ca",
+  "pinned_pc1x_067_merge": "5a7a002c5f76c293e42687e8b90ae2f101a50758",
+  "pinned_threaded_baseline": "2c438bae22d1e12a78d263a77168b008f6e36012",
+  "scope": "OS 2.02 bounded Primary layer compiler and Note On word consumer",
+  "hash_convention": "Raw bytes for local inputs, LF-normalized UTF-8 for Git text artifacts",
+  "environment": {
+    "windows_python": "3.12.14",
+    "linux_python": "3.11.18",
+    "capstone": "5.0.7",
+    "jsonschema": "4.26.0"
+  },
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/memory-edges-v2.json",
+      "storage": "local_only",
+      "bytes": 3841,
+      "sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f"
+    }
+  ],
+  "verification": {
+    "baseline_replay_matches_archived_local_output": true,
+    "hardened_real_replays": 2,
+    "hardened_local_outputs_byte_identical": true,
+    "all_257_last_writer_witnesses_checked": true,
+    "control_witnesses": 3,
+    "negative_controls_rejected": 12,
+    "negative_controls_inconclusive": 0,
+    "windows_focused": {
+      "passed": 74,
+      "failed": 0,
+      "skipped": 1
+    },
+    "windows_full": {
+      "passed": 428,
+      "failed": 0,
+      "skipped": 2
+    },
+    "linux_focused": {
+      "passed": 75,
+      "failed": 0,
+      "skipped": 0
+    },
+    "linux_full": {
+      "passed": 430,
+      "failed": 0,
+      "skipped": 0
+    },
+    "windows_skip_reason": "WinError 1314 creating real symlinks",
+    "compilation": true,
+    "queue_validators": true,
+    "generated_android_catalog": true,
+    "promotion_guard": true
+  },
+  "results": {
+    "layers": 416,
+    "compiled_words": 386,
+    "anchored_both_bytes": 257,
+    "anchored_holdout": 49,
+    "programs_with_anchored_words": 119,
+    "dsp_tag_only_tails": 386,
+    "verified_filter_coarse_reads": 0,
+    "verified_parameter_semantics": 0,
+    "writable_fields": 0
+  },
+  "hardware_tested": false,
+  "midi_transmitted": false,
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-068/REPORT.md",
+      "storage": "git",
+      "bytes": 6837,
+      "sha256": "7d41f168fb16e489ec5f9a9d6ed714b8738fd15bc31ecf4e0945be98ec92e67e"
+    },
+    {
+      "path": "coordination/results/PC1X-068/summary.json",
+      "storage": "git",
+      "bytes": 1062,
+      "sha256": "70530799cdc1042cc24ee94de50de0be6d0fa5b0ede51c54d47a0f695c6f494c"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_layer_replay.py",
+      "storage": "git",
+      "bytes": 23762,
+      "sha256": "4c8a4e6a9e6f9aad13a6eca4712188a66ee9ff8bf4489fddb8e36f7a8f9d2015"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_note_on_consumer.py",
+      "storage": "git",
+      "bytes": 26920,
+      "sha256": "a8404b7a1c8adb7fe768ffdfbaed14ca0430f8cff911a10ef06429342b3b083d"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_runtime_layer.py",
+      "storage": "git",
+      "bytes": 9327,
+      "sha256": "d25a77094c57f3c16b0d9266fd031126af95bc2a413c053ea4d62f1e49be9865"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_threaded_parameter_probe.py",
+      "storage": "git",
+      "bytes": 12521,
+      "sha256": "79816b4570f87d26d7d9c3924f1788fdf716658d98c775da7bb76799f4403feb"
+    },
+    {
+      "path": "tests/test_pc1x_note_on_consumer.py",
+      "storage": "git",
+      "bytes": 13577,
+      "sha256": "7d6aa04cd41cb7aa206d6e7e51b856e78a32ed85bebdd75b219b6cbb9ab00db6"
+    },
+    {
+      "path": "tests/test_pc1x_threaded_parameter_probe.py",
+      "storage": "git",
+      "bytes": 3435,
+      "sha256": "ad356c09e9a44a0014dba4faf5e1812efb301f26393066e2b895fc379075a647"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/baseline-local.json",
+      "storage": "local_only",
+      "bytes": 2837297,
+      "sha256": "05eed1215d44be9df228c34949ba66e7e6d4e824c6a842726525f0fe584f1b36"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/strict-fourth-local.json",
+      "storage": "local_only",
+      "bytes": 3010763,
+      "sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/strict-final-local.json",
+      "storage": "local_only",
+      "bytes": 3010763,
+      "sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/linux-tests.log",
+      "storage": "local_only",
+      "bytes": 450,
+      "sha256": "58e2c2851e19fe31fa44372ab7a49fcbb5ecd35c89817d04ea52a3975f6833ee"
+    }
+  ]
+}
