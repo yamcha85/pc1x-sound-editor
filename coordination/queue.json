@@ -321,7 +321,7 @@
       "id": "PC1X-018",
       "title": "Editor Android offline: anteprima modifiche e rollback senza esportazione o MIDI",
       "priority": 1,
-      "status": "submitted",
+      "status": "blocked",
       "depends_on": [
         "PC1X-016",
         "PC1X-017",
@@ -333,9 +333,10 @@
       "claimed_at_utc": "2026-11-21T15:11:47Z",
       "submitted_at_utc": "2026-11-21T15:15:45Z",
       "result_commit": "1ae97d60874bc4e9ffea0c963b88c0559e58af61",
-      "blocking_reason": null,
-      "updated_at_utc": "2026-11-21T15:15:45Z",
-      "result_branch": "main"
+      "blocking_reason": "Manca una mappatura PC1X verificata utilizzabile per una vera modifica offline con roundtrip e rollback. La preview in sola lettura è integrata e i suoi test JVM passano.",
+      "updated_at_utc": "2026-11-26T11:14:37Z",
+      "result_branch": "main",
+      "review_file": "coordination/reviews/PC1X-backlog-triage-2026-11-26.md"
     },
     {
       "id": "PC1X-019",
@@ -1064,7 +1065,10 @@
       "claimed_at_utc": "2026-11-25T11:20:09Z",
       "result_branch": "codex/pc1x-054",
       "result_commit": "ac0dacd",
-      "submitted_at_utc": "2026-11-25T13:16:02Z"
+      "submitted_at_utc": "2026-11-25T13:16:02Z",
+      "updated_at_utc": "2026-11-26T11:14:37Z",
+      "review_file": "coordination/reviews/PC1X-backlog-triage-2026-11-26.md",
+      "review_note": "Correzioni richieste: separare parser/guardie dalla UI con ID sintetici; rivalidare Compose e JSON dopo PC1X-057. Consultare la review."
     },
     {
       "id": "PC1X-055",
@@ -1109,18 +1113,19 @@
       "id": "PC1X-057",
       "title": "Validazione rigorosa versione JSON Android",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-057-android-json-version-strict.md",
       "result_dir": "coordination/results/PC1X-057",
       "created_at_utc": "2026-11-25T10:24:38.456Z",
-      "review_file": "coordination/reviews/PC1X-056-057-review-2026-11-25.md",
-      "review_note": "Code review positive; synchronize PR #5 with current main and rerun regressions/build before acceptance. No hardware required.",
-      "updated_at_utc": "2026-11-25T10:35:45.023Z",
-      "result_branch": "codex/pc1x-056-057",
-      "result_commit": "0efa8bb",
-      "submitted_at_utc": "2026-11-25T10:37:46Z"
+      "review_file": "coordination/reviews/PC1X-057-acceptance-2026-11-26.md",
+      "review_note": "Versione JSON validata sul tipo originale. APK e test APK compilati; 97 JVM passati e 32 skip.",
+      "updated_at_utc": "2026-11-26T11:14:37Z",
+      "result_branch": "main",
+      "result_commit": "0a53654f8825307d650dcc04508e6826ab6151f1",
+      "submitted_at_utc": "2026-11-25T10:37:46Z",
+      "completed_at_utc": "2026-11-26T11:14:37Z"
     },
     {
       "id": "PC1X-058",
@@ -1144,19 +1149,20 @@
       "id": "PC1X-059",
       "title": "Differential Discovery Engine: inferenza byte/parametri da esperimenti A/B",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-059-differential-discovery-engine.md",
       "result_dir": "coordination/results/PC1X-059",
       "created_at_utc": "2026-11-25T13:13:44.459Z",
-      "result_branch": "codex/pc1x-059",
-      "result_commit": "4c3412f",
+      "result_branch": "main",
+      "result_commit": "79086b8f349b598bffd9b6f7b1dee27fb2e1bd23",
       "submitted_at_utc": "2026-11-25T16:43:05Z",
-      "review_file": "coordination/reviews/PC1X-059-review-2026-11-25.md",
-      "review_note": "Follow-up delivered for review: body size grouping, PC2 absolute offsets, adaptive proposals. 18 focused tests pass; 312/313 overall due to existing cross-queue assertion.",
-      "updated_at_utc": "2026-11-25T16:43:05Z",
-      "claimed_at_utc": "2026-11-25T16:35:15Z"
+      "review_file": "coordination/reviews/PC1X-059-acceptance-2026-11-26.md",
+      "review_note": "Motore differenziale accettato in sola lettura con correzioni a destinazione output e attribuzione PC2. 20 mirati e 316 Python passati.",
+      "updated_at_utc": "2026-11-26T11:14:37Z",
+      "claimed_at_utc": "2026-11-25T16:35:15Z",
+      "completed_at_utc": "2026-11-26T11:14:37Z"
     },
     {
       "id": "PC1X-060",
