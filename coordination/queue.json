@@ -1457,7 +1457,7 @@
       "id": "PC1X-073",
       "title": "Identificare il significato della soglia e della selezione di tabella",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-072"
       ],
@@ -1465,15 +1465,36 @@
       "task_file": "coordination/tasks/PC1X-073-table-selection-evidence.md",
       "result_dir": "coordination/results/PC1X-073",
       "created_at_utc": "2026-11-26T22:17:36Z",
-      "updated_at_utc": "2026-11-26T22:34:51Z",
+      "updated_at_utc": "2026-11-26T22:47:00Z",
       "claimed_at_utc": "2026-11-26T22:27:56Z",
       "submitted_at_utc": "2026-11-26T22:34:51Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-26T22:47:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-073",
       "result_commit": "e26ac55c6d346f605e6b437b91d1e959ae7689c9",
-      "review_note": "P0 ready. Discriminate musical hypotheses using existing data and bounded replay; if no discriminating evidence, stop and propose one alternative. No automatic follow-on trace task; hardware consultation only for a precise barrier.",
+      "review_note": "Accepted structural ROM coordinate only, sonic semantics/volatile editing/TX NO-GO. Merge 62be2807b052a63a2645437d387262a5b9090a10; review PR #11 comment 7204998557; independent aggregate checks 15/15. Codex reports gate 12/12, 438 Python pass +2 skip, JVM/build PASS, identical replays; not independently rerun. CI no runner/steps, not certified. 6/6 changed coordinate, fixed resource/base; no read of target contents or sonic attribution. Stop trace extension; 074 checks one independent existing pair or stops.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/11"
+    },
+    {
+      "id": "PC1X-074",
+      "title": "Riscontro indipendente di trasposizione per la coordinata 0x40",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-073"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-074-independent-transposition-evidence.md",
+      "result_dir": "coordination/results/PC1X-074",
+      "created_at_utc": "2026-11-26T22:47:00Z",
+      "updated_at_utc": "2026-11-26T22:47:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Bounded archival check only: at most three candidate pairs, one comparison if independently documented OS2.02 same context/isolated variation, otherwise NO-GO and stop. No new trace, new acquisition or hardware."
     }
   ]
 }
