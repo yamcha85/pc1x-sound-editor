@@ -1412,7 +1412,7 @@
       "id": "PC1X-071",
       "title": "Primo controllo sonoro PC1X nell'editor offline, con gate di evidenza",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-018",
         "PC1X-069"
@@ -1421,21 +1421,21 @@
       "task_file": "coordination/tasks/PC1X-071-first-scoped-offline-edit.md",
       "result_dir": "coordination/results/PC1X-071",
       "created_at_utc": "2026-11-26T17:43:00Z",
-      "updated_at_utc": "2026-11-26T22:15:38Z",
+      "updated_at_utc": "2026-11-26T22:17:36Z",
       "claimed_at_utc": "2026-11-26T22:08:27Z",
       "submitted_at_utc": "2026-11-26T22:15:38Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-26T22:17:36Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-071",
       "result_commit": "62d4e392ff36ce5f3f12941cf127436da535c2ae",
-      "review_note": "069 accepted with NO-GO. Execute existing NO-GO branch (targeted regression and concise handoff), no new editor or promotion. P0 research 072 follows only the verified frontier, no duplication. GO requires fresh explicit coordinator approval.",
+      "review_note": "Accepted NO-GO regression only, no editing or promotion. Existing preview rejects Filter Coarse for both OS labels, leaves frame and separate session unchanged. Codex reports gate 12/12, 431 Python pass + 2 skip, JVM/build PASS; not independently rerun. CI no runner/steps, not certified. Review PR #10 comment 7204537052. Future GO needs fresh independent evidence and explicit coordinator decision. Merge feaec8a4079497a2cb980745bc4535a3c36015a3; joint independent aggregate checks 15/15.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/10"
     },
     {
       "id": "PC1X-072",
       "title": "Attribuzione mirata del primo valore a valle di D0",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-069"
       ],
@@ -1443,15 +1443,36 @@
       "task_file": "coordination/tasks/PC1X-072-first-sonic-consumer-frontier.md",
       "result_dir": "coordination/results/PC1X-072",
       "created_at_utc": "2026-11-26T22:02:44Z",
-      "updated_at_utc": "2026-11-26T22:13:55Z",
+      "updated_at_utc": "2026-11-26T22:17:36Z",
       "claimed_at_utc": "2026-11-26T22:05:23Z",
       "submitted_at_utc": "2026-11-26T22:13:55Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-26T22:17:36Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-072",
       "result_commit": "9748e9cafadd57dd7886b319ab566e66a2dbcf08",
-      "review_note": "Single frontier after A0→D0 copy; prove first meaningful use and value provenance. Hardware reference only if needed for a specific barrier, no general chip research or physical access. Keep NO-GO unless independent evidence changes.",
+      "review_note": "Accepted bounded OS2.02 threshold replay, NO-GO. Signed ROM threshold and residual to BLT verified on 3 witnesses; 6 variants change residual, no branch changes. Synthetic fixture alone crosses threshold. Zero sonic semantics or writes. Codex reports gate 12/12, 434 Python pass + 2 skip, two matching replays; not independently rerun. CI no runner/steps, not certified. Review PR #9 comment 7204535655. Follow-up 073 only on fallthrough. Merge 8859b5b14253f3ae2a77009955d22a5bfd8c9d15; joint independent aggregate checks 15/15.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/9"
+    },
+    {
+      "id": "PC1X-073",
+      "title": "Identificare il significato della soglia e della selezione di tabella",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-072"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-073-table-selection-evidence.md",
+      "result_dir": "coordination/results/PC1X-073",
+      "created_at_utc": "2026-11-26T22:17:36Z",
+      "updated_at_utc": "2026-11-26T22:17:36Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Single discriminating question: residue on verified fallthrough, resource/index/coordinate. No blind trace extension, general hardware research or new task. NO-GO if no discriminating evidence."
     }
   ]
 }
