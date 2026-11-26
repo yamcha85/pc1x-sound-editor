@@ -1,0 +1,18 @@
+# H-PC1X-004 — Confronto semantico PC2 / PC1X: Filter Coarse (P0)
+
+Sessione opt-in, solo su richiesta esplicita dell'utente. Priorità alla verifica comparativa prima di nuove acquisizioni generaliste. Non dipende dalla conclusione del reverse engineering 067–069; deve però superare i preflight locali. Nessuna autorizzazione a operare sulla tastiera è implicita nella creazione del task.
+
+## Ipotesi
+PC2 Manager associa il candidato Filter Coarse relativo 184 a C3 e C4 in due osservazioni controllate. PC1X-058 (51285f4) riporta una cattura A/B/restore Solar Lead User 001 su OS1.01, diff isolato offset 474 e rollback esatto; nessuna misura acustica. L'ipotesi da falsificare è che lo stesso campo controlli la frequenza di riferimento del filtro nel medesimo contesto DSP. Non assumere compatibilità generale, né frequenze assolute o formula valida per tutti i valori.
+
+## Preparazione senza presenza utente
+- Rileggere C-PC1X-063 experimental-contract, report/manifest 058 al commit indicato, dati PC2 060, audit C-PC1X-064. Verificare hash e diff integrale degli ingressi privati già disponibili, inclusa baseline e restore; non richiedere nuove acquisizioni se non indispensabili.
+- Verificare identità OS, Program, layer, algoritmo/funzione DSP, destinazione non critica, integrità e rollback. Non inferire OS o algoritmo dal nome del Program o dalla sola corrispondenza PC2. Se non verificabili, no-go e richiedere soltanto l'osservazione minima mancante.
+- Preparare una procedura A/B/A' con suono originale, variante storica già isolata e ritorno originale, senza altri campi variati. Non creare nuovi dump installabili o effettuare trasmissioni in preparazione. Definire prima risultato atteso, alternativa e criteri di arresto. Nessun flash, modifica firmware o scrittura in memoria non prevista. Non sovrascrivere Program importanti.
+- Preferire evidenza oggettiva tramite registrazioni locali autorizzate della medesima nota, durata, dinamica, controlli, effetti e catena audio; evitare clipping, normalizzazioni automatiche o differenze di setup. Misurare rapporto fra energia armoniche basse/alte e, solo se distinguibile, posizione apparente della transizione del filtro. Ripetere baseline A' per stimare variabilità. Se il layer non è isolabile senza modifiche collaterali, dichiarare il confondente, non forzare conclusioni. In assenza di acquisizione audio, ascolto comparativo dichiarato qualitativo.
+
+## Sessione
+Una sola prova A/B/A' come unità sperimentale; eventuale seconda soltanto se discriminante e concordata. Codex espone prima preflight e procedura, chiede consenso specifico prima di ogni operazione fisica, acquisizione audio, modifica, TX o ripristino. Preparare backup e piano di recupero verificati prima di proporre qualsiasi modifica; se manca una condizione, fermarsi. L'utente deve svolgere solo le azioni fisiche indispensabili. Nessuna attivazione automatica della coda.
+
+## Esito
+Confrontare A/B e A/A' in contesto identico. Una variazione ripetibile nella direzione prevista è supporto alla funzione candidata, non dimostrazione di scala esatta o di tutti i campi PC2; esito nullo/contrario o variabile implica revisione delle ipotesi o inconclusivo. Un echo binario senza effetto misurabile non prova la semantica. Verificare rollback con rilettura autorizzata; dichiarare separatamente misura, ascolto e integrità. Riferire hash, OS, condizioni, risultati e limiti a PC1X-069. Report e manifest in coordination/hardware-results/H-PC1X-004; originali, audio e dump esclusivamente local_only. Nessuna modifica dell'allowlist, nessuna promozione automatica.
