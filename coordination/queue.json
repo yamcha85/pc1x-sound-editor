@@ -1204,7 +1204,9 @@
       "result_branch": "codex/pc1x-061",
       "result_commit": "f058b3d",
       "submitted_at_utc": "2026-11-25T17:38:59Z",
-      "updated_at_utc": "2026-11-25T17:38:59Z"
+      "updated_at_utc": "2026-11-25T17:38:59Z",
+      "review_file": "coordination/reviews/PC1X-061-063-code-evidence-review-2026-11-26.md",
+      "review_note": "Static review and 13 cross-evidence aggregate assertions passed; correct misleading anchored/supported trace state and non-exclusive output in 067. Retain submitted, structural only."
     },
     {
       "id": "PC1X-062",
@@ -1240,7 +1242,9 @@
       "updated_at_utc": "2026-11-25T20:34:11Z",
       "result_branch": "codex/pc1x-063",
       "submitted_at_utc": "2026-11-25T19:23:55Z",
-      "result_commit": "93d0e79a5bde2353a41406fd99541edbabefedcb"
+      "result_commit": "93d0e79a5bde2353a41406fd99541edbabefedcb",
+      "review_file": "coordination/reviews/PC1X-061-063-code-evidence-review-2026-11-26.md",
+      "review_note": "Static review and aggregate cross-check passed; CFG adjacency is not value provenance. Validate claim scope and preserve static_route_only; 067 owns integration and regressions. Retain submitted."
     },
     {
       "id": "PC1X-064",
