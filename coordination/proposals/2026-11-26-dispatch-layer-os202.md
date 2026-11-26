@@ -14,12 +14,12 @@ Questa è una prova statica del collegamento fra l’oggetto Program, il layer c
 
 ## Riproduzione
 
-Usare il pacchetto OS 2.02 e i due JSON locali dei task precedenti. Il comando confronta l’hash dell’immagine, decodifica guardie e operandi ed emette un riepilogo aggregato. Il file privato contiene le posizioni dei testimoni e i valori derivati. Due esecuzioni producono evidenze identiche. [PC1X-064](../results/PC1X-064/REPORT.md) · [PC1X-065](../results/PC1X-065/REPORT.md)
+Usare il pacchetto OS 2.02 e i due JSON locali identificati nei manifest dei task precedenti. Il comando verifica gli hash completi dei file e l’identità dell’immagine, decodifica guardie e operandi ed emette un riepilogo aggregato. Il file privato contiene le posizioni dei testimoni e i valori derivati. [PC1X-064](../results/PC1X-064/REPORT.md) · [PC1X-065](../results/PC1X-065/REPORT.md)
 
 ```sh
-python -m tools.pc1x_discovery.pc1x_threaded_parameter_probe /local/PC1X_COMB202.zip /local/object-provenance-final.json /local/memory-edges-v1.json --local-output /local/new-word-probe.json
-python -m unittest tests.test_pc1x_threaded_parameter_probe tests.test_pc1x_memory_edges tests.test_pc1x_cpu32_audit tests.test_pc1x_cpu32_loader tests.test_pc1x_object_provenance -q
+python -m tools.pc1x_discovery.pc1x_threaded_parameter_probe /local/PC1X_COMB202.zip /local/object-provenance-final.json /local/memory-edges-v2.json --local-output /local/new-word-probe.json
+python -m unittest tests.test_pc1x_threaded_parameter_probe tests.test_pc1x_memory_edges tests.test_pc1x_cpu32_audit tests.test_pc1x_cpu32_loader tests.test_pc1x_object_provenance tests.test_coordination_queue tests.test_coordinator_queue -q
 python -m unittest discover -s tests -q
 ```
 
-Passano **44/44 test mirati** e **391/392** nella suite completa. L’unico errore è il controllo preesistente sulle dipendenze tra code. I cinque test sintetici della sonda coprono segno, registro sorgente, cursore, pubblicazione del layer, variante della chiamata e scala dell’indice. [Tracciatore](../../tools/pc1x_discovery/pc1x_threaded_parameter_probe.py) · [Test](../../tests/test_pc1x_threaded_parameter_probe.py)
+Passano **56/56 test mirati** e **398/398** nella suite completa con i validatori corretti di PC1X-056. I sei test sintetici della sonda coprono integrità della mappa, segno, registro sorgente, cursore, pubblicazione del layer, variante della chiamata e scala dell’indice. [Tracciatore](../../tools/pc1x_discovery/pc1x_threaded_parameter_probe.py) · [Test](../../tests/test_pc1x_threaded_parameter_probe.py)

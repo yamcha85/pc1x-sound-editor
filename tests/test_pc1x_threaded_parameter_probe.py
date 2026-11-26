@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from tests.test_pc1x_cpu32_audit import BASE, fixture
 from tools.pc1x_discovery import cpu32_trace as cpu
@@ -7,6 +8,13 @@ from tools.pc1x_discovery import pc1x_threaded_parameter_probe as probe
 
 
 class ThreadedParameterProbeTests(unittest.TestCase):
+    def test_memory_map_uses_the_digest_of_the_whole_artifact(self):
+        raw = b'{"slots":[4,8]}'
+        with patch.object(probe, "MEMORY_MAP_SHA256", probe.alignment.sha(raw)):
+            self.assertEqual(probe.verify_memory_map(raw), {"slots": [4, 8]})
+            with self.assertRaisesRegex(ValueError, "pinned PC1X-065"):
+                probe.verify_memory_map(raw.replace(b"8", b"9"))
+
     def test_signed_wire_bytes_stay_signed_through_storage(self):
         self.assertEqual(probe.packed_word(4, 0xff, 25), 99)
         self.assertEqual(probe.packed_word(0xfe, 0x80, 25), -178)

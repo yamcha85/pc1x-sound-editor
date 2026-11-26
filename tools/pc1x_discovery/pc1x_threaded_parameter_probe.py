@@ -18,6 +18,7 @@ from . import preset_alignment as alignment
 
 A0, A2, A3, A4 = m.M68K_REG_A0, m.M68K_REG_A2, m.M68K_REG_A3, m.M68K_REG_A4
 D0, D1 = m.M68K_REG_D0, m.M68K_REG_D1
+MEMORY_MAP_SHA256 = "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f"
 
 
 def walk_prefix(image, start, mnemonics):
@@ -119,7 +120,15 @@ def packed_word(first, second, multiplier):
     return mem.signed(mem.signed(first, 8) * multiplier + mem.signed(second, 8), 16)
 
 
-def investigate(archive, provenance, memory_map):
+def verify_memory_map(raw):
+    if alignment.sha(raw) != MEMORY_MAP_SHA256:
+        raise ValueError("memory map differs from the pinned PC1X-065 evidence")
+    return json.loads(raw)
+
+
+def investigate(archive, provenance_bytes, memory_map_bytes):
+    provenance = board.verify_provenance(provenance_bytes)
+    memory_map = verify_memory_map(memory_map_bytes)
     frames = alignment.data_blocks(archive)
     blocks = [alignment.aligned_block(frame, i * alignment.BLOCK_SIZE) for i, frame in enumerate(frames, 1)]
     image = cpu.Image(b"".join(block[4:-4] for block in blocks), int.from_bytes(blocks[0][:4], "big"))
@@ -193,7 +202,7 @@ def main():
     parser.add_argument("memory_map", type=Path)
     parser.add_argument("--local-output", type=Path)
     args = parser.parse_args()
-    result, private = investigate(args.archive, json.loads(args.provenance.read_bytes()), json.loads(args.memory_map.read_bytes()))
+    result, private = investigate(args.archive, args.provenance.read_bytes(), args.memory_map.read_bytes())
     if args.local_output:
         with args.local_output.open("x", encoding="utf-8", newline="\n") as out:
             json.dump(private, out, indent=2)
