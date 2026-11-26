@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sys
 import unittest
@@ -42,6 +43,36 @@ class ParameterDiscoveryInventoryTest(unittest.TestCase):
         for group in self.inventory["groups"]:
             self.assertFalse(group["write_status"]["general_android_allowlist"])
             self.assertEqual(0, group["write_status"]["writable_count"])
+
+    def test_os202_primary_context_preserves_catalog_scope_and_candidate_ids(self):
+        context = self.proof["contextual_evidence"]["pc1x_os202_primary"]
+        self.assertEqual((context["os_version"], context["access"]), ("2.02", "read_only_structural"))
+        for name in ("device_read_verified", "ordinary_user_program_layout_verified", "write_authorized"):
+            self.assertIs(context[name], False)
+        self.assertEqual(context["verified_semantic_fields"], 0)
+        atlas_file = ROOT / "schemas/pc1x-layer-field-atlas-v0.14.json"
+        digest = hashlib.sha256(atlas_file.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+        self.assertEqual(context["atlas_sha256"], digest)
+        sources = {name: json.loads((ROOT / path).read_bytes()) for name, path in context["sources"].items()}
+        provenance = sources["rom_provenance"]
+        self.assertEqual(context["archive_sha256"], provenance["source_sha256"]["archive"])
+        self.assertEqual(context["decoded_image_sha256"], provenance["source_sha256"]["decoded_image"])
+        mining = sources["factory_mining"]["coverage"]
+        holdout = provenance["native_loader"]["traversal"]["holdout"]
+        self.assertEqual(context["coverage"], dict(
+            primary_records=mining["records"], descriptor_windows=mining["bounded_windows"],
+            holdout_programs=holdout["records"], holdout_descriptor_windows=holdout["matched_windows"],
+            exact_reference_windows=sources["factory_mining"]["anchors"]["exact_windows"],
+        ))
+        begin = context["layout"]["expanded_reference_descriptor_start_layer_relative"]
+        width = context["layout"]["descriptor_bytes"]
+        expected = {row["id"]: row["relative_offset"] - begin for row in self.atlas["fields"]
+                    if begin <= row["relative_offset"]
+                    and row["relative_offset"] + row.get("width_bytes", 1) <= begin + width}
+        self.assertEqual(context["descriptor_relative_candidate_positions"], expected)
+        self.assertTrue(set(expected).issubset({card["id"] for card in self.proof["cards"]}))
+        self.assertTrue(set(context["inventory_context_ids"]).issubset({row["id"] for row in sources["inventory"]["entries"]}))
+        self.assertEqual(sources["memory_correspondence"]["verified_filter_coarse_reads"], 0)
 
     def test_read_only_plan_has_ten_stop_gated_checks(self):
         checks = self.inventory["planned_read_only_verifications"]
