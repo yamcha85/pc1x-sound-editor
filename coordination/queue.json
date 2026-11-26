@@ -1300,7 +1300,7 @@
       "id": "PC1X-067",
       "title": "Consolidare gli strumenti e le evidenze di ricerca per l'editor",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-060",
         "PC1X-061",
@@ -1313,7 +1313,9 @@
       "task_file": "coordination/tasks/PC1X-067-consolidate-research-evidence.md",
       "result_dir": "coordination/results/PC1X-067",
       "created_at_utc": "2026-11-26T11:09:08Z",
-      "updated_at_utc": "2026-11-26T11:09:08Z"
+      "updated_at_utc": "2026-11-26T11:27:43Z",
+      "claimed_at_utc": "2026-11-26T11:27:43Z",
+      "result_branch": "codex/pc1x-067"
     }
   ]
 }
