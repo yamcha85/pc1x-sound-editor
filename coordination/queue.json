@@ -330,7 +330,8 @@
       "depends_on": [
         "PC1X-016",
         "PC1X-017",
-        "PC1X-039"
+        "PC1X-039",
+        "PC1X-069"
       ],
       "task_file": "coordination/tasks/PC1X-018-offline-edit-preview.md",
       "result_dir": "coordination/results/PC1X-018",
@@ -338,8 +339,8 @@
       "claimed_at_utc": "2026-11-21T15:11:47Z",
       "submitted_at_utc": "2026-11-21T15:15:45Z",
       "result_commit": "1ae97d60874bc4e9ffea0c963b88c0559e58af61",
-      "blocking_reason": "Manca una mappatura PC1X verificata utilizzabile per una vera modifica offline con roundtrip e rollback. La preview in sola lettura è integrata e i suoi test JVM passano.",
-      "updated_at_utc": "2026-11-26T11:14:37Z",
+      "blocking_reason": "Attende PC1X-069 accepted con decisione GO esplicita per un singolo campo e contesto PC1X verificato; NO-GO non sblocca. Preview read-only già integrata. Contratto minimo, guardie e rollback esatto definiti nella scheda aggiornata.",
+      "updated_at_utc": "2026-11-26T17:42:33Z",
       "result_branch": "main",
       "review_file": "coordination/reviews/PC1X-backlog-triage-2026-11-26.md"
     },
@@ -1352,13 +1353,14 @@
       "task_file": "coordination/tasks/PC1X-068-note-on-provenance-hardening.md",
       "result_dir": "coordination/results/PC1X-068",
       "created_at_utc": "2026-11-26T16:43:00Z",
-      "updated_at_utc": "2026-11-26T16:43:00Z",
+      "updated_at_utc": "2026-11-26T17:42:33Z",
       "claimed_at_utc": null,
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": null,
-      "result_commit": null
+      "result_commit": null,
+      "review_note": "Pronto dopo merge 067; 066 submitted è input da correggere, non richiede preventiva accettazione. Priorità P0 rispetto al benchmark differito; passare qui al checkpoint sicuro."
     },
     {
       "id": "PC1X-069",
@@ -1374,31 +1376,33 @@
       "task_file": "coordination/tasks/PC1X-069-first-parameter-evidence-gate.md",
       "result_dir": "coordination/results/PC1X-069",
       "created_at_utc": "2026-11-26T16:54:53Z",
-      "updated_at_utc": "2026-11-26T16:54:53Z",
+      "updated_at_utc": "2026-11-26T17:42:33Z",
       "claimed_at_utc": null,
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": null,
-      "result_commit": null
+      "result_commit": null,
+      "review_note": "Priorità P0: consegnare GO/NO-GO per il primo parametro modificabile esclusivamente in memoria, con contratto minimo per PC1X-018; nessun gate di trasmissione abilitato. Non attendere benchmark PC3."
     },
     {
       "id": "PC1X-070",
       "title": "Liquid T Lead: benchmark musicale e matrice compatibilità PC3 → PC1X",
-      "priority": 1,
+      "priority": 3,
       "status": "in_progress",
       "depends_on": [],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-070-liquid-t-lead-compatibility-benchmark.md",
       "result_dir": "coordination/results/PC1X-070",
       "created_at_utc": "2026-11-26T17:30:16Z",
-      "updated_at_utc": "2026-11-26T17:40:11Z",
+      "updated_at_utc": "2026-11-26T17:42:33Z",
       "claimed_at_utc": "2026-11-26T17:40:11Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "codex/pc1x-070",
-      "result_commit": null
+      "result_commit": null,
+      "review_note": "Differito per richiesta utente. Se in_progress, raggiungere checkpoint sicuro, preservare branch e registrare stato parziale; passare a 068 P0, non proseguire il benchmark. Nessuna integrazione. Non cambiare unilateralmente stato della consegna durante il lavoro."
     }
   ]
 }
