@@ -8,4 +8,6 @@
 - **PC1X-060–064:** resta aperta la revisione finale. PC1X-067 è in coda per consolidare i commit, ripetere le analisi e aggiornare i riferimenti contestuali nel catalogo. Il ramo di PC1X-064 include le basi di PC1X-061/062/063 ma omette il follow-up PC2 finale di PC1X-060. Le cifre dichiarate nei report conservano il perimetro del rispettivo banco, immagine, output e versione OS.
 - **PC1X-065:** verificati SHA-256 e dimensioni dei sei input locali del manifest. Sul commit `2f6c8d5` il replay di `tools.pc1x_discovery.pc1x_memory_edges` con l'archivio e il risultato di PC1X-064 riproduce integralmente il riepilogo e l'hash del derivato privato. Confermati 1.760 oggetti Flash di cui 521 Program, 23 siti di dispatch e zero letture ancorate di Filter Coarse. Passati 44 test mirati di memoria, provenienza, mining e CPU32. PC1X-066 è già preso in carico e questa review non ne assume il lavoro.
 
-Nessun test fisico, trasmissione o installazione. Il catalogo Android resta a 56 candidati in sola lettura, con allowlist generale 0/56.
+Riscontro integrità PC1X-062/063/064. Verificati SHA-256 e dimensioni di 6, 9 e 9 artefatti rispettivamente, inclusi i derivati local_only. I riepiloghi fissati riportano 128 record e 416 finestre per PC1X-062, e 55 tabelle con 612 destinazioni raggiunte per PC1X-063. Questo controllo identifica gli artefatti verificati. Il replay di queste consegne rimane nella verifica PC1X-067.
+
+Verifiche svolte senza MIDI, installazione o hardware PC1X. Il catalogo Android resta a 56 candidati in sola lettura, con allowlist generale 0/56.

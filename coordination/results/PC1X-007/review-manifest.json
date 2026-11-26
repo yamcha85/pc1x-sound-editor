@@ -1,0 +1,54 @@
+{
+  "task": "PC1X-007",
+  "tested_source_commit": "095c6a3754301f31e746533f055fa8297afe344a",
+  "supersedes_visual_qa_from": "13c375a",
+  "review": "coordination/reviews/PC1X-007-acceptance-2026-11-26.md",
+  "scope": "Windows and Tk 8.6 using a 1218-byte synthetic body",
+  "verification": {
+    "windows_launcher": true,
+    "native_file_picker": true,
+    "layer_switch": true,
+    "vertical_and_horizontal_scroll": true,
+    "focused_python_passed": 7,
+    "full_python_passed": 317,
+    "hardware_tested": false
+  },
+  "artifacts": [
+    {
+      "path": "viewer/app.py",
+      "storage": "git",
+      "bytes": 5485,
+      "sha256": "f071eaaf63fdd4aabb0ab3f25fb328694fff5b6db8b3173089f2f3b36da12c64"
+    },
+    {
+      "path": "viewer/model.py",
+      "storage": "git",
+      "bytes": 6341,
+      "sha256": "03c710d1c73ef4263d7e1f05729704efd17088de48948da4e883814378e14dd4"
+    },
+    {
+      "path": "tests/test_pc1x_viewer.py",
+      "storage": "git",
+      "bytes": 6242,
+      "sha256": "662b1132db7f2580fa83c7c4c668037c74875362eee30bae6452fd4dde633dcc"
+    },
+    {
+      "path": "start-viewer.bat",
+      "storage": "git",
+      "bytes": 556,
+      "sha256": "535f787ebe8e0fc57a1281a0ee3e98433a14c7bafa33ddf472b20cfc57cfd32a"
+    },
+    {
+      "path": "coordination/results/PC1X-007/viewer-layer-4-offsets.jpg",
+      "storage": "git",
+      "bytes": 238234,
+      "sha256": "d7567849a0329da48ce4ae15158b1926874a28781053325ec35d75b39fabec9e"
+    },
+    {
+      "path": "coordination/results/PC1X-007/viewer-layer-4-pc2-labels.jpg",
+      "storage": "git",
+      "bytes": 274968,
+      "sha256": "9dd1ec937c7a562fc3d95aa54531147e306191cdf80e25ec3f3e82206d9b20be"
+    }
+  ]
+}
