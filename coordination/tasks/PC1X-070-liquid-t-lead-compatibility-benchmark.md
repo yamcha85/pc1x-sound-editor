@@ -1,8 +1,8 @@
-# PC1X-070 — Liquid T Lead: benchmark musicale e matrice di compatibilità PC3 → PC1X (P1)
+# PC1X-070 — Liquid T Lead: benchmark musicale e matrice di compatibilità PC3 → PC1X (P3, sospeso)
 
-> **Direttiva del coordinatore — sospensione di priorità (26 novembre 2026).** L'utente ha chiesto di mettere da parte il benchmark. Al prossimo checkpoint sicuro, preservare le modifiche già fatte sul branch dedicato; se la consegna è effettivamente conclusa, inviare il report, altrimenti registrare lo stato parziale e il punto di ripresa e coordinare la sospensione (non dichiarare completato un lavoro incompleto). Non iniziare ulteriori analisi PC3 e non integrare nulla su main. Sincronizzare main e passare a PC1X-068 P0, poi 069 quando pronto. Nessuna cancellazione o sovrascrittura del lavoro in corso. Il coordinatore gestirà lo stato della sospensione; non lasciare che la ripresa automatica di questo task P1 blocchi i P0.
+> **Direttiva del coordinatore — sospensione di priorità (26 novembre 2026).** L'utente ha chiesto di mettere da parte il benchmark. Al prossimo checkpoint sicuro, preservare le modifiche già fatte sul branch dedicato; se la consegna è effettivamente conclusa, inviare il report, altrimenti registrare lo stato parziale e il punto di ripresa e coordinare la sospensione (non dichiarare completato un lavoro incompleto). Non iniziare ulteriori analisi PC3 e non integrare nulla su main. Sincronizzare main e seguire il task P0 pronto nella coda corrente. La ripresa di questo benchmark richiede una nuova decisione esplicita del proprietario. Nessuna cancellazione o sovrascrittura del lavoro in corso. Il coordinatore gestirà lo stato della sospensione; non lasciare che la ripresa automatica di questo task differito blocchi i P0.
 
-Owner PC1X Next. Caso di studio scelto dall'utente, non nuova missione. Task offline indipendente da 068/069: eseguibile quando non ci sono P0 pronti, senza ritardare la prima decodifica end-to-end. Nessuna installazione, acquisto, UI aggiuntiva, emulatore, firmware, TX o test fisico.
+Owner PC1X Next. Caso di studio scelto dall'utente, non nuova missione. Task offline indipendente da 068/069: non eseguibile durante la sospensione, anche in assenza di P0 pronti. Nessuna installazione, acquisto, UI aggiuntiva, emulatore, firmware, TX o test fisico.
 
 ## Input e preflight
 
