@@ -120,12 +120,17 @@
       ],
       "task_file": "coordination/tasks/PC1X-007-viewer-v2.md",
       "result_dir": "coordination/results/PC1X-007",
-      "status": "submitted",
+      "status": "accepted",
       "owner": "PC1X Next",
       "claimed_at_utc": "2026-11-14T12:47:19Z",
       "submitted_at_utc": "2026-11-14T12:49:36Z",
-      "result_commit": null,
-      "blocking_reason": null
+      "result_commit": "095c6a3754301f31e746533f055fa8297afe344a",
+      "blocking_reason": null,
+      "result_branch": "main",
+      "updated_at_utc": "2026-11-26T11:21:55Z",
+      "completed_at_utc": "2026-11-26T11:21:55Z",
+      "review_file": "coordination/reviews/PC1X-007-acceptance-2026-11-26.md",
+      "review_note": "Smoke test reale su Windows con fixture sintetica, due screenshot, layout leggibile e export JSON protetto."
     },
     {
       "id": "PC1X-008",
