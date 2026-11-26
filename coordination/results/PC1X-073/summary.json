@@ -1,0 +1,91 @@
+{
+  "by_partition": {
+    "anchor": {
+      "baseline": {
+        "state": "verified"
+      },
+      "equal": {
+        "state": "wrong D0 origin"
+      },
+      "unknown": {
+        "state": "unknown residual"
+      },
+      "word_first": {
+        "coordinate_changed": true,
+        "same_quotient": false,
+        "same_record": true,
+        "same_selector": true,
+        "same_table_base": true,
+        "state": "verified"
+      },
+      "word_second": {
+        "coordinate_changed": true,
+        "same_quotient": false,
+        "same_record": true,
+        "same_selector": true,
+        "same_table_base": true,
+        "state": "verified"
+      }
+    },
+    "discovery": {
+      "baseline": {
+        "state": "verified"
+      },
+      "equal": {
+        "state": "wrong D0 origin"
+      },
+      "unknown": {
+        "state": "unknown residual"
+      },
+      "word_first": {
+        "coordinate_changed": true,
+        "same_quotient": false,
+        "same_record": true,
+        "same_selector": true,
+        "same_table_base": true,
+        "state": "verified"
+      },
+      "word_second": {
+        "coordinate_changed": true,
+        "same_quotient": false,
+        "same_record": true,
+        "same_selector": true,
+        "same_table_base": true,
+        "state": "verified"
+      }
+    },
+    "holdout": {
+      "baseline": {
+        "state": "verified"
+      },
+      "equal": {
+        "state": "wrong D0 origin"
+      },
+      "unknown": {
+        "state": "unknown residual"
+      },
+      "word_first": {
+        "coordinate_changed": true,
+        "same_quotient": false,
+        "same_record": true,
+        "same_selector": true,
+        "same_table_base": true,
+        "state": "verified"
+      },
+      "word_second": {
+        "coordinate_changed": true,
+        "same_quotient": false,
+        "same_record": true,
+        "same_selector": true,
+        "same_table_base": true,
+        "state": "verified"
+      }
+    }
+  },
+  "os_version": "2.02",
+  "semantic_fields_verified": 0,
+  "verified_record_families": {
+    "133": 9
+  },
+  "writable_fields": 0
+}
