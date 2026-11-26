@@ -1,0 +1,136 @@
+{
+  "task": "PC1X-075",
+  "base_main": "b96f1910d98a9ab04be5c5b85d425732d1c19abd",
+  "tested_source_commit": "22e957be1116c998e2947af947f2fc6d735f305b",
+  "pinned_pc1x_058": "51285f4b70b521421ea8a673c56e67a0126ff61f",
+  "inputs": [
+    {
+      "path": "coordination/hardware-tasks/H-PC1X-004-pc2-pc1x-filter-semantic-comparison.md",
+      "sha256": "1651d8dde8a3b46b8b873b00171787176de174a1f439c3dec585c0d0f8f0bbe1",
+      "bytes": 5465,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-063/REPORT.md",
+      "sha256": "8d8059ab73b3dd94cf988abd668b6902f58cedfa62948a92ae95df18a0670d13",
+      "bytes": 1073,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-063/experimental-contract.json",
+      "sha256": "a608c0a2c175841983db5d12bbee75a4890d5d5f64a1a4b18f23796cf3a60fc9",
+      "bytes": 2117,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-059/historical-observations.json",
+      "sha256": "f5aa450d2b7e2edc7c94376036f93a656418f3e9bda8c73745ee99b1d6906670",
+      "bytes": 3167,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-060/REPORT.md",
+      "sha256": "ab027ae14543de6927be38000a43f9abc9954d9d47aabb2344fcb84adddf659d",
+      "bytes": 7509,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-069/proof-card.json",
+      "sha256": "a044eb86c2346543f7cbf3c10f0d300ca7dd7280cd8e7fd9e31562162a9a0a71",
+      "bytes": 2751,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-069/summary.json",
+      "sha256": "e53d50987565deff9fc5da1fd594cc50e75e8d7b9347d95384860d29405c5d05",
+      "bytes": 2251,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-074/REPORT.md",
+      "sha256": "ba5e49dec57a5bbb2b586f5d7c0ed6a791518c1f670da0104346a520f0fe5f25",
+      "bytes": 3599,
+      "storage": "git"
+    },
+    {
+      "path": "docs/pc1x-next-os101-direct-observations.md",
+      "sha256": "684719acdfbc9df1cd9cc5905cae01ed0216762afc95782fe0e0bd4e16204809",
+      "bytes": 9835,
+      "storage": "git"
+    },
+    {
+      "path": "docs/pc1x-layer-field-atlas.md",
+      "sha256": "168f98aad9ab3dfcc23aa6e3ce090046759129350e324c4852b75d79904c9a62",
+      "bytes": 35962,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-058/REPORT.md",
+      "sha256": "a2ebc237be74cf2408b687c0a919bcf031f0da43a2e257ad206e843baa6463ea",
+      "bytes": 2059,
+      "storage": "git",
+      "commit": "51285f4b70b521421ea8a673c56e67a0126ff61f"
+    },
+    {
+      "path": "coordination/results/PC1X-058/manifest.json",
+      "sha256": "2d90ba2695d402114826a1ce1d85515971c2afb85dd23c0f52d07bb7a16b2abe",
+      "bytes": 1031,
+      "storage": "git",
+      "commit": "51285f4b70b521421ea8a673c56e67a0126ff61f"
+    },
+    {
+      "path": "../tmp/manual/PC1_Manual_Rev_B_Ver4.pdf",
+      "sha256": "2068127f1cef34b222ced50af940aeff50de0aa9eaf434ea8bc2d90e0316c491",
+      "bytes": 2201204,
+      "storage": "local_only",
+      "pdf_pages": [
+        50,
+        136
+      ],
+      "scope": "Factory Program 080 panel controls"
+    },
+    {
+      "path": "../research/captures/2026-11-12-isolated-filter-proof/README.md",
+      "sha256": "621c4e7fb2e1a215af01a2da715e6ef9f3d1af055ce551b06a1ef93f5547d5bb",
+      "bytes": 1789,
+      "storage": "local_only",
+      "scope": "metadata only"
+    },
+    {
+      "path": "../research/pc2-filter-coarse-octaves-2026-11-13/README.md",
+      "sha256": "37d6397ad5b775e76d4045fb5cb7aa351ce0dd134ea1cc5c42bf61b082971010",
+      "bytes": 2084,
+      "storage": "local_only",
+      "scope": "metadata only"
+    }
+  ],
+  "results": {
+    "historical_pairs_reviewed": 1,
+    "historical_record_references_match": true,
+    "raw_frame_diff_rerun": false,
+    "historical_identity": "PC1X OS1.01 reported, Solar Lead User001 layer 1",
+    "historical_isolated_diff_and_restore": "PASS (PC1X-069)",
+    "same_os_same_layer_dsp_function": "UNKNOWN",
+    "acoustic_discrimination_ready": "UNKNOWN",
+    "session_consent": "FAIL",
+    "readiness": "NOT READY",
+    "hardware_task_activated": false
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base b96f1910d98a9ab04be5c5b85d425732d1c19abd",
+    "gate": "PASS 11/11",
+    "python_tests": 440,
+    "python_pass": 438,
+    "python_skip": 2,
+    "skip_reason": "Windows symlink privilege unavailable",
+    "android": "NOT RUN: documentation-only gate"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-075/REPORT.md",
+      "sha256": "90d716b330810955269c7a0cad37cc847ccadf08c3de477cf419856183fa358e",
+      "bytes": 3881,
+      "storage": "git"
+    }
+  ]
+}
