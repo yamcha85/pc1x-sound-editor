@@ -1,0 +1,15 @@
+# PC1X-074 — Riscontro indipendente di trasposizione per la coordinata 0x40 (P0)
+
+Owner PC1X Next. Dipendenza: PC1X-073 accepted. Questo è un cambio di strategia, non una nuova estensione del replay.
+
+## Domanda unica
+Esiste già negli archivi locali un confronto controllato, documentato indipendentemente, che colleghi la coordinata interna della famiglia ROM 0x85 a una variazione nota d'intonazione su PC1X OS2.02? Il 073 dimostra che la coordinata varia a risorsa/base fissa nei suoi tre testimoni, non che rappresenti pitch o cents.
+
+## Procedura circoscritta
+1. Consultare solo indici, manifest, metadati e catture locali già disponibili collegati a PC1X-058, 060, 062, 064, 068–073 e C-PC1X-064. Partire da report/manifest 073, commit e26ac55c6d346f605e6b437b91d1e959ae7689c9. Non cercare nuovi firmware, non acquisire nuovi file, non fare mining generalizzato. Inventariare al massimo tre coppie candidate dai metadati; escludere subito fonti PC2, PC3, OS1.01 o OS ignoto come prova semantica OS2.02.
+2. Una coppia idonea deve avere identità Program/layer/algoritmo documentata, stesso OS2.02, risorsa/selector/base invariati, stessa configurazione di nota/velocity/controller, variazione d'intonazione documentata indipendentemente dal campo candidato e una sola differenza rilevante controllata nel dato. Il nome di un timbro o la formula 100×byte1+byte2+4800 non è documentazione indipendente. Verificare hash e diff integrale in locale. Non usare differenze fra preset non controllate come prova causale.
+3. Se nessuna coppia è idonea, fermarsi: consegnare NO-GO con inventario minimo delle fonti esaminate e il criterio mancante. Non cercare altre piste, non estendere il replay, non generare nuovi dati. Se una coppia è idonea, scegliere solo quella e riusare i replay verificati 069/072/073, senza nuove routine o emulatori, per confrontare valore, quoziente, passo e coordinata; indicare predizione prima del confronto e verificare invarianti e ripetibilità. Il riscontro deve distinguere ciò che la coppia sostiene da unità, dominio e funzione ancora non dimostrate.
+4. Anche con esito favorevole, non promuovere catalogo, unità, permessi, codec, OS1.01 o scrivibilità. Nessuna prova fisica, trasmissione, scrittura su tastiera, installazione o dump installabile. Se manca una coppia, il coordinatore valuterà una singola osservazione indipendente successiva, anche la già pianificata H-PC1X-004 (pista Filter Coarse distinta), esclusivamente con consenso specifico.
+
+## Deliverable e arresto
+REPORT.md e manifest.json in coordination/results/PC1X-074: massimo tre candidati, prerequisiti pass/fail/unknown, confronto se possibile, decisione GO/NO-GO per il solo riscontro musicale, editing e TX ancora non autorizzati. Indicare il singolo dato mancante e non proporre una nuova catena di task di trace. Nessun dato proprietario nei risultati Git. Eseguire il gate locale unico `python tools/run_task_checks.py --base <SHA-inizio-task>` sul commit sorgente; se solo documentazione/coordination il gate decide quali verifiche applicare. Riportare esiti e skip; nessun test inventato. Il coordinatore accetta o corregge.
