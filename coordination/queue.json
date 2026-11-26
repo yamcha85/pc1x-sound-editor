@@ -1173,7 +1173,7 @@
       "id": "PC1X-060",
       "title": "Semantic Codec Inference Lab: ricostruzione matematica dei parametri",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-059"
       ],
@@ -1185,15 +1185,16 @@
       "result_branch": "codex/pc1x-060",
       "result_commit": "e4aafef",
       "submitted_at_utc": "2026-11-25T17:20:58Z",
-      "updated_at_utc": "2026-11-26T15:41:25Z",
+      "updated_at_utc": "2026-11-26T17:41:03Z",
       "review_file": "coordination/reviews/PC1X-060-code-review-2026-11-26.md",
-      "review_note": "Corrections required before integration: scratch path containment, conflicting duplicate code labels, unique semantic support counts. PC1X-067 owns consolidation; retain submitted pending corrected PR. PC2 only, zero writable fields."
+      "review_note": "Accepted offline structural/research scope via PR #6 merge 5a7a002c5f76c293e42687e8b90ae2f101a50758. Prior corrections incorporated. Codex reports 405 local tests passed, 1 skipped; independent coordinator checks verified tested source unchanged, nonoverlapping diff, read-only proof-card context and acyclic queue. CI jobs on PR and main terminated before runner assignment (runner_id 0, no steps), exact cause inaccessible; CI not certified, rerun when restored. Zero semantic/write promotions. See PR review comment 7199447478.",
+      "completed_at_utc": "2026-11-26T17:41:03Z"
     },
     {
       "id": "PC1X-061",
       "title": "Firmware Semantic Reconstruction: evidenze statiche PC1X e nuovi parametri",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-060"
       ],
@@ -1204,15 +1205,16 @@
       "result_branch": "codex/pc1x-061",
       "result_commit": "f058b3d",
       "submitted_at_utc": "2026-11-25T17:38:59Z",
-      "updated_at_utc": "2026-11-25T17:38:59Z",
+      "updated_at_utc": "2026-11-26T17:41:03Z",
       "review_file": "coordination/reviews/PC1X-061-063-code-evidence-review-2026-11-26.md",
-      "review_note": "Static review and 13 cross-evidence aggregate assertions passed; correct misleading anchored/supported trace state and non-exclusive output in 067. Retain submitted, structural only."
+      "review_note": "Accepted offline structural/research scope via PR #6 merge 5a7a002c5f76c293e42687e8b90ae2f101a50758. Prior corrections incorporated. Codex reports 405 local tests passed, 1 skipped; independent coordinator checks verified tested source unchanged, nonoverlapping diff, read-only proof-card context and acyclic queue. CI jobs on PR and main terminated before runner assignment (runner_id 0, no steps), exact cause inaccessible; CI not certified, rerun when restored. Zero semantic/write promotions. See PR review comment 7199447478.",
+      "completed_at_utc": "2026-11-26T17:41:03Z"
     },
     {
       "id": "PC1X-062",
       "title": "Factory Program Mining Engine: analisi dei 128 preset",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-061"
       ],
@@ -1220,18 +1222,19 @@
       "task_file": "coordination/tasks/PC1X-062-factory-program-mining.md",
       "result_dir": "coordination/results/PC1X-062",
       "claimed_at_utc": "2026-11-25T18:24:03Z",
-      "updated_at_utc": "2026-11-25T18:33:57Z",
+      "updated_at_utc": "2026-11-26T17:41:03Z",
       "result_branch": "codex/pc1x-062",
       "submitted_at_utc": "2026-11-25T18:33:57Z",
       "result_commit": "229d658c070ec55a5d6dc8a40bb749bf8f9bbe1a",
       "review_file": "coordination/reviews/PC1X-062-064-cross-evidence-review-2026-11-26.md",
-      "review_note": "Static review and 14 cross-evidence aggregate assertions passed; eligible for read-only consolidation via 067 after replay and green suite. Preserve descriptor-relative coordinates and hash provenance. No write promotion."
+      "review_note": "Accepted offline structural/research scope via PR #6 merge 5a7a002c5f76c293e42687e8b90ae2f101a50758. Prior corrections incorporated. Codex reports 405 local tests passed, 1 skipped; independent coordinator checks verified tested source unchanged, nonoverlapping diff, read-only proof-card context and acyclic queue. CI jobs on PR and main terminated before runner assignment (runner_id 0, no steps), exact cause inaccessible; CI not certified, rerun when restored. Zero semantic/write promotions. See PR review comment 7199447478.",
+      "completed_at_utc": "2026-11-26T17:41:03Z"
     },
     {
       "id": "PC1X-063",
       "title": "CPU32 Parameter Interpretation Tracing",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-061"
       ],
@@ -1239,18 +1242,19 @@
       "task_file": "coordination/tasks/PC1X-063-cpu32-parameter-tracing.md",
       "result_dir": "coordination/results/PC1X-063",
       "claimed_at_utc": "2026-11-25T18:46:37Z",
-      "updated_at_utc": "2026-11-25T20:34:11Z",
+      "updated_at_utc": "2026-11-26T17:41:03Z",
       "result_branch": "codex/pc1x-063",
       "submitted_at_utc": "2026-11-25T19:23:55Z",
       "result_commit": "93d0e79a5bde2353a41406fd99541edbabefedcb",
       "review_file": "coordination/reviews/PC1X-061-063-code-evidence-review-2026-11-26.md",
-      "review_note": "Static review and aggregate cross-check passed; CFG adjacency is not value provenance. Validate claim scope and preserve static_route_only; 067 owns integration and regressions. Retain submitted."
+      "review_note": "Accepted offline structural/research scope via PR #6 merge 5a7a002c5f76c293e42687e8b90ae2f101a50758. Prior corrections incorporated. Codex reports 405 local tests passed, 1 skipped; independent coordinator checks verified tested source unchanged, nonoverlapping diff, read-only proof-card context and acyclic queue. CI jobs on PR and main terminated before runner assignment (runner_id 0, no steps), exact cause inaccessible; CI not certified, rerun when restored. Zero semantic/write promotions. See PR review comment 7199447478.",
+      "completed_at_utc": "2026-11-26T17:41:03Z"
     },
     {
       "id": "PC1X-064",
       "title": "Program Object Provenance & Data Flow",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-062",
         "PC1X-063"
@@ -1259,12 +1263,13 @@
       "task_file": "coordination/tasks/PC1X-064-object-provenance.md",
       "result_dir": "coordination/results/PC1X-064",
       "claimed_at_utc": "2026-11-25T20:55:35Z",
-      "updated_at_utc": "2026-11-25T21:31:34Z",
+      "updated_at_utc": "2026-11-26T17:41:03Z",
       "result_branch": "codex/pc1x-064",
       "submitted_at_utc": "2026-11-25T21:31:34Z",
       "result_commit": "2b6e8f463b8a540b2a81e7897550ebb9d5097027",
       "review_file": "coordination/reviews/PC1X-062-064-cross-evidence-review-2026-11-26.md",
-      "review_note": "Static review and aggregate cross-check passed; 128/128 wrong-OS control is a metadata gate only, not binary compatibility evidence. 067 to clarify and replay; retain submitted until integrated."
+      "review_note": "Accepted offline structural/research scope via PR #6 merge 5a7a002c5f76c293e42687e8b90ae2f101a50758. Prior corrections incorporated. Codex reports 405 local tests passed, 1 skipped; independent coordinator checks verified tested source unchanged, nonoverlapping diff, read-only proof-card context and acyclic queue. CI jobs on PR and main terminated before runner assignment (runner_id 0, no steps), exact cause inaccessible; CI not certified, rerun when restored. Zero semantic/write promotions. See PR review comment 7199447478.",
+      "completed_at_utc": "2026-11-26T17:41:03Z"
     },
     {
       "id": "PC1X-065",
@@ -1312,7 +1317,7 @@
       "id": "PC1X-067",
       "title": "Consolidare gli strumenti e le evidenze di ricerca per l'editor",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-060",
         "PC1X-061",
@@ -1325,13 +1330,14 @@
       "task_file": "coordination/tasks/PC1X-067-consolidate-research-evidence.md",
       "result_dir": "coordination/results/PC1X-067",
       "created_at_utc": "2026-11-26T11:09:08Z",
-      "updated_at_utc": "2026-11-26T17:18:10Z",
+      "updated_at_utc": "2026-11-26T17:41:03Z",
       "claimed_at_utc": "2026-11-26T11:27:43Z",
       "result_branch": "codex/pc1x-067",
       "submitted_at_utc": "2026-11-26T17:18:10Z",
       "result_commit": "5ccf3fad1fa14b4603abbac5ebfcb339cf28d136",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/6",
-      "review_note": "Preliminary review: reported local 405 passed, one skipped, no failures; PR #6 has three failed workflows (45866475915, 45866475905, 45866475901). Job logs unavailable (404 BlobNotFound). Diagnose failures and demonstrate green CI against current main before coordinator acceptance. Preserve submitted until review; no merge or promotion."
+      "review_note": "Accepted offline structural/research scope via PR #6 merge 5a7a002c5f76c293e42687e8b90ae2f101a50758. Prior corrections incorporated. Codex reports 405 local tests passed, 1 skipped; independent coordinator checks verified tested source unchanged, nonoverlapping diff, read-only proof-card context and acyclic queue. CI jobs on PR and main terminated before runner assignment (runner_id 0, no steps), exact cause inaccessible; CI not certified, rerun when restored. Zero semantic/write promotions. See PR review comment 7199447478.",
+      "completed_at_utc": "2026-11-26T17:41:03Z"
     },
     {
       "id": "PC1X-068",
