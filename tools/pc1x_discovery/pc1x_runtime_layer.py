@@ -80,7 +80,7 @@ def note_dispatch(routines, root_slot):
                     and reg(fetch.operands[1], A0) and indirect(call.operands[0], A0)
                     and any(i.mnemonic == "movea.l" and relative(i.operands[0], A6, 8) and reg(i.operands[1], A4)
                             for i in list(mem.linear_history(routine, load.address, mem.incoming_edges(routine), limit=32)))):
-                result.add((routine.entry, call.address))
+                result.add((routine.entry, call.address, load.address, fetch.address))
     return _unique(result, "unadjusted runtime dispatch of the layer root")
 
 
@@ -167,7 +167,7 @@ def trace(image, local, layer_handler):
     consumer = local["consumer"]
     compiler = routines[consumer["consumer"]]
     root, layer_entry, store = publisher(compiler, cpu.walk(image, layer_handler))
-    reader, dispatch = note_dispatch(routines, root)
+    reader, dispatch, root_load, stream_fetch = note_dispatch(routines, root)
     feeds = set(consumer["conditional_feeds"])
     wrapper = _unique({r.entry for r in routines.values() if any(r.transfers.get(site) == compiler.entry for site in feeds)},
                       "conditional Program compiler wrapper")
@@ -182,5 +182,6 @@ def trace(image, local, layer_handler):
         raise ValueError("published runtime entry does not decode")
     return dict(compiler=compiler.entry, compile_wrapper=wrapper, layer_root_offset=root, publish=store,
                 runtime_reader=reader, runtime_dispatch=dispatch, layer_entry=layer_entry,
+                runtime_root_load=root_load, runtime_stream_fetch=stream_fetch,
                 object_table_offset=slot, matching_compile_callers=callers[wrapper], matching_runtime_callers=callers[reader],
                 note_on_route=note_on)

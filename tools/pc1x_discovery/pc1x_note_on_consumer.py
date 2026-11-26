@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
-from dataclasses import asdict
 import json
 from pathlib import Path
 
@@ -18,6 +17,7 @@ from . import pc1x_memory_edges as board
 from . import pc1x_rom_loader as rom
 from . import pc1x_threaded_parameter_probe as probe
 from . import preset_alignment as alignment
+from .local_output import new_output, write_json
 
 SCRATCH = 0x01000000
 REGIONS = ((SCRATCH, SCRATCH + 0x10000), (SCRATCH + 0x20000, SCRATCH + 0x60000))
@@ -186,9 +186,12 @@ def compile_prefix(image, slots, first_slot, case, evidence, seed):
     cpu_.accesses.clear()
     cpu_.run(slots[9], lambda state, site: state.site == conversion["word_store"] or site == RETURN)
     stores = [a for a in cpu_.accesses if a.kind == "write" and a.site == conversion["word_store"]]
-    expected = {case["rom"] + offset for offset in case["inputs"]}
-    loads = [a for a in cpu_.accesses if a.kind == "read" and a.width == 1 and a.address in expected]
-    if (len(stores) != 1 or {a.address for a in loads} != expected or len(loads) != 2
+    loads = [a for a in cpu_.accesses if a.kind == "read" and a.site in conversion["input_reads"]]
+    expected = [(site, case["rom"] + offset, 1, machine.mask(1))
+                for site, offset in zip(conversion["input_reads"], case["inputs"], strict=True)]
+    if len(stores) == 1 and [(a.site, a.address, a.width, a.known_bits) for a in loads] != expected:
+        raise machine.ReplayStop("compiled input origin mismatch", stores[0].site)
+    if (len(stores) != 1 or stores[0].width != 2 or stores[0].known_bits != machine.mask(2)
             or mem.signed(stores[0].value, 16) != case["signed_word"]
             or cpu_.load(stores[0].address - 4, 4) != conversion["callback"]
             or cpu_.load(PROGRAM + binding["layer_root_offset"], 4) != STREAM):
@@ -219,7 +222,7 @@ def layer_skip_site(image, evidence):
 def note_replay(image, compiled, evidence, note, velocity, pointers, skip_site, layer_mask=0, patch_cells=()):
     binding = evidence["runtime_object_binding"]
     callback = evidence["callback"]
-    state = machine.Replay(image, REGIONS, {machine.A5: GLOBALS, machine.SP: STACK}, compiled.memory)
+    state = compiled.fork(registers={machine.A5: GLOBALS, machine.SP: STACK})
     for offset, target in pointers.items():
         state.store(GLOBALS + offset, 4, target)
     for address, width, value in ((STACK, 4, RETURN), (STACK + 4, 4, PROGRAM),
@@ -246,15 +249,19 @@ def note_replay(image, compiled, evidence, note, velocity, pointers, skip_site, 
         state.store(address, 4, value)
     state.accesses.clear()
     use = callback["word_read"] + image.decode(callback["word_read"]).size
-    end = state.run(binding["runtime_reader"], lambda run, site: run.site == use or site in {RETURN, skip_site})
-    if end == skip_site:
-        raise machine.ReplayStop("layer rejected", end)
+    try:
+        end = state.run(binding["runtime_reader"], lambda run, site: run.site == use or site in {RETURN, skip_site})
+        if end == skip_site:
+            raise machine.ReplayStop("layer rejected", end)
+    except machine.ReplayStop as exc:
+        exc.accesses = tuple(state.accesses)
+        exc.transfers = tuple(state.transfers)
+        raise
     return state, [a for a in state.accesses if a.kind == "read" and a.site == callback["word_read"]]
 
 
 def compile_dsp_tail(image, compiled, case, evidence):
-    state = machine.Replay(image, REGIONS, compiled.registers, compiled.memory)
-    state.flags = compiled.flags
+    state = compiled.fork(resume=True)
     instruction = image.decode(evidence["conversion"]["word_store"])
     state.run(instruction.address + instruction.size, lambda run, site: site == RETURN)
     expected_calls = {evidence["layer_calls"][tag]["call"] for tag in board.DSP_TAGS}
@@ -267,9 +274,56 @@ def compile_dsp_tail(image, compiled, case, evidence):
     return state, reads, {(a.address, a.width) for a in reads} == expected
 
 
+def numeric_word_match(state, reads, store, evidence):
+    if (len(reads) != 1 or reads[0].kind != "read" or store.kind != "write" or store.width != 2
+            or (reads[0].address, reads[0].width, reads[0].value) != (store.address, 2, store.value)
+            or reads[0].known_bits != machine.mask(2) or store.known_bits != machine.mask(2)):
+        return False
+    try:
+        result = state.read_register(machine.A0)
+    except machine.ReplayStop:
+        return False
+    expected = mem.signed(store.value, 16) + evidence["callback"]["signed_offset"]
+    return result == expected & machine.mask(4)
+
+
 def word_consumed(state, reads, store, evidence):
-    return (len(reads) == 1 and (reads[0].address, reads[0].width, reads[0].value) == (store.address, 2, store.value)
-            and state.registers[machine.A0] == (mem.signed(store.value, 16) + evidence["callback"]["signed_offset"]) & machine.mask(4))
+    return (numeric_word_match(state, reads, store, evidence)
+            and len(reads[0].last_writers) == 2
+            and all(event is store for event in reads[0].last_writers))
+
+
+def root_perturbation_observed(accesses, transfers, evidence, root_cell, shifted):
+    binding = evidence["runtime_object_binding"]
+    if not any(a.kind == "read" and (a.site, a.address, a.width, a.value, a.known_bits)
+               == (binding["runtime_root_load"], root_cell, 4, shifted, machine.mask(4)) for a in accesses):
+        return None
+    for access in accesses:
+        if (access.kind == "read" and (access.site, access.address, access.width, access.known_bits)
+                == (binding["runtime_stream_fetch"], shifted, 4, machine.mask(4))
+                and (binding["runtime_dispatch"], "jsr", access.value) in transfers):
+            return access.value
+    return None
+
+
+def note_control_outcome(label, exc, run, reads, store, evidence, root_cell, skip):
+    if exc is None and word_consumed(run, reads, store, evidence):
+        return "failed"
+    if label == "rejected_layer":
+        return "rejected" if exc and (exc.reason, exc.site) == ("layer rejected", skip) else "inconclusive"
+    accesses, transfers = (exc.accesses, exc.transfers) if exc else (run.accesses, run.transfers)
+    if label == "shifted_root":
+        target = root_perturbation_observed(accesses, transfers, evidence, root_cell, STREAM + 2)
+        if target is not None and ((exc and (exc.reason, exc.site)
+                                   == ("unresolved transfer or unsupported decode", target))
+                                  or (exc is None and reads)):
+            return "rejected"
+    elif (exc and (exc.reason, exc.site) == ("unresolved transfer or unsupported decode", RETURN + 2)
+          and any(a.kind == "read" and (a.address, a.width, a.value, a.known_bits)
+                  == (store.address - 4, 4, RETURN + 2, machine.mask(4)) for a in accesses)
+          and any(target == RETURN + 2 for _, _, target in transfers)):
+        return "rejected"
+    return "inconclusive"
 
 
 def dsp_comparisons(image, starts, slots):
@@ -338,7 +392,7 @@ def investigate(archive, provenance_bytes, memory_bytes):
             row["compile_stop"] = dict(reason=reason, site=exc.site, target=exc.target, record_alternatives=ambiguous)
         else:
             compiled_counts["accepted"] += 1
-            row["store"] = asdict(store)
+            row["store"] = store.detail()
             row["compile_transfers"] = compiled.transfers
             try:
                 _, dsp_reads, only_tags = compile_dsp_tail(image, compiled, case, evidence)
@@ -347,7 +401,7 @@ def investigate(archive, provenance_bytes, memory_bytes):
                 row["dsp_stop"] = dict(reason=exc.reason, site=exc.site, target=exc.target)
             else:
                 dsp_counts["only tag reads" if only_tags else "other reads"] += 1
-                row["dsp_reads"] = [asdict(a) for a in dsp_reads]
+                row["dsp_reads"] = [a.detail() for a in dsp_reads]
             try:
                 note = (compiled.load(PROGRAM + 0x35, 1) + compiled.load(PROGRAM + 0x36, 1)) // 2
                 note_, reads = note_replay(image, compiled, evidence, note, 0x4000, pointers, skip)
@@ -356,12 +410,15 @@ def investigate(archive, provenance_bytes, memory_bytes):
                 row["runtime_stop"] = dict(reason=exc.reason, site=exc.site, target=exc.target)
             else:
                 row["runtime_transfers"] = note_.transfers
-                row["reads"] = [asdict(a) for a in reads]
+                row["reads"] = [a.detail() for a in reads]
                 dsp = case["rom"] + case["block"] + 32
                 row["runtime_original_dsp_reads"] = sum(a.kind == "read" and a.address < dsp + 48 and dsp < a.address + a.width
                                                         for a in note_.accesses)
+                row["numeric_word_match"] = numeric_word_match(note_, reads, store, evidence)
                 row["word_consumed"] = word_consumed(note_, reads, store, evidence)
-                runtime_counts["accepted" if row["word_consumed"] else "unbound read"] += 1
+                reason = ("accepted" if row["word_consumed"] else "lost word provenance" if row["numeric_word_match"]
+                          else "unbound read")
+                runtime_counts[reason] += 1
                 if row["word_consumed"]:
                     row["word_in_use"] = note_.registers[machine.A0]
                     if (case["partition"] != "holdout" and len(replayed) < 2
@@ -374,10 +431,13 @@ def investigate(archive, provenance_bytes, memory_bytes):
         shifted = dict(case, inputs=[offset + 1 for offset in case["inputs"]])
         try:
             compile_prefix(image, slots, first_slot, shifted, evidence, seed)
-        except machine.ReplayStop:
-            checks.append((case["program"], "shifted_input", True))
+        except machine.ReplayStop as exc:
+            status = ("rejected" if (exc.reason, exc.site)
+                      == ("compiled input origin mismatch", evidence["conversion"]["word_store"]) else "inconclusive")
+            checks.append(dict(program=case["program"], control="shifted_input", status=status,
+                               reason=exc.reason, site=exc.site))
         else:
-            checks.append((case["program"], "shifted_input", False))
+            checks.append(dict(program=case["program"], control="shifted_input", status="failed"))
         root_cell = PROGRAM + evidence["runtime_object_binding"]["layer_root_offset"]
         for label, layer_mask, overrides in (
             ("shifted_root", 0, ((root_cell, STREAM + 2),)),
@@ -387,11 +447,12 @@ def investigate(archive, provenance_bytes, memory_bytes):
             try:
                 run, reads = note_replay(image, compiled, evidence, note, 0x4000, pointers, skip, layer_mask, overrides)
             except machine.ReplayStop as exc:
-                rejected = (exc.reason == "layer rejected" if label == "rejected_layer" else
-                            exc.site == RETURN + 2 if label == "unresolved_callback" else True)
+                status = note_control_outcome(label, exc, None, (), store, evidence, root_cell, skip)
+                checks.append(dict(program=case["program"], control=label, status=status,
+                                   reason=exc.reason, site=exc.site, target=exc.target))
             else:
-                rejected = not word_consumed(run, reads, store, evidence) and label != "rejected_layer"
-            checks.append((case["program"], label, rejected))
+                status = note_control_outcome(label, None, run, reads, store, evidence, root_cell, skip)
+                checks.append(dict(program=case["program"], control=label, status=status))
     accepted = [row for row in witnesses if row.get("word_consumed")]
     explicit = dsp_comparisons(image, starts, slots)
     known = {evidence["layer_calls"][tag]["compare"] for tag in board.DSP_TAGS}
@@ -404,7 +465,12 @@ def investigate(archive, provenance_bytes, memory_bytes):
                    verified_adjusted_continuations=len(variants),
                    explicit_dsp_tag_comparisons=len(explicit), additional_dsp_cursor_comparisons=len(set(explicit) - known),
                    original_dsp_reads_before_anchored_word=sum(row["runtime_original_dsp_reads"] for row in accepted),
-                   tested_controls=len(checks), rejected_controls=sum(result for _, _, result in checks),
+                   control_witnesses=dict(expected=3, selected=len(replayed),
+                                          selected_holdout=sum(case["partition"] == "holdout" for case, *_ in replayed),
+                                          distinct_discovery_lengths=len({case["length"] for case, *_ in replayed
+                                                                         if case["partition"] != "holdout"})),
+                   control_outcomes=dict(Counter(row["status"] for row in checks)),
+                   tested_controls=len(checks), rejected_controls=sum(row["status"] == "rejected" for row in checks),
                    verified_filter_coarse_reads=0)
     return summary, dict(summary=summary, witnesses=witnesses, controls=checks, layer_skip_site=skip,
                          dsp_comparisons=explicit, resource_cache_site=resource_cache_site,
@@ -418,11 +484,15 @@ def main():
     parser.add_argument("memory_map", type=Path)
     parser.add_argument("--local-output", type=Path)
     args = parser.parse_args()
-    summary, detail = investigate(args.archive, args.provenance.read_bytes(), args.memory_map.read_bytes())
-    if args.local_output:
-        with args.local_output.open("x", encoding="utf-8", newline="\n") as out:
-            json.dump(detail, out, indent=2)
-            out.write("\n")
+    inputs = (args.archive, args.provenance, args.memory_map)
+    try:
+        if args.local_output:
+            new_output(args.local_output, private=True, inputs=inputs)
+        summary, detail = investigate(args.archive, args.provenance.read_bytes(), args.memory_map.read_bytes())
+        if args.local_output:
+            write_json(args.local_output, detail, private=True, inputs=inputs)
+    except (OSError, ValueError) as exc:
+        parser.exit(2, f"{exc}\n")
     print(json.dumps(summary, indent=2))
 
 

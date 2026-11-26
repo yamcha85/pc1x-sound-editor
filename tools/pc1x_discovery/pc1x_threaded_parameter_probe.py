@@ -15,6 +15,7 @@ from . import pc1x_memory_edges as board
 from . import pc1x_provenance_paths as paths
 from . import pc1x_runtime_layer as runtime
 from . import preset_alignment as alignment
+from .local_output import new_output, write_json
 
 A0, A2, A3, A4 = m.M68K_REG_A0, m.M68K_REG_A2, m.M68K_REG_A3, m.M68K_REG_A4
 D0, D1 = m.M68K_REG_D0, m.M68K_REG_D1
@@ -53,7 +54,8 @@ def describe_conversion(image, entry):
             raise ValueError("payload byte does not reach signed conversion")
     return dict(handler=entry, callback=cpu.absolute_operand(emit, emit.operands[0]),
                 word_store=store_word.address, offset_from_tag=1 + skip.operands[0].imm,
-                pair_stride=1, multiplier=mem.signed(scale.operands[0].imm, 16), output_offset=4)
+                pair_stride=1, multiplier=mem.signed(scale.operands[0].imm, 16), output_offset=4,
+                input_reads=(read_a.address, read_b.address))
 
 
 def describe_callback(image, entry):
@@ -202,11 +204,15 @@ def main():
     parser.add_argument("memory_map", type=Path)
     parser.add_argument("--local-output", type=Path)
     args = parser.parse_args()
-    result, private = investigate(args.archive, args.provenance.read_bytes(), args.memory_map.read_bytes())
-    if args.local_output:
-        with args.local_output.open("x", encoding="utf-8", newline="\n") as out:
-            json.dump(private, out, indent=2)
-            out.write("\n")
+    inputs = (args.archive, args.provenance, args.memory_map)
+    try:
+        if args.local_output:
+            new_output(args.local_output, private=True, inputs=inputs)
+        result, private = investigate(args.archive, args.provenance.read_bytes(), args.memory_map.read_bytes())
+        if args.local_output:
+            write_json(args.local_output, private, private=True, inputs=inputs)
+    except (OSError, ValueError) as exc:
+        parser.exit(2, f"{exc}\n")
     print(json.dumps(result, indent=2))
 
 

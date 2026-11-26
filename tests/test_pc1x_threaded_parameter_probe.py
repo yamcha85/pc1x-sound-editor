@@ -47,7 +47,8 @@ class ThreadedParameterProbeTests(unittest.TestCase):
         root, entry, publication = runtime.publisher(cpu.walk(image, BASE), cpu.walk(image, BASE + 0x20))
         self.assertEqual((root, entry, publication), (0x30, BASE + 0x50, BASE + 0x2c))
         reader = BASE + 0x80
-        self.assertEqual(runtime.note_dispatch({reader: cpu.walk(image, reader)}, root), (reader, reader + 10))
+        self.assertEqual(runtime.note_dispatch({reader: cpu.walk(image, reader)}, root),
+                         (reader, reader + 10, reader + 4, reader + 8))
         adjusted = fixture({0x80: code[0x80].replace("4e90", "4ea8fffc")})
         with self.assertRaisesRegex(ValueError, "unadjusted runtime"):
             runtime.note_dispatch({reader: cpu.walk(adjusted, reader)}, root)
