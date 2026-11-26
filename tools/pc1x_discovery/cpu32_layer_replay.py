@@ -74,6 +74,7 @@ class Replay:
         self.site = 0
         self.accesses = []
         self.transfers = []
+        self.register_observer = None
 
     def fork(self, *, registers=None, resume=False):
         """Carry byte ownership across phases. Resume also carries CPU state."""
@@ -156,6 +157,8 @@ class Replay:
         elif register in self.registers:
             self.registers[register] = (self.registers[register] & ~bits) | (value & bits)
             self.register_known[register] = (self.register_known.get(register, 0) & ~bits) | (known & bits)
+            if self.register_observer is not None:
+                self.register_observer(register, self.site)
         else:
             raise ReplayStop("unsupported register", self.site, register)
 
@@ -375,6 +378,12 @@ class Replay:
             known = (known >> 16) | ((known & mask(2)) << 16)
             self._put_register(register, 4, value, known)
             self.set_flags(value, 4, known=known)
+            return following
+        if operation == "exg" and all(op.type == m.M68K_OP_REG and op.reg in REGISTERS for op in operands):
+            left, right = (op.reg for op in operands)
+            lhs, rhs = self._register_bits(left, 4), self._register_bits(right, 4)
+            self._put_register(left, 4, *rhs)
+            self._put_register(right, 4, *lhs)
             return following
         if operation == "moveq":
             value = mem.signed(operands[0].imm, 8)
