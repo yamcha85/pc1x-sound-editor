@@ -1,0 +1,57 @@
+{
+  "task": "C-PC1X-065",
+  "scope": "local read-only PC3 differential comparison; no PC1X promotion",
+  "inputs": [
+    {
+      "name": "LiquidT.zip",
+      "storage": "local_only",
+      "bytes": 37724,
+      "sha256": "7f3c7aed57e893a7f6f00781ac16149db01b88aa9568621a7234038687b6a895"
+    },
+    {
+      "name": "LIQUIDT.PC3",
+      "storage": "local_only",
+      "bytes": 8816,
+      "sha256": "b6d67466c0a1c9fa2059f110e114189dd830be400c768d8068b7ad59e058ef44"
+    },
+    {
+      "name": "LiquidT.pdf",
+      "storage": "local_only",
+      "bytes": 37952,
+      "sha256": "8807c2b28ce6a8320ca0733cbfc48fc5b4e713221f776574772457c22f667907"
+    }
+  ],
+  "results": {
+    "candidate_program_spacing": 3772,
+    "candidate_layer_count_per_program": 11,
+    "candidate_layer_stride": 318,
+    "layer_bytes_per_program": 3498,
+    "identical_layer_bytes": 3487,
+    "differing_layer_bytes": 11,
+    "changed_layers": 11,
+    "shared_relative_offset_candidate": 6,
+    "shared_xor_mask": "0x40",
+    "aligned_region_bytes": 3756,
+    "aligned_region_differences": 26,
+    "name_differences": 1,
+    "trailing_differences": 14,
+    "intra_program_pairs": 55,
+    "closest_pair_differences": 11,
+    "distinct_source_labels": 7
+  },
+  "checks": {
+    "archive_and_members_sha256_computed": true,
+    "pdf_text_and_page_inspected": true,
+    "byte_comparison_executed": true,
+    "independent_format_parser": false,
+    "hardware_tests": 0,
+    "repo_regressions": 0,
+    "writable_fields_promoted": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-065/REPORT.md",
+      "storage": "git"
+    }
+  ]
+}
