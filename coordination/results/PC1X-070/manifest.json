@@ -1,0 +1,90 @@
+{
+  "task": "PC1X-070",
+  "status": "checkpoint_deferred",
+  "tested_base": "bc2a6e8b61376036ed5795a635d6b6be114f109e",
+  "python": "3.12.14",
+  "hash_convention": "Raw SHA-256 for local inputs, LF-normalized UTF-8 for Git text artifacts",
+  "inputs": [
+    {
+      "name": "LiquidT.zip",
+      "storage": "local_only",
+      "bytes": 37724,
+      "sha256": "7f3c7aed57e893a7f6f00781ac16149db01b88aa9568621a7234038687b6a895"
+    },
+    {
+      "name": "LIQUIDT.PC3",
+      "storage": "local_only",
+      "bytes": 8816,
+      "sha256": "b6d67466c0a1c9fa2059f110e114189dd830be400c768d8068b7ad59e058ef44"
+    },
+    {
+      "name": "LiquidT.pdf",
+      "storage": "local_only",
+      "bytes": 37952,
+      "sha256": "8807c2b28ce6a8320ca0733cbfc48fc5b4e713221f776574772457c22f667907"
+    }
+  ],
+  "archive_local_directory": "%LOCALAPPDATA%/Pc1xResearch/PC1X-070",
+  "source_url": "https://godlike.au/fileadmin/downloads/kurzweil/patches/PC3/LiquidT.zip",
+  "checks": {
+    "identical_aggregate_replays": 2,
+    "input_sha256_preserved": true,
+    "focused_passed": 22,
+    "full_passed": 323,
+    "failures": 0,
+    "skips": 0,
+    "compileall": true,
+    "promotion_guard": true,
+    "atlas_proof_cards_and_allowlist_validated": true,
+    "recipe_refused_by_patch_validator": true
+  },
+  "results": {
+    "capacity_rows": 11,
+    "essential_roles": 1,
+    "maximum_conceptual_layers": 4,
+    "verifies_pc1x_parameters": 0,
+    "writable_fields": 0,
+    "convertible": false
+  },
+  "hardware_tested": false,
+  "midi_transmitted": false,
+  "resume": "Review the comparison after the PC1X-069 evidence gate and retest against the new base.",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-070/REPORT.md",
+      "storage": "git",
+      "bytes": 8752,
+      "sha256": "11c680dde75e8da54b19d26d0077f504eb3ea0d1a52b880ca156fe42d3827a5c"
+    },
+    {
+      "path": "coordination/results/PC1X-070/compatibility.json",
+      "storage": "git",
+      "bytes": 9763,
+      "sha256": "e2d694262b18b974e93a5afb1485db7f9c033f6f621802bcee860a9a54b54d5e"
+    },
+    {
+      "path": "coordination/results/PC1X-070/recipe-draft.json",
+      "storage": "git",
+      "bytes": 2193,
+      "sha256": "2424b108cf472be4deeee276018e4e830a4f7048f60105eedb079ad4a961c84d"
+    },
+    {
+      "path": "coordination/results/PC1X-070/geometry.json",
+      "storage": "git",
+      "bytes": 875,
+      "sha256": "4d26b00e77006e1cd2c881f1c343821694170fa54af4abd6ee0f91f871d0aedb"
+    },
+    {
+      "path": "tests/test_liquid_t_benchmark.py",
+      "storage": "git",
+      "bytes": 7192,
+      "sha256": "5b345624160ab0c540c81bafce9e463814d51af662adfddad48ce2b0f98ec2f0"
+    },
+    {
+      "path": "tools/inspect_liquid_t_benchmark.py",
+      "storage": "git",
+      "bytes": 7214,
+      "sha256": "fbc26c6ae72ea195578e2ccc075d4c3894c26839ac3ca2e24b99e8c11ea9a3ff"
+    }
+  ]
+}

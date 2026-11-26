@@ -1,0 +1,60 @@
+{
+  "target_contract": "../../../schemas/pc1x-ai-parameter-patch.schema.json",
+  "schema_version": "0.1",
+  "instrument": "Kurzweil PC1X internal sound engine",
+  "mode": "research_only",
+  "status": "blocked",
+  "source_program": {
+    "os_version": null,
+    "program_identity": null,
+    "sha256": null
+  },
+  "factory_reference": {
+    "bank_label": "Primary Bank 0",
+    "program_number_as_documented": 80,
+    "program_name": "Solar Lead",
+    "status": "documented_reference"
+  },
+  "layer_budget": 4,
+  "layers": [
+    {
+      "role": "harmonic_core",
+      "status": "read_only",
+      "optional": false,
+      "keymap_identity": null,
+      "filter_algorithm": null
+    },
+    {
+      "role": "low_level_body",
+      "status": "blocked",
+      "optional": true,
+      "keymap_identity": null,
+      "layer_activation": null
+    },
+    {
+      "role": "pressure_expression",
+      "status": "blocked",
+      "optional": true,
+      "keymap_identity": null,
+      "layer_activation": null
+    },
+    {
+      "role": "attack_definition",
+      "status": "blocked",
+      "optional": true,
+      "keymap_identity": null,
+      "layer_activation": null
+    }
+  ],
+  "parameter_intents": [
+    {"parameter_id": "keymap_id_candidate", "role": "harmonic_core", "layer_index": null, "expected_current_value": null, "proposed_value": null, "status": "blocked"},
+    {"parameter_id": "filter_coarse_candidate_unverified", "role": "harmonic_core", "layer_index": null, "expected_current_value": null, "proposed_value": null, "status": "blocked"},
+    {"parameter_id": "env_control_attack_adjust_candidate", "role": "attack_definition", "layer_index": null, "expected_current_value": null, "proposed_value": null, "status": "blocked"},
+    {"parameter_id": "env_control_release_adjust_candidate", "role": "harmonic_core", "layer_index": null, "expected_current_value": null, "proposed_value": null, "status": "blocked"},
+    {"parameter_id": "pitch_source1_depth_candidate", "role": "harmonic_core", "layer_index": null, "expected_current_value": null, "proposed_value": null, "status": "blocked"}
+  ],
+  "changes": [],
+  "can_stage_edit": false,
+  "can_export": false,
+  "can_transmit": false
+}

@@ -1,0 +1,40 @@
+{
+  "adjacent_piano_label_header_pairs": true,
+  "bounded_container_objects": 6,
+  "candidate_header_range_group_sizes": [
+    9,
+    1,
+    1
+  ],
+  "companion_records": 4,
+  "control_companion_header_matches": 0,
+  "control_corrupted_signature_matches": 0,
+  "distinct_source_labels_per_variant": [
+    7,
+    7
+  ],
+  "layer_headers_by_variant": [
+    11,
+    11
+  ],
+  "layer_stride_bytes": 318,
+  "predicted_layer_footers_matched": 22,
+  "program_records": 2,
+  "record_bytes_by_variant": [
+    3772,
+    3772
+  ],
+  "same_source_label_order": true,
+  "schema_version": "pc1x-liquid-t-benchmark/1",
+  "source_label_families_per_variant": {
+    "guitar_label": 1,
+    "harmonic_partials": 2,
+    "piano_label": 2,
+    "saw": 4,
+    "sine": 1,
+    "square": 1
+  },
+  "verified_layer_activation": 0,
+  "verified_pc1x_parameter_interpretations": 0,
+  "writable_fields": 0
+}
