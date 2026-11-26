@@ -1369,7 +1369,7 @@
       "id": "PC1X-069",
       "title": "Primo parametro sonoro: prova end-to-end e decisione go/no-go",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-058",
         "PC1X-067",
@@ -1379,14 +1379,14 @@
       "task_file": "coordination/tasks/PC1X-069-first-parameter-evidence-gate.md",
       "result_dir": "coordination/results/PC1X-069",
       "created_at_utc": "2026-11-26T16:54:53Z",
-      "updated_at_utc": "2026-11-26T22:00:52Z",
+      "updated_at_utc": "2026-11-26T22:02:44Z",
       "claimed_at_utc": "2026-11-26T21:50:37Z",
       "submitted_at_utc": "2026-11-26T22:00:52Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-26T22:02:44Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-069",
       "result_commit": "7670de98886d07f5fb77448ba7839416323d7ef9",
-      "review_note": "Priorità P0: consegnare GO/NO-GO per il primo parametro modificabile esclusivamente in memoria, con contratto minimo per il nuovo PC1X-071; nessun gate di trasmissione abilitato. Non attendere benchmark PC3.",
+      "review_note": "Accepted offline research and explicit NO-GO (not editing), PR #8 merge 95544688d5b3d8c3d653d015146bf8f82bd7d432; independent source review and 16/16 aggregate checks. Codex reports 12/12 gate, 431 Python pass + 2 skips and matching local replays, not independently rerun. CI no runner/steps, not certified. Differential value reaches A0->D0 copy in three OS2.02 cases, not yet proven sonic effect, domain or OS1.01 compatibility. No Filter Coarse read in bounded replay. Follow-up PC1X-072 only at D0 frontier; see PR review 7204300423.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/8"
     },
     {
@@ -1421,14 +1421,35 @@
       "task_file": "coordination/tasks/PC1X-071-first-scoped-offline-edit.md",
       "result_dir": "coordination/results/PC1X-071",
       "created_at_utc": "2026-11-26T17:43:00Z",
-      "updated_at_utc": "2026-11-26T17:43:00Z",
+      "updated_at_utc": "2026-11-26T22:02:44Z",
       "claimed_at_utc": null,
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": null,
       "result_commit": null,
-      "review_note": "Sostituisce editing non realizzato del 018. Dopo 069 accepted, eseguire il ramo GO autorizzato oppure il ramo NO-GO con regressione mirata e report conclusivo; nessuna permanenza indefinita in blocked, nessuna promozione senza prova."
+      "review_note": "069 accepted with NO-GO. Execute existing NO-GO branch (targeted regression and concise handoff), no new editor or promotion. P0 research 072 follows only the verified frontier, no duplication. GO requires fresh explicit coordinator approval."
+    },
+    {
+      "id": "PC1X-072",
+      "title": "Attribuzione mirata del primo valore a valle di D0",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-069"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-072-first-sonic-consumer-frontier.md",
+      "result_dir": "coordination/results/PC1X-072",
+      "created_at_utc": "2026-11-26T22:02:44Z",
+      "updated_at_utc": "2026-11-26T22:02:44Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Single frontier after A0→D0 copy; prove first meaningful use and value provenance. Hardware reference only if needed for a specific barrier, no general chip research or physical access. Keep NO-GO unless independent evidence changes."
     }
   ]
 }
