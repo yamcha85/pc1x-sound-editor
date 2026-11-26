@@ -36,7 +36,10 @@ internal object ExternalPatchPreview {
         if (input.length > 65536 || !boundedDepth(input)) return Report(listOf("Invalid JSON size or nesting"), emptyList())
         val root = try { StrictProposalJson.parse(input) } catch (_: Exception) { return Report(listOf("Invalid JSON object"), emptyList()) }
         if (!rootKeys.containsAll(keys(root)) || !keys(root).containsAll(setOf("schema_version", "instrument", "mode", "source_program", "changes"))) errors += "Unexpected or missing root fields"
-        if (root.optString("schema_version") != "0.1" || root.optString("instrument") != "Kurzweil PC1X internal sound engine" || root.optString("mode") != "dry_run") errors += "Wrong schema, instrument or mode"
+        if (root.opt("schema_version") != "0.1") {
+            return Report(listOf("Wrong schema version"), emptyList())
+        }
+        if (root.optString("instrument") != "Kurzweil PC1X internal sound engine" || root.optString("mode") != "dry_run") errors += "Wrong schema, instrument or mode"
         for (key in listOf("author", "notes")) if (root.has(key) && root.opt(key) !is String) errors += "Invalid $key"
         val src = root.optJSONObject("source_program")
         if (src == null || keys(src) != sourceKeys || src.opt("os_version") !is String || src.optString("os_version").isBlank() || src.opt("program_identity") !is String || src.optString("program_identity").isBlank() || src.opt("sha256") !is String || !src.optString("sha256").matches(Regex("[0-9a-f]{64}"))) errors += "Invalid source identity or SHA-256"

@@ -29,6 +29,21 @@ class ExternalPatchPreviewTest {
         assertFalse(unsupported.canApply)
         assertTrue(unsupported.findings.any { it.contains("Wrong schema") })
     }
+    @Test fun rejectsNonStringAndUnsupportedVersionsAtomically() {
+        for (value in listOf<Any>(0.1, true, JSONObject.NULL, JSONArray(), JSONObject(), "0.2")) {
+            val result = ExternalPatchPreview.inspect(patch().put("schema_version", value).toString(), catalog)
+            assertTrue(result.findings.contains("Wrong schema version"))
+            assertTrue(result.changes.isEmpty())
+            assertFalse(result.canApply)
+        }
+        val missing = patch().apply { remove("schema_version") }
+        assertTrue(ExternalPatchPreview.inspect(missing.toString(), catalog).changes.isEmpty())
+        assertEquals(1, ExternalPatchPreview.inspect(patch().toString(), catalog).changes.size)
+        val otherOs = patch().apply { getJSONObject("source_program").put("os_version", "2.02") }
+        val result = ExternalPatchPreview.inspect(otherOs.toString(), catalog)
+        assertTrue(result.findings.any { it.contains("OS") && it.contains("cannot be verified") })
+        assertFalse(result.canApply)
+    }
     @Test fun rejectsTamperingDuplicatesLayerAndOversizedInput() {
         val p = patch(); val rows = p.getJSONArray("changes"); val r = rows.getJSONObject(0)
         r.put("can_apply", true).put("layer_index", 6); rows.put(JSONObject(r.toString()))
