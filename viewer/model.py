@@ -103,3 +103,11 @@ def inspect_body(body: bytes, *, pc2_algorithm2_confirmed: bool = False) -> dict
         layers.append({'layer': i + 1, 'fields': rows})
     return {'body_bytes': len(body), 'layer_count': len(layers), 'layers': layers,
             'notice': NOTICE, 'pc2_algorithm2_user_confirmed': pc2_algorithm2_confirmed}
+
+
+def export_report(source: Path, target: Path, report: dict) -> None:
+    if target.suffix.lower() != '.json' or target.resolve() == source.resolve():
+        raise ValueError('Choose a different .json file for the descriptive report.')
+    if target.exists() and source.exists() and target.samefile(source):
+        raise ValueError('The report destination refers to the open input file.')
+    target.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

@@ -1,5 +1,7 @@
 import hashlib
 import ast
+import json
+import os
 import sys
 import tempfile
 import unittest
@@ -94,6 +96,22 @@ class ViewerModelTests(unittest.TestCase):
             model.open_decoded(self.path)
         with self.assertRaises(FileNotFoundError):
             model.open_decoded(self.path.parent / 'missing')
+
+    def test_json_export_preserves_the_open_input_and_its_aliases(self):
+        original = bytes(522)
+        source = self.path.with_suffix('.json')
+        source.write_bytes(original)
+        alias = source.with_name('alias.json')
+        os.link(source, alias)
+        report = model.open_decoded(source)
+        for protected in (source, alias):
+            with self.assertRaises(ValueError):
+                model.export_report(source, protected, report)
+            self.assertEqual(source.read_bytes(), original)
+        target = source.with_name('report.json')
+        model.export_report(source, target, report)
+        self.assertEqual(json.loads(target.read_text(encoding='utf-8')), report)
+        self.assertEqual(source.read_bytes(), original)
 
     def test_no_midi_or_network_dependencies(self):
         forbidden = {'mido', 'rtmidi', 'pygame', 'socket', 'requests', 'urllib', 'serial'}

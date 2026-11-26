@@ -1,19 +1,20 @@
 """Windows desktop viewer for research metadata only."""
 from __future__ import annotations
 
-import json
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from model import NOTICE, open_decoded, open_sysex
+from model import NOTICE, export_report, open_decoded, open_sysex
 
 
 class Viewer(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title('PC1X Program Viewer — read only')
-        self.geometry('1180x720')
+        width = min(1180, self.winfo_screenwidth() - 32)
+        height = min(720, self.winfo_screenheight() - 80)
+        self.geometry(f'{width}x{height}')
         self.source = None
         self.kind = None
         self.data = None
@@ -23,11 +24,15 @@ class Viewer(tk.Tk):
         ttk.Button(bar, text='Open Program (.syx)', command=lambda: self.choose('sysex')).pack(side='left')
         ttk.Button(bar, text='Open decoded body (synthetic)', command=lambda: self.choose('decoded')).pack(side='left', padx=5)
         ttk.Button(bar, text='Export JSON report', command=self.export).pack(side='left')
-        ttk.Checkbutton(bar, text='PC2 Algorithm 2 context independently confirmed',
-                        variable=self.confirmed, command=self.reload).pack(side='left', padx=12)
+        ttk.Checkbutton(self, text='PC2 Algorithm 2 context independently confirmed',
+                        variable=self.confirmed, command=self.reload).pack(anchor='w', padx=8)
         self.info = tk.StringVar(value='Open one file to inspect it.')
-        ttk.Label(self, textvariable=self.info, wraplength=1140, padding=(10, 5)).pack(fill='x')
-        ttk.Label(self, text=NOTICE, wraplength=1140, foreground='#793800', padding=(10, 5)).pack(fill='x')
+        for label in (
+            ttk.Label(self, textvariable=self.info, padding=(10, 5)),
+            ttk.Label(self, text=NOTICE, foreground='#793800', padding=(10, 5)),
+        ):
+            label.pack(fill='x')
+            label.bind('<Configure>', lambda event: event.widget.configure(wraplength=max(1, event.width - 20)))
         panel = ttk.Panedwindow(self, orient='horizontal')
         panel.pack(fill='both', expand=True, padx=8, pady=8)
         self.layers = tk.Listbox(panel, width=14, exportselection=False)
@@ -98,10 +103,7 @@ class Viewer(tk.Tk):
         if not target:
             return
         try:
-            path = Path(target)
-            if path.suffix.lower() != '.json' or path.resolve() == self.source.resolve():
-                raise ValueError('Choose a different .json file for the descriptive report.')
-            path.write_text(json.dumps(self.data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+            export_report(self.source, Path(target), self.data)
         except (OSError, ValueError) as exc:
             messagebox.showerror('Export failed', str(exc))
 
