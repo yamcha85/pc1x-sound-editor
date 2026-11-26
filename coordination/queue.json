@@ -1434,7 +1434,7 @@
       "id": "PC1X-072",
       "title": "Attribuzione mirata del primo valore a valle di D0",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-069"
       ],
@@ -1442,14 +1442,15 @@
       "task_file": "coordination/tasks/PC1X-072-first-sonic-consumer-frontier.md",
       "result_dir": "coordination/results/PC1X-072",
       "created_at_utc": "2026-11-26T22:02:44Z",
-      "updated_at_utc": "2026-11-26T22:05:23Z",
+      "updated_at_utc": "2026-11-26T22:13:55Z",
       "claimed_at_utc": "2026-11-26T22:05:23Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-26T22:13:55Z",
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "codex/pc1x-072",
-      "result_commit": null,
-      "review_note": "Single frontier after A0→D0 copy; prove first meaningful use and value provenance. Hardware reference only if needed for a specific barrier, no general chip research or physical access. Keep NO-GO unless independent evidence changes."
+      "result_commit": "9748e9cafadd57dd7886b319ab566e66a2dbcf08",
+      "review_note": "Single frontier after A0→D0 copy; prove first meaningful use and value provenance. Hardware reference only if needed for a specific barrier, no general chip research or physical access. Keep NO-GO unless independent evidence changes.",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/9"
     }
   ]
 }
