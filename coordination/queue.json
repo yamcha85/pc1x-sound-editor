@@ -1221,7 +1221,9 @@
       "updated_at_utc": "2026-11-25T18:33:57Z",
       "result_branch": "codex/pc1x-062",
       "submitted_at_utc": "2026-11-25T18:33:57Z",
-      "result_commit": "229d658c070ec55a5d6dc8a40bb749bf8f9bbe1a"
+      "result_commit": "229d658c070ec55a5d6dc8a40bb749bf8f9bbe1a",
+      "review_file": "coordination/reviews/PC1X-062-064-cross-evidence-review-2026-11-26.md",
+      "review_note": "Static review and 14 cross-evidence aggregate assertions passed; eligible for read-only consolidation via 067 after replay and green suite. Preserve descriptor-relative coordinates and hash provenance. No write promotion."
     },
     {
       "id": "PC1X-063",
@@ -1256,7 +1258,9 @@
       "updated_at_utc": "2026-11-25T21:31:34Z",
       "result_branch": "codex/pc1x-064",
       "submitted_at_utc": "2026-11-25T21:31:34Z",
-      "result_commit": "2b6e8f463b8a540b2a81e7897550ebb9d5097027"
+      "result_commit": "2b6e8f463b8a540b2a81e7897550ebb9d5097027",
+      "review_file": "coordination/reviews/PC1X-062-064-cross-evidence-review-2026-11-26.md",
+      "review_note": "Static review and aggregate cross-check passed; 128/128 wrong-OS control is a metadata gate only, not binary compatibility evidence. 067 to clarify and replay; retain submitted until integrated."
     },
     {
       "id": "PC1X-065",
