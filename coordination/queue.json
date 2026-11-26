@@ -1479,7 +1479,7 @@
       "id": "PC1X-074",
       "title": "Riscontro indipendente di trasposizione per la coordinata 0x40",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-073"
       ],
@@ -1487,15 +1487,36 @@
       "task_file": "coordination/tasks/PC1X-074-independent-transposition-evidence.md",
       "result_dir": "coordination/results/PC1X-074",
       "created_at_utc": "2026-11-26T22:47:00Z",
-      "updated_at_utc": "2026-11-26T22:52:48Z",
+      "updated_at_utc": "2026-11-26T22:54:08Z",
       "claimed_at_utc": "2026-11-26T22:50:30Z",
       "submitted_at_utc": "2026-11-26T22:52:48Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-26T22:54:08Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-074",
       "result_commit": "fb610a978ec0c021781d93e7738a0fe512a24a24",
-      "review_note": "Bounded archival check only: at most three candidate pairs, one comparison if independently documented OS2.02 same context/isolated variation, otherwise NO-GO and stop. No new trace, new acquisition or hardware.",
+      "review_note": "Accepted archival NO-GO, no independent documented pitch pair among 3 candidates. Merge c930b69132ede33978331471fcecfa3496c2fd40; 11/11 independent aggregate checks, PR #12 review 7205079384. Codex reports gate 11/11, 438 Python pass +2 skip, Android not run (docs only); not independently rerun. CI no runner/steps. Suspend 0x40 trace; reopen only with independent evidence. 075 checks OS1.01 Filter Coarse context/readiness offline, no hardware.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/12"
+    },
+    {
+      "id": "PC1X-075",
+      "title": "Preflight offline Filter Coarse sulla PC1X OS1.01",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-074"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-075-filter-coarse-os101-preflight.md",
+      "result_dir": "coordination/results/PC1X-075",
+      "created_at_utc": "2026-11-26T22:54:08Z",
+      "updated_at_utc": "2026-11-26T22:54:08Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Single readiness question for existing H-PC1X-004: same-OS independent DSP context and acoustic discriminator; reuse 069 historical evidence, no duplicate replay, no hardware activation. NOT READY with one missing observation is valid."
     }
   ]
 }
