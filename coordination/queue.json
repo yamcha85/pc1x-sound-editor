@@ -1457,7 +1457,7 @@
       "id": "PC1X-073",
       "title": "Identificare il significato della soglia e della selezione di tabella",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-072"
       ],
@@ -1465,14 +1465,15 @@
       "task_file": "coordination/tasks/PC1X-073-table-selection-evidence.md",
       "result_dir": "coordination/results/PC1X-073",
       "created_at_utc": "2026-11-26T22:17:36Z",
-      "updated_at_utc": "2026-11-26T22:27:56Z",
+      "updated_at_utc": "2026-11-26T22:34:51Z",
       "claimed_at_utc": "2026-11-26T22:27:56Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-26T22:34:51Z",
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "codex/pc1x-073",
-      "result_commit": null,
-      "review_note": "P0 ready. Discriminate musical hypotheses using existing data and bounded replay; if no discriminating evidence, stop and propose one alternative. No automatic follow-on trace task; hardware consultation only for a precise barrier."
+      "result_commit": "e26ac55c6d346f605e6b437b91d1e959ae7689c9",
+      "review_note": "P0 ready. Discriminate musical hypotheses using existing data and bounded replay; if no discriminating evidence, stop and propose one alternative. No automatic follow-on trace task; hardware consultation only for a precise barrier.",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/11"
     }
   ]
 }
