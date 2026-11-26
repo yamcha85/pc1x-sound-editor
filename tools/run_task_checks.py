@@ -48,6 +48,7 @@ def plan(build_android):
     def py(*args):
         return [PYTHON, *args]
     steps = [
+        ("test-dependencies", py("-c", "import capstone, jsonschema"), ROOT),
         ("python-tests", py("-m", "unittest", "discover", "-s", "tests", "-q"), ROOT),
         ("compile", py("-m", "compileall", "-q", "viewer", "tools", "tests"), ROOT),
         ("catalog", py("tools/generate_android_parameter_catalog.py", "--check"), ROOT),
@@ -70,7 +71,7 @@ def plan(build_android):
             wrapper = [str(ROOT / "android" / "gradlew.bat")]
         steps.append(("android", wrapper + [
             ":app:testDebugUnitTest", ":app:assembleDebug",
-            ":app:assembleDebugAndroidTest", "--offline", "--no-daemon",
+            ":app:assembleDebugAndroidTest", "--offline", "--no-daemon", "--console=plain",
         ], ROOT / "android"))
     return steps
 
@@ -85,6 +86,17 @@ def run_step(name, command, cwd, logs):
             output.write((str(exc) + "\n").encode("utf-8", errors="replace"))
             rc = 127
     return rc
+
+
+def test_count(log):
+    # Do not echo arbitrary subprocess output, even on failure.
+    with log.open("rb") as stream:
+        stream.seek(max(0, log.stat().st_size - 32768))
+        tail = stream.read().decode("utf-8", errors="replace")
+    ran = re.search(r"(?m)^Ran (\d+) tests? in ", tail)
+    skipped = re.search(r"\bskipped=(\d+)\b", tail)
+    return (f" (tests={ran.group(1)}, skipped={skipped.group(1) if skipped else '0'})"
+            if ran else "")
 
 
 def main():
@@ -111,7 +123,8 @@ def main():
         rc = run_step(name, command, cwd, logs)
         if rc:
             failed.append(name)
-        print(f"{name}: {'PASS' if rc == 0 else 'FAIL (exit ' + str(rc) + ')'}",
+        detail = test_count(logs / (name + ".log")) if name == "python-tests" else ""
+        print(f"{name}: {'PASS' if rc == 0 else 'FAIL (exit ' + str(rc) + ')'}{detail}",
               flush=True)
     if not build_android:
         print("android: NOT RUN (documentation/queue-only diff)", flush=True)
