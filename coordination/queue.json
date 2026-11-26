@@ -1264,7 +1264,7 @@
       "id": "PC1X-066",
       "title": "Consumo dei parametri DSP nel percorso Note On",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-064",
         "PC1X-065"
@@ -1273,7 +1273,9 @@
       "task_file": "coordination/tasks/PC1X-066-note-on-dsp-consumer.md",
       "result_dir": "coordination/results/PC1X-066",
       "created_at_utc": "2026-11-26T10:59:21Z",
-      "updated_at_utc": "2026-11-26T10:59:21Z"
+      "updated_at_utc": "2026-11-26T11:05:40Z",
+      "claimed_at_utc": "2026-11-26T11:05:40Z",
+      "result_branch": "codex/pc1x-066"
     }
   ]
 }
