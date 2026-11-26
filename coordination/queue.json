@@ -1412,7 +1412,7 @@
       "id": "PC1X-071",
       "title": "Primo controllo sonoro PC1X nell'editor offline, con gate di evidenza",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-018",
         "PC1X-069"
@@ -1421,12 +1421,12 @@
       "task_file": "coordination/tasks/PC1X-071-first-scoped-offline-edit.md",
       "result_dir": "coordination/results/PC1X-071",
       "created_at_utc": "2026-11-26T17:43:00Z",
-      "updated_at_utc": "2026-11-26T22:02:44Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-26T22:08:27Z",
+      "claimed_at_utc": "2026-11-26T22:08:27Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_branch": null,
+      "result_branch": "codex/pc1x-071",
       "result_commit": null,
       "review_note": "069 accepted with NO-GO. Execute existing NO-GO branch (targeted regression and concise handoff), no new editor or promotion. P0 research 072 follows only the verified frontier, no duplication. GO requires fresh explicit coordinator approval."
     },
