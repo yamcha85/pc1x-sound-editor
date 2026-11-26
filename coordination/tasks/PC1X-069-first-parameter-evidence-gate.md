@@ -25,3 +25,5 @@ Il collo di bottiglia è la decodifica, non la UI. La strategia prioritaria è *
 
 ## Accettazione
 Report e manifest in coordination/results/PC1X-069, proof card aggregata o sintetica con ID esistente, riferimenti ai commit, hash, risultati e limiti; regressioni Python e, se codice Android toccato, build e test JVM/applicabili. Separare esplicitamente prove reali, sintetiche e inferenze. Nessuna autorizzazione di scrittura, promozione semantica automatica, MIDI, SysEx, hardware, flash o dati proprietari in Git. Il coordinatore decide go/no-go e ogni ulteriore attività. Un no-go ben documentato è una consegna valida.
+
+Riferimento aggiuntivo: [audit C-PC1X-064](../coordinator-results/C-PC1X-064/REPORT.md). Distinguere le 56 voci DEVICE_PC1X dai soli due A/B storici riportati. Per la sola pista alternativa, confrontare keymap A (A/B storico ma campo a 16 bit non verificato) e word 0x40 (provenienza da confermare in 068, semantica ignota); scegliere al massimo una delle due dopo Filter Coarse, motivando la scelta. Nessuna terza pista.
