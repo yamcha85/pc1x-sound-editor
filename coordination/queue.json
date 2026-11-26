@@ -885,7 +885,7 @@
     {
       "id": "PC1X-046",
       "title": "Primo avvio Android: checklist utente e diagnosi problemi",
-      "priority": 0,
+      "priority": 2,
       "status": "submitted",
       "depends_on": [
         "PC1X-045"
@@ -895,14 +895,14 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T17:32:00Z",
       "claimed_at_utc": "2026-11-21T18:56:25Z",
-      "updated_at_utc": "2026-11-21T18:57:27Z",
+      "updated_at_utc": "2026-11-26T22:22:06Z",
       "submitted_at_utc": "2026-11-21T18:56:25Z",
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "main",
       "result_commit": "800071f9aad26ac25fbd16c2b4ed3c415347cc20",
       "review_file": "coordination/reviews/PC1X-046-review-2026-11-22.md",
-      "review_note": "Corrections requested: SAF picker current-version evidence and in-place upgrade preserving synthetic local data; remain submitted pending re-review"
+      "review_note": "Deferred QA corrections until next useful Android release or available authorized emulator evidence. Checklist SAF return/cancel and in-place upgrade preserving synthetic data still required; no new user device installation, no claim of completion. Reopen only on coordinator decision; keep existing evidence."
     },
     {
       "id": "PC1X-047",
@@ -1057,7 +1057,7 @@
     {
       "id": "PC1X-054",
       "title": "Adapter editor typed per contratto semantico e dipendenze",
-      "priority": 1,
+      "priority": 2,
       "status": "submitted",
       "depends_on": [
         "PC1X-037",
@@ -1073,9 +1073,9 @@
       "result_branch": "codex/pc1x-054",
       "result_commit": "ac0dacd",
       "submitted_at_utc": "2026-11-25T13:16:02Z",
-      "updated_at_utc": "2026-11-26T11:14:37Z",
+      "updated_at_utc": "2026-11-26T22:22:06Z",
       "review_file": "coordination/reviews/PC1X-backlog-triage-2026-11-26.md",
-      "review_note": "Correzioni richieste: separare parser/guardie dalla UI con ID sintetici; rivalidare Compose e JSON dopo PC1X-057. Consultare la review."
+      "review_note": "Deferred until first verified real parameter/dependency or a concrete release need. Preserve branch and parser work; do not extend synthetic-only user UI or invent real algorithm mapping. On reopening separate parser/catalog guard changes from UI, refresh from main and execute applicable JVM/Compose/JSON checks. Existing submission remains unaccepted."
     },
     {
       "id": "PC1X-055",
@@ -1393,20 +1393,20 @@
       "id": "PC1X-070",
       "title": "Liquid T Lead: benchmark musicale e matrice compatibilità PC3 → PC1X",
       "priority": 3,
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-070-liquid-t-lead-compatibility-benchmark.md",
       "result_dir": "coordination/results/PC1X-070",
       "created_at_utc": "2026-11-26T17:30:16Z",
-      "updated_at_utc": "2026-11-26T17:42:33Z",
+      "updated_at_utc": "2026-11-26T22:22:06Z",
       "claimed_at_utc": "2026-11-26T17:40:11Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
-      "blocking_reason": null,
+      "blocking_reason": "Suspended by explicit user preference; not a technical failure. Resume only on explicit owner decision.",
       "result_branch": "codex/pc1x-070",
       "result_commit": null,
-      "review_note": "Differito per richiesta utente. Se in_progress, raggiungere checkpoint sicuro, preservare branch e registrare stato parziale; passare a 068 P0, non proseguire il benchmark. Nessuna integrazione. Non cambiare unilateralmente stato della consegna durante il lavoro."
+      "review_note": "Suspended at owner request; dedicated remote branch confirmed present. Preserve all committed and local work; no further PC3 investigation, no integration, no automatic resume. Reopen only on explicit owner decision."
     },
     {
       "id": "PC1X-071",
@@ -1465,14 +1465,14 @@
       "task_file": "coordination/tasks/PC1X-073-table-selection-evidence.md",
       "result_dir": "coordination/results/PC1X-073",
       "created_at_utc": "2026-11-26T22:17:36Z",
-      "updated_at_utc": "2026-11-26T22:17:36Z",
+      "updated_at_utc": "2026-11-26T22:22:06Z",
       "claimed_at_utc": null,
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": null,
       "result_commit": null,
-      "review_note": "Single discriminating question: residue on verified fallthrough, resource/index/coordinate. No blind trace extension, general hardware research or new task. NO-GO if no discriminating evidence."
+      "review_note": "P0 ready. Discriminate musical hypotheses using existing data and bounded replay; if no discriminating evidence, stop and propose one alternative. No automatic follow-on trace task; hardware consultation only for a precise barrier."
     }
   ]
 }
