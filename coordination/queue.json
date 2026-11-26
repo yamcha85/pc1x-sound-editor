@@ -1501,7 +1501,7 @@
       "id": "PC1X-075",
       "title": "Preflight offline Filter Coarse sulla PC1X OS1.01",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-074"
       ],
@@ -1509,14 +1509,15 @@
       "task_file": "coordination/tasks/PC1X-075-filter-coarse-os101-preflight.md",
       "result_dir": "coordination/results/PC1X-075",
       "created_at_utc": "2026-11-26T22:54:08Z",
-      "updated_at_utc": "2026-11-26T22:55:35Z",
+      "updated_at_utc": "2026-11-26T22:58:16Z",
       "claimed_at_utc": "2026-11-26T22:55:35Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-26T22:58:16Z",
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "codex/pc1x-075",
-      "result_commit": null,
-      "review_note": "Single readiness question for existing H-PC1X-004: same-OS independent DSP context and acoustic discriminator; reuse 069 historical evidence, no duplicate replay, no hardware activation. NOT READY with one missing observation is valid."
+      "result_commit": "53fd6c459c99711e75539f48b530dc64e03f0c27",
+      "review_note": "Single readiness question for existing H-PC1X-004: same-OS independent DSP context and acoustic discriminator; reuse 069 historical evidence, no duplicate replay, no hardware activation. NOT READY with one missing observation is valid.",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/13"
     }
   ]
 }
