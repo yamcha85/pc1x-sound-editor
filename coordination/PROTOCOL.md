@@ -2,6 +2,19 @@
 
 Riferimento per [AGENTS.md](../AGENTS.md) e [code](DUAL-QUEUE-RULES.md). Non richiede lettura integrale per ogni task.
 
+## Specifica obbligatoria di ogni nuovo task (coordinatore)
+
+Prima di inserire una scheda in coda, verificare che sia autonoma, eseguibile e non duplichi attività o prove già concluse. La scheda deve indicare:
+
+1. Una domanda o un risultato funzionale preciso, motivato rispetto alla missione; separare fatti verificati, ipotesi e incognite.
+2. Prerequisiti, dipendenze con stato richiesto, commit o report di partenza, input e strumenti esistenti, contesto OS/modello e disponibilità locale. Non presumere accesso a file, hardware o ambiente.
+3. Passi operativi ordinati, perimetro di codice/dati consentito, cosa riutilizzare e cosa non modificare; lasciare libertà implementativa solo dove non cambia la prova.
+4. Criteri di accettazione osservabili: evidenze richieste, controlli positivi e negativi pertinenti, confronto con baseline e distinzione fra risultati reali, sintetici e inferiti. Per ogni ipotesi di ricerca specificare una predizione discriminante; un NO-GO motivato è valido senza promuovere campi.
+5. Budget circoscritto e criterio di arresto: quando fermarsi, cosa fare se manca un prerequisito e quale singola informazione proporre come prossima verifica. Non aprire filoni generici, ampliare lo scope o creare altri task autonomamente.
+6. Deliverable con percorsi, test mirati e comando unico finale, SHA testato, esiti e limiti. Specificare se servono review, nuova autorizzazione o attività utente; non confondere consegna con accettazione o permesso di scrittura.
+
+Il coordinatore verifica la scheda prima di pubblicarla e corregge le ambiguità dei task esistenti prima della loro ripresa. Non prescrivere risultati attesi come fatti, non imporre test ridondanti, non richiedere documenti duplicati. In caso di conflitto o evidenza insufficiente prevalgono i vincoli di sicurezza e il NO-GO. Codex segue la scheda, segnala il requisito preciso non soddisfatto e conserva il lavoro senza improvvisare estensioni.
+
 ## Consegna minima
 - Riprendere in_progress; altrimenti pending con dipendenze submitted/accepted, salvo requisiti più restrittivi della scheda. Claim con claimed_at_utc.
 - REPORT.md: risultato, test realmente eseguiti, limiti o blocco. Per piccoli task bastano poche righe; niente duplicazione del diff.
