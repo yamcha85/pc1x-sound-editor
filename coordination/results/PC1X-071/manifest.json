@@ -1,0 +1,54 @@
+{
+  "task": "PC1X-071",
+  "pinned_pc1x_069": "7670de98886d07f5fb77448ba7839416323d7ef9",
+  "tested_source_commit": "9ba09f857790bcc72fdb55cd26a90ce266285540",
+  "verification": {
+    "command": "python tools/run_task_checks.py",
+    "gate": "PASS 12/12",
+    "unittest_total": 433,
+    "unittest_passed": 431,
+    "unittest_skipped": 2,
+    "unittest_failed": 0,
+    "skip_reason": "Windows denied real symlink creation",
+    "android": "PASS JVM, debug and instrumentation APK builds"
+  },
+  "decisions": {
+    "volatile_editing": "NO-GO",
+    "device_transmission": "NO-GO"
+  },
+  "results": {
+    "no_go_regression": "filterCoarseNoGoBlocksPlausibleValuesAndPreservesLocalProgram",
+    "context_labels": [
+      "1.01",
+      "2.02"
+    ],
+    "can_apply": false,
+    "original_preserved": true,
+    "draft_preserved": true,
+    "real_hardware_evidence_added": false
+  },
+  "inputs": [
+    {
+      "path": "android/app/src/test/resources/research-codec-vectors.tsv",
+      "storage": "git",
+      "bytes": 28973,
+      "sha256": "3056a6dac2b82abbd84c7df3c16e10112ab5fd2050be4dd6500b1d1240cb6f7f"
+    }
+  ],
+  "hardware_tested": false,
+  "midi_transmitted": false,
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-071/REPORT.md",
+      "storage": "git",
+      "bytes": 1967,
+      "sha256": "a9d04c009840728f4fd4ea9ef2ac308cae61a0f01f15797b0d66b8b2c30e6eaf"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreviewTest.kt",
+      "storage": "git",
+      "bytes": 9323,
+      "sha256": "e53eb43a5481d0f0c529a195558bb1d8724f5063b5862ba461a655621048fad3"
+    }
+  ]
+}

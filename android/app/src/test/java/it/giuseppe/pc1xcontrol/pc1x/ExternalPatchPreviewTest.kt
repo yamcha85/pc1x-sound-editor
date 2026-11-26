@@ -106,4 +106,37 @@ class ExternalPatchPreviewTest {
         bytes[bytes.lastIndex - 1] = (bytes[bytes.lastIndex - 1].toInt() xor 1).toByte()
         try { ExternalPatchPreview.Snapshot.fromFrame(bytes); fail("corrupt checksum accepted") } catch (_: IllegalArgumentException) { }
     }
+
+    @Test fun filterCoarseNoGoBlocksPlausibleValuesAndPreservesLocalProgram() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame1\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val original = frame.copyOf()
+        val session = OfflineEditSession.open(frame)
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame)
+        val id = "filter_coarse_candidate_unverified"
+        assertTrue(catalog.candidates.any { it.id == id })
+
+        for (claimedOs in listOf("1.01", "2.02")) {
+            val proposal = patch()
+            proposal.getJSONObject("source_program")
+                .put("os_version", claimedOs)
+                .put("sha256", snapshot.sha256)
+                .put("program_identity", snapshot.displayedName ?: "synthetic Program")
+            proposal.getJSONArray("changes").getJSONObject(0)
+                .put("parameter_id", id)
+                .put("expected_current_value", 3)
+                .put("proposed_value", 4)
+            val result = ExternalPatchPreview.inspect(proposal.toString(), catalog, snapshot)
+            assertEquals(listOf("Snapshot hash matches local frame", "OS and Program identity are not verified by the frame hash"), result.findings)
+            assertEquals(listOf("Current value and range UNKNOWN; edit not authorized"), result.changes.single().findings)
+            assertFalse(result.canApply)
+            assertArrayEquals(original, frame)
+            assertArrayEquals(original, session.originalBytesForLocalBackup())
+            assertArrayEquals(session.originalDigest(), session.draftDigest())
+            assertTrue(session.compare().differences.isEmpty())
+            assertFalse(session.undo())
+        }
+    }
 }
