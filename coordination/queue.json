@@ -1479,7 +1479,7 @@
       "id": "PC1X-074",
       "title": "Riscontro indipendente di trasposizione per la coordinata 0x40",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-073"
       ],
@@ -1487,14 +1487,15 @@
       "task_file": "coordination/tasks/PC1X-074-independent-transposition-evidence.md",
       "result_dir": "coordination/results/PC1X-074",
       "created_at_utc": "2026-11-26T22:47:00Z",
-      "updated_at_utc": "2026-11-26T22:50:30Z",
+      "updated_at_utc": "2026-11-26T22:52:48Z",
       "claimed_at_utc": "2026-11-26T22:50:30Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-26T22:52:48Z",
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "codex/pc1x-074",
-      "result_commit": null,
-      "review_note": "Bounded archival check only: at most three candidate pairs, one comparison if independently documented OS2.02 same context/isolated variation, otherwise NO-GO and stop. No new trace, new acquisition or hardware."
+      "result_commit": "fb610a978ec0c021781d93e7738a0fe512a24a24",
+      "review_note": "Bounded archival check only: at most three candidate pairs, one comparison if independently documented OS2.02 same context/isolated variation, otherwise NO-GO and stop. No new trace, new acquisition or hardware.",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/12"
     }
   ]
 }
