@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X OS 2.02 Primary factory mining outputs",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/shared",
+      "required": ["visibility"],
+      "properties": {"visibility": {"const": "aggregate"}},
+      "unevaluatedProperties": false
+    },
+    {
+      "$ref": "#/$defs/shared",
+      "required": ["visibility", "known_layer_positions", "common_header", "common_name_relative_prefix",
+                   "window_columns", "clusters", "candidates", "records"],
+      "properties": {
+        "visibility": {"const": "local_only"},
+        "known_layer_positions": {
+          "type": "object",
+          "propertyNames": {"pattern": "^(15[0-9]|1[6-9][0-9]|2[0-2][0-9])$"},
+          "additionalProperties": {"type": "array", "items": {"type": "string"}}
+        },
+        "common_header": {"$ref": "#/$defs/columns"},
+        "common_name_relative_prefix": {"$ref": "#/$defs/columns"},
+        "window_columns": {"$ref": "#/$defs/columns"},
+        "clusters": {"type": "array", "items": {"$ref": "#/$defs/cluster"}},
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+        "records": {"type": "array", "minItems": 128, "maxItems": 128, "items": {"$ref": "#/$defs/record"}}
+      },
+      "unevaluatedProperties": false
+    }
+  ],
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "byte": {"type": "integer", "minimum": 0, "maximum": 255},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "counts": {"type": "array", "items": {"$ref": "#/$defs/count"}},
+    "partition": {
+      "type": "object",
+      "required": ["anchor", "discovery", "holdout"],
+      "properties": {
+        "anchor": {"$ref": "#/$defs/count"},
+        "discovery": {"$ref": "#/$defs/count"},
+        "holdout": {"$ref": "#/$defs/count"}
+      },
+      "additionalProperties": false
+    },
+    "unknown": {
+      "enum": ["missing_or_excess_descriptor_markers", "descriptor_window_out_of_bounds",
+               "overlapping_descriptor_windows", "preceding_guard_mismatch", "terminal_boundary_mismatch"]
+    },
+    "shared": {
+      "type": "object",
+      "required": ["schema_version", "os_version", "source_sha256", "atlas_version", "coverage", "anchors",
+                   "comparison_counts", "selector_screen"],
+      "properties": {
+        "schema_version": {"const": "pc1x-factory-mining/1"},
+        "os_version": {"const": "2.02"},
+        "source_sha256": {
+          "type": "object",
+          "required": ["archive", "solar", "piano", "atlas"],
+          "properties": {
+            "archive": {"$ref": "#/$defs/hash"},
+            "solar": {"$ref": "#/$defs/hash"},
+            "piano": {"$ref": "#/$defs/hash"},
+            "atlas": {"$ref": "#/$defs/hash"}
+          },
+          "additionalProperties": false
+        },
+        "atlas_version": {"type": "string", "pattern": "^0\\.[0-9]+$"},
+        "coverage": {
+          "type": "object",
+          "required": ["records", "bounded_windows", "recognized_records", "unknown_records",
+                       "unknown_reasons", "record_length_distinct", "records_by_window_count",
+                       "programs_per_partition", "windows_per_partition", "distinct_descriptor_placements",
+                       "distinct_consecutive_descriptor_gaps", "consecutive_gaps_equal_to_dump_stride",
+                       "algorithm_cluster_sizes"],
+          "properties": {
+            "records": {"const": 128},
+            "bounded_windows": {"$ref": "#/$defs/count"},
+            "recognized_records": {"$ref": "#/$defs/count"},
+            "unknown_records": {"$ref": "#/$defs/count"},
+            "unknown_reasons": {
+              "type": "object",
+              "propertyNames": {"$ref": "#/$defs/unknown"},
+              "additionalProperties": {"$ref": "#/$defs/count"}
+            },
+            "record_length_distinct": {"$ref": "#/$defs/count"},
+            "records_by_window_count": {"$ref": "#/$defs/counts", "minItems": 4, "maxItems": 4},
+            "programs_per_partition": {"$ref": "#/$defs/partition"},
+            "windows_per_partition": {"$ref": "#/$defs/partition"},
+            "distinct_descriptor_placements": {"$ref": "#/$defs/count"},
+            "distinct_consecutive_descriptor_gaps": {"$ref": "#/$defs/count"},
+            "consecutive_gaps_equal_to_dump_stride": {"$ref": "#/$defs/count"},
+            "algorithm_cluster_sizes": {"$ref": "#/$defs/counts"}
+          },
+          "additionalProperties": false
+        },
+        "anchors": {
+          "type": "object",
+          "required": ["programs", "exact_windows", "swapped_matches", "alternative_orders_tested",
+                       "permuted_matches", "alternative_marker_hits"],
+          "properties": {
+            "programs": {"$ref": "#/$defs/count"},
+            "exact_windows": {"$ref": "#/$defs/count"},
+            "swapped_matches": {"const": 0},
+            "alternative_orders_tested": {"$ref": "#/$defs/count"},
+            "permuted_matches": {"const": 0},
+            "alternative_marker_hits": {"$ref": "#/$defs/counts", "minItems": 5, "maxItems": 5}
+          },
+          "additionalProperties": false
+        },
+        "comparison_counts": {
+          "type": "object",
+          "required": ["known_positions", "window_positions", "window_invariant", "header_invariant",
+                       "name_relative_prefix_invariant"],
+          "properties": {
+            "known_positions": {"$ref": "#/$defs/count"},
+            "window_positions": {"$ref": "#/$defs/count"},
+            "window_invariant": {"$ref": "#/$defs/count"},
+            "header_invariant": {"$ref": "#/$defs/count"},
+            "name_relative_prefix_invariant": {"$ref": "#/$defs/count"}
+          },
+          "additionalProperties": false
+        },
+        "selector_screen": {
+          "type": "object",
+          "required": ["screened_positions", "discovery_hypotheses", "rejected_by_holdout",
+                       "reproduced_by_control", "control_trials", "control_trials_with_any_hit", "new_candidates"],
+          "properties": {
+            "screened_positions": {"$ref": "#/$defs/count"},
+            "discovery_hypotheses": {"$ref": "#/$defs/count"},
+            "rejected_by_holdout": {"$ref": "#/$defs/count"},
+            "reproduced_by_control": {"$ref": "#/$defs/count"},
+            "control_trials": {"$ref": "#/$defs/count"},
+            "control_trials_with_any_hit": {"$ref": "#/$defs/count"},
+            "new_candidates": {"$ref": "#/$defs/count"}
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["position", "minimum", "maximum", "distinct"],
+        "properties": {
+          "position": {"$ref": "#/$defs/count"},
+          "minimum": {"$ref": "#/$defs/byte"},
+          "maximum": {"$ref": "#/$defs/byte"},
+          "distinct": {"type": "integer", "minimum": 1, "maximum": 256}
+        },
+        "additionalProperties": false
+      }
+    },
+    "cluster": {
+      "type": "object",
+      "required": ["algorithm", "programs", "layers", "columns", "selector_cooccurrences"],
+      "properties": {
+        "algorithm": {"$ref": "#/$defs/byte"},
+        "programs": {"$ref": "#/$defs/count"},
+        "layers": {"$ref": "#/$defs/count"},
+        "columns": {"$ref": "#/$defs/columns"},
+        "selector_cooccurrences": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["codes", "layers"],
+            "properties": {
+              "codes": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/byte"}},
+              "layers": {"$ref": "#/$defs/count"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "observation": {
+      "type": "object",
+      "required": ["value", "programs"],
+      "properties": {
+        "value": {"$ref": "#/$defs/byte"},
+        "programs": {"$ref": "#/$defs/count"}
+      },
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["id", "relative_position", "scope", "evidence", "confidence", "alternatives"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^pc1x-202-primary-layer-byte-[0-9]{3}$"},
+        "relative_position": {"type": "integer", "minimum": 150, "maximum": 229},
+        "scope": {"const": "OS 2.02 Primary factory descriptor-relative window"},
+        "confidence": {"const": "structural_association_only"},
+        "alternatives": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "evidence": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["algorithm", "discovery", "holdout"],
+            "properties": {
+              "algorithm": {"$ref": "#/$defs/byte"},
+              "discovery": {"$ref": "#/$defs/observation"},
+              "holdout": {"$ref": "#/$defs/observation"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "required": ["number", "name", "bytes", "partition", "header", "name_relative_prefix", "unknown", "windows"],
+      "properties": {
+        "number": {"type": "integer", "minimum": 1, "maximum": 128},
+        "name": {"type": "string", "minLength": 1},
+        "bytes": {"type": "integer", "minimum": 8},
+        "partition": {"enum": ["anchor", "discovery", "holdout"]},
+        "header": {"type": "string", "pattern": "^[0-9a-f]{4}$"},
+        "name_relative_prefix": {"type": "string", "pattern": "^([0-9a-f]{32})?$"},
+        "unknown": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/unknown"}]},
+        "windows": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["descriptor_offset", "data"],
+            "properties": {
+              "descriptor_offset": {"$ref": "#/$defs/count"},
+              "data": {"type": "string", "pattern": "^[0-9a-f]{160}$"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

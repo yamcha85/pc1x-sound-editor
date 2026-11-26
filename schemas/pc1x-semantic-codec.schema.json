@@ -1,0 +1,518 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X semantic inference outputs",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "storage",
+        "writable_fields",
+        "cases",
+        "next_experiments"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "pc1x-semantic-codec/1"
+        },
+        "storage": {
+          "const": "local_only"
+        },
+        "writable_fields": {
+          "const": 0
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "candidate",
+              "source",
+              "layout",
+              "body_bytes",
+              "action",
+              "context",
+              "condition",
+              "offset",
+              "width",
+              "kind",
+              "unit",
+              "confidence",
+              "references",
+              "fit_points",
+              "holdout_points",
+              "fit_groups",
+              "holdout_groups",
+              "duplicate_observations",
+              "rejected_pairs",
+              "rejection_reasons",
+              "leaking_holdout_pairs",
+              "contradictory_codes",
+              "observed_codes",
+              "untested_code_count",
+              "missing_evidence",
+              "models"
+            ],
+            "properties": {
+              "candidate": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "enum": [
+                  "SYNTHETIC",
+                  "PC2_GUI",
+                  "PC1X_READBACK",
+                  "PC1X_AUDIO"
+                ]
+              },
+              "layout": {
+                "enum": [
+                  "UNKNOWN",
+                  "pc1x_observed_290_232"
+                ]
+              },
+              "body_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1218
+              },
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "context": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "program",
+                  "slot",
+                  "os",
+                  "layer",
+                  "algorithm"
+                ],
+                "properties": {
+                  "program": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "slot": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "os": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "layer": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "algorithm": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "condition": {
+                "type": "string",
+                "minLength": 1
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "width": {
+                "enum": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "numeric",
+                  "enum"
+                ]
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "confidence": {
+                "enum": [
+                  "contradicted",
+                  "insufficient",
+                  "fit_only",
+                  "ambiguous",
+                  "holdout_supported"
+                ]
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "experiment",
+                    "capture_group",
+                    "split",
+                    "before_body_sha256",
+                    "after_body_sha256"
+                  ],
+                  "properties": {
+                    "experiment": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "capture_group": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "split": {
+                      "enum": [
+                        "fit",
+                        "holdout"
+                      ]
+                    },
+                    "before_body_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "after_body_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "fit_points": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "holdout_points": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fit_capture_points": {
+                "description": "Distinct fit bodies with a label before grouping equal code and label pairs.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "holdout_capture_points": {
+                "description": "Distinct holdout bodies with a label before grouping equal code and label pairs.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "fit_groups": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "holdout_groups": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "duplicate_observations": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rejected_pairs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rejection_reasons": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "confounded",
+                    "unchanged",
+                    "outside_field",
+                    "unknown_semantics"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "leaking_holdout_pairs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "contradictory_codes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_codes": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "uniqueItems": true
+              },
+              "untested_code_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missing_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "models": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "formula",
+                    "fit",
+                    "holdout"
+                  ],
+                  "properties": {
+                    "formula": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "entries"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "const": "enum"
+                            },
+                            "entries": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^[0-9]+$": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "kind",
+                            "endian",
+                            "mask",
+                            "shift",
+                            "signed",
+                            "scale",
+                            "bias"
+                          ],
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "unsigned",
+                                "signed",
+                                "biased",
+                                "affine"
+                              ]
+                            },
+                            "endian": {
+                              "enum": [
+                                "big",
+                                "little"
+                              ]
+                            },
+                            "mask": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "shift": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "signed": {
+                              "type": "boolean"
+                            },
+                            "scale": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "bias": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "support",
+                        "contradictions",
+                        "untested"
+                      ],
+                      "properties": {
+                        "support": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "contradictions": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "untested": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "holdout": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "support",
+                        "contradictions",
+                        "untested"
+                      ],
+                      "properties": {
+                        "support": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "contradictions": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "untested": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "next_experiments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "case_index",
+              "gain",
+              "code",
+              "expected",
+              "prerequisite",
+              "stop"
+            ],
+            "properties": {
+              "case_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "gain": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "code": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "prerequisite": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stop": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "maxItems": 2
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "storage",
+        "writable_fields",
+        "case_counts",
+        "proposal_count"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "pc1x-semantic-codec-summary/1"
+        },
+        "storage": {
+          "const": "review_required"
+        },
+        "writable_fields": {
+          "const": 0
+        },
+        "case_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contradicted",
+            "insufficient",
+            "fit_only",
+            "ambiguous",
+            "holdout_supported"
+          ],
+          "properties": {
+            "contradicted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "insufficient": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fit_only": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ambiguous": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "holdout_supported": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "proposal_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        }
+      }
+    }
+  ]
+}

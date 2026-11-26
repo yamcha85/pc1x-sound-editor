@@ -1,0 +1,24 @@
+{
+  "isolated_pairs": 28,
+  "reflected_agreements": 12,
+  "reflected_comparisons": 12,
+  "restores_byte_identical": {
+    "source1": true,
+    "source2_max": true
+  },
+  "semantic_summary": {
+    "case_counts": {
+      "ambiguous": 0,
+      "contradicted": 0,
+      "fit_only": 2,
+      "holdout_supported": 0,
+      "insufficient": 0
+    },
+    "proposal_count": 2,
+    "schema_version": "pc1x-semantic-codec-summary/1",
+    "storage": "review_required",
+    "writable_fields": 0
+  },
+  "within_field_sign_agreements": 2,
+  "within_field_sign_checks": 2
+}

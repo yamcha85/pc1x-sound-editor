@@ -2,6 +2,67 @@
   "status": "metadata only; not an editing authorization",
   "candidate_count": 56,
   "writable_count": 0,
+  "contextual_evidence": {
+    "pc1x_os202_primary": {
+      "os_version": "2.02",
+      "bank": "Primary factory ROM",
+      "access": "read_only_structural",
+      "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+      "decoded_image_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "atlas_sha256": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+      "inventory_context_ids": ["program.layer_topology"],
+      "coverage": {
+        "primary_records": 128,
+        "descriptor_windows": 416,
+        "holdout_programs": 25,
+        "holdout_descriptor_windows": 79,
+        "exact_reference_windows": 8
+      },
+      "layout": {
+        "record_boundary": "Bounded record header length, original ROM directory pointer and tag terminator",
+        "descriptor_bytes": 48,
+        "tag_stride_bytes": 16,
+        "expanded_reference_descriptor_start_layer_relative": 182,
+        "factory_descriptor_location": "Variable record-relative positions determined by the tag scanner"
+      },
+      "control_scope": {
+        "wrong_os_rejected": "Version metadata gate on unchanged record bytes",
+        "wrong_record_rejected": "Independent ROM directory identity check",
+        "wrong_record_geometry_rejected": "Independent structural check of a different record's descriptor positions",
+        "candidate_positions": "17 catalog fields inside the 48-byte descriptor group. The broader 80-byte evidence window includes 28 candidate positions."
+      },
+      "descriptor_relative_candidate_positions": {
+        "dsp1_function_selector_candidate": 1,
+        "filter_coarse_candidate_unverified": 2,
+        "filter_source1_candidate": 6,
+        "filter_source1_depth_candidate": 7,
+        "filter_depth_source_selector_candidate": 8,
+        "filter_min_depth_candidate": 9,
+        "filter_max_depth_candidate": 10,
+        "filter_source2_candidate": 11,
+        "dsp2_function_selector_candidate": 17,
+        "amp_source1_candidate": 38,
+        "amp_source1_depth_candidate": 39,
+        "amp_depth_source_selector_candidate": 40,
+        "amp_min_depth_candidate": 41,
+        "amp_max_depth_candidate": 42,
+        "amp_source2_candidate": 43,
+        "amplification_pad_candidate": 44,
+        "dsp1_clipping_related_byte_candidate": 45
+      },
+      "verified_semantic_fields": 0,
+      "device_read_verified": false,
+      "ordinary_user_program_layout_verified": false,
+      "write_authorized": false,
+      "sources": {
+        "alignment": "coordination/results/PC1X-061/alignment-summary.json",
+        "factory_mining": "coordination/results/PC1X-062/summary.json",
+        "rom_provenance": "coordination/results/PC1X-064/summary.json",
+        "memory_correspondence": "coordination/results/PC1X-065/summary.json",
+        "inventory": "coordination/coordinator-results/C-PC1X-062/inventory.json"
+      }
+    }
+  },
   "category_counts": {
     "amplifier": 22,
     "dsp": 3,

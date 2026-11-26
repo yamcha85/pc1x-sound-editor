@@ -1,0 +1,86 @@
+{
+  "task": "PC1X-063",
+  "tested_source_commit": "b7140c7d12bc91afb746a1d19163088e112eaaa1",
+  "pinned_pc1x_061_commit": "f058b3ddf85e9aefd8cce18095ed58308c9b6d39",
+  "pinned_pc1x_062_commit": "229d658c070ec55a5d6dc8a40bb749bf8f9bbe1a",
+  "scope": "PC1 OS 2.02 update, bounded offline CPU32 analysis",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "findings": {
+    "rooted_instructions": 55670,
+    "bounded_switches": 55,
+    "conditional_method_sites": 34,
+    "anchored_parameter_reads": 0,
+    "verified_parameter_interpretations": 0,
+    "writable_fields": 0
+  },
+  "verification": {
+    "focused_passed": 65,
+    "full_passed": 352,
+    "full_failed": 1,
+    "known_failure": "test_coordination_queue.CoordinationQueueTests.test_queue_valid_and_task_files_exist",
+    "aggregate_reproduced": true,
+    "local_witnesses_checked_against_image": true
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-063/REPORT.md",
+      "storage": "git",
+      "bytes": 8201,
+      "sha256": "70fb0c7e5f012d9791b5b7b30ee23144076371fda3e03fdc088f0673d2b3e052"
+    },
+    {
+      "path": "coordination/results/PC1X-063/summary.json",
+      "storage": "git",
+      "bytes": 6985,
+      "sha256": "bacf9ba34e365889663792fbcd656172cb4fe51eb82dbc3993de7c3fa5590f32"
+    },
+    {
+      "path": "tests/test_pc1x_cpu32_audit.py",
+      "storage": "git",
+      "bytes": 10272,
+      "sha256": "9392117fa93eb5c2bd1f6a245a082ab977961ffe9ad212f2711ea76d1a2a32f6"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_trace.py",
+      "storage": "git",
+      "bytes": 11502,
+      "sha256": "996abc098334012101464cfa685cacfa7091079d7710b3c3d2674a5b8ee0fd8f"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_memory.py",
+      "storage": "git",
+      "bytes": 12576,
+      "sha256": "b901846cf21456cd7bd3d15ab4c2e65f29866143c512f3f3c8dc2321804c56d8"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_objects.py",
+      "storage": "git",
+      "bytes": 5405,
+      "sha256": "13bb98ca258c1cfb363c06d1021e7e0ac5fd8bf539ce578a215a74b62fbd5472"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_parameter_audit.py",
+      "storage": "git",
+      "bytes": 22734,
+      "sha256": "907de5ae16da9b670244e54c87468ccf7b3b06dd1393c36be784e7c0626bb7ad"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/evidence-v1.json",
+      "storage": "local_only",
+      "bytes": 121439,
+      "sha256": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "pc1x-cpu32-argument-followup/1",
+  "visibility": "aggregate",
+  "os_version": "2.02",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "source_inventory": {
+    "primary_records": 128,
+    "descriptor_windows": 416,
+    "unclassified_positions": 35
+  },
+  "dispatch": {
+    "conditional_sites": 34,
+    "different_destinations": 4,
+    "method_types": {
+      "forward_to_guarded_setter": 1,
+      "read_state_word": 2,
+      "store_stack_word": 1
+    },
+    "accessor_pairs_sharing_a_word": 2,
+    "guarded_setters": [
+      {
+        "selector_range": [
+          0,
+          3
+        ],
+        "clamped_word_range": [
+          1,
+          515
+        ],
+        "signed_boundary_cases": 144,
+        "results_match_guarded_clamp": true
+      }
+    ],
+    "producer_getter_receiver_relays": 1,
+    "relay_boundary_cases": [
+      24
+    ]
+  },
+  "caller_provenance": {
+    "consuming_call_sites": 4,
+    "first_word_sources": {
+      "stack_before_slice": 4
+    },
+    "second_word_sources": {
+      "incoming_register": 4
+    }
+  },
+  "alternate_dsp_anchors": {
+    "unique_primary_dsp_groups": 409,
+    "duplicated_primary_groups": 23,
+    "copies_by_region": {
+      "before_primary": 0,
+      "adjacent_factory_data": 35,
+      "after_factory_data": 0
+    },
+    "rooted_references": 0,
+    "duplicated_full_program_records": 0
+  },
+  "verified_filter_coarse_conversions": 0,
+  "writable_fields": 0
+}
