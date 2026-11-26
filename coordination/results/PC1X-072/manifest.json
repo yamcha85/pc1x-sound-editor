@@ -1,0 +1,113 @@
+{
+  "task": "PC1X-072",
+  "pinned_pc1x_069": "7670de98886d07f5fb77448ba7839416323d7ef9",
+  "tested_source_commit": "d27de8c17011bb802f87de18802e030a55689020",
+  "verification": {
+    "command": "python tools/run_task_checks.py",
+    "gate": "PASS 12/12",
+    "unittest_total": 436,
+    "unittest_passed": 434,
+    "unittest_skipped": 2,
+    "unittest_failed": 0,
+    "skip_reason": "Windows denied real symlink creation",
+    "android": "PASS JVM, debug and instrumentation APK builds"
+  },
+  "decisions": {
+    "volatile_editing": "NO-GO",
+    "device_transmission": "NO-GO"
+  },
+  "results": {
+    "verified_baselines": 3,
+    "real_sample_variants": 3,
+    "synthetic_control_variants": 3,
+    "real_branch_changes": 0,
+    "equal_value_other_origin_rejected": 3,
+    "unknown_flag_stops": 3,
+    "identical_replays": 2,
+    "sonic_interpretations_verified": 0
+  },
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/memory-edges-v2.json",
+      "storage": "local_only",
+      "bytes": 3841,
+      "sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/strict-final-local.json",
+      "bytes": 3010763,
+      "sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-069/final-local.json",
+      "storage": "local_only",
+      "bytes": 31471,
+      "sha256": "63bf147f6bfa1256e3af93c09f4710dd6dcc855e4e323b407418eb7338c877e5"
+    }
+  ],
+  "hardware_tested": false,
+  "midi_transmitted": false,
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-072/REPORT.md",
+      "storage": "git",
+      "bytes": 2723,
+      "sha256": "c4d2c88cd96563bc95212992b798f2871db4b7894e35d5c063f60376c6a7bbc3"
+    },
+    {
+      "path": "coordination/results/PC1X-072/summary.json",
+      "storage": "git",
+      "bytes": 978,
+      "sha256": "dadf02c0c73e5c96602fa406d8cde5dda5898efb946ae35fa33f23bd62b160b8"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_d0_frontier.py",
+      "storage": "git",
+      "bytes": 9647,
+      "sha256": "aa9d8fa755136cdbf79e55ce4865b8f0f13ecd05f7303d9c7370953ea56bc59a"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_layer_replay.py",
+      "storage": "git",
+      "bytes": 24278,
+      "sha256": "bbac85727565054bc779165c5098555e716ad1a5ef31df3dfbbfd1648a31ed06"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_parameter_gate.py",
+      "storage": "git",
+      "bytes": 15797,
+      "sha256": "910beaf7b850f35f82ad5656552fdf3456821ae314d5d475095481a17202ee7f"
+    },
+    {
+      "path": "tests/test_pc1x_d0_frontier.py",
+      "storage": "git",
+      "bytes": 1854,
+      "sha256": "9111c48a2eb914a4e06779c9086e27d14327139a73e4911df0917b76bfc0af43"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-072/final-detail.json",
+      "storage": "local_only",
+      "bytes": 3043,
+      "sha256": "f92b83f360aac25c3382a80b18643381773b3755a7143b45707c44416b3e3e4f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-072/repeat-detail.json",
+      "storage": "local_only",
+      "bytes": 3043,
+      "sha256": "f92b83f360aac25c3382a80b18643381773b3755a7143b45707c44416b3e3e4f"
+    }
+  ]
+}

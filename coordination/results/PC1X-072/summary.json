@@ -1,0 +1,50 @@
+{
+  "os_version": "2.02",
+  "sonic_interpretations_verified": 0,
+  "variants": {
+    "baseline": {
+      "negative_residual": 0,
+      "states": {
+        "verified": 3
+      }
+    },
+    "equal": {
+      "negative_residual": 0,
+      "states": {
+        "wrong D0 origin": 3
+      }
+    },
+    "unknown": {
+      "negative_residual": 0,
+      "states": {
+        "unknown branch flags": 3
+      }
+    },
+    "word_first": {
+      "branch_changes": 0,
+      "negative_residual": 0,
+      "residual_changes": 3,
+      "same_rom_threshold": 3,
+      "sample_sources": {
+        "same_candidate_context": 3
+      },
+      "states": {
+        "verified": 3
+      }
+    },
+    "word_second": {
+      "branch_changes": 0,
+      "negative_residual": 0,
+      "residual_changes": 3,
+      "same_rom_threshold": 3,
+      "sample_sources": {
+        "synthetic_bit_control": 3
+      },
+      "states": {
+        "verified": 3
+      }
+    }
+  },
+  "witnesses": 3,
+  "writable_fields": 0
+}
