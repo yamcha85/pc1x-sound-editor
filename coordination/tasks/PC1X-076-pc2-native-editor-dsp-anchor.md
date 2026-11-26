@@ -1,0 +1,21 @@
+# PC1X-076 — Ancoraggio semantico DSP dal firmware PC2 (P0)
+
+Owner PC1X Next. Dipendenza: PC1X-075 accepted. Cambio di metodo: partire da una funzione documentata nell'editor nativo PC2 e verificare se la sua implementazione è riconoscibile nel firmware PC1. Non riprendere la trace 0x40, non ripetere gli esperimenti PC2 Manager già svolti.
+
+## Domanda unica
+Si può collegare un identificatore DSP a una funzione passa-basso documentata tramite l'editor nativo PC2, e ritrovare lo stesso mapping nella PC1 v2.02 e nel descrittore della cattura OS1.01? L'equivalenza dei modelli non è un presupposto.
+
+## Fonti e prerequisiti
+- Fonte ufficiale: https://kurzweil.com/pc2/#downloads (PC2 v4.00 OS Update, pacchetto principale soltanto). Usare una copia locale lecita già disponibile, altrimenti acquisire esclusivamente il pacchetto ufficiale per analisi offline. Mai installarlo, eseguirlo sul dispositivo o ridistribuirlo.
+- Manuale PC2: https://kurzweil.com/wp-content/uploads/2019/10/pc2kbd.pdf, pagina stampata 5-2 (PDF pagina 82). Descrive il primo layer di Classic E Piano con due filtri passa-basso distinti, e Retro Roto con passa-basso a due poli e risonanza in tutti i layer. Sono due ancore documentate, non prove PC1X.
+- PC1X ROM e firmware: https://kurzweil.com/pc1x/ (Sound ROM PC2 condivisa secondo il produttore, non prova dell'identità del software); usare input e decoder già verificati di 061, 064, 065, 067. Rileggere 060, 061, 069 e 075 per evitare duplicazioni. Riusare il descrittore storico Solar Lead, ove disponibile localmente; rispettare le versioni OS.
+
+## Metodo, limiti e criteri
+1. Verificare hash, versione, formato, architettura e geometria minima del pacchetto PC2 mediante strumenti esistenti. Se non è decodificabile con adattamento circoscritto, fermarsi e documentare il limite. Non costruire un decoder generale.
+2. Cercare solo gli identificatori/etichette delle due funzioni DSP documentate e la routine dell'editor PC2 che seleziona l'etichetta in funzione del descrittore. Riferire link verificabile tra campo/selector e output semantico, non solo stringhe, valori simili o nomi dei preset. Al massimo due ancore e una routine di mapping; ammettere un controllo negativo pertinente (es. descrittore non corrispondente o scambio dei due selector). Se manca un collegamento verificabile, NO-GO e stop.
+3. Solo se il mapping PC2 è dimostrato, confrontare localmente la struttura della routine, la conversione o tabella selettori e l'accesso al campo equivalente nella PC1 v2.02. Non equiparare indirizzi o opcode isolati. Verificare associazione del selector e predizione distinta sui due contesti documentati dove disponibili, con un controllo negativo. Se la routine differisce, non trasferire il significato; indicare esattamente il punto divergente. Non prolungare il disassemblaggio verso altri campi.
+4. Solo se il mapping PC1 è ancorato, verificare se il descrittore storico di Solar Lead OS1.01 coincide nel contesto rilevante già identificato da 061/069; non assumere compatibilità OS1.01 per la sola geometria. Distinguere prova PC2, PC1 OS2.02 e ipotesi OS1.01. Se resta un requisito indipendente, H-PC1X-004 rimane NOT READY. Nessuna promozione di Filter Coarse, range, unità o editing.
+5. Budget: un pacchetto PC2, due esempi, un percorso di mapping e un confronto PC1; massimo un'ulteriore routine direttamente indispensabile. Nessuna analisi generale MABEL/LISA, nessuna nuova acquisizione da tastiera, nessun editor/app, nessun MIDI/TX, flash, installazione, scrittura o output binario utilizzabile. Mai committare firmware, stringhe proprietarie estese, disassembly o dati raw; usare solo riferimenti e metadati aggregati non reversibili, risultati local_only.
+
+## Consegna
+REPORT.md + manifest.json in coordination/results/PC1X-076 con fonte/versione/hash, criteri pass/fail/unknown distinti per modello/OS, prova o controprova del mapping e confronto negativo, singolo limite residuo. Se manca un prerequisito, consegna NO-GO valida e stop; nessun nuovo task autonomo. Eseguire i soli replay pertinenti e il gate finale unico `python tools/run_task_checks.py --base <SHA-inizio-task>`, dichiarare SHA/esiti/skip. Il coordinatore decide eventuale nuova pista e non autorizza editing sulla base di analogie.
