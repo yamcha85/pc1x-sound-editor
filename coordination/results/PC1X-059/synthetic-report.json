@@ -1,0 +1,115 @@
+{
+  "experiments": [
+    {
+      "action": "change one toy byte",
+      "after_context": {
+        "algorithm": "UNKNOWN",
+        "layer": 0,
+        "os": "UNKNOWN",
+        "program": "SYNTHETIC",
+        "slot": "UNKNOWN"
+      },
+      "after_metadata": {
+        "body_bytes": 1218,
+        "bytes": 1218,
+        "codec": "decoded_body",
+        "timestamp": null
+      },
+      "after_sha256": "7087d45b6497221ed7862de9a38b9c368a27f3188c75f0d0fd71ca2924a7defe",
+      "before_metadata": {
+        "body_bytes": 1218,
+        "bytes": 1218,
+        "codec": "decoded_body",
+        "timestamp": null
+      },
+      "before_sha256": "170df23d4d726d53d0141e46eec0b2f3795c7d9120bd8a3b57b466eee20186e7",
+      "bitfield_hypothesis": true,
+      "changes": [
+        {
+          "layer_index": 0,
+          "layer_relative_offset": 184,
+          "offset": 474,
+          "region": "layer_candidate",
+          "xor_mask": "20"
+        }
+      ],
+      "confounders": [
+        "algorithm_unknown",
+        "os_unknown",
+        "slot_unknown",
+        "synthetic geometry only"
+      ],
+      "context": {
+        "algorithm": "UNKNOWN",
+        "layer": 0,
+        "os": "UNKNOWN",
+        "program": "SYNTHETIC",
+        "slot": "UNKNOWN"
+      },
+      "contiguous_multibyte_hypothesis": false,
+      "id": "toy",
+      "intervals": [
+        {
+          "end": 474,
+          "start": 474
+        }
+      ],
+      "layout": "pc1x_observed_290_232",
+      "multi_offset": false,
+      "provenance": "unverified_input_claim",
+      "source": "SYNTHETIC",
+      "synthetic_multibyte_hypotheses": [],
+      "writable": false
+    }
+  ],
+  "hypotheses": [
+    {
+      "action": "change one toy byte",
+      "after_context": {
+        "algorithm": "UNKNOWN",
+        "layer": 0,
+        "os": "UNKNOWN",
+        "program": "SYNTHETIC",
+        "slot": "UNKNOWN"
+      },
+      "blockers": [
+        "semantic identity unknown",
+        "no write capability inferred"
+      ],
+      "body_bytes": 1218,
+      "candidate_id": "filter_coarse_candidate_unverified",
+      "cochanged_offsets": [],
+      "confidence": "unverified_correlation",
+      "context": {
+        "algorithm": "UNKNOWN",
+        "layer": 0,
+        "os": "UNKNOWN",
+        "program": "SYNTHETIC",
+        "slot": "UNKNOWN"
+      },
+      "counterexamples": [],
+      "layout": "pc1x_observed_290_232",
+      "non_comparable": [],
+      "observed_xor_masks": [],
+      "offset": 474,
+      "reason": "Byte co-change only; action and context may differ.",
+      "source": "SYNTHETIC",
+      "support": [],
+      "synthetic_value_pairs": [],
+      "uncertain": [
+        "toy"
+      ]
+    }
+  ],
+  "next_experiments": [
+    {
+      "discriminates": "An eligible pair can show whether the offset follows the isolated action.",
+      "preflight": "Reuse retained local captures and verify baseline hashes and isolation before comparison.",
+      "priority": 1,
+      "proposal": "SYNTHETIC offset 474 (1218 bytes). Review the retained pairs for missing context or isolate the change using existing records."
+    }
+  ],
+  "notice": "Research correlations only; no automatic atlas or allowlist promotion.",
+  "schema_version": "pc1x-discovery-report/1",
+  "writable_fields": 0
+}

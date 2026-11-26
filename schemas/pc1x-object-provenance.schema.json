@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X OS 2.02 Program object provenance evidence",
+  "oneOf": [
+    {"$ref": "#/$defs/aggregate"},
+    {
+      "type": "object",
+      "required": ["schema_version", "visibility", "summary", "details"],
+      "properties": {
+        "schema_version": {"const": "pc1x-object-provenance/1"},
+        "visibility": {"const": "local_only"},
+        "summary": {"$ref": "#/$defs/aggregate"},
+        "details": {
+          "type": "object",
+          "required": ["boot_installations", "boot_tag_pointers", "tag_sizes", "consumer", "program_tag_witnesses",
+                       "layout_validation", "method_argument_paths", "copy_loops", "diagnostic_typed_requests",
+                       "diagnostic_objects", "directory_initializer", "native_loader"],
+          "properties": {
+            "boot_installations": {"type": "array", "items": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/count"}}},
+            "boot_tag_pointers": {"$ref": "#/$defs/counts"},
+            "tag_sizes": {"$ref": "#/$defs/counts"},
+            "consumer": {"type": "object", "required": ["consumer", "save", "restore", "continuation", "tag_load", "indexed_dispatch"]},
+            "program_tag_witnesses": {"type": "array", "items": {"$ref": "#/$defs/witness"}},
+            "layout_validation": {"type": "array", "items": {"type": "object", "required": ["record_number", "partition", "expected", "predicted"]}},
+            "method_argument_paths": {"type": "array", "items": {"type": "object", "required": ["owner", "call", "register", "definition_alternatives"]}},
+            "copy_loops": {"type": "array", "items": {"type": "object", "required": ["site", "source", "destination", "width", "classification"]}},
+            "diagnostic_typed_requests": {"type": "array", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/count"}}},
+            "diagnostic_objects": {"type": "array", "items": {"type": "object", "required": ["type", "id", "record", "bytes", "payload"]}},
+            "directory_initializer": {"type": "object", "required": ["writer", "store", "allocator", "root_bounds"]},
+            "native_loader": {
+              "type": "object",
+              "required": ["selector", "factory_region_position", "factory_chunks", "factory_objects", "region_descriptors",
+                           "native_registrations", "initialized_tag_sizes", "traversals", "original_pointer_roundtrips", "cursor_only_handlers",
+                           "native_header_guard", "native_header_witnesses"],
+              "properties": {"native_header_witnesses": {"type": "array", "items": {"$ref": "#/$defs/witness"}}}
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "counts": {"type": "object", "additionalProperties": {"$ref": "#/$defs/count"}},
+    "hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "pointer": {
+      "type": "object", "required": ["base", "offset"],
+      "properties": {"base": {"type": "string", "minLength": 1}, "offset": {"type": "integer"}},
+      "additionalProperties": false
+    },
+    "step": {
+      "type": "object", "required": ["kind", "routine", "address", "width", "value"],
+      "properties": {
+        "kind": {"enum": ["load", "store", "copy", "call"]},
+        "routine": {"type": "string"},
+        "address": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/pointer"}]},
+        "width": {"$ref": "#/$defs/count"},
+        "value": {
+          "oneOf": [
+            {"type": ["null", "number", "string"]},
+            {"$ref": "#/$defs/pointer"},
+            {
+              "type": "object", "required": ["origin", "width"],
+              "properties": {"origin": {"$ref": "#/$defs/pointer"}, "width": {"$ref": "#/$defs/count"}},
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "witness": {
+      "type": "object", "required": ["record", "length", "payload", "partition", "steps"],
+      "properties": {
+        "record": {"$ref": "#/$defs/count"}, "length": {"$ref": "#/$defs/count"},
+        "payload": {"$ref": "#/$defs/count"}, "partition": {"enum": ["anchor", "discovery", "holdout"]},
+        "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}}
+      },
+      "additionalProperties": false
+    },
+    "aggregate": {
+      "type": "object",
+      "required": ["schema_version", "visibility", "os_version", "source_sha256", "input_coverage", "runtime_context",
+                   "method_ownership", "factory_provenance", "copying", "alternative_object_lookup", "native_loader", "evidence"],
+      "properties": {
+        "schema_version": {"const": "pc1x-object-provenance/1"},
+        "visibility": {"const": "aggregate"},
+        "os_version": {"const": "2.02"},
+        "source_sha256": {
+          "type": "object",
+          "required": ["archive", "solar", "piano", "atlas", "decoded_image"],
+          "properties": {
+            "archive": {"$ref": "#/$defs/hash"}, "solar": {"$ref": "#/$defs/hash"}, "piano": {"$ref": "#/$defs/hash"},
+            "atlas": {"$ref": "#/$defs/hash"}, "decoded_image": {"$ref": "#/$defs/hash"}
+          },
+          "additionalProperties": false
+        },
+        "input_coverage": {"$ref": "#/$defs/counts"},
+        "runtime_context": {
+          "type": "object",
+          "properties": {"startup_reaches_installation": {"type": "boolean"}, "pre_module_handler_restores_continuation": {"type": "boolean"}},
+          "additionalProperties": {"$ref": "#/$defs/count"}
+        },
+        "method_ownership": {
+          "type": "object",
+          "required": ["definition_frontiers"],
+          "properties": {"definition_frontiers": {"$ref": "#/$defs/counts"}},
+          "additionalProperties": {"$ref": "#/$defs/count"}
+        },
+        "factory_provenance": {
+          "type": "object", "required": ["layout"],
+          "properties": {
+            "layout": {
+              "type": "object", "required": ["by_partition", "controls", "non_dsp_prefix_bytes", "descriptor_group_bytes", "independent_reference_records"],
+              "properties": {
+                "by_partition": {
+                  "type": "object", "required": ["anchor", "discovery", "holdout"],
+                  "properties": {"anchor": {"$ref": "#/$defs/counts"}, "discovery": {"$ref": "#/$defs/counts"}, "holdout": {"$ref": "#/$defs/counts"}},
+                  "additionalProperties": false
+                },
+                "controls": {"$ref": "#/$defs/counts"},
+                "non_dsp_prefix_bytes": {"$ref": "#/$defs/count"},
+                "descriptor_group_bytes": {"$ref": "#/$defs/count"},
+                "independent_reference_records": {"$ref": "#/$defs/count"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {"$ref": "#/$defs/count"}
+        },
+        "copying": {
+          "type": "object", "required": ["bounded_widths"],
+          "properties": {"bounded_widths": {"type": "array", "items": {"$ref": "#/$defs/count"}}},
+          "additionalProperties": {"$ref": "#/$defs/count"}
+        },
+        "alternative_object_lookup": {"$ref": "#/$defs/counts"},
+        "native_loader": {
+          "type": "object", "required": ["traversal"],
+          "properties": {
+            "traversal": {
+              "type": "object", "required": ["anchor", "discovery", "holdout"],
+              "properties": {"anchor": {"$ref": "#/$defs/counts"}, "discovery": {"$ref": "#/$defs/counts"}, "holdout": {"$ref": "#/$defs/counts"}},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {"$ref": "#/$defs/count"}
+        },
+        "evidence": {
+          "type": "object",
+          "required": ["verified_filter_coarse_reads", "verified_filter_coarse_conversions",
+                       "independent_same_os_semantic_observations", "writable_fields"],
+          "properties": {
+            "verified_filter_coarse_reads": {"$ref": "#/$defs/count"},
+            "verified_filter_coarse_conversions": {"$ref": "#/$defs/count"},
+            "independent_same_os_semantic_observations": {"$ref": "#/$defs/count"},
+            "writable_fields": {"const": 0}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

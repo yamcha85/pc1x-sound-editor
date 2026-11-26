@@ -1,0 +1,13 @@
+{
+  "case_counts": {
+    "ambiguous": 1,
+    "contradicted": 0,
+    "fit_only": 4,
+    "holdout_supported": 0,
+    "insufficient": 5
+  },
+  "proposal_count": 2,
+  "schema_version": "pc1x-semantic-codec-summary/1",
+  "storage": "review_required",
+  "writable_fields": 0
+}

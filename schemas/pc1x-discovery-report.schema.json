@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X offline differential discovery report",
+  "$defs": {
+    "sampleMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "codec",
+        "bytes",
+        "body_bytes",
+        "timestamp"
+      ],
+      "properties": {
+        "codec": {
+          "enum": [
+            "decoded_body",
+            "pc1x_observed_form1"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "body_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timestamp": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiments",
+    "hypotheses",
+    "next_experiments",
+    "writable_fields",
+    "notice"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "pc1x-discovery-report/1"
+    },
+    "experiments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source",
+          "action",
+          "before_sha256",
+          "after_sha256",
+          "before_metadata",
+          "after_metadata",
+          "context",
+          "layout",
+          "changes",
+          "intervals",
+          "confounders",
+          "multi_offset",
+          "contiguous_multibyte_hypothesis",
+          "synthetic_multibyte_hypotheses",
+          "bitfield_hypothesis",
+          "writable",
+          "after_context",
+          "provenance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "PC2_GUI",
+              "PC1X_READBACK",
+              "PC1X_AUDIO",
+              "SYNTHETIC"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "before_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "after_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "before_metadata": {
+            "$ref": "#/$defs/sampleMetadata"
+          },
+          "after_metadata": {
+            "$ref": "#/$defs/sampleMetadata"
+          },
+          "context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "program",
+              "slot",
+              "os",
+              "layer",
+              "algorithm"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "algorithm": {
+                "type": "string"
+              }
+            }
+          },
+          "layout": {
+            "enum": [
+              "UNKNOWN",
+              "pc1x_observed_290_232"
+            ]
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "offset",
+                "xor_mask",
+                "region",
+                "layer_index",
+                "layer_relative_offset"
+              ],
+              "properties": {
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "xor_mask": {
+                  "type": "string",
+                  "pattern": "^[0-9A-F]{2}$"
+                },
+                "region": {
+                  "enum": [
+                    "unclassified",
+                    "common_candidate",
+                    "layer_candidate"
+                  ]
+                },
+                "layer_index": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "layer_relative_offset": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "intervals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "end"
+              ],
+              "properties": {
+                "start": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "confounders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "multi_offset": {
+            "type": "boolean"
+          },
+          "contiguous_multibyte_hypothesis": {
+            "type": "boolean"
+          },
+          "synthetic_multibyte_hypotheses": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "bitfield_hypothesis": {
+            "type": "boolean"
+          },
+          "writable": {
+            "const": false
+          },
+          "after_context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "program",
+              "slot",
+              "os",
+              "layer",
+              "algorithm"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "algorithm": {
+                "type": "string"
+              }
+            }
+          },
+          "provenance": {
+            "const": "unverified_input_claim"
+          }
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "offset",
+          "body_bytes",
+          "support",
+          "counterexamples",
+          "non_comparable",
+          "observed_xor_masks",
+          "cochanged_offsets",
+          "synthetic_value_pairs",
+          "confidence",
+          "reason",
+          "blockers",
+          "candidate_id",
+          "action",
+          "layout",
+          "context",
+          "after_context",
+          "uncertain"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "PC2_GUI",
+              "PC1X_READBACK",
+              "PC1X_AUDIO",
+              "SYNTHETIC"
+            ]
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "body_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1218
+          },
+          "support": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counterexamples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "non_comparable": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observed_xor_masks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[0-9A-F]{2}$"
+            }
+          },
+          "cochanged_offsets": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "synthetic_value_pairs": {
+            "type": "array",
+            "maxItems": 0
+          },
+          "confidence": {
+            "const": "unverified_correlation"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "blockers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "candidate_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "layout": {
+            "enum": [
+              "UNKNOWN",
+              "pc1x_observed_290_232"
+            ]
+          },
+          "context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "program",
+              "slot",
+              "os",
+              "layer",
+              "algorithm"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "algorithm": {
+                "type": "string"
+              }
+            }
+          },
+          "after_context": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "program",
+              "slot",
+              "os",
+              "layer",
+              "algorithm"
+            ],
+            "properties": {
+              "program": {
+                "type": "string"
+              },
+              "slot": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "algorithm": {
+                "type": "string"
+              }
+            }
+          },
+          "uncertain": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "next_experiments": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "priority",
+          "proposal",
+          "discriminates",
+          "preflight"
+        ],
+        "properties": {
+          "priority": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "proposal": {
+            "type": "string"
+          },
+          "discriminates": {
+            "type": "string"
+          },
+          "preflight": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "writable_fields": {
+      "const": 0
+    },
+    "notice": {
+      "type": "string"
+    }
+  }
+}
