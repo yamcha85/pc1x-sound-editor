@@ -977,6 +977,24 @@
       "completed_at_utc": "2026-11-26T16:59:14Z",
       "evidence": "12/12 metadata assertions passed; 25 atlas fields in miner window, two reported OS1.01 A/B and zero writable. No raw replay or hardware.",
       "blocking_reason": null
+    },
+    {
+      "id": "C-PC1X-065",
+      "title": "Analisi differenziale indipendente Liquid T Lead",
+      "priority": 1,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-064"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-065-liquid-t-variant-audit.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-065",
+      "created_at_utc": "2026-11-26T17:33:02Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-26T17:33:02Z",
+      "completed_at_utc": "2026-11-26T17:33:02Z",
+      "evidence": "Compared supplied PC3 archive locally: 11 of 11 candidate layer blocks show one identical bit difference; 14 other trailing differences and one name difference. PC3-only association, no causal or PC1X proof.",
+      "blocking_reason": null
     }
   ]
 }
