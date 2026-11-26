@@ -4,6 +4,17 @@
   "executor": "PC1X Next",
   "tasks": [
     {
+      "id": "H-PC1X-004",
+      "title": "Confronto semantico PC2 / PC1X: Filter Coarse",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [],
+      "owner": "PC1X Next + user",
+      "requires_user": true,
+      "task_file": "coordination/hardware-tasks/H-PC1X-004-pc2-pc1x-filter-semantic-comparison.md",
+      "result_dir": "coordination/hardware-results/H-PC1X-004"
+    },
+    {
       "id": "H-PC1X-001",
       "title": "Inventario pannello e capacità di editing native",
       "priority": 0,
