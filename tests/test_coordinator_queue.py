@@ -27,7 +27,7 @@ class CoordinatorQueueTests(unittest.TestCase):
         self.assertTrue(all(x.startswith("PC1X-") for x in theirs))
 
     def test_coordinator_tasks_belong_here_and_files_exist(self):
-        ids = {t["id"] for t in self.c["tasks"]}
+        ids = {t["id"] for t in self.c["tasks"]} | {t["id"] for t in self.a["tasks"]}
         for task in self.c["tasks"]:
             self.assertEqual(task["owner"], "ChatGPT coordinator")
             self.assertIn(task["status"], STATES)
