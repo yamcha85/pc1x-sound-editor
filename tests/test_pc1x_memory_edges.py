@@ -1,6 +1,10 @@
+import hashlib
+import json
 import unittest
+from unittest.mock import patch
 
 from tests.test_pc1x_cpu32_audit import BASE, fixture
+from tools.pc1x_discovery import cpu32_trace as cpu
 from tools.pc1x_discovery import pc1x_memory_edges as edges
 
 
@@ -38,6 +42,46 @@ class MemoryEdgesTests(unittest.TestCase):
         wrong_cursor = fixture({0: "4240 101a 6f06 207504f0 4e90 4e75"})
         with self.assertRaisesRegex(ValueError, "does not bound"):
             edges.dispatch_references(wrong_cursor, BASE)
+
+    def test_taken_tag_guard_must_leave_the_indexed_path(self):
+        wrong_target = fixture({0: "4240 101b 6f07 207504f0 4e90 4e75"})
+        with self.assertRaisesRegex(ValueError, "rejected tag branch"):
+            edges.dispatch_references(wrong_target, BASE)
+        jumps_to_indirect_call = fixture({0: "4240 101b 6f04 207504f0 4e90 4e75"})
+        with self.assertRaises(ValueError):
+            edges.dispatch_references(jumps_to_indirect_call, BASE)
+
+    def test_factory_provenance_rejects_empty_truncated_and_edited_content(self):
+        records = [{"size": 12, "family": 138, "address": BASE + 8},
+                   {"size": 10, "family": 100, "address": BASE + 24}]
+
+        def encode(objects):
+            return json.dumps({"factory_objects": objects}).encode("utf-8")
+
+        raw = encode(records)
+        with patch.object(edges, "PROVENANCE_SHA256", hashlib.sha256(raw).hexdigest()):
+            self.assertEqual(edges.verify_provenance(raw)["factory_objects"], records)
+            altered = [records[0], dict(records[1], size=12)]
+            for variant in ([], records[:1], altered):
+                with self.subTest(variant=variant), self.assertRaisesRegex(ValueError, "pinned PC1X-064"):
+                    edges.verify_provenance(encode(variant))
+
+    def test_factory_geometry_rejects_overlap_order_and_invalid_size(self):
+        first = {"size": 12, "family": 138, "address": BASE + 8}
+        second = {"size": 10, "family": 100, "address": BASE + 20}
+        image = fixture({})
+        with patch.object(edges, "FACTORY_COUNTS", (2, 1)):
+            self.assertEqual(edges.factory_spans(image, [first, second]), [(BASE + 8, BASE + 20), (BASE + 20, BASE + 30)])
+            for records in ([second, first], [first, dict(second, address=BASE + 18)],
+                            [first, dict(second, size=0)], [first, dict(second, size=512)]):
+                with self.subTest(records=records), self.assertRaisesRegex(ValueError, "outside ROM"):
+                    edges.factory_spans(image, records)
+
+    def test_lisa_lea_and_pea_form_addresses_without_memory_access(self):
+        image = fixture({0: "41f900010080 487900010080 303900010080 33c000010084 4eb900010088 4e75"})
+        routine = cpu.walk(image, BASE)
+        actual = edges.absolute_references(routine.nodes.values(), edges.Window(BASE + 0x80, BASE + 0x100, True, True))
+        self.assertEqual([kind for _, kind, _ in actual], ["address", "address", "read", "write", "unclassified"])
 
     def test_cursor_only_handler_rejects_added_memory_access(self):
         only = fixture({0: "47eb000f 4e75"})

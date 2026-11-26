@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from dataclasses import asdict, dataclass
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -23,6 +24,10 @@ SIZES = tuple(kib * 1024 for kib in (2, 8, 16, 64, 128, 256, 512, 1024))
 SIMCR, CSPAR0, CSPAR1, CSBARBT = 0xfffa00, 0xfffa44, 0xfffa46, 0xfffa48
 A0, A3, A5, D0 = m.M68K_REG_A0, m.M68K_REG_A3, m.M68K_REG_A5, m.M68K_REG_D0
 DSP_TAGS = (0x50, 0x51, 0x52)
+# PC1X-064 manifest at the pinned result commit. The digest identifies the
+# entire private evidence artifact, including the actual record list.
+PROVENANCE_SHA256 = "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+FACTORY_COUNTS = (1760, 521)
 
 
 @dataclass(frozen=True)
@@ -159,14 +164,35 @@ def dispatch_references(image, entry):
             history = list(mem.linear_history(routine, load.address, mem.incoming_edges(routine), limit=3))
             if [i.mnemonic for i in history] != ["clr.w", "move.b", "ble.b"]:
                 raise ValueError("missing signed tag guard")
-            clear, read, _guard = history
+            clear, read, guard = history
             if (not paths._register(clear.operands[0], D0) or not paths._register(read.operands[1], D0)
                     or read.operands[0].address_mode != mem.POST_INC or read.operands[0].reg != A3):
                 raise ValueError("tag guard does not bound the index sourced from the Program cursor")
+            target = cpu.branch_target(guard)
+            fallthrough = guard.address + guard.size
+            if (target not in routine.nodes or fallthrough != load.address
+                    or set(routine.successors.get(guard.address, ())) != {target, fallthrough}
+                    or reaches_without_recheck(routine, target, load.address, read.address)):
+                raise ValueError("rejected tag branch can enter the indexed load without rechecking")
             references.append((site, mem.signed(slot.mem.in_disp or slot.mem.disp, 32), True))
         else:
             raise ValueError("unknown storage backing for the indirect handler")
     return references
+
+
+def reaches_without_recheck(routine, start, target, recheck):
+    """Reject a path whose destination could bypass the next tag read."""
+    pending = [start]
+    seen = {recheck}
+    while pending:
+        site = pending.pop()
+        if site in seen:
+            continue
+        if site == target or site not in routine.nodes or site in routine.unresolved or site in routine.transfers:
+            return True
+        seen.add(site)
+        pending.extend(routine.successors.get(site, ()))
+    return False
 
 
 def cursor_advance(image, entry):
@@ -179,7 +205,55 @@ def cursor_advance(image, entry):
     return None
 
 
-def investigate(archive, provenance):
+def verify_provenance(raw):
+    if hashlib.sha256(raw).hexdigest() != PROVENANCE_SHA256:
+        raise ValueError("provenance artifact differs from the pinned PC1X-064 evidence")
+    return json.loads(raw)
+
+
+def factory_spans(image, records):
+    counts = len(records), sum(row["family"] == 138 for row in records)
+    if counts != FACTORY_COUNTS:
+        raise ValueError("unexpected PC1X-064 factory object population")
+    spans = []
+    after = image.base
+    for row in records:
+        start, size = row["address"], row["size"]
+        if (type(start) is not int or type(size) is not int or start % 2 or size % 2
+                or not after <= start or not 6 <= size <= image.end - start):
+            raise ValueError("factory records are unordered, overlapping or outside ROM")
+        after = start + size
+        spans.append((start, after))
+    return spans
+
+
+def absolute_references(instructions, window):
+    """Classify recognized absolute operand uses and retain unknowns separately."""
+    references = set()
+    for insn in instructions:
+        operation = cpu.operation(insn)
+        for index, operand in enumerate(insn.operands):
+            if operand.address_mode not in cpu.ABSOLUTE:
+                continue
+            address = cpu.absolute_operand(insn, operand)
+            if operand.address_mode == m.M68K_AM_ABSOLUTE_DATA_SHORT:
+                address = mem.signed(address, 16)
+            address &= 0xffffff
+            width = mem.size(insn) if operation in {"move", "movea", "cmp", "cmpa", "cmpi", "tst"} else 0
+            kind = "unclassified"
+            if operation in {"lea", "pea"}:
+                kind = "address"
+            elif width and operation == "move" and index == 1:
+                kind = "write"
+            elif width and operation in {"move", "movea", "cmp", "cmpa", "cmpi", "tst"}:
+                kind = "read"
+            if window.contains(address, address + max(width, 1)):
+                references.add((insn.address, kind, address))
+    return sorted(references)
+
+
+def investigate(archive, provenance_bytes):
+    provenance = verify_provenance(provenance_bytes)
     blocks = [alignment.aligned_block(frame, i * alignment.BLOCK_SIZE)
               for i, frame in enumerate(alignment.data_blocks(archive), 1)]
     image = cpu.Image(b"".join(block[4:-4] for block in blocks), int.from_bytes(blocks[0][:4], "big"))
@@ -195,7 +269,7 @@ def investigate(archive, provenance):
     alternate = [selects[1], selects[2]]
     sram = selects[3]
     records = native["factory_objects"]
-    rom_witnesses = [(row["address"], row["address"] + row["size"]) for row in records]
+    rom_witnesses = factory_spans(image, records)
     a5 = startup["a5"]
     refs = dispatch_references(image, native["native_header_guard"]["site"])
     table_offset, = {offset for _, offset, indexed in refs if indexed}
@@ -231,12 +305,9 @@ def investigate(archive, provenance):
     install = routines[startup["installer"]]
     if native["selector"]["selector"] not in install.transfers.values():
         raise ValueError("startup does not reach the Program ROM selector")
-    interface = []
-    for insn in starts.values():
-        for operand in insn.operands:
-            address = cpu.absolute_operand(insn, operand)
-            if address is not None and operand.address_mode in cpu.ABSOLUTE and lisa.contains(address, address + 1):
-                interface.append((insn.address, cpu.operation(insn), address))
+    interface = absolute_references(starts.values(), lisa)
+    access_sites = {site for site, kind, _ in interface if kind in {"read", "write"}}
+    site_counts = Counter(kind for _, kind in {(site, kind) for site, kind, _ in interface})
     shift = alternate[0].start - flash[0].start
     ram_width = sram.end - sram.start
     swapped_ram = Window(sram.start + ram_width, sram.end + ram_width, True, True)
@@ -249,8 +320,9 @@ def investigate(archive, provenance):
                    shifted_sram_excludes_vector_and_table=not swapped_ram.contains(startup["vector_base"], a5)
                    and not swapped_ram.contains(table_start, table_end),
                    directory_root_cell_in_sram=True, startup_reaches_rom_selector=True,
-                   lisa_absolute_address_references=sum(op == "pea" for _, op, _ in interface),
-                   lisa_absolute_memory_access_sites=sum(op != "pea" for _, op, _ in interface),
+                   lisa_absolute_address_references=site_counts["address"], lisa_absolute_memory_access_sites=len(access_sites),
+                   lisa_absolute_read_sites=site_counts["read"], lisa_absolute_write_sites=site_counts["write"],
+                   lisa_unclassified_reference_sites=site_counts["unclassified"],
                    fixed_dispatch_sites=len(slots), distinct_fixed_slots=len(set(slots)),
                    indexed_dispatch_sites=sum(indexed for _, _, indexed in refs),
                    cursor_only_dsp_handlers=len(cursor_only), verified_filter_coarse_reads=0)
@@ -267,7 +339,7 @@ def main():
     parser.add_argument("provenance", type=Path, help="PC1X-064 local evidence")
     parser.add_argument("--local-output", type=Path, help="new private JSON path outside Git")
     inputs = parser.parse_args()
-    summary, local = investigate(inputs.archive, json.loads(inputs.provenance.read_bytes()))
+    summary, local = investigate(inputs.archive, inputs.provenance.read_bytes())
     if inputs.local_output:
         with inputs.local_output.open("x", encoding="utf-8", newline="\n") as output:
             json.dump(local, output, indent=2)
