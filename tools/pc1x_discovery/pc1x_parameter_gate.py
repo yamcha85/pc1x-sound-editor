@@ -43,7 +43,7 @@ def signed_word(image, case, evidence):
     return note.probe.packed_word(a, b, evidence["conversion"]["multiplier"])
 
 
-def first_callee_use(image, run, transfer):
+def first_callee_use(image, run, transfer, on_copy=None):
     site = transfer[0]
     uses = None
     try:
@@ -57,6 +57,8 @@ def first_callee_use(image, run, transfer):
                     and [op.reg for op in insn.operands] == [machine.A0, machine.D0]
                     and run.read_register(machine.D0) == transfer[2]):
                 uses = (site, run.read_register(machine.D0))
+                if on_copy is not None:
+                    on_copy(following)
                 return uses, "first register use"
             site = following
     except machine.ReplayStop as exc:
@@ -64,7 +66,7 @@ def first_callee_use(image, run, transfer):
     return uses, "instruction budget"
 
 
-def replay(image, case, evidence, slots, first_slot, seed, pointers, skip, *, overwrite=None):
+def replay(image, case, evidence, slots, first_slot, seed, pointers, skip, *, overwrite=None, on_copy=None):
     compiled, store = note.compile_prefix(image, slots, first_slot, case, evidence, seed)
     tail, _, only_tags = note.compile_dsp_tail(image, compiled, case, evidence)
     key = (tail.load(note.PROGRAM + 0x35, 1) + tail.load(note.PROGRAM + 0x36, 1)) // 2
@@ -85,6 +87,9 @@ def replay(image, case, evidence, slots, first_slot, seed, pointers, skip, *, ov
         return False
     anchored = note.word_consumed(run, reads, store, evidence)
     numeric = note.numeric_word_match(run, reads, store, evidence)
+    writes = []
+    if on_copy is not None:
+        run.register_observer = lambda register, site: writes.append((register, site))
     address_register = run.read_register(machine.A0)
     consumed_trace = (*trace(compiled), *trace(tail), *trace(run))
     reached = []
@@ -115,7 +120,11 @@ def replay(image, case, evidence, slots, first_slot, seed, pointers, skip, *, ov
             break
         reached.append((insn.address, run.registers[machine.A0], run.register_known.get(machine.A0, 0)))
         site = following
-    callee = first_callee_use(image, run, transfer) if transfer else (None, "no resolved call")
+    at_transfer = len(writes)
+    inspect = None
+    if on_copy is not None:
+        inspect = lambda following: on_copy(image, run, anchored, transfer, reached, at_transfer, writes, following)
+    callee = first_callee_use(image, run, transfer, inspect) if transfer else (None, "no resolved call")
     return dict(store=store.value, a0=address_register, anchored=anchored, numeric=numeric,
                 trace=(*consumed_trace, *trace(run)), reached=reached, frontier=stop, transfer=transfer,
                 callee=callee,
