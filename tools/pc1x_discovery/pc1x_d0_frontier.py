@@ -38,7 +38,7 @@ def origin_verified(image, run, anchored, transfer, reached, at_transfer, writes
             and bool(before_copy) and before_copy[-1] == (cpu.D0, run.site))
 
 
-def threshold(image, original, following, *, control=None):
+def threshold(image, original, following, *, control=None, on_fallthrough=None):
     run = original.fork(resume=True)
     writes = []
     run.register_observer = lambda reg, site: writes.append((reg, site))
@@ -83,14 +83,17 @@ def threshold(image, original, following, *, control=None):
             return {"state": "wrong D0 origin", "site": test.address}
         if target != (note.cpu.branch_target(branch) if note.mem.signed(value, 32) < 0 else branch.address + branch.size):
             return {"state": "branch discordance", "site": branch.address}
-        return dict(state="verified", input=input_value, threshold=note.mem.signed(operand.value, 16),
-                    difference=note.mem.signed(value, 32), branch=target, site=branch.address,
-                    threshold_address=cursor)
+        result = dict(state="verified", input=input_value, threshold=note.mem.signed(operand.value, 16),
+                      difference=note.mem.signed(value, 32), branch=target, site=branch.address,
+                      threshold_address=cursor)
+        if on_fallthrough is not None and target == branch.address + branch.size:
+            on_fallthrough(image, run, result)
+        return result
     except cpu.ReplayStop as exc:
         return {"state": exc.reason, "site": exc.site}
 
 
-def investigate(archive, provenance, memory, old_068, old_069):
+def investigate(archive, provenance, memory, old_068, old_069, *, on_fallthrough=None):
     if note.alignment.sha(old_068) != gate.PIN or note.alignment.sha(old_069) != PIN:
         raise ValueError("expected pinned PC1X-068 and PC1X-069 artifacts")
     details = note.board.verify_provenance(provenance)["details"]
@@ -123,7 +126,11 @@ def investigate(archive, provenance, memory, old_068, old_069):
                         or transfer[2] != pinned_value):
                     results[label] = {"state": "frontier mismatch"}
                 elif origin_verified(img, run, anchored, transfer, reached, at_transfer, writes):
-                    results[label] = threshold(img, run, following)
+                    observer = None
+                    if on_fallthrough is not None:
+                        observer = lambda image, state, result: on_fallthrough(
+                            case["partition"], label, image, state, result)
+                    results[label] = threshold(img, run, following, on_fallthrough=observer)
                     if label == "baseline":
                         results["equal"] = threshold(img, run, following, control="equal")
                         results["unknown"] = threshold(img, run, following, control="unknown")

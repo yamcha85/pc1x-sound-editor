@@ -465,6 +465,20 @@ class Replay:
                 self.set_flags(value, width, known=known)
             return following
         source = self.source(insn, operands[0], width)
+        if operation == "divs" and width == 2 and operands[1].type == m.M68K_OP_REG:
+            divisor = mem.signed(source, 16)
+            dividend = mem.signed(self.read_register(operands[1].reg), 32)
+            if divisor == 0:
+                raise ReplayStop("signed division by zero", self.site)
+            quotient = abs(dividend) // abs(divisor)
+            if (divisor < 0) != (dividend < 0):
+                quotient = -quotient
+            if not -32768 <= quotient <= 32767:
+                raise ReplayStop("signed division overflow", self.site)
+            remainder = dividend - divisor * quotient
+            self.write_destination((True, operands[1].reg), 4, ((remainder & mask(2)) << 16) | (quotient & mask(2)))
+            self.set_flags(quotient, 2)
+            return following
         dest_width = 4 if operation == "cmpa" else width
         destination = self.destination(insn, operands[1], dest_width)
         left = self.read_destination(destination, dest_width)
