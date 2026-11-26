@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-11-15",
+  "last_planned_date": "2026-11-26",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -1185,7 +1185,9 @@
       "result_branch": "codex/pc1x-060",
       "result_commit": "e4aafef",
       "submitted_at_utc": "2026-11-25T17:20:58Z",
-      "updated_at_utc": "2026-11-25T17:20:58Z"
+      "updated_at_utc": "2026-11-26T15:41:25Z",
+      "review_file": "coordination/reviews/PC1X-060-code-review-2026-11-26.md",
+      "review_note": "Corrections required before integration: scratch path containment, conflicting duplicate code labels, unique semantic support counts. PC1X-067 owns consolidation; retain submitted pending corrected PR. PC2 only, zero writable fields."
     },
     {
       "id": "PC1X-061",
@@ -1202,7 +1204,9 @@
       "result_branch": "codex/pc1x-061",
       "result_commit": "f058b3d",
       "submitted_at_utc": "2026-11-25T17:38:59Z",
-      "updated_at_utc": "2026-11-25T17:38:59Z"
+      "updated_at_utc": "2026-11-25T17:38:59Z",
+      "review_file": "coordination/reviews/PC1X-061-063-code-evidence-review-2026-11-26.md",
+      "review_note": "Static review and 13 cross-evidence aggregate assertions passed; correct misleading anchored/supported trace state and non-exclusive output in 067. Retain submitted, structural only."
     },
     {
       "id": "PC1X-062",
@@ -1219,7 +1223,9 @@
       "updated_at_utc": "2026-11-25T18:33:57Z",
       "result_branch": "codex/pc1x-062",
       "submitted_at_utc": "2026-11-25T18:33:57Z",
-      "result_commit": "229d658c070ec55a5d6dc8a40bb749bf8f9bbe1a"
+      "result_commit": "229d658c070ec55a5d6dc8a40bb749bf8f9bbe1a",
+      "review_file": "coordination/reviews/PC1X-062-064-cross-evidence-review-2026-11-26.md",
+      "review_note": "Static review and 14 cross-evidence aggregate assertions passed; eligible for read-only consolidation via 067 after replay and green suite. Preserve descriptor-relative coordinates and hash provenance. No write promotion."
     },
     {
       "id": "PC1X-063",
@@ -1236,7 +1242,9 @@
       "updated_at_utc": "2026-11-25T20:34:11Z",
       "result_branch": "codex/pc1x-063",
       "submitted_at_utc": "2026-11-25T19:23:55Z",
-      "result_commit": "93d0e79a5bde2353a41406fd99541edbabefedcb"
+      "result_commit": "93d0e79a5bde2353a41406fd99541edbabefedcb",
+      "review_file": "coordination/reviews/PC1X-061-063-code-evidence-review-2026-11-26.md",
+      "review_note": "Static review and aggregate cross-check passed; CFG adjacency is not value provenance. Validate claim scope and preserve static_route_only; 067 owns integration and regressions. Retain submitted."
     },
     {
       "id": "PC1X-064",
@@ -1254,7 +1262,9 @@
       "updated_at_utc": "2026-11-25T21:31:34Z",
       "result_branch": "codex/pc1x-064",
       "submitted_at_utc": "2026-11-25T21:31:34Z",
-      "result_commit": "2b6e8f463b8a540b2a81e7897550ebb9d5097027"
+      "result_commit": "2b6e8f463b8a540b2a81e7897550ebb9d5097027",
+      "review_file": "coordination/reviews/PC1X-062-064-cross-evidence-review-2026-11-26.md",
+      "review_note": "Static review and aggregate cross-check passed; 128/128 wrong-OS control is a metadata gate only, not binary compatibility evidence. 067 to clarify and replay; retain submitted until integrated."
     },
     {
       "id": "PC1X-065",
@@ -1290,11 +1300,13 @@
       "task_file": "coordination/tasks/PC1X-066-note-on-dsp-consumer.md",
       "result_dir": "coordination/results/PC1X-066",
       "created_at_utc": "2026-11-26T10:59:21Z",
-      "updated_at_utc": "2026-11-26T11:26:52Z",
+      "updated_at_utc": "2026-11-26T16:43:00Z",
       "claimed_at_utc": "2026-11-26T11:05:40Z",
       "result_branch": "codex/pc1x-066",
       "submitted_at_utc": "2026-11-26T11:26:52Z",
-      "result_commit": "aedc816cef430bf64da44e4f083b4998d0bb16ca"
+      "result_commit": "aedc816cef430bf64da44e4f083b4998d0bb16ca",
+      "review_file": "coordination/tasks/PC1X-068-note-on-provenance-hardening.md",
+      "review_note": "Corrections required: byte-level last-writer provenance, unknown register/flag state, discriminating negative controls and external scratch output. PC1X-068 owns corrections after PC1X-067 integration. Retain submitted, no semantic or write promotion."
     },
     {
       "id": "PC1X-067",
@@ -1316,6 +1328,49 @@
       "updated_at_utc": "2026-11-26T11:27:43Z",
       "claimed_at_utc": "2026-11-26T11:27:43Z",
       "result_branch": "codex/pc1x-067"
+    },
+    {
+      "id": "PC1X-068",
+      "title": "Correggere e integrare la prova di provenienza Note On",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-067",
+        "PC1X-066"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-068-note-on-provenance-hardening.md",
+      "result_dir": "coordination/results/PC1X-068",
+      "created_at_utc": "2026-11-26T16:43:00Z",
+      "updated_at_utc": "2026-11-26T16:43:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null
+    },
+    {
+      "id": "PC1X-069",
+      "title": "Primo parametro sonoro: prova end-to-end e decisione go/no-go",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-058",
+        "PC1X-067",
+        "PC1X-068"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-069-first-parameter-evidence-gate.md",
+      "result_dir": "coordination/results/PC1X-069",
+      "created_at_utc": "2026-11-26T16:54:53Z",
+      "updated_at_utc": "2026-11-26T16:54:53Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null
     }
   ]
 }

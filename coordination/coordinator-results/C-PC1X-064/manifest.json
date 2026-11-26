@@ -1,0 +1,55 @@
+{
+  "task": "C-PC1X-064",
+  "scope": "read-only metadata consistency audit",
+  "sources": [
+    {
+      "path": "schemas/pc1x-layer-field-atlas-v0.14.json",
+      "git_blob": "bf416221355aa2aebd9e721d668e372bb3a0ce30"
+    },
+    {
+      "path": "evidence/pc1x-field-proof-cards-v0.1.json",
+      "git_blob": "170331e5491af5143aa3389fe8385a613c5866fc"
+    },
+    {
+      "path": "evidence/pc1x-edit-allowlist-matrix-v0.14.json",
+      "git_blob": "34faf247a3fceb2ea416289cc7af55f8bcdbd9e9"
+    }
+  ],
+  "checks": {
+    "atlas56": true,
+    "uniqueAtlas": true,
+    "uniqueProof": true,
+    "uniqueMatrix": true,
+    "identicalIds": true,
+    "coordinates": true,
+    "positions": true,
+    "complement": true,
+    "allReadOnly": true,
+    "reportedEchoOnlyTwo": true,
+    "allEchoWithinField": true,
+    "offsetProjection": true
+  },
+  "results": {
+    "candidate_fields": 56,
+    "covered_positions": 58,
+    "uncovered_positions": 174,
+    "fields_in_window_150_230": 25,
+    "fields_in_descriptor_182_230": 17,
+    "fields_with_device_tier": 56,
+    "reported_echo_fields": 2,
+    "verified_semantic_fields": 0,
+    "writable_fields": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-064/REPORT.md",
+      "storage": "git"
+    }
+  ],
+  "limitations": {
+    "hardware_tests": 0,
+    "firmware_replays": 0,
+    "android_builds": 0,
+    "raw_input_verification": false
+  }
+}
