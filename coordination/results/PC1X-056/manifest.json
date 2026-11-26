@@ -1,0 +1,33 @@
+{
+  "task": "PC1X-056",
+  "tested_source_commit": "a1753cf1dcede1d060ba91287e6fa5068db3ba5e",
+  "original_proposal": "c5d9fdc875ca907492bfb49a2b34967a6e9bdcf0",
+  "scope": "Cross-queue dependency graph validation for the two ordinary queues",
+  "verification": {
+    "focused_passed": 7,
+    "focused_exit": 0,
+    "full_passed": 296,
+    "full_failed": 0,
+    "full_exit": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-056/REPORT.md",
+      "storage": "git",
+      "bytes": 875,
+      "sha256": "9b69ab1e6da7e59bd06cbf9806fbf9153b734844d93dc2b4bdf40754cb28fe26"
+    },
+    {
+      "path": "tests/test_coordination_queue.py",
+      "storage": "git",
+      "bytes": 2827,
+      "sha256": "039ba54b0f2e400f533f8fcd270ea1697879b3a5b51e5a6da12791ce937fcc77"
+    },
+    {
+      "path": "tests/test_coordinator_queue.py",
+      "storage": "git",
+      "bytes": 4951,
+      "sha256": "f9ce8d58b88800828ce48ade0b969816f81dfecf0bbc7a8ce1dec1d6d94538be"
+    }
+  ]
+}
