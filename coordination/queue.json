@@ -1523,7 +1523,7 @@
       "id": "PC1X-076",
       "title": "Ancoraggio semantico DSP dal firmware PC2",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-075"
       ],
@@ -1531,14 +1531,15 @@
       "task_file": "coordination/tasks/PC1X-076-pc2-native-editor-dsp-anchor.md",
       "result_dir": "coordination/results/PC1X-076",
       "created_at_utc": "2026-11-26T23:04:28Z",
-      "updated_at_utc": "2026-11-26T23:08:46Z",
+      "updated_at_utc": "2026-11-26T23:20:50Z",
       "claimed_at_utc": "2026-11-26T23:08:46Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-26T23:20:50Z",
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "codex/pc1x-076",
-      "result_commit": null,
-      "review_note": "Distinct approach: native PC2 editor mapping anchored by two documented DSP examples, compare one routine to PC1 OS2.02, explicitly separate OS1.01. One official PC2 package, bounded scope; stop if no mapping. Offline only."
+      "result_commit": "5788bcc84b8f5016c5ab7a7bcd1121849296d916",
+      "review_note": "Distinct approach: native PC2 editor mapping anchored by two documented DSP examples, compare one routine to PC1 OS2.02, explicitly separate OS1.01. One official PC2 package, bounded scope; stop if no mapping. Offline only.",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/14"
     }
   ]
 }
