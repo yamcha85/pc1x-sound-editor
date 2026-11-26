@@ -1,0 +1,408 @@
+{
+  "task": "PC1X-067",
+  "tested_source_commit": "89a2145f0fae6a979367b093dab11fb3574ea841",
+  "base_main": "baca1a9335336a597b518ffc5518f5354c478b45",
+  "source_commits": {
+    "PC1X-060": "e4aafefbd2465f27cd2d4fab9a5b1da87158f356",
+    "PC1X-061": "f058b3ddf85e9aefd8cce18095ed58308c9b6d39",
+    "PC1X-062": "229d658c070ec55a5d6dc8a40bb749bf8f9bbe1a",
+    "PC1X-063": "93d0e79a5bde2353a41406fd99541edbabefedcb",
+    "PC1X-064": "2b6e8f463b8a540b2a81e7897550ebb9d5097027",
+    "PC1X-065": "2f6c8d5e547b748f023ebf7c8a308efa8faddd05"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "capstone": "5.0.7",
+    "jsonschema": "4.26.0"
+  },
+  "hash_convention": "SHA-256 of Git blobs, raw bytes for local files, LF-normalized UTF-8 for the atlas",
+  "scope": "Primary factory ROM on PC1X OS 2.02, with PC2 Manager 1.1 and earlier PC1X captures treated as contextual inputs",
+  "source_sha256": {
+    "archive": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+    "atlas": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "decoded_image": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+  },
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+      "role": "ARCHIVE"
+    },
+    {
+      "path": "../app/src/test/resources/pc1x-fixtures/solar-user001-original.syx",
+      "storage": "local_only",
+      "bytes": 1419,
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "role": "SOLAR"
+    },
+    {
+      "path": "../research/captures/2026-11-08/PC1X-1794160416195-665f3c3f-879b-405a-bb9c-6eb01c93097a.syx",
+      "storage": "local_only",
+      "bytes": 1424,
+      "sha256": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+      "role": "PIANO"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-060/depth-2026-11-25/ledger.json",
+      "storage": "local_only",
+      "bytes": 10281,
+      "sha256": "e9b246faf69668b987731435dd3cbba0167a1542e9a01d443480a8dfdc5bc151",
+      "role": "LEDGER",
+      "referenced_payload_hashes_verified": true
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+      "role": "PROVENANCE"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "role": "decoded_image_archive_reference"
+    }
+  ],
+  "historic_pc2_input_integrity": "semantic_audit checks each capture against the historical input digest or archived manifest",
+  "original_hashes": "Eight original manifests are preserved. Historical Git hashes refer to their pinned source commits.",
+  "reviewed_artifact_deltas": [
+    "schemas/pc1x-firmware-evidence.schema.json",
+    "schemas/pc1x-semantic-codec.schema.json",
+    "tests/test_pc1x_cpu32_audit.py",
+    "tests/test_pc1x_firmware_evidence.py",
+    "tests/test_pc1x_preset_alignment.py",
+    "tests/test_pc1x_semantic.py",
+    "tools/pc1x_discovery/README.md",
+    "tools/pc1x_discovery/cpu32_parameter_audit.py",
+    "tools/pc1x_discovery/depth_followup.py",
+    "tools/pc1x_discovery/firmware.py",
+    "tools/pc1x_discovery/preset_alignment.py",
+    "tools/pc1x_discovery/semantic.py"
+  ],
+  "verification": {
+    "verified_pinned_manifests": 8,
+    "manifest_checks_by_task": {
+      "PC1X-060": {
+        "git": 9
+      },
+      "PC1X-061": {
+        "git": 8
+      },
+      "PC1X-062": {
+        "git": 5,
+        "local_only": 1
+      },
+      "PC1X-063": {
+        "git": 18,
+        "local_only": 4
+      },
+      "PC1X-064": {
+        "git": 8,
+        "local_only": 1
+      },
+      "PC1X-065": {
+        "git": 6,
+        "local_only": 7
+      }
+    },
+    "public_replays_matching": 10,
+    "local_replays_byte_identical": 6,
+    "schema_definitions_validated": 5,
+    "schema_documents_validated": 7,
+    "pc2_depth_ledger_sha256": "e9b246faf69668b987731435dd3cbba0167a1542e9a01d443480a8dfdc5bc151",
+    "pc2_historical_normalized_input_sha256": "a210727141ae983376bd6f279e1306b2755fcb9674b6c0f74b9d192b02a0775d",
+    "focused": {
+      "passed": 120,
+      "failed": 0,
+      "skipped": 1
+    },
+    "full": {
+      "passed": 405,
+      "failed": 0,
+      "skipped": 1
+    },
+    "skipped_reason": "Windows refused the privilege to create a real symlink (WinError 1314)",
+    "python_compileall_passed": true,
+    "android_generated_catalog_check_passed": true,
+    "coordination_and_coordinator_queue_tests_passed": true,
+    "promotion_matrix_passed": true,
+    "android_gradle_executed": false,
+    "android_gradle_reason": "The packaged catalog and Android source trees match the branch base"
+  },
+  "results": {
+    "primary_records": 128,
+    "descriptor_windows": 416,
+    "holdout_records": 25,
+    "holdout_windows": 79,
+    "transport_roundtrips": 31,
+    "bounded_jump_tables": 55,
+    "bounded_jump_cells": 612,
+    "unresolved_transfers": 822,
+    "objects": 1760,
+    "programs": 521,
+    "contextual_existing_catalog_ids": 17,
+    "new_candidate_positions": 0,
+    "verified_parameter_interpretations": 0,
+    "verified_filter_coarse_reads": 0,
+    "writable_fields": 0,
+    "catalog_candidates": 56
+  },
+  "hardware_tested": false,
+  "midi_transmitted": false,
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-067/REPORT.md",
+      "storage": "git",
+      "bytes": 9056,
+      "sha256": "79b6ee623bd75b5a8ebfbca0ca89dd289ea890c359c56a26480667a19d6a3b55"
+    },
+    {
+      "path": "coordination/results/PC1X-060/summary.json",
+      "storage": "git",
+      "bytes": 271,
+      "sha256": "8a734ae4f16a1cb3ba7ad6ab978aafd1b19592b2497fe314658cdad96d0ca2be",
+      "replay": "pc2-historical-summary.json",
+      "comparison": "parsed JSON (audit block independently checked)"
+    },
+    {
+      "path": "coordination/results/PC1X-060/depth-followup-summary.json",
+      "storage": "git",
+      "bytes": 557,
+      "sha256": "16adbbf2731a7a972f81befdf035f964295c0adfce3febb718d68d5ee56b064d",
+      "replay": "pc2-depth-summary.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "coordination/results/PC1X-061/probe-summary.json",
+      "storage": "git",
+      "bytes": 2583,
+      "sha256": "4cb6f1a2167a1b14633a00f274d1366714123d896e85400cb53d900353721175",
+      "replay": "firmware.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "coordination/results/PC1X-061/alignment-summary.json",
+      "storage": "git",
+      "bytes": 1576,
+      "sha256": "c76dac2184ca869fce026628dd8f1ec9a96e1d03aa9e06697465abbc898e696b",
+      "replay": "alignment.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "coordination/results/PC1X-062/summary.json",
+      "storage": "git",
+      "bytes": 1810,
+      "sha256": "c6bba6a2184e6265b948611017053b9a154e284c5ef1c2accbd85c3b432c5b17",
+      "replay": "factory.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "coordination/results/PC1X-063/summary.json",
+      "storage": "git",
+      "bytes": 6985,
+      "sha256": "bacf9ba34e365889663792fbcd656172cb4fe51eb82dbc3993de7c3fa5590f32",
+      "replay": "cpu32.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "coordination/results/PC1X-063/followup-summary.json",
+      "storage": "git",
+      "bytes": 1828,
+      "sha256": "61d5ebe01e277f1071c4a1ea698904b2afb2072ee59a91eb806f4fe98119dd60",
+      "replay": "followup.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "coordination/results/PC1X-063/loader-summary.json",
+      "storage": "git",
+      "bytes": 2878,
+      "sha256": "c3c2a27261c564fd6153fa2398194fc944e5737c4e1b1bd19e9a9fd11d2b7e90",
+      "replay": "loader.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "coordination/results/PC1X-064/summary.json",
+      "storage": "git",
+      "bytes": 4712,
+      "sha256": "460b2cfb4ed5d56c61495cffe8db1d402eb4dd5a69f05e1fde3248e118d2e5d5",
+      "replay": "provenance.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "coordination/results/PC1X-065/summary.json",
+      "storage": "git",
+      "bytes": 938,
+      "sha256": "5a3efcbcfeac2cfb5076b0389e654967be0ebab3cb7ca0d9daebaa8c77739f5a",
+      "replay": "memory.json",
+      "comparison": "parsed JSON equality"
+    },
+    {
+      "path": "evidence/pc1x-field-proof-cards-v0.1.json",
+      "storage": "git",
+      "bytes": 135187,
+      "sha256": "ade41b6c23ea51ad585fb0486da97b88e08008e669c83e45760c0fdd388d2784"
+    },
+    {
+      "path": "schemas/pc1x-firmware-evidence.schema.json",
+      "storage": "git",
+      "bytes": 5536,
+      "sha256": "8efc2e856b23b8e654e88011f78a2ca30ca2cc392fdd4797c31378cc7ba27c69"
+    },
+    {
+      "path": "schemas/pc1x-semantic-codec.schema.json",
+      "storage": "git",
+      "bytes": 15500,
+      "sha256": "c5c4b8ed6631c0eb0941aa7814b40258f32c10568cc28dfd46e88328dc707124"
+    },
+    {
+      "path": "tests/test_parameter_discovery_inventory.py",
+      "storage": "git",
+      "bytes": 5662,
+      "sha256": "ffaa93e9f4ca4130ee6310a4aa496255a184b9f367ed259b34441053bc00f968"
+    },
+    {
+      "path": "tests/test_pc1x_cpu32_audit.py",
+      "storage": "git",
+      "bytes": 12315,
+      "sha256": "f9cc7631351966882da5ea211e7a1837a7eb2fa6f9a0d5a3627f82df7ad7879e"
+    },
+    {
+      "path": "tests/test_pc1x_depth_followup.py",
+      "storage": "git",
+      "bytes": 4241,
+      "sha256": "c56b13ffe6528639019b39fd55e9868ed67b052e94a14481a5db2b3e90a2b01e"
+    },
+    {
+      "path": "tests/test_pc1x_firmware_evidence.py",
+      "storage": "git",
+      "bytes": 8212,
+      "sha256": "4783a46b822cb31c33e02a5c28ef4d34b65e3aa36dcbfd3d7e189c053061ea8d"
+    },
+    {
+      "path": "tests/test_pc1x_preset_alignment.py",
+      "storage": "git",
+      "bytes": 3875,
+      "sha256": "d639f9fe124dcf7e577be42f994964c03265f857c0cb92a4affd7c2787e81b6c"
+    },
+    {
+      "path": "tests/test_pc1x_semantic.py",
+      "storage": "git",
+      "bytes": 8642,
+      "sha256": "eca6842353cc57593dcc47bc19756ecec4564a62f387d188771e83551155deea"
+    },
+    {
+      "path": "tools/pc1x_discovery/README.md",
+      "storage": "git",
+      "bytes": 6180,
+      "sha256": "59765a01a5c6c8d9dc624e1b90e4e83d691f99ec130da3cd66a5e044aa6f9bc8"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_parameter_audit.py",
+      "storage": "git",
+      "bytes": 25027,
+      "sha256": "0d0eb4cdcf99650edc927548f2edbb209c766d226bc418dd3b277594443a59a7"
+    },
+    {
+      "path": "tools/pc1x_discovery/depth_followup.py",
+      "storage": "git",
+      "bytes": 7573,
+      "sha256": "403c39eb6d956dca1fd99190885858564453b4dd7aa313b4e9877c668e116650"
+    },
+    {
+      "path": "tools/pc1x_discovery/firmware.py",
+      "storage": "git",
+      "bytes": 12384,
+      "sha256": "67f715f04aae53c87db484ed5936ea5eff52f61a4572a05244d3df3cd0fd04ce"
+    },
+    {
+      "path": "tools/pc1x_discovery/local_output.py",
+      "storage": "git",
+      "bytes": 1046,
+      "sha256": "de61900149d012d7ff8696cb00d002bb72b3f3364b13ac1eaa8955c8a07d322b"
+    },
+    {
+      "path": "tools/pc1x_discovery/preset_alignment.py",
+      "storage": "git",
+      "bytes": 6317,
+      "sha256": "d1531244e792e33d78c244b47928f4c7193441b6f818c8100f0813bb21f0af46"
+    },
+    {
+      "path": "tools/pc1x_discovery/semantic.py",
+      "storage": "git",
+      "bytes": 14234,
+      "sha256": "88b8dc3895abd0e138e646569d179f361a5e4c6715004ab27d6ca48a8ebec672"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/pc2-historical/annotated-input-local.json",
+      "storage": "local_only",
+      "bytes": 32981,
+      "sha256": "a210727141ae983376bd6f279e1306b2755fcb9674b6c0f74b9d192b02a0775d"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/pc2-historical/discovery-local.json",
+      "storage": "local_only",
+      "bytes": 49676,
+      "sha256": "573fb9f9033d8fe88b21129eb4c8925fd3cb572a4c9e4d5eda2256cbe6af2475"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/pc2-historical/historical-local.json",
+      "storage": "local_only",
+      "bytes": 30100,
+      "sha256": "219d3ec7c31a57cefcf350d6a647c61343de3af4f75879bc0d8d33f4fec1e9fe"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/pc2-historical/cross-field-local.json",
+      "storage": "local_only",
+      "bytes": 586,
+      "sha256": "54414def9a5a3c3300b82b16c1b7bde9ccffe69e27585995f2648a9cfdb729e9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/pc2-depth-private.json",
+      "storage": "local_only",
+      "bytes": 69595,
+      "sha256": "4ae5a06e270791bdd60805fb7828beb35f4fcc1d224573875c9ba97a7e1880d5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/factory-private.json",
+      "storage": "local_only",
+      "bytes": 183049,
+      "sha256": "7f51b78d89ff613c89cac1bade4fa3192df6edc1dea03cd7da348855c640a3dd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/cpu32-private.json",
+      "storage": "local_only",
+      "bytes": 121439,
+      "sha256": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/followup-private.json",
+      "storage": "local_only",
+      "bytes": 6931,
+      "sha256": "5830116fcddb6c6d6295089524a4a3a800341b4cef36daf155ebafd60f9609b0"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/loader-private.json",
+      "storage": "local_only",
+      "bytes": 237894,
+      "sha256": "8d49820390feee663b41e3d05c9732135db232cfc85c163bba3ef10f9790fd5b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/provenance-private.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-067/reviewed/memory-private.json",
+      "storage": "local_only",
+      "bytes": 3841,
+      "sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f"
+    }
+  ]
+}
