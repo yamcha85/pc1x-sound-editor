@@ -13,6 +13,7 @@ from . import cpu32_memory as mem
 from . import cpu32_trace as cpu
 from . import pc1x_memory_edges as board
 from . import pc1x_provenance_paths as paths
+from . import pc1x_runtime_layer as runtime
 from . import preset_alignment as alignment
 
 A0, A2, A3, A4 = m.M68K_REG_A0, m.M68K_REG_A2, m.M68K_REG_A3, m.M68K_REG_A4
@@ -141,6 +142,10 @@ def investigate(archive, provenance, memory_map):
     if a5 + table_offset != table_begin or not table_begin <= table_begin + 4 * tag < table_end:
         raise ValueError("the new handler does not share the proven tag dispatch")
     calls, continuation = layer_calls(image, handlers[0x09], table_offset)
+    first_object, last_object = native["factory_objects"][0], native["factory_objects"][-1]
+    code_image = cpu.Image(image.data, image.base,
+                           ((first_object["address"], last_object["address"] + last_object["size"]),))
+    binding = runtime.trace(code_image, data, handlers[0x09])
     for dsp in board.DSP_TAGS:
         handler = native["cursor_only_handlers"][str(dsp)]
         if board.cursor_advance(image, handler) != 15:
@@ -172,10 +177,13 @@ def investigate(archive, provenance, memory_map):
                    unique_word_values=len(values), negative_word_values=sum(value < 0 for value in values),
                    signed_conversion=dict(multiplier=conversion["multiplier"], output_bits=16),
                    adjacent_continuation_uses_emitted_pointer=True, emitted_callback_reads_signed_word=True,
-                   runtime_object_entry_binding_verified=False,
+                   runtime_object_entry_binding_verified=True,
+                   midi_note_on_reaches_object_reader=True,
+                   matching_compiler_object_table_calls=len(binding["matching_compile_callers"]),
+                   matching_runtime_object_table_calls=len(binding["matching_runtime_callers"]),
                    verified_filter_coarse_reads=0)
     return summary, dict(summary=summary, conversion=conversion, callback=callback, layer_calls=calls,
-                         continuation=continuation, witnesses=witnesses)
+                         continuation=continuation, runtime_object_binding=binding, witnesses=witnesses)
 
 
 def main():
