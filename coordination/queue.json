@@ -1457,7 +1457,7 @@
       "id": "PC1X-073",
       "title": "Identificare il significato della soglia e della selezione di tabella",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-072"
       ],
@@ -1465,12 +1465,12 @@
       "task_file": "coordination/tasks/PC1X-073-table-selection-evidence.md",
       "result_dir": "coordination/results/PC1X-073",
       "created_at_utc": "2026-11-26T22:17:36Z",
-      "updated_at_utc": "2026-11-26T22:22:06Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-26T22:27:56Z",
+      "claimed_at_utc": "2026-11-26T22:27:56Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_branch": null,
+      "result_branch": "codex/pc1x-073",
       "result_commit": null,
       "review_note": "P0 ready. Discriminate musical hypotheses using existing data and bounded replay; if no discriminating evidence, stop and propose one alternative. No automatic follow-on trace task; hardware consultation only for a precise barrier."
     }
