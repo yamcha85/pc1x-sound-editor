@@ -1,0 +1,110 @@
+{
+  "task": "PC1X-074",
+  "base_main": "aed04f8d8f56db55d11e8175353312d05ab0d9de",
+  "tested_source_commit": "ff53c744ac2771820d9ef7124a0623a57ff55ddc",
+  "scope": "Bounded archival preflight; no eligible pair for an independent musical comparison",
+  "pinned_pc1x_073": "e26ac55c6d346f605e6b437b91d1e959ae7689c9",
+  "sources_reviewed": [
+    "PC1X-058",
+    "PC1X-060",
+    "PC1X-062",
+    "PC1X-064",
+    "PC1X-068",
+    "PC1X-069",
+    "PC1X-072",
+    "PC1X-073",
+    "C-PC1X-064"
+  ],
+  "inputs": [
+    {
+      "path": "coordination/results/PC1X-073/REPORT.md",
+      "bytes": 5816,
+      "sha256": "dc6c886636fc60a3b184d7c16d7b41f7895706aeda53c8d8fe048f69dd9b920f",
+      "storage": "git",
+      "commit": "e26ac55c6d346f605e6b437b91d1e959ae7689c9"
+    },
+    {
+      "path": "coordination/results/PC1X-073/manifest.json",
+      "bytes": 4240,
+      "sha256": "d8d0688ed7b1de05ca7f4fe82454e68882c625757d0bd0dd80099f1c5eb1d4a9",
+      "storage": "git",
+      "commit": "e26ac55c6d346f605e6b437b91d1e959ae7689c9"
+    },
+    {
+      "path": "coordination/results/PC1X-073/summary.json",
+      "bytes": 2097,
+      "sha256": "ed204adb62fd72bdc00168da5570373eca15b70779ebf74a8c69f7edfd60e478",
+      "storage": "git",
+      "commit": "e26ac55c6d346f605e6b437b91d1e959ae7689c9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-073/final-detail.json",
+      "bytes": 3661,
+      "sha256": "7afa507567f7b1b640ec66d3b85fcfe2140eef1eb170ff7ebd2487cea05d97db",
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-073/repeat-detail.json",
+      "bytes": 3661,
+      "sha256": "7afa507567f7b1b640ec66d3b85fcfe2140eef1eb170ff7ebd2487cea05d97db",
+      "storage": "local_only"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "073-holdout-first-byte",
+      "os_202": "pass",
+      "program_layer": "pass",
+      "algorithm_identity": "unknown",
+      "resource_and_controls": "pass_in_model",
+      "isolated_change": "pass_volatile",
+      "independent_interval": "fail"
+    },
+    {
+      "id": "solar-structural-alignment",
+      "os_202": "fail",
+      "program_layer": "structural_only",
+      "algorithm_identity": "unknown",
+      "resource_and_controls": "unknown",
+      "isolated_change": "unknown",
+      "independent_interval": "fail"
+    },
+    {
+      "id": "historic-filter-coarse",
+      "os_202": "fail",
+      "program_layer": "pass_reported",
+      "algorithm_identity": "unknown",
+      "resource_and_controls": "unknown",
+      "isolated_change": "pass_other_field",
+      "independent_interval": "fail"
+    }
+  ],
+  "results": {
+    "candidates_reviewed": 3,
+    "eligible_pairs": 0,
+    "paired_full_diff_performed": false,
+    "comparative_replay_performed": false
+  },
+  "decisions": {
+    "independent_musical_evidence": "NO-GO",
+    "volatile_editing": "NO-GO",
+    "device_transmission": "NO-GO"
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base aed04f8d8f56db55d11e8175353312d05ab0d9de",
+    "gate": "PASS 11/11",
+    "python_tests": 440,
+    "python_pass": 438,
+    "python_skip": 2,
+    "skip_reason": "Windows symlink privilege unavailable",
+    "android": "NOT RUN: documentation-only gate"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-074/REPORT.md",
+      "bytes": 3599,
+      "sha256": "ba5e49dec57a5bbb2b586f5d7c0ed6a791518c1f670da0104346a520f0fe5f25",
+      "storage": "git"
+    }
+  ]
+}
