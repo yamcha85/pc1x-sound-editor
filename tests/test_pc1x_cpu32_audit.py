@@ -123,19 +123,49 @@ class Cpu32AuditTests(unittest.TestCase):
         routine = cpu.walk(image, BASE)
         field = "filter_coarse_candidate_unverified"
         identity = ("2.02", "f" * 64)
-        claim = dict(os_version=identity[0], image_sha256=identity[1], field=field, scope="toy",
+        claim = dict(os_version=identity[0], image_sha256=identity[1], field=field,
+                     scope=dict(bank="Primary", program_number=1, layer_index=0),
                      load=[BASE + 6, BASE + 0x62], flow=[BASE + 6, BASE + 10],
                      interpretation="signed byte hypothesis")
         claims = [claim, dict(claim, interpretation="lookup hypothesis"), dict(claim, os_version="1.01"),
                   dict(claim, image_sha256="0" * 64), dict(claim, load=[BASE + 6, BASE + 0x63]),
-                  dict(claim, flow=[BASE + 6, BASE + 10, BASE + 12, BASE + 0x70])]
-        result = audit.classify_claims(claims, identity, {field: {(BASE + 6, BASE + 0x62)}}, {BASE: routine})
+                  dict(claim, flow=[BASE + 6, BASE + 10, BASE + 12, BASE + 0x70]),
+                  dict(claim, scope=dict(bank="Primary", program_number=1, layer_index=1))]
+        field_reads = {field: {(BASE + 6, BASE + 0x62)}}
+        contexts = {(field, BASE + 0x62): {(1, 0)}}
+        result = audit.classify_claims(claims, identity, field_reads, {BASE: routine}, contexts)
         self.assertEqual([row["state"] for row in result], [
             "conflicting_interpretations", "conflicting_interpretations", "incompatible_image",
-            "incompatible_image", "unanchored_load", "unresolved_flow",
+            "incompatible_image", "unanchored_load", "unresolved_flow", "incompatible_scope",
         ])
-        self.assertEqual(audit.classify_claims([claim], identity, {field: {(BASE + 6, BASE + 0x62)}},
-                                               {BASE: routine})[0]["state"], "static_route_only")
+        self.assertEqual(audit.classify_claims([claim], identity, field_reads, {BASE: routine}, contexts)[0]["state"],
+                         "static_route_only")
+        with self.assertRaisesRegex(ValueError, "Primary Program"):
+            audit.classify_claims([dict(claim, scope=dict(claim["scope"], arbitrary=True))], identity,
+                                  field_reads, {BASE: routine}, contexts)
+        with self.assertRaisesRegex(ValueError, "audited catalog"):
+            audit.classify_claims([dict(claim, field="made_up")], identity, field_reads, {BASE: routine}, contexts)
+
+    def test_register_overwrite_and_different_load_sites_never_prove_interpretation(self):
+        image = fixture({0: "41f9 00010060 1028 0002 7000 1028 0002 4880 4ed1"})
+        routine = cpu.walk(image, BASE)
+        field = "filter_coarse_candidate_unverified"
+        identity = ("2.02", "f" * 64)
+        address = BASE + 0x62
+        claim = dict(os_version=identity[0], image_sha256=identity[1], field=field,
+                     scope=dict(bank="Primary", program_number=1, layer_index=0),
+                     load=[BASE + 6, address], flow=[BASE + 6, BASE + 10, BASE + 12, BASE + 16],
+                     interpretation="first load is signed")
+        other = dict(claim, load=[BASE + 12, address], flow=[BASE + 12, BASE + 16],
+                     interpretation="second load is a selector")
+        arguments = (identity, {field: {(BASE + 6, address), (BASE + 12, address)}},
+                     {BASE: routine}, {(field, address): {(1, 0)}})
+        result = audit.classify_claims([claim], *arguments)
+        self.assertEqual(result[0]["state"], "static_route_only")
+        self.assertFalse(result[0]["value_flow_verified"])
+        self.assertFalse(result[0]["interpretation_verified"])
+        result = audit.classify_claims([claim, other], *arguments)
+        self.assertEqual([row["state"] for row in result], ["conflicting_interpretations"] * 2)
 
     def test_numeric_pointer_runs_are_detected_without_labelling_access(self):
         records = [BASE + i for i in (0x20, 0x24, 0x28, 0x2c)]

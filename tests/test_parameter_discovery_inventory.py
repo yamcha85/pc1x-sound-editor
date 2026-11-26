@@ -59,6 +59,11 @@ class ParameterDiscoveryInventoryTest(unittest.TestCase):
         self.assertEqual(context["decoded_image_sha256"], provenance["source_sha256"]["decoded_image"])
         mining = sources["factory_mining"]["coverage"]
         holdout = provenance["native_loader"]["traversal"]["holdout"]
+        controls = provenance["factory_provenance"]["layout"]["controls"]
+        self.assertEqual(controls["wrong_os_rejected"], 128)
+        self.assertIn("metadata gate", context["control_scope"]["wrong_os_rejected"])
+        self.assertIn("identity check", context["control_scope"]["wrong_record_rejected"])
+        self.assertIn("structural check", context["control_scope"]["wrong_record_geometry_rejected"])
         self.assertEqual(context["coverage"], dict(
             primary_records=mining["records"], descriptor_windows=mining["bounded_windows"],
             holdout_programs=holdout["records"], holdout_descriptor_windows=holdout["matched_windows"],

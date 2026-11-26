@@ -1,5 +1,6 @@
 """Offline comparison of the PC1 v2.02 update framing with archived Program captures."""
 import argparse
+from io import BytesIO
 import itertools
 import json
 import zipfile
@@ -18,9 +19,10 @@ NAMES = (b"Solar Lead", b"Piano & Strings")
 
 
 def data_blocks(archive):
-    if sha(archive.read_bytes()) != ARCHIVE_202_SHA256:
+    data = archive.read_bytes()
+    if sha(data) != ARCHIVE_202_SHA256:
         raise ValueError("expected the inventoried v2.02 archive")
-    with zipfile.ZipFile(archive) as z:
+    with zipfile.ZipFile(BytesIO(data)) as z:
         midi, = (name for name in z.namelist() if name.lower().endswith(".mid"))
         frames = [row["data"] for row in reconstruct_sysex(z.read(midi))]
     blocks = frames[1:-1]

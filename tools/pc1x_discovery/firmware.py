@@ -5,6 +5,7 @@ import itertools
 import json
 import re
 from pathlib import Path
+from .local_output import new_output, write_json
 
 from .engine import require_keys, strict_load
 from tools.match_pc1x_pc2_fingerprints import inspect_pc1x
@@ -101,7 +102,7 @@ def transform(encoded, operations):
 
 
 def evaluate(inventory, traces, observations):
-    """Validate analyst-normalized traces; execution and disassembly stay outside this tool."""
+    """Score observational fits and identify annotated sites within the stated image."""
     require_keys(inventory, ("version", "sha256", "verified_code", "bytes"), "image inventory")
     if not isinstance(inventory["version"], str) or not SHA256.fullmatch(inventory["sha256"]):
         raise ValueError("invalid firmware identity")
@@ -127,7 +128,8 @@ def evaluate(inventory, traces, observations):
         # establish a code path from an object access to an interpreter.
         chain = tuple(sites.values())
         identity = (trace["version"], trace["image_sha256"]) == (inventory["version"], inventory["sha256"])
-        anchored = len(set(chain)) == 4 and all(type(x) is int and any(a <= x < b for a, b in spans) for x in chain)
+        site_match = (identity and all(type(x) is int and any(a <= x < b for a, b in spans) for x in chain)
+                      and len(set(chain)) == 4)
         candidate = trace["parameter"]
         scores = dict(support=0, contradictions=0, duplicates=0, incompatible=0, support_groups=0)
         compared = {}
@@ -137,7 +139,7 @@ def evaluate(inventory, traces, observations):
             require_keys(row, ("parameter", "version", "scope", "layout", "context", "group", "fingerprint",
                                "encoded", "display", "source"), "observation")
             labels = ("parameter", "version", "scope", "layout", "context")
-            if not identity or not anchored or row["source"] != expected_source or any(
+            if not identity or row["source"] != expected_source or any(
                     row[k] != trace[k] for k in labels):
                 if row["parameter"] == candidate:
                     scores["incompatible"] += 1
@@ -165,28 +167,29 @@ def evaluate(inventory, traces, observations):
                 groups.update(aliases)
                 codes.add(encoded)
         scores["support_groups"] = len(groups)
-        confidence = ("incompatible_image" if not identity else "unanchored" if not anchored else
-                      "contradicted" if scores["contradictions"] else "supported" if len(groups) >= 2 and len(codes) >= 2 else
-                      "insufficient_observations")
-        missing = {
-            "incompatible_image": ["matching version and image hash"],
-            "unanchored": ["verified program-reader path within code spans"],
-            "contradicted": ["explanation for incompatible values"],
-            "insufficient_observations": ["two independent capture groups and distinct input codes"],
-            "supported": ["coverage beyond the sampled codes"],
-        }[confidence]
-        cards.append(dict(trace=trace, scores=scores, confidence=confidence, missing_evidence=missing))
+        fit = ("incompatible_image" if not identity else "contradicted" if scores["contradictions"] else
+               "matched_observations" if len(groups) >= 2 and len(codes) >= 2 else "insufficient_observations")
+        missing = ["verified control-flow edges and value provenance from load to sink"]
+        if not identity:
+            missing.append("matching version and image hash")
+        elif fit == "insufficient_observations":
+            missing.append("two independent capture groups and distinct input codes")
+        elif fit == "contradicted":
+            missing.append("explanation for incompatible values")
+        cards.append(dict(trace=trace, scores=scores, confidence="unanchored" if identity else "incompatible_image",
+                          site_evidence="sites_in_verified_spans" if site_match else "unverified_sites",
+                          static_provenance_verified=False, observational_fit=fit, missing_evidence=missing))
     admitted = {}
     for card in cards:
-        if card["confidence"] != "supported":
+        if card["observational_fit"] != "matched_observations":
             continue
         trace = card["trace"]
         key = tuple(trace[k] for k in ("parameter", "version", "scope", "layout", "context"))
         admitted.setdefault(key, []).append(card)
     for competing in admitted.values():
-        if len(competing) > 1:
+        if len({(card["trace"]["offset"], json.dumps(card["trace"]["operations"], sort_keys=True)) for card in competing}) > 1:
             for card in competing:
-                card["confidence"] = "ambiguous"
+                card["observational_fit"] = "ambiguous"
                 card["missing_evidence"].append("independent observation discriminating competing traces")
     return dict(schema_version=VERSION, storage="local_only", source=inventory,
                 evidence=sorted(cards, key=lambda card: card["trace"]["id"]), writable_fields=0)
@@ -194,8 +197,11 @@ def evaluate(inventory, traces, observations):
 
 def summarize(report):
     states = ("incompatible_image", "unanchored", "contradicted", "supported", "ambiguous", "insufficient_observations")
+    fits = ("incompatible_image", "contradicted", "matched_observations", "ambiguous", "insufficient_observations")
     return dict(schema_version="pc1x-firmware-evidence-summary/1", writable_fields=0,
-                counts={s: sum(c["confidence"] == s for c in report["evidence"]) for s in states})
+                counts={s: sum(c["confidence"] == s for c in report["evidence"]) for s in states},
+                verified_firmware_paths=0,
+                observational_fit_counts={s: sum(c["observational_fit"] == s for c in report["evidence"]) for s in fits})
 
 
 def main():
@@ -214,16 +220,16 @@ def main():
         if args.command == "probe":
             print(json.dumps(probe(args.archive, args.reference_frame.read_bytes()), indent=2, sort_keys=True))
             return
-        if not args.public_summary and any((p / ".git").exists() for p in args.output.resolve().parents):
-            raise ValueError("write private evidence outside Git")
+        protected = (args.input, args.image)
+        new_output(args.output, private=not args.public_summary, inputs=protected)
         data = strict_load(args.input)
         require_keys(data, ("inventory", "traces", "observations"), "trace bundle")
         image = args.image.read_bytes()
         if len(image) != data["inventory"]["bytes"] or sha(image) != data["inventory"]["sha256"]:
             raise ValueError("image hash or size mismatch")
         report = evaluate(**data)
-        args.output.write_text(json.dumps(summarize(report) if args.public_summary else report,
-                                          indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        write_json(args.output, summarize(report) if args.public_summary else report,
+                   private=not args.public_summary, inputs=protected)
     except (OSError, ValueError, TypeError) as exc:
         parser.exit(2, f"{exc}\n")
 

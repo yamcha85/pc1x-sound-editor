@@ -43,7 +43,9 @@ class FirmwareEvidenceTests(unittest.TestCase):
         self.trace["sites"]["load"] = 36
         case = self.report()["evidence"][0]
         self.assertEqual(case["confidence"], "unanchored")
-        self.assertEqual(case["scores"]["support"], 0)
+        self.assertEqual(case["site_evidence"], "unverified_sites")
+        self.assertEqual(case["scores"]["support"], 2)
+        self.assertEqual(case["observational_fit"], "matched_observations")
 
     def test_wrong_version_layout_or_cross_device_evidence_is_excluded(self):
         self.observations[0]["version"] = "synthetic/2"
@@ -51,14 +53,14 @@ class FirmwareEvidenceTests(unittest.TestCase):
         self.observations.append(dict(self.row(128, -256, "editor"), source="PC2_GUI"))
         case = self.report()["evidence"][0]
         self.assertEqual(case["scores"]["incompatible"], 3)
-        self.assertEqual(case["confidence"], "insufficient_observations")
+        self.assertEqual(case["observational_fit"], "insufficient_observations")
         self.trace["image_sha256"] = "0" * 64
         self.assertEqual(self.report()["evidence"][0]["confidence"], "incompatible_image")
 
     def test_unsigned_model_is_contradicted_by_negative_holdout(self):
         self.trace["operations"].pop(0)
         case = self.report()["evidence"][0]
-        self.assertEqual(case["confidence"], "contradicted")
+        self.assertEqual(case["observational_fit"], "contradicted")
         self.assertEqual(case["scores"]["contradictions"], 1)
         self.assertEqual(case["scores"]["support"], 1)
 
@@ -67,14 +69,25 @@ class FirmwareEvidenceTests(unittest.TestCase):
         second.update(id="trace-b", offset=7)
         report = self.report([second, self.trace])
         self.assertEqual([r["trace"]["id"] for r in report["evidence"]], ["trace-a", "trace-b"])
-        self.assertTrue(all(r["confidence"] == "ambiguous" for r in report["evidence"]))
+        self.assertTrue(all(r["observational_fit"] == "ambiguous" and not r["static_provenance_verified"]
+                            for r in report["evidence"]))
 
     def test_duplicate_capture_cannot_supply_independent_support(self):
         self.observations[1]["group"] = self.observations[0]["group"]
         self.observations.append(dict(self.observations[0], group="copied capture"))
         case = self.report()["evidence"][0]
         self.assertEqual(case["scores"]["duplicates"], 1)
-        self.assertEqual(case["confidence"], "insufficient_observations")
+        self.assertEqual(case["observational_fit"], "insufficient_observations")
+
+    def test_matching_observations_and_code_spans_cannot_verify_a_value_path(self):
+        self.inventory["version"] = self.trace["version"] = "2.02"
+        for row in self.observations:
+            row.update(version="2.02", source="PC1X_INDEPENDENT")
+        case = self.report()["evidence"][0]
+        self.assertEqual(case["confidence"], "unanchored")
+        self.assertEqual(case["site_evidence"], "sites_in_verified_spans")
+        self.assertEqual(case["observational_fit"], "matched_observations")
+        self.assertFalse(case["static_provenance_verified"])
 
     def test_private_and_public_schema_and_no_evidence_leak(self):
         report = self.report()
@@ -84,7 +97,9 @@ class FirmwareEvidenceTests(unittest.TestCase):
         validator.validate(report)
         public = summarize(report)
         validator.validate(public)
-        self.assertEqual(public["counts"]["supported"], 1)
+        self.assertEqual(public["counts"]["supported"], 0)
+        self.assertEqual(public["verified_firmware_paths"], 0)
+        self.assertEqual(public["observational_fit_counts"]["matched_observations"], 1)
         self.assertNotIn("toy", json.dumps(public))
         self.assertNotIn(self.inventory["sha256"], json.dumps(public))
 
@@ -104,3 +119,27 @@ class FirmwareEvidenceTests(unittest.TestCase):
             image.write_bytes(bytes(64))
             subprocess.run(args, check=True, capture_output=True)
             self.assertEqual(json.loads(output.read_text()), summarize(self.report()))
+
+    def test_cli_rejects_overwrites_and_private_reports_in_checkouts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source, image, existing = (root / n for n in ("input.json", "toy.bin", "summary.json"))
+            source.write_text(json.dumps(dict(inventory=self.inventory, traces=[self.trace],
+                                              observations=self.observations)))
+            image.write_bytes(bytes(64))
+            existing.write_text("keep")
+            command = [sys.executable, "-m", "tools.pc1x_discovery.firmware", "validate", str(source), str(image)]
+            for target, expected in ((source, "differ from input"), (image, "differ from input"),
+                                     (existing, "new file")):
+                with self.subTest(target=target.name):
+                    before = target.read_bytes()
+                    outcome = subprocess.run(command + [str(target), "--public-summary"], capture_output=True, text=True)
+                    self.assertEqual(outcome.returncode, 2)
+                    self.assertIn(expected, outcome.stderr)
+                    self.assertEqual(target.read_bytes(), before)
+            (root / ".git").write_text("gitdir: a-worktree")
+            output = root / "private.json"
+            outcome = subprocess.run(command + [str(output)], capture_output=True, text=True)
+            self.assertEqual(outcome.returncode, 2)
+            self.assertIn("local_only", outcome.stderr)
+            self.assertFalse(output.exists())

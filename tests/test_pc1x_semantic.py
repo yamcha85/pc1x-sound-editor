@@ -99,6 +99,16 @@ class SemanticTests(unittest.TestCase):
         self.assertEqual(case["holdout_points"], 0)
         self.assertEqual(case["confidence"], "insufficient")
 
+    def test_duplicate_code_and_label_with_unrelated_body_changes_counts_once(self):
+        self.pair("fit", 1, 2, ("1", "2"))
+        self.pair("hold-one", 3, 4, ("3", "4"), group="a", split="holdout", marker=1)
+        self.pair("hold-two", 3, 4, ("3", "4"), group="b", split="holdout", marker=2)
+        case = self.report()["cases"][0]
+        self.assertEqual(case["holdout_capture_points"], 4)
+        self.assertEqual(case["holdout_groups"], 2)
+        self.assertEqual(case["holdout_points"], 2)
+        self.assertEqual(case["duplicate_observations"], 0)
+
     def test_context_errors_induced_and_unknown_are_separate(self):
         self.pair("a", 1, 2, ("1", "2"))
         self.pair("other-condition", 3, 4, ("3", "4"), condition="different selector")
@@ -140,6 +150,7 @@ class SemanticTests(unittest.TestCase):
             received = json.loads(output_path.read_text())
             Draft202012Validator(schema).validate(received)
             self.assertEqual(received, expected)
+            output_path.unlink()
         (self.root / ".git").mkdir()
         result = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)

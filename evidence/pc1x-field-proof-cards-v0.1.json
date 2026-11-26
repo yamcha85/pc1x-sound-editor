@@ -25,6 +25,12 @@
         "expanded_reference_descriptor_start_layer_relative": 182,
         "factory_descriptor_location": "Variable record-relative positions determined by the tag scanner"
       },
+      "control_scope": {
+        "wrong_os_rejected": "Version metadata gate on unchanged record bytes",
+        "wrong_record_rejected": "Independent ROM directory identity check",
+        "wrong_record_geometry_rejected": "Independent structural check of a different record's descriptor positions",
+        "candidate_positions": "17 catalog fields inside the 48-byte descriptor group. The broader 80-byte evidence window includes 28 candidate positions."
+      },
       "descriptor_relative_candidate_positions": {
         "dsp1_function_selector_candidate": 1,
         "filter_coarse_candidate_unverified": 2,

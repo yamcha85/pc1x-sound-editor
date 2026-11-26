@@ -12,6 +12,9 @@
     "state": {
       "enum": ["incompatible_image", "unanchored", "contradicted", "supported", "ambiguous", "insufficient_observations"]
     },
+    "observationState": {
+      "enum": ["incompatible_image", "contradicted", "matched_observations", "ambiguous", "insufficient_observations"]
+    },
     "privateReport": {
       "type": "object",
       "additionalProperties": false,
@@ -47,6 +50,9 @@
       "properties": {
         "trace": { "$ref": "#/$defs/trace" },
         "confidence": { "$ref": "#/$defs/state" },
+        "site_evidence": { "enum": ["sites_in_verified_spans", "unverified_sites"] },
+        "observational_fit": { "$ref": "#/$defs/observationState" },
+        "static_provenance_verified": { "const": false },
         "missing_evidence": { "type": "array", "items": { "$ref": "#/$defs/text" } },
         "scores": {
           "type": "object",
@@ -109,6 +115,13 @@
       "properties": {
         "schema_version": { "const": "pc1x-firmware-evidence-summary/1" },
         "writable_fields": { "const": 0 },
+        "verified_firmware_paths": { "const": 0 },
+        "observational_fit_counts": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/observationState" },
+          "additionalProperties": { "$ref": "#/$defs/count" },
+          "minProperties": 5
+        },
         "counts": {
           "type": "object",
           "additionalProperties": false,

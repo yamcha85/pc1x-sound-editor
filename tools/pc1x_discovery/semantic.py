@@ -1,13 +1,13 @@
 """Infer read-only codec hypotheses from annotated discovery pairs."""
 import argparse
 import hashlib
-import json
 from collections import defaultdict
 from fractions import Fraction
 from pathlib import Path
 import re
 
 from .engine import analyze, require_keys, sample, strict_load
+from .local_output import write_json
 
 CONTEXT = ("program", "slot", "os", "layer", "algorithm")
 DECIMAL = re.compile(r"[+-]?\d+(?:\.\d+|/[1-9]\d*)?")
@@ -180,7 +180,7 @@ def infer(discovery, annotations, directory):
         candidate, source, layout, size, action, *rest = key
         program, slot, os, layer, algorithm, condition, offset, width, kind, unit = rest
         kept, references, duplicates, leakage = independent_points(sorted(rows))
-        train, holdout = sorted(kept["fit"].values()), sorted(kept["holdout"].values())
+        train, holdout = sorted(set(kept["fit"].values())), sorted(set(kept["holdout"].values()))
         values_by_code = defaultdict(set)
         for code, value in train + holdout:
             values_by_code[code].add(value)
@@ -213,6 +213,7 @@ def infer(discovery, annotations, directory):
                       context=dict(program=program, slot=slot, os=os, layer=layer, algorithm=algorithm),
                       condition=condition, offset=offset, width=width, kind=kind, unit=unit,
                       confidence=status, references=references, fit_points=len(train), holdout_points=len(holdout),
+                      fit_capture_points=len(kept["fit"]), holdout_capture_points=len(kept["holdout"]),
                       fit_groups=len({ref["capture_group"] for ref in references if ref["split"] == "fit"}),
                       holdout_groups=len({ref["capture_group"] for ref in references if ref["split"] == "holdout"}),
                       duplicate_observations=duplicates, rejected_pairs=sum(rejected[key].values()),
@@ -268,11 +269,9 @@ def main():
         require_keys(source, ("schema_version", "discovery", "annotations"), "semantic input")
         if source["schema_version"] != "pc1x-semantic-input/1" or not isinstance(source["annotations"], list):
             raise ValueError("unsupported semantic input")
-        if not args.public_summary and any((p / ".git").exists() for p in args.output.resolve().parents):
-            raise ValueError("detailed report is local_only; write it outside a Git worktree")
         report = infer(source["discovery"], source["annotations"], args.input.resolve().parent)
         output = public_summary(report) if args.public_summary else report
-        args.output.write_text(json.dumps(output, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        write_json(args.output, output, private=not args.public_summary, inputs=(args.input,))
     except (ValueError, TypeError, OSError) as exc:
         parser.exit(2, f"{exc}\n")
 

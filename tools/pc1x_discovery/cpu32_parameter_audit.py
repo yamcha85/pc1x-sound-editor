@@ -17,6 +17,7 @@ from . import cpu32_objects as objects
 from . import cpu32_trace as cpu
 from . import factory_miner as miner
 from . import preset_alignment as alignment
+from .engine import strict_load
 
 VERSION = "pc1x-cpu32-parameter-audit/1"
 OS = "2.02"
@@ -255,27 +256,61 @@ def _code_spans(starts):
     return spans
 
 
-def classify_claims(claims, identity, field_reads, routines):
-    """Validate static evidence only. Independent sound observations require a separate review."""
+def _claim_scope(claim):
+    keys = {"os_version", "image_sha256", "field", "scope", "load", "flow", "interpretation"}
+    if (not isinstance(claim, dict) or claim.keys() != keys
+            or not isinstance(claim["os_version"], str) or not claim["os_version"]
+            or not isinstance(claim["image_sha256"], str) or not re.fullmatch(r"[0-9a-f]{64}", claim["image_sha256"])
+            or claim["field"] not in PARAMETERS or not isinstance(claim["interpretation"], str)
+            or not claim["interpretation"].strip()):
+        raise ValueError("invalid static claim or field outside the audited catalog")
+    scope = claim["scope"]
+    if (not isinstance(scope, dict) or scope.keys() != {"bank", "program_number", "layer_index"}
+            or scope["bank"] != "Primary" or type(scope["program_number"]) is not int or not 1 <= scope["program_number"] <= 128
+            or type(scope["layer_index"]) is not int or not 0 <= scope["layer_index"] < 4):
+        raise ValueError("expected a Primary Program number and zero-based layer index")
+    load, flow = claim["load"], claim["flow"]
+    if (not isinstance(load, list) or len(load) != 2 or not isinstance(flow, list) or len(flow) > cpu.MAX_INSTRUCTIONS
+            or not all(type(address) is int and 0 <= address < 1 << 32 for address in load + flow)):
+        raise ValueError("invalid claim load or flow addresses")
+    return scope["program_number"], scope["layer_index"]
+
+
+def _claim_contexts(atlas, roots, dataset):
+    offsets = {row["id"]: row["relative_offset"] - miner.MARKER for row in atlas["fields"] if row["id"] in PARAMETERS}
+    contexts = defaultdict(set)
+    for root, row in zip(roots, dataset["records"], strict=True):
+        for layer, window in enumerate(row["windows"]):
+            for field, position in offsets.items():
+                contexts[(field, root + window["descriptor_offset"] + position)].add((row["number"], layer))
+    return contexts
+
+
+def classify_claims(claims, identity, field_reads, routines, contexts):
+    """Recognize an anchored load and its adjacent CFG edges without proving value flow."""
+    if not isinstance(claims, (list, tuple)):
+        raise ValueError("expected an array of static claims")
     results = []
+    supported = defaultdict(list)
     for claim in claims:
+        scope = _claim_scope(claim)
         flow = claim["flow"]
         if (claim["os_version"], claim["image_sha256"]) != identity:
             state = "incompatible_image"
         elif tuple(claim["load"]) not in field_reads.get(claim["field"], ()):
             state = "unanchored_load"
+        elif contexts.get((claim["field"], claim["load"][1])) != {scope}:
+            state = "incompatible_scope"
         elif (len(flow) < 2 or flow[0] != claim["load"][0]
               or not any(all(b in r.nodes and b in r.successors.get(a, ()) for a, b in zip(flow, flow[1:]))
                          for r in routines.values() if flow[0] in r.nodes)):
             state = "unresolved_flow"
         else:
             state = "static_route_only"
-        results.append(dict(claim=claim, state=state))
-    supported = defaultdict(list)
-    for row in results:
-        if row["state"] == "static_route_only":
-            claim = row["claim"]
-            supported[(claim["field"], tuple(claim["load"]), claim["scope"])].append(row)
+        row = dict(claim=claim, state=state, value_flow_verified=False, interpretation_verified=False)
+        results.append(row)
+        if state == "static_route_only":
+            supported[(claim["field"], scope)].append(row)
     for group in supported.values():
         if len({row["claim"]["interpretation"] for row in group}) > 1:
             for row in group:
@@ -333,7 +368,8 @@ def audit(archive, captures, claims=()):
             (width, position - miner.MARKER)]),
             expanded_layer_displacement=len(provenance["displacement_candidates"][(width, position)]),
             anchored_reads=len(readers[label]))
-    claims_report = classify_claims(claims, (OS, hashes["decoded_image"]), readers, routines)
+    contexts = _claim_contexts(atlas, program_roots, dataset) if claims else {}
+    claims_report = classify_claims(claims, (OS, hashes["decoded_image"]), readers, routines, contexts)
     instruction_blocks = Counter((site - base) // alignment.BLOCK_SIZE + 1 for site in starts)
     spans = _code_spans(starts)
     summary = dict(
@@ -425,7 +461,7 @@ def main():
     args = parser.parse_args()
     try:
         output = miner.local_destination(args.local_output) if args.local_output else None
-        claims = json.loads(args.claims.read_bytes()) if args.claims else []
+        claims = strict_load(args.claims) if args.claims else []
         summary, detail = audit(args.archive, (args.solar.read_bytes(), args.piano.read_bytes()), claims)
         if output:
             with output.open("x", encoding="utf-8", newline="\n") as file:

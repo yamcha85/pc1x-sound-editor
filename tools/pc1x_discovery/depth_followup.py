@@ -2,9 +2,12 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
+import re
+from tempfile import TemporaryDirectory
 
 from .engine import analyze, strict_load
+from .local_output import private_path, write_json
 from .semantic import infer, public_summary
 
 BODY_START = 50374
@@ -17,8 +20,60 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify(ledger, scratch):
-    baseline_archive = (scratch / ledger["baseline"]).read_bytes()
+def ledger_path(directory, value):
+    if not isinstance(value, str) or not value:
+        raise ValueError("ledger paths must be relative filenames")
+    named, windows = Path(value), PureWindowsPath(value)
+    if named.is_absolute() or windows.anchor or ".." in named.parts or ".." in windows.parts:
+        raise ValueError("ledger path escapes its directory")
+    directory = Path(directory).resolve()
+    current = directory
+    for piece in named.parts:
+        current = current / piece
+        if current.is_symlink():
+            raise ValueError("ledger paths must not follow symlinks")
+    if not current.resolve().is_relative_to(directory) or not current.is_file():
+        raise ValueError("ledger input is not a contained file")
+    return current
+
+
+def preflight(ledger, directory):
+    baseline = ledger_path(directory, ledger["baseline"])
+    restores = {name: ledger_path(directory, row["archive"]) for name, row in ledger["restores"].items()}
+    files = []
+    ids = {"depth-control"}
+    for row in ledger["samples"]:
+        ident = row["id"]
+        if not isinstance(ident, str) or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", ident) is None:
+            raise ValueError("invalid ledger sample ID")
+        canonical = ident.casefold()
+        if canonical in ids:
+            raise ValueError("duplicate ledger sample ID")
+        ids.add(canonical)
+        files.append((ledger_path(directory, row["archive"]), ledger_path(directory, row["screenshot"])))
+    return baseline, restores, files
+
+
+def labels_by_code(observations):
+    fields = {field: {} for field in FIELDS}
+    for row in observations:
+        labels = fields[row["field"]]
+        code, cents = row["signed_code"], row["cents"]
+        if code in labels and labels[code] != cents:
+            raise ValueError("conflicting labels for the same field and signed code")
+        labels[code] = cents
+    return fields
+
+
+def verify(ledger, directory):
+    inputs = preflight(ledger, directory)
+    with TemporaryDirectory(prefix="pc1x-depth-") as temporary:
+        return _verify(ledger, inputs, private_path(temporary))
+
+
+def _verify(ledger, inputs, scratch):
+    baseline_path, restore_paths, sample_paths = inputs
+    baseline_archive = baseline_path.read_bytes()
     if digest(baseline_archive) != ledger["baseline_sha256"]:
         raise ValueError("baseline SHA-256 mismatch")
     experiments, annotations, observations = [], [], []
@@ -29,7 +84,8 @@ def verify(ledger, scratch):
         if len(body) != BODY_BYTES:
             raise ValueError("invalid archive or Solar Lead body")
         file = scratch / (ident + ".body")
-        file.write_bytes(body)
+        with file.open("xb") as output:
+            output.write(body)
         return dict(path=file.name, sha256=digest(body), codec="decoded_body", bytes=len(body),
                     body_bytes=len(body), program="Solar Lead", slot="PC2 editor object",
                     os="PC2 Manager 1.1", layer=0, algorithm="1 / 2POLE LOWPASS", timestamp=None)
@@ -37,15 +93,15 @@ def verify(ledger, scratch):
     baseline = save_body("depth-control", baseline_archive)
     restored = {}
     for name, info in ledger["restores"].items():
-        post = (scratch / info["archive"]).read_bytes()
+        post = restore_paths[name].read_bytes()
         if digest(post) != info["sha256"]:
             raise ValueError(f"{name}: restore hash mismatch")
         restored[name] = post == baseline_archive
-    for row in ledger["samples"]:
+    for row, (archive, screenshot) in zip(ledger["samples"], sample_paths, strict=True):
         name, field = row["id"], row["field"]
         offset, candidate = FIELDS[field]
-        modified = (scratch / row["archive"]).read_bytes()
-        image = (scratch / row["screenshot"]).read_bytes()
+        modified = archive.read_bytes()
+        image = screenshot.read_bytes()
         if digest(modified) != row["sha256"] or digest(image) != row["screenshot_sha256"]:
             raise ValueError(f"{name}: archive or screenshot hash mismatch")
         if len(modified) != len(baseline_archive):
@@ -61,17 +117,14 @@ def verify(ledger, scratch):
                                 capture_group=f"offline-sweep-{field}", split="fit"))
         code = int.from_bytes(modified[BODY_START + offset:BODY_START + offset + 1], "big", signed=True)
         observations.append(dict(field=field, signed_code=code, cents=row["cents"]))
+    fields = labels_by_code(observations)
     diff = analyze(discovery, scratch)
     semantic = infer(discovery, annotations, scratch)
-    left = {-o["signed_code"]: -o["cents"] for o in observations
-            if o["field"] == "source1" and o["signed_code"] <= 0}
-    right = {o["signed_code"]: o["cents"] for o in observations
-             if o["field"] == "source2_max" and o["signed_code"] >= 0}
+    left = {-code: -cents for code, cents in fields["source1"].items() if code <= 0}
+    right = {code: cents for code, cents in fields["source2_max"].items() if code >= 0}
     matched = sorted(left.keys() & right.keys())
-    source1_positive = {o["signed_code"]: o["cents"] for o in observations
-                        if o["field"] == "source1" and o["signed_code"] > 0}
-    source2_negative = {-o["signed_code"]: -o["cents"] for o in observations
-                        if o["field"] == "source2_max" and o["signed_code"] < 0}
+    source1_positive = {code: cents for code, cents in fields["source1"].items() if code > 0}
+    source2_negative = {-code: -cents for code, cents in fields["source2_max"].items() if code < 0}
     cross_sign_checks = [value == left[code] for code, value in source1_positive.items() if code in left]
     cross_sign_checks += [value == right[code] for code, value in source2_negative.items() if code in right]
     summaries = dict(isolated_pairs=len(observations), restores_byte_identical=restored,
@@ -86,12 +139,15 @@ def verify(ledger, scratch):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ledger", type=Path)
+    parser.add_argument("--local-output", type=Path)
     args = parser.parse_args()
-    path = args.ledger.resolve()
-    if any((parent / ".git").exists() for parent in path.parents):
-        parser.error("place the private ledger and archive copies outside a Git worktree")
-    summary, detailed = verify(strict_load(path), path.parent)
-    (path.parent / "depth-followup-local.json").write_text(json.dumps(detailed, indent=2) + "\n", encoding="utf-8")
+    try:
+        path = private_path(args.ledger)
+        summary, detailed = verify(strict_load(path), path.parent)
+        if args.local_output:
+            write_json(args.local_output, detailed, private=True, inputs=(path,))
+    except (OSError, ValueError, KeyError) as exc:
+        parser.exit(2, f"{exc}\n")
     print(json.dumps(summary, sort_keys=True))
 
 

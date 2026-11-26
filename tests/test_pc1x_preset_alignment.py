@@ -1,5 +1,9 @@
+from io import BytesIO
 import unittest
+from unittest.mock import Mock, patch
+from zipfile import ZipFile
 
+from tools.pc1x_discovery import preset_alignment as alignment
 from tools.pc1x_discovery.preset_alignment import (
     BLOCK_SIZE, aligned_block, dsp_descriptors, encode_stream, match_descriptors,
     phase_payload, primary_records,
@@ -39,6 +43,21 @@ class PresetAlignmentTests(unittest.TestCase):
                         self.bank[:2] + b"\0\x0c" + self.bank[4:]):
             with self.assertRaises(ValueError):
                 primary_records(corrupt)
+
+    def test_hash_and_parse_use_the_same_archive_snapshot(self):
+        snapshot = BytesIO()
+        with ZipFile(snapshot, "w") as zip_file:
+            zip_file.writestr("test.mid", b"synthetic MIDI")
+        data = snapshot.getvalue()
+        archive = Mock()
+        archive.read_bytes.side_effect = (data, b"changed archive")
+        blocks = [bytes([i]) for i in range(31)]
+        frames = [dict(data=value) for value in [b"start", *blocks, *blocks[27:31], b"end"]]
+        with patch.object(alignment, "ARCHIVE_202_SHA256", alignment.sha(data)), \
+                patch.object(alignment, "reconstruct_sysex", return_value=frames) as reconstruct:
+            self.assertEqual(alignment.data_blocks(archive), blocks)
+        archive.read_bytes.assert_called_once_with()
+        reconstruct.assert_called_once_with(b"synthetic MIDI")
 
     def test_descriptor_controls_and_partial_matches(self):
         body = bytearray(1218)

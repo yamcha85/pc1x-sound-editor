@@ -198,6 +198,16 @@
                 "type": "integer",
                 "minimum": 0
               },
+              "fit_capture_points": {
+                "description": "Distinct fit bodies with a label before grouping equal code and label pairs.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "holdout_capture_points": {
+                "description": "Distinct holdout bodies with a label before grouping equal code and label pairs.",
+                "type": "integer",
+                "minimum": 0
+              },
               "fit_groups": {
                 "type": "integer",
                 "minimum": 0
