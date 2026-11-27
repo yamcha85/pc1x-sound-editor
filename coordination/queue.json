@@ -1692,13 +1692,13 @@
       "task_file": "coordination/tasks/PC1X-083-frq-indirect-consumer.md",
       "result_dir": "coordination/results/PC1X-083",
       "created_at_utc": "2026-11-27T22:28:00Z",
-      "updated_at_utc": "2026-11-27T22:41:23Z",
+      "updated_at_utc": "2026-11-27T22:46:14Z",
       "claimed_at_utc": "2026-11-27T22:32:13Z",
       "submitted_at_utc": "2026-11-27T22:41:23Z",
       "completed_at_utc": null,
       "blocking_reason": null,
       "result_branch": "codex/pc1x-083",
-      "result_commit": "2223639e3612ee66359d59932c4c1915bacb5d91",
+      "result_commit": "fc140cc0ace4c66da6cbeb5d8f7ed92e8bb09a7c",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/21"
     }
   ]
