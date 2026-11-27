@@ -1,0 +1,109 @@
+{
+  "task": "PC1X-076",
+  "tested_source_commit": "41b797f8ba1e3cee38dec4e57d9d945b74a5e7df",
+  "base_main": "92a2d50",
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/pc2orch400.zip",
+      "bytes": 984951,
+      "sha256": "c5275523a2e9320d65576cc4caecec2ead8d2d3dc91e4a0e448201f683b89453",
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-076/REPORT.md",
+      "bytes": 4852,
+      "sha256": "4770429e451803db0223e01f33903a2d3d228bd41e8e93cb4065578f3092c5aa",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-076/summary.json",
+      "bytes": 1886,
+      "sha256": "22992e12841762f6eedc113c9c6bebf53e5c5bfeeb846379c4f7ecf7c91eda22",
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc2_firmware_probe.py",
+      "bytes": 5882,
+      "sha256": "f2eb56011d4d71c21cb973713fdeb456b34beace344c48e782649ffa64f6ec68",
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/Pc2Calibrate.java",
+      "bytes": 2031,
+      "sha256": "b70f67db1ac4a558764485a0556c72f86f7b04a065a2aec5629e4555cf90a594",
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc2_firmware_probe.py",
+      "bytes": 1599,
+      "sha256": "79318811abfa230965af671469c0805072360a25bd8727ab5b88497e3cf94dd4",
+      "storage": "git"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/pc2-image.bin",
+      "bytes": 2031616,
+      "sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/calibration-sites-local.json",
+      "bytes": 62,
+      "sha256": "2ed0cae4c149649e25cd9a07dda02a7aa170733de9f6e0f59a427e6126fe2028",
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/ghidra-pc1-summary.json",
+      "bytes": 85,
+      "sha256": "59420a1200d623e074c3cf146da0298926705789ac8d5b89dcc8711e9d87313b",
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/ghidra-pc2-summary.json",
+      "bytes": 86,
+      "sha256": "9e190a2ed31a35cf5788c05f794353b996fabd0dadbd0c79cf0df66ac63d2c67",
+      "storage": "local_only"
+    }
+  ],
+  "environment": {
+    "ghidra_version": "12.2",
+    "ghidra_zip_sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+    "language": "68000:BE:32:CPU32",
+    "jdk": "Temurin 25.0.5.1+2",
+    "python": "3.12.14",
+    "cpu32_base": 65536
+  },
+  "source_package": "https://kurzweil.com/wp-content/uploads/2019/10/pc2orch400.zip",
+  "verification": {
+    "command": "python tools/run_task_checks.py",
+    "gate": "PASS 12/12",
+    "python_total": 442,
+    "python_pass": 440,
+    "python_skip": 2,
+    "skip_reason": "Windows denied symlink creation",
+    "android": "PASS JVM, debug and instrumentation APK builds",
+    "pc2_probe_repeats": 2,
+    "pc2_summary_equal": true,
+    "ghidra_pc1_calibration": true,
+    "ghidra_pc2_calibration": true
+  },
+  "results": {
+    "pc2_blocks": 31,
+    "exact_roundtrips": 31,
+    "candidate_records": 128,
+    "rooted_lowpass_references": 0,
+    "pc2_mapping": "unknown",
+    "pc1_mapping": "not attempted: PC2 mapping absent",
+    "pc1x_os101": "unknown",
+    "independent_hardware_dsp_context": "unknown",
+    "readiness": "NOT READY",
+    "writable_fields": 0
+  }
+}

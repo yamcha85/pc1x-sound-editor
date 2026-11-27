@@ -1,0 +1,67 @@
+{
+  "architecture_verified": false,
+  "archive_sha256": "c5275523a2e9320d65576cc4caecec2ead8d2d3dc91e4a0e448201f683b89453",
+  "blocks": 31,
+  "candidate_bank": {
+    "anchors": {
+      "Classic E Piano": {
+        "candidate_descriptor_groups": 3,
+        "first_selector_distinct": 2,
+        "record_bytes": 600,
+        "second_selector_distinct": 3
+      },
+      "Retro Roto": {
+        "candidate_descriptor_groups": 3,
+        "first_selector_distinct": 1,
+        "record_bytes": 640,
+        "second_selector_distinct": 1
+      }
+    },
+    "following_family": "0xaa",
+    "sequential_records": 128,
+    "unique_names": 128
+  },
+  "candidate_base": 65536,
+  "exact_roundtrips": 31,
+  "framed_entries": 803,
+  "image_bytes": 2031616,
+  "image_sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+  "labels": {
+    "2POLE": 0,
+    "Classic E Piano": 1,
+    "LOWPASS": 3,
+    "LoPass": 2,
+    "Retro Roto": 1
+  },
+  "lowpass_absolute_reference_words": 1,
+  "lowpass_rooted_instruction_references": 0,
+  "map_tests": {
+    "raw_absolute_words": 54,
+    "rooted_absolute_sites": 19,
+    "tested_maps": [
+      {
+        "delta": 0,
+        "raw_targets_at_framed_entries": 7,
+        "rooted_absolute_sites_at_code": 19,
+        "rooted_absolute_sites_at_framed_entries": 6
+      },
+      {
+        "delta": 2,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 5,
+        "rooted_absolute_sites_at_framed_entries": 0
+      },
+      {
+        "delta": 256,
+        "raw_targets_at_framed_entries": 0,
+        "rooted_absolute_sites_at_code": 8,
+        "rooted_absolute_sites_at_framed_entries": 0
+      }
+    ]
+  },
+  "midi_bytes": 2342043,
+  "midi_sha256": "37abef8611ecec8bb1bd6002434ab91fe4fb878100e0c7fd07fe3b6553e027c4",
+  "reachable_instructions": 56645,
+  "selector_to_display_verified": false,
+  "writability": 0
+}
