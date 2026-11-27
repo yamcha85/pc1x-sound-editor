@@ -1568,7 +1568,7 @@
       "id": "PC1X-078",
       "title": "Riscontro indipendente parser KRZ",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-077",
         "C-PC1X-067"
@@ -1577,14 +1577,14 @@
       "task_file": "coordination/tasks/PC1X-078-krz-parser-semantic-crosscheck.md",
       "result_dir": "coordination/results/PC1X-078",
       "created_at_utc": "2026-11-27T18:57:11Z",
-      "updated_at_utc": "2026-11-27T19:23:11Z",
+      "updated_at_utc": "2026-11-27T19:26:03Z",
       "claimed_at_utc": "2026-11-27T19:14:24Z",
       "submitted_at_utc": "2026-11-27T19:23:11Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-27T19:26:03Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-078",
       "result_commit": "30abfbd67781268d5933c6f6334d9c80162ecda7",
-      "review_note": "Pre-register external FRQ predictions against retained PC2 ledger and known PC1X coordinates, no refit/trace/hardware; explicitly retain cross-model contradictions. Do not interrupt 077.",
+      "review_note": "Accepted structural geometry and explicit NO-GO only. Merge ce8904b0e34ca2de62bc498d92bec57ec210b9d6; PR #16 review 7226518876. 7 prior pins matched, depth ledger hash local-only not independently matched, 5/5 aggregate checks. Three retained ROM witnesses, 4/4 expanded tags in both sources, no new consumer proof. External FRQ 0/28 tested, 28 UNKNOWN. Codex reports gate 12/12, 446 Python pass +2 skip, targeted 3/3, JVM/APK builds; not independently rerun. CI runner0/steps0, not certified. Zero writable fields. 079 unblocked; 080 P1 solely closes source availability/FRQ gap with verified locator, no repeat geometry.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/16"
     },
     {
@@ -1610,6 +1610,27 @@
       "result_branch": null,
       "result_commit": null,
       "review_note": "One lawful distinct PC2 Program, existing Solar Lead positive anchor; classify real dependencies and generate non-applicable read-only conversion plan. Start only after 078 accepted. No installable output, parameter promotion, Android changes, hardware or PC3-070 resumption."
+    },
+    {
+      "id": "PC1X-080",
+      "title": "Completamento mirato confronto FRQ da sorgente fissato",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-078"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-080-frq-source-availability-completion.md",
+      "result_dir": "coordination/results/PC1X-080",
+      "created_at_utc": "2026-11-27T19:26:03Z",
+      "updated_at_utc": "2026-11-27T19:26:03Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Two exact source locators, verified coordinator access to krznames.cpp, pinned blobs. Only missing FRQ comparisons; no geometry repeats. 079 P0 first; stop if source unavailable."
     }
   ]
 }
