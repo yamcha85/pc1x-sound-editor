@@ -1638,7 +1638,7 @@
       "id": "PC1X-081",
       "title": "Completamento FRQ con pin sorgente corretto",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-080"
       ],
@@ -1646,14 +1646,15 @@
       "task_file": "coordination/tasks/PC1X-081-frq-corrected-source-comparison.md",
       "result_dir": "coordination/results/PC1X-081",
       "created_at_utc": "2026-11-27T19:43:32Z",
-      "updated_at_utc": "2026-11-27T19:45:32Z",
+      "updated_at_utc": "2026-11-27T19:51:45Z",
       "claimed_at_utc": "2026-11-27T19:45:32Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-27T19:51:45Z",
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_branch": null,
-      "result_commit": null,
-      "review_note": "Both local files already acquired and actual Git blobs independently verified against public tree. Corrected coordinator typo with errata. Execute only missing 28 Depth +5 Coarse comparisons; no new acquisition or geometry."
+      "result_branch": "codex/pc1x-081",
+      "result_commit": "748c855853965c04e00d7094d349c8baea3553bf",
+      "review_note": "Both local files already acquired and actual Git blobs independently verified against public tree. Corrected coordinator typo with errata. Execute only missing 28 Depth +5 Coarse comparisons; no new acquisition or geometry.",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/19"
     }
   ]
 }
