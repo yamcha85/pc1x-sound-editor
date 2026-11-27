@@ -1523,7 +1523,7 @@
       "id": "PC1X-076",
       "title": "Ancoraggio semantico DSP dal firmware PC2",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-075"
       ],
@@ -1531,14 +1531,14 @@
       "task_file": "coordination/tasks/PC1X-076-pc2-native-editor-dsp-anchor.md",
       "result_dir": "coordination/results/PC1X-076",
       "created_at_utc": "2026-11-26T23:04:28Z",
-      "updated_at_utc": "2026-11-26T23:20:50Z",
+      "updated_at_utc": "2026-11-27T18:49:00Z",
       "claimed_at_utc": "2026-11-26T23:08:46Z",
       "submitted_at_utc": "2026-11-26T23:20:50Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-27T18:49:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-076",
       "result_commit": "5788bcc84b8f5016c5ab7a7bcd1121849296d916",
-      "review_note": "Distinct approach: native PC2 editor mapping anchored by two documented DSP examples, compare one routine to PC1 OS2.02, explicitly separate OS1.01. One official PC2 package, bounded scope; stop if no mapping. Offline only.",
+      "review_note": "Accepted PC2 extraction and bounded Ghidra CPU32 calibration only, semantic NO-GO. Merge 0f65b768049c90bab4812b73d3ea256519f5c2e1; PR #14 review 7225924330. Independent aggregate checks 15/15. Codex reports gate 12/12, 440 Python pass +2 skip, JVM/build PASS and repeat probe; not independently rerun. CI no runner/steps, not certified. PC2 map remains candidate, absolute xrefs negative only in bounded graph; no selector mapping, no verified PC1 match, OS1.01 UNKNOWN, H-PC1X-004 NOT READY. Coordinator to evaluate independent descriptor-level semantic anchor, no blind trace continuation.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/14"
     }
   ]
