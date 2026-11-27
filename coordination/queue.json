@@ -1545,7 +1545,7 @@
       "id": "PC1X-077",
       "title": "Triangolazione Solar Lead documentato",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-076",
         "C-PC1X-066"
@@ -1554,14 +1554,14 @@
       "task_file": "coordination/tasks/PC1X-077-solar-lead-cross-model-anchor.md",
       "result_dir": "coordination/results/PC1X-077",
       "created_at_utc": "2026-11-27T18:49:00Z",
-      "updated_at_utc": "2026-11-27T19:05:55Z",
+      "updated_at_utc": "2026-11-27T19:10:16Z",
       "claimed_at_utc": "2026-11-27T18:55:13Z",
       "submitted_at_utc": "2026-11-27T19:05:55Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-27T19:10:16Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-077",
       "result_commit": "7005541dfbc000b1c03fce21a9dc4c6e97f160b9",
-      "review_note": "Single bounded cross-source descriptor comparison for documented Solar Lead; full 16-bit keymap IDs only if anchored, distinguish four models/versions and negative controls. No new trace, acquisition or GUI experiments; no promotion or hardware.",
+      "review_note": "Accepted structural convergence only: merge 270a9fc5532694bb3d6e0fab86668a8c57b07564; review PR #15 comment 7226257776. 15/15 independent aggregate checks, fixed inputs and negative controls. Four ordered 48-byte groups exact across four Solar Lead sources; +162 full keymap prediction matches expanded sources, +158 differs first layer. ROM keymap projection and PC1X consumer semantics UNKNOWN. Shared preset ancestry possible. compare() fixed-length scope only. Codex reports gate 12/12, 443 Python pass +2 skip, targeted 3/3, JVM and APK builds PASS; not independently rerun. CI no runner/steps, not certified. Zero promotion, H-PC1X-004 not activated. 078 remains next priority.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/15"
     },
     {
