@@ -1568,7 +1568,7 @@
       "id": "PC1X-078",
       "title": "Riscontro indipendente parser KRZ",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-077",
         "C-PC1X-067"
@@ -1577,14 +1577,15 @@
       "task_file": "coordination/tasks/PC1X-078-krz-parser-semantic-crosscheck.md",
       "result_dir": "coordination/results/PC1X-078",
       "created_at_utc": "2026-11-27T18:57:11Z",
-      "updated_at_utc": "2026-11-27T19:14:24Z",
+      "updated_at_utc": "2026-11-27T19:23:11Z",
       "claimed_at_utc": "2026-11-27T19:14:24Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-27T19:23:11Z",
       "completed_at_utc": null,
       "blocking_reason": null,
-      "result_branch": null,
-      "result_commit": null,
-      "review_note": "Pre-register external FRQ predictions against retained PC2 ledger and known PC1X coordinates, no refit/trace/hardware; explicitly retain cross-model contradictions. Do not interrupt 077."
+      "result_branch": "codex/pc1x-078",
+      "result_commit": "30abfbd67781268d5933c6f6334d9c80162ecda7",
+      "review_note": "Pre-register external FRQ predictions against retained PC2 ledger and known PC1X coordinates, no refit/trace/hardware; explicitly retain cross-model contradictions. Do not interrupt 077.",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/16"
     },
     {
       "id": "PC1X-079",
