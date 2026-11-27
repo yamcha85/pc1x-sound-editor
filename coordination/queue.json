@@ -1660,7 +1660,7 @@
       "id": "PC1X-082",
       "title": "Ancoraggio tabella FRQ e consumer nei firmware PC1/PC2",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-076",
         "PC1X-077",
@@ -1670,14 +1670,14 @@
       "task_file": "coordination/tasks/PC1X-082-frq-firmware-table-anchor.md",
       "result_dir": "coordination/results/PC1X-082",
       "created_at_utc": "2026-11-27T19:54:25Z",
-      "updated_at_utc": "2026-11-27T20:05:29Z",
+      "updated_at_utc": "2026-11-27T22:07:00Z",
       "claimed_at_utc": "2026-11-27T19:55:58Z",
       "submitted_at_utc": "2026-11-27T20:05:29Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-27T22:07:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-082",
       "result_commit": "da139c2e5bd8d8e7103dcace5e1aee3864fbc440",
-      "review_note": "Pre-register four exact numeric table representations from verified local Orkid source; bounded cross-firmware search and negative controls, only unique hit permits targeted consumer check. No repeat 069/073, no broad tracing, no OS1.01 inference or write/hardware.",
+      "review_note": "Accepted exact shared data anchor and bounded negative reference audit only. Merge 2a3cfbf265b4494b7a83d5fc1da1fcaeae3fa839; PR #20 review 7229061825. 15/15 independent metadata/source checks. Full 255 signed16 table unique in both pinned images, positive half nested, no signed32/swapped hits. Same image offset reported, not independently inspected. Zero decoded references in prior bounded graphs, consumer/DSP field UNKNOWN; 110/101 raw longword coincidences not reads. Reference audit relies on precomputed uniqueness list; reproduce initial scan. Codex reports gate 12/12, 459 Python pass +2 skip, targeted 5/5, JVM/APK; local binary scans/tests not independently rerun. CI runner0/steps0, not certified. No OS1.01 transfer, no promotion, hardware or app changes.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/20"
     }
   ]
