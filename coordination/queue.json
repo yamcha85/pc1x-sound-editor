@@ -1684,7 +1684,7 @@
       "id": "PC1X-083",
       "title": "Ancorare il consumer indiretto della tabella FRQ",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-082"
       ],
@@ -1692,8 +1692,8 @@
       "task_file": "coordination/tasks/PC1X-083-frq-indirect-consumer.md",
       "result_dir": "coordination/results/PC1X-083",
       "created_at_utc": "2026-11-27T22:28:00Z",
-      "updated_at_utc": "2026-11-27T22:28:00Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-27T22:32:13Z",
+      "claimed_at_utc": "2026-11-27T22:32:13Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
