@@ -1540,6 +1540,28 @@
       "result_commit": "5788bcc84b8f5016c5ab7a7bcd1121849296d916",
       "review_note": "Accepted PC2 extraction and bounded Ghidra CPU32 calibration only, semantic NO-GO. Merge 0f65b768049c90bab4812b73d3ea256519f5c2e1; PR #14 review 7225924330. Independent aggregate checks 15/15. Codex reports gate 12/12, 440 Python pass +2 skip, JVM/build PASS and repeat probe; not independently rerun. CI no runner/steps, not certified. PC2 map remains candidate, absolute xrefs negative only in bounded graph; no selector mapping, no verified PC1 match, OS1.01 UNKNOWN, H-PC1X-004 NOT READY. Coordinator to evaluate independent descriptor-level semantic anchor, no blind trace continuation.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/14"
+    },
+    {
+      "id": "PC1X-077",
+      "title": "Triangolazione Solar Lead documentato",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-076",
+        "C-PC1X-066"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-077-solar-lead-cross-model-anchor.md",
+      "result_dir": "coordination/results/PC1X-077",
+      "created_at_utc": "2026-11-27T18:49:00Z",
+      "updated_at_utc": "2026-11-27T18:49:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Single bounded cross-source descriptor comparison for documented Solar Lead; full 16-bit keymap IDs only if anchored, distinguish four models/versions and negative controls. No new trace, acquisition or GUI experiments; no promotion or hardware."
     }
   ]
 }
