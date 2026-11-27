@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-11-26",
+  "last_planned_date": "2026-11-27",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -1679,6 +1679,24 @@
       "result_commit": "da139c2e5bd8d8e7103dcace5e1aee3864fbc440",
       "review_note": "Accepted exact shared data anchor and bounded negative reference audit only. Merge 2a3cfbf265b4494b7a83d5fc1da1fcaeae3fa839; PR #20 review 7229061825. 15/15 independent metadata/source checks. Full 255 signed16 table unique in both pinned images, positive half nested, no signed32/swapped hits. Same image offset reported, not independently inspected. Zero decoded references in prior bounded graphs, consumer/DSP field UNKNOWN; 110/101 raw longword coincidences not reads. Reference audit relies on precomputed uniqueness list; reproduce initial scan. Codex reports gate 12/12, 459 Python pass +2 skip, targeted 5/5, JVM/APK; local binary scans/tests not independently rerun. CI runner0/steps0, not certified. No OS1.01 transfer, no promotion, hardware or app changes.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/20"
+    },
+    {
+      "id": "PC1X-083",
+      "title": "Ancorare il consumer indiretto della tabella FRQ",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-082"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-083-frq-indirect-consumer.md",
+      "result_dir": "coordination/results/PC1X-083",
+      "created_at_utc": "2026-11-27T22:28:00Z",
+      "updated_at_utc": "2026-11-27T22:28:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
