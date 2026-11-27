@@ -1,0 +1,101 @@
+{
+  "task": "PC1X-083",
+  "base_main": "6a62ae69b1c33dbf2fea2e2b31d879d8751ae7f4",
+  "preregistration_commit": "bb8ae32363d9c02a7d256d83731388a0821c2d77",
+  "tested_source_commit": "0942a695de911b173f5510a9d0264227f3f26775",
+  "inputs": {
+    "source_git_blobs": [
+      "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+      "dc32516d7d9149960e77e7700f58c371d271d084"
+    ],
+    "pc1_image_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "pc2_image_sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "pc1_prior_graph_sha256": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9",
+    "pc2_calibration_sha256": "2ed0cae4c149649e25cd9a07dda02a7aa170733de9f6e0f59a427e6126fe2028",
+    "preflight_offsets_sha256": "85ca0651190f8aca2eca036d4542db745067267556d206c8c7e5bd08e4da159f",
+    "storage": "local_only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-083/preregistration.json",
+      "sha256": "ad83e56e5065141acc1401f524363d1db8b2627dba5738fc32874b95fc3d8ee5",
+      "bytes": 1621,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-083/REPORT.md",
+      "sha256": "224ca2bc7faed4b13f630dab25bc1cbba0e091b1ac923bf2546f6e3577e56739",
+      "bytes": 5013,
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/frq_indirect_probe.py",
+      "sha256": "09698748a3c339dfbf2ecdf3fef58c6a7c928b5071e1354b9a590d88d0dad545",
+      "bytes": 10705,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_frq_indirect_probe.py",
+      "sha256": "5f8753fd6bcdd54f475f3a20f45b2e85279a1e339c60677b3326199361eb1526",
+      "bytes": 3355,
+      "storage": "git"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-083/preflight-offsets.json",
+      "sha256": "85ca0651190f8aca2eca036d4542db745067267556d206c8c7e5bd08e4da159f",
+      "bytes": 1125,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-083/indirect-details.json",
+      "sha256": "76d405a78db15a5ee5f59f3be29c60bc215bf5fac76b56902cbe950216cc9f18",
+      "bytes": 41,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-083/indirect-repeat.json",
+      "sha256": "76d405a78db15a5ee5f59f3be29c60bc215bf5fac76b56902cbe950216cc9f18",
+      "bytes": 41,
+      "storage": "local_only"
+    }
+  ],
+  "results": {
+    "pc1_os202": {
+      "table_unique": true,
+      "graph_instructions": 55670,
+      "raw_aligned_candidates": 110,
+      "candidate_slots_in_known_data": 0,
+      "decoded_slot_readers": 0,
+      "word_read_sites_screened": 1232,
+      "resolved_indirect_word_reads": 0,
+      "consumer": "UNKNOWN"
+    },
+    "pc2_os400": {
+      "table_unique": true,
+      "graph_instructions": 56645,
+      "raw_aligned_candidates": 101,
+      "candidate_slots_in_known_data": 0,
+      "decoded_slot_readers": 0,
+      "word_read_sites_screened": 1341,
+      "resolved_indirect_word_reads": 0,
+      "consumer": "UNKNOWN"
+    },
+    "pc1x_os101": "UNKNOWN",
+    "indirect_details_repeat_sha256_equal": true,
+    "semantic_promotion": false,
+    "writable_fields_added": 0,
+    "hardware_tested": false
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base 6a62ae69b1c33dbf2fea2e2b31d879d8751ae7f4",
+    "gate": "PASS 12/12",
+    "python_total": 467,
+    "python_pass": 465,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "PASS JVM tests and both debug APK builds",
+    "targeted_tests": "6/6 PASS",
+    "preflight": "082 exact scan reproduced once; pinned offsets identical",
+    "ci": "not independently run or certified"
+  }
+}
