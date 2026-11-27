@@ -1,0 +1,229 @@
+{
+  "task": "PC1X-077",
+  "base_main": "b6fff8fe03f5bd16724d4a46ea11923b9cd0ee71",
+  "tested_source_commit": "a0ab0d3c8ee55246c1c5f09c7cde23a5ce7423a3",
+  "hash_convention": "SHA-256 raw local inputs and Git blob bytes for source artifacts",
+  "inputs": [
+    {
+      "role": "pc1",
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "storage": "local_only"
+    },
+    {
+      "role": "pc2",
+      "sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+      "storage": "local_only"
+    },
+    {
+      "role": "manager",
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+      "storage": "local_only"
+    },
+    {
+      "role": "solar",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    },
+    {
+      "role": "piano",
+      "sha256": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-077/REPORT.md",
+      "sha256": "e5aefa8c7d3e27d17ce94522487b62c57ea70e6f72c930899ec9e3e46e9540af",
+      "bytes": 5378,
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/solar_triangulation.py",
+      "sha256": "80de41d207154880616aada936237eca4e2ece713225a1b9e381b7a0277edaa6",
+      "bytes": 5626,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_solar_triangulation.py",
+      "sha256": "389d4e6da763232bf59b1d1467d4d212f811257b7810b457ae4f01e377899f89",
+      "bytes": 1620,
+      "storage": "git"
+    }
+  ],
+  "results": {
+    "hashes": {
+      "pc1": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "pc2": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+      "manager": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+      "solar": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "piano": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521"
+    },
+    "pc2": {
+      "number": 81,
+      "record_offset": 863288,
+      "record_bytes": 804,
+      "candidate_group_offsets": [
+        210,
+        402,
+        578,
+        754
+      ]
+    },
+    "pc1": {
+      "record_bytes": 804,
+      "group_offsets": [
+        210,
+        402,
+        578,
+        754
+      ]
+    },
+    "manager": {
+      "container_bytes": 82752,
+      "layer_starts": [
+        50568,
+        50800,
+        51032,
+        51264
+      ],
+      "first_selector_is_02": true
+    },
+    "solar_body_bytes": 1218,
+    "piano_body_bytes": 1218,
+    "comparisons": {
+      "pc1_vs_capture": {
+        "groups_exact": 4,
+        "first_16_exact": true,
+        "different_bytes_per_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector_differences": 0,
+        "other_differences": 0
+      },
+      "manager_vs_capture": {
+        "groups_exact": 4,
+        "first_16_exact": true,
+        "different_bytes_per_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector_differences": 0,
+        "other_differences": 0
+      },
+      "pc2_candidate_vs_capture": {
+        "groups_exact": 4,
+        "first_16_exact": true,
+        "different_bytes_per_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector_differences": 0,
+        "other_differences": 0
+      },
+      "pc2_candidate_vs_manager": {
+        "groups_exact": 4,
+        "first_16_exact": true,
+        "different_bytes_per_group": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "selector_differences": 0,
+        "other_differences": 0
+      }
+    },
+    "keymaps": {
+      "capture": [
+        [
+          0,
+          0,
+          124,
+          124
+        ],
+        [
+          174,
+          174,
+          177,
+          177
+        ]
+      ],
+      "manager": [
+        [
+          999,
+          0,
+          124,
+          124
+        ],
+        [
+          174,
+          174,
+          177,
+          177
+        ]
+      ],
+      "capture_matches_prediction": [
+        false,
+        true
+      ],
+      "manager_matches_prediction": [
+        false,
+        true
+      ],
+      "pc1_rom": "UNKNOWN: projection not established",
+      "pc2_rom": "UNKNOWN: projection not established"
+    },
+    "negative_controls": {
+      "swapped_layers_vs_pc1": {
+        "groups_exact": 2,
+        "first_16_exact": false,
+        "different_bytes_per_group": [
+          25,
+          0,
+          25,
+          0
+        ],
+        "selector_differences": 2,
+        "other_differences": 48
+      },
+      "piano_capture_vs_pc1_solar": {
+        "groups_exact": 0,
+        "first_16_exact": false,
+        "different_bytes_per_group": [
+          22,
+          22,
+          27,
+          31
+        ],
+        "selector_differences": 7,
+        "other_differences": 95
+      }
+    }
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base b6fff8fe03f5bd16724d4a46ea11923b9cd0ee71",
+    "gate": "PASS 12/12",
+    "python_total": 445,
+    "python_pass": 443,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "PASS JVM tests, debug APK and Android test APK builds",
+    "targeted_tests": "3/3 PASS",
+    "hardware_tested": false
+  },
+  "conclusion": {
+    "structural_convergence": "4/4 ordered 48-byte groups across four sources",
+    "pc2_editor_context": "first descriptor selector 02 observed in PC2 Manager Solar Lead Algorithm 1",
+    "pc1x_consumer_semantics": "UNKNOWN",
+    "rom_keymap_projection": "UNKNOWN",
+    "parameter_promotion": false,
+    "writable_fields_added": 0
+  }
+}
