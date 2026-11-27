@@ -1,0 +1,16 @@
+# C-PC1X-067 — Riscontro indipendente Orkid KRZ
+
+## Scoperta
+Ricerca pubblica e lettura diretta dei cinque file sorgente Orkid (MIT), al tree a8490457e7adaa45a7b7dc976ef63d8abde909f7. Il parser riguarda K2000/K-series, non PC1X. I nomi e le conversioni sono ipotesi esterne da confrontare, non prove di esecuzione hardware. KurzFiler è orientato ai contenitori K-series; psobot/k2000 documenta soprattutto trasporto e oggetti, non un editor PC1X. Non serve installare nessuno dei tre progetti.
+
+### Confronti puntuali
+- `parse_program.cpp`, `parse_hobbes.cpp`: tag 0x50–0x53 e 16 byte complessivi (tag incluso), primo byte payload selettore funzione, secondo Coarse, successivi Fine, tracking e modulazioni. Compatibile geometricamente con i tre descrittori 0x50/51/52 già delimitati da 064/067 (non dedurre che esista il quarto sulla PC1X).
+- `parse_calvin.cpp`: tag 0x40, lunghezza complessiva 32 byte; a +2 e +3 il parser K-series attribuisce trasposizione/timbre shift e detune. Coerente con l'uso aritmetico signed *100 + signed e bias +4800 verificato in PC1X-068/069. Non confondere questi due byte con la sezione Pitch separata a +0x12/+0x13. Il riferimento esterno rende l'ipotesi pitch/trasposizione verificabile ma non dimostra l'identità semantica PC1X.
+- `krznames.cpp`, `krzio_fparam.cpp`: conversione Coarse di frequenza in note, verificata indipendentemente sui cinque punti PC2 di docs/pc1x-filter-stereo-handoff-2026-11-13.md. Le cinque predizioni coincidono. La tabella di modulazione FRQ contiene 255 punti, incrementi variabili, inclusi passi di 2 vicino allo zero, coerenti qualitativamente con 060. Non dichiarare corrispondenza esatta dei 28 diff 060: i codici completi sono locali.
+- Mappa ID DSP esterna: concordanza PC2 per 02 passa-basso due poli, 03 passa-banda, 04 notch, 0F passa-basso, 13 shaper, 14 distortion, 33 para mid. **Controprova:** PC2-006 attribuisce 1B a SW+SHP, ma Orkid attribuisce quel codice a SAW e usa 19 hex per SW+SHP. Il codice 20 hex associato ad AMP L* in PC2-009 non è nella mappa Orkid. L'universalità della mappa è quindi esclusa; considerare algoritmo e versione.
+- Keymap K-series in 0x40: due campi big-endian a +8/+12 e algoritmo a +30; coerenti come geometria con le proiezioni layer relative 158/162/180 se il blocco inizia a +150. Verificare effettivo ancoraggio del tag per ogni record e versione; non inferire ID o canali stereo.
+
+Controlli indipendenti eseguiti tramite lettura sorgenti, estrazione mappa ID, valutazione matematica delle cinque note e conteggio dei punti tabella; verifica dei metadati dei report 002/006/009/060/068/069 e handoff. Non rieseguiti i raw locali, non verificato il parser Orkid in esecuzione, non decompilato personalmente, nessuna prova hardware o modifica Android. Gli ID e le corrispondenze riportate sono osservazioni fattuali, non copia del codice o della tabella.
+
+## Decisione
+Nuovo percorso distinto dal 077: usare le conversioni esterne come predizioni fissate **prima** del confronto con i ledger PC2 già disponibili, e verificare la proiezione strutturale 0x40/descrittore sul corpus PC1X esistente, senza estendere il replay. Accettare contraddizioni come risultati, non adattare la tabella ai campioni. PC1X-078 dipende dal 077 e dal presente audit. Zero promozioni; allowlist invariata. H-PC1X-004 rimane non pronta. 
