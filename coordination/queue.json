@@ -1655,6 +1655,29 @@
       "result_commit": "748c855853965c04e00d7094d349c8baea3553bf",
       "review_note": "Accepted PC2 FRQ comparison only. Merge 296f28b2b0c5d932c7d284b5fd7aa119870b2802; PR #19 review 7226964909. 12/12 independent metadata checks; coordinator independently recalculated 5/5 Coarse and 5/5 shift mismatch. Codex reports 28/28 Depth and 28/28 shift mismatch on pinned local ledger, not independently rerun. Gate 12/12, 454 Python pass +2 skip, targeted 4/4, JVM/APK reported; CI runner0/steps0. No PC1X semantics/domain/write promotion, hardware or Android changes.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/19"
+    },
+    {
+      "id": "PC1X-082",
+      "title": "Ancoraggio tabella FRQ e consumer nei firmware PC1/PC2",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-076",
+        "PC1X-077",
+        "PC1X-081"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-082-frq-firmware-table-anchor.md",
+      "result_dir": "coordination/results/PC1X-082",
+      "created_at_utc": "2026-11-27T19:54:25Z",
+      "updated_at_utc": "2026-11-27T19:54:25Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Pre-register four exact numeric table representations from verified local Orkid source; bounded cross-firmware search and negative controls, only unique hit permits targeted consumer check. No repeat 069/073, no broad tracing, no OS1.01 inference or write/hardware."
     }
   ]
 }
