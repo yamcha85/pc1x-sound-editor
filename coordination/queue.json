@@ -1638,7 +1638,7 @@
       "id": "PC1X-081",
       "title": "Completamento FRQ con pin sorgente corretto",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-080"
       ],
@@ -1646,14 +1646,14 @@
       "task_file": "coordination/tasks/PC1X-081-frq-corrected-source-comparison.md",
       "result_dir": "coordination/results/PC1X-081",
       "created_at_utc": "2026-11-27T19:43:32Z",
-      "updated_at_utc": "2026-11-27T19:51:45Z",
+      "updated_at_utc": "2026-11-27T19:52:00Z",
       "claimed_at_utc": "2026-11-27T19:45:32Z",
       "submitted_at_utc": "2026-11-27T19:51:45Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-27T19:52:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-081",
       "result_commit": "748c855853965c04e00d7094d349c8baea3553bf",
-      "review_note": "Both local files already acquired and actual Git blobs independently verified against public tree. Corrected coordinator typo with errata. Execute only missing 28 Depth +5 Coarse comparisons; no new acquisition or geometry.",
+      "review_note": "Accepted PC2 FRQ comparison only. Merge 296f28b2b0c5d932c7d284b5fd7aa119870b2802; PR #19 review 7226964909. 12/12 independent metadata checks; coordinator independently recalculated 5/5 Coarse and 5/5 shift mismatch. Codex reports 28/28 Depth and 28/28 shift mismatch on pinned local ledger, not independently rerun. Gate 12/12, 454 Python pass +2 skip, targeted 4/4, JVM/APK reported; CI runner0/steps0. No PC1X semantics/domain/write promotion, hardware or Android changes.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/19"
     }
   ]
