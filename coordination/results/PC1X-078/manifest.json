@@ -1,0 +1,100 @@
+{
+  "task": "PC1X-078",
+  "base_main": "0283096e4820e115ead899cfaa7f568ff787fb0f",
+  "tested_source_commit": "e94ab143516f461018eeaed2211cf6928a16b1e6",
+  "hash_convention": "SHA-256 raw local inputs and Git blob bytes for artifacts",
+  "inputs": [
+    {
+      "role": "image",
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "storage": "local_only"
+    },
+    {
+      "role": "provenance",
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+      "storage": "local_only"
+    },
+    {
+      "role": "prior068",
+      "sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+      "storage": "local_only"
+    },
+    {
+      "role": "prior069",
+      "sha256": "63bf147f6bfa1256e3af93c09f4710dd6dcc855e4e323b407418eb7338c877e5",
+      "storage": "local_only"
+    },
+    {
+      "role": "prior073",
+      "sha256": "7afa507567f7b1b640ec66d3b85fcfe2140eef1eb170ff7ebd2487cea05d97db",
+      "storage": "local_only"
+    },
+    {
+      "role": "manager",
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+      "storage": "local_only"
+    },
+    {
+      "role": "capture101",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    },
+    {
+      "role": "depth_ledger",
+      "sha256": "e9b246faf69668b987731435dd3cbba0167a1542e9a01d443480a8dfdc5bc151",
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-078/REPORT.md",
+      "sha256": "704ed8750a5f2e23e22ed6c90bfba05dee21a0212ef62db86b0d20f66730f812",
+      "bytes": 5090,
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/krz_geometry_crosscheck.py",
+      "sha256": "f45fa117fabcf0ec18c68d02778a0f7393c304bf68c9cc1d7d645085e0c74ff2",
+      "bytes": 4802,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_krz_geometry_crosscheck.py",
+      "sha256": "ad21177287eaba6b871a7db5c3a8bcb3b5c8bb9bf1a9b99527e4eede35632256",
+      "bytes": 1132,
+      "storage": "git"
+    }
+  ],
+  "external_source": {
+    "repository": "https://github.com/tweakoz/orkid",
+    "tree": "a8490457e7adaa45a7b7dc976ef63d8abde909f7",
+    "source_files": "not found locally; not read, executed or copied",
+    "audit": "coordination/coordinator-results/C-PC1X-067/manifest.json"
+  },
+  "results": {
+    "status": "NO-GO semantic comparison incomplete",
+    "depth_isolated_pairs_verified": 28,
+    "depth_external_predictions_tested": 0,
+    "depth_external_unknown": 28,
+    "coarse_audit_5_of_5": "reported only, not reproduced",
+    "negative_shifted_input_rejections": 3,
+    "retained_witnesses_069_and_073": 3,
+    "capture101_expanded_layer_tag_matches": 4,
+    "manager_expanded_layer_tag_matches": 4,
+    "pc1x_consumer_semantics": "UNKNOWN",
+    "rom_keymap_projection": "UNKNOWN",
+    "writable_fields_added": 0
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base 0283096e4820e115ead899cfaa7f568ff787fb0f",
+    "gate": "PASS 12/12",
+    "python_total": 448,
+    "python_pass": 446,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "PASS JVM tests and both debug APK builds",
+    "targeted_tests": "3/3 PASS",
+    "depth_ledger": "28 pairs and screenshot hashes verified with existing verifier",
+    "hardware_tested": false
+  }
+}
