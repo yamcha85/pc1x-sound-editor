@@ -1,0 +1,13 @@
+{
+  "task": "PC1X-082",
+  "status": "fixed before firmware scan",
+  "source": "PC1X-081 pinned external FRQ table; extract at runtime",
+  "images": ["PC1 OS2.02 pinned image", "PC2 OS4.00 pinned image"],
+  "representations": ["signed_be16_full_255", "signed_be32_full_255", "signed_be16_nonnegative_128", "signed_be32_nonnegative_128"],
+  "nonnegative_slice": "indices 127 through 254 inclusive; zero included",
+  "alignment_bytes": 2,
+  "negative_control": "swap source table entries at original zero-based indices 140 and 200 before taking either slice",
+  "fixtures": ["injected complete sequence", "truncated sequence", "unaligned sequence", "bounded-region overrun"],
+  "eligibility": "Only one unique independent hit permits bounded consumer inspection; nested half/full hits count as one",
+  "forbidden": ["other encodings", "short or fuzzy matches", "data-dependent control choice", "hardware", "new download"]
+}
