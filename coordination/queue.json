@@ -1568,7 +1568,7 @@
       "id": "PC1X-078",
       "title": "Riscontro indipendente parser KRZ",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-077",
         "C-PC1X-067"
@@ -1577,8 +1577,8 @@
       "task_file": "coordination/tasks/PC1X-078-krz-parser-semantic-crosscheck.md",
       "result_dir": "coordination/results/PC1X-078",
       "created_at_utc": "2026-11-27T18:57:11Z",
-      "updated_at_utc": "2026-11-27T18:57:11Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-27T19:14:24Z",
+      "claimed_at_utc": "2026-11-27T19:14:24Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null,
