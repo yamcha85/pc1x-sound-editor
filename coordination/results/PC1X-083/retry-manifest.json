@@ -1,0 +1,77 @@
+{
+  "task": "PC1X-083",
+  "tested_source_commit": "95ce2ece8bc6cdf22cc37d6a5820093ec37f0083",
+  "inputs": {
+    "source_git_blobs": [
+      "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+      "dc32516d7d9149960e77e7700f58c371d271d084"
+    ],
+    "pc1_image_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "pc2_image_sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "pc1_prior_graph_sha256": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9",
+    "pc2_calibration_sha256": "2ed0cae4c149649e25cd9a07dda02a7aa170733de9f6e0f59a427e6126fe2028",
+    "preflight_offsets_sha256": "85ca0651190f8aca2eca036d4542db745067267556d206c8c7e5bd08e4da159f",
+    "storage": "local_only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-083/RETRY.md",
+      "sha256": "6f45ce628cfa8e5a92392b954d19fab715557b938c06d8d533aa78f1687d95ee",
+      "bytes": 1493,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-083/retry-scope.md",
+      "sha256": "f18a50994be694e9cad72e4d9a372ae641923b0252b86fcf1a5ff321ac9d230e",
+      "bytes": 675,
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/frq_indirect_probe.py",
+      "sha256": "890eacb69689fa844a7a3078df4031197dd2aab9f8e6726929cefc7684dbc79c",
+      "bytes": 13285,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_frq_indirect_probe.py",
+      "sha256": "3457e90ffd98103fe3f2b4cb28cecf964f904e1a211717546694ff08981e70b2",
+      "bytes": 4154,
+      "storage": "git"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-083/retry-details.json",
+      "sha256": "76d405a78db15a5ee5f59f3be29c60bc215bf5fac76b56902cbe950216cc9f18",
+      "bytes": 41,
+      "storage": "local_only"
+    }
+  ],
+  "results": {
+    "pc1_os202": {
+      "screened_sites": 1311,
+      "extra_pc_indexed_sites": 79,
+      "resolved_addresses": 1,
+      "in_table": 0,
+      "with_prior_data_read": 0,
+      "pc_relative_indexed_resolved": 0,
+      "dsp_origin": "UNKNOWN"
+    },
+    "pc2_os400": {
+      "screened_sites": 1422,
+      "extra_pc_indexed_sites": 81,
+      "resolved_addresses": 1,
+      "in_table": 0,
+      "with_prior_data_read": 0,
+      "pc_relative_indexed_resolved": 0,
+      "dsp_origin": "UNKNOWN"
+    }
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base 6a62ae69b1c33dbf2fea2e2b31d879d8751ae7f4",
+    "gate": "PASS 12/12",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "targeted_tests": "7/7 PASS",
+    "android": "PASS JVM and debug APK builds"
+  }
+}
