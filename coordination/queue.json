@@ -1585,6 +1585,30 @@
       "result_branch": null,
       "result_commit": null,
       "review_note": "Pre-register external FRQ predictions against retained PC2 ledger and known PC1X coordinates, no refit/trace/hardware; explicitly retain cross-model contradictions. Do not interrupt 077."
+    },
+    {
+      "id": "PC1X-079",
+      "title": "Prototipo conversione timbri PC2/PC2X → PC1X (dry-run)",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-077",
+        "PC1X-078",
+        "PC1X-050",
+        "PC1X-038"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-079-pc2-program-conversion-dry-run.md",
+      "result_dir": "coordination/results/PC1X-079",
+      "created_at_utc": "2026-11-27T19:12:37Z",
+      "updated_at_utc": "2026-11-27T19:12:37Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "One lawful distinct PC2 Program, existing Solar Lead positive anchor; classify real dependencies and generate non-applicable read-only conversion plan. Start only after 078 accepted. No installable output, parameter promotion, Android changes, hardware or PC3-070 resumption."
     }
   ]
 }
