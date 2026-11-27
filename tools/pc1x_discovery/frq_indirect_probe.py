@@ -7,6 +7,7 @@ from pathlib import Path
 from capstone import m68k as m
 
 from . import cpu32_memory as memory
+from . import cpu32_layer_replay as machine
 from . import cpu32_trace as cpu
 from .frq_external_crosscheck import NAMES_BLOB, FPARAM_BLOB, blob_id, definitions
 from .frq_firmware_anchor import PC1_SHA, PC2_SHA, representations
@@ -74,7 +75,35 @@ def graph(image, metadata, calibration, model):
     return image, routines, starts, known_data
 
 
-def probe_model(image, routines, starts, known_data, lo, hi):
+class ReadOnlyWindow(machine.Replay):
+    """Model only reads with a bounded, previously identified origin."""
+
+    def __init__(self, image, known_data):
+        super().__init__(image, ())
+        self.known_data = known_data
+
+    def _memory_bits(self, address, width):
+        if not any(lo <= address and address + width <= hi for lo, hi in self.known_data):
+            raise machine.ReplayStop("unverified memory origin", self.site, address)
+        return super()._memory_bits(address, width)
+
+
+def decode_read_window(image, history, instruction, source, known_data):
+    state = ReadOnlyWindow(image, known_data)
+    for item in history:
+        try:
+            if state.step(item) != item.address + item.size:
+                state = ReadOnlyWindow(image, known_data)
+        except machine.ReplayStop:
+            state = ReadOnlyWindow(image, known_data)
+    try:
+        address = state.address(instruction, source, 2)
+    except machine.ReplayStop:
+        return None
+    return address, tuple(state.accesses)
+
+
+def probe_model(image, routines, starts, known_data, lo, hi, *, retry=False):
     raw = {}
     for offset in range(0, len(image.data) - 3, 2):
         value = int.from_bytes(image.data[offset:offset + 4], "big")
@@ -99,6 +128,8 @@ def probe_model(image, routines, starts, known_data, lo, hi):
     counts = Counter()
     candidates = {}
     visited = set()
+    retry_counts = Counter()
+    retry_sites = set()
     for routine in routines.values():
         incoming = memory.incoming_edges(routine)
         for site, insn in routine.nodes.items():
@@ -107,10 +138,27 @@ def probe_model(image, routines, starts, known_data, lo, hi):
             source, destination = insn.operands
             if source.type != m.M68K_OP_MEM or destination.type != m.M68K_OP_REG:
                 continue
-            if source.address_mode not in (*INDEXED, memory.REG_DISP, memory.REG_INDIRECT):
+            previous_modes = (*INDEXED, memory.REG_DISP, memory.REG_INDIRECT)
+            if source.address_mode not in previous_modes and not (retry and source.address_mode in machine.PC_INDEXED):
                 continue
             visited.add(site)
             history = list(memory.linear_history(routine, site, incoming, limit=16))
+            if retry:
+                resolved = decode_read_window(image, history, insn, source, known_data)
+                if resolved is None:
+                    continue
+                address, accesses = resolved
+                if site not in retry_sites:
+                    retry_sites.add(site)
+                    retry_counts["resolved_addresses"] += 1
+                    retry_counts["with_prior_data_read"] += bool(accesses)
+                    retry_counts["pc_relative_indexed"] += source.address_mode in machine.PC_INDEXED
+                if lo <= address and address + 2 <= hi and address % 2 == 0:
+                    candidates.setdefault(site, {"site": site, "routine": routine.entry,
+                                                 "address": address, "width": 2,
+                                                 "result": "resolved",
+                                                 "prior_reads": [entry.detail() for entry in accesses]})
+                continue
             regs = safe_origins(image, history, known_data)
             if source.address_mode in INDEXED:
                 info = source.mem
@@ -146,11 +194,13 @@ def probe_model(image, routines, starts, known_data, lo, hi):
             "resolved_word_reads": sum(x["result"] == "resolved" for x in candidates.values()),
             "unresolved_index_sites": sum(x["result"] == "unknown" for x in candidates.values()),
             "discarded_out_of_range": counts["outside"], "candidate_budget_exceeded": len(candidates) > 2,
+            **({"retry_address_resolution": {key: retry_counts[key] for key in
+                 ("resolved_addresses", "with_prior_data_read", "pc_relative_indexed")}} if retry else {}),
             "classes": {"a": "bounded absolute pointer-slot load", "b": "bounded constructed base/index",
                         "c": "bounded materialized segment-base displacement"}}, limited
 
 
-def run(names, fparam, pc1, pc2, evidence, calibration, offsets):
+def run(names, fparam, pc1, pc2, evidence, calibration, offsets, *, retry=False):
     values = [Path(p).read_bytes() for p in (names, fparam, pc1, pc2, evidence, calibration, offsets)]
     if (blob_id(values[0]), blob_id(values[1]), digest(values[2]), digest(values[3]), digest(values[4]),
             digest(values[5]), digest(values[6])) != (NAMES_BLOB, FPARAM_BLOB, PC1_SHA, PC2_SHA,
@@ -171,7 +221,7 @@ def run(names, fparam, pc1, pc2, evidence, calibration, offsets):
             raise ValueError("unique table or image offset mismatch")
         image, routines, starts, known_data = graph(cpu.Image(raw_image, 65536), metadata, calibration, label)
         lo, hi = image.base + full[0], image.base + full[0] + len(signature)
-        summary[label], details[label] = probe_model(image, routines, starts, known_data, lo, hi)
+        summary[label], details[label] = probe_model(image, routines, starts, known_data, lo, hi, retry=retry)
         summary[label].update(graph_instructions=len(starts), data_anchor_verified=True,
                               mapping="PC1 anchored 0x10000" if label == "pc1_os202" else "PC2 candidate 0x10000",
                               specific_dsp_origin="UNKNOWN", destination="UNKNOWN")
@@ -184,10 +234,11 @@ def main():
     for name in ("names", "fparam", "pc1", "pc2", "evidence", "calibration", "offsets"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--local-output", required=True, type=Path)
+    parser.add_argument("--retry", action="store_true", help="Resolve read-only CPU32 instruction windows")
     args = parser.parse_args()
     inputs = (args.names, args.fparam, args.pc1, args.pc2, args.evidence, args.calibration, args.offsets)
     try:
-        summary, details = run(*inputs)
+        summary, details = run(*inputs, retry=args.retry)
         write_json(args.local_output, details, private=True, inputs=inputs)
     except (OSError, ValueError, KeyError) as exc:
         parser.exit(2, f"{exc}\n")

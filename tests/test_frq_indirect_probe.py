@@ -7,6 +7,21 @@ from tools.pc1x_discovery.frq_indirect_probe import assess_read, probe_model, sa
 
 
 class FrqIndirectProbeTests(unittest.TestCase):
+    def test_retry_resolves_offset_only_from_pinned_data(self):
+        # MOVEA.L #base,A0; MOVE.W (slot).L,D0; ADDA.W D0,A0; MOVE.W (A0),D1.
+        raw = bytearray(128)
+        program = bytes.fromhex("207c00010020303900010030d0c032104e75")
+        raw[:len(program)] = program
+        raw[48:50] = (32).to_bytes(2, "big")
+        image = cpu.Image(bytes(raw), 65536)
+        routine = cpu.walk(image, 65536)
+        for regions, expected in (([(65584, 65586)], 1), ([], 0)):
+            summary, candidates = probe_model(
+                image, {routine.entry: routine}, routine.nodes, regions, 65600, 65632, retry=True)
+            self.assertEqual(summary["resolved_word_reads"], expected)
+            if expected:
+                self.assertEqual(candidates[0]["prior_reads"][0]["width"], 2)
+
     def test_synthetic_cpu_graph_resolves_indirect_word(self):
         # MOVEA.L #table,A0; MOVEQ #2,D0; MOVE.W (A0,D0.W*2),D1.
         raw = bytes.fromhex("207c000100407002323002004e75") + bytes(128)
