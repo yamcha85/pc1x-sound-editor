@@ -1,0 +1,90 @@
+{
+  "task": "PC1X-081",
+  "base_main": "c69a2c1bf0819a5bb3e8c49dc4f9d1cefb966e44",
+  "tested_source_commit": "c684b23112caf71f5cc71a28d9507e821dd97f14",
+  "external_source": {
+    "repository": "https://github.com/tweakoz/orkid",
+    "tree": "a8490457e7adaa45a7b7dc976ef63d8abde909f7",
+    "files": [
+      {
+        "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-080/krznames.cpp",
+        "git_blob": "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+        "sha256": "b85bbb762cd4e6d064c8855b05cfdc1997b13c31ad2846ca2593c12126d5ed6f",
+        "storage": "local_only"
+      },
+      {
+        "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-080/krzio_fparam.cpp",
+        "git_blob": "dc32516d7d9149960e77e7700f58c371d271d084",
+        "sha256": "7067554149a1caa941684cad6142a62e8bce5919c4d592117bbb5c47bf365bf4",
+        "storage": "local_only"
+      }
+    ],
+    "new_download": false
+  },
+  "inputs": [
+    {
+      "role": "depth_ledger",
+      "sha256": "e9b246faf69668b987731435dd3cbba0167a1542e9a01d443480a8dfdc5bc151",
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-081/REPORT.md",
+      "sha256": "b35063811b3430dfe29ec93b8a89f977fae2668ff271480fd656f1c73de2dee8",
+      "bytes": 3039,
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/frq_external_crosscheck.py",
+      "sha256": "edc5810bd4ad14d0c719e8e264a9745183e30165e9eb08804a8c4850c2ad55b0",
+      "bytes": 5841,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_frq_external_crosscheck.py",
+      "sha256": "b51a40d703a1b74ddf1a376e8e52f4c9f21b2289df840e94e03f7fa2e6df22c1",
+      "bytes": 1609,
+      "storage": "git"
+    }
+  ],
+  "results": {
+    "source1": {
+      "match": 13,
+      "mismatch": 0,
+      "unknown": 0,
+      "shift_match": 0,
+      "shift_mismatch": 13
+    },
+    "source2_max": {
+      "match": 15,
+      "mismatch": 0,
+      "unknown": 0,
+      "shift_match": 0,
+      "shift_mismatch": 15
+    },
+    "coarse": {
+      "match": 5,
+      "mismatch": 0,
+      "unknown": 0,
+      "shift_match": 0,
+      "shift_mismatch": 5
+    },
+    "source_table_entries": 255,
+    "pc1x_semantics": "UNKNOWN",
+    "writable_fields_added": 0,
+    "hardware_tested": false
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base c69a2c1bf0819a5bb3e8c49dc4f9d1cefb966e44",
+    "gate": "PASS 12/12",
+    "python_total": 456,
+    "python_pass": 454,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "PASS JVM tests and both debug APK builds",
+    "targeted_tests": "4/4 PASS",
+    "ledger": "28 isolated comparisons verified",
+    "prediction_fit": "none; source conversion pre-existing"
+  }
+}
