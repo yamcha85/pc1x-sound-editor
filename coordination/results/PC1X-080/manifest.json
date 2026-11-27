@@ -1,0 +1,68 @@
+{
+  "task": "PC1X-080",
+  "base_main": "b491c3b28b8c306c39cde11f23ca22ed781f20bf",
+  "tested_source_commit": "6498a9e6f2544a9f52c0b940ec8a0d7939227c82",
+  "external_source": {
+    "repository": "https://github.com/tweakoz/orkid",
+    "tree": "a8490457e7adaa45a7b7dc976ef63d8abde909f7",
+    "files": [
+      {
+        "name": "krznames.cpp",
+        "bytes": 27105,
+        "expected_git_blob": "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+        "actual_git_blob": "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+        "sha256": "b85bbb762cd4e6d064c8855b05cfdc1997b13c31ad2846ca2593c12126d5ed6f",
+        "pin_match": true,
+        "storage": "local_only"
+      },
+      {
+        "name": "krzio_fparam.cpp",
+        "bytes": 13614,
+        "expected_git_blob": "dc32516d7d9149960e77e7700f58c371d071d084",
+        "actual_git_blob": "dc32516d7d9149960e77e7700f58c371d271d084",
+        "sha256": "7067554149a1caa941684cad6142a62e8bce5919c4d592117bbb5c47bf365bf4",
+        "pin_match": false,
+        "storage": "local_only"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "role": "depth_ledger",
+      "sha256": "e9b246faf69668b987731435dd3cbba0167a1542e9a01d443480a8dfdc5bc151",
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-080/REPORT.md",
+      "sha256": "4560632012e8b76d1b841a42a496448d9ef5122acb18e8a6b8adec644d3abb83",
+      "bytes": 2351,
+      "storage": "git"
+    }
+  ],
+  "results": {
+    "status": "NO-GO: pinned source blob mismatch",
+    "depth_pairs_verified": 28,
+    "depth_source1": 13,
+    "depth_source2_max": 15,
+    "frq_depth_compared": 0,
+    "frq_depth_unknown": 28,
+    "frq_coarse_compared": 0,
+    "frq_coarse_unknown": 5,
+    "frq_negative_controls": "not run: stop on mismatch",
+    "writable_fields_added": 0,
+    "hardware_tested": false
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base b491c3b28b8c306c39cde11f23ca22ed781f20bf",
+    "gate": "PASS 11/11",
+    "python_total": 452,
+    "python_pass": 450,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation-only diff",
+    "git_blob_verification": "git hash-object and independent SHA-1 Git blob calculation",
+    "depth_ledger": "28 isolated pairs validated using existing verifier"
+  }
+}
