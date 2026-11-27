@@ -1,0 +1,91 @@
+{
+  "task": "PC1X-079",
+  "base_main": "d4cdbad211b2a9baf0b9c3e3707f24fe50aaf654",
+  "tested_source_commit": "307c5ff662b3d76386e0ea1c8a5c0537caa2c01c",
+  "hash_convention": "SHA-256 raw local inputs and Git blob bytes for artifacts",
+  "inputs": [
+    {
+      "role": "pc2_gm_archive",
+      "sha256": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+      "storage": "local_only"
+    },
+    {
+      "role": "pc2_sawtooth_frame",
+      "sha256": "5b86e49d4fe28dd73a1c9a6c9990283db461278be5bff0263708ed53391fceae",
+      "storage": "local_only"
+    },
+    {
+      "role": "pc1x_solar_reference",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    },
+    {
+      "role": "pc1_factory_image",
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-079/REPORT.md",
+      "sha256": "a5f959639db491fe92be4d8451d31ecf1205f84e1548f2e83e5d07cf610f936b",
+      "bytes": 5740,
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc2_conversion_plan.py",
+      "sha256": "13b19da8e6b3d0378a9878763cb625df59bc895f5e882a729642667f32e351b6",
+      "bytes": 7325,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_pc2_conversion_plan.py",
+      "sha256": "c8f37e8b8f10585d2f398247d3aa9f30ef17e66bfee02ab10965194691905851",
+      "bytes": 2812,
+      "storage": "git"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-079/sawtooth-diagnostic-v2.json",
+      "sha256": "fafcf5197e63a5d000f12e3445281937a663eb65b2a63fd70c4e41683e9add04",
+      "bytes": 7022,
+      "storage": "local_only"
+    }
+  ],
+  "results": {
+    "candidate": "Sawtooth Wave",
+    "pc2_id_field": 210,
+    "layer_count": 2,
+    "pc1_primary_inventory_records": 128,
+    "same_name": 0,
+    "same_ordered_dsp_groups": 0,
+    "individual_dsp_group_matches": [
+      0,
+      0
+    ],
+    "whole_pc1x_repertoire": "UNKNOWN",
+    "positive_control_solar_077": "4/4 per four comparisons",
+    "functional_groups": 13,
+    "compatibility_counts": {
+      "unknown": 13
+    },
+    "registry_candidate_ids": 56,
+    "writable_fields": 0,
+    "can_apply": false,
+    "installable_export": false,
+    "physical_test": false
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base d4cdbad211b2a9baf0b9c3e3707f24fe50aaf654",
+    "gate": "PASS 12/12",
+    "python_total": 452,
+    "python_pass": 450,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "PASS JVM tests and both debug APK builds",
+    "targeted_tests": "4/4 PASS",
+    "real_repeat_and_immutability": "PASS",
+    "real_wrong_os": "rejected",
+    "positive_control": "PASS",
+    "allowlist_changed": false
+  }
+}
