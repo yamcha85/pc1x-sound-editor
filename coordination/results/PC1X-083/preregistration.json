@@ -1,0 +1,13 @@
+{
+  "task": "PC1X-083",
+  "status": "fixed before indirect reference search",
+  "preflight": "reproduce exact unique scan 082 once; validate pinned files and image-relative to VA mapping",
+  "order": ["PC1 OS2.02", "PC2 OS4.00"],
+  "class_a": "Even-aligned raw 32-bit absolute values inside the table; distinguish known factory-data intervals, decoded code and unknown region; only a decoded longword memory load of the exact slot can anchor pointer use.",
+  "class_b": "Previously recovered graph only; 16-instruction unique linear-predecessor history, LEA/MOVEA/MOVE constants or validated pointer loads with ADD/SUB displacement, then signed word indexed or base-displaced memory source; require base, index, scale, width and complete in-range read.",
+  "class_c": "Only segment base already in pinned image map and pointer-slot provenance from class A; evaluate signed word/long displacement materialized by supported history; do not infer a relative table from numeric coincidence.",
+  "stop_rules": ["unresolved aliases or memory writes", "calls", "ambiguous predecessor/merge", "clobbered input", "unresolved base or index", "unknown instruction effect", "outside table", "missing data-region provenance"],
+  "budget": {"models": 2, "passes_per_model_max": 2, "candidates_per_model_max": 2, "routine_and_immediate_caller_per_model_max": 1},
+  "synthetic_tests": ["valid indirect", "raw pointer without consumer", "wrong base or offset", "out-of-range read", "clobber", "merge"],
+  "claim_boundary": "a numeric coincidence or a synthetic result is not a verified firmware read; no inference to OS1.01 or writing"
+}
