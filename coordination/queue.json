@@ -1616,7 +1616,7 @@
       "id": "PC1X-080",
       "title": "Completamento mirato confronto FRQ da sorgente fissato",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-078"
       ],
@@ -1624,15 +1624,36 @@
       "task_file": "coordination/tasks/PC1X-080-frq-source-availability-completion.md",
       "result_dir": "coordination/results/PC1X-080",
       "created_at_utc": "2026-11-27T19:26:03Z",
-      "updated_at_utc": "2026-11-27T19:41:00Z",
+      "updated_at_utc": "2026-11-27T19:43:32Z",
       "claimed_at_utc": "2026-11-27T19:38:35Z",
       "submitted_at_utc": "2026-11-27T19:41:00Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-27T19:43:32Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-080",
       "result_commit": "fa6e531d7763cf04cb2901a6b951c06268868a64",
-      "review_note": "Two exact source locators, verified coordinator access to krznames.cpp, pinned blobs. Only missing FRQ comparisons; no geometry repeats. 079 P0 first; stop if source unavailable.",
+      "review_note": "Accepted historical NO-GO and integrity stop only. Merge d93d38b120f7bd0e0966268ff3912453bafffd12; PR #18 review 7226807775. 8/8 aggregate checks; both actual blobs match pinned public tree, all five audit pins checked. Coordinator transcription error d071→d271 corrected with errata; 081 resumes using existing local files. 0/28 Depth and 0/5 Coarse compared, no semantic promotion. Gate 11/11, 450 Python pass +2 skip reported, not rerun; CI runner0/steps0. No hardware.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/18"
+    },
+    {
+      "id": "PC1X-081",
+      "title": "Completamento FRQ con pin sorgente corretto",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-080"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-081-frq-corrected-source-comparison.md",
+      "result_dir": "coordination/results/PC1X-081",
+      "created_at_utc": "2026-11-27T19:43:32Z",
+      "updated_at_utc": "2026-11-27T19:43:32Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": null,
+      "result_commit": null,
+      "review_note": "Both local files already acquired and actual Git blobs independently verified against public tree. Corrected coordinator typo with errata. Execute only missing 28 Depth +5 Coarse comparisons; no new acquisition or geometry."
     }
   ]
 }
