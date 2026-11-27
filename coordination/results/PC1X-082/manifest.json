@@ -1,0 +1,145 @@
+{
+  "task": "PC1X-082",
+  "base_main": "cd125c7e1b0a042400b873fab59a7e19793fa4d3",
+  "preregistration_commit": "d4face3f3869362af60350a1b58566cc12a5f45a",
+  "tested_source_commit": "4c30ff61d29990976e81276927a74e037e3c75d1",
+  "inputs": {
+    "source_git_blobs": [
+      "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+      "dc32516d7d9149960e77e7700f58c371d271d084"
+    ],
+    "pc1_image_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "pc2_image_sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "pc1_prior_graph_sha256": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9",
+    "pc2_calibration_sha256": "2ed0cae4c149649e25cd9a07dda02a7aa170733de9f6e0f59a427e6126fe2028",
+    "storage": "local_only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-082/preregistration.json",
+      "sha256": "7800785941bafd55ee921cc1749960d630b005f6b175de63b8443426a96c925d",
+      "bytes": 921,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-082/REPORT.md",
+      "sha256": "293d95374c4ff6f582682ff8bf88d1323a08057831594426293bd7b68d4b4f2e",
+      "bytes": 4891,
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/frq_firmware_anchor.py",
+      "sha256": "037502dd1ddc52af25f29bd5b2d0f6572be96a817e955cdc62bc8995a2a98bd7",
+      "bytes": 4486,
+      "storage": "git"
+    },
+    {
+      "path": "tools/pc1x_discovery/frq_reference_audit.py",
+      "sha256": "452e05d1bec56e07efe1ccc6db37b0e0089f0eaccaea10ccd8151f24c8a98954",
+      "bytes": 6187,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_frq_firmware_anchor.py",
+      "sha256": "412598e0e668ee6c5f304ab4ded22aa4a8d0669bb8b9187edd8103e88acc2ab1",
+      "bytes": 1855,
+      "storage": "git"
+    },
+    {
+      "path": "tests/test_frq_reference_audit.py",
+      "sha256": "54e4a87ffc4c9c7bc3b681790f1a1fad3946a6706cb6560fcfc37710e057f925",
+      "bytes": 1116,
+      "storage": "git"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-082/offsets.json",
+      "sha256": "85ca0651190f8aca2eca036d4542db745067267556d206c8c7e5bd08e4da159f",
+      "bytes": 1125,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-082/references-final.json",
+      "sha256": "74b44aab30d61aee5412b52db75a9f1f66703987934cc0999f4b4cdc6f8c3e20",
+      "bytes": 209,
+      "storage": "local_only"
+    }
+  ],
+  "results": {
+    "pc1_os202": {
+      "representations": {
+        "be16_full": {
+          "entries": 255,
+          "matches": 1,
+          "swapped_matches": 0
+        },
+        "be16_nonnegative": {
+          "entries": 128,
+          "matches": 1,
+          "nested_in_full": 1,
+          "swapped_matches": 0
+        },
+        "be32_full": {
+          "entries": 255,
+          "matches": 0,
+          "swapped_matches": 0
+        },
+        "be32_nonnegative": {
+          "entries": 128,
+          "matches": 0,
+          "swapped_matches": 0
+        }
+      },
+      "independent_candidates": 1,
+      "decoded_instructions": 55670,
+      "decoded_references": 0,
+      "raw_aligned_words": 110,
+      "consumer": "UNKNOWN"
+    },
+    "pc2_os400": {
+      "representations": {
+        "be16_full": {
+          "entries": 255,
+          "matches": 1,
+          "swapped_matches": 0
+        },
+        "be16_nonnegative": {
+          "entries": 128,
+          "matches": 1,
+          "nested_in_full": 1,
+          "swapped_matches": 0
+        },
+        "be32_full": {
+          "entries": 255,
+          "matches": 0,
+          "swapped_matches": 0
+        },
+        "be32_nonnegative": {
+          "entries": 128,
+          "matches": 0,
+          "swapped_matches": 0
+        }
+      },
+      "independent_candidates": 1,
+      "decoded_instructions": 56645,
+      "decoded_references": 0,
+      "raw_aligned_words": 101,
+      "consumer": "UNKNOWN"
+    },
+    "pc1x_os101": "UNKNOWN",
+    "semantic_promotion": false,
+    "writable_fields_added": 0,
+    "hardware_tested": false
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base cd125c7e1b0a042400b873fab59a7e19793fa4d3",
+    "gate": "PASS 12/12",
+    "python_total": 461,
+    "python_pass": 459,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "PASS JVM tests and both debug APK builds",
+    "targeted_tests": "5/5 PASS",
+    "scan": "four fixed exact representations, aligned, negative controls 0 hits",
+    "graph_scope": "previous PC1 roots/dispatches and PC2 framed graph, candidate PC2 map"
+  }
+}
