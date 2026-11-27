@@ -1,0 +1,80 @@
+{
+  "task": "C-PC1X-066",
+  "scope": "documentary cross-model anchor, no binary access",
+  "sources": [
+    {
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/PC2MadeEasy.pdf#page=48",
+      "printed_page": 44
+    },
+    {
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/PC2MadeEasy.pdf#page=50",
+      "printed_page": 46
+    },
+    {
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/pc2kbd.pdf",
+      "printed_page": "B-11"
+    },
+    {
+      "url": "https://kurzweil.com/pc1x/"
+    },
+    {
+      "path": "docs/pc1x-next-os101-direct-observations.md",
+      "git_blob_sha": "c173fb29873903ff390398cb4dc09c371f5bba06"
+    },
+    {
+      "path": "coordination/results/PC1X-061/REPORT.md",
+      "git_blob_sha": "9d0d8fa9979f510c10971fa02a962555b3fcd1c2"
+    },
+    {
+      "path": "coordination/results/PC1X-075/REPORT.md",
+      "git_blob_sha": "921200c7860fb230dd714ffcedfe7e1f0f323aa8"
+    },
+    {
+      "path": "coordination/results/PC1X-076/REPORT.md",
+      "git_blob_sha": "fc6e605684394c7081c46874eee443b3ac706469"
+    },
+    {
+      "path": "coordination/results/PC1X-009/REPORT.md",
+      "git_blob_sha": "4a764829680b588b9fdfb1d42780528e442966b7"
+    }
+  ],
+  "checks": {
+    "historicalSequence": true,
+    "projection": true,
+    "descriptorGeometry": true,
+    "firstDspAnchor": true,
+    "sameProgramStructuralMatch": true,
+    "unknownOs101": true
+  },
+  "results": {
+    "documented_pc2_solar_lead_layer1_dsp": "two-pole low-pass",
+    "expected_keymap_ids": [
+      174,
+      174,
+      177,
+      177
+    ],
+    "reported_pc1x_candidate_low_bytes": [
+      174,
+      174,
+      177,
+      177
+    ],
+    "full_keymap_ids_verified_on_pc1x": false,
+    "pc1x_dsp_semantics": "unknown",
+    "writable_fields": 0
+  },
+  "verification": {
+    "independent_metadata_checks": "6/6",
+    "raw_replay": false,
+    "hardware": false,
+    "app_tests": false,
+    "scope": "documentation only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-066/REPORT.md",
+      "storage": "git"
+    }
+  ]
+}
