@@ -1,0 +1,70 @@
+{
+  "task": "C-PC1X-067",
+  "scope": "external source and existing metadata crosscheck",
+  "source": {
+    "repository": "https://github.com/tweakoz/orkid",
+    "tree": "a8490457e7adaa45a7b7dc976ef63d8abde909f7",
+    "license": "MIT",
+    "files": [
+      {
+        "path": "ork.lev2/src/aud/singularity/krz/import/parse_calvin.cpp",
+        "blob_sha": "8aa853282ccee537834fecd774bf1ca9f74a2591"
+      },
+      {
+        "path": "ork.lev2/src/aud/singularity/krz/import/parse_hobbes.cpp",
+        "blob_sha": "38115b2c138344984d8acd976466cf66260533c1"
+      },
+      {
+        "path": "ork.lev2/src/aud/singularity/krz/import/parse_program.cpp",
+        "blob_sha": "ca0ba67084dde4bc8aa87808471c0646d5c38996"
+      },
+      {
+        "path": "ork.lev2/src/aud/singularity/krz/import/krzio_fparam.cpp",
+        "blob_sha": "dc32516d7d9149960e77e7700f58c371d071d084"
+      },
+      {
+        "path": "ork.lev2/src/aud/singularity/krz/import/krznames.cpp",
+        "blob_sha": "dd3eceb8908f88224c0490e0f500c9a8cde14ca3"
+      }
+    ]
+  },
+  "project_evidence": [
+    "coordination/results/PC1X-002/REPORT.md",
+    "coordination/results/PC1X-006/REPORT.md",
+    "coordination/results/PC1X-009/REPORT.md",
+    "coordination/results/PC1X-060/REPORT.md",
+    "coordination/results/PC1X-068/REPORT.md",
+    "coordination/results/PC1X-069/summary.json",
+    "docs/pc1x-filter-stereo-handoff-2026-11-13.md",
+    "docs/pc1x-layer-field-atlas.md"
+  ],
+  "results": {
+    "frequency_label_predictions": {
+      "matched": 5,
+      "total": 5,
+      "scope": "PC2 reported observations"
+    },
+    "depth_table_points": 255,
+    "depth_exact_comparison": "not performed: full ledger local only",
+    "dsp_counterexample": "0x1B differs between Orkid and PC2",
+    "dsp_missing": "0x20 not present in external mapping",
+    "tag40_pitch_context": "external hypothesis compatible with PC1X structural replay, not semantic proof",
+    "pc1x_semantics_verified": 0,
+    "writable_fields": 0
+  },
+  "verification": {
+    "source_read": true,
+    "computed_note_predictions": true,
+    "table_count": true,
+    "raw_replay": false,
+    "external_code_execution": false,
+    "hardware": false,
+    "app_tests": false
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-067/REPORT.md",
+      "storage": "git"
+    }
+  ]
+}
