@@ -995,6 +995,25 @@
       "completed_at_utc": "2026-11-26T17:33:02Z",
       "evidence": "Compared supplied PC3 archive locally: 11 of 11 candidate layer blocks show one identical bit difference; 14 other trailing differences and one name difference. PC3-only association, no causal or PC1X proof.",
       "blocking_reason": null
+    },
+    {
+      "id": "C-PC1X-066",
+      "title": "Verifica indipendente dell'ancoraggio Solar Lead",
+      "priority": 0,
+      "status": "done",
+      "depends_on": [
+        "PC1X-076",
+        "C-PC1X-064"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-066-solar-lead-documented-anchor.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-066",
+      "created_at_utc": "2026-11-27T18:49:00Z",
+      "claimed_at_utc": "2026-11-27T18:49:00Z",
+      "updated_at_utc": "2026-11-27T18:49:00Z",
+      "completed_at_utc": "2026-11-27T18:49:00Z",
+      "evidence": "6/6 independent metadata checks; official PC2 tutorial anchors first-layer DSP and predicted four keymap IDs, matching historical PC1X candidate low bytes. No raw binary replay, PC1X sonic mapping or writable fields. Report 21da6538aefe70a5b92172b06daac0f63e61f141.",
+      "blocking_reason": null
     }
   ]
 }
