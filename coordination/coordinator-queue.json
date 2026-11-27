@@ -1014,6 +1014,25 @@
       "completed_at_utc": "2026-11-27T18:49:00Z",
       "evidence": "6/6 independent metadata checks; official PC2 tutorial anchors first-layer DSP and predicted four keymap IDs, matching historical PC1X candidate low bytes. No raw binary replay, PC1X sonic mapping or writable fields. Report 21da6538aefe70a5b92172b06daac0f63e61f141.",
       "blocking_reason": null
+    },
+    {
+      "id": "C-PC1X-067",
+      "title": "Verifica indipendente dei parser Kurzweil",
+      "priority": 0,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-066",
+        "PC1X-076"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-067-independent-krz-parser-audit.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-067",
+      "created_at_utc": "2026-11-27T18:57:11Z",
+      "claimed_at_utc": "2026-11-27T18:57:11Z",
+      "updated_at_utc": "2026-11-27T18:57:11Z",
+      "completed_at_utc": "2026-11-27T18:57:11Z",
+      "evidence": "Read five pinned Orkid K-series parser source files; 5/5 PC2 frequency note predictions, matching candidate block geometry and DSP IDs with explicit contradictions. 255-point depth table counted, full local ledger comparison not performed. No PC1X semantic promotion. Report 4b489507b6ade135d2dbe70fdb3004f8a2872154.",
+      "blocking_reason": null
     }
   ]
 }
