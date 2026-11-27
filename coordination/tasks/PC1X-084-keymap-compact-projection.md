@@ -1,0 +1,15 @@
+# PC1X-084 — Proiezione keymap nei Program ROM compatti (P0)
+
+Owner PC1X Next. Dipendenze accepted: 064, 077, 079. Baseline main 7a0d385ccc4a1845137462eba6bbe260fb7df058. Obiettivo: stabilire se l'ID keymap principale candidato in rappresentazione espansa (+162, BE16) ha una proiezione riproducibile nel record ROM compatto; risultato utile al piano PC2→PC1X, indipendente dalla pista FRQ. Non dimostrare disponibilità dei campioni per sola uguaglianza ID.
+
+## Input e preflight
+Riutilizzare report/manifest 064 (ROM loader e confini), 077 (Solar Lead: 174/174/177/177, secondo campo +158 diverso, gruppi DSP ancorati), 079 (Sawtooth Wave due layer e piano non applicabile), atlas v0.14. PC1 2.02 e PC2 4.00 locali fissati dai manifest 077/079, PC2 GM ufficiale e cattura storica Solar Lead OS1.01 già fissate. Verificare hash e disponibilità; niente nuovi download, dump o prove fisiche. Se non esistono almeno due altri Program con corrispondenza espansa/compatta indipendentemente ancorata e ID distinti, dichiarare blocco di generalizzazione.
+
+## Esperimento
+1. Preregistrare massimo due ipotesi di coordinate/trasformazione motivate dal parser dei tag e dalla geometria 064, non da una ricerca fuzzy del valore. Usare Solar Lead e al massimo un altro Program per derivazione; riservare almeno un Program indipendente con ID diversi e layer già abbinati come holdout. Stabilire prima ordine e confini layer. Separare PC1 e PC2. Non assumere offset costante se il record è compatto.
+2. Verificare predizione esatta 16 bit per ogni layer holdout; controprove: campo +158, offset errato, byte order scambiato, layer invertiti con ID effettivamente distinti, Program diverso. Scartare ipotesi non discriminanti, ambigue o che richiedono fitting sul holdout. Reportare conteggi e motivazione; nessun nuovo formato generico su campione insufficiente.
+3. Solo se proiezione verificata, applicarla in lettura ai Program Primary PC1/PC2 già delimitati; confrontare ID e disponibilità documentale dei due ID Sawtooth estratti dal GM già fissato. Distinguere ID osservato in un Program, esistenza di un oggetto keymap identificato per tipo/directory, equivalenza di campioni/routing e compatibilità OS1.01 (UNKNOWN). Non equiparare le prime due. Se il tipo oggetto non è già verificato, fermarsi a osservazione numerica.
+4. Massimo due ipotesi e tre Program di calibrazione/holdout; nessuna analisi di ROM campioni o nuovo percorso firmware. NO-GO motivato valido. Stop se manca un holdout indipendente, con un solo dato residuo richiesto.
+
+## Consegna
+REPORT.md + manifest.json in coordination/results/PC1X-084, hash input, conteggi per modello e controlli. Eventuale helper originale minimo e test sintetici: offset/endian errato, ordine layer, holdout non discriminante, risorsa sconosciuta. Dettagli proprietari fuori Git (local_only). Nessuna modifica app/registry/allowlist/serializer, nessun Program installabile, MIDI o hardware. Gate unico dopo commit sorgente `python tools/run_task_checks.py --base <SHA-inizio-task>`, dichiarare SHA/esiti/skip; submitted. Non aprire altri task.

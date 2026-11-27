@@ -1684,7 +1684,7 @@
       "id": "PC1X-083",
       "title": "Ancorare il consumer indiretto della tabella FRQ",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-082"
       ],
@@ -1692,14 +1692,55 @@
       "task_file": "coordination/tasks/PC1X-083-frq-indirect-consumer.md",
       "result_dir": "coordination/results/PC1X-083",
       "created_at_utc": "2026-11-27T22:28:00Z",
-      "updated_at_utc": "2026-11-27T22:46:14Z",
+      "updated_at_utc": "2026-11-27T22:47:40Z",
       "claimed_at_utc": "2026-11-27T22:32:13Z",
       "submitted_at_utc": "2026-11-27T22:41:23Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-27T22:47:40Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-083",
       "result_commit": "fc140cc0ace4c66da6cbeb5d8f7ed92e8bb09a7c",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/21"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/21",
+      "review_note": "Accepted bounded NO-GO only; merged 7a0d385ccc4a1845137462eba6bbe260fb7df058. Coordinator inspected final probe source, tests, report, retry manifest and changed paths; CI three failures runner0/steps0 independently checked. Codex reports gate 12/12, 466 Python pass +2 skip, targeted 7/7, JVM/APK; not rerun. Retry resolves only 1 address per model (1311/1422 sites); negative result is extremely narrow, not proof of absent consumer. Extra retry exceeded initial two-pass plan; no further blind FRQ scan. No semantics/write/hardware promotion."
+    },
+    {
+      "id": "PC1X-084",
+      "title": "Provenienza keymap nei Program ROM compatti e riscontro Sawtooth",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-077",
+        "PC1X-079"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-084-keymap-compact-projection.md",
+      "result_dir": "coordination/results/PC1X-084",
+      "created_at_utc": "2026-11-27T22:47:40Z",
+      "updated_at_utc": "2026-11-27T22:47:40Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-085",
+      "title": "Traccia Depth dal descrittore verso un ramo di compilazione non esplorato",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-068",
+        "PC1X-083"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-085-depth-forward-provenance.md",
+      "result_dir": "coordination/results/PC1X-085",
+      "created_at_utc": "2026-11-27T22:47:40Z",
+      "updated_at_utc": "2026-11-27T22:47:40Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
