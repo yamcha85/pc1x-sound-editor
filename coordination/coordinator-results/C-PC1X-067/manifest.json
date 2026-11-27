@@ -20,7 +20,7 @@
       },
       {
         "path": "ork.lev2/src/aud/singularity/krz/import/krzio_fparam.cpp",
-        "blob_sha": "dc32516d7d9149960e77e7700f58c371d071d084"
+        "blob_sha": "dc32516d7d9149960e77e7700f58c371d271d084"
       },
       {
         "path": "ork.lev2/src/aud/singularity/krz/import/krznames.cpp",
@@ -65,6 +65,16 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-067/REPORT.md",
       "storage": "git"
+    }
+  ],
+  "errata": [
+    {
+      "date_utc": "2026-11-27T19:43:32Z",
+      "field": "source.files.krzio_fparam.cpp.blob_sha",
+      "previous": "dc32516d7d9149960e77e7700f58c371d071d084",
+      "corrected": "dc32516d7d9149960e77e7700f58c371d271d084",
+      "reason": "Coordinator transcription error; verified against public tree a8490457e7adaa45a7b7dc976ef63d8abde909f7 and direct fetch_file. Matches PC1X-080 locally computed Git blob; no source revision change. Historical 080 stop remains valid.",
+      "review": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/18#issuecomment-7226807775"
     }
   ]
 }
