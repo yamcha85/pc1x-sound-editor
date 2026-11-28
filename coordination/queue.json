@@ -2203,7 +2203,7 @@
       "id": "PC1X-105",
       "title": "Recuperare i due holdout già salvati e verificare la grammatica degli inviluppi",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-087",
         "PC1X-101",
@@ -2213,8 +2213,8 @@
       "task_file": "coordination/tasks/PC1X-105-recover-envelope-holdout-repeatability.md",
       "result_dir": "coordination/results/PC1X-105",
       "created_at_utc": "2026-11-28T17:16:32Z",
-      "updated_at_utc": "2026-11-28T17:16:32Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T17:19:02Z",
+      "claimed_at_utc": "2026-11-28T17:19:02Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
@@ -2223,7 +2223,7 @@
       "id": "PC1X-106",
       "title": "Breakthrough: identificare il tipo nativo e la risorsa keymap nel directory PC1",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-064",
         "PC1X-088",
@@ -2234,8 +2234,8 @@
       "task_file": "coordination/tasks/PC1X-106-typed-keymap-resource-anchor.md",
       "result_dir": "coordination/results/PC1X-106",
       "created_at_utc": "2026-11-28T17:16:32Z",
-      "updated_at_utc": "2026-11-28T17:16:32Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T17:19:02Z",
+      "claimed_at_utc": "2026-11-28T17:19:02Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
