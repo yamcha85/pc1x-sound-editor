@@ -1769,6 +1769,46 @@
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-087",
+      "title": "Recuperare due riferimenti Primary espansi da PC2 Manager isolato",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-077",
+        "PC1X-084",
+        "PC1X-034"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-087-pc2-primary-holdout-recovery.md",
+      "result_dir": "coordination/results/PC1X-087",
+      "created_at_utc": "2026-11-28T11:50:43Z",
+      "updated_at_utc": "2026-11-28T11:50:43Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-088",
+      "title": "Verificare le risorse keymap Sawtooth nel directory nativo PC1",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-079",
+        "PC1X-084"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-088-sawtooth-native-resource-directory.md",
+      "result_dir": "coordination/results/PC1X-088",
+      "created_at_utc": "2026-11-28T11:50:43Z",
+      "updated_at_utc": "2026-11-28T11:50:43Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
