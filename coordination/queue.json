@@ -2352,7 +2352,7 @@
       "id": "PC1X-111",
       "title": "Breakthrough: dal record keymap alla selezione di campione",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-073",
         "PC1X-108",
@@ -2362,8 +2362,8 @@
       "task_file": "coordination/tasks/PC1X-111-keymap-selected-byte-downstream.md",
       "result_dir": "coordination/results/PC1X-111",
       "created_at_utc": "2026-11-28T20:31:41Z",
-      "updated_at_utc": "2026-11-28T20:31:41Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T20:34:39Z",
+      "claimed_at_utc": "2026-11-28T20:34:39Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
@@ -2372,7 +2372,7 @@
       "id": "PC1X-112",
       "title": "Breakthrough: identificare il codec numerico LFO e verificarne la conversione",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-060",
         "PC1X-081",
@@ -2383,8 +2383,8 @@
       "task_file": "coordination/tasks/PC1X-112-lfo-rate-table-codec-holdout.md",
       "result_dir": "coordination/results/PC1X-112",
       "created_at_utc": "2026-11-28T20:31:41Z",
-      "updated_at_utc": "2026-11-28T20:31:41Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T20:34:39Z",
+      "claimed_at_utc": "2026-11-28T20:34:39Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
