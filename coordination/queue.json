@@ -1729,7 +1729,7 @@
       "id": "PC1X-085",
       "title": "Traccia Depth dal descrittore verso un ramo di compilazione non esplorato",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-064",
         "PC1X-068",
@@ -1739,8 +1739,8 @@
       "task_file": "coordination/tasks/PC1X-085-depth-forward-provenance.md",
       "result_dir": "coordination/results/PC1X-085",
       "created_at_utc": "2026-11-27T22:47:40Z",
-      "updated_at_utc": "2026-11-27T22:47:40Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T11:43:44Z",
+      "claimed_at_utc": "2026-11-28T11:43:44Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
