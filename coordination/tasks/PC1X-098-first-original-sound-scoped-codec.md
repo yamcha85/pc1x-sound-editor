@@ -10,3 +10,6 @@ Owner PC1X Next. Dipendenza 097 accepted, fissare HEAD effettivo. Baseline piano
 
 ## Consegna
 REPORT.md + manifest.json e ricetta JSON dichiaratamente non installabile in coordination/results/PC1X-098, eventuale helper e test sintetici originali. Dati proprietari local_only. Gate unico `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.
+
+## Sospensione
+Incarico sospeso su decisione dell'utente del 28 novembre 2026: non perseguire una variante incrementale di Solar Lead. Non eseguire fino a nuova decisione esplicita del coordinatore. Nessun test fisico o trasmissione autorizzati.

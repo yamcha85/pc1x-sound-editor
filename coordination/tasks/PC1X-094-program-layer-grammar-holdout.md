@@ -15,7 +15,5 @@ Riutilizzare parser tag e confini nativi 064, atlas 56 campi, riferimenti PC2 na
 ## Consegna
 REPORT.md + manifest.json in coordination/results/PC1X-094, preregistrazione, coverage baseline/nuova per sezione e per layer, controlli, regole machine-readable solo astratte e test sintetici originali se utili. Dettagli proprietari local_only. Nessuna modifica app/registry/allowlist/serializer, export reale, MIDI o hardware. Gate unico dopo commit sorgente `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.
 
-## Sospensione di priorità
-Mandato utente del 28 novembre: rinviato fino alla consegna e review di PC1X-099, primo timbro suonabile. Non iniziare prima di PC1X-099 accepted; la prova reale resta separata e richiede consenso. Priorità P2 nel frattempo; ripristino P0 su decisione del coordinatore.
-
-La milestone è digitale: editing manuale rifiutato dall'utente. Il completamento della consegna non equivale a prova sonora.
+## Priorità ripristinata
+Il 28 novembre l'utente ha abbandonato la milestone di una semplice variante timbrica. Ripristinato P0; nessuna dipendenza da 098/099. Obiettivo: decodifica profonda e capacità futura di progettare timbri sostanzialmente differenti tramite il motore interno. Restano invariati gate, perimetro e criteri di arresto.

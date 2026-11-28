@@ -14,7 +14,5 @@ Usare solo PC2 Manager 1.1 già disponibile, copia locale, Wine isolato come 060
 ## Consegna
 REPORT.md + manifest.json in coordination/results/PC1X-093, preregistrazione, hash, conteggi, prove e limiti. Eventuale helper originale minimo; dettagli, indirizzi, dati binari local_only. Nessuna promozione PC1X, modifica app/registry/allowlist/serializer, MIDI o hardware. Gate unico dopo commit sorgente `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.
 
-## Sospensione di priorità
-Mandato utente del 28 novembre: rinviato fino alla consegna e review di PC1X-099, primo timbro suonabile. Non iniziare prima di PC1X-099 accepted; la prova reale resta separata e richiede consenso. Priorità P2 nel frattempo; ripristino P0 su decisione del coordinatore.
-
-La milestone è digitale: editing manuale rifiutato dall'utente. Il completamento della consegna non equivale a prova sonora.
+## Priorità ripristinata
+Il 28 novembre l'utente ha abbandonato la milestone di una semplice variante timbrica. Ripristinato P0; nessuna dipendenza da 098/099. Obiettivo: decodifica profonda e capacità futura di progettare timbri sostanzialmente differenti tramite il motore interno. Restano invariati gate, perimetro e criteri di arresto.
