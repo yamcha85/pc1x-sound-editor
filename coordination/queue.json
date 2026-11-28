@@ -2401,7 +2401,7 @@
       "id": "PC1X-113",
       "title": "Breakthrough: seguire il puntatore corretto dalla keymap fino al prossimo dato consumato",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-108",
         "PC1X-109",
@@ -2411,8 +2411,8 @@
       "task_file": "coordination/tasks/PC1X-113-keymap-adjusted-pointer-consumer.md",
       "result_dir": "coordination/results/PC1X-113",
       "created_at_utc": "2026-11-28T20:42:53Z",
-      "updated_at_utc": "2026-11-28T20:42:53Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T21:39:57Z",
+      "claimed_at_utc": "2026-11-28T21:39:57Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
@@ -2421,7 +2421,7 @@
       "id": "PC1X-114",
       "title": "Breakthrough: verifica fuori campione del codec LFO su frequenze nuove",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-087",
         "PC1X-110",
@@ -2431,8 +2431,8 @@
       "task_file": "coordination/tasks/PC1X-114-lfo-frozen-rate-predictions-new-observations.md",
       "result_dir": "coordination/results/PC1X-114",
       "created_at_utc": "2026-11-28T20:42:53Z",
-      "updated_at_utc": "2026-11-28T20:42:53Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T21:39:57Z",
+      "claimed_at_utc": "2026-11-28T21:39:57Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
