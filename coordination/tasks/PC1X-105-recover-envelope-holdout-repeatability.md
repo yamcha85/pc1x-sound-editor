@@ -1,0 +1,12 @@
+# PC1X-105 — Recupero holdout già salvati (P0)
+
+Owner PC1X Next. Dipendenze 087/101/103 accepted. Baseline piano ce5886fee013a1834c6c15c2abc16a69d068586a; fissare HEAD effettivo. Obiettivo: completare la prova 103 senza generare altri archivi né ripetere l'inventario MIDI. La copia locale first.pc2 (84.020 byte, SHA256 a16d15abd2547313c3561c3192ebd495121fc23da762e424ab4b0640fad835de) contiene un salvataggio dei due Program Stereo Grand e Solo Grand Piano, ma la riapertura non è stata verificata. Il laboratorio 087 aveva superato il roundtrip. Distinguere problema UI/percorso e contenuto invalido; non chiamarlo regressione del codice senza prova.
+
+## Passi
+1. Verificare hash e struttura delimitata della copia già salvata con parser 087, senza esaminare i payload di holdout per adattare le regole 103. Confermare che nomi/ID, numero layer, confini e gruppi DSP attesi siano presenti; se no, stop. Controllare il percorso effettivamente aperto e la concatenazione del nome nel dialogo Save As. Non riscrivere l'archivio.
+2. Riutilizzare l'esatto laboratorio isolato 087/103, input read-only, network none, nessun device reale, binario di laboratorio già disponibile e hash fissato; nessun nuovo patch, installazione, driver o modifica controlli. Su copia temporanea con nome semplice, eseguire una sola riapertura e risalvataggio documentato, confermare i due Program come in 087. Verificare esistenza e identità binaria della nuova copia. In caso di differenza, descrivere solo confini e classi di byte differenti, non normalizzare o modificare dati per ottenere PASS. Stop dopo un tentativo; se il file non esiste o non è riapribile, dichiarare blocco esatto.
+3. Solo dopo ripetibilità verificata, applicare le predizioni congelate 101/103 per tag 11,15,22 senza adattamento; controlli e metriche come 103, separando PC1 2.02 e PC2. Distinguere GO per singola regola, copertura e significato ignoto. Nessuna deduzione di scrivibilità OS1.01.
+4. Massimo due Program già scelti e un tentativo di riapertura; nessuna altra scansione. Se manca ripetibilità, fermare questa pista fino a nuova evidenza.
+
+## Consegna
+REPORT.md + manifest.json in coordination/results/PC1X-105; hash, percorso effettivo, ripetibilità, esiti o blocco e holdout. Dati proprietari local_only. Nessun serializer reale, hardware, MIDI reale, app o allowlist. Gate unico dopo commit sorgente `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.
