@@ -1,0 +1,11 @@
+# PC1X-107 — Verifica indipendente delle sezioni opzionali su PC1X OS1.01 (P0)
+
+Owner PC1X Next. Dipendenze 089/092/101/103/105 accepted. Baseline piano 9337d2f9d5d51be17c1e11c271c58c23e94bdc45; fissare HEAD effettivo. Obiettivo: verificare sulla rappresentazione espansa della tastiera reale (catture storiche, nessun nuovo TX) se le regole 101/103 derivate da PC2 si trasferiscono al contesto OS1.01 riferito. Non ripetere aperture PC2, recupero archivio 105 o inventario MIDI.
+
+1. Verificare hash e provenienza delle due baseline storiche Solar Lead e Piano & Strings, come 089; una sola baseline per Program, nessuna pseudo-replica da dump dello stesso Program. Confermare corpo, griglia 290 + N×232 e identità/ordine mediante i gruppi DSP e i confini nativi PC1 2.02. OS1.01 è riferito, non provato da hash. Se geometria o identità fallisce, stop.
+2. Congelare prima del confronto le predizioni già registrate: 11/15 coordinate e hash default in 101; 22 geometria e hash da 103. Non derivare di nuovo dai dati OS1.01. Per ciascun layer prevedere dal compatto PC1 2.02 se il tag è presente, payload identico se presente, oppure il default congelato. Verificare la posizione relativa senza aggiustamenti, distinguere contenuto, tag, assenza e divergenza. Solar e Piano sono nuovi contesti espansi PC1X, non nuovi Program musicali. Esporre conteggi per tag e Program, non sommare come prove indipendenti i confronti PC1/PC2 con lo stesso archivio.
+3. Controlli: spostamento di un byte, Program errato, rotazione di layer con sezioni diverse, presente diverso dal default; dichiarare controlli non discriminanti. Se fallisce un tag, riportare mismatch separato, non adattare. Nessuna attribuzione semantica o nuovi campi scrivibili. GO circoscritto alla geometria e ai due Program solo se i confronti superano i controlli; altrimenti risultato delimitato. 
+4. Nessuna apertura editor, nuova acquisizione, hardware, scrittura o TX. Nessun serializer. Budget due Program, tre tag, una passata. 
+
+## Consegna
+REPORT.md + manifest.json e preregistration.md in coordination/results/PC1X-107. Dati grezzi local_only. Gate unico `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.

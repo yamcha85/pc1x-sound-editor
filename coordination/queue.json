@@ -2203,7 +2203,7 @@
       "id": "PC1X-105",
       "title": "Recuperare i due holdout già salvati e verificare la grammatica degli inviluppi",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-087",
         "PC1X-101",
@@ -2213,20 +2213,21 @@
       "task_file": "coordination/tasks/PC1X-105-recover-envelope-holdout-repeatability.md",
       "result_dir": "coordination/results/PC1X-105",
       "created_at_utc": "2026-11-28T17:16:32Z",
-      "updated_at_utc": "2026-11-28T17:21:37Z",
+      "updated_at_utc": "2026-11-28T17:22:37Z",
       "claimed_at_utc": "2026-11-28T17:19:02Z",
       "submitted_at_utc": "2026-11-28T17:21:37Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T17:22:37Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-105",
       "result_commit": "f453bdedd67ce4a1b882e4ff455ad18f16f04a84",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/42"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/42",
+      "review_note": "Accepted bounded negative preflight; merge 9337d2f9d5d51be17c1e11c271c58c23e94bdc45. Saved file hash verified; Solo Grand Piano 2/2 DSP anchored, Stereo Grand exact delimited name absent; no reopen, holdout or proof of serialization regression. Reviewed report, manifest and exact two paths. Local checks not independently rerun. Gate 11/11, 466 Python pass +2 skip reported, CI runner0/steps0 independently checked. Stop paired archive recovery under current evidence."
     },
     {
       "id": "PC1X-106",
       "title": "Breakthrough: identificare il tipo nativo e la risorsa keymap nel directory PC1",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-088",
@@ -2237,14 +2238,58 @@
       "task_file": "coordination/tasks/PC1X-106-typed-keymap-resource-anchor.md",
       "result_dir": "coordination/results/PC1X-106",
       "created_at_utc": "2026-11-28T17:16:32Z",
-      "updated_at_utc": "2026-11-28T17:21:37Z",
+      "updated_at_utc": "2026-11-28T17:22:37Z",
       "claimed_at_utc": "2026-11-28T17:19:02Z",
       "submitted_at_utc": "2026-11-28T17:21:37Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T17:22:37Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-106",
       "result_commit": "1a49f1da570da5937e1a67a997e1bdbf0e905de7",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/41"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/41",
+      "review_note": "Accepted bounded directory inventory only; merge e6ace20e3994f236aac2fd2de24c12e822ade6e0. 1760/1760 record headers, 15 families, unique IDs per family; no independent keymap type or lookup. Reviewed report, manifest and exact three paths; local inventory not independently rerun. Gate 11/11, 466 Python pass +2 skip reported, CI runner0/steps0 independently checked. No semantic/write promotion. 073 verified family 0x85 coordinate lookup offers a specific provenance experiment, not type proof."
+    },
+    {
+      "id": "PC1X-107",
+      "title": "Verificare i default dei layer direttamente sulle catture storiche PC1X OS1.01",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-089",
+        "PC1X-092",
+        "PC1X-101",
+        "PC1X-103",
+        "PC1X-105"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-107-os101-optional-tags-historical-holdout.md",
+      "result_dir": "coordination/results/PC1X-107",
+      "created_at_utc": "2026-11-28T17:22:37Z",
+      "updated_at_utc": "2026-11-28T17:22:37Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-108",
+      "title": "Breakthrough: collegare il campo keymap candidato al lookup nativo già tracciato",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-073",
+        "PC1X-089",
+        "PC1X-091",
+        "PC1X-106"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-108-keymap-lookup-provenance-073.md",
+      "result_dir": "coordination/results/PC1X-108",
+      "created_at_utc": "2026-11-28T17:22:37Z",
+      "updated_at_utc": "2026-11-28T17:22:37Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
