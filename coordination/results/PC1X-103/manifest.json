@@ -1,0 +1,51 @@
+{
+  "task": "PC1X-103",
+  "base_main": "e90adcb1703689ed77d92a0262e861192b565299",
+  "preregistration_commit": "07ea3fabab63d7198901a3f989276db2b09d8005",
+  "tested_source_commit": "a47f07f8248a884f284fe288fadb01fa2f435978",
+  "inputs": {
+    "pc1_os202_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "pc2_os400_sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "paired2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "lab_exe_sha256": "5518d2e9f7c784ae80281c635152c53ecf5bba23b7d17f738976fd07a150d712"
+  },
+  "results": {
+    "tag22_derivation_absent": 2,
+    "tag22_distinct_payloads": 1,
+    "selected_programs": [
+      "Stereo Grand",
+      "Solo Grand Piano"
+    ],
+    "opened_confirmed": 2,
+    "saved": true,
+    "reopen_resave_verified": false,
+    "holdout_compared": false,
+    "outcome": "NO-GO repeatability"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base e90adcb1703689ed77d92a0262e861192b565299",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination\\results\\PC1X-103\\REPORT.md",
+      "storage": "git",
+      "sha256": "d0b9ee5119ee4adbbfe87e33a8841e06e310a01cef0ad411db99c81a1dbc4740",
+      "bytes": 1725
+    },
+    {
+      "path": "coordination\\results\\PC1X-103\\preregistration.md",
+      "storage": "git",
+      "sha256": "27d4f0e368c0d036c5c24c65939d0984ba89fddf9fc32bdc03ebb273079d5c0d",
+      "bytes": 1162
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-103/first.pc2",
+      "storage": "local_only",
+      "sha256": "a16d15abd2547313c3561c3192ebd495121fc23da762e424ab4b0640fad835de",
+      "bytes": 84020
+    }
+  ]
+}
