@@ -1,0 +1,61 @@
+{
+  "task": "PC1X-088",
+  "base_main": "d21f87d22bad4682a6066cbdf4099767d6910f0b",
+  "tested_source_commit": "73f459383ec211225a2074e63dff0b070254fe7e",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "../tmp/PC2-GMRAM-reference.zip": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+    "Sawtooth GM frame extracted": "5b86e49d4fe28dd73a1c9a6c9990283db461278be5bff0263708ed53391fceae",
+    "../research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "../tmp/pc1-manual-extracted.txt": "ab25937c023d78c38f5e416b0a286b2ad7d8f43f0f7d8927a30fccd334670bed",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/pc1_block.txt": "24bc23e049c4eb8303af7230e51b78561f86ff728ac3effe9279f45da3459cda",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/pc1x_engine.txt": "12a8c9203af976b2d330d990a1fd99ec5a74deb57b0c759c560dd012719ee455"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-088/preregistration.md",
+      "storage": "git",
+      "bytes": 496,
+      "sha256": "6fb52f0bce845d83f2e1b73a929e22407dea02327f06ff35a5f30fca681c7a0b"
+    },
+    {
+      "path": "coordination/results/PC1X-088/REPORT.md",
+      "storage": "git",
+      "bytes": 1489,
+      "sha256": "45bea6c81b9e3ee10d2a57b24668d8737494def6166a49c6acc3bd4a19a203e4"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-088/audit.py",
+      "storage": "local_only",
+      "bytes": 2531,
+      "sha256": "625a00e07de82ef47291a3f37eb483c165eb5cee7008087f7c07e6af6fc50475"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-088/details.json",
+      "storage": "local_only",
+      "bytes": 1573,
+      "sha256": "05eb03bfe9244ad022b49cf995330e7352a0a6b29f601cfa59d686f0029b3f97"
+    }
+  ],
+  "results": {
+    "sawtooth_layers": 2,
+    "sawtooth_distinct_ids": 1,
+    "solar_distinct_ids": 2,
+    "sawtooth_layers_sharing_solar_id": 2,
+    "pc1_manual_gm_program_name_present": true,
+    "anchored_pc1_keymap_types": 0,
+    "lookups_run": 0,
+    "negative_lookup_controls_run": 0,
+    "resource_availability": "UNKNOWN",
+    "pc1x_os101": "UNKNOWN"
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation-only diff",
+    "reproduction": "Pipe the local audit.py to the research Python from the repository root. Preserve the old details.json and choose a new output path for a repeat."
+  }
+}
