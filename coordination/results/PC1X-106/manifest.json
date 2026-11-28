@@ -1,0 +1,38 @@
+{
+  "task": "PC1X-106",
+  "base_main": "eeb93ae16ab23ec45ecc802ca3375af738827a12",
+  "tested_source_commit": "cfd583fa6ea9761213ebc9598dba0a59bc2b1fab",
+  "inputs": {
+    "pc1_os202_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "pc2_os400_sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "directory_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+  },
+  "results": {
+    "objects": 1760,
+    "families": 15,
+    "header_checks": 1760,
+    "duplicate_family_ids": 0,
+    "bounded_names": 1760,
+    "anchored_keymap_types": 0,
+    "lookups": 0,
+    "outcome": "NO-GO"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base eeb93ae16ab23ec45ecc802ca3375af738827a12",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-106/REPORT.md",
+      "sha256": "2b4037a7e429afd10a09805cf9ad645cc7614ac158a1f89f643e3c2644bebeba",
+      "bytes": 1297
+    },
+    {
+      "path": "coordination/results/PC1X-106/preregistration.md",
+      "sha256": "85f2edbccafaeb60073696198dd8a514157e20c52be83786a76ac74b8ef63033",
+      "bytes": 648
+    }
+  ]
+}
