@@ -2129,7 +2129,7 @@
       "id": "PC1X-102",
       "title": "Breakthrough: ancorare il buffer Program PC2 tramite confronto memoria differenziale",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-087",
         "PC1X-093",
@@ -2139,8 +2139,8 @@
       "task_file": "coordination/tasks/PC1X-102-pc2-buffer-differential-anchor.md",
       "result_dir": "coordination/results/PC1X-102",
       "created_at_utc": "2026-11-28T16:51:52Z",
-      "updated_at_utc": "2026-11-28T16:51:52Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T16:56:19Z",
+      "claimed_at_utc": "2026-11-28T16:56:19Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
