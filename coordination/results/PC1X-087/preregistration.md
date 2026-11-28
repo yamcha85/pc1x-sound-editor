@@ -1,0 +1,3 @@
+# Riferimenti fissati prima del confronto
+
+Classic E Piano è il candidato di calibrazione. Piano & Strings è il candidato riservato, scelto per i quattro gruppi distinti e i quattro ID espansi distinti documentati nel riferimento PC1X. Verificare la distinzione degli ID anche nella fonte PC2, senza confrontarli con i campi compatti. Entrambi i nomi sono presenti una sola volta nell'archivio Internal e nella copia normalizzata A1. Solar Lead è il controllo positivo fissato da 077. Verificare identità, confini, ordine, descrittori completi, ripetibilità e immutabilità degli archivi. Controlli fissati: Program di calibrazione contro il riservato, scambio dei primi due gruppi distinti e un byte di spostamento dei confini DSP.
