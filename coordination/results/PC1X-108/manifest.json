@@ -1,0 +1,82 @@
+{
+  "task": "PC1X-108",
+  "base_main": "54c736a5d3d236d5cf4b820ba9c279f6af30c99b",
+  "preregistration_commit": "114e457cfd51e5fb6ca342fbefb2f372645f04f1",
+  "tested_source_commit": "b668c88bc5dc82ae4c9098d7df16b33e313f97f1",
+  "inputs": {
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "directory_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "prior_068_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+    "prior_069_sha256": "63bf147f6bfa1256e3af93c09f4710dd6dcc855e4e323b407418eb7338c877e5",
+    "prior_073_sha256": "7afa507567f7b1b640ec66d3b85fcfe2140eef1eb170ff7ebd2487cea05d97db"
+  },
+  "results": {
+    "anchor": {
+      "baseline_and_two_perturbations_verified": 3,
+      "primary_change_selects_expected_record": true,
+      "secondary_same_record": true
+    },
+    "discovery": {
+      "baseline_and_two_perturbations_verified": 3,
+      "primary_change_selects_expected_record": true,
+      "secondary_same_record": true
+    },
+    "holdout": {
+      "baseline_and_two_perturbations_verified": 3,
+      "primary_change_selects_expected_record": true,
+      "secondary_same_record": true
+    }
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 54c736a5d3d236d5cf4b820ba9c279f6af30c99b",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only",
+    "local_reproduction": "Pipe local helper replay-chain.py to the PC1X-062 research Python, then verify-chain.py to Python; details.json contains the pinned baseline comparison."
+  },
+  "artifacts": [
+    {
+      "path": "coordination\\results\\PC1X-108\\REPORT.md",
+      "storage": "git",
+      "sha256": "ee66082ee2efc34538b24adc26b419cf09dbf10afe5032d54bbf93fe7cf1e5ca",
+      "bytes": 1865
+    },
+    {
+      "path": "coordination\\results\\PC1X-108\\preregistration.md",
+      "storage": "git",
+      "sha256": "c4fca91a24c2302833eb78a6fad2810e05a01ab205104f7ea525752865aa30a8",
+      "bytes": 826
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-108/replay-chain.py",
+      "storage": "local_only",
+      "sha256": "0361b0c9a032e483d05d3c8bf4d83bef7987c3599ad672e80943cc9342e9aa65",
+      "bytes": 4003
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-108/replay-chain.json",
+      "storage": "local_only",
+      "sha256": "7143688e80def59497cf097ae6d1b835701d2e5d12175a15e293534f81df2e6d",
+      "bytes": 28703
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-108/verify-chain.py",
+      "storage": "local_only",
+      "sha256": "81fb9b8ed3694f0da59023fec949845cbbb3d0ba70305ccc9918b1af8823b556",
+      "bytes": 1978
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-108/chain-verification.json",
+      "storage": "local_only",
+      "sha256": "222d3e18770cd99bd9cd9aad599135f369d56aef720fd96c1c3a53e48c19c98c",
+      "bytes": 487
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-108/details.json",
+      "storage": "local_only",
+      "sha256": "613dd99db9c1e9a3d70b53d484ee2399769f891eeadfabd8e98a226d2a161045",
+      "bytes": 944
+    }
+  ]
+}
