@@ -1920,7 +1920,7 @@
       "id": "PC1X-093",
       "title": "Breakthrough: individuare il dispatcher dei codec DSP nel PC2 Manager",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-060",
         "PC1X-081",
@@ -1930,11 +1930,14 @@
       "task_file": "coordination/tasks/PC1X-093-pc2-manager-codec-dispatch.md",
       "result_dir": "coordination/results/PC1X-093",
       "created_at_utc": "2026-11-28T16:14:42Z",
-      "updated_at_utc": "2026-11-28T16:38:17Z",
+      "updated_at_utc": "2026-11-28T16:40:40Z",
       "claimed_at_utc": "2026-11-28T16:38:17Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-28T16:40:40Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-093",
+      "result_commit": "4ab6800dbadfa33818d0a6e86b02015eae53fed0",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/34"
     },
     {
       "id": "PC1X-094",
