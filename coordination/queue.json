@@ -2079,7 +2079,7 @@
       "id": "PC1X-100",
       "title": "Breakthrough: tracciare il calcolo di un parametro DSP dalla GUI PC2",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-060",
         "PC1X-081",
@@ -2090,8 +2090,8 @@
       "task_file": "coordination/tasks/PC1X-100-pc2-runtime-field-provenance.md",
       "result_dir": "coordination/results/PC1X-100",
       "created_at_utc": "2026-11-28T16:42:38Z",
-      "updated_at_utc": "2026-11-28T16:42:38Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T16:47:45Z",
+      "claimed_at_utc": "2026-11-28T16:47:45Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
