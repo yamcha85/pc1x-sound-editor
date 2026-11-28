@@ -1754,7 +1754,7 @@
       "id": "PC1X-086",
       "title": "Verificare la seconda famiglia di conversione DSP: Pitch Depth",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-081",
         "PC1X-082",
@@ -1764,8 +1764,8 @@
       "task_file": "coordination/tasks/PC1X-086-pitch-depth-firmware-anchor.md",
       "result_dir": "coordination/results/PC1X-086",
       "created_at_utc": "2026-11-28T11:49:37Z",
-      "updated_at_utc": "2026-11-28T11:49:37Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T11:52:24Z",
+      "claimed_at_utc": "2026-11-28T11:52:24Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
