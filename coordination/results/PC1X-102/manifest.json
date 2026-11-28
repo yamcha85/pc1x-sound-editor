@@ -1,0 +1,80 @@
+{
+  "task": "PC1X-102",
+  "base_main": "f0015e71114e43135e08cc893edf2a5f40b0abbe",
+  "preregistration_commit": "78b04c75349639e6f88647e8d99c1ffc71bf1d0a",
+  "tested_source_commit": "76ef11ad9ad0552d3ae4f976c8f2e846523e2b81",
+  "inputs": {
+    "pc2_manager_sha256": "944faea63bddbe76a355be14c480be88be11a27b3570208cf6064b4123d2db24",
+    "paired2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483"
+  },
+  "anchors": {
+    "Solar Lead": {
+      "anchor_a_sha256": "d6bd5ee87496ad601073634485bbc3369a0a7aa9a3e8a1690aa619b610a3e650",
+      "anchor_b_sha256": "936be90f63363eed4a1fc3ff8df0061d9d94eacc966342a704c855c210f7aebd",
+      "distance": 54,
+      "layers": 4
+    },
+    "Classic E Piano": {
+      "anchor_a_sha256": "f2c704fb46898d18a923adeb5167937f026ae83207950ec3311fec8a95e6df0b",
+      "anchor_b_sha256": "526dadaf02dfddc9ef44de33f1e37cbed382447681b45d4c7ac3ff1b9bfa933d",
+      "distance": 54,
+      "layers": 3
+    },
+    "Piano & Strings": {
+      "anchor_a_sha256": "8a5b5088a66c2ceb25bc24b99e4fca565fdb5ceab7a548ed2ebd35d7e3013535",
+      "anchor_b_sha256": "10dd3d6f000181eddd4db57e140b2a236795eaf9be40ed1d92d12434d9da809d",
+      "distance": 54,
+      "layers": 4
+    }
+  },
+  "results": {
+    "parent_process_memory_open": "PASS",
+    "nonparent_memory_open": "Permission denied",
+    "pre_open_private_anonymous_bytes": 15912960,
+    "initial_anchor_matches": 0,
+    "initial_reverse_matches": 0,
+    "initial_scope": "private anonymous regions, incomplete coverage",
+    "program_open": "failed: MIDI device couldn't be opened",
+    "A_B_A_repeat": "NOT RUN",
+    "holdout": "NOT RUN",
+    "outcome": "NO-GO"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base f0015e71114e43135e08cc893edf2a5f40b0abbe",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination\\results\\PC1X-102\\REPORT.md",
+      "storage": "git",
+      "sha256": "87b176902eeba3b5bf22935dad35ea4ac09005571fd9f1ee0c763fe24caa4a68",
+      "bytes": 1832
+    },
+    {
+      "path": "coordination\\results\\PC1X-102\\preregistration.md",
+      "storage": "git",
+      "sha256": "f90b1a7b6f8582cc5306c576e1c5c199d9a7d2eb6c3d1770e33cb8550c363531",
+      "bytes": 1162
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-102/anchors.json",
+      "storage": "local_only",
+      "sha256": "8b88aaddc2b67a6c2964f14a6a0625d0ceff52dc096072a9ded55481ee7540f1",
+      "bytes": 1384
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-102/observe.pl",
+      "storage": "local_only",
+      "sha256": "5bb1a0485e6a1ef36a4064d3a6fc26d85bf49a607ff50c7b2af431238dd9237c",
+      "bytes": 1745
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-102/parent-test.pl",
+      "storage": "local_only",
+      "sha256": "89abc2ff70350394aba268baf10082ae65da2682fac02ac69db0b3ed912c7dc3",
+      "bytes": 683
+    }
+  ]
+}
