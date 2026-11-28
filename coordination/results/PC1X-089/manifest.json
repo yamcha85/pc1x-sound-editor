@@ -1,0 +1,180 @@
+{
+  "task": "PC1X-089",
+  "base_main": "2f6211ff8cd978f74ce9d57a7a359e52b7b1713c",
+  "tested_source_commit": "131bed34ff23691e508604daaef3efc703e54485",
+  "preregistration_commit": "f22482729359cb07ebe8603555aec8865511dbcf",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/pc2-image.bin": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/paired2.pc2": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "../research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "../research/captures/2026-11-08/PC1X-1794160416195-665f3c3f-879b-405a-bb9c-6eb01c93097a.syx": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-089/preregistration.md",
+      "storage": "git",
+      "bytes": 900,
+      "sha256": "cd7fff49d0e31c930026f778efa7fc0dfd854904a697cdb94c2499d56b01c77f"
+    },
+    {
+      "path": "coordination/results/PC1X-089/REPORT.md",
+      "storage": "git",
+      "bytes": 1668,
+      "sha256": "dc67a8ae28c4b945f5fdea621c6b8ca0ab4f5e930f5fad8076215ee7ecc75cee"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-089/audit.py",
+      "storage": "local_only",
+      "bytes": 4142,
+      "sha256": "ff9ead8f662651b67ea8d97c070139c93a0df3509f3312e0afa36ad74aefb5b8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-089/details.json",
+      "storage": "local_only",
+      "bytes": 3529,
+      "sha256": "ca744587d5e6ba3551159fb513e4844b449b421991fed551eb48b80aa822a3c6"
+    }
+  ],
+  "results": {
+    "pc2_native": {
+      "Solar Lead": {
+        "total": 4,
+        "matches": 4,
+        "per_layer": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "Classic E Piano": {
+        "total": 3,
+        "matches": 3,
+        "per_layer": [
+          true,
+          true,
+          true
+        ]
+      },
+      "Piano & Strings": {
+        "total": 4,
+        "matches": 4,
+        "per_layer": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "controls": {
+          "secondary_instead_of_main": {
+            "matches": 1,
+            "total": 4
+          },
+          "offset_plus_one": {
+            "matches": 0,
+            "total": 4
+          },
+          "little_endian": {
+            "matches": 0,
+            "total": 4
+          },
+          "permuted_distinct_layers": {
+            "matches": 2,
+            "total": 4
+          },
+          "wrong_program": {
+            "matches": 0,
+            "total": 4
+          }
+        },
+        "secondary_pair_matches": 4
+      }
+    },
+    "pc1_using_pc2": {
+      "Solar Lead": {
+        "total": 4,
+        "matches": 4,
+        "per_layer": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "Classic E Piano": {
+        "total": 3,
+        "matches": 3,
+        "per_layer": [
+          true,
+          true,
+          true
+        ]
+      },
+      "Piano & Strings": {
+        "total": 4,
+        "matches": 4,
+        "per_layer": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "controls": {
+          "secondary_instead_of_main": {
+            "matches": 1,
+            "total": 4
+          },
+          "offset_plus_one": {
+            "matches": 0,
+            "total": 4
+          },
+          "little_endian": {
+            "matches": 0,
+            "total": 4
+          },
+          "permuted_distinct_layers": {
+            "matches": 2,
+            "total": 4
+          },
+          "wrong_program": {
+            "matches": 0,
+            "total": 4
+          }
+        },
+        "secondary_pair_matches": 4
+      }
+    },
+    "pc1_historical_comparison": {
+      "Solar Lead": {
+        "total": 4,
+        "matches": 4,
+        "per_layer": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "Piano & Strings": {
+        "total": 4,
+        "matches": 4,
+        "per_layer": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base 2f6211ff8cd978f74ce9d57a7a359e52b7b1713c",
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation only",
+    "local_reproduction": "Pipe the local audit.py to the research Python from the worktree root. Preserve the original details.json and use a new output path for a repeat."
+  }
+}
