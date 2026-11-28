@@ -1,0 +1,86 @@
+{
+  "task": "PC1X-084",
+  "base_main": "f70f6a34d511eb9bc1ab69b666fc9e6e085c5ac8",
+  "preregistration_commit": "6483a1c23841b8b31f90fb01fd62f43e1d85eb4a",
+  "tested_source_commit": "197b7736bd9475bc047806c579d8d94c40205f63",
+  "inputs": [
+    {
+      "role": "pc1",
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "storage": "local_only"
+    },
+    {
+      "role": "pc2",
+      "sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+      "storage": "local_only"
+    },
+    {
+      "role": "manager",
+      "sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+      "storage": "local_only"
+    },
+    {
+      "role": "solar",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    },
+    {
+      "role": "piano",
+      "sha256": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521",
+      "storage": "local_only"
+    },
+    {
+      "role": "pc2_gm_archive",
+      "sha256": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+      "storage": "local_only"
+    },
+    {
+      "role": "pc2_sawtooth_frame",
+      "sha256": "5b86e49d4fe28dd73a1c9a6c9990283db461278be5bff0263708ed53391fceae",
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-084/REPORT.md",
+      "bytes": 2260,
+      "sha256": "767470fbb72f55ad8087e6e38fff58c96ae8cf2e325102bea6ed6aa799d78a74",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-084/preregistration.md",
+      "bytes": 1091,
+      "sha256": "a951d778e135fa4eca4726b5a56b6704821f714743f65d6d68e30fa2982d7830",
+      "storage": "git"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-084/holdout-audit.py",
+      "bytes": 2895,
+      "sha256": "397f1d11f105d5d0459216c093d9b010e0ecd21fd141580e77fdf51b9fce9bf2",
+      "storage": "local_only"
+    }
+  ],
+  "results": {
+    "pc1_scanned_capture_files": 142,
+    "pc1_paired_capture_files": 114,
+    "pc1_distinct_paired_programs": 2,
+    "pc2_gm_scanned": 128,
+    "pc2_gm_name_matches": 1,
+    "pc2_gm_name_and_dsp_matches": 0,
+    "pc2_distinct_paired_programs": 1,
+    "holdout_layers_tested": 0,
+    "projection_controls_run": 0,
+    "projection": "UNKNOWN",
+    "sawtooth_resource_availability": "UNKNOWN",
+    "writable_fields_added": 0
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "command": "python tools/run_task_checks.py --base f70f6a34d511eb9bc1ab69b666fc9e6e085c5ac8",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation only",
+    "audit_invocation": "Pipe local holdout-audit.py to the project Python from repository root. Relative capture and GM paths resolve in the shared workspace."
+  }
+}

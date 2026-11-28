@@ -1,0 +1,5 @@
+# Criteri fissati prima del confronto keymap
+
+L'unica ipotesi è BE16 a 20 byte prima dell'inizio del gruppo DSP. La geometria 064 delimita il prefisso di 32 byte a partire dal tag 0x40. Nel layout espanso di 077 il gruppo DSP comincia a +182 e il campo candidato a +162. La coordinata relativa alla finestra compatta è quindi +12. Il controllo +158 corrisponde a +8 nella stessa finestra.
+
+Solar Lead è il riferimento di derivazione. Piano & Strings è il secondo riferimento già ancorato in 061/062. Il terzo Program deve avere un nome distinto e gruppi DSP completi, univoci e identici in ordine nella cattura espansa e nel record delimitato. Per PC2 si richiede anche un'origine espansa PC2 documentata. Si verifica l'esistenza della coppia prima di confrontare il campo candidato con il record compatto. Per la controprova di riordino il terzo Program deve avere almeno due ID espansi distinti. Si arresta la prova se il terzo riferimento manca. I controlli fissati sono +158, spostamento di un byte, little-endian, scambio di layer con ID diversi e confronto con il Program errato.
