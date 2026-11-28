@@ -1730,7 +1730,7 @@
       "id": "PC1X-085",
       "title": "Traccia Depth dal descrittore verso un ramo di compilazione non esplorato",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-064",
         "PC1X-068",
@@ -1740,11 +1740,14 @@
       "task_file": "coordination/tasks/PC1X-085-depth-forward-provenance.md",
       "result_dir": "coordination/results/PC1X-085",
       "created_at_utc": "2026-11-27T22:47:40Z",
-      "updated_at_utc": "2026-11-28T11:43:44Z",
+      "updated_at_utc": "2026-11-28T11:47:22Z",
       "claimed_at_utc": "2026-11-28T11:43:44Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-28T11:47:22Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-085",
+      "result_commit": "4473c1272e6bda8dca566d22f0a789c8ab1e26f5",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/23"
     }
   ]
 }
