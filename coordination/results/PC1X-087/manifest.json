@@ -1,0 +1,74 @@
+{
+  "task": "PC1X-087",
+  "base_main": "5f8fc5efd12e2e7261ba59447f06a6e3e2a69cd2",
+  "tested_source_commit": "6df1fb3cab0819a5209230a52b6c49d4c2dbaf86",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/pc2-image.bin": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "../tmp/pc2-manager-data/PC2 Manager 1.1/Internal.pc2": "a178451ae1684430e7f4baf8a574e9e3748487a9e38af23ce62287acd6ca439c",
+    "../research/pc2-dsp-abc-2026-11-13/A1.pc2": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/paired2.pc2": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/roundtrip.pc2": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-087/preregistration.md",
+      "storage": "git",
+      "bytes": 738,
+      "sha256": "48a48ad75ad2cced7e99f7b5df6587f280931ad7d68f51606c8d79ea6614a044"
+    },
+    {
+      "path": "coordination/results/PC1X-087/REPORT.md",
+      "storage": "git",
+      "bytes": 2006,
+      "sha256": "a84149bcd3eab0386a5c269afb5b407af65702f9e968e5f3af39dffab4825c25"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/audit.py",
+      "storage": "local_only",
+      "bytes": 3110,
+      "sha256": "110c1fd22014f558f5de19b5e9c3592f716eb0832b30acd34e75b9bf62d2db15"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/details.json",
+      "storage": "local_only",
+      "bytes": 1618,
+      "sha256": "bf0819433029aedf62b02edfb8e0fbbe5860a74ea83b8e637bec873f4719a6a6"
+    }
+  ],
+  "results": {
+    "programs": {
+      "Classic E Piano": {
+        "layers": 3,
+        "pc2_group_matches": 3,
+        "pc1_group_matches": 3,
+        "expanded_distinct_main_keymap_ids": 2
+      },
+      "Piano & Strings": {
+        "layers": 4,
+        "pc2_group_matches": 4,
+        "pc1_group_matches": 4,
+        "expanded_distinct_main_keymap_ids": 4
+      },
+      "Solar Lead": {
+        "layers": 4,
+        "pc2_group_matches": 4,
+        "pc1_group_matches": 4,
+        "expanded_distinct_main_keymap_ids": 2
+      }
+    },
+    "archive_repeat_identical": true,
+    "new_references": 2,
+    "negative_cases_rejected": 7,
+    "pc2_084_requirements_met": true,
+    "compact_keymap_offset_tested": false
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation-only diff",
+    "reproduction": "Pipe the local audit.py to the research Python from the repository root. Preserve the old details.json and choose a new output path for a repeat."
+  }
+}
