@@ -1754,7 +1754,7 @@
       "id": "PC1X-086",
       "title": "Verificare la seconda famiglia di conversione DSP: Pitch Depth",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-081",
         "PC1X-082",
@@ -1764,20 +1764,21 @@
       "task_file": "coordination/tasks/PC1X-086-pitch-depth-firmware-anchor.md",
       "result_dir": "coordination/results/PC1X-086",
       "created_at_utc": "2026-11-28T11:49:37Z",
-      "updated_at_utc": "2026-11-28T11:55:46Z",
+      "updated_at_utc": "2026-11-28T15:55:00Z",
       "claimed_at_utc": "2026-11-28T11:52:24Z",
       "submitted_at_utc": "2026-11-28T11:55:46Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T15:55:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-086",
       "result_commit": "9c5462fee20e476742fb4f49d69b8cb6ac1ddf57",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/24"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/24",
+      "review_note": "Accepted second exact shared table and PC2 comparison only. Merge a9e02829b3ce3b2fb732ba1c3fececc3bb90ed68. Report, manifest, preregistration and three changed paths reviewed. 247 signed BE16 entries, unique per image, same relative offset reported; BE32 and swapped controls zero; 12/12 observations, 8 distinct codes, FRQ 1/8, identity 4/8, 9 isolated diffs reported. Local scripts and images not independently inspected. Gate 11/11, 466 Python pass +2 skip reported, Android not run (docs only). CI two failures runner0/steps0 independently checked. No consumer, OS1.01 or write promotion."
     },
     {
       "id": "PC1X-087",
       "title": "Recuperare due riferimenti Primary espansi da PC2 Manager isolato",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-077",
         "PC1X-084",
@@ -1787,20 +1788,21 @@
       "task_file": "coordination/tasks/PC1X-087-pc2-primary-holdout-recovery.md",
       "result_dir": "coordination/results/PC1X-087",
       "created_at_utc": "2026-11-28T11:50:43Z",
-      "updated_at_utc": "2026-11-28T12:01:18Z",
+      "updated_at_utc": "2026-11-28T15:55:00Z",
       "claimed_at_utc": "2026-11-28T11:54:39Z",
       "submitted_at_utc": "2026-11-28T12:01:18Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T15:55:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-087",
       "result_commit": "ee45e95aaea554d6a93cef4787c64728697b4e5b",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/26"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/26",
+      "review_note": "Accepted two new PC2-native paired references; merge 323b450d3bb259a8006770dc1aa31e93924583d8. Report, manifest, preregistration and three changed paths reviewed. Classic E Piano 3/3, Piano & Strings 4/4, Solar Lead 4/4 per model; repeat archive hash identical, 7/7 negative controls reported. PC2 holdout prerequisite met; no compact keymap test yet. Local archives, scripts and isolated environment not independently inspected. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI two failures runner0/steps0 independently checked. PC1 matching groups do not make expanded source native PC1 or prove PC1X compatibility."
     },
     {
       "id": "PC1X-088",
       "title": "Verificare le risorse keymap Sawtooth nel directory nativo PC1",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-079",
@@ -1810,14 +1812,54 @@
       "task_file": "coordination/tasks/PC1X-088-sawtooth-native-resource-directory.md",
       "result_dir": "coordination/results/PC1X-088",
       "created_at_utc": "2026-11-28T11:50:43Z",
-      "updated_at_utc": "2026-11-28T12:01:18Z",
+      "updated_at_utc": "2026-11-28T15:55:00Z",
       "claimed_at_utc": "2026-11-28T11:57:53Z",
       "submitted_at_utc": "2026-11-28T12:01:18Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T15:55:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-088",
       "result_commit": "cf17a54a398a19023a93b65b5ec5ee288ee76cee",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/25"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/25",
+      "review_note": "Accepted bounded prerequisite audit; merge cbf939947568742e4f159029b7d4c81b69a7b260. Report, manifest, preregistration and three changed paths reviewed. Both Sawtooth layers share one candidate ID, coincident numerically with Solar Lead control; PC1 manual names GM Program 081. Zero typed resource lookups: keymap type unanchored, availability UNKNOWN. Local script and raw data not independently inspected. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI two failures runner0/steps0 independently checked. No resource/semantic/write promotion."
+    },
+    {
+      "id": "PC1X-089",
+      "title": "Verificare la proiezione keymap nei Program PC2 compatti con holdout",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-084",
+        "PC1X-087"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-089-pc2-keymap-compact-holdout.md",
+      "result_dir": "coordination/results/PC1X-089",
+      "created_at_utc": "2026-11-28T15:55:00Z",
+      "updated_at_utc": "2026-11-28T15:55:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-090",
+      "title": "Cercare il Program GM Sawtooth Wave nei record factory PC1 già delimitati",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-079",
+        "PC1X-088"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-090-pc1-gm-sawtooth-program-anchor.md",
+      "result_dir": "coordination/results/PC1X-090",
+      "created_at_utc": "2026-11-28T15:55:00Z",
+      "updated_at_utc": "2026-11-28T15:55:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
