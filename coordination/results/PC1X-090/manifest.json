@@ -1,0 +1,66 @@
+{
+  "task": "PC1X-090",
+  "base_main": "9294ab584c095ec50e1ddfd21f82f057c0153430",
+  "tested_source_commit": "fe159172a517a1739da1116490c8498a11c86405",
+  "preregistration_commit": "447a4404af024a5aa47a3f4a3a55b4bfd820f120",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "../tmp/pc1-manual-extracted.txt": "ab25937c023d78c38f5e416b0a286b2ad7d8f43f0f7d8927a30fccd334670bed",
+    "../tmp/PC2-GMRAM-reference.zip": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+    "verified PC2 frame": "5b86e49d4fe28dd73a1c9a6c9990283db461278be5bff0263708ed53391fceae",
+    "../research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "../research/captures/2026-11-08/PC1X-1794160416195-665f3c3f-879b-405a-bb9c-6eb01c93097a.syx": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-090/preregistration.md",
+      "storage": "git",
+      "bytes": 776,
+      "sha256": "4d7c631492d3fd8fa16ed0152237103165de0d144c5d424c8cfd72f9973893ca"
+    },
+    {
+      "path": "coordination/results/PC1X-090/REPORT.md",
+      "storage": "git",
+      "bytes": 1276,
+      "sha256": "2c73cf472e392747bdeedab4af7a91330bd4ce07e06c2f2533b5384bb945dee5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-090/audit.py",
+      "storage": "local_only",
+      "bytes": 4531,
+      "sha256": "737275cb94f317f92b710a6c318ed43744612a94d526049117b522474bb3da95"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-090/details.json",
+      "storage": "local_only",
+      "bytes": 1648,
+      "sha256": "0b28aabefe9c734e3f1d10fcb901a10079b3debefc34302a1d985814d528231f"
+    }
+  ],
+  "results": {
+    "directory_programs": 521,
+    "solar_name_candidates": 1,
+    "solar_control_exact_groups": 4,
+    "sawtooth_name_candidates": 1,
+    "pc2_layers": 2,
+    "lookups_for_resources": 0,
+    "pc1_layers": 2,
+    "pc1_groups": 2,
+    "exact_ordered_matches": 2,
+    "exact_sequence": true,
+    "wrong_program_matches": 0,
+    "shifted_matches": 0,
+    "permuted_matches": 0,
+    "native_parser_status": null
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base 9294ab584c095ec50e1ddfd21f82f057c0153430",
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation only",
+    "local_reproduction": "Pipe the local audit.py to the research Python from the worktree root. Preserve the original details.json and use a new output path for a repeat."
+  }
+}
