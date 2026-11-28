@@ -1,0 +1,81 @@
+{
+  "task": "PC1X-097",
+  "base_main": "763bb6c2a20e5d09af0ab164406b175c5fc1d37e",
+  "tested_source_commit": "7511d00f5d6c6b596802d5e4781f5a6b7b9e3752",
+  "inputs": {
+    "baseline": {
+      "path": "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    },
+    "filter": {
+      "path": "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514479749-edcfb36e-9cbc-4583-8423-079eb69a3137.syx",
+      "sha256": "ee43422a839917bbbc5a23136abfb0901e26998fb19ab54f7097e66ad8ec6566",
+      "storage": "local_only"
+    },
+    "filter_restore": {
+      "path": "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514569573-89554ae0-e4f8-4187-b576-176405b58711.syx",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    },
+    "key_baseline": {
+      "path": "research/captures/2026-11-11-keymap-proof/PC1X-1794418308428-3d9feccf-c82e-48ec-afe6-d448a097bf76.syx",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    },
+    "keymap": {
+      "path": "research/captures/2026-11-11-keymap-proof/PC1X-1794419117041-7047a4fa-3665-4a1b-9da8-240b80ab1703.syx",
+      "sha256": "e0e5e021e428c035a88b80452d1b9d3b2172923d89e2c85a313db030800c1626",
+      "storage": "local_only"
+    },
+    "key_restore": {
+      "path": "research/captures/2026-11-11-keymap-proof/PC1X-1794419262737-ffd4b362-06f3-4f2e-ae6e-9c2e4c978fd6.syx",
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "storage": "local_only"
+    }
+  },
+  "results": {
+    "frames": 6,
+    "checksum": "6/6",
+    "body_size": 1218,
+    "keymap_diff": [
+      453
+    ],
+    "keymap_be16": [
+      174,
+      177
+    ],
+    "filter_diff": [
+      474
+    ],
+    "filter_bytes": [
+      244,
+      0
+    ],
+    "restore_exact": "2/2",
+    "os": "1.01 reported, not independently verified",
+    "algorithm": "unknown",
+    "candidate": "unknown",
+    "digital": "NO-GO",
+    "H004": "NOT READY"
+  },
+  "verification": {
+    "method": "validate_pc1x_next_os101.analyze and decode_reported_form1_frame; SHA256 and exact decoded and restore byte comparisons",
+    "gate_command": "python tools/run_task_checks.py --base 763bb6c2a20e5d09af0ab164406b175c5fc1d37e",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped on Windows symlink privileges",
+    "android": "NOT RUN: documentation only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-097/REPORT.md",
+      "sha256": "bb6befdc9c1412687b989fd333cdf710649521ee9325b4998552df3e3dd001a2",
+      "bytes": 2070
+    },
+    {
+      "path": "coordination/results/PC1X-097/DIGITAL-PREFLIGHT.md",
+      "sha256": "7eefea6bd32fe55bc241b09616888a91e676731d0f72d3f845b2f7e7155ba73d",
+      "bytes": 1362
+    }
+  ]
+}
