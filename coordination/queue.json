@@ -2105,7 +2105,7 @@
       "id": "PC1X-101",
       "title": "Breakthrough: verificare espansione dei tag opzionali con valori impliciti",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-087",
@@ -2116,20 +2116,21 @@
       "task_file": "coordination/tasks/PC1X-101-optional-layer-tag-defaults.md",
       "result_dir": "coordination/results/PC1X-101",
       "created_at_utc": "2026-11-28T16:51:52Z",
-      "updated_at_utc": "2026-11-28T16:56:08Z",
+      "updated_at_utc": "2026-11-28T17:04:36Z",
       "claimed_at_utc": "2026-11-28T16:53:28Z",
       "submitted_at_utc": "2026-11-28T16:56:08Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T17:04:36Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-101",
       "result_commit": "3036692a98d006a47260a7399629cecd077657fb",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/37"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/37",
+      "review_note": "Accepted bounded structural default prediction; merge 05bbe22f8cabcf96500ba8858ff42b584d98b1f8. Six absent calibration sections and four absent holdout sections match; 12/12 present sections differ from default per model, cross-default control non-discriminating. 32 additional positional bytes; zero new independent Programs, no reversibility. Reviewed report/manifest/preregistration and three paths; local audit not independently rerun. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI runner0/steps0 independently checked. No semantic/write promotion."
     },
     {
       "id": "PC1X-102",
       "title": "Breakthrough: ancorare il buffer Program PC2 tramite confronto memoria differenziale",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-087",
         "PC1X-093",
@@ -2139,14 +2140,56 @@
       "task_file": "coordination/tasks/PC1X-102-pc2-buffer-differential-anchor.md",
       "result_dir": "coordination/results/PC1X-102",
       "created_at_utc": "2026-11-28T16:51:52Z",
-      "updated_at_utc": "2026-11-28T17:02:09Z",
+      "updated_at_utc": "2026-11-28T17:04:36Z",
       "claimed_at_utc": "2026-11-28T16:56:19Z",
       "submitted_at_utc": "2026-11-28T17:02:09Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T17:04:36Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-102",
       "result_commit": "b3a588bb828180dad0733d240bea330449ae8e79",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/38"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/38",
+      "review_note": "Accepted bounded negative buffer experiment; merge 35b5c4d83aad7d4479308373921389247a908fdd. Parent read access without elevation, initial limited 15,912,960-byte scan zero pairs; original PC2 editor stopped on MIDI device error. No A/B/A' or holdout, no buffer or consumer. Reviewed report/manifest/preregistration and three paths; local experiment not independently rerun. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI runner0/steps0 independently checked. No semantic/write promotion."
+    },
+    {
+      "id": "PC1X-103",
+      "title": "Breakthrough: convalidare espansione implicita e inviluppi su nuovi Program",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-087",
+        "PC1X-092",
+        "PC1X-094",
+        "PC1X-101"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-103-expanded-envelope-default-holdout.md",
+      "result_dir": "coordination/results/PC1X-103",
+      "created_at_utc": "2026-11-28T17:04:36Z",
+      "updated_at_utc": "2026-11-28T17:04:36Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-104",
+      "title": "Breakthrough: verificare disponibilità MIDI simulata per editor PC2 originale",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-087",
+        "PC1X-100",
+        "PC1X-102"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-104-pc2-original-midi-sandbox.md",
+      "result_dir": "coordination/results/PC1X-104",
+      "created_at_utc": "2026-11-28T17:04:36Z",
+      "updated_at_utc": "2026-11-28T17:04:36Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
