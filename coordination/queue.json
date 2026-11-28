@@ -2129,7 +2129,7 @@
       "id": "PC1X-102",
       "title": "Breakthrough: ancorare il buffer Program PC2 tramite confronto memoria differenziale",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-087",
         "PC1X-093",
@@ -2139,11 +2139,14 @@
       "task_file": "coordination/tasks/PC1X-102-pc2-buffer-differential-anchor.md",
       "result_dir": "coordination/results/PC1X-102",
       "created_at_utc": "2026-11-28T16:51:52Z",
-      "updated_at_utc": "2026-11-28T16:56:19Z",
+      "updated_at_utc": "2026-11-28T17:02:09Z",
       "claimed_at_utc": "2026-11-28T16:56:19Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-28T17:02:09Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-102",
+      "result_commit": "b3a588bb828180dad0733d240bea330449ae8e79",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/38"
     }
   ]
 }
