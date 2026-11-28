@@ -1,0 +1,37 @@
+{
+  "task": "PC1X-104",
+  "base_main": "e90adcb1703689ed77d92a0262e861192b565299",
+  "tested_source_commit": "7a90b8b7d514f3b4d406cb5e637b7bd9dbf7b220",
+  "inputs": {
+    "original_executable_sha256": "944faea63bddbe76a355be14c480be88be11a27b3570208cf6064b4123d2db24",
+    "lab_executable_sha256": "5518d2e9f7c784ae80281c635152c53ecf5bba23b7d17f738976fd07a150d712",
+    "fake_dll_sha256": "7b4dd713c555718b2c9ad620a6320f2d9e702dd57f12e18553ae6689e7ae1e6a"
+  },
+  "results": {
+    "network": "none",
+    "devices": 0,
+    "privileged": false,
+    "input_read_only": true,
+    "dev_snd": false,
+    "wine_backends": [
+      "alsa",
+      "pulse"
+    ],
+    "midi_endpoint": "not identified",
+    "original_program_open": "NOT RUN: prerequisite missing",
+    "outcome": "NO-GO"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base e90adcb1703689ed77d92a0262e861192b565299",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-104/REPORT.md",
+      "sha256": "aa2699801ca019f852ea94253661c751484e5902b4674a862068048395e98f93",
+      "bytes": 1358
+    }
+  ]
+}
