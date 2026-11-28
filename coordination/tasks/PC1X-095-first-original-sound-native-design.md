@@ -1,0 +1,15 @@
+# PC1X-095 — Primo suono originale: progetto nativo (1/3, P0)
+
+Owner PC1X Next. Dipendenze 055, 071, 091, 092 accepted. Baseline 08c5c2357964a01ce819fcf4d9d39903a21818c4. Mandato utente: entro i prossimi tre incarichi arrivare ad ascoltare sulla PC1X un timbro nuovo, non un preset rinominato né una preview sintetica. Priorità su lavoro teorico. Obiettivo di questo task: un progetto sonoro concreto e una via di realizzazione supportata dal modello, senza interventi fisici ora.
+
+## Strategia e input
+Usare il manuale PC1/PC1X già locale (hash in 088/033), capitoli Program Editor/Timbre/Controller Value e appendice controller; brief Aurora Lead 055, Solar Lead 077, osservazioni PC1X OS1.01 e gate 071. Il manuale PC1X documenta controlli timbrici nativi, tra cui cutoff e risonanza del Solar Lead; verificare direttamente l'edizione PC1/PC1X pertinente, non trasferire istruzioni PC2. La presenza di menu nell'OS1.01 reale resta da confermare in sessione. Preferire un nuovo Program da un preset factory modificato attraverso Program Editor nativo (non una combinazione di preset come risultato primario). Il piano deve funzionare senza generare SysEx, senza scrivere slot e senza dipendere da Android.
+
+## Passi
+1. Definire un timbro originale denominato provvisoriamente Aurora Lead, con contrasto netto rispetto alla sorgente: esempio corpo scuro/risonante, movimento o inviluppo percepibile, ambiente controllato. Identificare un preset disponibile nell'elenco del modello e 2–3 controlli nativi pertinenti documentati, con valori iniziali/obiettivo e unità/range solo se confermati. Non promettere il carattere sonoro esatto o novità assoluta senza ascolto.
+2. Ricostruire il percorso menu e la possibilità di modifica temporanea (prima di Store), ripristino senza salvataggio, eventuali limiti di Program Editor. Per ciascuna azione indicare fonte/pagina, indicatore atteso, come annullare, e distinguere controller timbrici da editing DSP profondo. Evitare menu Global, reset, upgrade, modifiche del setup interno persistenti, cambi di destinazione MIDI. Volume confortevole.
+3. Preparare una sola alternativa nativa documentata (se il preset o i controlli scelti non sono disponibili) che privilegi un altro Program con controllo timbrico; layering temporaneo solo ultima risorsa, dichiarato come Setup e non nuovo Program. Non richiedere più di 1–2 prove all'utente. Se manca un percorso nativo documentato, segnare NO-GO e indicare esattamente il menu da verificare.
+4. Definire un confronto A/B/A' con breve frase di note, stessa dinamica e volume, criterio di contrasto musicale riconoscibile, e istruzioni di ritorno alla sorgente. Nessun ascolto inventato, nessun invio, salvataggio o prova fisica. 
+
+## Consegna
+REPORT.md + manifest.json e una ricetta sintetica actionable in coordination/results/PC1X-095, fonti e pagine, valori motivati, prerequisiti e alternativa. Niente APK, nuovi download, modifiche registry/allowlist/serializer, MIDI o hardware. Gate unico `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.

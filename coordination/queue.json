@@ -1873,7 +1873,7 @@
       "id": "PC1X-091",
       "title": "Verifica fuori campione delle keymap Sawtooth e del secondo campo",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-089",
         "PC1X-090"
@@ -1882,20 +1882,21 @@
       "task_file": "coordination/tasks/PC1X-091-sawtooth-keymap-out-of-sample.md",
       "result_dir": "coordination/results/PC1X-091",
       "created_at_utc": "2026-11-28T16:07:59Z",
-      "updated_at_utc": "2026-11-28T16:16:18Z",
+      "updated_at_utc": "2026-11-28T16:17:59Z",
       "claimed_at_utc": "2026-11-28T16:10:34Z",
       "submitted_at_utc": "2026-11-28T16:16:18Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T16:17:59Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-091",
       "result_commit": "c0c1d4d97ce7248e58900bf8c8a95810c1674e1f",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/29"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/29",
+      "review_note": "Accepted bounded structural out-of-sample comparison; merge 48a63d52571faf95fe025f2edaadbf6646c5e99e. Both Sawtooth fields 2/2; secondary rule contradicted in Primary (5/7), historical pairs 8/8. Reversal non-discriminating. Reports, manifests and PR paths reviewed; local replay not rerun. Gate 11/11, 466 Python pass +2 skip reported; Android not run. CI runner0/steps0 independently checked. No semantic/write promotion."
     },
     {
       "id": "PC1X-092",
       "title": "Confronto strutturale completo dei tag Program PC1 e PC2 per Sawtooth",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-089",
@@ -1905,30 +1906,32 @@
       "task_file": "coordination/tasks/PC1X-092-sawtooth-program-tag-correspondence.md",
       "result_dir": "coordination/results/PC1X-092",
       "created_at_utc": "2026-11-28T16:07:59Z",
-      "updated_at_utc": "2026-11-28T16:16:18Z",
+      "updated_at_utc": "2026-11-28T16:17:59Z",
       "claimed_at_utc": "2026-11-28T16:10:34Z",
       "submitted_at_utc": "2026-11-28T16:16:18Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T16:17:59Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-092",
       "result_commit": "d173f0232ceb81039dc8aa7e3eb026b61b33df7a",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/30"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/30",
+      "review_note": "Accepted bounded section correspondences; merge 08c5c2357964a01ce819fcf4d9d39903a21818c4. Two 16-byte section pairs match both Sawtooth layers; identical layer payloads limit controls; optional envelope geometry contradicted on Solar Lead. 150 pre-DSP bytes per layer outside this comparison. Reports, manifests and PR paths reviewed; local replay not rerun. Gate 11/11, 466 Python pass +2 skip reported; Android not run. CI runner0/steps0 independently checked. No semantic/write promotion."
     },
     {
       "id": "PC1X-093",
       "title": "Breakthrough: individuare il dispatcher dei codec DSP nel PC2 Manager",
-      "priority": 0,
+      "priority": 2,
       "status": "pending",
       "depends_on": [
         "PC1X-060",
         "PC1X-081",
-        "PC1X-086"
+        "PC1X-086",
+        "PC1X-097"
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-093-pc2-manager-codec-dispatch.md",
       "result_dir": "coordination/results/PC1X-093",
       "created_at_utc": "2026-11-28T16:14:42Z",
-      "updated_at_utc": "2026-11-28T16:14:42Z",
+      "updated_at_utc": "2026-11-28T16:17:59Z",
       "claimed_at_utc": null,
       "submitted_at_utc": null,
       "completed_at_utc": null,
@@ -1937,19 +1940,79 @@
     {
       "id": "PC1X-094",
       "title": "Breakthrough: grammatica bidirezionale dei layer compatti ed espansi",
-      "priority": 0,
+      "priority": 2,
       "status": "pending",
       "depends_on": [
         "PC1X-064",
         "PC1X-087",
         "PC1X-089",
-        "PC1X-092"
+        "PC1X-092",
+        "PC1X-097"
       ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-094-program-layer-grammar-holdout.md",
       "result_dir": "coordination/results/PC1X-094",
       "created_at_utc": "2026-11-28T16:14:42Z",
-      "updated_at_utc": "2026-11-28T16:14:42Z",
+      "updated_at_utc": "2026-11-28T16:17:59Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-095",
+      "title": "Milestone 1/3: progettare un nuovo Program udibile con controlli nativi PC1X",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-055",
+        "PC1X-071",
+        "PC1X-091",
+        "PC1X-092"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-095-first-original-sound-native-design.md",
+      "result_dir": "coordination/results/PC1X-095",
+      "created_at_utc": "2026-11-28T16:17:59Z",
+      "updated_at_utc": "2026-11-28T16:17:59Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-096",
+      "title": "Milestone 2/3: validare il candidato sonoro e scegliere la via di riproduzione",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-095",
+        "PC1X-058",
+        "PC1X-071"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-096-first-original-sound-preflight.md",
+      "result_dir": "coordination/results/PC1X-096",
+      "created_at_utc": "2026-11-28T16:17:59Z",
+      "updated_at_utc": "2026-11-28T16:17:59Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-097",
+      "title": "Milestone 3/3: handoff per suonare il nuovo timbro sulla PC1X",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-096"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-097-first-original-sound-playable-handoff.md",
+      "result_dir": "coordination/results/PC1X-097",
+      "created_at_utc": "2026-11-28T16:17:59Z",
+      "updated_at_utc": "2026-11-28T16:17:59Z",
       "claimed_at_utc": null,
       "submitted_at_utc": null,
       "completed_at_utc": null,
