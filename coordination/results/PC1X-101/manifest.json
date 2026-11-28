@@ -1,0 +1,320 @@
+{
+  "task": "PC1X-101",
+  "base_main": "ee7b1638a05655e9d5d7d905ffab9e9ea530ed64",
+  "preregistration_commit": "cd629c22127872d07cf736838f75839f47459524",
+  "tested_source_commit": "43e99d69f19b00fb70ded6f1872384050d44800b",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/pc2-image.bin": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/paired2.pc2": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+  },
+  "results": {
+    "PC2": {
+      "Classic E Piano": {
+        "11": [
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          }
+        ],
+        "15": [
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          }
+        ]
+      },
+      "Solar Lead": {
+        "11": [
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          }
+        ],
+        "15": [
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          }
+        ]
+      },
+      "Piano & Strings": {
+        "11": [
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          }
+        ],
+        "15": [
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          }
+        ]
+      }
+    },
+    "PC1_OS202": {
+      "Classic E Piano": {
+        "11": [
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          }
+        ],
+        "15": [
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          }
+        ]
+      },
+      "Solar Lead": {
+        "11": [
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          }
+        ],
+        "15": [
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          }
+        ]
+      },
+      "Piano & Strings": {
+        "11": [
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          }
+        ],
+        "15": [
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": true,
+            "default_match": false,
+            "compact_match": true
+          },
+          {
+            "present": false,
+            "default_match": true,
+            "compact_match": null
+          }
+        ]
+      }
+    }
+  },
+  "synthetic_controls": {
+    "baseline": true,
+    "altered_tag_rejected": true,
+    "altered_length_rejected": true
+  },
+  "cross_default_control": "non_discriminating_identical_hash",
+  "internal_pc2_sha256": "a178451ae1684430e7f4baf8a574e9e3748487a9e38af23ce62287acd6ca439c",
+  "internal_inventory": {
+    "bounded": 126,
+    "ambiguous": 2,
+    "expanded_geometry": 0
+  },
+  "outcome": "GO partial, no new Program",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base ee7b1638a05655e9d5d7d905ffab9e9ea530ed64",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only",
+    "reproduce": "From the task worktree pipe local audit.py to PC1X-062 research Python; output path details.json must not exist; depends on PC1X-092 local helper."
+  },
+  "artifacts": [
+    {
+      "path": "coordination\\results\\PC1X-101\\REPORT.md",
+      "storage": "git",
+      "sha256": "ac40aabb0ccb28de45f1d6f080790e8ff45c7cb578f959473aabbea7cd8a3f83",
+      "bytes": 2147
+    },
+    {
+      "path": "coordination\\results\\PC1X-101\\preregistration.md",
+      "storage": "git",
+      "sha256": "da0333e6f0e0e69b66b97081daecb7a437f964b945d3238f38dea4ecb0659c2f",
+      "bytes": 885
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-101/audit.py",
+      "storage": "local_only",
+      "sha256": "5528d7f14e2951f1f8a002f73b611be04fb5f82883dea4323de4c95c33914cb3",
+      "bytes": 2764
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-101/details.json",
+      "storage": "local_only",
+      "sha256": "cc8115e288011e50f79f527dc014f3cef37f507a35a03ebd8e1bf80dfc03218f",
+      "bytes": 7020
+    }
+  ]
+}
