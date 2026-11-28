@@ -1920,7 +1920,7 @@
       "id": "PC1X-093",
       "title": "Breakthrough: individuare il dispatcher dei codec DSP nel PC2 Manager",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-060",
         "PC1X-081",
@@ -1930,14 +1930,15 @@
       "task_file": "coordination/tasks/PC1X-093-pc2-manager-codec-dispatch.md",
       "result_dir": "coordination/results/PC1X-093",
       "created_at_utc": "2026-11-28T16:14:42Z",
-      "updated_at_utc": "2026-11-28T16:40:40Z",
+      "updated_at_utc": "2026-11-28T16:42:38Z",
       "claimed_at_utc": "2026-11-28T16:38:17Z",
       "submitted_at_utc": "2026-11-28T16:40:40Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T16:42:38Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-093",
       "result_commit": "4ab6800dbadfa33818d0a6e86b02015eae53fed0",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/34"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/34",
+      "review_note": "Accepted bounded negative search only; merge ddf42a6005437dad8173132669b0ede84eda6112. Four preregistered full-table searches in original PC2 Manager (FRQ/PCH LE16/LE32) and swapped controls zero hits; no runtime, dispatcher or consumer established. Reviewed report, manifest, preregistration and three changed paths. Local binary search not independently rerun. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI runner0/steps0 independently checked. No semantic/write promotion."
     },
     {
       "id": "PC1X-094",
@@ -2070,6 +2071,27 @@
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": "Suspended by explicit user preference: incremental Solar Lead variant is not the desired milestone. Resume only on coordinator decision after substantial deep-engine evidence; no hardware or export authorized."
+    },
+    {
+      "id": "PC1X-100",
+      "title": "Breakthrough: tracciare il calcolo di un parametro DSP dalla GUI PC2",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-060",
+        "PC1X-081",
+        "PC1X-086",
+        "PC1X-093"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-100-pc2-runtime-field-provenance.md",
+      "result_dir": "coordination/results/PC1X-100",
+      "created_at_utc": "2026-11-28T16:42:38Z",
+      "updated_at_utc": "2026-11-28T16:42:38Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
