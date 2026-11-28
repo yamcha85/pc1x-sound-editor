@@ -1,0 +1,35 @@
+{
+  "task": "PC1X-096",
+  "base_main": "e12d6f93926bbba3d6475efdcff93fe088aebc73",
+  "tested_source_commit": "26fcbc243e32b2cfebc94141da2393c7f3788c24",
+  "inputs": {
+    "manual_pdf_sha256": "2068127f1cef34b222ced50af940aeff50de0aa9eaf434ea8bc2d90e0316c491",
+    "solar_capture_sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893"
+  },
+  "results": {
+    "native": "READY-FOR-USER subject to actual device verification",
+    "digital": "NO-GO",
+    "audio": "PENDING",
+    "pc2_manager": "NOT RUN",
+    "historical_pairs": "NOT RUN"
+  },
+  "verification": {
+    "manual": "PASS: hashes, assignments, range, menu and exit against pinned local PDF",
+    "command": "python tools/run_task_checks.py --base e12d6f93926bbba3d6475efdcff93fe088aebc73",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped: Windows symlink privileges",
+    "android": "NOT RUN: documentation only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-096/REPORT.md",
+      "sha256": "e5b9fc98c09e6eba652e4234268b7e675a32b009abb4e2fa7d6ee5a479e15986",
+      "bytes": 1529
+    },
+    {
+      "path": "coordination/results/PC1X-096/RECIPE.md",
+      "sha256": "347dab0119c69be972ad52ba8530007291f87543d10d9b1d104e25567727ed7e",
+      "bytes": 1290
+    }
+  ]
+}
