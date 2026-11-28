@@ -1,0 +1,91 @@
+{
+  "task": "PC1X-085",
+  "base_main": "3686c75123a7cdc16046fe9a36f81ac2eb17f839",
+  "preregistration_commit": "71295c67a4fa2ad95b4f77403e423da17dd078ec",
+  "tested_source_commit": "f01dd3c9bd99b5fde8291054d2586f284d794dfe",
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "bytes": 2031616,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+      "bytes": 327080,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/memory-edges-v2.json",
+      "sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+      "bytes": 3841,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/strict-final-local.json",
+      "sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+      "bytes": 3010763,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-069/final-local.json",
+      "sha256": "63bf147f6bfa1256e3af93c09f4710dd6dcc855e4e323b407418eb7338c877e5",
+      "bytes": 31471,
+      "storage": "local_only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-085/branch-pin.json",
+      "sha256": "1fce7b3004b30aac5ac4a6a8c76b81c2cd9134cb240699ceb3f5b15f8ebb821e",
+      "bytes": 110,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-085/branch-audit.py",
+      "sha256": "6dfd8071533d58eac3e05d5494e271c059f55b1fcc538f97eabd67195e130712",
+      "bytes": 3752,
+      "storage": "local_only"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-085/branch-audit-details.json",
+      "sha256": "d156dd071fc2482dad9a8eb1ae31114bee5c85f2ffd4eb6bd952a2c32c7d9aa6",
+      "bytes": 622,
+      "storage": "local_only"
+    },
+    {
+      "path": "coordination/results/PC1X-085/REPORT.md",
+      "sha256": "cb1459359d062581f592e1a5ba6a6cc5c3403326e6b356456a3570e1ac35c261",
+      "bytes": 2214,
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-085/preregistration.md",
+      "sha256": "385770b0275d1bfcecd95532d645ed6cbe0bc6ba3b1e9e859511dfa1dc2ba77e",
+      "bytes": 1160,
+      "storage": "git"
+    }
+  ],
+  "results": {
+    "witnesses_anchored": 3,
+    "holdout": 1,
+    "examined_branches": 1,
+    "conditional_target": "cursor advance only",
+    "prior_compile_traces_at_selected_call": 0,
+    "runtime_replays": 0,
+    "attributed_depth_reads": 0,
+    "perturbations": 0,
+    "depth_conversion": "UNKNOWN",
+    "writable_fields_added": 0
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base 3686c75123a7cdc16046fe9a36f81ac2eb17f839",
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation only",
+    "local_reproduction": "Pipe branch-audit.py to the project Python from repository root with the pinned inputs. The local details output must be a new file."
+  }
+}
