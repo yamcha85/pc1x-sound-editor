@@ -1706,7 +1706,7 @@
       "id": "PC1X-084",
       "title": "Provenienza keymap nei Program ROM compatti e riscontro Sawtooth",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-077",
@@ -1716,14 +1716,15 @@
       "task_file": "coordination/tasks/PC1X-084-keymap-compact-projection.md",
       "result_dir": "coordination/results/PC1X-084",
       "created_at_utc": "2026-11-27T22:47:40Z",
-      "updated_at_utc": "2026-11-28T11:40:41Z",
+      "updated_at_utc": "2026-11-28T11:44:00Z",
       "claimed_at_utc": "2026-11-28T11:38:05Z",
       "submitted_at_utc": "2026-11-28T11:40:41Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T11:44:00Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-084",
       "result_commit": "6beb19eef4e769abe28784f41d9f0ca49d94103d",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/22"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/22",
+      "review_note": "Accepted prerequisite audit only; merge 74dfe10ff4d911b542a1c46fa22ccb620884029a. Reviewed preregistration, report, manifest and PR paths; 2 eligible PC1 Programs, 1 PC2 Program, no projection/negative controls. Local audit script and binary inputs not independently inspected. Codex reports gate 11/11, 466 Python pass +2 skip, Android not run (docs only). CI two failures runner0/steps0 independently checked. Compact projection and Sawtooth resource availability UNKNOWN. No semantic/write promotion."
     },
     {
       "id": "PC1X-085",
