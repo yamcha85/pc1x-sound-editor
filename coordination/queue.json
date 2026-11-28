@@ -2352,7 +2352,7 @@
       "id": "PC1X-111",
       "title": "Breakthrough: dal record keymap alla selezione di campione",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-073",
         "PC1X-108",
@@ -2362,20 +2362,21 @@
       "task_file": "coordination/tasks/PC1X-111-keymap-selected-byte-downstream.md",
       "result_dir": "coordination/results/PC1X-111",
       "created_at_utc": "2026-11-28T20:31:41Z",
-      "updated_at_utc": "2026-11-28T20:41:55Z",
+      "updated_at_utc": "2026-11-28T20:42:53Z",
       "claimed_at_utc": "2026-11-28T20:34:39Z",
       "submitted_at_utc": "2026-11-28T20:41:55Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T20:42:53Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-111",
       "result_commit": "2a8ce961289e9ade41940a4cbe334fd53ae84e3a",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/47"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/47",
+      "review_note": "Accepted bounded first consumption; merge 5fa168ab4f77d5fc597ecd0e61ea84a969ee4bba. Signed byte added to A0 in 9/9 modeled paths, four changed increments and two invariant controls; shifted coordinate rejected. No sample lookup or downstream consumption. Reviewed report/manifest/preregistration and exact three paths; local scripts and traces not independently rerun. Gate 11/11, 466 Python pass +2 skip reported; CI runner0/steps0 independently checked. No semantic/write promotion."
     },
     {
       "id": "PC1X-112",
       "title": "Breakthrough: identificare il codec numerico LFO e verificarne la conversione",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-060",
         "PC1X-081",
@@ -2386,14 +2387,55 @@
       "task_file": "coordination/tasks/PC1X-112-lfo-rate-table-codec-holdout.md",
       "result_dir": "coordination/results/PC1X-112",
       "created_at_utc": "2026-11-28T20:31:41Z",
-      "updated_at_utc": "2026-11-28T20:41:55Z",
+      "updated_at_utc": "2026-11-28T20:42:53Z",
       "claimed_at_utc": "2026-11-28T20:34:39Z",
       "submitted_at_utc": "2026-11-28T20:41:55Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T20:42:53Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-112",
       "result_commit": "e873fa202be7869967d30ccbfc7ad1281ede0d82",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/48"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/48",
+      "review_note": "Accepted exploratory numerical correspondence only; merge deb6b93ab84272416b5f33c978f2f4eedbd0da60. Formula 50*2^(signed16(word)/1200) fits six observations, including two pre-exposed out-of-fit codes, not blind independent holdout; alternatives 0/2. Table anchored but valid domain/PC1 frequency/downstream reads unknown. Reviewed report/manifest/preregistration and exact three paths; local audit not independently rerun. Gate 11/11, 466 Python pass +2 skip reported; CI runner0/steps0 independently checked. No semantic/write promotion."
+    },
+    {
+      "id": "PC1X-113",
+      "title": "Breakthrough: seguire il puntatore corretto dalla keymap fino al prossimo dato consumato",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-108",
+        "PC1X-109",
+        "PC1X-111"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-113-keymap-adjusted-pointer-consumer.md",
+      "result_dir": "coordination/results/PC1X-113",
+      "created_at_utc": "2026-11-28T20:42:53Z",
+      "updated_at_utc": "2026-11-28T20:42:53Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-114",
+      "title": "Breakthrough: verifica fuori campione del codec LFO su frequenze nuove",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-087",
+        "PC1X-110",
+        "PC1X-112"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-114-lfo-frozen-rate-predictions-new-observations.md",
+      "result_dir": "coordination/results/PC1X-114",
+      "created_at_utc": "2026-11-28T20:42:53Z",
+      "updated_at_utc": "2026-11-28T20:42:53Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
