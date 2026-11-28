@@ -2252,7 +2252,7 @@
       "id": "PC1X-107",
       "title": "Verificare i default dei layer direttamente sulle catture storiche PC1X OS1.01",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-089",
         "PC1X-092",
@@ -2264,8 +2264,8 @@
       "task_file": "coordination/tasks/PC1X-107-os101-optional-tags-historical-holdout.md",
       "result_dir": "coordination/results/PC1X-107",
       "created_at_utc": "2026-11-28T17:22:37Z",
-      "updated_at_utc": "2026-11-28T17:22:37Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T17:26:10Z",
+      "claimed_at_utc": "2026-11-28T17:26:10Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
@@ -2274,7 +2274,7 @@
       "id": "PC1X-108",
       "title": "Breakthrough: collegare il campo keymap candidato al lookup nativo già tracciato",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-073",
         "PC1X-089",
@@ -2285,8 +2285,8 @@
       "task_file": "coordination/tasks/PC1X-108-keymap-lookup-provenance-073.md",
       "result_dir": "coordination/results/PC1X-108",
       "created_at_utc": "2026-11-28T17:22:37Z",
-      "updated_at_utc": "2026-11-28T17:22:37Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T17:26:10Z",
+      "claimed_at_utc": "2026-11-28T17:26:10Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
