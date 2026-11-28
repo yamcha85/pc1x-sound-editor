@@ -1706,7 +1706,7 @@
       "id": "PC1X-084",
       "title": "Provenienza keymap nei Program ROM compatti e riscontro Sawtooth",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-064",
         "PC1X-077",
@@ -1716,11 +1716,14 @@
       "task_file": "coordination/tasks/PC1X-084-keymap-compact-projection.md",
       "result_dir": "coordination/results/PC1X-084",
       "created_at_utc": "2026-11-27T22:47:40Z",
-      "updated_at_utc": "2026-11-28T11:38:05Z",
+      "updated_at_utc": "2026-11-28T11:40:41Z",
       "claimed_at_utc": "2026-11-28T11:38:05Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-28T11:40:41Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-084",
+      "result_commit": "6beb19eef4e769abe28784f41d9f0ca49d94103d",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/22"
     },
     {
       "id": "PC1X-085",
