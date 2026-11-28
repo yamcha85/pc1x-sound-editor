@@ -1777,7 +1777,7 @@
       "id": "PC1X-087",
       "title": "Recuperare due riferimenti Primary espansi da PC2 Manager isolato",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-077",
         "PC1X-084",
@@ -1787,17 +1787,20 @@
       "task_file": "coordination/tasks/PC1X-087-pc2-primary-holdout-recovery.md",
       "result_dir": "coordination/results/PC1X-087",
       "created_at_utc": "2026-11-28T11:50:43Z",
-      "updated_at_utc": "2026-11-28T11:54:39Z",
+      "updated_at_utc": "2026-11-28T12:01:18Z",
       "claimed_at_utc": "2026-11-28T11:54:39Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-28T12:01:18Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-087",
+      "result_commit": "ee45e95aaea554d6a93cef4787c64728697b4e5b",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/26"
     },
     {
       "id": "PC1X-088",
       "title": "Verificare le risorse keymap Sawtooth nel directory nativo PC1",
       "priority": 1,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-064",
         "PC1X-079",
@@ -1807,11 +1810,14 @@
       "task_file": "coordination/tasks/PC1X-088-sawtooth-native-resource-directory.md",
       "result_dir": "coordination/results/PC1X-088",
       "created_at_utc": "2026-11-28T11:50:43Z",
-      "updated_at_utc": "2026-11-28T11:57:53Z",
+      "updated_at_utc": "2026-11-28T12:01:18Z",
       "claimed_at_utc": "2026-11-28T11:57:53Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-28T12:01:18Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-088",
+      "result_commit": "cf17a54a398a19023a93b65b5ec5ee288ee76cee",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/25"
     }
   ]
 }
