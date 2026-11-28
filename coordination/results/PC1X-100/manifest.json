@@ -1,0 +1,42 @@
+{
+  "task": "PC1X-100",
+  "base_main": "7d7771204db5c7cecc1fcbe72b35d4840a4fbd29",
+  "preregistration_commit": "c3a53bcba335995db1d5245bf88e81924ab42377",
+  "tested_source_commit": "cfce8ddb0882641a6b40cd02e17ca8c89b1ab497",
+  "inputs": {
+    "pc2_manager_sha256": "944faea63bddbe76a355be14c480be88be11a27b3570208cf6064b4123d2db24",
+    "lab_wrapper_sha256": "5518d2e9f7c784ae80281c635152c53ecf5bba23b7d17f738976fd07a150d712",
+    "sandbox_image": "sha256:bfa81210b40a3e1f9f118c569571ec8f1ddadb311c73af27e8407670c1a610a4"
+  },
+  "results": {
+    "network": "none",
+    "device_passthrough": 0,
+    "input": "read_only",
+    "wine32": "present",
+    "winedbg": "present",
+    "registers_and_memory": "PASS on temporary Wine system process",
+    "write_watchpoint": "PASS on temporary Wine system process",
+    "program_buffer_provenance": "UNKNOWN",
+    "runtime_anchors_attempted": 0,
+    "dispatcher": "UNKNOWN",
+    "outcome": "NO-GO preflight"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 7d7771204db5c7cecc1fcbe72b35d4840a4fbd29",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-100/REPORT.md",
+      "sha256": "92f2a5e8233a6f002b2816a7d783466aa2015ef3b7b98656171c8237270b89ec",
+      "bytes": 1595
+    },
+    {
+      "path": "coordination/results/PC1X-100/preregistration.md",
+      "sha256": "6d6ee6d5ee887465436ef51dffb803158af581620ee215b0efe66083fda76718",
+      "bytes": 1174
+    }
+  ]
+}
