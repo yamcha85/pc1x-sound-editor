@@ -1,0 +1,94 @@
+{
+  "task": "PC1X-095",
+  "base_main": "b3f97230322c324c34c705f9aa68ecf817564275",
+  "tested_source_commit": "0dc32db5430a32088a87bd177474b0179671dd7d",
+  "state": "native_documented_for_preflight",
+  "inputs": {
+    "pc1_musicians_guide_rev_b_ver_4": {
+      "path": "tmp/manual/PC1_Manual_Rev_B_Ver4.pdf",
+      "sha256": "2068127f1cef34b222ced50af940aeff50de0aa9eaf434ea8bc2d90e0316c491",
+      "storage": "local_only",
+      "printed_to_pdf_pages": {
+        "1-1": 13,
+        "3-10": 32,
+        "3-11": 33,
+        "4-2": 44,
+        "4-8": 50,
+        "4-9": 51,
+        "5-1": 73,
+        "5-2": 74,
+        "5-27": 99,
+        "B-5": 115,
+        "C-12": 136
+      }
+    },
+    "local_text_extract": {
+      "path": "tmp/pc1-manual-extracted.txt",
+      "sha256": "ab25937c023d78c38f5e416b0a286b2ad7d8f43f0f7d8927a30fccd334670bed",
+      "storage": "local_only"
+    },
+    "accepted_task_evidence": [
+      "PC1X-055",
+      "PC1X-071",
+      "PC1X-077"
+    ]
+  },
+  "recipe": {
+    "name": "Aurora Lead",
+    "path": "Program > Edit > Timbre > Enter > Controller Value",
+    "controller_domain": {
+      "min": 0,
+      "max": 127,
+      "none": true,
+      "units": "controller value"
+    },
+    "initial_values": "current numerical display values to be recorded before changes",
+    "primary": {
+      "bank": "Primary",
+      "display_number": "080",
+      "name": "Solar Lead",
+      "targets": {
+        "knob_c": 28,
+        "knob_d": 68,
+        "mod_wheel": 24
+      }
+    },
+    "alternative": {
+      "bank": "Primary",
+      "display_number": "081",
+      "name": "Vox Lead",
+      "targets": {
+        "knob_c": 32,
+        "knob_d": 60,
+        "mod_wheel": 20
+      }
+    },
+    "targets_evidence": "design choices; audible result and OS 1.01 behavior pending",
+    "store": false
+  },
+  "verification": {
+    "manual": "PASS: exact PDF and extract SHA-256; 11 printed page labels; direct PDF extraction for controller ranges and both preset assignments; two target tuples in range",
+    "gate_command": "python tools/run_task_checks.py --base b3f97230322c324c34c705f9aa68ecf817564275",
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation-only diff",
+    "hardware": "NOT RUN",
+    "audio": "PENDING"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-095/REPORT.md",
+      "bytes": 1953,
+      "sha256": "efae9419718c14768e4bdfd03d9e6e613d3e91b38eafd81b9d8da7fd9c0d0de7",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/results/PC1X-095/RECIPE.md",
+      "bytes": 2489,
+      "sha256": "0efda1ce8818317cb6de34e0b8b636aa9d3cc7462e1b36ea314d5bc0282a263d",
+      "storage": "git"
+    }
+  ]
+}
