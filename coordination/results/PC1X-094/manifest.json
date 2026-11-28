@@ -1,0 +1,226 @@
+{
+  "task": "PC1X-094",
+  "base_main": "55b3ec682e396cc48c5e2a68b67ee4572e349731",
+  "preregistration_commit": "d3bda42fdbee44151d0d09bdd723947b2d882dfd",
+  "tested_source_commit": "a23107ccd5f85722927d2f693faa98d03cab939d",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/pc2-image.bin": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/paired2.pc2": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+  },
+  "results": {
+    "PC2": {
+      "Solar Lead": {
+        "layers": 4,
+        "per_layer": [
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          }
+        ],
+        "early_bytes_matched": 64,
+        "lfo_bytes_matched": 64,
+        "key_endian_wrong_matches": 0,
+        "swapped_layer_dsp_matches": 0
+      },
+      "Classic E Piano": {
+        "layers": 3,
+        "per_layer": [
+          {
+            "early": null,
+            "lfo": null,
+            "key": true
+          },
+          {
+            "early": null,
+            "lfo": null,
+            "key": true
+          },
+          {
+            "early": null,
+            "lfo": null,
+            "key": true
+          }
+        ],
+        "early_bytes_matched": 0,
+        "lfo_bytes_matched": 0,
+        "key_endian_wrong_matches": 0,
+        "swapped_layer_dsp_matches": 0
+      },
+      "Piano & Strings": {
+        "layers": 4,
+        "per_layer": [
+          {
+            "early": null,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": null,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": null,
+            "lfo": null,
+            "key": true
+          }
+        ],
+        "early_bytes_matched": 16,
+        "lfo_bytes_matched": 48,
+        "key_endian_wrong_matches": 0,
+        "swapped_layer_dsp_matches": 0,
+        "controls": {
+          "tag_altered_rejected": true,
+          "length_altered_rejected": true
+        }
+      }
+    },
+    "PC1_OS202": {
+      "Solar Lead": {
+        "layers": 4,
+        "per_layer": [
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          }
+        ],
+        "early_bytes_matched": 64,
+        "lfo_bytes_matched": 64,
+        "key_endian_wrong_matches": 0,
+        "swapped_layer_dsp_matches": 0
+      },
+      "Classic E Piano": {
+        "layers": 3,
+        "per_layer": [
+          {
+            "early": null,
+            "lfo": null,
+            "key": true
+          },
+          {
+            "early": null,
+            "lfo": null,
+            "key": true
+          },
+          {
+            "early": null,
+            "lfo": null,
+            "key": true
+          }
+        ],
+        "early_bytes_matched": 0,
+        "lfo_bytes_matched": 0,
+        "key_endian_wrong_matches": 0,
+        "swapped_layer_dsp_matches": 0
+      },
+      "Piano & Strings": {
+        "layers": 4,
+        "per_layer": [
+          {
+            "early": null,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": true,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": null,
+            "lfo": true,
+            "key": true
+          },
+          {
+            "early": null,
+            "lfo": null,
+            "key": true
+          }
+        ],
+        "early_bytes_matched": 16,
+        "lfo_bytes_matched": 48,
+        "key_endian_wrong_matches": 0,
+        "swapped_layer_dsp_matches": 0,
+        "controls": {
+          "tag_altered_rejected": true,
+          "length_altered_rejected": true
+        }
+      }
+    }
+  },
+  "wrong_program_control": "0/4 DSP matches for each model",
+  "new_programs": 0,
+  "result": "NO-GO mandatory sections; partial structural correspondence",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 55b3ec682e396cc48c5e2a68b67ee4572e349731",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only",
+    "reproduce": "From the worktree pipe local audit.py to PC1X-062 research Python. The helper imports PC1X-092/audit.py and verifies pinned hashes."
+  },
+  "artifacts": [
+    {
+      "path": "coordination\\results\\PC1X-094\\REPORT.md",
+      "storage": "git",
+      "sha256": "8debe13ba1f4ff89c2b242466e2fbb7b82a5cc5f203b749f474400b9a635059b",
+      "bytes": 2321
+    },
+    {
+      "path": "coordination\\results\\PC1X-094\\preregistration.md",
+      "storage": "git",
+      "sha256": "60edeb6ea67a416cfaebda725fb2a1fc0dea6c66ff6a1503e734009223035646",
+      "bytes": 1273
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-094/audit.py",
+      "storage": "local_only",
+      "sha256": "e2daad3ccddd321b693a0ed1e7fc2da12b2aaa537ac2a0c8b86cdaccf54143fc",
+      "bytes": 5340
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-094/details.json",
+      "storage": "local_only",
+      "sha256": "e2e9b31cbd1632469f3aa6efa82a37546499ef97fb4cff8ec445dd854f8c74ef",
+      "bytes": 4638
+    }
+  ]
+}
