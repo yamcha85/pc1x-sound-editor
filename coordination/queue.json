@@ -2154,7 +2154,7 @@
       "id": "PC1X-103",
       "title": "Breakthrough: convalidare espansione implicita e inviluppi su nuovi Program",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-087",
         "PC1X-092",
@@ -2165,8 +2165,8 @@
       "task_file": "coordination/tasks/PC1X-103-expanded-envelope-default-holdout.md",
       "result_dir": "coordination/results/PC1X-103",
       "created_at_utc": "2026-11-28T17:04:36Z",
-      "updated_at_utc": "2026-11-28T17:04:36Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T17:07:55Z",
+      "claimed_at_utc": "2026-11-28T17:07:55Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
@@ -2175,7 +2175,7 @@
       "id": "PC1X-104",
       "title": "Breakthrough: verificare disponibilità MIDI simulata per editor PC2 originale",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-087",
         "PC1X-100",
@@ -2185,8 +2185,8 @@
       "task_file": "coordination/tasks/PC1X-104-pc2-original-midi-sandbox.md",
       "result_dir": "coordination/results/PC1X-104",
       "created_at_utc": "2026-11-28T17:04:36Z",
-      "updated_at_utc": "2026-11-28T17:04:36Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T17:07:55Z",
+      "claimed_at_utc": "2026-11-28T17:07:55Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
