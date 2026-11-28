@@ -1,0 +1,53 @@
+{
+  "task": "PC1X-111",
+  "base_main": "538ebd7ab2803dcb9a9795c2b25deab43ec7d7fa",
+  "preregistration_commit": "8eb2b94bbb8fa7eb002bb8da047157d68f6b6bdf",
+  "tested_source_commit": "6698808beb7c134018d14a701d8de1f415e34190",
+  "inputs": {
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "directory_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "prior_109_sha256": "1cf14511c7f286ff40ee5e2f742fbdbba0b15001a9918375ca31c1985bcc281e"
+  },
+  "results": {
+    "witnesses": 3,
+    "baseline_and_variations": 9,
+    "signed_first_consumption_verified": 9,
+    "changed_increments": 4,
+    "unchanged_control": 2,
+    "shifted_coordinate_rejected": 9,
+    "sample_lookup": "not reached"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 538ebd7ab2803dcb9a9795c2b25deab43ec7d7fa",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only",
+    "local_reproduction": "From the worktree pipe audit.py to the PC1X-062 research Python. Inputs and detailed outputs remain local."
+  },
+  "artifacts": [
+    {
+      "path": "coordination\\results\\PC1X-111\\REPORT.md",
+      "storage": "git",
+      "sha256": "bd3fafed78e45bb91e427a3c41e5c98d429882858335c47a4b26e0b1912011e3",
+      "bytes": 1326
+    },
+    {
+      "path": "coordination\\results\\PC1X-111\\preregistration.md",
+      "storage": "git",
+      "sha256": "1f8107d7b774f405448b7b3ff33727c879f0e1efdbac7dccec312ef489f6049b",
+      "bytes": 864
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-111/audit.py",
+      "storage": "local_only",
+      "sha256": "9547e4987b29cf9cda772fef7b85f8ad0a37660238b372f98183931874139051",
+      "bytes": 3500
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-111/details.json",
+      "storage": "local_only",
+      "sha256": "858caf51711c097069fbd51700b1fce8e33d652b9f00749b61f7f64e23f598d6",
+      "bytes": 3949
+    }
+  ]
+}
