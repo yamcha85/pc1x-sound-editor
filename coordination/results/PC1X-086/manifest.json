@@ -1,0 +1,128 @@
+{
+  "task": "PC1X-086",
+  "base_main": "d60ddb2d6c419db21b611f0564f06285864d21ee",
+  "tested_source_commit": "214ff9227d8c7ca9d163ef5e4cd9c3e709eca89d",
+  "inputs": {
+    "C:\\Users\\Giuseppe\\AppData\\Local\\Pc1xResearch\\PC1X-080\\krznames.cpp": "b85bbb762cd4e6d064c8855b05cfdc1997b13c31ad2846ca2593c12126d5ed6f",
+    "C:\\Users\\Giuseppe\\AppData\\Local\\Pc1xResearch\\PC1X-080\\krzio_fparam.cpp": "7067554149a1caa941684cad6142a62e8bce5919c4d592117bbb5c47bf365bf4",
+    "..\\research\\pc2-modulation-2026-11-13\\manifest.json": "08804353c0799a8fde5a56d6449628d581d95fec1ecad9e26c5ad7b7be2829c6",
+    "..\\research\\pc2-modulation-2026-11-13\\manual-off.body": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+    "..\\research\\pc2-modulation-2026-11-13\\pitch-depth-1.body": "8995596cf7b336b7d813b089abf9cfe4b5be129d27ca55c821c2be006a38f6e8",
+    "..\\research\\pc2-modulation-2026-11-13\\pitch-depth-3.body": "02c1f6c4a761ec2692b0e8aed97309e2322e519bcbf702a84b5e4d20b7963c60",
+    "..\\research\\pc2-modulation-2026-11-13\\pitch-depth-7.body": "b047f785491f6d3ff1c0dfbcc4ca0e8783c12877a01df7596a18abb3e5ea020c",
+    "..\\research\\pc2-source2-2026-11-13\\manifest.json": "76ee3a64d702f44722f322f1ba61ebb9d8f9e89502649de509e3f55e1c9bd43f",
+    "..\\research\\pc2-source2-2026-11-13\\manual-off.body": "397633fe79d6e66f7c443fd33622627a54c3891d8e44153519be09fcb760696b",
+    "..\\research\\pc2-source2-2026-11-13\\pitch-min-1.body": "db25cef4bba093b9bd0d2d7d067f04b83cff7be2dad0e3459b6a6c0cf7bcbe6c",
+    "..\\research\\pc2-source2-2026-11-13\\pitch-min-3.body": "a4b8e81fd392184aeabf59cd2a7b00ac99b750132d58f5e5c0b020b898a3e831",
+    "..\\research\\pc2-source2-2026-11-13\\pitch-min-7.body": "f344b182c7f4124a090f7e9b3fea2cb83b492ade7f0e84623a30dab2947c2f2c",
+    "..\\research\\pc2-source2-2026-11-13\\pitch-max-1.body": "9b3906d8cb9ae6e06cfad34faee74b88bb15154b9a945ae7fa366d034b4e5c5f",
+    "..\\research\\pc2-source2-2026-11-13\\pitch-max-3.body": "2d284a8ee2a30b2526a771e8f53513dd163a1f2da2e13859b9b7fa632f43c82d",
+    "..\\research\\pc2-source2-2026-11-13\\pitch-max-7.body": "0ee9be032f3d5204ed1077c0abec1fd06ea5482c8d0dfa8c4ab75e588cbbbf8f",
+    "C:\\Users\\Giuseppe\\AppData\\Local\\Pc1xResearch\\PC1X-063\\evidence-v1.json": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9",
+    "C:\\Users\\Giuseppe\\AppData\\Local\\Pc1xResearch\\PC1X-076\\calibration-sites-local.json": "2ed0cae4c149649e25cd9a07dda02a7aa170733de9f6e0f59a427e6126fe2028",
+    "C:\\Users\\Giuseppe\\AppData\\Local\\Pc1xResearch\\PC1X-082\\offsets.json": "85ca0651190f8aca2eca036d4542db745067267556d206c8c7e5bd08e4da159f",
+    "C:\\Users\\Giuseppe\\AppData\\Local\\Pc1xResearch\\PC1X-063\\firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "C:\\Users\\Giuseppe\\AppData\\Local\\Pc1xResearch\\PC1X-076\\pc2-image.bin": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-086/preregistration.md",
+      "storage": "git",
+      "bytes": 515,
+      "sha256": "d4afa2fbc9fa4ace70199fda077b552ce51bd44355065ff91b3d7ae1eb93950c"
+    },
+    {
+      "path": "coordination/results/PC1X-086/REPORT.md",
+      "storage": "git",
+      "bytes": 1825,
+      "sha256": "2a03d33c8a3136f94e73636bf4b5e677292174923171766e83666f74cdfb7318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-086/audit.py",
+      "storage": "local_only",
+      "bytes": 4841,
+      "sha256": "e1da819dccfe959692c2915f4e2cae06345bceb84c7022bd75349d8ac20714a7"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-086/details.json",
+      "storage": "local_only",
+      "bytes": 4388,
+      "sha256": "6724b6ebbd825a11fc46e552e68e3d4920f328803c33d365a307f4fec011efbf"
+    }
+  ],
+  "results": {
+    "observations": {
+      "source1": {
+        "total": 4,
+        "pch": 4,
+        "shift": 0,
+        "frq": 1,
+        "identity": 4,
+        "negative": 0
+      },
+      "min": {
+        "total": 4,
+        "pch": 4,
+        "shift": 0,
+        "frq": 1,
+        "identity": 4,
+        "negative": 0
+      },
+      "max": {
+        "total": 4,
+        "pch": 4,
+        "shift": 0,
+        "frq": 0,
+        "identity": 0,
+        "negative": 0
+      }
+    },
+    "unique": {
+      "total": 8,
+      "pch": 8,
+      "shift": 0,
+      "frq": 1,
+      "identity": 4,
+      "negative": 0
+    },
+    "isolated_pairs": 9,
+    "synthetic_controls": 6,
+    "images": {
+      "pc1": {
+        "16": {
+          "matches": 1,
+          "swapped_matches": 0,
+          "overlaps_known_factory": false,
+          "overlaps_known_code": false,
+          "overlaps_frq": false
+        },
+        "32": {
+          "matches": 0,
+          "swapped_matches": 0
+        }
+      },
+      "pc2": {
+        "16": {
+          "matches": 1,
+          "swapped_matches": 0,
+          "overlaps_known_factory": false,
+          "overlaps_known_code": false,
+          "overlaps_frq": false
+        },
+        "32": {
+          "matches": 0,
+          "swapped_matches": 0
+        }
+      }
+    },
+    "same_be16_offset": true
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation-only diff",
+    "reproduction": "Pipe the local audit.py to the research Python from the repository root. Preserve the old details.json and choose a new output path for a repeat."
+  }
+}
