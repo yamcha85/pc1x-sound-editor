@@ -1988,7 +1988,7 @@
       "id": "PC1X-096",
       "title": "Milestone 2/3: validare il candidato sonoro e scegliere la via di riproduzione",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-095",
         "PC1X-058",
@@ -1998,8 +1998,8 @@
       "task_file": "coordination/tasks/PC1X-096-first-original-sound-preflight.md",
       "result_dir": "coordination/results/PC1X-096",
       "created_at_utc": "2026-11-28T16:17:59Z",
-      "updated_at_utc": "2026-11-28T16:17:59Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-28T16:26:16Z",
+      "claimed_at_utc": "2026-11-28T16:26:16Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
