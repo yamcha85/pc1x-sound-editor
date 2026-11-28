@@ -1,0 +1,276 @@
+{
+  "task": "PC1X-091",
+  "base_main": "a91f464ef8062a68c2ba788ab9ec458354225245",
+  "tested_source_commit": "ec0918c6a36170c1e14ba854eee0aae3730cb83d",
+  "preregistration_commit": "4123122acf4fcf97c1510f95a826a2f6bf01a452",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/paired2.pc2": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-076/pc2-image.bin": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-090/details.json": "0b28aabefe9c734e3f1d10fcb901a10079b3debefc34302a1d985814d528231f",
+    "tmp/PC2-GMRAM-reference.zip": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+    "PC2 GM Sawtooth frame": "5b86e49d4fe28dd73a1c9a6c9990283db461278be5bff0263708ed53391fceae",
+    "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "research/captures/2026-11-08/PC1X-1794160416195-665f3c3f-879b-405a-bb9c-6eb01c93097a.syx": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-091/preregistration.md",
+      "storage": "git",
+      "bytes": 854,
+      "sha256": "a8e571b43a7db54335170485f769dfd1b69744c72e84af08d1b00b5351a52f42"
+    },
+    {
+      "path": "coordination/results/PC1X-091/REPORT.md",
+      "storage": "git",
+      "bytes": 1563,
+      "sha256": "53c3f65f9c2143b406ee26b5c4be4c63572aef4a13fe3ffe48948bcf02004cb3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-091/audit.py",
+      "storage": "local_only",
+      "bytes": 7764,
+      "sha256": "138e862e755b67cbf487d04b0de215f05d272e89a72d380506146ee6a12954e5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-091/details.json",
+      "storage": "local_only",
+      "bytes": 7775,
+      "sha256": "1a29c2943bef6ce8b1f5e688715774bf7600d18c00d51ae1dc1b2ba2c3939c8f"
+    }
+  ],
+  "results": {
+    "gm_dsp_groups": 2,
+    "gm": {
+      "main": {
+        "comparison": {
+          "matches": 2,
+          "total": 2,
+          "per_layer": [
+            true,
+            true
+          ],
+          "reference_distinct_ids": 1,
+          "candidate_distinct_ids": 1
+        },
+        "controls": {
+          "offset_plus_one": {
+            "matches": 0,
+            "total": 2,
+            "per_layer": [
+              false,
+              false
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": true
+          },
+          "little_endian": {
+            "matches": 0,
+            "total": 2,
+            "per_layer": [
+              false,
+              false
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": true
+          },
+          "field_swap": {
+            "matches": 0,
+            "total": 2,
+            "per_layer": [
+              false,
+              false
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": true
+          },
+          "layer_reversal": {
+            "matches": 2,
+            "total": 2,
+            "per_layer": [
+              true,
+              true
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": false
+          },
+          "wrong_program": {
+            "matches": 0,
+            "total": 2,
+            "per_layer": [
+              false,
+              false
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 2,
+            "discriminating": true
+          }
+        },
+        "wrong_program": "Classic E Piano"
+      },
+      "secondary": {
+        "comparison": {
+          "matches": 2,
+          "total": 2,
+          "per_layer": [
+            true,
+            true
+          ],
+          "reference_distinct_ids": 1,
+          "candidate_distinct_ids": 1
+        },
+        "controls": {
+          "offset_plus_one": {
+            "matches": 0,
+            "total": 2,
+            "per_layer": [
+              false,
+              false
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": true
+          },
+          "little_endian": {
+            "matches": 0,
+            "total": 2,
+            "per_layer": [
+              false,
+              false
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": true
+          },
+          "field_swap": {
+            "matches": 0,
+            "total": 2,
+            "per_layer": [
+              false,
+              false
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": true
+          },
+          "layer_reversal": {
+            "matches": 2,
+            "total": 2,
+            "per_layer": [
+              true,
+              true
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": false
+          },
+          "wrong_program": {
+            "matches": 0,
+            "total": 2,
+            "per_layer": [
+              false,
+              false
+            ],
+            "reference_distinct_ids": 1,
+            "candidate_distinct_ids": 1,
+            "discriminating": true
+          }
+        },
+        "wrong_program": "Classic E Piano"
+      }
+    },
+    "primary_secondary": {
+      "pc2_rom_to_pc2_expanded": {
+        "Solar Lead": {
+          "matches": 3,
+          "total": 4,
+          "per_layer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "reference_distinct_ids": 3,
+          "candidate_distinct_ids": 2
+        },
+        "Classic E Piano": {
+          "matches": 2,
+          "total": 3,
+          "per_layer": [
+            false,
+            true,
+            true
+          ],
+          "reference_distinct_ids": 3,
+          "candidate_distinct_ids": 2
+        }
+      },
+      "pc1_os202_to_pc2_expanded": {
+        "Solar Lead": {
+          "matches": 3,
+          "total": 4,
+          "per_layer": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "reference_distinct_ids": 3,
+          "candidate_distinct_ids": 2
+        },
+        "Classic E Piano": {
+          "matches": 2,
+          "total": 3,
+          "per_layer": [
+            false,
+            true,
+            true
+          ],
+          "reference_distinct_ids": 3,
+          "candidate_distinct_ids": 2
+        }
+      }
+    },
+    "os101_captures_vs_pc1_os202_secondary": {
+      "Solar Lead": {
+        "matches": 4,
+        "total": 4,
+        "per_layer": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_distinct_ids": 2,
+        "candidate_distinct_ids": 2
+      },
+      "Piano & Strings": {
+        "matches": 4,
+        "total": 4,
+        "per_layer": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "reference_distinct_ids": 4,
+        "candidate_distinct_ids": 4
+      }
+    },
+    "resource_lookups": 0
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base a91f464ef8062a68c2ba788ab9ec458354225245",
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation-only diff",
+    "local_replay": "PASS: identical SHA-256 on fresh output",
+    "local_reproduction": "From the task worktree under Kurz/tmp, use PowerShell to pipe Get-Content of $env:LOCALAPPDATA/Pc1xResearch/PC1X-091/audit.py to the existing PC1X-062 research Python, passing - 091 and a new output path inside $env:LOCALAPPDATA/Pc1xResearch/PC1X-091."
+  }
+}
