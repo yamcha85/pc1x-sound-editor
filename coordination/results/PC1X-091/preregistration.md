@@ -1,0 +1,4 @@
+# Preregistrazione PC1X-091
+
+Prima del confronto Sawtooth fissiamo BE16 compatto a −20 e −24 dal DSP e BE16 espanso a +162 e +158 dall'inizio del layer. I gruppi DSP devono coincidere integralmente e nell'ordine. Per entrambi i campi confrontiamo spostamento di un byte, little endian, scambio dei campi e inversione dei due layer. Classifichiamo come non discriminante un controllo che riproduce l'intero vettore atteso. Come Program errato usiamo i primi due layer fra Classic E Piano, Piano & Strings e Solar Lead PC1, in quest'ordine, scegliendo il primo con un ID diverso in entrambe le posizioni. Se manca, il controllo resta non disponibile. Ripetiamo le stesse coordinate secondarie sui sette layer Primary Solar Lead e Classic E Piano in ciascuna ROM e, separatamente, sulle due catture storiche. Nessuna ricerca di coordinate alternative.
+
