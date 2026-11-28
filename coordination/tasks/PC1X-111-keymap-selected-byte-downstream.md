@@ -1,0 +1,11 @@
+# PC1X-111 — Destinazione del dato keymap (P0)
+
+Owner PC1X Next. Dipendenze 073/108/109 accepted. Baseline piano cacb5f4ff7a523bdfe538578cac991d3ae3accad; fissare HEAD effettivo. Obiettivo: stabilire se il byte letto alla coordinata interna del record famiglia 133 conduce a un identificatore di campione, regione o altra struttura. 109 ancora nominalmente 174/177/274/280 a keymap PC2 documentate e prova una lettura nel replay PC1 2.02; non prova identità dei campioni o uso audio. Non ripetere l'inventario dei record.
+
+1. Verificare hash e riprodurre le tre baseline e le perturbazioni già ancorate 109. Fissare prima del replay le due ipotesi discriminanti: dato usato come indice/riferimento a un record distinto, oppure dato scalare consumato senza lookup. Il testimone con byte invariato è controllo utile; non eliminarlo. 
+2. Dal primo byte letto in 109 seguire origine, estensione, eventuale trasformazione e primo consumo effettivo, massimo 30 istruzioni e un chiamante per testimone, utilizzando il modello già esistente. Se si raggiunge un lookup, verificare famiglia, tipo, ID, limiti e puntatore con directory 064; nessuna attribuzione musicale senza riscontro indipendente. Se si raggiunge una scrittura, registrare larghezza, cella e valore, distinguendo dati da indirizzi. Stop a origine persa, salto irrisolto o consumo non raggiungibile.
+3. Verificare le perturbazioni già osservate in 109: nei due testimoni con byte diverso, predire prima del confronto come varia il primo consumo; nel terzo con byte identico verificare il controllo invariato, se non intervengono altri dati. Aggiungere solo un controllo di provenienza sintetico (sostituzione writer o coordinata spostata). Nessun fit su holdout. GO delimitato per primo consumo dimostrato; se manca relazione con campione, non chiamarlo selettore di campione.
+4. Massimo tre testimoni, una catena, nessuna scansione cieca, nessuna modifica a firmware o Program reali. Nessun TX, hardware, serializer, Android o promozione allowlist. OS1.01 resta separato.
+
+## Consegna
+REPORT.md + manifest.json e preregistration.md in coordination/results/PC1X-111. Dati/trace/indirizzi proprietari local_only. Gate unico dopo commit sorgente `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.

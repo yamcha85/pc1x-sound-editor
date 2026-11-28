@@ -2303,7 +2303,7 @@
       "id": "PC1X-109",
       "title": "Breakthrough: identificare musicalmente le risorse della famiglia 0x85",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-073",
         "PC1X-088",
@@ -2314,20 +2314,21 @@
       "task_file": "coordination/tasks/PC1X-109-keymap-resource-identity-and-regions.md",
       "result_dir": "coordination/results/PC1X-109",
       "created_at_utc": "2026-11-28T17:36:29Z",
-      "updated_at_utc": "2026-11-28T19:49:00Z",
+      "updated_at_utc": "2026-11-28T20:31:41Z",
       "claimed_at_utc": "2026-11-28T19:39:18Z",
       "submitted_at_utc": "2026-11-28T19:49:00Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T20:31:41Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-109",
       "result_commit": "d68742207bd530b1054639f9ddbfb34790de4940",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/46"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/46",
+      "review_note": "Accepted bounded nominal/structural resource evidence; merge cacb5f4ff7a523bdfe538578cac991d3ae3accad. Four exact nominal matches including two holdouts, negative controls 0/4. Modeled coordinate read 3/3 within bounds; changes 4/6, one witness non-discriminating. No sample identity, OS1.01 behavior or writing established. Reviewed report/manifest/preregistration and three paths; local scripts and traces not independently rerun. Gate 11/11, 466 Python pass +2 skip reported; CI runner0/steps0 independently checked."
     },
     {
       "id": "PC1X-110",
       "title": "Breakthrough: legare le sezioni LFO e inviluppi a parametri e handler nativi",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-092",
@@ -2337,14 +2338,56 @@
       "task_file": "coordination/tasks/PC1X-110-lfo-envelope-native-field-provenance.md",
       "result_dir": "coordination/results/PC1X-110",
       "created_at_utc": "2026-11-28T17:36:29Z",
-      "updated_at_utc": "2026-11-28T19:49:00Z",
+      "updated_at_utc": "2026-11-28T20:31:41Z",
       "claimed_at_utc": "2026-11-28T19:39:18Z",
       "submitted_at_utc": "2026-11-28T19:49:00Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T20:31:41Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-110",
       "result_commit": "9102032e25d774d799844c233f3c16874c0998cf",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/45"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/45",
+      "review_note": "Accepted bounded modeled LFO transformation; merge 92e0bf2f95f81a7761fc7bb7b8ad8d7b463b4bf5. PC2 isolated ledger reported verified; PC1 tag14 reads +3/+4 and two indexed ROM words, compiled base/difference writes; three witnesses and adjacent controls pass. No PC1 Hz or downstream consumption proven; absent tag15 initialization unknown. Reviewed report/manifest/preregistration and three paths; local scripts and traces not independently rerun. Gate 11/11, 466 Python pass +2 skip reported; CI runner0/steps0 independently checked. No write promotion."
+    },
+    {
+      "id": "PC1X-111",
+      "title": "Breakthrough: dal record keymap alla selezione di campione",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-073",
+        "PC1X-108",
+        "PC1X-109"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-111-keymap-selected-byte-downstream.md",
+      "result_dir": "coordination/results/PC1X-111",
+      "created_at_utc": "2026-11-28T20:31:41Z",
+      "updated_at_utc": "2026-11-28T20:31:41Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-112",
+      "title": "Breakthrough: identificare il codec numerico LFO e verificarne la conversione",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-060",
+        "PC1X-081",
+        "PC1X-107",
+        "PC1X-110"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-112-lfo-rate-table-codec-holdout.md",
+      "result_dir": "coordination/results/PC1X-112",
+      "created_at_utc": "2026-11-28T20:31:41Z",
+      "updated_at_utc": "2026-11-28T20:31:41Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
