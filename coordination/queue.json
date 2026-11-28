@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-11-27",
+  "last_planned_date": "2026-11-28",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -1730,7 +1730,7 @@
       "id": "PC1X-085",
       "title": "Traccia Depth dal descrittore verso un ramo di compilazione non esplorato",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-068",
@@ -1740,14 +1740,35 @@
       "task_file": "coordination/tasks/PC1X-085-depth-forward-provenance.md",
       "result_dir": "coordination/results/PC1X-085",
       "created_at_utc": "2026-11-27T22:47:40Z",
-      "updated_at_utc": "2026-11-28T11:47:22Z",
+      "updated_at_utc": "2026-11-28T11:49:37Z",
       "claimed_at_utc": "2026-11-28T11:43:44Z",
       "submitted_at_utc": "2026-11-28T11:47:22Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T11:49:37Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-085",
       "result_commit": "4473c1272e6bda8dca566d22f0a789c8ab1e26f5",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/23"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/23",
+      "review_note": "Accepted bounded conditional static branch result only. Merge 29262fcf80ac02b052b4bbd642f25bfbf9c0d672. Reviewed report, manifest, preregistration and three changed paths. Cursor advance target conditional, no trace at selected site, zero replay/Depth read/perturbation. Target overlaps known cursor-only handler from 064, no new semantic proof. Local script and raw binaries not independently checked. Codex reports gate 11/11, 466 Python pass +2 skip, Android not run (docs only). CI two failures runner0/steps0 independently checked. Stop FRQ blind search."
+    },
+    {
+      "id": "PC1X-086",
+      "title": "Verificare la seconda famiglia di conversione DSP: Pitch Depth",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-081",
+        "PC1X-082",
+        "C-PC1X-068"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-086-pitch-depth-firmware-anchor.md",
+      "result_dir": "coordination/results/PC1X-086",
+      "created_at_utc": "2026-11-28T11:49:37Z",
+      "updated_at_utc": "2026-11-28T11:49:37Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }

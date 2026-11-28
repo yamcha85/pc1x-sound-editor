@@ -1033,6 +1033,25 @@
       "completed_at_utc": "2026-11-27T18:57:11Z",
       "evidence": "Read five pinned Orkid K-series parser source files; 5/5 PC2 frequency note predictions, matching candidate block geometry and DSP IDs with explicit contradictions. 255-point depth table counted, full local ledger comparison not performed. No PC1X semantic promotion. Report 4b489507b6ade135d2dbe70fdb3004f8a2872154.",
       "blocking_reason": null
+    },
+    {
+      "id": "C-PC1X-068",
+      "title": "Verifica indipendente conversione Pitch Depth Orkid",
+      "priority": 0,
+      "status": "done",
+      "depends_on": [
+        "C-PC1X-067",
+        "PC1X-081"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-068-pitch-codec-crosscheck.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-068",
+      "created_at_utc": "2026-11-28T11:49:37Z",
+      "claimed_at_utc": "2026-11-28T11:49:37Z",
+      "updated_at_utc": "2026-11-28T11:49:37Z",
+      "completed_at_utc": "2026-11-28T11:49:37Z",
+      "evidence": "Parsed pinned Orkid getVelTrack98 table (247 values) and compared with 12 existing PC2 atlas observations: 12/12 exact, shifted code 0/12. Positive observations only; repeated points across fields not independent, no raw capture or PC1X proof.",
+      "blocking_reason": null
     }
   ]
 }

@@ -1,0 +1,14 @@
+# PC1X-086 — Seconda famiglia di conversione DSP: Pitch Depth (P0)
+
+Owner PC1X Next. Dipendenze 081/082 accepted, C-PC1X-068 done. Baseline 29262fcf80ac02b052b4bbd642f25bfbf9c0d672. Obiettivo: verificare se la conversione Pitch Depth di Orkid, distinta da FRQ, è presente nei firmware PC1 e PC2. Pista indipendente, non cercare ancora consumer o riferimenti FRQ. Risultato utile a distinguere una famiglia condivisa di codec da una coincidenza isolata.
+
+## Input e fatti
+Consultare C-PC1X-068, atlas v0.14, 060/081/082. Riutilizzare i due sorgenti Orkid locali fissati (krznames.cpp dd3eceb8908f88224c0490e0f500c9a8cde14ca3, krzio_fparam.cpp dc32516d7d9149960e77e7700f58c371d271d084), immagini e hash dal manifest 082. getFParamPCH usa getVelTrack98, tabella signed di 247 elementi con bias 123; C-PC1X-068 trova 12/12 sui tre campi Pitch Depth, di cui quattro punti ripetuti tra campi, e 0/12 per codice +1. Nessuna prova negativa di segno su PC2, nessuna prova hardware o semantica PC1X.
+
+## Esperimento
+1. Verificare hash e disponibilità. Rileggere i campioni Pitch Source1/Min/Max da salvataggi e report locali già disponibili, solo se differenza isolata, baseline e contesto sono verificabili. Calcolare predizioni a priori direttamente dal sorgente, non dal fit; separare dati unici, replicati, mismatch, non osservati. Controllo shift +1 e codec FRQ sullo stesso input; dichiarare quanti punti distinguono PCH da identità e FRQ. Se non è possibile verificare i salvataggi, distinguere confronto metadata da raw e non inventare osservazioni.
+2. Preregistrare solo due rappresentazioni esatte della tabella completa PCH: BE signed16 e BE signed32. Riutilizzare la logica di ricerca 082 e gli stessi confini, scansione unica per immagine; verifica allineamento e unicità. Controlli negativi con scambio di due voci distinte, tabella sintetica troncata e disallineata. Nessun fitting, ricerca fuzzy, nuovo grafo o consumer. Distinguere tabella completa, assenza nel formato cercato e corrispondenza ambigua. Non interpretare la tabella come prova di uso nel DSP.
+3. Per eventuale match univoco, verificare solo appartenenza a intervalli dati/codice già delimitati e confronto strutturale con FRQ (nessuna deduzione sull'utilizzo). Fermarsi dopo due rappresentazioni e due immagini. Se zero match, NO-GO circoscritto; se mismatch PC2, documentare. PC1X OS1.01 UNKNOWN. Nessuna promozione di campo, unità, dominio o scrivibilità.
+
+## Consegna
+REPORT.md + manifest.json in coordination/results/PC1X-086, hash, conteggi, controlli per modello e contesto; eventuale helper originale minimo e test sintetici solo se necessari. Nessun nuovo download, pubblicazione dati proprietari, modifica app/registry/allowlist/serializer, MIDI o hardware. Indirizzi e tabelle dettagliati local_only. Gate unico dopo commit sorgente `python tools/run_task_checks.py --base <SHA-inizio-task>`, dichiarare SHA/esiti/skip; submitted. Non aprire altri filoni.

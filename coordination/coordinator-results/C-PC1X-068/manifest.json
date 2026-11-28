@@ -1,0 +1,35 @@
+{
+  "task": "C-PC1X-068",
+  "base_main": "29262fcf80ac02b052b4bbd642f25bfbf9c0d672",
+  "source": {
+    "repository": "https://github.com/tweakoz/orkid",
+    "tree": "a8490457e7adaa45a7b7dc976ef63d8abde909f7",
+    "blobs": [
+      "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+      "dc32516d7d9149960e77e7700f58c371d271d084"
+    ]
+  },
+  "evidence": "schemas/pc1x-layer-field-atlas-v0.14.json",
+  "results": {
+    "table_entries": 247,
+    "observations": 12,
+    "distinct_codes": 8,
+    "matches": 12,
+    "shift_matches": 0,
+    "negative_observations": 0,
+    "pc1x_verified": 0,
+    "writable_fields_added": 0
+  },
+  "verification": {
+    "independent_calculation": true,
+    "raw_capture_replay": false,
+    "gate": false,
+    "hardware": false
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-068/REPORT.md",
+      "storage": "git"
+    }
+  ]
+}
