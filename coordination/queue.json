@@ -1963,7 +1963,7 @@
       "id": "PC1X-095",
       "title": "Milestone 1/3: progettare un nuovo Program udibile con controlli nativi PC1X",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-055",
         "PC1X-071",
@@ -1974,14 +1974,15 @@
       "task_file": "coordination/tasks/PC1X-095-first-original-sound-native-design.md",
       "result_dir": "coordination/results/PC1X-095",
       "created_at_utc": "2026-11-28T16:17:59Z",
-      "updated_at_utc": "2026-11-28T16:24:17Z",
+      "updated_at_utc": "2026-11-28T16:24:56Z",
       "claimed_at_utc": "2026-11-28T16:20:59Z",
       "submitted_at_utc": "2026-11-28T16:24:17Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T16:24:56Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-095",
       "result_commit": "fe9c169ef38a478443553d6757f0e85d8bb9159f",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/31"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/31",
+      "review_note": "Accepted native sound design for preflight ONLY; merge 2fa223b0c1a3305f878b1e578e28fe9b1754db7f. Reviewed recipe, report, manifest and exact three paths. Manual page evidence reported by Codex, local original not independently inspected. Values 28/68/24 are creative targets, not verified audible behavior; alternate Vox Lead. PC1X-096 must confirm that Controller Value refers to an actual audible temporary adjustment, not merely a stored startup value, and validate baseline handling including None and no-store exit. No digital write, hardware or audio authorized or verified. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI runner0/steps0 independently checked."
     },
     {
       "id": "PC1X-096",
