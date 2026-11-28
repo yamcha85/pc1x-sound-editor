@@ -1,0 +1,251 @@
+{
+  "task": "PC1X-107",
+  "base_main": "54c736a5d3d236d5cf4b820ba9c279f6af30c99b",
+  "preregistration_commit": "c32f1f42915baaba90378235dd1611009fb3d001",
+  "tested_source_commit": "c6f3451a23107f2f366d1050f9ffa7754432447f",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "research/captures/2026-11-08/PC1X-1794160416195-665f3c3f-879b-405a-bb9c-6eb01c93097a.syx": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521"
+  },
+  "results": {
+    "inputs": {
+      "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+      "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+      "research/captures/2026-11-08/PC1X-1794160416195-665f3c3f-879b-405a-bb9c-6eb01c93097a.syx": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521"
+    },
+    "results": {
+      "Solar Lead": {
+        "11": {
+          "layers": [
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            }
+          ],
+          "offset_plus_one_matches": 0,
+          "wrong_program_matches": 1,
+          "rotated_matches": 2,
+          "rotation_discriminating": true
+        },
+        "15": {
+          "layers": [
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            }
+          ],
+          "offset_plus_one_matches": 0,
+          "wrong_program_matches": 0,
+          "rotated_matches": 2,
+          "rotation_discriminating": true
+        },
+        "22": {
+          "layers": [
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            },
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            }
+          ],
+          "offset_plus_one_matches": 0,
+          "wrong_program_matches": 2,
+          "rotated_matches": 1,
+          "rotation_discriminating": true
+        }
+      },
+      "Piano & Strings": {
+        "11": {
+          "layers": [
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            },
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            }
+          ],
+          "offset_plus_one_matches": 0,
+          "wrong_program_matches": 1,
+          "rotated_matches": 2,
+          "rotation_discriminating": true
+        },
+        "15": {
+          "layers": [
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": true,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": true
+            },
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            }
+          ],
+          "offset_plus_one_matches": 0,
+          "wrong_program_matches": 0,
+          "rotated_matches": 2,
+          "rotation_discriminating": true
+        },
+        "22": {
+          "layers": [
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            },
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            },
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            },
+            {
+              "present": false,
+              "match": true,
+              "tag_match": true,
+              "present_diff_default": null
+            }
+          ],
+          "offset_plus_one_matches": 0,
+          "wrong_program_matches": 2,
+          "rotated_matches": 4,
+          "rotation_discriminating": false
+        }
+      }
+    }
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 54c736a5d3d236d5cf4b820ba9c279f6af30c99b",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only",
+    "local_reproduction": "Pipe local helper audit.py, with a new output path after preserving details.json; it reuses PC1X-092/audit.py"
+  },
+  "artifacts": [
+    {
+      "path": "coordination\\results\\PC1X-107\\REPORT.md",
+      "storage": "git",
+      "sha256": "2ae6bb3517466d70a2134bb4868a0eca9deec20fa5ef7519f9aab0e7f8c63377",
+      "bytes": 1518
+    },
+    {
+      "path": "coordination\\results\\PC1X-107\\preregistration.md",
+      "storage": "git",
+      "sha256": "7cf5cfc41482b5499ecf48970548a38192cd3d6f4eecdc77c55fd30c51353a29",
+      "bytes": 790
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-107/audit.py",
+      "storage": "local_only",
+      "sha256": "b56aceefbf984bb4611a7402e7a09f6f9a36fe3af0e70b7852522b8c8665625f",
+      "bytes": 3044
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-107/details.json",
+      "storage": "local_only",
+      "sha256": "3224f1849f9f4f4ce4d35c198dbbb50172629f6192f20ed589fe290f3588aa87",
+      "bytes": 5782
+    }
+  ]
+}
