@@ -2252,7 +2252,7 @@
       "id": "PC1X-107",
       "title": "Verificare i default dei layer direttamente sulle catture storiche PC1X OS1.01",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-089",
         "PC1X-092",
@@ -2264,20 +2264,21 @@
       "task_file": "coordination/tasks/PC1X-107-os101-optional-tags-historical-holdout.md",
       "result_dir": "coordination/results/PC1X-107",
       "created_at_utc": "2026-11-28T17:22:37Z",
-      "updated_at_utc": "2026-11-28T17:33:57Z",
+      "updated_at_utc": "2026-11-28T17:36:29Z",
       "claimed_at_utc": "2026-11-28T17:26:10Z",
       "submitted_at_utc": "2026-11-28T17:33:57Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T17:36:29Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-107",
       "result_commit": "cd5d9f195f306a18bb15a95384d3b887fdea6099",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/43"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/43",
+      "review_note": "Accepted bounded structural confirmation; merge 72c9966a08c93062730ad89c9d88d8fba58ef0ec. 24/24 predicted sections in two distinct historical PC1X Programs, 10 absent default matches, 14 present matches; one rotation non-discriminating. OS1.01 provenance reported; no new Programs or semantic/write promotion. Reviewed report/manifest/preregistration and three paths; local raw replay not independently rerun. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI runner0/steps0 independently checked."
     },
     {
       "id": "PC1X-108",
       "title": "Breakthrough: collegare il campo keymap candidato al lookup nativo già tracciato",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-073",
         "PC1X-089",
@@ -2288,14 +2289,56 @@
       "task_file": "coordination/tasks/PC1X-108-keymap-lookup-provenance-073.md",
       "result_dir": "coordination/results/PC1X-108",
       "created_at_utc": "2026-11-28T17:22:37Z",
-      "updated_at_utc": "2026-11-28T17:33:57Z",
+      "updated_at_utc": "2026-11-28T17:36:29Z",
       "claimed_at_utc": "2026-11-28T17:26:10Z",
       "submitted_at_utc": "2026-11-28T17:33:57Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T17:36:29Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-108",
       "result_commit": "8c15ca99f48e38812de08f90f70e663d31b2ac70",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/44"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/44",
+      "review_note": "Accepted bounded native modeled resource-selection provenance; merge 15abf03c2310a4e73e9ca21e59ad8f843f74851d. Main BE16 field to family133 lookup modeled on three witnesses incl holdout; three alternate IDs select expected different records, secondary low-byte perturbations preserve selected record. Numeric controls 0/3 each. Not actual firmware execution, independent musical family identification, OS1.01 or write proof. Reviewed report/manifest/preregistration and three paths; local scripts and traces not independently rerun. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI runner0/steps0 independently checked."
+    },
+    {
+      "id": "PC1X-109",
+      "title": "Breakthrough: identificare musicalmente le risorse della famiglia 0x85",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-073",
+        "PC1X-088",
+        "PC1X-106",
+        "PC1X-108"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-109-keymap-resource-identity-and-regions.md",
+      "result_dir": "coordination/results/PC1X-109",
+      "created_at_utc": "2026-11-28T17:36:29Z",
+      "updated_at_utc": "2026-11-28T17:36:29Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-110",
+      "title": "Breakthrough: legare le sezioni LFO e inviluppi a parametri e handler nativi",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-092",
+        "PC1X-107"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-110-lfo-envelope-native-field-provenance.md",
+      "result_dir": "coordination/results/PC1X-110",
+      "created_at_utc": "2026-11-28T17:36:29Z",
+      "updated_at_utc": "2026-11-28T17:36:29Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
