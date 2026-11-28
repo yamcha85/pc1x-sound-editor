@@ -1988,7 +1988,7 @@
       "id": "PC1X-096",
       "title": "Milestone 2/3: validare il candidato sonoro e scegliere la via di riproduzione",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-095",
         "PC1X-058",
@@ -1998,11 +1998,14 @@
       "task_file": "coordination/tasks/PC1X-096-first-original-sound-preflight.md",
       "result_dir": "coordination/results/PC1X-096",
       "created_at_utc": "2026-11-28T16:17:59Z",
-      "updated_at_utc": "2026-11-28T16:26:16Z",
+      "updated_at_utc": "2026-11-28T16:27:46Z",
       "claimed_at_utc": "2026-11-28T16:26:16Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-28T16:27:46Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-096",
+      "result_commit": "a2cb982f7f56edcde030648405280603f20ab5c5",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/32"
     },
     {
       "id": "PC1X-097",
