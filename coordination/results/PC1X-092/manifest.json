@@ -1,0 +1,228 @@
+{
+  "task": "PC1X-092",
+  "base_main": "a91f464ef8062a68c2ba788ab9ec458354225245",
+  "tested_source_commit": "bfae472d276375ee19bdc0b78e2c13f128e1e29b",
+  "preregistration_commit": "99b0103241c0c0ad31730685f5b012c04646b655",
+  "inputs": {
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-087/paired2.pc2": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "%LOCALAPPDATA%/Pc1xResearch/PC1X-090/details.json": "0b28aabefe9c734e3f1d10fcb901a10079b3debefc34302a1d985814d528231f",
+    "tmp/PC2-GMRAM-reference.zip": "51420cac4105bcef3278242621c3ac28b209f9ffee190ec41faecf5c279b3f10",
+    "PC2 GM Sawtooth frame": "5b86e49d4fe28dd73a1c9a6c9990283db461278be5bff0263708ed53391fceae"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-092/preregistration.md",
+      "storage": "git",
+      "bytes": 1803,
+      "sha256": "03e19db65ad619616e2c0e94bd4ef14a75fc323e6b611fa54d498c3adf11a6b8"
+    },
+    {
+      "path": "coordination/results/PC1X-092/REPORT.md",
+      "storage": "git",
+      "bytes": 1853,
+      "sha256": "39b842928a0f43f352a3dc0fbc33eaa57a3ae12086c5d6139200e8b4f458118d"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-092/audit.py",
+      "storage": "local_only",
+      "bytes": 9340,
+      "sha256": "c1551b0547e91b294e09cd127d74d4538e775fcf3b81545badd4ecde60bb96ce"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-092/details-final.json",
+      "storage": "local_only",
+      "bytes": 6056,
+      "sha256": "f5967890067087c24a36f51c61f531de9bee3459416a3e2f209a691f75923ba3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-092/details.json",
+      "storage": "local_only",
+      "bytes": 2832,
+      "sha256": "3b288bf03f6108b2e25654f84e35f737d6f727d0010b59439acfe239841cd8c0"
+    }
+  ],
+  "results": {
+    "solar_control": {
+      "dsp_anchored_layers": 4,
+      "sections": {
+        "early_pair": {
+          "status": "structural_match",
+          "anchored_layers": 4,
+          "bytes_per_layer": 16,
+          "exact_layers": 4,
+          "matched_bytes": 64,
+          "tag_bytes": {
+            "matches": 8,
+            "total": 8
+          },
+          "both_constant_payload_bytes": {
+            "matches": 36,
+            "total": 36
+          },
+          "variable_payload_bytes": {
+            "matches": 20,
+            "total": 20
+          },
+          "controls": {
+            "expanded_shift_plus_1": {
+              "matched_bytes": 14,
+              "discriminating": true
+            },
+            "other_section": {
+              "matched_bytes": 36,
+              "discriminating": true
+            },
+            "other_layer": {
+              "matched_bytes": 54,
+              "discriminating": true
+            }
+          }
+        },
+        "lfo_region_pair": {
+          "status": "structural_match",
+          "anchored_layers": 4,
+          "bytes_per_layer": 16,
+          "exact_layers": 4,
+          "matched_bytes": 64,
+          "tag_bytes": {
+            "matches": 8,
+            "total": 8
+          },
+          "both_constant_payload_bytes": {
+            "matches": 20,
+            "total": 20
+          },
+          "variable_payload_bytes": {
+            "matches": 36,
+            "total": 36
+          },
+          "controls": {
+            "expanded_shift_plus_1": {
+              "matched_bytes": 7,
+              "discriminating": true
+            },
+            "other_section": {
+              "matched_bytes": 22,
+              "discriminating": true
+            },
+            "other_layer": {
+              "matched_bytes": 46,
+              "discriminating": true
+            }
+          }
+        },
+        "envelope_region_pair": {
+          "status": "contradiction",
+          "reason": "mandatory geometry failed",
+          "anchored_layers": 2,
+          "geometry_failures": [
+            {
+              "layer": 3,
+              "tag": "0x22",
+              "compact_occurrences": 0,
+              "native_width": 16,
+              "expanded_tag_matches": true
+            },
+            {
+              "layer": 4,
+              "tag": "0x22",
+              "compact_occurrences": 0,
+              "native_width": 16,
+              "expanded_tag_matches": true
+            }
+          ]
+        }
+      },
+      "uncovered_expanded_pre_dsp_bytes_per_layer": 150
+    },
+    "sawtooth": {
+      "dsp_anchored_layers": 2,
+      "sections": {
+        "early_pair": {
+          "status": "structural_match",
+          "anchored_layers": 2,
+          "bytes_per_layer": 16,
+          "exact_layers": 2,
+          "matched_bytes": 32,
+          "tag_bytes": {
+            "matches": 4,
+            "total": 4
+          },
+          "both_constant_payload_bytes": {
+            "matches": 28,
+            "total": 28
+          },
+          "variable_payload_bytes": {
+            "matches": 0,
+            "total": 0
+          },
+          "controls": {
+            "expanded_shift_plus_1": {
+              "matched_bytes": 4,
+              "discriminating": true
+            },
+            "other_section": {
+              "matched_bytes": 28,
+              "discriminating": true
+            },
+            "other_layer": {
+              "matched_bytes": 32,
+              "discriminating": false
+            }
+          }
+        },
+        "lfo_region_pair": {
+          "status": "structural_match",
+          "anchored_layers": 2,
+          "bytes_per_layer": 16,
+          "exact_layers": 2,
+          "matched_bytes": 32,
+          "tag_bytes": {
+            "matches": 4,
+            "total": 4
+          },
+          "both_constant_payload_bytes": {
+            "matches": 28,
+            "total": 28
+          },
+          "variable_payload_bytes": {
+            "matches": 0,
+            "total": 0
+          },
+          "controls": {
+            "expanded_shift_plus_1": {
+              "matched_bytes": 4,
+              "discriminating": true
+            },
+            "other_section": {
+              "matched_bytes": 16,
+              "discriminating": true
+            },
+            "other_layer": {
+              "matched_bytes": 32,
+              "discriminating": false
+            }
+          }
+        },
+        "envelope_region_pair": {
+          "status": "unknown",
+          "reason": "Solar geometry failed"
+        }
+      },
+      "uncovered_expanded_pre_dsp_bytes_per_layer": 150
+    }
+  },
+  "verification": {
+    "command": "python tools/run_task_checks.py --base a91f464ef8062a68c2ba788ab9ec458354225245",
+    "gate": "PASS 11/11",
+    "python_pass": 466,
+    "python_skipped": 2,
+    "skip_reason": "Windows symlink creation unavailable",
+    "android": "NOT RUN: documentation-only diff",
+    "local_replay": "PASS: identical SHA-256 on fresh output",
+    "local_reproduction": "From the task worktree under Kurz/tmp, use PowerShell to pipe Get-Content of $env:LOCALAPPDATA/Pc1xResearch/PC1X-092/audit.py to the existing PC1X-062 research Python, passing - 092 and a new output path inside $env:LOCALAPPDATA/Pc1xResearch/PC1X-092."
+  },
+  "solar_gate_clarification_commit": "4cb012358eaf6a4f6e4eaf502497ec8ea1960e74"
+}
