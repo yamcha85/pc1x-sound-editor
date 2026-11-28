@@ -1826,7 +1826,7 @@
       "id": "PC1X-089",
       "title": "Verificare la proiezione keymap nei Program PC2 compatti con holdout",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-084",
         "PC1X-087"
@@ -1835,20 +1835,21 @@
       "task_file": "coordination/tasks/PC1X-089-pc2-keymap-compact-holdout.md",
       "result_dir": "coordination/results/PC1X-089",
       "created_at_utc": "2026-11-28T15:55:00Z",
-      "updated_at_utc": "2026-11-28T16:03:21Z",
+      "updated_at_utc": "2026-11-28T16:07:59Z",
       "claimed_at_utc": "2026-11-28T15:59:12Z",
       "submitted_at_utc": "2026-11-28T16:03:21Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T16:07:59Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-089",
       "result_commit": "8a017e0ec0f98ddbc9c8d73ef5ec15d090491140",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/27"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/27",
+      "review_note": "Accepted bounded structural projection. Merge a6f92483c38c6ef6d87bda2fbb028affd30e4e9a. Report, manifest, preregistration and three paths reviewed; reported PC2 7/7 calibration +4/4 holdout, all five alternatives contradicted, PC1 vs PC2 11/11, historical PC1X vs PC1 8/8. Secondary field 4/4 holdout only. Local scripts and binaries not independently executed. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI runner0/steps0 independently checked. No consumer, resource equivalence, OS1.01 semantics or write promotion."
     },
     {
       "id": "PC1X-090",
       "title": "Cercare il Program GM Sawtooth Wave nei record factory PC1 già delimitati",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-079",
@@ -1858,14 +1859,54 @@
       "task_file": "coordination/tasks/PC1X-090-pc1-gm-sawtooth-program-anchor.md",
       "result_dir": "coordination/results/PC1X-090",
       "created_at_utc": "2026-11-28T15:55:00Z",
-      "updated_at_utc": "2026-11-28T16:03:21Z",
+      "updated_at_utc": "2026-11-28T16:07:59Z",
       "claimed_at_utc": "2026-11-28T15:59:34Z",
       "submitted_at_utc": "2026-11-28T16:03:21Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-28T16:07:59Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-090",
       "result_commit": "af19db6bf5616d0c35e2485c13ca4f998ae4bdc6",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/28"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/28",
+      "review_note": "Accepted bounded native Program anchor. Merge 64fffa503267b3897893eb03ea5dc62007cb39ed. Report, manifest, preregistration and three paths reviewed. One Sawtooth Wave among 521 bounded Program records, 2/2 ordered DSP groups match PC2 GM; Solar Lead 4/4 positive and three negative controls 0/2 reported. Local scripts and binaries not independently executed. Gate 11/11, 466 Python pass +2 skip reported, Android not run. CI runner0/steps0 independently checked. No resource equivalence or OS1.01/write promotion."
+    },
+    {
+      "id": "PC1X-091",
+      "title": "Verifica fuori campione delle keymap Sawtooth e del secondo campo",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-089",
+        "PC1X-090"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-091-sawtooth-keymap-out-of-sample.md",
+      "result_dir": "coordination/results/PC1X-091",
+      "created_at_utc": "2026-11-28T16:07:59Z",
+      "updated_at_utc": "2026-11-28T16:07:59Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-092",
+      "title": "Confronto strutturale completo dei tag Program PC1 e PC2 per Sawtooth",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-089",
+        "PC1X-090"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-092-sawtooth-program-tag-correspondence.md",
+      "result_dir": "coordination/results/PC1X-092",
+      "created_at_utc": "2026-11-28T16:07:59Z",
+      "updated_at_utc": "2026-11-28T16:07:59Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
