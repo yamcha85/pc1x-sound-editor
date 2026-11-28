@@ -1,0 +1,91 @@
+{
+  "task": "PC1X-109",
+  "base_main": "4c9549d4b52a2390367249935fd1f5e450b951cf",
+  "preregistration_commit": "30c6653a50436fdca3d3af7e13f88dd9620c33a9",
+  "tested_source_commit": "a5bba5ba04ba2f0eb3ccb09051e1b5c088c6f080",
+  "inputs": {
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "directory_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "prior_068_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+    "pc2_manual_pdf_sha256": "8ea21b2889e3ce386a8902d79380d51469063030026dd90cf5523c6229fde557",
+    "pc2_manual_extract_sha256": "8561004a0930b3d62bef239288e53380b06b3cde07b30a9d88097c6ae13f8cd6"
+  },
+  "results": {
+    "anchor": {
+      "three_reads_in_bounds": true,
+      "shifted_coordinate_rejected": true,
+      "changed_first_data": true,
+      "changed_second_data": true
+    },
+    "discovery": {
+      "three_reads_in_bounds": true,
+      "shifted_coordinate_rejected": true,
+      "changed_first_data": false,
+      "changed_second_data": false
+    },
+    "holdout": {
+      "three_reads_in_bounds": true,
+      "shifted_coordinate_rejected": true,
+      "changed_first_data": true,
+      "changed_second_data": true
+    }
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 4c9549d4b52a2390367249935fd1f5e450b951cf",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation only",
+    "local_reproduction": "Run local helper scripts from the task worktree using PC1X-062 research Python; inputs and outputs remain local."
+  },
+  "artifacts": [
+    {
+      "path": "coordination\\results\\PC1X-109\\REPORT.md",
+      "storage": "git",
+      "sha256": "e5c57069fc3a5ff366974a859ee00b56b04a1b0401437494c3b4183999be3eef",
+      "bytes": 1718
+    },
+    {
+      "path": "coordination\\results\\PC1X-109\\preregistration.md",
+      "storage": "git",
+      "sha256": "a4a760e5c54da23ca923a66e3836d8155359b755cf9bfad0e4089f4ebe011d2b",
+      "bytes": 867
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-109/names.py",
+      "storage": "local_only",
+      "sha256": "12785bae18b5d9cc43823689739726744d29444ce3b4fdf793b473c69310039e",
+      "bytes": 2533
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-109/names.json",
+      "storage": "local_only",
+      "sha256": "6197077226a6ac6bb147bd95d18782e4c97688e4c519d5c15e03fafea2a804a9",
+      "bytes": 926
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-109/coordinate-variants.py",
+      "storage": "local_only",
+      "sha256": "0929015781b74c752bdcef122f1a5c9b93b394473aa67074e138b07073d76ac9",
+      "bytes": 1881
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-109/coordinate-variants.json",
+      "storage": "local_only",
+      "sha256": "1cf14511c7f286ff40ee5e2f742fbdbba0b15001a9918375ca31c1985bcc281e",
+      "bytes": 3605
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-109/verify.py",
+      "storage": "local_only",
+      "sha256": "abdf0753ffce3fbdae4133afb6f7854cfd63f504c91dccb90d3de7dc83067b55",
+      "bytes": 1077
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-109/verify.json",
+      "storage": "local_only",
+      "sha256": "bd7f8df72a0dc9f7164e6d33ac98092c3d5620c551f95dfc8f806c35f65f8343",
+      "bytes": 504
+    }
+  ]
+}
