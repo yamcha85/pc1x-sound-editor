@@ -1,0 +1,3 @@
+# Continuazione del confronto
+
+Su richiesta dell’utente, ripercorrere i nove replay e verificare il confronto precedentemente individuato. Eseguire il confronto e seguire la prima diramazione condizionale immediatamente successiva, registrando flag, destinazione e risultato per ogni caso. Dopo il confronto eseguire al massimo 30 istruzioni; fermarsi al primo uso successivo di A1, alla sua sostituzione, a una scrittura in memoria, a un ritorno o a un’istruzione non interpretabile. Confrontare i casi e distinguere osservazioni del replay, effetti delle perturbazioni e significato musicale non verificato. Dati e tracce proprietari local_only; nessun hardware, TX o cambiamento allowlist.
