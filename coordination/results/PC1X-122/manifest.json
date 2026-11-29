@@ -1,0 +1,61 @@
+{
+  "task": "PC1X-122",
+  "base_main": "dcd8889468683949c988da4ec7e913fe77bfc850",
+  "preregistration_commit": "4126ebfdde7319f7e0078af65764d9363675869a",
+  "tested_source_commit": "f6db8ca1eaf1f0c4951c1db41600ffc1d04f0df5",
+  "inputs": {
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f"
+  },
+  "results": {
+    "access": "absolute LISA word read",
+    "bit_tested": 15,
+    "routine_instructions": 7,
+    "recovered_direct_callers": 1,
+    "caller_compare_constant": 1000,
+    "hardware_value": "UNKNOWN",
+    "runtime_read": "NOT TESTED",
+    "synthetic_post_read_test": "PASS, bits 0/1 map to 0/1",
+    "negative_controls": "address formation, shifted window, unknown base pass"
+  },
+  "verification": {
+    "targeted": "PASS: pinned five references, bounded instruction and caller, three negative controls, synthetic CPU bit semantics; two results byte-identical",
+    "gate_command": "python tools/run_task_checks.py --base dcd8889468683949c988da4ec7e913fe77bfc850",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped (Windows symlink privileges)",
+    "android": "NOT RUN: documentation-only diff"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-122/preregistration.md",
+      "storage": "git",
+      "sha256": "11163b08893956f2fa9761fe5895c180d2d39d916e8394de891b27b9650bb3ba",
+      "bytes": 1110
+    },
+    {
+      "path": "coordination/results/PC1X-122/REPORT.md",
+      "storage": "git",
+      "sha256": "48b3d29c3eef1e063743213d17adf0d646f8b4d2fdb043706cb980e316402454",
+      "bytes": 3018
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-122/verify.py",
+      "storage": "local_only",
+      "sha256": "9540e4aba74261a3b7f9f3c18dc137ba31863311b4ae8c4f125938398fab27c8",
+      "bytes": 3935
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-122/context-final.json",
+      "storage": "local_only",
+      "sha256": "a214c426561013850674708a61270a4b6d4c96bd0044cd085ae23ecbe085df70",
+      "bytes": 749
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-122/context-repeat.json",
+      "storage": "local_only",
+      "sha256": "a214c426561013850674708a61270a4b6d4c96bd0044cd085ae23ecbe085df70",
+      "bytes": 749
+    }
+  ]
+}
