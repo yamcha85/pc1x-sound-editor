@@ -2449,7 +2449,7 @@
       "id": "PC1X-115",
       "title": "Breakthrough: ricostruire il compilatore degli inviluppi di ampiezza",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-034",
         "PC1X-064",
@@ -2461,17 +2461,20 @@
       "task_file": "coordination/tasks/PC1X-115-ampenv-segment-native-compiler.md",
       "result_dir": "coordination/results/PC1X-115",
       "created_at_utc": "2026-11-29T11:35:26Z",
-      "updated_at_utc": "2026-11-29T17:52:49Z",
+      "updated_at_utc": "2026-11-29T18:05:22Z",
       "claimed_at_utc": "2026-11-29T17:52:49Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-29T18:05:22Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-115",
+      "result_commit": "14233b453256edd3f2e6ac99eea258a3fd02bcf0",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/52"
     },
     {
       "id": "PC1X-116",
       "title": "Breakthrough: decodificare la selezione degli algoritmi DSP e il routing",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-009",
         "PC1X-064",
@@ -2484,11 +2487,14 @@
       "task_file": "coordination/tasks/PC1X-116-dsp-algorithm-selector-routing.md",
       "result_dir": "coordination/results/PC1X-116",
       "created_at_utc": "2026-11-29T11:35:26Z",
-      "updated_at_utc": "2026-11-29T17:52:49Z",
+      "updated_at_utc": "2026-11-29T18:05:22Z",
       "claimed_at_utc": "2026-11-29T17:52:49Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-29T18:05:22Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-116",
+      "result_commit": "668f187d12113c044924d8159c9a4571a7dc51f1",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/53"
     }
   ]
 }
