@@ -5,7 +5,8 @@ Dagli schemi Engine Board PC1X (vedi sources.md):
 | Componente | Identificativo | Funzione/questione aperta |
 |---|---|---|
 | Motorola MC68331 | U1 | CPU e firmware |
-| SRAM 256K x 16 | U4 | RAM di lavoro |
+| SRAM 256K x 16 | U3 | RAM di lavoro |
+| Flash AM29F160 | U4 | Firmware e oggetti del sistema |
 | MABEL-2 (x2) | U7 / U8 | Elaborazione/sintesi sonora, logica interna da chiarire |
 | LISA | U13 | Blocco digitale per la catena audio, funzioni da confermare |
 | PC2ROM (x4) | U21 / U22 / U24 / U25 | Dati sonori in ROM |
@@ -14,7 +15,7 @@ Dagli schemi Engine Board PC1X (vedi sources.md):
 
 ### Ipotesi di architettura
 
-Tastiera/MIDI → MC68331 → MABEL-2/LISA con dati da PC2ROM → AK4382 → uscite audio.
+La CPU MC68331 accede a MABEL-2 e LISA tramite una finestra di chip-select; i MABEL condividono il bus verso PC2ROM. Il MABEL master è collegato anche alle linee digitali del DAC AK4382. Il dettaglio dei registri e della funzione interna dei chip resta da ricostruire.
 
 È una rappresentazione concettuale, **non una mappa bus verificata**.
 
