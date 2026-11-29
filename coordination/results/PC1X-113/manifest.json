@@ -10,7 +10,19 @@
     "direct_a0_accesses": 0,
     "additional_a0_adjustments": 2,
     "synthetic_overwrite_control": "PASS: assignment and zero idiom; no resurrection",
-    "pointer_unchanged_after_first_sum": "9/9 within 40 steps; both observed additions are zero"
+    "pointer_unchanged_after_first_sum": "9/9 within 40 steps; both observed additions are zero",
+    "continuation": {
+      "preregistration_commit": "9d4a770",
+      "budget": 80,
+      "cases": 9,
+      "stop": "A0 used in SUBA.L A0,A1, before instruction execution",
+      "steps": [
+        46,
+        49
+      ],
+      "meaning": "structural; arithmetic result predicted, not executed",
+      "direct_pointer_memory_access": false
+    }
   },
   "verification": {
     "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
@@ -19,14 +31,15 @@
     "android": "PASS: offline testDebugUnitTest, assembleDebug and assembleDebugAndroidTest; no device test",
     "note": "Initial gate failed because ANDROID_HOME was unset; clean rerun passed using the installed SDK and research Python environment.",
     "synthetic_control": "python -m tools.pc1x_discovery.pointer_provenance_control: PASS",
-    "pointer_step_audit": "PASS: 9 cases, 40 instructions each, both adjustment sites checked; local_only"
+    "pointer_step_audit": "PASS: 9 cases, 40 instructions each, both adjustment sites checked; local_only",
+    "continuation": "PASS: 9 replay cases; subtraction prediction checked; no device"
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-113/REPORT.md",
       "storage": "git",
-      "sha256": "7b0bd42a2ba34c803ac30e6cfb5ebbb5b749c33e66ceb4988bc79808b3333f81",
-      "bytes": 1853
+      "sha256": "8421fe7d8b2a40c87e0c9c2b10c257fb1ff6207e72ee08932afb7a3a3299701e",
+      "bytes": 2843
     },
     {
       "path": "coordination/results/PC1X-113/preregistration.md",
@@ -81,6 +94,30 @@
       "storage": "local_only",
       "sha256": "c20c07739bb0a5c4a1f0e49dbb8bf47c6ebc7d9ec62a426051e724391028ada9",
       "bytes": 717
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/continuation-audit.py",
+      "storage": "local_only",
+      "sha256": "d589513aaee031c35c4bd4a1b6bf154c932bdcddf39ccd4290010e674d38bab8",
+      "bytes": 5499
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/continuation.json",
+      "storage": "local_only",
+      "sha256": "35ab72031dbc568829ded30b06fecf0f50d694c59814a6362f69de28c14b9db5",
+      "bytes": 58660
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-continuation.py",
+      "storage": "local_only",
+      "sha256": "351f51989eb0719bd3483fa19f843c92b1aeb822542ea95bbd2bfcc8d633670a",
+      "bytes": 711
+    },
+    {
+      "path": "coordination/results/PC1X-113/continuation-preregistration.md",
+      "storage": "git",
+      "sha256": "c088bb86449812de4c01245de54f0eb449ae6df7aa52e6ab7bd810f49ae88f0c",
+      "bytes": 665
     }
   ]
 }
