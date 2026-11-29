@@ -2589,7 +2589,7 @@
       "id": "PC1X-121",
       "title": "Breakthrough: dal parametro Release nella voce al primo consumo runtime",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-068",
         "PC1X-118",
@@ -2599,9 +2599,9 @@
       "task_file": "coordination/tasks/PC1X-121-voice-release-first-consumer.md",
       "result_dir": "coordination/results/PC1X-121",
       "created_at_utc": "2026-11-29T19:00:39Z",
-      "updated_at_utc": "2026-11-29T19:04:14Z",
+      "updated_at_utc": "2026-11-29T19:08:14Z",
       "claimed_at_utc": "2026-11-29T19:04:14Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-29T19:08:14Z",
       "completed_at_utc": null,
       "blocking_reason": null
     }
