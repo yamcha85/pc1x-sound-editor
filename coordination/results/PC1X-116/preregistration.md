@@ -1,0 +1,5 @@
+# PC1X-116 — Preregistrazione
+
+Lo scanner nativo delimita nei tre Program un solo blocco tag 0x40 di 32 byte per layer; la posizione espansa candidata del blocco è +150..+181. Il confronto preliminare dell'intero blocco, con DSP ancorati, dà identità integrale in 3/4 Solar Lead, 2/3 Classic E Piano e 4/4 Piano & Strings: le eccezioni non sono identità complete e non possono essere trattate come tali. Dalla geometria delimitata fissiamo prima di osservare il selettore il byte tag 0x40 +30 come corrispondente al byte espanso +180; il confronto non deduce la posizione dalla distanza dal primo DSP. Solar Lead e Classic E Piano sono primari, Piano & Strings riservato.
+
+Occorrono identità, proiezione e almeno due codici distinti nei Program Primary e controllo sul riservato. Se mancano, stop senza cercare posizioni alternative. Le etichette Algorithm 1/2/3 appartengono alle osservazioni PC2 e non dimostrano il routing PC1. Se la prova preliminare è sufficiente, seguire una sola lettura nativa, massimo tre testimoni e 40 istruzioni; perturbazione solo dopo lettura verificata. Nessun firmware modificato, hardware o scrittura.

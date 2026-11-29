@@ -1,0 +1,9 @@
+# PC1X-116 — Selettore DSP e lookup nativo
+
+Il byte candidato del tag nativo 0x40 coincide con il campo PC2 +180 nei tre Program ancorati: Solar Lead 4/4 layer, Classic E Piano 3/3 e Piano & Strings riservato 4/4. I primi due Program hanno due codici distinti. La posizione deriva dal blocco di 32 byte delimitato dallo scanner e dalla geometria espansa; il blocco intero coincide in 9/11 layer, quindi la proiezione del singolo byte non implica identità completa di tutti i campi.
+
+Nel percorso compilatore OS 2.02 il selettore viene letto a un byte e usato come indice in una tabella di puntatori a quattro elementi, dopo sottrazione della base e verifica del limite. Nei tre testimoni ancorati, sostituire nel solo replay il codice 2 con il codice 1 cambia l’elemento letto e il puntatore scritto in scratch in 3/3 casi. Il controllo sul byte adiacente lascia invariati questi risultati in 3/3; l’indice errato senza sottrazione è escluso. La successiva lettura dell’oggetto è ancorata all’immagine e la copia del puntatore conserva l’identità del writer.
+
+Il contenuto iniziale copiato dai due oggetti non distingue una topologia sonora nei casi osservati: il lookup dimostra una selezione strutturale, non ancora il routing musicale né un Program valido con il solo byte cambiato. Le etichette degli algoritmi e i diagrammi appartengono al PC2; OS 1.01 e scrivibilità restano non dimostrati. Nessuna promozione allowlist.
+
+Per il contesto PC2-009 sono stati verificati tutti e sei gli screenshot e gli archivi baseline e Algorithm 2, incluso il diff completo. L’archivio Algorithm 3 con hash registrato non è stato trovato nella ricerca locale: il relativo diff resta un risultato precedente riportato, non una nuova verifica dell’archivio. Anche il reset precedente non era identico alla baseline. I dettagli di firmware e gli archivi rimangono local_only.
