@@ -2589,7 +2589,7 @@
       "id": "PC1X-121",
       "title": "Breakthrough: dal parametro Release nella voce al primo consumo runtime",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-068",
         "PC1X-118",
@@ -2599,9 +2599,31 @@
       "task_file": "coordination/tasks/PC1X-121-voice-release-first-consumer.md",
       "result_dir": "coordination/results/PC1X-121",
       "created_at_utc": "2026-11-29T19:00:39Z",
-      "updated_at_utc": "2026-11-29T19:08:14Z",
+      "updated_at_utc": "2026-11-29T19:19:34Z",
       "claimed_at_utc": "2026-11-29T19:04:14Z",
       "submitted_at_utc": "2026-11-29T19:08:14Z",
+      "completed_at_utc": "2026-11-29T19:19:34Z",
+      "blocking_reason": null,
+      "review_note": "Accepted bounded negative result, merged PR58 c464cc76033e77d446b925253801f365f55b788a. Nine ordinary replays and three overwrite controls: no Release cell accesses in 40 instructions after voice copy, original writer preserved 9/9, synthetic overwrite detected 3/3. Prior trace prefixes match. No inference of unused parameters or audio behavior. PR59 b5b49f70d29a18f5da1cb27a6b551c6d85bb1783 clarifies artificial voice scratch and no recorded ASIC-window accesses in 12 prior traces; schematic and raw data not independently reverified. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked for PR58. Do not extend the same Note On window without an independently anchored continuation."
+    },
+    {
+      "id": "PC1X-122",
+      "title": "Breakthrough: ancorare un accesso firmware all'interfaccia dei chip audio",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-065",
+        "PC1X-068",
+        "PC1X-120",
+        "PC1X-121"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-122-asic-interface-anchored-callsite.md",
+      "result_dir": "coordination/results/PC1X-122",
+      "created_at_utc": "2026-11-29T19:19:34Z",
+      "updated_at_utc": "2026-11-29T19:19:34Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
