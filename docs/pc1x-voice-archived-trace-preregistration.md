@@ -1,0 +1,5 @@
+# Analisi preregistrata — tracce Note On già archiviate
+
+Verificare prima gli hash dei trace privati PC1X-120 e PC1X-121 e confrontare soltanto le nove esecuzioni ordinarie comuni (tre testimoni × baseline, tempo nonzero, livello adiacente). Dalla scrittura a quattro byte della voce identificata in 120, fissare le due celle Release come ultimi due byte della destinazione. Verificare che la sequenza di eventi delle prime 40 istruzioni di 121 coincida con il prefisso di 120; poi esaminare solo gli eventi già registrati nel resto della traccia 120 fino al suo punto di arresto, senza nuove istruzioni eseguite.
+
+Predizione aperta: cercare il primo accesso sovrapposto ai due byte, classificando lettura e scrittura, larghezza e ultimo writer; se non c'è accesso, riportare un limite temporale della traccia, non l'assenza di un consumer generale. Il controllo sintetico di 120 altera il writer nella sorgente compilata e quello di 121 nella voce: non trattarli come identici né come repliche indipendenti. Non cercare altre celle, registri ASIC o offset alternativi e non inferire Note Off, unità o audio.
