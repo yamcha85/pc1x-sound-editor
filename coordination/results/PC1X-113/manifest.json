@@ -48,7 +48,7 @@
       "indexed_read_width_bytes": 2,
       "distinct_addresses": 1,
       "read_anchored_firmware": true,
-      "data_consumer": "not traced",
+      "data_consumer": "high byte extracted; stopped before transfer to D0",
       "musical_semantics": "unknown"
     }
   },
@@ -69,8 +69,8 @@
     {
       "path": "coordination/results/PC1X-113/REPORT.md",
       "storage": "git",
-      "sha256": "c13b27553cff33f25598f43c5eada871b4ec637c7bbc40ab5c98cdf1f32aa763",
-      "bytes": 5602
+      "sha256": "2ace84d82630fb1a8b199dd28023bd9c39d93b1bd49fb0593693e2ed11a4c70e",
+      "bytes": 5712
     },
     {
       "path": "coordination/results/PC1X-113/preregistration.md",
@@ -201,20 +201,20 @@
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/clamp-continuation-audit.py",
       "storage": "local_only",
-      "sha256": "56909eb0fc8faa604f19130e05deab63c0651a94bddc1141769b92255030fcda",
-      "bytes": 7809
+      "sha256": "0efcdc550d94a87243e7ed7460e0f4e0976301f0a5c0e4357d988b8d1f0746f3",
+      "bytes": 9244
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/clamp-continuation.json",
       "storage": "local_only",
-      "sha256": "c8996f46f7f867a5ca1a442c657d3a78ae9be2ef29d5ff828f1068c657dc7ff3",
-      "bytes": 17152
+      "sha256": "d3d4e529cdf547115bf9c57bb612481edd7e1ae14bb874338c397adcbb9b1f05",
+      "bytes": 22732
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-clamp-continuation.py",
       "storage": "local_only",
-      "sha256": "7cd58ee8c9425f92aa80f8e8cc7ed01e77c9125350343a22c138890318507ee2",
-      "bytes": 1088
+      "sha256": "3a3e928c44a2a08e0008cd5fe14a5b0ae67659460f4a71196feca117018592b3",
+      "bytes": 1329
     },
     {
       "path": "coordination/results/PC1X-113/clamp-continuation-preregistration.md",
