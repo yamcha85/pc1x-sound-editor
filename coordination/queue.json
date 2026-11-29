@@ -2449,7 +2449,7 @@
       "id": "PC1X-115",
       "title": "Breakthrough: ricostruire il compilatore degli inviluppi di ampiezza",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-034",
         "PC1X-064",
@@ -2461,20 +2461,21 @@
       "task_file": "coordination/tasks/PC1X-115-ampenv-segment-native-compiler.md",
       "result_dir": "coordination/results/PC1X-115",
       "created_at_utc": "2026-11-29T11:35:26Z",
-      "updated_at_utc": "2026-11-29T18:05:22Z",
+      "updated_at_utc": "2026-11-29T18:07:36Z",
       "claimed_at_utc": "2026-11-29T17:52:49Z",
       "submitted_at_utc": "2026-11-29T18:05:22Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-29T18:07:36Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-115",
       "result_commit": "14233b453256edd3f2e6ac99eea258a3fd02bcf0",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/52"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/52",
+      "review_note": "Accepted bounded structural evidence, merged 29e6be794f9b0104b1d73799ef387b9acc56e46c. Tag21 identity 8/8 historical PC1X and 8/8 PC2; Attack1 and Release1 candidate bytes copied in three modeled OS2.02 witnesses, adjacent controls discriminate. Release zero triggers previous-level overwrite in all three baselines; Natural branch unresolved. Specific time resets not identified; no timing semantics, device or write proof. Reviewed three documentation paths; local tests not independently rerun. Gate 11/11, 466 Python pass +2 skip reported; CI runner0/steps0 independently checked."
     },
     {
       "id": "PC1X-116",
       "title": "Breakthrough: decodificare la selezione degli algoritmi DSP e il routing",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-009",
         "PC1X-064",
@@ -2487,14 +2488,55 @@
       "task_file": "coordination/tasks/PC1X-116-dsp-algorithm-selector-routing.md",
       "result_dir": "coordination/results/PC1X-116",
       "created_at_utc": "2026-11-29T11:35:26Z",
-      "updated_at_utc": "2026-11-29T18:05:22Z",
+      "updated_at_utc": "2026-11-29T18:07:36Z",
       "claimed_at_utc": "2026-11-29T17:52:49Z",
       "submitted_at_utc": "2026-11-29T18:05:22Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-29T18:07:36Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-116",
       "result_commit": "668f187d12113c044924d8159c9a4571a7dc51f1",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/53"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/53",
+      "review_note": "Accepted bounded selector provenance, merged 0777b7b466beda3ef2de0eaba555daf8e7679f1c. Selector projection 11/11, full block 9/11. Modeled tag40 +30 lookup selects distinct pointer for observed code 2->1 in 3/3, adjacent and wrong-index controls discriminate. Initial copied contents not topology-discriminating. Algorithm3 archive missing; historical reset not identical. Separate PR51 audit agrees and additionally reports historical projection 8/8 but remains draft, merge refused by GitHub; not treated as independently replicated raw evidence. Reviewed three paths; local tests not independently rerun. Gate 11/11, 466 Python pass +2 skip reported; CI runner0/steps0 independently checked. No audio routing or write promotion."
+    },
+    {
+      "id": "PC1X-117",
+      "title": "Breakthrough: dal descrittore algoritmo selezionato al routing DSP",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-069",
+        "PC1X-116"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-117-selected-algorithm-descriptor-routing.md",
+      "result_dir": "coordination/results/PC1X-117",
+      "created_at_utc": "2026-11-29T18:07:36Z",
+      "updated_at_utc": "2026-11-29T18:07:36Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-118",
+      "title": "Breakthrough: spiegare dipendenze e consumo dei segmenti Ampenv",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-034",
+        "PC1X-107",
+        "PC1X-115"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-118-ampenv-compiled-segment-consumer.md",
+      "result_dir": "coordination/results/PC1X-118",
+      "created_at_utc": "2026-11-29T18:07:36Z",
+      "updated_at_utc": "2026-11-29T18:07:36Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }

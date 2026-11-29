@@ -1,0 +1,10 @@
+# PC1X-118 — Consumo dei segmenti Ampenv compilati (P0)
+
+Owner PC1X Next. Dipendenze 034/107/115 accepted. Baseline piano 0777b7b466beda3ef2de0eaba555daf8e7679f1c; fissare HEAD effettivo. Obiettivo: capire il ruolo del byte tempo Release1 e del livello sovrascritto nel percorso 115, evitando di ripetere la prova di copia. Il tempo zero produce livello compilato 100 in tre baseline; tempo alternativo non zero evita la sovrascrittura. Natural non risolto, nessuna misura dei secondi.
+
+1. Verificare hash e artefatti locali 115. Fissare prima del replay le celle compilate, la loro provenienza e la predizione condizionale zero/nonzero; usare gli stessi tre testimoni e controlli. Individuare il ramo responsabile della sovrascrittura e, se presente nel percorso già ancorato, l'origine del flag Natural. Non forzare un ramo non raggiunto; se assente, separare il limite.
+2. Ripartire dopo la scrittura finale già dimostrata in 115, seguire un solo percorso fino alla prima lettura del tempo o livello compilato (massimo 60 istruzioni e un chiamante per testimone); controllare alias, writer, dimensioni e destinazione. Se la cella viene sovrascritta o l'origine si perde, stop. Distinguere calcolo di durata, copia, saturazione, stato del segmento. Nessuna scansione generica.
+3. Verificare predizioni baseline zero, tempo nonzero, livello adiacente e controllo writer su copie del replay. Se si raggiunge una trasformazione temporale, verificare solo i codici PC2 già osservati e la relazione prevista; nessuna inferenza universale in secondi. Documentare esattamente quando il livello viene ignorato/sovrascritto nel modello. Non attribuire comportamento audio senza prova.
+4. Massimo due campi, tre testimoni, un consumer. Nessuna apertura PC2, hardware, TX, modifica firmware/app, serializer o promozione allowlist.
+
+Consegna REPORT.md, manifest.json, preregistration.md in coordination/results/PC1X-118. Input e dettagli grezzi local_only. Gate unico `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.
