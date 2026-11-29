@@ -1,0 +1,66 @@
+{
+  "task": "PC1X-114",
+  "base_main": "ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
+  "preregistration_commit": "a2d600ebb7980f744f684b6dd6510e221babd1f4",
+  "tested_source_commit": "0bde2882fb3ea83e1ecb2f3af2c1da7824bf3e3d",
+  "results": {
+    "state": "limited_no_go",
+    "formula_matches": 2,
+    "new_codes": 1,
+    "reset": "not acquired",
+    "reopened_program": true,
+    "screenshots_retained": false,
+    "alternatives_match": 0
+  },
+  "verification": {
+    "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation only",
+    "note": "Initial system Python lacked capstone; clean rerun used pinned research venv. Report-only metadata clarification after tested commit."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-114/REPORT.md",
+      "storage": "git",
+      "sha256": "42d4cf5b08dbc8f5b2088cb0cd91578bcc636c4f7ccf31987596cd7fc2bcf4ab",
+      "bytes": 1500
+    },
+    {
+      "path": "coordination/results/PC1X-114/preregistration.md",
+      "storage": "git",
+      "sha256": "8ba5a73953dfb913cac895f7586a572fab09aaf08bce5407a46d989e0036a0be",
+      "bytes": 817
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-114/audit.py",
+      "storage": "local_only",
+      "sha256": "e998106ae95ce17b438a2f48f1f80f828dc0b2d264958d192dc8e453fb81637a",
+      "bytes": 2022
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-114/details.json",
+      "storage": "local_only",
+      "sha256": "dfc79e1e5e3a66056b636a02164623445b5a2bc32de4696aacad51bfeb4f6f89",
+      "bytes": 1155
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-114/base.pc2",
+      "storage": "local_only",
+      "sha256": "2721b621ebbcf5ea65935c40378255bef96b68544217dedd7e8b6ab6f48cdb2f",
+      "bytes": 83160
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-114/low.pc2",
+      "storage": "local_only",
+      "sha256": "156eeb76964656d6f8b0089a39b3faaa72b7154aec719acde312ea98586e2a18",
+      "bytes": 83160
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-114/high.pc2",
+      "storage": "local_only",
+      "sha256": "70831845369e0469cffc79219ed7839ff4752e125183afeb7700dcd29e0204e4",
+      "bytes": 83160
+    }
+  ]
+}
