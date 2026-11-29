@@ -2537,6 +2537,27 @@
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-119",
+      "title": "Breakthrough: verificare interazioni multi-campo del cambio algoritmo DSP",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-009",
+        "PC1X-064",
+        "PC1X-116",
+        "PC1X-117"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-119-dsp-multifield-compiler-interaction.md",
+      "result_dir": "coordination/results/PC1X-119",
+      "created_at_utc": "2026-11-29T18:21:00Z",
+      "updated_at_utc": "2026-11-29T18:21:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
