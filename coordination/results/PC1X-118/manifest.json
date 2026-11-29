@@ -1,0 +1,80 @@
+{
+  "task": "PC1X-118",
+  "base_main": "69373a3bf49fd305163f3c6b242fe1a0ab1ec8f5",
+  "preregistration_commit": "2081ec6",
+  "tested_source_commit": "6615966fb571c53276f29e0756ad8c277c924156",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+  },
+  "results": {
+    "witnesses": 3,
+    "baseline_release1_zero_overwrites_level": "3/3",
+    "release1_nonzero_preserves_level": "3/3",
+    "release2_zero_level_copy": "3/3 for baseline, time, and adjacent",
+    "same_value_writer_controls_detected": "3/3",
+    "release2_nonzero_branch": "static inference only",
+    "natural_flag": "unknown",
+    "runtime_envelope": "not reached"
+  },
+  "verification": {
+    "targeted": "PASS: pinned PC1X-115 variant verifier; 3 witnesses x 4 release replay variants; two private traces byte-identical",
+    "gate_command": "python tools/run_task_checks.py --base 69373a3bf49fd305163f3c6b242fe1a0ab1ec8f5",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped (Windows symlink privileges)",
+    "android": "NOT RUN: documentation-only diff"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-118/preregistration.md",
+      "storage": "git",
+      "sha256": "7fe7a5361d4ae2a4c5a7c1549e50eab1d88a10006f8d3e21801d9d87869b8183",
+      "bytes": 1216
+    },
+    {
+      "path": "coordination/results/PC1X-118/REPORT.md",
+      "storage": "git",
+      "sha256": "1aaaa962f0157e89a73e6cc364f8d7660da31fe4bb3291fc1698b8c7ea2c26ef",
+      "bytes": 3462
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-118/consumer.py",
+      "storage": "local_only",
+      "sha256": "dfc924a9d9887cf3bc2e6a903efa58cfeab342893f260974be835ef97c0a7e5c",
+      "bytes": 4604
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-118/consumer-private.json",
+      "storage": "local_only",
+      "sha256": "a34da6b1c066f697719318f36713e9cabc6564dcb12282bef3856196ed26c726",
+      "bytes": 64425
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-118/consumer-repeat.json",
+      "storage": "local_only",
+      "sha256": "a34da6b1c066f697719318f36713e9cabc6564dcb12282bef3856196ed26c726",
+      "bytes": 64425
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/variants.py",
+      "storage": "local_only",
+      "sha256": "6c71f1d4208abe9a6444306abe421c34a475776e3a2dc4d7acfc329716b21517",
+      "bytes": 3028
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/variants.json",
+      "storage": "local_only",
+      "sha256": "3d53802eb37d9d64bcd1c792f18a8028249d267fc8061a925abdaa30e524df81",
+      "bytes": 141568
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/verify-variants.py",
+      "storage": "local_only",
+      "sha256": "ee010cc6e37891b87bd9ffa83cd5771c95e4e7f15a55876869484ad8f2ab437e",
+      "bytes": 1636
+    }
+  ]
+}
