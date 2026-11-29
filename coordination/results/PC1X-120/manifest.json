@@ -1,0 +1,75 @@
+{
+  "task": "PC1X-120",
+  "base_main": "e5261ac03bf831a930d3dea5f11d65dc36875312",
+  "preregistration_commit": "52a0656",
+  "tested_source_commit": "f93eaa872ad22a79961dd579be8304c8fa6912c9",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+  },
+  "results": {
+    "test_witnesses": 3,
+    "conditions_per_witness": 4,
+    "runtime_read_width": 4,
+    "voice_copy_width": 4,
+    "word_anchor": "12/12",
+    "source_writers": "9/9 baseline and variants",
+    "writer_control": "3/3 detected",
+    "repeat_trace": "byte-identical",
+    "runtime_duration": "UNKNOWN"
+  },
+  "verification": {
+    "targeted": "PASS: two repeated 3-witness by 4-condition Note On replays, writer identity, selected voice and copy",
+    "gate_command": "python tools/run_task_checks.py --base e5261ac03bf831a930d3dea5f11d65dc36875312",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped (Windows symlink privileges)",
+    "android": "NOT RUN: documentation-only diff"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-120/preregistration.md",
+      "storage": "git",
+      "sha256": "e7e01dcda0b2d396e53bd6a23b3046f63ecc8befe0a4507f34cf09fc095f14db",
+      "bytes": 1326
+    },
+    {
+      "path": "coordination/results/PC1X-120/REPORT.md",
+      "storage": "git",
+      "sha256": "b4a91c744ea9a977a19f28b2032e2607ff441509dc7a1ae516195375dad47ed4",
+      "bytes": 2706
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-120/note.py",
+      "storage": "local_only",
+      "sha256": "0fb6afbad451afb962316ea270d56a2918cf89d4cc475317374a92e99bb5ea47",
+      "bytes": 4791
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-120/note-verified.json",
+      "storage": "local_only",
+      "sha256": "a8bc024cdcabe9e86884dc9bf9ad9055939cb953db1264fe472d2be444b0a03b",
+      "bytes": 1498346
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-120/note-repeat.json",
+      "storage": "local_only",
+      "sha256": "a8bc024cdcabe9e86884dc9bf9ad9055939cb953db1264fe472d2be444b0a03b",
+      "bytes": 1498346
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-118/consumer.py",
+      "storage": "local_only",
+      "sha256": "dfc924a9d9887cf3bc2e6a903efa58cfeab342893f260974be835ef97c0a7e5c",
+      "bytes": 4604
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-118/consumer-private.json",
+      "storage": "local_only",
+      "sha256": "a34da6b1c066f697719318f36713e9cabc6564dcb12282bef3856196ed26c726",
+      "bytes": 64425
+    }
+  ]
+}
