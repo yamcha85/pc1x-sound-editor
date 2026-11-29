@@ -1,0 +1,88 @@
+{
+  "task": "PC1X-117",
+  "base_main": "dba4da87ab86f2aa35e6dcb506f6e267724c2fae",
+  "preregistration_commit": "91500ad",
+  "tested_source_commit": "1d207e33da6517fecd5132e3a62b28dd5229d121",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+  },
+  "results": {
+    "bounded_descriptors": 2,
+    "record_lengths": [
+      38,
+      40
+    ],
+    "post_type_payload_bytes": [
+      24,
+      24
+    ],
+    "different_payload_bytes": 2,
+    "test_witnesses": 3,
+    "variants_per_witness": 3,
+    "bounded_instruction_count": 21,
+    "different_payload_byte_reads": 0,
+    "routing": "UNKNOWN"
+  },
+  "verification": {
+    "targeted": "PASS: PC1X-116 variant verifier; native descriptor bounds; three witness first-return verifier",
+    "gate_command": "python tools/run_task_checks.py --base dba4da87ab86f2aa35e6dcb506f6e267724c2fae",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped (Windows symlink privileges)",
+    "android": "NOT RUN: documentation-only diff",
+    "note": "Trace captured beyond first return for prior replay only; conclusions use first 21 steps."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-117/preregistration.md",
+      "storage": "git",
+      "sha256": "c04db4db573a09f6d89dc120299256ec7cf532527b029fba269f580d971057bc",
+      "bytes": 1439
+    },
+    {
+      "path": "coordination/results/PC1X-117/REPORT.md",
+      "storage": "git",
+      "sha256": "de06e6886404dbeeb76f671620d29ed2a16194502a2cda48f09d7b28f5446d37",
+      "bytes": 3122
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-117/bounds.py",
+      "storage": "local_only",
+      "sha256": "fc64f1dc71c9112c3b8e1202500a3ec2e0937203b058309ddfcdb05c98123b68",
+      "bytes": 2768
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-117/bounded.py",
+      "storage": "local_only",
+      "sha256": "4ec1112d28069a52e6f33746f600dbba1c427ed0f016de24bdb6994804554fc0",
+      "bytes": 4853
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-117/verify.py",
+      "storage": "local_only",
+      "sha256": "e0b807be68f6f93172d57ce0b5a3dc404f9562c1816dabc4689c7ce36774cdc2",
+      "bytes": 840
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-117/trace-private.json",
+      "storage": "local_only",
+      "sha256": "3f022d5b5ce1367a5a81aab2bbc5d5e02129857cbc21f833cc56d4d9a988871c",
+      "bytes": 180638
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/selector-reads.py",
+      "storage": "local_only",
+      "sha256": "43aa8a5037081089c382bbb143bf4d48e7bc14fac0ac1c2969415c63752db70a",
+      "bytes": 2654
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/variants.json",
+      "storage": "local_only",
+      "sha256": "4e117b75a050c4ff4803fbd25f22774de72a0349494938899476ac9531414891",
+      "bytes": 32248
+    }
+  ]
+}
