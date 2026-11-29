@@ -2502,7 +2502,7 @@
       "id": "PC1X-117",
       "title": "Breakthrough: dal descrittore algoritmo selezionato al routing DSP",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-069",
@@ -2512,11 +2512,12 @@
       "task_file": "coordination/tasks/PC1X-117-selected-algorithm-descriptor-routing.md",
       "result_dir": "coordination/results/PC1X-117",
       "created_at_utc": "2026-11-29T18:07:36Z",
-      "updated_at_utc": "2026-11-29T18:30:26Z",
+      "updated_at_utc": "2026-11-29T18:33:31Z",
       "claimed_at_utc": "2026-11-29T18:26:18Z",
       "submitted_at_utc": "2026-11-29T18:30:26Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "completed_at_utc": "2026-11-29T18:33:31Z",
+      "blocking_reason": null,
+      "review_note": "Accepted bounded NO-GO for routing; merged PR54 b5b033187b63e54cdebe746813aa543d5b6677af. Two family 0x66 records bounded, lengths 38/40; aligned post-type payloads 24 bytes each, first six identical, two later bytes differ. In nine modeled cases displacement/type and initial six bytes read within 21 steps to first return; neither discriminating byte consumed. No routing/audio/writability implication. Reviewed report, manifest, preregistration and isolated queue submission change. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android skipped docs-only. CI runner0/steps0 independently checked. PC1X-119 now eligible: distinct multifield hypothesis not answered by 117, retain preflight and stop conditions. No extra descriptor trace without independently anchored reader."
     },
     {
       "id": "PC1X-118",
