@@ -1,0 +1,3 @@
+# Continuazione dell’ipotetica saturazione
+
+Su richiesta dell’utente, ripercorrere i nove replay e verificare l’effetto dell’assegnazione della soglia dopo il confronto. Seguire fino a 40 istruzioni successive, fermandosi alla prima scrittura in memoria che impiega il valore A1 o un suo derivato, a una nuova assegnazione che ne interrompe la provenienza, a un ritorno o a un’istruzione non interpretabile. Registrare la catena di trasferimenti e i valori noti, senza inferire unità o significato musicale. Confrontare con un controllo sintetico dei due rami attorno alla soglia, senza alterare gli input reali. Dati e tracce proprietari local_only; nessun hardware, TX o modifica allowlist.
