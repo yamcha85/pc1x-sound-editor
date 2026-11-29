@@ -2523,7 +2523,7 @@
       "id": "PC1X-118",
       "title": "Breakthrough: spiegare dipendenze e consumo dei segmenti Ampenv",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-034",
         "PC1X-107",
@@ -2533,9 +2533,9 @@
       "task_file": "coordination/tasks/PC1X-118-ampenv-compiled-segment-consumer.md",
       "result_dir": "coordination/results/PC1X-118",
       "created_at_utc": "2026-11-29T18:07:36Z",
-      "updated_at_utc": "2026-11-29T18:34:47Z",
+      "updated_at_utc": "2026-11-29T18:39:06Z",
       "claimed_at_utc": "2026-11-29T18:34:47Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-29T18:39:06Z",
       "completed_at_utc": null,
       "blocking_reason": null
     },
