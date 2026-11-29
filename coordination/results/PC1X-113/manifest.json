@@ -1,0 +1,59 @@
+{
+  "task": "PC1X-113",
+  "base_main": "ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
+  "preregistration_commit": "9db89d5f734d414dff3ae2deedd1461104aeacd5",
+  "tested_source_commit": "4459ac7668a68147d037fdd7a45859da50c318a6",
+  "results": {
+    "state": "limited",
+    "replays": 9,
+    "steps_each": 40,
+    "direct_a0_accesses": 0,
+    "additional_a0_adjustments": 2,
+    "synthetic_overwrite_control": "not run"
+  },
+  "verification": {
+    "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation only",
+    "note": "Initial system Python lacked capstone; clean rerun used pinned research venv. Report-only metadata clarification after tested commit."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-113/REPORT.md",
+      "storage": "git",
+      "sha256": "a7379020305e677791af7021972220e4b0d52970e380484b5499c642259019e9",
+      "bytes": 1432
+    },
+    {
+      "path": "coordination/results/PC1X-113/preregistration.md",
+      "storage": "git",
+      "sha256": "5c3bd4c84c34dbaf57de5ab25ce4f67cbe1bf1d0f298b66de6edd3b1689574a2",
+      "bytes": 777
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/audit.py",
+      "storage": "local_only",
+      "sha256": "8595be88bf128c34debf7bca937e4a092acff2dabef8f31f3943172391892c7a",
+      "bytes": 4735
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/details.json",
+      "storage": "local_only",
+      "sha256": "bf13eb63d6db72732a02196a29606f833f97a4ef9a900e51f59546d3aecde8b3",
+      "bytes": 4813
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/trace_audit.py",
+      "storage": "local_only",
+      "sha256": "fd7b3cba9bc0deacfbac609ea75743f431e95884ffb974f5bbffe2bc211194a7",
+      "bytes": 4869
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/trace2.json",
+      "storage": "local_only",
+      "sha256": "5af1aed253344f091d76df70d01e80c2540761f1ef313cf331125f3ba3027d9a",
+      "bytes": 47335
+    }
+  ]
+}
