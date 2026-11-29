@@ -2523,7 +2523,7 @@
       "id": "PC1X-118",
       "title": "Breakthrough: spiegare dipendenze e consumo dei segmenti Ampenv",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-034",
         "PC1X-107",
@@ -2533,17 +2533,18 @@
       "task_file": "coordination/tasks/PC1X-118-ampenv-compiled-segment-consumer.md",
       "result_dir": "coordination/results/PC1X-118",
       "created_at_utc": "2026-11-29T18:07:36Z",
-      "updated_at_utc": "2026-11-29T18:39:06Z",
+      "updated_at_utc": "2026-11-29T18:45:29Z",
       "claimed_at_utc": "2026-11-29T18:34:47Z",
       "submitted_at_utc": "2026-11-29T18:39:06Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "completed_at_utc": "2026-11-29T18:45:29Z",
+      "blocking_reason": null,
+      "review_note": "Accepted structural dependency, merged 10f85ac889f5600b67cbc62d457539df5e74e6ea. Three witnesses incl reserved, Release1 zero forces compiled level100, Release2 time zero copies finalized previous level; nonzero Release1 preserves source. Same-value overwrite negative control 3/3. Release2 nonzero static inference only; Natural/runtime/units unresolved. Report, manifest, preregistration and isolated submission queue change reviewed. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked."
     },
     {
       "id": "PC1X-119",
       "title": "Breakthrough: verificare interazioni multi-campo del cambio algoritmo DSP",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-009",
         "PC1X-064",
@@ -2554,9 +2555,32 @@
       "task_file": "coordination/tasks/PC1X-119-dsp-multifield-compiler-interaction.md",
       "result_dir": "coordination/results/PC1X-119",
       "created_at_utc": "2026-11-29T18:21:00Z",
-      "updated_at_utc": "2026-11-29T18:42:55Z",
+      "updated_at_utc": "2026-11-29T18:45:29Z",
       "claimed_at_utc": "2026-11-29T18:40:04Z",
       "submitted_at_utc": "2026-11-29T18:42:55Z",
+      "completed_at_utc": "2026-11-29T18:45:29Z",
+      "blocking_reason": null,
+      "review_note": "Accepted bounded negative result, merged 3d6760b23cce060d45c61369e19eea6eb947cc07. One anchored Solar Lead layer, seven preregistered replays; three individual and combined changes leave 350 modeled bytes unchanged, adjacent control changes two. Selector read, two DSP payload fields unread; no inference of irrelevance or audio equivalence. No more parameter perturbations on this same path without independently anchored reader. Report, manifest, preregistration and isolated submission queue change reviewed. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked."
+    },
+    {
+      "id": "PC1X-120",
+      "title": "Breakthrough: dal segmento Ampenv compilato al consumo runtime Note On",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-066",
+        "PC1X-068",
+        "PC1X-069",
+        "PC1X-115",
+        "PC1X-118"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-120-ampenv-note-on-runtime-handoff.md",
+      "result_dir": "coordination/results/PC1X-120",
+      "created_at_utc": "2026-11-29T18:45:29Z",
+      "updated_at_utc": "2026-11-29T18:45:29Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
