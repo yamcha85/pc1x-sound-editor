@@ -1,0 +1,10 @@
+# PC1X-123 — Contesto della lettura LISA (P0)
+
+Owner PC1X Next. Dipendenze 065/122 accepted. Baseline piano cbfd4f4cbc87d5bdb3c4fea47a97c78d08a89ef9; fissare HEAD effettivo. Obiettivo: distinguere se il chiamante documentato in 122 appartiene a inizializzazione, diagnostica, gestione eventi o percorso sonoro, mediante una radice verificata, non in base alla forma del loop. 122 verifica lettura word, bit15, ritorno 0/1 e confronto contatore con 1000; guardia A5 e chiamata intermedia ignote. Nessuna risposta ASIC conosciuta.
+
+1. Verificare hash e artefatti locali 065/122. Preregistrare il chiamante diretto, la guardia e un'unica radice candidata derivata dal grafo già recuperato; se manca un collegamento verificabile alla radice, STOP. Non usare solo nomi o somiglianze con PC2.
+2. Ricostruire la provenienza di A5 e del byte di guardia mediante le istruzioni già ancorate, massimo 60 istruzioni complessive e un chiamante ulteriore. Separare scrittura, lettura, alias e valore ignoto. Se un percorso con stato noto raggiunge la chiamata, fermarsi prima dell'accesso ASIC senza simulare la risposta. Se la radice non consente una classificazione, riportare UNKNOWN.
+3. Controlli: radice errata non risolve il collegamento, A5 ignoto non risolve il byte, valore identico con writer differente non conserva provenienza. Se non applicabili per analisi soltanto statica, dichiararlo. Non interpretare 1000 come durata o bit15 come stato musicale senza prova.
+4. Massimo una radice candidata e un percorso; nessuna scansione globale, emulazione ASIC, firmware modificato, dispositivo, MIDI, serializer, Android o promozione allowlist. Se NO-GO, indicare un solo prerequisito discriminante e sospendere questa pista; non prolungare il loop per tentativi.
+
+Consegna REPORT.md, manifest.json, preregistration.md in coordination/results/PC1X-123. Input/hash, predizioni, esiti e limiti. Dati grezzi, indirizzi e trace local_only. Gate unico dopo commit sorgente `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.

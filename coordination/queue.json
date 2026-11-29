@@ -2610,7 +2610,7 @@
       "id": "PC1X-122",
       "title": "Breakthrough: ancorare un accesso firmware all'interfaccia dei chip audio",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-065",
         "PC1X-068",
@@ -2621,9 +2621,29 @@
       "task_file": "coordination/tasks/PC1X-122-asic-interface-anchored-callsite.md",
       "result_dir": "coordination/results/PC1X-122",
       "created_at_utc": "2026-11-29T19:19:34Z",
-      "updated_at_utc": "2026-11-29T19:25:03Z",
+      "updated_at_utc": "2026-11-29T19:27:41Z",
       "claimed_at_utc": "2026-11-29T19:21:22Z",
       "submitted_at_utc": "2026-11-29T19:25:03Z",
+      "completed_at_utc": "2026-11-29T19:27:41Z",
+      "blocking_reason": null,
+      "review_note": "Accepted static bounded evidence; merged PR60 cbfd4f4cbc87d5bdb3c4fea47a97c78d08a89ef9. Absolute 16-bit LISA read, bit15 test returns 0/1; direct caller contains unresolved A5 guard, counter comparison 1000 and opaque intervening call. Synthetic post-read bit controls do not establish ASIC response or runtime path. No timing, audio, parameter transfer or OS1.01 implications. Reviewed report, manifest, preregistration and isolated queue submission. Gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked. Next priority is to identify caller context before attributing musical function."
+    },
+    {
+      "id": "PC1X-123",
+      "title": "Breakthrough: identificare il contesto del chiamante della lettura LISA",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-065",
+        "PC1X-122"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-123-lisa-caller-context.md",
+      "result_dir": "coordination/results/PC1X-123",
+      "created_at_utc": "2026-11-29T19:27:41Z",
+      "updated_at_utc": "2026-11-29T19:27:41Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
