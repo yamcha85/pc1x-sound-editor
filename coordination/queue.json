@@ -2401,7 +2401,7 @@
       "id": "PC1X-113",
       "title": "Breakthrough: seguire il puntatore corretto dalla keymap fino al prossimo dato consumato",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-108",
         "PC1X-109",
@@ -2411,17 +2411,20 @@
       "task_file": "coordination/tasks/PC1X-113-keymap-adjusted-pointer-consumer.md",
       "result_dir": "coordination/results/PC1X-113",
       "created_at_utc": "2026-11-28T20:42:53Z",
-      "updated_at_utc": "2026-11-28T21:39:57Z",
+      "updated_at_utc": "2026-11-29T17:49:08Z",
       "claimed_at_utc": "2026-11-28T21:39:57Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-29T17:49:08Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-113",
+      "result_commit": "41e6fd6f84109724846d5f08cb22ed591f4ac4f0",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/50"
     },
     {
       "id": "PC1X-114",
       "title": "Breakthrough: verifica fuori campione del codec LFO su frequenze nuove",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-087",
         "PC1X-110",
@@ -2431,11 +2434,14 @@
       "task_file": "coordination/tasks/PC1X-114-lfo-frozen-rate-predictions-new-observations.md",
       "result_dir": "coordination/results/PC1X-114",
       "created_at_utc": "2026-11-28T20:42:53Z",
-      "updated_at_utc": "2026-11-28T21:39:57Z",
+      "updated_at_utc": "2026-11-29T17:49:08Z",
       "claimed_at_utc": "2026-11-28T21:39:57Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-29T17:49:08Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-114",
+      "result_commit": "d2a52aa979cf9540cbfdce3028d9489b89bcc662",
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/49"
     },
     {
       "id": "PC1X-115",
