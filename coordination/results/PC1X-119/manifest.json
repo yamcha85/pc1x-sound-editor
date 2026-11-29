@@ -1,0 +1,85 @@
+{
+  "task": "PC1X-119",
+  "base_main": "a4d0e2dd4a021e408f0d1af150c545aae7e07a5c",
+  "preregistration_commit": "6b7308d",
+  "tested_source_commit": "26d77fb808af1747e7e2f3112eebc3cfc782d4fb",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "expanded_pc2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "pc2_baseline_sha256": "d4a2d13a95b847590b529a764dabc7a9a502feb12912e11347acf2e5c2e96c0d",
+    "pc2_algorithm2_sha256": "8c71fbd2cdb92cdacfe844857989dbb2063e44d873a20641eb91020fb0837f9b"
+  },
+  "results": {
+    "test_witnesses": 1,
+    "replays": 7,
+    "compiled_bytes_compared": 350,
+    "individual_and_combined_differences": 0,
+    "adjacent_control_differences": 2,
+    "field_reads_per_replay": [
+      1,
+      0,
+      0
+    ],
+    "dsp_payload_read": "not observed",
+    "musical_routing": "unknown"
+  },
+  "verification": {
+    "targeted": "PASS: pinned PC2 whole-file diff, three field geometry, seven replay verifier; repeated baseline identical",
+    "gate_command": "python tools/run_task_checks.py --base a4d0e2dd4a021e408f0d1af150c545aae7e07a5c",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped (Windows symlink privileges)",
+    "android": "NOT RUN: documentation-only diff"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-119/preregistration.md",
+      "storage": "git",
+      "sha256": "dde7f290a81ec1f85246d0137e9c7100a8d1c49044c067a016246c0435d231f4",
+      "bytes": 1746
+    },
+    {
+      "path": "coordination/results/PC1X-119/REPORT.md",
+      "storage": "git",
+      "sha256": "c3629973c425dabda2ca89e9a54e9b25e05d7c3223daf5393895edbb2d49b6e1",
+      "bytes": 3002
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-119/geometry.py",
+      "storage": "local_only",
+      "sha256": "b8d27450fedb5142f6893933d36f0146647816d74fc0e5192f5560a9adb4d991",
+      "bytes": 1930
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-119/geometry.json",
+      "storage": "local_only",
+      "sha256": "6daf4c7e44324fd3accf1d1d01b660942bc643f47f2d086762b4dd372e98b1e0",
+      "bytes": 230
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-119/multifield.py",
+      "storage": "local_only",
+      "sha256": "7101d54333e6e35066d7baf109a5741c86910e53a0df1a942aba814860ef45f6",
+      "bytes": 3851
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-119/multifield-private.json",
+      "storage": "local_only",
+      "sha256": "437f2f28f190ff61eb89390732494aa09cd9a371a998353ce1d49f37469e6b5a",
+      "bytes": 947381
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-119/verify.py",
+      "storage": "local_only",
+      "sha256": "dc76eaced09886f6a7def7aaeae8003d07ca14b26d63e47ed670358772299e19",
+      "bytes": 1219
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/variants.py",
+      "storage": "local_only",
+      "sha256": "6c71f1d4208abe9a6444306abe421c34a475776e3a2dc4d7acfc329716b21517",
+      "bytes": 3028
+    }
+  ]
+}
