@@ -1,0 +1,121 @@
+{
+  "task": "PC1X-116",
+  "base_main": "dee58139e7d0842c6c6472b11a8edf61829e2b38",
+  "preregistration_commit": "69fb29352649c79616ef0c05f86363947cd3d76f",
+  "tested_source_commit": "e9cc8e90b19c31695ba6b4ae29870a71f535c44f",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "factory_archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "expanded_pc2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483"
+  },
+  "results": {
+    "selector_projection": "11/11 across three programs",
+    "primary_distinct_codes": 2,
+    "lookup_change": "3/3",
+    "adjacent_control": "3/3",
+    "wrong_index_rejected": "3/3",
+    "routing": "unknown",
+    "algorithm3_archive": "not found locally"
+  },
+  "verification": {
+    "targeted": "PASS: boundaries, projection, replay and variant verifier; raw inputs local_only",
+    "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base dee58139e7d0842c6c6472b11a8edf61829e2b38",
+    "gate": "PASS 11/11",
+    "python": "466 passed; 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation-only diff",
+    "reproduction": "From the worktree, pipe each local audit script to %LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe -; run verify-variants.py with that interpreter. Inputs and detailed traces remain local_only."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-116/REPORT.md",
+      "storage": "git",
+      "sha256": "d0c6b82911ab72293319da110d8ac1f60a628df750c42588b6fbbf892f73a7b1",
+      "bytes": 1895
+    },
+    {
+      "path": "coordination/results/PC1X-116/preregistration.md",
+      "storage": "git",
+      "sha256": "3d21411a5501521a06fe862d647ab7bf0ebbbe643c1ede5fdc040764c1a883db",
+      "bytes": 1145
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/boundaries.py",
+      "storage": "local_only",
+      "sha256": "9a220e12afb12165fb548457880619471b17e1b3637e778b01be1ffc2b820638",
+      "bytes": 809
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/tag40-alignment.py",
+      "storage": "local_only",
+      "sha256": "9081145b2cca712f22cb49d1386dc2abdd683b074bfa95e0933a0747a4dd3c86",
+      "bytes": 1347
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/tag40-alignment.json",
+      "storage": "local_only",
+      "sha256": "218617e7bdc3ef69def9b3b294ba79f0d7561f6e5c79064bdc351fb353b93c45",
+      "bytes": 458
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/projection.py",
+      "storage": "local_only",
+      "sha256": "ee0b018a06f0c0f8603e7f8037b22d89ff8660664883129f5476441d6b2a9d5b",
+      "bytes": 1661
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/projection.json",
+      "storage": "local_only",
+      "sha256": "c9f5eac317d57bf47a43be90dd93582e7dd640662699bb08d6bec4dc507a236e",
+      "bytes": 602
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/selector-reads.py",
+      "storage": "local_only",
+      "sha256": "43aa8a5037081089c382bbb143bf4d48e7bc14fac0ac1c2969415c63752db70a",
+      "bytes": 2654
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/selector-reads.json",
+      "storage": "local_only",
+      "sha256": "f79fe7aa724b7bf29399ddd62a49edc54739aaf0f2e1f1dc5698766fb227994a",
+      "bytes": 2743
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/selector-baseline.py",
+      "storage": "local_only",
+      "sha256": "2bb1de8fd4d70292d8e9b52ec0a98d2e757e6d58085e32d148955c0493fbad36",
+      "bytes": 2527
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/selector-baseline.json",
+      "storage": "local_only",
+      "sha256": "e65035073c18d01982da40c49c24bb2ecd9c02ad93fffb013daa280a3f90375c",
+      "bytes": 9220
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/variants.py",
+      "storage": "local_only",
+      "sha256": "6dbbec8d4379cd4244ae920a514350c97aa6f24aa32ada119f07327f9a1cf9a4",
+      "bytes": 2903
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/variants.json",
+      "storage": "local_only",
+      "sha256": "4e117b75a050c4ff4803fbd25f22774de72a0349494938899476ac9531414891",
+      "bytes": 32248
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/verify-variants.py",
+      "storage": "local_only",
+      "sha256": "5b9e6d6d14a9fad6fc9643ed1f9abd1f98a7a6ea04120a150c3be15887333aff",
+      "bytes": 1988
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-116/verify-pc2-context.py",
+      "storage": "local_only",
+      "sha256": "4266478458b460770e40da048a312933d4fb309693ab5e5be153fa6b4924c803",
+      "bytes": 859
+    }
+  ]
+}
