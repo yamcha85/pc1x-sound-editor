@@ -1,0 +1,84 @@
+{
+  "task": "PC1X-123",
+  "base_main": "ea6b8811594996518f3a3263af06197ce662a301",
+  "preregistration_commit": "0b0715f4626b23b2899833f4f2494d10c6bc53f7",
+  "tested_source_commit": "c9480096044a24ae01a1fe2b53273f4f6ad11de4",
+  "inputs": {
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "pc1x122_private_sha256": "a214c426561013850674708a61270a4b6d4c96bd0044cd085ae23ecbe085df70"
+  },
+  "results": {
+    "candidate_roots": 2,
+    "chosen_rule": "lowest entry",
+    "static_graph_path_instructions": 18,
+    "opaque_calls_in_path": 1,
+    "runtime_reachability": "NOT PROVEN",
+    "a5_guard_if_startup_base": "SRAM",
+    "guard_value": "UNKNOWN",
+    "guard_writer": "UNKNOWN",
+    "context": "UNKNOWN",
+    "wrong_root_control": "PASS limited graph",
+    "unknown_a5_control": "PASS",
+    "same_value_writer_control": "NOT APPLICABLE",
+    "repeat": "byte-identical"
+  },
+  "verification": {
+    "targeted": "PASS: pinned artifacts, chosen static edge, bounded path, SRAM conditional and two applicable controls; writer control not applicable; two results byte-identical",
+    "gate_command": "python tools/run_task_checks.py --base ea6b8811594996518f3a3263af06197ce662a301",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped (Windows symlink privileges)",
+    "android": "NOT RUN: documentation-only diff"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-123/preregistration.md",
+      "storage": "git",
+      "sha256": "43fcf7b66b5690c2ddfc4c74305b75794733b555e83b4d3adda104cff86b29a5",
+      "bytes": 1194
+    },
+    {
+      "path": "coordination/results/PC1X-123/REPORT.md",
+      "storage": "git",
+      "sha256": "2c9d8e86754458db376829e7bdddc1c6ab0b8fd2f6fc4fa5b382a2f8ce1bfe2b",
+      "bytes": 2698
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-123/roots.py",
+      "storage": "local_only",
+      "sha256": "85aae8db1fe2fb210530aee5c73628267124b4fef9dff305b55c982eeb6b2770",
+      "bytes": 1673
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-123/path.py",
+      "storage": "local_only",
+      "sha256": "7d4619af9565320a65838926075b96faa9e865564e52c69099d2efe147325cd5",
+      "bytes": 2133
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-123/verify.py",
+      "storage": "local_only",
+      "sha256": "df52975593ee2d653b739750892d7ab7ad1254771506f2ec5ec755f213ad29c7",
+      "bytes": 3766
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-123/result-private.json",
+      "storage": "local_only",
+      "sha256": "34fbe6b9e925980e4bd1ce631df7daad328a94f39abd5adcf79048a4f1813768",
+      "bytes": 1036
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-123/result-repeat.json",
+      "storage": "local_only",
+      "sha256": "34fbe6b9e925980e4bd1ce631df7daad328a94f39abd5adcf79048a4f1813768",
+      "bytes": 1036
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-122/context-final.json",
+      "storage": "local_only",
+      "sha256": "a214c426561013850674708a61270a4b6d4c96bd0044cd085ae23ecbe085df70",
+      "bytes": 749
+    }
+  ]
+}
