@@ -1,0 +1,3 @@
+# Continuazione del tracciato del puntatore
+
+Autorizzata dall’utente dopo PC1X-113: ripetere i tre testimoni e le sei varianti, seguendo la stessa catena fino a 80 istruzioni dopo la prima somma, con arresto alla prima lettura/scrittura diretta tramite A0, alla sua sostituzione, a una copia verso un altro registro o a un’istruzione non interpretabile. Se un accesso si verifica, documentare destinazione, larghezza, provenienza e confronto fra varianti senza inferire la funzione musicale. Separare la presente estensione dal budget originario di 40 istruzioni. Input e tracce raw local_only; nessun hardware, TX, nuove acquisizioni o modifiche allowlist.
