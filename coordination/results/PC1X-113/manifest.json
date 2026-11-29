@@ -2,7 +2,7 @@
   "task": "PC1X-113",
   "base_main": "ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
   "preregistration_commit": "9db89d5f734d414dff3ae2deedd1461104aeacd5",
-  "tested_source_commit": "f956426828ecfda9786140e3199e839cee4226f5",
+  "tested_source_commit": "5ee0da83ac0264ac148c19a6af624551f08c8db1",
   "results": {
     "state": "limited",
     "replays": 9,
@@ -37,7 +37,7 @@
     "gate": "PASS 12/12",
     "python": "466 passed, 2 skipped",
     "android": "PASS: offline testDebugUnitTest, assembleDebug and assembleDebugAndroidTest; no device test",
-    "note": "Gate passed with installed SDK and research Python environment; continuation stopped before subtraction.",
+    "note": "Gate passed with installed SDK and research Python; subtraction executed in the bounded replay, comparison not executed.",
     "synthetic_control": "python -m tools.pc1x_discovery.pointer_provenance_control: PASS",
     "pointer_step_audit": "PASS: 9 cases, 40 instructions each, both adjustment sites checked; local_only",
     "continuation": "PASS: 9 replay cases; subtraction prediction checked; no device",
