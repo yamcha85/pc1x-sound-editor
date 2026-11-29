@@ -2632,7 +2632,7 @@
       "id": "PC1X-123",
       "title": "Breakthrough: identificare il contesto del chiamante della lettura LISA",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-065",
         "PC1X-122"
@@ -2641,8 +2641,8 @@
       "task_file": "coordination/tasks/PC1X-123-lisa-caller-context.md",
       "result_dir": "coordination/results/PC1X-123",
       "created_at_utc": "2026-11-29T19:27:41Z",
-      "updated_at_utc": "2026-11-29T19:27:41Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-29T19:30:12Z",
+      "claimed_at_utc": "2026-11-29T19:30:12Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
