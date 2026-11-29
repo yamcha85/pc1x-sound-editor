@@ -2,7 +2,7 @@
   "task": "PC1X-113",
   "base_main": "ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
   "preregistration_commit": "9db89d5f734d414dff3ae2deedd1461104aeacd5",
-  "tested_source_commit": "4459ac7668a68147d037fdd7a45859da50c318a6",
+  "tested_source_commit": "c47206a1e687eaf45edbbef3f65d4c888d217cd4",
   "results": {
     "state": "limited",
     "replays": 9,
@@ -13,10 +13,10 @@
   },
   "verification": {
     "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
-    "gate": "PASS 11/11",
+    "gate": "PASS 12/12",
     "python": "466 passed, 2 skipped",
-    "android": "NOT RUN: documentation only",
-    "note": "Initial system Python lacked capstone; clean rerun used pinned research venv. Report-only metadata clarification after tested commit.",
+    "android": "PASS: offline testDebugUnitTest, assembleDebug and assembleDebugAndroidTest; no device test",
+    "note": "Initial gate failed because ANDROID_HOME was unset; clean rerun passed using the installed SDK and research Python environment.",
     "synthetic_control": "python -m tools.pc1x_discovery.pointer_provenance_control: PASS"
   },
   "artifacts": [
