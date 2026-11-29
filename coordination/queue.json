@@ -2566,7 +2566,7 @@
       "id": "PC1X-120",
       "title": "Breakthrough: dal segmento Ampenv compilato al consumo runtime Note On",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-066",
         "PC1X-068",
@@ -2578,8 +2578,8 @@
       "task_file": "coordination/tasks/PC1X-120-ampenv-note-on-runtime-handoff.md",
       "result_dir": "coordination/results/PC1X-120",
       "created_at_utc": "2026-11-29T18:45:29Z",
-      "updated_at_utc": "2026-11-29T18:45:29Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-29T18:47:27Z",
+      "claimed_at_utc": "2026-11-29T18:47:27Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
