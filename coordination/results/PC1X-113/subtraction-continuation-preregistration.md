@@ -1,0 +1,3 @@
+# Continuazione dopo la sottrazione A0 da A1
+
+Autorizzata dall’utente dopo la continuazione PC1X-113: riusare i tre testimoni e le sei varianti. Ripercorrere la stessa catena, eseguire la sottrazione osservata e verificare che il risultato corrisponda all’aritmetica prevista. Seguire al massimo 40 istruzioni successive, fermandosi prima del primo uso di A1, della sua sostituzione o di un salto/istruzione non interpretabile. Registrare il tipo di uso e distinguere indirizzo, dato, struttura e ruolo musicale; non attribuire un campione senza un oggetto destinatario ancorato. Input e dettagli raw local_only; nessun hardware, TX o cambiamento allowlist.

@@ -1,0 +1,226 @@
+{
+  "task": "PC1X-113",
+  "base_main": "ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
+  "preregistration_commit": "9db89d5f734d414dff3ae2deedd1461104aeacd5",
+  "tested_source_commit": "ca76e29df86ebc3c53128439e6cfc2ba3ad024a0",
+  "results": {
+    "state": "limited",
+    "replays": 9,
+    "steps_each": 40,
+    "direct_a0_accesses": 0,
+    "additional_a0_adjustments": 2,
+    "synthetic_overwrite_control": "PASS: assignment and zero idiom; no resurrection",
+    "pointer_unchanged_after_first_sum": "9/9 within 40 steps; both observed additions are zero",
+    "continuation": {
+      "preregistration_commit": "9d4a770",
+      "budget": 80,
+      "cases": 9,
+      "stop": "A0 used in SUBA.L A0,A1, before instruction execution",
+      "steps": [
+        46,
+        49
+      ],
+      "meaning": "structural; arithmetic result predicted, not executed",
+      "direct_pointer_memory_access": false
+    },
+    "subtraction_continuation": {
+      "preregistration_commit": "5dbe668",
+      "replay_cases": 9,
+      "subtraction_matches_previous_prediction": 9,
+      "next_instruction": "CMPA.W immediate,A1",
+      "comparison_executed": false,
+      "musical_interpretation": "unknown"
+    },
+    "comparison_continuation": {
+      "preregistration_commit": "3d81293",
+      "replay_cases": 9,
+      "signed_comparison": "all below -15968",
+      "branch_taken": 0,
+      "next_instruction": "MOVEA.W immediate,A1",
+      "next_instruction_executed": false,
+      "interpretation": "lower saturation candidate, no units or musical semantics"
+    },
+    "clamp_continuation": {
+      "preregistration_commit": "b396d59",
+      "replay_cases": 9,
+      "clamped_to_signed": -15968,
+      "synthetic_threshold_cases_per_replay": 3,
+      "indexed_read_width_bytes": 2,
+      "distinct_addresses": 1,
+      "read_anchored_firmware": true,
+      "data_consumer": "high byte extracted; stopped before transfer to D0",
+      "musical_semantics": "unknown"
+    }
+  },
+  "verification": {
+    "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base ba3d731b89592b4c26be383a2c7a3f4f83ac7adb",
+    "gate": "PASS 12/12",
+    "python": "466 passed, 2 skipped",
+    "android": "PASS: offline testDebugUnitTest, assembleDebug and assembleDebugAndroidTest; no device test",
+    "note": "Gate passed with installed SDK and research Python; clamp and indexed word read executed, high byte extracted; stopped before D0 transfer.",
+    "synthetic_control": "python -m tools.pc1x_discovery.pointer_provenance_control: PASS",
+    "pointer_step_audit": "PASS: 9 cases, 40 instructions each, both adjustment sites checked; local_only",
+    "continuation": "PASS: 9 replay cases; subtraction prediction checked; no device",
+    "subtraction_continuation": "PASS: 9 cases, calculated result checked against prior predictions; comparison not executed",
+    "comparison_continuation": "PASS: 9 cases; signed comparison and branch verified independently",
+    "clamp_continuation": "PASS: 9 cases, firmware-anchored indexed 16-bit reads and 3 synthetic threshold controls per case"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-113/REPORT.md",
+      "storage": "git",
+      "sha256": "2ace84d82630fb1a8b199dd28023bd9c39d93b1bd49fb0593693e2ed11a4c70e",
+      "bytes": 5712
+    },
+    {
+      "path": "coordination/results/PC1X-113/preregistration.md",
+      "storage": "git",
+      "sha256": "5c3bd4c84c34dbaf57de5ab25ce4f67cbe1bf1d0f298b66de6edd3b1689574a2",
+      "bytes": 777
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/audit.py",
+      "storage": "local_only",
+      "sha256": "eabc6b0637e3a7e48b2df00891f73bf08452ddaaa915f3bc7fa27336c4351a07",
+      "bytes": 4748
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/details.json",
+      "storage": "local_only",
+      "sha256": "bf13eb63d6db72732a02196a29606f833f97a4ef9a900e51f59546d3aecde8b3",
+      "bytes": 4813
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/trace_audit.py",
+      "storage": "local_only",
+      "sha256": "fd7b3cba9bc0deacfbac609ea75743f431e95884ffb974f5bbffe2bc211194a7",
+      "bytes": 4869
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/trace2.json",
+      "storage": "local_only",
+      "sha256": "5af1aed253344f091d76df70d01e80c2540761f1ef313cf331125f3ba3027d9a",
+      "bytes": 47335
+    },
+    {
+      "path": "tools/pc1x_discovery/pointer_provenance_control.py",
+      "storage": "git",
+      "sha256": "814f2ad9e52fc299c9049278c67de7334c3bbe7c7c5a6fab710665b112dc5cb4",
+      "bytes": 2333
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/pointer-steps-audit.py",
+      "storage": "local_only",
+      "sha256": "9eefe54716b77789b1a59cf9b12684c90f8a220a2b918f9d1a68bd0e72da7362",
+      "bytes": 4978
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/pointer-steps.json",
+      "storage": "local_only",
+      "sha256": "6cc75a5913a4222bbd4bcc2b94e6777a3c98647fa32c924347a6f263643bbefd",
+      "bytes": 50047
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-pointer-steps.py",
+      "storage": "local_only",
+      "sha256": "c20c07739bb0a5c4a1f0e49dbb8bf47c6ebc7d9ec62a426051e724391028ada9",
+      "bytes": 717
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/continuation-audit.py",
+      "storage": "local_only",
+      "sha256": "d589513aaee031c35c4bd4a1b6bf154c932bdcddf39ccd4290010e674d38bab8",
+      "bytes": 5499
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/continuation.json",
+      "storage": "local_only",
+      "sha256": "35ab72031dbc568829ded30b06fecf0f50d694c59814a6362f69de28c14b9db5",
+      "bytes": 58660
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-continuation.py",
+      "storage": "local_only",
+      "sha256": "351f51989eb0719bd3483fa19f843c92b1aeb822542ea95bbd2bfcc8d633670a",
+      "bytes": 711
+    },
+    {
+      "path": "coordination/results/PC1X-113/continuation-preregistration.md",
+      "storage": "git",
+      "sha256": "c088bb86449812de4c01245de54f0eb449ae6df7aa52e6ab7bd810f49ae88f0c",
+      "bytes": 665
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/subtraction-continuation-audit.py",
+      "storage": "local_only",
+      "sha256": "1c0f211edce9602a709df6d94e5ea3d9578b64192accc6a16f9984185d425a64",
+      "bytes": 5141
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/subtraction-continuation.json",
+      "storage": "local_only",
+      "sha256": "b58b723402fc894e965ddc395c180fbb528e4b4ae50ae8921cce203e155f148e",
+      "bytes": 5875
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-subtraction-continuation.py",
+      "storage": "local_only",
+      "sha256": "39b994d70533f43eb3097d0a0588bf8008d101776373614dcff5afaa2b4e4410",
+      "bytes": 728
+    },
+    {
+      "path": "coordination/results/PC1X-113/subtraction-continuation-preregistration.md",
+      "storage": "git",
+      "sha256": "a37b7c6a6a969476d063f7464944f816bdca865f7f211eafa772bdfa0d17c17e",
+      "bytes": 665
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/comparison-continuation-audit.py",
+      "storage": "local_only",
+      "sha256": "0404d531fbdce76e83b351329a713b397e1834b60a2d25e7ef984ddadca37cbe",
+      "bytes": 6328
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/comparison-continuation.json",
+      "storage": "local_only",
+      "sha256": "4a4cea3515c747c566a5919df65b965336c873fbf60c19207c1a9d2fcb2d6493",
+      "bytes": 7873
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-comparison-continuation.py",
+      "storage": "local_only",
+      "sha256": "5f7579e6c284b1b08a263c8010aeb3bf525fc952c74acd6c56850652f0664482",
+      "bytes": 865
+    },
+    {
+      "path": "coordination/results/PC1X-113/comparison-continuation-preregistration.md",
+      "storage": "git",
+      "sha256": "139ac9c52c3ac41548291cc551b40e30c7f54935fbead1c9f2aeb0453759887c",
+      "bytes": 700
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/clamp-continuation-audit.py",
+      "storage": "local_only",
+      "sha256": "0efcdc550d94a87243e7ed7460e0f4e0976301f0a5c0e4357d988b8d1f0746f3",
+      "bytes": 9244
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/clamp-continuation.json",
+      "storage": "local_only",
+      "sha256": "d3d4e529cdf547115bf9c57bb612481edd7e1ae14bb874338c397adcbb9b1f05",
+      "bytes": 22732
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-clamp-continuation.py",
+      "storage": "local_only",
+      "sha256": "3a3e928c44a2a08e0008cd5fe14a5b0ae67659460f4a71196feca117018592b3",
+      "bytes": 1329
+    },
+    {
+      "path": "coordination/results/PC1X-113/clamp-continuation-preregistration.md",
+      "storage": "git",
+      "sha256": "657a5cb831cb3a1c6da2fb6e3966e2d642f3c9552fb26f44f13b6075a720c701",
+      "bytes": 707
+    }
+  ]
+}
