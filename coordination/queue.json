@@ -2610,7 +2610,7 @@
       "id": "PC1X-122",
       "title": "Breakthrough: ancorare un accesso firmware all'interfaccia dei chip audio",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-065",
         "PC1X-068",
@@ -2621,9 +2621,9 @@
       "task_file": "coordination/tasks/PC1X-122-asic-interface-anchored-callsite.md",
       "result_dir": "coordination/results/PC1X-122",
       "created_at_utc": "2026-11-29T19:19:34Z",
-      "updated_at_utc": "2026-11-29T19:21:22Z",
+      "updated_at_utc": "2026-11-29T19:25:03Z",
       "claimed_at_utc": "2026-11-29T19:21:22Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-11-29T19:25:03Z",
       "completed_at_utc": null,
       "blocking_reason": null
     }

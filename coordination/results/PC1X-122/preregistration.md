@@ -1,0 +1,5 @@
+# PC1X-122 — Preregistrazione
+
+Nel reperto PC1X-065 fissato per hash la sottowindow LISA contiene cinque riferimenti assoluti riconosciuti: quattro formazioni di indirizzo e una sola lettura. Selezioniamo esclusivamente quest'ultima come sito di interesse, prima di ricostruirne contesto e chiamante. L'operando è nella sottowindow LISA della configurazione OS 2.02 e il classificatore 065 lo riporta come lettura; larghezza e direzione saranno ricontrollate sull'istruzione effettiva. Non scegliamo siti MABEL o un'altra radice in base al risultato.
+
+Ricostruire al massimo 40 istruzioni e un chiamante risolto, fermandosi a un'origine o stato ignoto. Controlli preregistrati: una delle quattro formazioni non deve essere promossa a lettura; la stessa operazione applicata a un indirizzo fuori dalla sottowindow deve fallire il vincolo di intervallo; una base ignota non deve essere risolta. Un replay avrà valore solo se la risposta ASIC deriva da stato documentato: in sua assenza conservare il risultato statico. Nessuna semantica del registro, Note Off, emulazione ASIC, hardware o modifica firmware.
