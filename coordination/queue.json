@@ -2401,7 +2401,7 @@
       "id": "PC1X-113",
       "title": "Breakthrough: seguire il puntatore corretto dalla keymap fino al prossimo dato consumato",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-108",
         "PC1X-109",
@@ -2411,20 +2411,21 @@
       "task_file": "coordination/tasks/PC1X-113-keymap-adjusted-pointer-consumer.md",
       "result_dir": "coordination/results/PC1X-113",
       "created_at_utc": "2026-11-28T20:42:53Z",
-      "updated_at_utc": "2026-11-29T17:49:08Z",
+      "updated_at_utc": "2026-11-29T17:51:07Z",
       "claimed_at_utc": "2026-11-28T21:39:57Z",
       "submitted_at_utc": "2026-11-29T17:49:08Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-29T17:51:07Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-113",
       "result_commit": "41e6fd6f84109724846d5f08cb22ed591f4ac4f0",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/50"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/50",
+      "review_note": "Accepted bounded structural evidence, not semantic GO; merged 75c1658d866e66f9ad8b9d9cbc6a289d921a947a. Reviewed reports, manifests, continuation preregistrations and isolated synthetic provenance helper. Original 40-instruction window reached no direct A0 access; subsequent separately preregistered continuations (reported user authorization, not independently verified here) show subtraction, lower clamp and indexed firmware word read in 9/9 modeled cases. All nine converge at the same saturated index, so no discriminating sample-selection evidence; synthetic threshold cases only local. Gate 12/12, 466 Python pass +2 skip and Android build/unit tests reported; no device test. CI runner0/steps0 independently checked. No application changes, no write promotion. Do not extend continuation budget further without new discriminating hypothesis."
     },
     {
       "id": "PC1X-114",
       "title": "Breakthrough: verifica fuori campione del codec LFO su frequenze nuove",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-087",
         "PC1X-110",
@@ -2434,14 +2435,15 @@
       "task_file": "coordination/tasks/PC1X-114-lfo-frozen-rate-predictions-new-observations.md",
       "result_dir": "coordination/results/PC1X-114",
       "created_at_utc": "2026-11-28T20:42:53Z",
-      "updated_at_utc": "2026-11-29T17:49:08Z",
+      "updated_at_utc": "2026-11-29T17:51:07Z",
       "claimed_at_utc": "2026-11-28T21:39:57Z",
       "submitted_at_utc": "2026-11-29T17:49:08Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-11-29T17:51:07Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-114",
       "result_commit": "d2a52aa979cf9540cbfdce3028d9489b89bcc662",
-      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/49"
+      "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/49",
+      "review_note": "Accepted as limited NO-GO, merged f0f1c7869b956e0517ad97fb639b8f887b945dd1. Two numerical matches within tolerance but only one new code (7 Hz), no exact reset, reopened Program contrary to protocol and no retained screenshots. No predictive GO, hardware transfer or write promotion. Reviewed report/manifest/preregistration and three documentation paths; local data/tests not independently rerun. Gate 11/11, 466 Python pass +2 skip reported; Android omitted for docs-only changes. CI runner0/steps0 independently checked. Do not repeat GUI experiment without improved reset and observation capture."
     },
     {
       "id": "PC1X-115",
