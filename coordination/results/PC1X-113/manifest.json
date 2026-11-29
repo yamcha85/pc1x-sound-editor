@@ -39,6 +39,17 @@
       "next_instruction": "MOVEA.W immediate,A1",
       "next_instruction_executed": false,
       "interpretation": "lower saturation candidate, no units or musical semantics"
+    },
+    "clamp_continuation": {
+      "preregistration_commit": "b396d59",
+      "replay_cases": 9,
+      "clamped_to_signed": -15968,
+      "synthetic_threshold_cases_per_replay": 3,
+      "indexed_read_width_bytes": 2,
+      "distinct_addresses": 1,
+      "read_anchored_firmware": true,
+      "data_consumer": "not traced",
+      "musical_semantics": "unknown"
     }
   },
   "verification": {
@@ -51,14 +62,15 @@
     "pointer_step_audit": "PASS: 9 cases, 40 instructions each, both adjustment sites checked; local_only",
     "continuation": "PASS: 9 replay cases; subtraction prediction checked; no device",
     "subtraction_continuation": "PASS: 9 cases, calculated result checked against prior predictions; comparison not executed",
-    "comparison_continuation": "PASS: 9 cases; signed comparison and branch verified independently"
+    "comparison_continuation": "PASS: 9 cases; signed comparison and branch verified independently",
+    "clamp_continuation": "PASS: 9 cases, firmware-anchored indexed 16-bit reads and 3 synthetic threshold controls per case"
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-113/REPORT.md",
       "storage": "git",
-      "sha256": "60c943a95746c5c2fa226c23a2a0e80008497358e63c1aeef1d5c64070a49be8",
-      "bytes": 4330
+      "sha256": "c13b27553cff33f25598f43c5eada871b4ec637c7bbc40ab5c98cdf1f32aa763",
+      "bytes": 5602
     },
     {
       "path": "coordination/results/PC1X-113/preregistration.md",
@@ -185,6 +197,30 @@
       "storage": "git",
       "sha256": "139ac9c52c3ac41548291cc551b40e30c7f54935fbead1c9f2aeb0453759887c",
       "bytes": 700
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/clamp-continuation-audit.py",
+      "storage": "local_only",
+      "sha256": "56909eb0fc8faa604f19130e05deab63c0651a94bddc1141769b92255030fcda",
+      "bytes": 7809
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/clamp-continuation.json",
+      "storage": "local_only",
+      "sha256": "c8996f46f7f867a5ca1a442c657d3a78ae9be2ef29d5ff828f1068c657dc7ff3",
+      "bytes": 17152
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-clamp-continuation.py",
+      "storage": "local_only",
+      "sha256": "7cd58ee8c9425f92aa80f8e8cc7ed01e77c9125350343a22c138890318507ee2",
+      "bytes": 1088
+    },
+    {
+      "path": "coordination/results/PC1X-113/clamp-continuation-preregistration.md",
+      "storage": "git",
+      "sha256": "657a5cb831cb3a1c6da2fb6e3966e2d642f3c9552fb26f44f13b6075a720c701",
+      "bytes": 707
     }
   ]
 }

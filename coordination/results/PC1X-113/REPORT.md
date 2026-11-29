@@ -23,3 +23,11 @@ Questa evidenza documenta un controllo sul valore derivato; non dimostra che si 
 Un’ulteriore continuazione preregistrata ha eseguito nel replay il confronto con segno e il ramo condizionale. In tutti i nove casi il risultato della sottrazione è inferiore alla costante signed −15968 e il ramo `bge` non è preso. L’istruzione successiva carica in A1 la stessa costante; il replay si è fermato prima di eseguirla. Questo schema è compatibile con una saturazione inferiore, ma l’effetto completo e il ruolo del valore non sono ancora verificati.
 
 Tutti i casi seguono lo stesso ramo: non c’è qui evidenza di un cambiamento di ramo provocato dalle perturbazioni. La costante è un valore interno, senza unità di misura o interpretazione musicale dimostrate. Non si è raggiunta una lettura di campione né un controllo di scrivibilità.
+
+## Saturazione e lettura indicizzata
+
+Nei nove replay l’assegnazione è stata eseguita: A1 assume effettivamente il valore interno −15968. Tre controlli sintetici per ciascun caso, con ingressi −15969, −15968 e −15967, verificano rispettivamente l’applicazione della soglia, il mantenimento del valore al limite e il mantenimento del valore superiore. Si tratta di un controllo sperimentale locale del percorso di saturazione inferiore, non di una dimostrazione dell’intero dominio.
+
+Il percorso prosegue con una lettura a 16 bit indicizzata con A1 moltiplicato per due. L’indirizzo calcolato e il dato letto sono stati confrontati con l’immagine firmware ancorata tramite hash e mappatura CPU già verificata. Tutti i nove casi leggono la stessa posizione, perché tutti raggiungono la soglia inferiore: le perturbazioni non discriminano quindi il contenuto selezionato in questa prova. Il replay si arresta dopo la lettura, prima di seguire il dato letto.
+
+La lettura è evidenza strutturale di una tabella indicizzata; non identifica la tabella come campione, frequenza o altro parametro, né dimostra che gli stati ricostruiti rappresentino il comportamento fisico dello strumento. Nessuna semantica musicale o scrivibilità viene promossa.
