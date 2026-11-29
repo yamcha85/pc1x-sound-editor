@@ -30,6 +30,15 @@
       "next_instruction": "CMPA.W immediate,A1",
       "comparison_executed": false,
       "musical_interpretation": "unknown"
+    },
+    "comparison_continuation": {
+      "preregistration_commit": "3d81293",
+      "replay_cases": 9,
+      "signed_comparison": "all below -15968",
+      "branch_taken": 0,
+      "next_instruction": "MOVEA.W immediate,A1",
+      "next_instruction_executed": false,
+      "interpretation": "lower saturation candidate, no units or musical semantics"
     }
   },
   "verification": {
@@ -41,14 +50,15 @@
     "synthetic_control": "python -m tools.pc1x_discovery.pointer_provenance_control: PASS",
     "pointer_step_audit": "PASS: 9 cases, 40 instructions each, both adjustment sites checked; local_only",
     "continuation": "PASS: 9 replay cases; subtraction prediction checked; no device",
-    "subtraction_continuation": "PASS: 9 cases, calculated result checked against prior predictions; comparison not executed"
+    "subtraction_continuation": "PASS: 9 cases, calculated result checked against prior predictions; comparison not executed",
+    "comparison_continuation": "PASS: 9 cases; signed comparison and branch verified independently"
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-113/REPORT.md",
       "storage": "git",
-      "sha256": "b2eaf9618317b3ba3342e812b4e828683a8d81fb2694679f91f5a5ebaaec55e1",
-      "bytes": 3516
+      "sha256": "60c943a95746c5c2fa226c23a2a0e80008497358e63c1aeef1d5c64070a49be8",
+      "bytes": 4330
     },
     {
       "path": "coordination/results/PC1X-113/preregistration.md",
@@ -151,6 +161,30 @@
       "storage": "git",
       "sha256": "a37b7c6a6a969476d063f7464944f816bdca865f7f211eafa772bdfa0d17c17e",
       "bytes": 665
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/comparison-continuation-audit.py",
+      "storage": "local_only",
+      "sha256": "0404d531fbdce76e83b351329a713b397e1834b60a2d25e7ef984ddadca37cbe",
+      "bytes": 6328
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/comparison-continuation.json",
+      "storage": "local_only",
+      "sha256": "4a4cea3515c747c566a5919df65b965336c873fbf60c19207c1a9d2fcb2d6493",
+      "bytes": 7873
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-comparison-continuation.py",
+      "storage": "local_only",
+      "sha256": "5f7579e6c284b1b08a263c8010aeb3bf525fc952c74acd6c56850652f0664482",
+      "bytes": 865
+    },
+    {
+      "path": "coordination/results/PC1X-113/comparison-continuation-preregistration.md",
+      "storage": "git",
+      "sha256": "139ac9c52c3ac41548291cc551b40e30c7f54935fbead1c9f2aeb0453759887c",
+      "bytes": 700
     }
   ]
 }

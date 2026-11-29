@@ -17,3 +17,9 @@ Questo è un primo uso diretto del valore derivato: non è ancora una lettura di
 In una successiva prova preregistrata la sottrazione è stata effettivamente eseguita nel replay e il risultato ha confermato la predizione aritmetica precedente in 9/9 casi. L’istruzione immediatamente successiva confronta A1 con una costante, sempre in 9/9 casi. La prova si arresta prima del confronto: non sono stati osservati gli esiti del confronto o del ramo che segue.
 
 Questa evidenza documenta un controllo sul valore derivato; non dimostra che si tratti di una selezione di campione, di un limite musicale o di una misura in unità note. Restano valide le cautele sulle differenze fra varianti e sul contesto OS.
+
+## Confronto e primo ramo successivo
+
+Un’ulteriore continuazione preregistrata ha eseguito nel replay il confronto con segno e il ramo condizionale. In tutti i nove casi il risultato della sottrazione è inferiore alla costante signed −15968 e il ramo `bge` non è preso. L’istruzione successiva carica in A1 la stessa costante; il replay si è fermato prima di eseguirla. Questo schema è compatibile con una saturazione inferiore, ma l’effetto completo e il ruolo del valore non sono ancora verificati.
+
+Tutti i casi seguono lo stesso ramo: non c’è qui evidenza di un cambiamento di ramo provocato dalle perturbazioni. La costante è un valore interno, senza unità di misura o interpretazione musicale dimostrate. Non si è raggiunta una lettura di campione né un controllo di scrivibilità.
