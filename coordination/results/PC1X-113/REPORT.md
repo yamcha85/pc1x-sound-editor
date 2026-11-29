@@ -11,3 +11,9 @@ Esito **limitato, nessun GO semantico**. Tracce, indirizzi e script sono local_o
 Una continuazione preregistrata, limitata a 80 istruzioni, raggiunge in 9/9 casi la stessa istruzione `suba.l a0, a1`: al passo 46 per sei casi e al passo 49 per tre. La prova si arresta prima di eseguire l’istruzione, come previsto; il suo significato aritmetico è sottrarre A0 da A1. Il valore A1 prima della sottrazione è uguale fra baseline e varianti dello stesso testimone; A0 è invariato rispetto al valore immediatamente dopo la prima somma. Le predizioni del risultato della sottrazione sono calcolate offline, non osservazioni del risultato eseguito.
 
 Questo è un primo uso diretto del valore derivato: non è ancora una lettura di memoria attraverso il puntatore, né prova dell’identità del dato o della funzione musicale. Le sei varianti modificano anche la base di A0, quindi le differenze previste non isolano da sole l’effetto del solo byte signed. Non si estendono conclusioni a OS o modelli diversi.
+
+## Uso del risultato della sottrazione
+
+In una successiva prova preregistrata la sottrazione è stata effettivamente eseguita nel replay e il risultato ha confermato la predizione aritmetica precedente in 9/9 casi. L’istruzione immediatamente successiva confronta A1 con una costante, sempre in 9/9 casi. La prova si arresta prima del confronto: non sono stati osservati gli esiti del confronto o del ramo che segue.
+
+Questa evidenza documenta un controllo sul valore derivato; non dimostra che si tratti di una selezione di campione, di un limite musicale o di una misura in unità note. Restano valide le cautele sulle differenze fra varianti e sul contesto OS.

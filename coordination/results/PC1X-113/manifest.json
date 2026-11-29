@@ -22,6 +22,14 @@
       ],
       "meaning": "structural; arithmetic result predicted, not executed",
       "direct_pointer_memory_access": false
+    },
+    "subtraction_continuation": {
+      "preregistration_commit": "5dbe668",
+      "replay_cases": 9,
+      "subtraction_matches_previous_prediction": 9,
+      "next_instruction": "CMPA.W immediate,A1",
+      "comparison_executed": false,
+      "musical_interpretation": "unknown"
     }
   },
   "verification": {
@@ -32,14 +40,15 @@
     "note": "Gate passed with installed SDK and research Python environment; continuation stopped before subtraction.",
     "synthetic_control": "python -m tools.pc1x_discovery.pointer_provenance_control: PASS",
     "pointer_step_audit": "PASS: 9 cases, 40 instructions each, both adjustment sites checked; local_only",
-    "continuation": "PASS: 9 replay cases; subtraction prediction checked; no device"
+    "continuation": "PASS: 9 replay cases; subtraction prediction checked; no device",
+    "subtraction_continuation": "PASS: 9 cases, calculated result checked against prior predictions; comparison not executed"
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-113/REPORT.md",
       "storage": "git",
-      "sha256": "8421fe7d8b2a40c87e0c9c2b10c257fb1ff6207e72ee08932afb7a3a3299701e",
-      "bytes": 2843
+      "sha256": "b2eaf9618317b3ba3342e812b4e828683a8d81fb2694679f91f5a5ebaaec55e1",
+      "bytes": 3516
     },
     {
       "path": "coordination/results/PC1X-113/preregistration.md",
@@ -117,6 +126,30 @@
       "path": "coordination/results/PC1X-113/continuation-preregistration.md",
       "storage": "git",
       "sha256": "c088bb86449812de4c01245de54f0eb449ae6df7aa52e6ab7bd810f49ae88f0c",
+      "bytes": 665
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/subtraction-continuation-audit.py",
+      "storage": "local_only",
+      "sha256": "1c0f211edce9602a709df6d94e5ea3d9578b64192accc6a16f9984185d425a64",
+      "bytes": 5141
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/subtraction-continuation.json",
+      "storage": "local_only",
+      "sha256": "b58b723402fc894e965ddc395c180fbb528e4b4ae50ae8921cce203e155f148e",
+      "bytes": 5875
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-113/verify-subtraction-continuation.py",
+      "storage": "local_only",
+      "sha256": "39b994d70533f43eb3097d0a0588bf8008d101776373614dcff5afaa2b4e4410",
+      "bytes": 728
+    },
+    {
+      "path": "coordination/results/PC1X-113/subtraction-continuation-preregistration.md",
+      "storage": "git",
+      "sha256": "a37b7c6a6a969476d063f7464944f816bdca865f7f211eafa772bdfa0d17c17e",
       "bytes": 665
     }
   ]
