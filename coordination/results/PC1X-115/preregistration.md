@@ -1,0 +1,5 @@
+# PC1X-115 — Preregistrazione
+
+Lo scanner nativo delimita un singolo tag 0x21 lungo 16 byte in ciascuno degli otto layer storici Solar Lead e Piano & Strings, con gruppi DSP ancorati. Il ledger PC2 verifica tre varianti isolate per Attack1 e tre per Release1, con screenshot e nove reset esatti. Prima di confrontare il contenuto fissiamo la geometria indipendente espansa +102..+117: Attack1 Time +105 equivale al tag compatto +3, Release1 Time +113 al +11; i controlli dei livelli adiacenti sono +2 e +10. Richiediamo identità integrale dei 16 byte e tag univoco per ciascun layer; in caso contrario il campo si ferma, senza scegliere altri offset. PC2 e PC1X storici restano contesti separati.
+
+Solo in caso di allineamento positivo verrà tracciato il gestore 0x21 nel percorso nativo PC1 2.02 con massimo tre testimoni, 40 istruzioni e un chiamante; variare separatamente i due tempi e il livello adiacente usando valori PC2 già osservati, soltanto in memoria del replay. Non inferire secondi o scrivibilità. Nessun ramo Natural artificiale.

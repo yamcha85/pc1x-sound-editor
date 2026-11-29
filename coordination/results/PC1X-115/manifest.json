@@ -1,0 +1,99 @@
+{
+  "task": "PC1X-115",
+  "base_main": "dee58139e7d0842c6c6472b11a8edf61829e2b38",
+  "preregistration_commit": "a993cbd2b98649a99de5e8c00179ef4c90ab78be",
+  "tested_source_commit": "77a98871262fe4f1a65a1332bee16ff63c6b188f",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "factory_archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "expanded_pc2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "ampenv_ledger_sha256": "8e3159798e57d802d70f0ea8da28f92c4f36693cab56ae845317ed220245ffba"
+  },
+  "results": {
+    "tag21_historical_full_matches": "8/8",
+    "tag21_pc2_full_matches": "8/8",
+    "attack_copy": "3/3",
+    "release_copy": "3/3",
+    "adjacent_level_controls": "3/3 each",
+    "release_zero_overwrite": "3/3 baseline; absent on nonzero variant",
+    "natural_branch": "unresolved",
+    "specific_time_resets": "not identified"
+  },
+  "verification": {
+    "targeted": "PASS: boundaries, projection, replay and variant verifier; raw inputs local_only",
+    "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base dee58139e7d0842c6c6472b11a8edf61829e2b38",
+    "gate": "PASS 11/11",
+    "python": "466 passed; 2 skipped Windows symlink privileges",
+    "android": "NOT RUN: documentation-only diff",
+    "reproduction": "From the worktree, pipe each local audit script to %LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe -; run verify-variants.py with that interpreter. Inputs and detailed traces remain local_only."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-115/REPORT.md",
+      "storage": "git",
+      "sha256": "ed66ac234eae523f6219f6d41fd51d59920a636137afe5bd9283eb2f4a7a0a35",
+      "bytes": 1887
+    },
+    {
+      "path": "coordination/results/PC1X-115/preregistration.md",
+      "storage": "git",
+      "sha256": "b2a75cc299863ed8683c9c69cc8cc5b073268c383bf8760dd87834855b4e358d",
+      "bytes": 1053
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/boundaries.py",
+      "storage": "local_only",
+      "sha256": "80b900b3ea7c71ab9db0072671dab76c2601bd0180f1afb9b350ad1f83d97eab",
+      "bytes": 2683
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/boundaries.json",
+      "storage": "local_only",
+      "sha256": "6d7943f44e12fcb0c95751051c2758839f59b1af8fdb4dbdfc88fee5819c23b7",
+      "bytes": 665
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/alignment.py",
+      "storage": "local_only",
+      "sha256": "9c22e882399f994575592a8fd301bcbb3aaccea5d3aa87f6e9b0a679265304f7",
+      "bytes": 1690
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/alignment.json",
+      "storage": "local_only",
+      "sha256": "2fab89c878c7f97fe1626785e6e166082a6f01266efff45181f78f62974a6ccd",
+      "bytes": 2152
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/handler-reads.py",
+      "storage": "local_only",
+      "sha256": "b71dbacf204a4a4e95e479ce050bcaf98f1325ed68ca5ec026119e6d3ec42f94",
+      "bytes": 2654
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/handler-reads.json",
+      "storage": "local_only",
+      "sha256": "b9166d18fe4f0e1f02de5f0d9f27b4188cda0e4382b1b25b3cb0743b2af8385f",
+      "bytes": 3559
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/variants.py",
+      "storage": "local_only",
+      "sha256": "6c71f1d4208abe9a6444306abe421c34a475776e3a2dc4d7acfc329716b21517",
+      "bytes": 3028
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/variants.json",
+      "storage": "local_only",
+      "sha256": "3d53802eb37d9d64bcd1c792f18a8028249d267fc8061a925abdaa30e524df81",
+      "bytes": 141568
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/verify-variants.py",
+      "storage": "local_only",
+      "sha256": "ee010cc6e37891b87bd9ffa83cd5771c95e4e7f15a55876869484ad8f2ab437e",
+      "bytes": 1636
+    }
+  ]
+}
