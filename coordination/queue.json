@@ -2566,7 +2566,7 @@
       "id": "PC1X-120",
       "title": "Breakthrough: dal segmento Ampenv compilato al consumo runtime Note On",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-066",
         "PC1X-068",
@@ -2578,9 +2578,30 @@
       "task_file": "coordination/tasks/PC1X-120-ampenv-note-on-runtime-handoff.md",
       "result_dir": "coordination/results/PC1X-120",
       "created_at_utc": "2026-11-29T18:45:29Z",
-      "updated_at_utc": "2026-11-29T18:50:46Z",
+      "updated_at_utc": "2026-11-29T19:00:39Z",
       "claimed_at_utc": "2026-11-29T18:47:27Z",
       "submitted_at_utc": "2026-11-29T18:50:46Z",
+      "completed_at_utc": "2026-11-29T19:00:39Z",
+      "blocking_reason": null,
+      "review_note": "Accepted structural compiler-to-voice handoff; merged PR57 2d470a523843274050c76b75f46d399813df277f. Release1 level/time covered by four-byte Note On read and equal four-byte voice copy, layer word anchor 12/12, original writers 9/9, same-value overwrite detected 3/3. No duration, Natural, Note Off, hardware/audio or OS1.01 implication. Report/manifest/preregistration and isolated submission change reviewed. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked."
+    },
+    {
+      "id": "PC1X-121",
+      "title": "Breakthrough: dal parametro Release nella voce al primo consumo runtime",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-068",
+        "PC1X-118",
+        "PC1X-120"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-121-voice-release-first-consumer.md",
+      "result_dir": "coordination/results/PC1X-121",
+      "created_at_utc": "2026-11-29T19:00:39Z",
+      "updated_at_utc": "2026-11-29T19:00:39Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }

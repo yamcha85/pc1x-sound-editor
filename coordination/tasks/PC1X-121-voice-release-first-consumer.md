@@ -1,0 +1,10 @@
+# PC1X-121 — Primo consumo delle celle Release nella voce runtime (P0)
+
+Owner PC1X Next. Dipendenze 068/118/120 accepted. Baseline piano 2d470a523843274050c76b75f46d399813df277f; fissare HEAD effettivo. Il 120 prova il ponte compilatore→Note On: due celle Release1 arrivano alla voce tramite copia a quattro byte; non prova ancora un calcolo. Obiettivo: raggiungere un primo consumo distinto dalla copia, senza forzare un nuovo stato runtime.
+
+1. Verificare hash e artefatti locali 120 e 118. Preregistrare le due celle nella voce, ultimo writer della copia, radice della voce e punto di arresto. Usare stessi tre testimoni incluso riservato. Predire conservazione o perdita di provenienza per baseline, tempo nonzero già osservato, livello adiacente con tempo zero, riscrittura sintetica identica dopo la copia nella voce (controllo negativo, separato da ingressi reali).
+2. Seguire il percorso Note On già ancorato dopo la copia, solo se istruzioni e precondizioni ricostruite sono sufficienti. Massimo 40 istruzioni ulteriori e un chiamante. Identificare primo accesso alle due celle, larghezza, writer e destinazione; distinguere semplice copia, inizializzazione di stato, lookup e calcolo. Se il primo accesso è una copia, registrarlo e fermarsi; non presentarlo come algoritmo d'inviluppo.
+3. Se non c'è accesso o la cella viene sovrascritta, stop: indicare una sola precondizione discriminante per raggiungere il vero consumer. Non inventare registri, dati, flag o radici Note Off; niente scansione cieca. Se avviene una trasformazione, verificare baseline/variante e controllo negativo, senza dedurre secondi o comportamento audio dal solo modello.
+4. Massimo tre testimoni e quattro condizioni per testimone. Nessun dispositivo, firmware modificato, MIDI, serializer, Android o promozione allowlist.
+
+Consegna REPORT.md, manifest.json, preregistration.md in coordination/results/PC1X-121. Input/hash, predizioni, esiti e limiti. Dati grezzi, indirizzi e trace local_only. Gate unico dopo commit sorgente `python tools/run_task_checks.py --base <SHA-inizio-task>`; SHA/esiti/skip. submitted.
