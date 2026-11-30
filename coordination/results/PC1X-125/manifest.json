@@ -1,0 +1,73 @@
+{
+  "task": "PC1X-125",
+  "base_main": "0c264ba2ef1d4513ae3e3d9430edb4cd74850579",
+  "preregistration_commit": "2e88bb18aaa4173248032e501051aa5c33ff84ee",
+  "tested_source_commit": "86b1e1951ff7c1c0ffa05e2fcad0fb8ea7a19b77",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+    "expanded_pc2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "lfo_ledger_sha256": "ef20a98e987ee2448fefbb98158ab9a22f4807df8fb253007910614aff647198"
+  },
+  "results": {
+    "full_tag_matches": 3,
+    "shape_reads": 9,
+    "shape_changes_target": 3,
+    "rate_leaves_target_unchanged": 3,
+    "call_executed": false,
+    "audio_semantics": "UNKNOWN"
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation-only diff",
+    "reproduction": "From the task worktree with PYTHONPATH set to its root, run geometry.py with the PC1X-062 research interpreter and replay.py with a fresh private output path. Preserve the existing geometry.json or use a fresh private working directory."
+  },
+  "artifacts": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-125/geometry.py",
+      "storage": "local_only",
+      "bytes": 2204,
+      "sha256": "f907f654a0df12ab603ea697441842c914d5243715beef85a2b146bc9653b152"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-125/geometry.json",
+      "storage": "local_only",
+      "bytes": 433,
+      "sha256": "301b47167957b8f35561cae0816a61e68aba7b2fd9dd0ef31cefcfbb02352183"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-125/replay.py",
+      "storage": "local_only",
+      "bytes": 4585,
+      "sha256": "6347a5ce3b914e57a8362da45efb5fa03d53bcbf0b19a6fb4ceeba15fbd141e2"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-125/replay.json",
+      "storage": "local_only",
+      "bytes": 44013,
+      "sha256": "552809424b5b15cc2228c0bdbac4374493190078078733044aff2a467939755b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-092/audit.py",
+      "storage": "local_only",
+      "bytes": 9340,
+      "sha256": "c1551b0547e91b294e09cd127d74d4538e775fcf3b81545badd4ecde60bb96ce"
+    },
+    {
+      "path": "coordination/results/PC1X-125/REPORT.md",
+      "storage": "git",
+      "bytes": 2577,
+      "sha256": "443cd8b90a2caa57c47790e05359fac7385d5098096ff652f755ea51e0cd120a"
+    },
+    {
+      "path": "coordination/results/PC1X-125/preregistration.md",
+      "storage": "git",
+      "bytes": 962,
+      "sha256": "10bb5305b630f719c3f49022c047bbcfe3b93763702f2ffad73db2a50a0f76f1"
+    }
+  ]
+}
