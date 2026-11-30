@@ -1,0 +1,68 @@
+{
+  "task": "PC1X-124",
+  "base_main": "705ba1e53a19fa10c149f3571910c818def47e4e",
+  "preregistration_commit": "a42d1afc6e211e1bb5fb452a44c5000b49034453",
+  "tested_source_commit": "b661893e30198affc2cdb4dcaa4dcbccf320c7b6",
+  "inputs": {
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "lfo_ledger_sha256": "ef20a98e987ee2448fefbb98158ab9a22f4807df8fb253007910614aff647198",
+    "expanded_pc2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483"
+  },
+  "results": {
+    "pc2_shape_variants": 3,
+    "isolated_diffs": 3,
+    "reset_exact": true,
+    "witnesses": 3,
+    "anchored_expanded_witnesses": 1,
+    "unverified_candidate": 1,
+    "local_archives_inventoried": 326,
+    "selector_replay": "NOT RUN: preregistered reference gate unmet",
+    "status": "NO-GO"
+  },
+  "verification": {
+    "targeted": "PASS: ledger and screenshot hashes, isolated diffs, reset, witness identity and reference inventory; no selector replay",
+    "gate_command": "python tools/run_task_checks.py --base 705ba1e53a19fa10c149f3571910c818def47e4e",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped (Windows symlink privileges)",
+    "android": "NOT RUN: documentation-only diff"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-124/preregistration.md",
+      "storage": "git",
+      "sha256": "8ea73949114fadfc4cbaf7a3ec57cc5308fa7eb4e7df0294168845b786bfc9fa",
+      "bytes": 550
+    },
+    {
+      "path": "coordination/results/PC1X-124/REPORT.md",
+      "storage": "git",
+      "sha256": "7fc5f7c206bbc4ff99ef9c2a915734b7a4117f740a974b611008b674513d6870",
+      "bytes": 2332
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-124/witnesses.py",
+      "storage": "local_only",
+      "sha256": "d1ffd44061c5d4a548d6c6873c26f1acba06fb91b4b36c6e5bce9e1558996656",
+      "bytes": 1781
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-124/references.py",
+      "storage": "local_only",
+      "sha256": "cae7cad7e6ddc5343c4fb8f84088d70fc93965e3aaf863b056adc75c265179bf",
+      "bytes": 2400
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-124/inventory.py",
+      "storage": "local_only",
+      "sha256": "8f24cba2d0936e921a557503f6d31b4c8ddd8fc14c13885c78d5448293f05f3d",
+      "bytes": 982
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-124/inventory-private.json",
+      "storage": "local_only",
+      "sha256": "1e52ca2305b574a93cd445b97374a00a752dea108f93942ce4dc00b989c60194",
+      "bytes": 184
+    }
+  ]
+}
