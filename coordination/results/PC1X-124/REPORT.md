@@ -1,0 +1,11 @@
+# PC1X-124 — Gate LFO Shape non superato
+
+**STOP prima del replay del selettore.** Il ledger PC2 Manager Solar Lead contiene quattro osservazioni Shape LFO1 con etichette distinte: Triangle `20`, 1/4 +Tri `21`, 1/2 +Tri `22`, 3/4 +Tri `23` (codici decimali). Le tre varianti cambiano soltanto il byte relativo +52 rispetto al baseline e il reset è byte-identico. Verificati hash del ledger, dei quattro corpi e dei quattro screenshot; gli screenshot Triangle e 1/4 +Tri sono stati anche esaminati. Si tratta di evidenza PC2, non di forme sonore misurate sulla PC1X.
+
+Il prerequisito richiede riferimenti espansi ancorati per **gli stessi tre testimoni PC1X-110**. Il testimone anchor Piano & Strings ha un riferimento espanso nel contenitore 087. Il testimone discovery Stereo Grand non è presente in forma espansa nel riferimento 087; il testimone riservato Solo Grand Piano vi compare ma non in geometria espansa. Un inventario delimitato di **326 archivi `.pc2` locali** nelle directory research, sandbox PC2, dati PC2 Manager e Pc1xResearch non ha individuato Stereo Grand espanso e ha individuato un candidato Solo Grand Piano nel file locale PC1X-103. Quest'ultimo non soddisfa però il requisito di riferimento verificato: [PC1X-103](../PC1X-103/REPORT.md) registra che riapertura e risalvataggio identico non sono stati completati. La ricerca di nomi e lunghezze è solo un filtro di disponibilità, non prova identità dei descrittori.
+
+Quindi non sono disponibili tre riferimenti espansi verificati con cui accettare l'identità del blocco tag 0x14 nei testimoni 110. Non si può promuovere +6 del tag a Shape PC1 su questa base. Come preregistrato, **nessun replay della forma, variante sintetica o ricerca di offset alternativi è stato eseguito**. Non sono state fatte nuove acquisizioni GUI o prove fisiche.
+
+La singola precondizione discriminante è ottenere o individuare **riferimenti espansi verificabili per i due testimoni mancanti**, con identità, confini e gruppi DSP ancorati, o una decisione del coordinatore su un diverso disegno sperimentale indipendente. I valori GUI restano circoscritti a PC2; nessuna affermazione su routing, audio o scrivibilità PC1X.
+
+[Preregistrazione](preregistration.md) · [PC1X-110](../PC1X-110/REPORT.md) · [PC1X-103](../PC1X-103/REPORT.md) · [Manifest](manifest.json)
