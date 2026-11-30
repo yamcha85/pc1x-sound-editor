@@ -2652,7 +2652,7 @@
       "id": "PC1X-124",
       "title": "Breakthrough: decodificare il selettore della forma d'onda LFO",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-034",
         "PC1X-094",
@@ -2663,8 +2663,8 @@
       "task_file": "coordination/tasks/PC1X-124-lfo-waveform-selector-native.md",
       "result_dir": "coordination/results/PC1X-124",
       "created_at_utc": "2026-11-30T19:23:06Z",
-      "updated_at_utc": "2026-11-30T19:23:06Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-11-30T20:07:47Z",
+      "claimed_at_utc": "2026-11-30T20:07:47Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
