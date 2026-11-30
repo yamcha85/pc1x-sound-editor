@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-11-29",
+  "last_planned_date": "2026-11-30",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -2632,7 +2632,7 @@
       "id": "PC1X-123",
       "title": "Breakthrough: identificare il contesto del chiamante della lettura LISA",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-065",
         "PC1X-122"
@@ -2641,9 +2641,31 @@
       "task_file": "coordination/tasks/PC1X-123-lisa-caller-context.md",
       "result_dir": "coordination/results/PC1X-123",
       "created_at_utc": "2026-11-29T19:27:41Z",
-      "updated_at_utc": "2026-11-29T19:33:00Z",
+      "updated_at_utc": "2026-11-30T19:23:06Z",
       "claimed_at_utc": "2026-11-29T19:30:12Z",
       "submitted_at_utc": "2026-11-29T19:33:00Z",
+      "completed_at_utc": "2026-11-30T19:23:06Z",
+      "blocking_reason": null,
+      "review_note": "Accepted bounded static NO-GO, merged PR61 9ac5e2cbfdc22283fe891b52892a11ec801d98df. Chosen root reaches caller by static 18-instruction CFG path; opaque call and unanchored incoming state prevent runtime classification. A5 guard SRAM only conditional on preserved startup base, no writer/value. Suspend this LISA trail until independently anchored runtime context. PR62 draft reviewed: archived 120 trace tails add 7/11 memory events, none overlap Release cells; no new execution, no further replay on same prefix. Gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked."
+    },
+    {
+      "id": "PC1X-124",
+      "title": "Breakthrough: decodificare il selettore della forma d'onda LFO",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-034",
+        "PC1X-094",
+        "PC1X-107",
+        "PC1X-110"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-124-lfo-waveform-selector-native.md",
+      "result_dir": "coordination/results/PC1X-124",
+      "created_at_utc": "2026-11-30T19:23:06Z",
+      "updated_at_utc": "2026-11-30T19:23:06Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
