@@ -2674,7 +2674,7 @@
       "id": "PC1X-125",
       "title": "Breakthrough: verificare Shape LFO su tre Program con riferimenti espansi esistenti",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-087",
         "PC1X-094",
@@ -2686,9 +2686,30 @@
       "task_file": "coordination/tasks/PC1X-125-lfo-shape-alternate-witnesses.md",
       "result_dir": "coordination/results/PC1X-125",
       "created_at_utc": "2026-11-30T20:16:44Z",
-      "updated_at_utc": "2026-11-30T23:09:16Z",
+      "updated_at_utc": "2026-11-30T23:10:38Z",
       "claimed_at_utc": "2026-11-30T23:06:42Z",
       "submitted_at_utc": "2026-11-30T23:09:16Z",
+      "completed_at_utc": "2026-11-30T23:10:38Z",
+      "blocking_reason": null,
+      "review_note": "Accepted bounded native selector evidence, merged PR64 e473ae6f5cd296037d1513799e2a72dddfc0d6b8. Three anchored tags match expanded sections; in nine replay conditions Shape byte read and directory/indirect call target resolved, variant changes target 3/3, Min Rate control preserves it 3/3. Stops before call; no writer or audio semantics established. Code 0 unlabeled; references previously exposed, not blind independent holdout. Report, manifest, preregistration and isolated queue submission reviewed. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked. Follow anchored selected target rather than further generic search."
+    },
+    {
+      "id": "PC1X-126",
+      "title": "Breakthrough: eseguire e interpretare la routine LFO Shape selezionata",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-110",
+        "PC1X-124",
+        "PC1X-125"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-126-lfo-shape-selected-routine.md",
+      "result_dir": "coordination/results/PC1X-126",
+      "created_at_utc": "2026-11-30T23:10:38Z",
+      "updated_at_utc": "2026-11-30T23:10:38Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
