@@ -2718,7 +2718,7 @@
       "id": "PC1X-127",
       "title": "Breakthrough: ricostruire il percorso alternativo di compilazione e consumo DSP",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-064",
         "PC1X-065",
@@ -2734,8 +2734,8 @@
       "task_file": "coordination/tasks/PC1X-127-breakthrough-dsp-dispatch-dataflow.md",
       "result_dir": "coordination/results/PC1X-127",
       "created_at_utc": "2026-12-02T01:05:18Z",
-      "updated_at_utc": "2026-12-02T01:05:18Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-12-02T01:09:41Z",
+      "claimed_at_utc": "2026-12-02T01:09:41Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
