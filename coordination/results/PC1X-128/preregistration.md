@@ -1,6 +1,6 @@
 # PC1X-128 — Preregistrazione
 
-Base `736e7a2d046901c3c80f5953ff797d68d1718719`. Testimoni OS 2.02 e tag 0x14 come in PC1X-125. Prima dei replay verificare gli hash degli artefatti, l'identità di tag dei tre testimoni e i controlli PC2 archiviati. Ancorare Phase a +51 nel layer, +5 nel tag, e Shape a +52, +6 nel tag. Le varianti sono sostituzioni di byte in memoria limitate al record del singolo Program. Il replay deve leggere direttamente Phase dal record.
+Base `736e7a2d046901c3c80f5953ff797d68d1718719`. Testimoni OS 2.02 e tag 0x14 come in PC1X-125. Prima dei replay verificare gli hash degli artefatti, l'identità di tag dei tre testimoni e i controlli PC2 archiviati. Ancorare Phase a +51 nel layer espanso, +5 nel tag, e Shape a +52 nel layer espanso, +6 nel tag. Nel Program compatto la distanza dall'inizio del layer varia; usare l'identita del tag ancorato. Le varianti sono sostituzioni di byte in memoria limitate al record del singolo Program. Il replay deve leggere direttamente Phase dal record.
 
 ## Predizioni fissate prima del replay
 
