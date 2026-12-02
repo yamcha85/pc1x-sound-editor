@@ -2745,7 +2745,7 @@
       "id": "PC1X-128",
       "title": "Breakthrough: ricostruire la trasformazione fase/forma LFO e il suo output compilato",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-110",
         "PC1X-124",
@@ -2757,8 +2757,8 @@
       "task_file": "coordination/tasks/PC1X-128-lfo-phase-output-dataflow.md",
       "result_dir": "coordination/results/PC1X-128",
       "created_at_utc": "2026-12-02T07:06:17Z",
-      "updated_at_utc": "2026-12-02T07:06:17Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-12-02T19:15:35Z",
+      "claimed_at_utc": "2026-12-02T19:15:35Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
