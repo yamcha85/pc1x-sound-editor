@@ -1,0 +1,17 @@
+# PC1X-127 — Dispatch DSP e provenienza del cursore
+
+**NO-GO per il percorso alternativo su OS 2.02.** Tutte e tre le celle SRAM DSP ricevono in avvio lo stesso handler. Nei riferimenti risolti del grafo non emerge una riscrittura, identica o sostitutiva. Nel parser 0x08, entrambi i dispatch indicizzati leggono un tag alla volta. Per 0x50, 0x51 e 0x52, l'handler comune avanza A3 di 15 byte e ritorna al ciclo. Nessuna lettura o copia con origine verificata collega uno dei tre payload a un consumatore alternativo.
+
+## Evidenza verificata
+
+- **Writer.** Ricostruito il ciclo di avvio che installa 16 celle, comprese le tre DSP. Le destinazioni e il puntatore coincidono con PC1X-065. Il grafo PC1X-063 è stato ricostruito e confrontato per entry iniziali, intervalli di codice e cardinalità. Audit su 55.670 siti del grafo e 1.784 radici complessive, con le radici native del parser, dei moduli e dell'handler. Nessuna registrazione dei 28 moduli archiviati tocca le tre celle. Lo screening delle destinazioni di memoria esplicite ha risolto indirizzo e larghezza in almeno un contesto per 968 siti. Nessuna sovrapposizione con le tre celle, anche assumendo la base A5 di avvio come controllo condizionale. In 10.474 siti almeno un contesto conserva destinazione o larghezza ignota. I due conteggi possono sovrapporsi.
+- **Reader.** Il grafo del parser contiene 301 istruzioni, 18 trasferimenti diretti e 23 indiretti. Dei 21 indiretti su celle fisse, dieci coppie selezionano una risorsa di default con cursore separato oppure inoltrano il cursore live dopo il confronto con un tag diverso dai tre DSP. Il ventunesimo è l'uscita di rifiuto dell'header. Nei due indiretti indicizzati sono verificati guardia sul tag, scala della tabella, handler di avvio e ritorno al successivo caricamento del tag.
+- **Tracce archiviate.** Verificati per sovrapposizione di indirizzo e larghezza i tre intervalli da 15 byte nel layer 1 di Solar Lead, Classic E Piano e Piano & Strings. PC1X-068 registra per ciascuno tre letture di un byte ai tag, zero letture interne nella coda di compilazione e zero letture originali DSP nel tratto runtime archiviato. Nei sette replay Solar Lead di PC1X-119 ricorrono le stesse tre letture dei tag e zero letture interne. Le variazioni singole e congiunta lasciano invariati i 350 byte compilati. Il controllo adiacente ne cambia due.
+
+## Decisione
+
+L'audit del cursore ha isolato un confronto a un byte con displacement negativo rispetto ad A3. Percorso a ritroso su 56 istruzioni fino a otto siti di chiamata e ispezione locale delle loro due destinazioni dirette, per 88 istruzioni complessive. Una destinazione usa un argomento su stack. L'altra contiene tre chiamate per cui la provenienza del cursore al ritorno resta irrisolta. Il confronto non si può collocare in un intervallo DSP dei testimoni. Nessun candidato ha superato la soglia per nuovi replay e Piano & Strings è rimasto riservato. L'audit dei writer lascia aperte basi indicizzate o propagate da chiamate e scritture implicite fuori dal filtro.
+
+**Precondizione per riaprire.** Dimostrare a un trasferimento nativo il collegamento tra indirizzo effettivo di lettura e un byte interno di uno dei nove payload originali, attraverso il cursore o una sua copia di origine verificabile. Routing, trasformazioni dei parametri ed effetto audio restano aperti.
+
+[Grafo e scarti](graph.md) · [Preregistrazione](preregistration.md) · [Manifest](manifest.json)
