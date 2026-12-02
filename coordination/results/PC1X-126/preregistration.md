@@ -1,0 +1,5 @@
+# PC1X-126 — Preregistrazione
+
+Si riusano i tre layer e le nove condizioni di PC1X-125. Per ciascuno si richiede coincidenza di target, lookup e accessi fino alla chiamata. Si registrano maschere di conoscenza di registri e flag e si verifica il ritorno usando l'indirizzo scritto sullo stack dalla chiamata effettiva. Si segue un solo chiamato per massimo 40 istruzioni, fermandosi su stato ignoto o altra chiamata.
+
+La decodifica statica preliminare dei soli tre target indica che ricevono la word bassa di D0 dal chiamante. Previsione per i valori realmente osservati: per codice 0 la word viene azzerata. Per 20 si raddoppia la word e si complementa in caso di overflow signed. Per 21 segue uno spostamento aritmetico a destra di un bit, somma 0x4000 e spostamento aritmetico di due bit. Ogni routine forma inoltre un indirizzo distinto in A0. Il controllo Min Rate deve lasciare stabile il target. Si confronteranno anche gli ingressi effettivi prima di attribuire qualsiasi differenza di risultato. La prova si arresta al ritorno senza attribuire una forma periodica ai dati.
