@@ -1,0 +1,7 @@
+# PC1X-127 — Preregistrazione
+
+Fissare le tre celle SRAM derivate da base e stride di PC1X-065 per i tag 0x50/51/52, con ampiezza di quattro byte per cella. Nei layer 1 dei tre Program ancorati da 087/125, usare le tre sezioni DSP da 16 byte a partire dai tag nativi. Per ciascuna il payload ammissibile è l'intervallo +1..+15. Piano & Strings è riservato. Gli indirizzi effettivi saranno registrati localmente.
+
+H1 parte dalle scritture ancorate di startup e dal grafo 063/065 già recuperato. Contare writer che raggiungono una cella anche per sovrapposizione. Per indirizzi derivati verificare l'origine della base e l'ampiezza. Distinguere setup, riscrittura identica e sostituzione. Annotare indirezioni e alias irrisolti. Se non emerge una sostituzione con radice, writer e ordine verificabili, passare una volta a H2.
+
+H2 parte dal gestore 0x08 e dalle destinazioni già risolte. Seguire il cursore A3 e alias verificabili. Un candidato richiede un accesso interno al payload oppure una copia con origine conservata. Scartare letture del tag, avanzamenti, formazione di indirizzi, e trasferimenti senza target o con cursore non ancorato. Ordinare i candidati prima del replay per radice indipendente, writer o lettura risolti e indirizzo crescente. Massimo due candidati, 120 istruzioni di dataflow e due chiamanti risolti per candidato. Un percorso teorico non giustifica stati inventati. Solo dopo un consumo verificato, congelare predizioni e controlli e applicare il budget di 12 replay della scheda.
