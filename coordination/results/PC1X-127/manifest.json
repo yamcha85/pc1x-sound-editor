@@ -1,0 +1,100 @@
+{
+  "task": "PC1X-127",
+  "base_main": "90b2e4caf8f9a2b10707a83aba6a62bfaa9affee",
+  "initial_main": "93518683f0977e31e01b60851fc9254f2bd1d5a0",
+  "preregistration_commit": "e0cfc26ef28f5f0fc695a2fe26b91ef9cc6d9b94",
+  "tested_source_commit": "bb8101e32528a3c382a340754f7110488bee006c",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "graph_sha256": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "strict_replay_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+    "multifield_replay_sha256": "437f2f28f190ff61eb89390732494aa09cd9a371a998353ce1d49f37469e6b5a",
+    "witness_geometry_sha256": "301b47167957b8f35561cae0816a61e68aba7b2fd9dd0ef31cefcfbb02352183"
+  },
+  "reference_manifests": [
+    "../PC1X-063/manifest.json",
+    "../PC1X-064/manifest.json",
+    "../PC1X-065/manifest.json",
+    "../PC1X-068/manifest.json",
+    "../PC1X-119/manifest.json",
+    "../PC1X-125/manifest.json"
+  ],
+  "results": {
+    "path_decision": "NO-GO",
+    "initial_dsp_cells": 3,
+    "distinct_initial_dsp_handlers": 1,
+    "recovered_instructions": 55670,
+    "scanned_roots": 1784,
+    "resolved_explicit_destination_sites": 968,
+    "sites_with_unresolved_destination_or_width": 10474,
+    "overlapping_resolved_destinations": 0,
+    "native_registrations_for_dsp_cells": 0,
+    "parser_instructions": 301,
+    "fixed_dispatches": 21,
+    "indexed_dispatches": 2,
+    "lookback_instructions_inspected": 88,
+    "lookback_destinations_inspected": 2,
+    "witnesses_with_confirmed_intervals": 3,
+    "archived_compile_traces_checked": {
+      "PC1X-068": 3,
+      "PC1X-119": 7
+    },
+    "archived_compile_payload_reads": 0,
+    "new_replays": 0,
+    "eligible_candidates": 0
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 90b2e4caf8f9a2b10707a83aba6a62bfaa9affee",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN (documentation/queue-only diff)",
+    "reproduction": "From the task worktree with PYTHONPATH set to its root, run local PC1X-127/writers.py and PC1X-127/cursor.py with the PC1X-062 research interpreter. Supply a separate fresh private JSON output path to each script."
+  },
+  "artifacts": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-127/writers.py",
+      "storage": "local_only",
+      "bytes": 6806,
+      "sha256": "1b8a3bfa548899b49c3e4b113ab63c3432195925d52996d24de90d9a20e92bc9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-127/writers.json",
+      "storage": "local_only",
+      "bytes": 137252,
+      "sha256": "f875a3c508fa0716d3a39bbdf776c0f2509c1253fd72e2af614a78ad0f762ce8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-127/cursor.py",
+      "storage": "local_only",
+      "bytes": 13344,
+      "sha256": "180604f82c0f4d4847a90853870021fd95bcda9b5ce915d3bfb94281aa6b95b2"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-127/cursor-audit.json",
+      "storage": "local_only",
+      "bytes": 4565,
+      "sha256": "e189a0caf93b1e0b3e504604f4b9e76d3ccab6026f07be259f8fa383aaff0a6a"
+    },
+    {
+      "path": "coordination/results/PC1X-127/REPORT.md",
+      "storage": "git",
+      "bytes": 3454,
+      "sha256": "c5dd5ad5eaf2f01ac97faeb6c8307b6b560e9e4745cff0bf70bf1f5e0b77b426"
+    },
+    {
+      "path": "coordination/results/PC1X-127/graph.md",
+      "storage": "git",
+      "bytes": 1735,
+      "sha256": "fed784b686a3c76463c75fefce7901c1cda31196a397097d09d67ad03976aa9b"
+    },
+    {
+      "path": "coordination/results/PC1X-127/preregistration.md",
+      "storage": "git",
+      "bytes": 1516,
+      "sha256": "e417101f8ad0c6d01694fde82c64e2f09c1b58505a330fd25efa666916fbacc6"
+    }
+  ]
+}
