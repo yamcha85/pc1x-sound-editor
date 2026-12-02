@@ -2697,7 +2697,7 @@
       "id": "PC1X-126",
       "title": "Breakthrough: eseguire e interpretare la routine LFO Shape selezionata",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-110",
         "PC1X-124",
@@ -2707,9 +2707,9 @@
       "task_file": "coordination/tasks/PC1X-126-lfo-shape-selected-routine.md",
       "result_dir": "coordination/results/PC1X-126",
       "created_at_utc": "2026-11-30T23:10:38Z",
-      "updated_at_utc": "2026-12-02T01:02:03Z",
+      "updated_at_utc": "2026-12-02T01:04:17Z",
       "claimed_at_utc": "2026-12-02T01:02:03Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-12-02T01:04:17Z",
       "completed_at_utc": null,
       "blocking_reason": null
     }
