@@ -1,0 +1,22 @@
+{
+  "task": "C-PC1X-069",
+  "base_main": "6e9888aca353c54a61c10d4b94edcb696181cbc4",
+  "source": {
+    "repository": "https://github.com/tweakoz/orkid",
+    "tree": "a8490457e7adaa45a7b7dc976ef63d8abde909f7",
+    "blob": "dd3eceb8908f88224c0490e0f500c9a8cde14ca3"
+  },
+  "atlas_blob": "bf416221355aa2aebd9e721d668e372bb3a0ce30",
+  "results": {
+    "entries": 27,
+    "observations": 8,
+    "exact_matches": 0,
+    "missing": 0
+  },
+  "verification": {
+    "independent_metadata_comparison": true,
+    "raw_replay": false,
+    "gate": false,
+    "hardware": false
+  }
+}

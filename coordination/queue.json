@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-11-30",
+  "last_planned_date": "2026-12-02",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -2697,7 +2697,7 @@
       "id": "PC1X-126",
       "title": "Breakthrough: eseguire e interpretare la routine LFO Shape selezionata",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-110",
         "PC1X-124",
@@ -2707,9 +2707,36 @@
       "task_file": "coordination/tasks/PC1X-126-lfo-shape-selected-routine.md",
       "result_dir": "coordination/results/PC1X-126",
       "created_at_utc": "2026-11-30T23:10:38Z",
-      "updated_at_utc": "2026-12-02T01:04:17Z",
+      "updated_at_utc": "2026-12-02T01:05:18Z",
       "claimed_at_utc": "2026-12-02T01:02:03Z",
       "submitted_at_utc": "2026-12-02T01:04:17Z",
+      "completed_at_utc": "2026-12-02T01:05:18Z",
+      "blocking_reason": null,
+      "review_note": "Accepted bounded routine execution; merged PR65 6e9888aca353c54a61c10d4b94edcb696181cbc4. Nine calls return in 3–7 instructions with stack provenance; phase zero only. Solar 20→21 D0.w 0→4096, others 0→0; returned A0 changes 3/3, Min Rate control stable 3/3. No waveform or downstream use established. Report, manifest, preregistration and isolated submission reviewed. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun. Independently checked CI runs 46784246583/46784246520: both success, actual runners and 7/8 steps. Android omitted from local docs-only gate."
+    },
+    {
+      "id": "PC1X-127",
+      "title": "Breakthrough: ricostruire il percorso alternativo di compilazione e consumo DSP",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-065",
+        "PC1X-066",
+        "PC1X-068",
+        "PC1X-069",
+        "PC1X-117",
+        "PC1X-119",
+        "PC1X-125",
+        "PC1X-126"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-127-breakthrough-dsp-dispatch-dataflow.md",
+      "result_dir": "coordination/results/PC1X-127",
+      "created_at_utc": "2026-12-02T01:05:18Z",
+      "updated_at_utc": "2026-12-02T01:05:18Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
