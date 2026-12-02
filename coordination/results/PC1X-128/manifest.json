@@ -1,0 +1,82 @@
+{
+  "task": "PC1X-128",
+  "base_main": "736e7a2d046901c3c80f5953ff797d68d1718719",
+  "preregistration_commit": "f2722dfadb9cf413465d537fc637eb4d576793c9",
+  "tested_source_commit": "f28a8b654beae3d7a0b83f9a3722f08e34be5e48",
+  "reference_manifests": [
+    "../PC1X-124/manifest.json",
+    "../PC1X-125/manifest.json",
+    "../PC1X-126/manifest.json"
+  ],
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+    "expanded_pc2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "lfo_ledger_sha256": "ef20a98e987ee2448fefbb98158ab9a22f4807df8fb253007910614aff647198",
+    "atlas_git_sha256": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4"
+  },
+  "results": {
+    "status": "GO_SCOPED_COMPILER",
+    "verified_prior_artifacts": {
+      "125": 7,
+      "126": 4
+    },
+    "tag_matches": 3,
+    "solar_attempts": 10,
+    "solar_diagnostic_baselines_without_saved_trace": 1,
+    "solar_grid_matches": 8,
+    "solar_grid_predictions": 8,
+    "archived_baseline_match": true,
+    "min_rate_control_stable": true,
+    "reserved_matches": 2,
+    "reserved_predictions": 2,
+    "continued_conditions": 11,
+    "anchored_store_instructions": 22,
+    "additional_calls": 0,
+    "same_value_writer_controls": 2,
+    "runtime_consumer": "UNKNOWN",
+    "audio_semantics": "UNKNOWN"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 736e7a2d046901c3c80f5953ff797d68d1718719",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "From the task worktree with PYTHONPATH set to its root, run private replay.py with the PC1X-062 research interpreter and supply a new output path alongside the script. It runs 9 Solar Lead and 2 Piano & Strings conditions and compares the Solar Lead baseline with PC1X-126."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-128/REPORT.md",
+      "storage": "git",
+      "bytes": 2685,
+      "sha256": "850419b06c563b0322629308ef7f831fffde7c2e15c6dc399c35c46cf759e8d9"
+    },
+    {
+      "path": "coordination/results/PC1X-128/summary.md",
+      "storage": "git",
+      "bytes": 2603,
+      "sha256": "ff34c0f89bd69d86cff059a545224a6a971641126f3ef48605643a86a8ea6466"
+    },
+    {
+      "path": "coordination/results/PC1X-128/preregistration.md",
+      "storage": "git",
+      "bytes": 3612,
+      "sha256": "f0e12bda7f53a68089f2e7ba5ebd32d958b2b8752346027ecb29e1dfc5583170"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-128/replay.py",
+      "storage": "local_only",
+      "bytes": 20128,
+      "sha256": "9c7b2111acb151edd28fe13d5f24026dac9fe75548b177b3a544ad483120224a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-128/replay.json",
+      "storage": "local_only",
+      "bytes": 89209,
+      "sha256": "1b9e79c5d5756148ebcf6d6a9eae198f0c6f06791054521276f9017fffd5d6fd"
+    }
+  ]
+}
