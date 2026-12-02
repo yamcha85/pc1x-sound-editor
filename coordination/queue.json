@@ -2718,7 +2718,7 @@
       "id": "PC1X-127",
       "title": "Breakthrough: ricostruire il percorso alternativo di compilazione e consumo DSP",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-065",
@@ -2734,9 +2734,32 @@
       "task_file": "coordination/tasks/PC1X-127-breakthrough-dsp-dispatch-dataflow.md",
       "result_dir": "coordination/results/PC1X-127",
       "created_at_utc": "2026-12-02T01:05:18Z",
-      "updated_at_utc": "2026-12-02T01:18:46Z",
+      "updated_at_utc": "2026-12-02T07:06:17Z",
       "claimed_at_utc": "2026-12-02T01:09:41Z",
       "submitted_at_utc": "2026-12-02T01:18:46Z",
+      "completed_at_utc": "2026-12-02T07:06:17Z",
+      "blocking_reason": null,
+      "review_note": "Accepted bounded NO-GO, merged PR66 cb3edb8ae6cfe0016ed67741a5a36d3c41aa45d3. Startup installs common skip handler; no overlapping writes among 968 sites resolved in at least one context, 10474 sites have unresolved destination or width in at least one context (counts may overlap). Both indexed dispatches skip 15 payload bytes. Archived 068/119 trace audit confirms no internal reads; lookback cursor provenance unresolved after 88 inspected instructions. No eligible candidates/new replays; no independent raw rerun. Report, graph, manifest and preregistration reviewed. Static audit does not rule out alternate paths. Local gate 11/11, 466 pass +2 skip reported. Independently checked CI runs 46786240638/46786240656 actual runners and 7/8 steps, success. Suspend this DSP route until independently anchored payload reader or writer evidence."
+    },
+    {
+      "id": "PC1X-128",
+      "title": "Breakthrough: ricostruire la trasformazione fase/forma LFO e il suo output compilato",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-110",
+        "PC1X-124",
+        "PC1X-125",
+        "PC1X-126",
+        "PC1X-127"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-128-lfo-phase-output-dataflow.md",
+      "result_dir": "coordination/results/PC1X-128",
+      "created_at_utc": "2026-12-02T07:06:17Z",
+      "updated_at_utc": "2026-12-02T07:06:17Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
