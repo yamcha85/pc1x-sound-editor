@@ -1,0 +1,66 @@
+{
+  "task": "PC1X-126",
+  "base_main": "a9fa65ae91bac696e2b8a8f36db98d743f9abdb4",
+  "preregistration_commit": "e2759a59774f664e0f84e5d602a3893c238400d0",
+  "tested_source_commit": "6ba532dc5259c0f9035adab9ecaaf8049ee74a0e",
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+    "expanded_pc2_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "lfo_ledger_sha256": "ef20a98e987ee2448fefbb98158ab9a22f4807df8fb253007910614aff647198"
+  },
+  "reference_manifests": [
+    "../PC1X-110/manifest.json",
+    "../PC1X-125/manifest.json"
+  ],
+  "results": {
+    "replays": 9,
+    "verified_returns": 9,
+    "caller_trace_matches": 9,
+    "phase_byte": 0,
+    "steps": [
+      3,
+      7
+    ],
+    "shape_changes_word": 1,
+    "shape_changes_returned_address": 3,
+    "min_rate_stable": 3,
+    "audio_semantics": "UNKNOWN"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base a9fa65ae91bac696e2b8a8f36db98d743f9abdb4",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation-only diff",
+    "reproduction": "From the task worktree with PYTHONPATH set to its root, run local PC1X-126/replay.py using the PC1X-062 research interpreter and supply a fresh private output path."
+  },
+  "artifacts": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-126/replay.py",
+      "storage": "local_only",
+      "bytes": 6109,
+      "sha256": "c188fa08ee30fb76742855494b6153de5cc2e0fef2088ab1cb187c8594df329b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-126/replay.json",
+      "storage": "local_only",
+      "bytes": 59899,
+      "sha256": "a2c3226f31fec43fad1e4733822b9b2c72bed1f5be139471fad0cf12a932897d"
+    },
+    {
+      "path": "coordination/results/PC1X-126/REPORT.md",
+      "storage": "git",
+      "bytes": 2251,
+      "sha256": "30fadb46d312b09e0e478c658b443b324303965ebac65092346e4d94c192d7b7"
+    },
+    {
+      "path": "coordination/results/PC1X-126/preregistration.md",
+      "storage": "git",
+      "bytes": 1084,
+      "sha256": "9ace408c32ecfc54f159a618e871d62c8059407a83a290c4bc3aae3cad20eb98"
+    }
+  ]
+}
