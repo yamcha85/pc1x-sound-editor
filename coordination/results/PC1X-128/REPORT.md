@@ -1,0 +1,13 @@
+# PC1X-128 — Phase e Shape LFO1 nel compilatore OS 2.02
+
+**GO circoscritto alla compilazione.** Su Solar Lead, la word restituita dalla routine coincide con la predizione in tutte le otto combinazioni Shape 20/21 × Phase 0…3. Le prime due istruzioni al ritorno copiano il puntatore lungo A0 a +4 e la word D0.w a +16 del blocco LFO compilato. Entrambe le scritture sono state osservate in tutte le 11 condizioni registrate, comprese due su Piano & Strings. [Tabella, grafo e scheda di prova](summary.md).
+
+La geometria di PC1X-125 è stata ricostruita per tre Program confrontando gli otto byte del tag 0x14 compatto con la sezione del layer espanso. Separatamente, sono stati verificati gli 11 artefatti indicizzati nei manifest 125/126, l'atlante v0.14 e il ledger PC2 riusato da PC1X-124, inclusi gli hash dei corpi e screenshot, le sei varianti isolate e i due reset esatti. Il replay legge direttamente Phase e Shape dal record. La fase è mascherata, ruotata, depositata a +14 e passata alla routine con la word completamente nota. Il ritorno è verificato tramite la provenienza dei quattro byte sullo stack.
+
+A parità di Phase raw 0, Shape 20→21 cambia entrambi i valori scritti alle medesime destinazioni. A parità di Shape 20, Phase raw 0→1 cambia la word e conserva il puntatore. Il controllo Min Rate conserva entrambi i valori e le destinazioni. Il controllo sintetico su una copia dello stato conferma per entrambe le celle che una riscrittura identica cambia il writer riconosciuto dal modello. A0 e D0.w sono seguiti fino al loro primo consumo nel chiamante, per 22 istruzioni complessive e zero chiamate ulteriori.
+
+## Verifica e limiti
+
+Il primo tentativo sulla baseline ha raggiunto il ritorno previsto, ma la sonda ha intercettato il ritorno nella compilazione del prefisso e l'eccezione di arresto è uscita prima di salvare la traccia. Il tentativo conta nel limite di dieci esecuzioni Solar Lead. Le nove esecuzioni Solar Lead conservate includono la griglia e Min Rate. La baseline è stata confrontata con la traccia archiviata PC1X-126, in luogo di una ripetizione fresca con traccia completa. Le due condizioni di Piano & Strings sono state eseguite dopo i due gate, con predizioni rimaste quelle preregistrate.
+
+La prova si arresta alle copie nel blocco compilato in scratch. Restano aperti il lettore runtime del blocco, il ruolo del puntatore, la forma d'onda effettiva, la frequenza e la compatibilità OS 1.01. Il codice 0 rimane senza etichetta PC1X. Le varianti sono copie temporanee dei dati di input in memoria. I dettagli del gate locale e il commit verificato sono nel [manifest](manifest.json). [Preregistrazione](preregistration.md).
