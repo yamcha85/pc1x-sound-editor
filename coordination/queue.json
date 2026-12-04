@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-12-02",
+  "last_planned_date": "2026-12-04",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -2745,7 +2745,7 @@
       "id": "PC1X-128",
       "title": "Breakthrough: ricostruire la trasformazione fase/forma LFO e il suo output compilato",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-110",
         "PC1X-124",
@@ -2757,9 +2757,32 @@
       "task_file": "coordination/tasks/PC1X-128-lfo-phase-output-dataflow.md",
       "result_dir": "coordination/results/PC1X-128",
       "created_at_utc": "2026-12-02T07:06:17Z",
-      "updated_at_utc": "2026-12-02T19:22:55Z",
+      "updated_at_utc": "2026-12-04T18:48:35Z",
       "claimed_at_utc": "2026-12-02T19:15:35Z",
       "submitted_at_utc": "2026-12-02T19:22:55Z",
+      "completed_at_utc": "2026-12-04T18:48:35Z",
+      "blocking_reason": null,
+      "review_note": "Accepted scoped compiler GO; merged PR67 6298f9c9c56ec4abcaf366f4dd046386e63eab6f. Eight predicted grid points and two reserved predictions match; pointer and word stored at block +4/+16 in 11 recorded conditions, phase word at +14. Min Rate control stable and same-value writer controls pass. One baseline trace lost; archived 126 baseline comparison substituted for fresh repetition, within attempt budget. No runtime, audio or OS1.01 proof. Local gate 11/11, 466 pass +2 skip reported, not independently rerun. CI runs 46951325378/46951325313 verified actual runners and success. Next: independently anchored compiled LFO block consumer, not more phase grid points."
+    },
+    {
+      "id": "PC1X-129",
+      "title": "Breakthrough: identificare il primo consumatore runtime del blocco LFO compilato",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-068",
+        "PC1X-110",
+        "PC1X-125",
+        "PC1X-126",
+        "PC1X-128"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-129-lfo-compiled-block-consumer.md",
+      "result_dir": "coordination/results/PC1X-129",
+      "created_at_utc": "2026-12-04T18:48:35Z",
+      "updated_at_utc": "2026-12-04T18:48:35Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
