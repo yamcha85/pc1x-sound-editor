@@ -10,3 +10,9 @@ Base effettiva `2d447c8822146d3df7eeb50a30563cc266bdc8e8`. Casi fissati dagli ar
 - Dopo il gate dei confini, leggere solo i tre record, fino a 64 byte ciascuno, entro i propri intervalli. Confrontare header, offset e struttura del tratto puntato. Per i riferimenti ispezionare al massimo 80 istruzioni statiche già collegate dalle fonti. I metadati archiviati possono fornire ingressi e riferimenti esatti, senza rigenerare il grafo o cercare pattern. Verificare un eventuale collegamento indipendente a partire dal sito nativo, con origine, significato e destinazione. La sola copia della word lunga in voce è evidenza della propagazione, con il ruolo successivo ancora aperto.
 
 Nessun nuovo replay. Il criterio GO richiede un confine verificato e un riscontro strutturale indipendente per la struttura dichiarata. Se la classificazione vale solo per i contenitori, registrare il risultato parziale e il singolo prerequisito per classificare i puntatori interni.
+
+## Confini fissati prima dell'ispezione dei payload
+
+Il manifest locale dei confini ha SHA-256 $boundsHash. I tre record sono nella regione di sistema, tra due registrazioni ancorate da 064. La catena di lunghezze native chiude il chunk. Shape 0, 20 e 21 hanno rispettivamente 28, 68 e 84 byte. Gli ingressi compilatore sono a +12, +16 e +16. I puntatori restituiti sono a +20, +28 e +36.
+
+La lettura combina il prefisso comune fino a 10 byte, la formazione A0 con il ritorno immediatamente successivo e la coda da A0 al confine del record. Le tre finestre sono disgiunte e restano entro 64 byte per record. Eventuali ipotesi ricavate dalla coda restano subordinate a un riferimento nativo indipendente, con ricerca esatta nelle tabelle e negli archi risolti già archiviati.
