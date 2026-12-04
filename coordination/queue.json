@@ -2768,7 +2768,7 @@
       "id": "PC1X-129",
       "title": "Breakthrough: identificare il primo consumatore runtime del blocco LFO compilato",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-068",
         "PC1X-110",
@@ -2780,8 +2780,8 @@
       "task_file": "coordination/tasks/PC1X-129-lfo-compiled-block-consumer.md",
       "result_dir": "coordination/results/PC1X-129",
       "created_at_utc": "2026-12-04T18:48:35Z",
-      "updated_at_utc": "2026-12-04T18:48:35Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-12-04T21:11:40Z",
+      "claimed_at_utc": "2026-12-04T21:11:40Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
