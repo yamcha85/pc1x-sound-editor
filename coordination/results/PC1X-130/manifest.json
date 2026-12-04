@@ -1,0 +1,89 @@
+{
+  "task": "PC1X-130",
+  "base_main": "4101a09fd46b8dda81d9d8a68bbe214b45919db9",
+  "preregistration_commit": "28213cb02649f2ecb9cfd438bcd7eb4bf3d7dfe5",
+  "tested_source_commit": "3bbb3c7f21c2095973f389e8905ccd869e9dbc6d",
+  "reference_manifests": [
+    "../PC1X-065/manifest.json",
+    "../PC1X-068/manifest.json",
+    "../PC1X-128/manifest.json",
+    "../PC1X-129/manifest.json"
+  ],
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+  },
+  "results": {
+    "status": "NO_GO_BOUNDED_NO_INDEPENDENT_ANCHOR",
+    "verified_prior_references": {
+      "065": {
+        "total": 13,
+        "local": 7
+      },
+      "068": {
+        "total": 15,
+        "local": 7
+      },
+      "128": {
+        "total": 5,
+        "local": 2
+      },
+      "129": {
+        "total": 7,
+        "local": 4
+      }
+    },
+    "archived_voice_snapshots": 6,
+    "known_voice_bytes_per_snapshot": 8,
+    "distinct_note_on_writers_per_snapshot": 2,
+    "shape_return_addresses": 3,
+    "archived_note_on_transfers_examined": 145,
+    "static_dataflow_instructions": 120,
+    "resolved_callees": 2,
+    "qualified_candidates": 0,
+    "new_replays": 0,
+    "periodic_runtime_use": "UNKNOWN"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 4101a09fd46b8dda81d9d8a68bbe214b45919db9",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. Run private audit.py with a fresh output filename in the PC1X-130 private directory. The script verifies pinned archives and decodes only the recorded static windows."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-130/REPORT.md",
+      "storage": "git",
+      "bytes": 2044,
+      "sha256": "01898dbd26468c37ba0bd38c9870525215faaeb4d3166b50db976d37bb30fcc7"
+    },
+    {
+      "path": "coordination/results/PC1X-130/graph.md",
+      "storage": "git",
+      "bytes": 2208,
+      "sha256": "953fabe341e0af505f453b6c5613716f5feddf49c0058ddfb6ccdb80b6218877"
+    },
+    {
+      "path": "coordination/results/PC1X-130/preregistration.md",
+      "storage": "git",
+      "bytes": 2597,
+      "sha256": "2700aa03e5462d46245fa64f12af74f62c633de2c890a846dafafbc867dd2c4c"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-130/audit.py",
+      "storage": "local_only",
+      "bytes": 12258,
+      "sha256": "702ede1a6584ddb517f841fde97ccfa675ad336bc30b97a9d321ad40e033aeda"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-130/audit.json",
+      "storage": "local_only",
+      "bytes": 19282,
+      "sha256": "9e60b57a68b3771c8522a188ec2b8d9503282e16cd51282ed5b1742a42638804"
+    }
+  ]
+}
