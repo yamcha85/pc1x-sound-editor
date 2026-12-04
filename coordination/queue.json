@@ -2768,7 +2768,7 @@
       "id": "PC1X-129",
       "title": "Breakthrough: identificare il primo consumatore runtime del blocco LFO compilato",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-068",
         "PC1X-110",
@@ -2780,9 +2780,33 @@
       "task_file": "coordination/tasks/PC1X-129-lfo-compiled-block-consumer.md",
       "result_dir": "coordination/results/PC1X-129",
       "created_at_utc": "2026-12-04T18:48:35Z",
-      "updated_at_utc": "2026-12-04T21:18:50Z",
+      "updated_at_utc": "2026-12-04T21:31:49Z",
       "claimed_at_utc": "2026-12-04T21:11:40Z",
       "submitted_at_utc": "2026-12-04T21:18:50Z",
+      "completed_at_utc": "2026-12-04T21:31:49Z",
+      "blocking_reason": null,
+      "review_note": "Accepted scoped Note On transfer evidence; merged PR68 b12a09f8160e96276d7325e4818b32b471270a59. Six ordinary conditions preserve compiler writers for eight bytes copied into voice scratch. Shape pointer and combined phase/word copy distinguished; Min Rate control stable, same-value writer and wrong-origin controls rejected. Preliminary baseline trace selector stopped before callback instructions and was corrected without changing conditions. Seven distinct conditions, 69 callback instructions. No periodic consumption/audio/OS1.01 proof. Local gate 11/11, 466 pass +2 skip reported, not independently rerun. CI runs 47427465030/47427465068 verified actual runners and success. Next: independently anchored periodic voice consumer rather than extending Note On blindly."
+    },
+    {
+      "id": "PC1X-130",
+      "title": "Breakthrough: ancorare il consumatore periodico LFO nella struttura voce",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-065",
+        "PC1X-068",
+        "PC1X-125",
+        "PC1X-126",
+        "PC1X-128",
+        "PC1X-129"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-130-lfo-voice-periodic-consumer.md",
+      "result_dir": "coordination/results/PC1X-130",
+      "created_at_utc": "2026-12-04T21:31:49Z",
+      "updated_at_utc": "2026-12-04T21:31:49Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
