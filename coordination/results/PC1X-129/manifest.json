@@ -1,0 +1,109 @@
+{
+  "task": "PC1X-129",
+  "base_main": "a17cc79737c01106c0a1279379ea5fc984a1be39",
+  "preregistration_commit": "3d414d984346ca1c92b40d44a05ed1fb9f098c27",
+  "tested_source_commit": "70f2d8a235eff3891b54e1d3df4ddaa165ed2116",
+  "reference_manifests": [
+    "../PC1X-068/manifest.json",
+    "../PC1X-110/manifest.json",
+    "../PC1X-125/manifest.json",
+    "../PC1X-126/manifest.json",
+    "../PC1X-128/manifest.json"
+  ],
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+  },
+  "results": {
+    "status": "GO_SCOPED_NOTE_ON_COPIES",
+    "verified_prior_references": {
+      "068": {
+        "total": 15,
+        "local": 7
+      },
+      "110": {
+        "total": 6,
+        "local": 4
+      },
+      "125": {
+        "total": 7,
+        "local": 5
+      },
+      "126": {
+        "total": 4,
+        "local": 2
+      },
+      "128": {
+        "total": 5,
+        "local": 2
+      }
+    },
+    "distinct_conditions": 7,
+    "preliminary_same_condition_stopped_before_callback": 1,
+    "ordinary_conditions": 6,
+    "reserved_conditions": 2,
+    "root_and_callback_writer_matches_in_ordinary_conditions": 6,
+    "pointer_copies_with_verified_provenance": 6,
+    "joint_phase_and_word_copies_with_verified_provenance": 6,
+    "same_value_writer_control_rejected_by_provenance": true,
+    "wrong_origin_static_control_rejected": 1,
+    "callback_window_instructions": 69,
+    "calls_per_ordinary_condition_after_callback_entry": 1,
+    "periodic_runtime_use": "UNKNOWN",
+    "audio_semantics": "UNKNOWN"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base a17cc79737c01106c0a1279379ea5fc984a1be39",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Use the PC1X-062 research interpreter from the task worktree with PYTHONPATH set to its root. The private audit.py revalidates the archived input hashes and anchor. The private replay.py imports that audit and runs the registered seven conditions. Supply a fresh output filename in the PC1X-129 private directory."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-129/REPORT.md",
+      "storage": "git",
+      "bytes": 2563,
+      "sha256": "8edd12ae3cb19c75376f73bb8e020b838580f47410a7a716cd800cb4176d019f"
+    },
+    {
+      "path": "coordination/results/PC1X-129/graph.md",
+      "storage": "git",
+      "bytes": 2595,
+      "sha256": "b02ffb4d1006f7b8005f9f149060b1930739f3926427f49eb4b14ec6987c9f6e"
+    },
+    {
+      "path": "coordination/results/PC1X-129/preregistration.md",
+      "storage": "git",
+      "bytes": 3245,
+      "sha256": "094845b9f280ad93613b52426e53f189b093e69d8d2a737a6af4b3a1b1754c95"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-129/audit.py",
+      "storage": "local_only",
+      "bytes": 5938,
+      "sha256": "6b72f1947269c1439182991c81cb6bb1de0e65690e7492c93f923b478cee0f3d"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-129/anchor.json",
+      "storage": "local_only",
+      "bytes": 6396,
+      "sha256": "2fb86715dad0cc912d8acb86720c931b379b2c15078795ef2948fb762ef094aa"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-129/replay.py",
+      "storage": "local_only",
+      "bytes": 14983,
+      "sha256": "4dd2edb4f41ffc42127560da6f142988fa50251c383c5dc9da1dfd745aa6efc8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-129/replay.json",
+      "storage": "local_only",
+      "bytes": 33478,
+      "sha256": "e851c4204962dadc8e2d8db05f1d5a46ffa8cfc31999a956917ec769f119ab03"
+    }
+  ]
+}
