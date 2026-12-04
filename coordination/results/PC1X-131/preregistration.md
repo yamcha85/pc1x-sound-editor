@@ -13,6 +13,6 @@ Nessun nuovo replay. Il criterio GO richiede un confine verificato e un riscontr
 
 ## Confini fissati prima dell'ispezione dei payload
 
-Il manifest locale dei confini ha SHA-256 $boundsHash. I tre record sono nella regione di sistema, tra due registrazioni ancorate da 064. La catena di lunghezze native chiude il chunk. Shape 0, 20 e 21 hanno rispettivamente 28, 68 e 84 byte. Gli ingressi compilatore sono a +12, +16 e +16. I puntatori restituiti sono a +20, +28 e +36.
+Il manifest locale dei confini ha SHA-256 da563459532cfe5e1068f86879382d49fe11d036371b26c1dce44922831ae231. I tre record sono nella regione di sistema, tra due registrazioni ancorate da 064. La catena di lunghezze native chiude il chunk. Shape 0, 20 e 21 hanno rispettivamente 28, 68 e 84 byte. Gli ingressi compilatore sono a +12, +16 e +16. I puntatori restituiti sono a +20, +28 e +36.
 
 La lettura combina il prefisso comune fino a 10 byte, la formazione A0 con il ritorno immediatamente successivo e la coda da A0 al confine del record. Le tre finestre sono disgiunte e restano entro 64 byte per record. Eventuali ipotesi ricavate dalla coda restano subordinate a un riferimento nativo indipendente, con ricerca esatta nelle tabelle e negli archi risolti già archiviati.
