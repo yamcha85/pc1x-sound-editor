@@ -1,0 +1,9 @@
+# PC1X-133 — Compilazione nativa FUN1
+
+**GO circoscritto al compilatore OS 2.02.** Il tag nativo 0x18 contiene i tre candidati FUN1 nel primo layer idoneo di Solar Lead, Classic E Piano e Piano & Strings. Il gestore legge i tre byte dal record. Function seleziona un oggetto del directory e determina un puntatore compilato. Input A e Input B diventano due word ottenute con uno shift a sinistra di tre bit. [Scheda di prova e risultati](summary.md).
+
+L'atlante, il ledger PC2, il firmware, la directory e il riferimento espanso sono stati verificati con SHA-256. Le nove varianti del ledger cambiano un solo byte e i tre reset ripristinano l'intero corpo. I gruppi DSP confermano identità e ordine di tutti gli 11 layer considerati. Il tag candidato è presente in tutti gli 11 record layer. Nei tre layer selezionati coincide per intero con la sezione espansa. I controlli di offset, layer e Program errati sono stati respinti. La confusione fra Field e Input è stata controllata sul diff misurato delle varianti PC2.
+
+I 12 replay hanno percorso 25 istruzioni del gestore ciascuno, fino al ritorno con provenienza dello stack verificata. In 3/3 casi, la variante Function cambia slot, oggetto e puntatore compilato mantenendo le word dei due Input. In 3/3 casi, Input A raw 2 produce la word 16 e lascia stabili il puntatore e Input B. In 3/3 casi, il controllo Min Rate LFO1 mantiene stabili tutte e tre le celle FUN1 seguite. Il Program riservato era già esposto per la geometria. Le predizioni sul gestore e sui writer sono state fissate prima del replay.
+
+La prova si ferma al ritorno del gestore. Equazione FUN, significato audio, periodicità, domini o etichette generali PC1X, scrivibilità e OS 1.01 restano aperti. Il gate locale e il commit verificato sono nel [manifest](manifest.json). [Preregistrazione](preregistration.md).
