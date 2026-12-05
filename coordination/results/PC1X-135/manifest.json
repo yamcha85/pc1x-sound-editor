@@ -1,0 +1,64 @@
+{
+  "task": "PC1X-135",
+  "base_main": "77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+  "preregistration_commit": "27cd124f47390c7ecc9c8a7b827cd4f4b10912d1",
+  "reference_manifests": [
+    "../PC1X-065/manifest.json",
+    "../PC1X-122/manifest.json",
+    "../PC1X-123/manifest.json",
+    "../PC1X-127/manifest.json"
+  ],
+  "results": {
+    "status": "NO_GO_NEW_NATIVE_ASIC_TRANSACTION",
+    "decoded_targets": 3,
+    "independently_corroborated_dac_inputs": 3,
+    "new_anchored_accesses": 0
+  },
+  "tested_source_commit": "ba3001c792f03bed0daf1d8bf117e34b883da279",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Verify the manufacturer drawing against the SHA-256 in sources.json, inspect sheets 2\u20135 with Poppler and compare the endpoint pin functions with AK4382 pages 3 and 10. Confirm the different designators on PC2 schematic sheets 7-4 and 7-5. The same-location word16 readback is a prospective discriminator.",
+    "submission_metadata": "The source log was validated independently and added with the manifest and queue update after the documentation gate."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-135/REPORT.md",
+      "storage": "git",
+      "bytes": 3614,
+      "sha256": "393d31deaab9e8570449ca47b780c9bc7f758f3fb0bd370c297a032dfe3110af"
+    },
+    {
+      "path": "coordination/results/PC1X-135/graph.md",
+      "storage": "git",
+      "bytes": 1561,
+      "sha256": "4fffbb0bad0c7a818869a0dce2ea664aaab8fc0f230be9111c35fa936fe91a9c"
+    },
+    {
+      "path": "coordination/results/PC1X-135/preregistration.md",
+      "storage": "git",
+      "bytes": 684,
+      "sha256": "8aaa651fb01e885529668399de2f09745ecb93a2683d90ed77e45fb745e959b0"
+    },
+    {
+      "path": "coordination/results/PC1X-135/sources.json",
+      "storage": "git",
+      "bytes": 2591,
+      "sha256": "76047b7877b89b41f266802d8aa1ef59607a057486ce4d07adf5d9d72d722505"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-135/pc1-wire-2.png",
+      "storage": "local_only",
+      "bytes": 377806,
+      "sha256": "23a6e7360a9bb8c99fabd60e00604571628484981628179ea89dcd9613897e60"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-135/pc1-wire-5.png",
+      "storage": "local_only",
+      "bytes": 159338,
+      "sha256": "abd69987b20d54620a4261cddbe262cc52b02ca242b194d699a757214a45a142"
+    }
+  ]
+}
