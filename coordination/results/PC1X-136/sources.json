@@ -21,9 +21,9 @@
     {
       "id": "motorola-tutorial",
       "title": "Motorola M68331/332 Tutorial",
-      "url": "https://www.nxp.com/docs/en/application-note/M68331_332TUT.pdf#page=43",
+      "url": "https://www.nxp.com/docs/en/application-note/M68331_332TUT.pdf#page=42",
       "version": "M68331/332TUT/D",
-      "reference": "§4.6, esempio compare GPT e assenza TPU su 68331",
+      "reference": "§4.5.2, esempio compare GPT (pp. 42–43) e §4.6, assenza TPU su MC68331 (p. 43)",
       "access": "PDF del produttore consultato presso NXP.",
       "independence": "Stesso produttore della fonte MC68331. Esempio autonomo dal firmware PC1X."
     },
