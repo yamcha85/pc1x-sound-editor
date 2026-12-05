@@ -1,0 +1,35 @@
+# PC1X-132 — Dal writer del nodo al descrittore collegato
+
+V è la base della voce scratch in PC1X-068. P è la cella del puntatore Shape, a V + 302. I valori assoluti restano nell'artefatto locale. Gli offset seguenti derivano dalle copie archiviate o dalla decodifica statica dei percorsi indicati.
+
+```text
+Dispatch di inizializzazione dal flusso compilato
+  └─ writer nativo del nodo
+       ├─ P−8    puntatore al codice del nodo
+       ├─ P−4    slot lungo inizialmente azzerato
+       └─ P      primo campo copiato dal callback Shape
+            ├─ P+12  fase, due byte
+            └─ P+14  word, due byte
+
+Codice del nodo, analisi statica condizionale
+  A3 all'ingresso = P−4 → salta lo slot lungo → salva P nel descrittore corrente
+  → carica il descrittore collegato → carica il suo cursore → fetch lungo → salto
+                                 ⋯
+            da verificare che quel cursore ripristini P nella stessa voce
+```
+
+| Percorso | Collegamento verificato | Confine |
+|---|---|---|
+| Nodo precedente alla copia | Due archi archiviati raggiungono il writer prima del callback Shape. Due postincrementi di quattro byte legano l'intestazione a P−8. Il codice scritto lì passa fra descrittori e ricarica A3. | Origine del descrittore collegato e identità del cursore ripristinato sconosciute. |
+| Pubblicazioni nella voce e collegamento del frame | Le due pubblicazioni nell'oggetto voce conservano il puntatore del flusso compilato e il relativo callback. Il frame fornisce il collegamento usato quando l'inizializzazione scrive i nodi. | Entrambi appartengono alla preparazione Note On. Raggiungibilità indipendente del flusso voce ancora aperta. |
+
+La coppia di istruzioni che legge un puntatore lungo via A3 con postincremento e salta indirettamente compare nel dispatcher compilato, nel codice del nodo e nelle sezioni Shape di PC1X-131. Operandi e larghezze coincidono. Le istanze hanno siti distinti e operano su cursori con origini diverse o ancora irrisolte.
+
+| Campo | Da P | Da A3 all'ingresso ipotizzato |
+|---|---:|---:|
+| Puntatore Shape, quattro byte | +0 | −4 |
+| Fase, due byte | +12 | +8 |
+| Word, due byte | +14 | +10 |
+| Prossimo fetch nelle sezioni Shape | +16 | +12 |
+
+I tre controlli statici, ripetuti sulle sei copie archiviate, convalidano il predicato di identità e geometria. Il Gate A richiede anche il trasferimento radicato e la provenienza del descrittore, che restano da dimostrare.
