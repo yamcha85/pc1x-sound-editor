@@ -1,0 +1,54 @@
+{
+  "task": "PC1X-136",
+  "base_main": "77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+  "preregistration_commit": "8cfffe34b6fe07b051b208c3661d6fd3528279be",
+  "reference_manifests": [
+    "../PC1X-065/manifest.json",
+    "../PC1X-128/manifest.json",
+    "../PC1X-129/manifest.json",
+    "../PC1X-130/manifest.json",
+    "../PC1X-131/manifest.json"
+  ],
+  "results": {
+    "status": "GO_TARGETED_PROVENANCE_PREDICTIONS",
+    "ranked_hypotheses": 4,
+    "peripheral_source_discriminators": 2,
+    "verified_native_scheduler_roots": 0,
+    "firmware_scans_or_replays": 0
+  },
+  "tested_source_commit": "21feb49e8bfea3ca57ef801af764af5aa51e42d2",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Read MC68331 Technical Summary section 3.2.7 and the GPT example in section 4.6 of the Motorola tutorial. Apply the prerequisite and counterexample columns to each proposed root. Values and timing remain prospective.",
+    "submission_metadata": "The source log was validated independently and added with the manifest and queue update after the documentation gate."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-136/REPORT.md",
+      "storage": "git",
+      "bytes": 3494,
+      "sha256": "d477c1b7eceabbb29eda2a7eef8ce18560a3ff4a2c1d7794a41fe838c7433353"
+    },
+    {
+      "path": "coordination/results/PC1X-136/summary.md",
+      "storage": "git",
+      "bytes": 2286,
+      "sha256": "fc0ebb44fdfea76e2041b9563805435b3994844f7e71e2f7aca1ed30aa49cc79"
+    },
+    {
+      "path": "coordination/results/PC1X-136/preregistration.md",
+      "storage": "git",
+      "bytes": 656,
+      "sha256": "29b76b47e2a9ad17000dc5a3c620108f3145ed1fadf54f85ae98f26f20048aa9"
+    },
+    {
+      "path": "coordination/results/PC1X-136/sources.json",
+      "storage": "git",
+      "bytes": 2619,
+      "sha256": "f04d6c9c859d846a0b838f234baca91c17e485c42f5ebf1f8bf322975458ab21"
+    }
+  ]
+}

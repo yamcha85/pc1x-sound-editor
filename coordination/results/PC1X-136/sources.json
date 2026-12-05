@@ -1,0 +1,58 @@
+{
+  "task": "PC1X-136",
+  "consulted_on": "2026-12-06",
+  "timezone": "Europe/Rome",
+  "query_log": [
+    "Kurzweil modulation update control rate LFO envelope update DSP",
+    "Kurzweil voice control processor synthesis patent threaded synthesis control program",
+    "Bernd Paysan direct threaded code instruction pointer interpreter threaded code Bell 1973",
+    "MC68331 periodic interrupt timer TPU user manual core NXP periodic interrupt"
+  ],
+  "sources": [
+    {
+      "id": "mc68331",
+      "title": "Motorola MC68331 Technical Summary",
+      "url": "https://www.nxp.com/docs/en/data-sheet/MC68331TS.pdf#page=21",
+      "version": "MC68331TS/D Rev. 2",
+      "reference": "§3.2.7, PIT e vettore",
+      "access": "PDF del produttore consultato presso NXP.",
+      "independence": "Fonte primaria CPU, indipendente dal firmware Kurzweil."
+    },
+    {
+      "id": "motorola-tutorial",
+      "title": "Motorola M68331/332 Tutorial",
+      "url": "https://www.nxp.com/docs/en/application-note/M68331_332TUT.pdf#page=43",
+      "version": "M68331/332TUT/D",
+      "reference": "§4.6, esempio compare GPT e assenza TPU su 68331",
+      "access": "PDF del produttore consultato presso NXP.",
+      "independence": "Stesso produttore della fonte MC68331. Esempio autonomo dal firmware PC1X."
+    },
+    {
+      "id": "gforth",
+      "title": "Gforth, Threaded code",
+      "url": "https://gforth.org/manual/1.0/Threaded-code.html",
+      "version": "Manuale Gforth 1.0",
+      "reference": "Threaded code, rappresentazioni immediate e indirect-threaded",
+      "access": "Documentazione ufficiale del progetto consultata.",
+      "independence": "Fonte primaria per Gforth, indipendente dal modello Kurzweil."
+    },
+    {
+      "id": "rodgers",
+      "title": "Rodgers Instrument, US5262581A",
+      "url": "https://patents.google.com/patent/US5262581A/en",
+      "version": "Priorità 1990-11-09, pubblicazione 1993-11-16",
+      "reference": "Background e Description of the Preferred Embodiment, visita ai tone generators e avanzamento del segnale",
+      "access": "Testo del brevetto consultato.",
+      "independence": "Altro progettista. Analogia fra messa a servizio e generazione dei campioni."
+    },
+    {
+      "id": "pc2-guide",
+      "title": "Kurzweil PC2 Musician's Guide",
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/pc2kbd.pdf#page=111",
+      "version": "910345 Rev. A, ©2000",
+      "reference": "Cap. 5, p. 5-31, Clock / Transmit Clock",
+      "access": "Manuale ufficiale PDF consultato.",
+      "independence": "Fonte primaria su modalità MIDI/arp del PC2."
+    }
+  ]
+}
