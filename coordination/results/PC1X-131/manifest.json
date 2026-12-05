@@ -1,0 +1,119 @@
+{
+  "task": "PC1X-131",
+  "base_main": "2d447c8822146d3df7eeb50a30563cc266bdc8e8",
+  "preregistration_commit": "7082a01634bc5ba1274bf9c3220f33b93c30797b",
+  "tested_source_commit": "b804932ba38c932aec2028c9de70c49e761e58ba",
+  "reference_manifests": [
+    "../PC1X-063/manifest.json",
+    "../PC1X-065/manifest.json",
+    "../PC1X-125/manifest.json",
+    "../PC1X-126/manifest.json",
+    "../PC1X-128/manifest.json",
+    "../PC1X-129/manifest.json",
+    "../PC1X-130/manifest.json"
+  ],
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+    "historical_code_graph_sha256": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9",
+    "frozen_object_bounds_sha256": "da563459532cfe5e1068f86879382d49fe11d036371b26c1dce44922831ae231"
+  },
+  "results": {
+    "status": "PARTIAL_VERIFIED_CONTAINERS_UNKNOWN_EXECUTABLE_ENTRY",
+    "verified_prior_references": {
+      "065": {
+        "total": 13,
+        "local": 7
+      },
+      "125": {
+        "total": 7,
+        "local": 5
+      },
+      "126": {
+        "total": 4,
+        "local": 2
+      },
+      "128": {
+        "total": 5,
+        "local": 2
+      },
+      "129": {
+        "total": 7,
+        "local": 4
+      },
+      "130": {
+        "total": 5,
+        "local": 2
+      }
+    },
+    "independently_pinned_historical_graphs": 1,
+    "bounded_shape_records": 3,
+    "system_chunk_headers_checked": 45,
+    "inspected_bytes_by_shape": {
+      "0": 24,
+      "20": 56,
+      "21": 64
+    },
+    "static_instructions": 48,
+    "internal_branch_targets_verified": 4,
+    "matched_known_threaded_dispatch_structure": true,
+    "negative_controls_rejected": 9,
+    "independently_anchored_return_entries": 0,
+    "periodic_runtime_use": "UNKNOWN",
+    "new_replays": 0
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 2d447c8822146d3df7eeb50a30563cc266bdc8e8",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. Run private bounds.py with a fresh private filename to verify the record boundaries and digest. Run private classify.py with a new output filename to inspect the pinned bounds.json and compare structures."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-131/REPORT.md",
+      "storage": "git",
+      "bytes": 2817,
+      "sha256": "3e36562c65cc35f68cd2ff23b13b4e7fd01d87d6b3ade7a209c1e5447317147e"
+    },
+    {
+      "path": "coordination/results/PC1X-131/summary.md",
+      "storage": "git",
+      "bytes": 2160,
+      "sha256": "a36298d80d2a0897d7c3de0c2b7eee3f8bfe77cfc01f943228ea3fdf320857b3"
+    },
+    {
+      "path": "coordination/results/PC1X-131/preregistration.md",
+      "storage": "git",
+      "bytes": 3709,
+      "sha256": "ea3c72f489facc0edca4c308c411d3c142a41dd0c30de2479d87e476441d9f16"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-131/bounds.py",
+      "storage": "local_only",
+      "bytes": 10823,
+      "sha256": "14bbab131b88510f5830ede3f92bd899c311ae10edf0e13da2f9d1aa09f243e8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-131/bounds.json",
+      "storage": "local_only",
+      "bytes": 3632,
+      "sha256": "da563459532cfe5e1068f86879382d49fe11d036371b26c1dce44922831ae231"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-131/classify.py",
+      "storage": "local_only",
+      "bytes": 9091,
+      "sha256": "6035bacbe5acbddfd899f1fba84c380d335bb253faea361c26781415235e3c8c"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-131/classification.json",
+      "storage": "local_only",
+      "bytes": 7589,
+      "sha256": "64a5e31152c60ee68b694109ab57938b6fee75260026d70b3ece1249fa9dafd4"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# PC1X-131 — Preregistrazione di identità e confini degli oggetti Shape
+
+Base effettiva `2d447c8822146d3df7eeb50a30563cc266bdc8e8`. Casi fissati dagli archivi 125/126/128/129/130. Shape 0, 20 e 21, un indirizzo A0 restituito per codice, con writer e destinazione archiviati. I tre valori si confrontano con la mappa 065 e il grafo 063 già recuperato. Ogni indirizzo assoluto e byte proprietario resta locale.
+
+## Confini e criteri
+
+- Il record esterno si identifica tramite la voce Shape osservata in directory da 125. L'intervallo deve venire dalla geometria della regione di sistema ancorata da 064, dal chunk dichiarato e dalla catena dei soli header a partire da un record già registrato. Tipo, ID e lunghezza del record devono concordare con il puntatore in directory, e il successore deve cadere esattamente sul confine imposto dalla lunghezza. I confini saranno fissati in un artefatto locale prima di leggere i payload. Il ramo factory Program e i confini costruiti dal solo valore A0 non sono autorità.
+- Distinguere il record intero, la routine raggiunta dalla chiamata indiretta, l'indirizzo restituito e un'eventuale seconda struttura interna. Un punto è un ingresso di codice verificato solo se un riferimento indipendente lo identifica come destinazione eseguibile o come voce nativamente tipizzata. Un descrittore o una tabella richiedono un riferimento strutturale indipendente che spieghi campi o larghezze. Decodificabilità, ricorrenze numeriche e prossimità a un ritorno sono indizi. Il record delimitato con tipo noto può costituire una classificazione del contenitore lasciando UNKNOWN il sottoggetto.
+- Controlli negativi per ciascun record. Traslare di due byte il puntatore in directory e il puntatore restituito nelle verifiche di identità. Traslare di due byte il confine terminale proposto. La regione Flash può restare invariata, ma identità e intervallo esatto devono fallire. Verificare anche la separazione da callback Note On e routine di ingresso.
+- Dopo il gate dei confini, leggere solo i tre record, fino a 64 byte ciascuno, entro i propri intervalli. Confrontare header, offset e struttura del tratto puntato. Per i riferimenti ispezionare al massimo 80 istruzioni statiche già collegate dalle fonti. I metadati archiviati possono fornire ingressi e riferimenti esatti, senza rigenerare il grafo o cercare pattern. Verificare un eventuale collegamento indipendente a partire dal sito nativo, con origine, significato e destinazione. La sola copia della word lunga in voce è evidenza della propagazione, con il ruolo successivo ancora aperto.
+
+Nessun nuovo replay. Il criterio GO richiede un confine verificato e un riscontro strutturale indipendente per la struttura dichiarata. Se la classificazione vale solo per i contenitori, registrare il risultato parziale e il singolo prerequisito per classificare i puntatori interni.
+
+## Confini fissati prima dell'ispezione dei payload
+
+Il manifest locale dei confini ha SHA-256 da563459532cfe5e1068f86879382d49fe11d036371b26c1dce44922831ae231. I tre record sono nella regione di sistema, tra due registrazioni ancorate da 064. La catena di lunghezze native chiude il chunk. Shape 0, 20 e 21 hanno rispettivamente 28, 68 e 84 byte. Gli ingressi compilatore sono a +12, +16 e +16. I puntatori restituiti sono a +20, +28 e +36.
+
+La lettura combina il prefisso comune fino a 10 byte, la formazione A0 con il ritorno immediatamente successivo e la coda da A0 al confine del record. Le tre finestre sono disgiunte e restano entro 64 byte per record. Eventuali ipotesi ricavate dalla coda restano subordinate a un riferimento nativo indipendente, con ricerca esatta nelle tabelle e negli archi risolti già archiviati.
