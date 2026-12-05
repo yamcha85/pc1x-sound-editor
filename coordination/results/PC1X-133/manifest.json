@@ -41,7 +41,7 @@
     "gate": "PASS 11/11",
     "python": "466 passed, 2 skipped",
     "android": "NOT RUN: documentation/queue-only diff",
-    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. The private geometry.py and replay.py require verified local inputs. Preserve the frozen predictions.json and use an isolated private output directory for a fresh repeat."
+    "reproduction": "From the task worktree with PYTHONPATH set to its root, use the PC1X-062 research interpreter. geometry.py accepts a fresh filename in the PC1X-133 private directory. replay.py reads the frozen geometry.json and accepts a fresh replay filename in that same directory, deriving a distinct filename for its preregistered predictions."
   },
   "artifacts": [
     {
@@ -77,8 +77,8 @@
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-133/replay.py",
       "storage": "local_only",
-      "bytes": 9273,
-      "sha256": "ec76071ff6cb3c5a61fec48ae244a430f839856a34a995a2ed1ccc68d5e0b3e6"
+      "bytes": 9425,
+      "sha256": "57c0ab81202919abd096135866d4131967ab012da2a6c5ea38cfef38d5628c89"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-133/predictions.json",
