@@ -1,0 +1,62 @@
+{
+  "task": "PC1X-137",
+  "consulted_on": "2026-12-06",
+  "timezone": "Europe/Rome",
+  "query_log": [
+    "Kurzweil musical instrument synthesis algorithm patent variable architecture synthesis Kurzweil Young Chang",
+    "Young Chang Kurzweil digital musical instrument voice processing patent architecture modulation synthesis",
+    "Kurzweil modulation function synthesizer patent envelope sound engine signal processing",
+    "patent Kurzweil Music Systems signal processing modular synthesis Doundoulakis K2000",
+    "Espacenet USPTO US6806413B1 Young Chang Chidlaw Muha continuously variable waveshape 6806413 patent PDF",
+    "Kurzweil John Hayden John Chidlaw US4833963A partial control chips digital data bit truncation official patent Kurzweil"
+  ],
+  "sources": [
+    {
+      "id": "us6806413",
+      "title": "Oscillator providing waveform having dynamically continuously variable waveshape",
+      "url": "https://patents.google.com/patent/US6806413B1/en",
+      "version": "US6806413B1, pubblicato 2004-10-19",
+      "reference": "Scheda, famiglia 33130017, riv. 1 e 6, figg. 1 e 3",
+      "access": "Testo e PDF originale consultati. Endpoint ufficiale e Espacenet inaccessibili nella consultazione.",
+      "independence": "Famiglia Young Chang. I tre endpoint identificano il medesimo brevetto.",
+      "patent_pdf": "https://patentimages.storage.googleapis.com/27/bb/c8/c7e18ad275d402/US6806413.pdf",
+      "unavailable_urls": [
+        "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6806413",
+        "https://worldwide.espacenet.com/publicationDetails/biblio?CC=US&FT=D&KC=B1&NR=6806413B1"
+      ]
+    },
+    {
+      "id": "us4833963",
+      "title": "Electronic musical instrument using addition of independent partials with digital data bit truncation",
+      "url": "https://patents.google.com/patent/US4833963A/en",
+      "version": "US4833963A, pubblicato 1989-05-30",
+      "reference": "Frontespizio, fig. 1, descrizione, rivendicazione e parent US06/843059",
+      "access": "Testo e PDF originale consultati. Endpoint ufficiale e Espacenet inaccessibili nella consultazione.",
+      "independence": "Famiglia storica Kurzweil Music Systems, diversa dalla famiglia US6806413B1.",
+      "patent_pdf": "https://patentimages.storage.googleapis.com/05/5c/5b/2bacab9fdce376/US4833963.pdf",
+      "unavailable_urls": [
+        "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4833963",
+        "https://worldwide.espacenet.com/publicationDetails/biblio?CC=US&FT=D&KC=A&NR=4833963A"
+      ]
+    },
+    {
+      "id": "us5604323",
+      "title": "Musical tone electronic synthesizer and method",
+      "url": "https://patents.google.com/patent/US5604323",
+      "version": "US5604323A, pubblicato 1997-02-18",
+      "reference": "Scheda e descrizione di figg. 4–5, host interface del DSP56156",
+      "access": "Testo del brevetto consultato all'URL senza suffisso /en.",
+      "independence": "Assegnatario indipendente Ethymonics. Comparator citato in US6806413B1."
+    },
+    {
+      "id": "us4562764",
+      "title": "Electronic musical performance",
+      "url": "https://patents.google.com/patent/US4562764A/en",
+      "version": "US4562764A, pubblicato 1986-01-07",
+      "reference": "Scheda, famiglia, descrizione della meccanica",
+      "access": "Testo del brevetto consultato.",
+      "independence": "Famiglia Kurzweil Music Systems esclusa. CA1227073A appartiene alla stessa famiglia.",
+      "same_family_url": "https://patents.google.com/patent/CA1227073A/en"
+    }
+  ]
+}

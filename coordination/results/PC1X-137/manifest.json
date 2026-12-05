@@ -1,0 +1,52 @@
+{
+  "task": "PC1X-137",
+  "base_main": "77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+  "preregistration_commit": "991642ccdb00d6d38bdcd128ccac66a3369d2acc",
+  "reference_manifests": [
+    "../PC1X-033/manifest.json",
+    "../PC1X-064/manifest.json",
+    "../PC1X-065/manifest.json",
+    "../PC1X-127/manifest.json"
+  ],
+  "results": {
+    "status": "GO_TWO_DOCUMENTARY_DISCRIMINANTS",
+    "new_discriminating_families": 2,
+    "discriminating_questions": 2,
+    "direct_pc1_pc2_implementation_links": 0
+  },
+  "tested_source_commit": "9c6705ea7e7eb46729260a631d23ba424d41f2c0",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Open the two patent grant scans and confirm the claims versus the cited figures and description. Use the bibliographic pages to verify the family, applicant and citations. Scope tests to a rooted signal or state path before assigning any patent mechanism to PC1/PC2.",
+    "submission_metadata": "The source log was validated independently and added with the manifest and queue update after the documentation gate."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-137/REPORT.md",
+      "storage": "git",
+      "bytes": 3896,
+      "sha256": "ae9b71b7e74a459a8f50c4877decc39fee53f8500024b68b6581bd842da764fc"
+    },
+    {
+      "path": "coordination/results/PC1X-137/summary.md",
+      "storage": "git",
+      "bytes": 2343,
+      "sha256": "b4f27c91d6d65c367803b25e271139225d3169d1cab9e34ad34db5829ff6e70a"
+    },
+    {
+      "path": "coordination/results/PC1X-137/preregistration.md",
+      "storage": "git",
+      "bytes": 664,
+      "sha256": "6c89c6f7e314964abdae0d9f374ce4e3ec006830637454b2034a99e21913aac7"
+    },
+    {
+      "path": "coordination/results/PC1X-137/sources.json",
+      "storage": "git",
+      "bytes": 3544,
+      "sha256": "a9c8bac8343730b3c41476a264e065a3d359cb8d3b4e3938ef72c8505b9b5e33"
+    }
+  ]
+}
