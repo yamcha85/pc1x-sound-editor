@@ -2953,7 +2953,7 @@
       "id": "PC1X-137",
       "title": "Ricerca brevetti e fonti tecniche primarie Kurzweil PC1/PC2",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-033",
         "PC1X-064",
@@ -2964,8 +2964,8 @@
       "task_file": "coordination/tasks/PC1X-137-patents-primary-source-research.md",
       "result_dir": "coordination/results/PC1X-137",
       "created_at_utc": "2026-12-05T23:23:40Z",
-      "updated_at_utc": "2026-12-05T23:23:40Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-12-05T23:40:16Z",
+      "claimed_at_utc": "2026-12-05T23:40:16Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
