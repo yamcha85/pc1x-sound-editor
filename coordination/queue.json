@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-12-04",
+  "last_planned_date": "2026-12-05",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -2815,7 +2815,7 @@
       "id": "PC1X-131",
       "title": "Breakthrough: classificare gli oggetti restituiti dalle routine Shape LFO",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-065",
         "PC1X-125",
@@ -2828,9 +2828,35 @@
       "task_file": "coordination/tasks/PC1X-131-shape-return-object-classification.md",
       "result_dir": "coordination/results/PC1X-131",
       "created_at_utc": "2026-12-04T21:47:53Z",
-      "updated_at_utc": "2026-12-04T23:12:41Z",
+      "updated_at_utc": "2026-12-05T23:15:56Z",
       "claimed_at_utc": "2026-12-04T23:05:19Z",
       "submitted_at_utc": "2026-12-04T23:12:41Z",
+      "completed_at_utc": "2026-12-05T23:15:56Z",
+      "blocking_reason": null,
+      "review_note": "Accepted partial structural classification; merged PR70 d280a4560628c6d318e01051761073b36e0cc619. Three bounded Shape family 0x72 records, compiler displacement and returned internal address agree with prior traces. Three tails share threaded-dispatch termination; conditional A3 layout matches phase/value destinations for 20/21, but no independently anchored execution. Nine origin/boundary controls rejected; 48 static instructions, 24/56/64 bytes inspected, no new replay. Report, summary, manifest and preregistration reviewed. Local gate 11/11, 466 pass +2 skip reported, not independently rerun. CI runs 47444932329/47444932246 verified actual runners and success. Next: exploit new threaded-stream structural anchor, not repeat startup/Note On search of 130."
+    },
+    {
+      "id": "PC1X-132",
+      "title": "Breakthrough: ancorare il dispatch concatenato della voce verso le routine Shape",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-065",
+        "PC1X-068",
+        "PC1X-125",
+        "PC1X-126",
+        "PC1X-128",
+        "PC1X-129",
+        "PC1X-130",
+        "PC1X-131"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-132-voice-threaded-dispatch-anchor.md",
+      "result_dir": "coordination/results/PC1X-132",
+      "created_at_utc": "2026-12-05T23:15:56Z",
+      "updated_at_utc": "2026-12-05T23:15:56Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
     }
