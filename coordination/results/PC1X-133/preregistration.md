@@ -1,0 +1,9 @@
+# PC1X-133 — Preregistrazione FUN1
+
+Base effettiva 9a8908fcf97b527cc4bc1dce9ec02b948f8fb36a. Verificare hash di atlante, ledger, riferimenti PC1 e PC2, directory e geometria archiviata. Controllare i diff PC2 fra corpi, inclusi reset e corrispondenza con i tre ID dell'atlante.
+
+Fissare identità Program, numero di layer e ordine tramite gruppi DSP allineati. Per ciascun Program usare il primo layer nativo idoneo. Solar Lead e Classic E Piano sono derivazione. Piano & Strings è riservato per la previsione nuova con geometria già esposta. I tre offset attesi nel riferimento espanso sono +39, +40, +41. Anteporre l'ipotetico tag a +38. Il suo valore e la sua larghezza intera devono essere confermati dalle fonti PC1 e dal confronto completo con la sezione espansa. Confrontare la lunghezza inizializzata del tag nativo e delimitare il blocco dentro il layer ancorato. L'assenza del tag conta separatamente da un eventuale valore di default. Zero nativo o equivalente in PC2 non vale come evidenza di un default implicito.
+
+La stessa regola deve respingere un'origine spostata di un byte, un layer o Program diverso e la permutazione fra Function e sorgente. Almeno due riscontri discriminanti più il caso riservato sono richiesti per generalizzare la geometria. Se un testimone manca, conservarlo nel conteggio. Nessun campo è assegnato da un tag o enum K-series.
+
+Seguire un gestore al massimo per 60 istruzioni per testimone e un chiamante solo con tag, geometria e dispatch ancorati a 068/110. Prima di ulteriori replay preregistrare codici e predizioni esatte di Function, Input e controllo adiacente con massimo dodici condizioni. Se l'origine o il lettore sono ignoti, fermarsi al gate che manca. Un lookup resta evidenza del selettore. Per affermare una funzione matematica servono trasformazione e consumatore verificati.
