@@ -2931,7 +2931,7 @@
       "id": "PC1X-136",
       "title": "Ricerca indipendente: scheduling delle modulazioni e architetture threaded",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-065",
         "PC1X-128",
@@ -2943,8 +2943,8 @@
       "task_file": "coordination/tasks/PC1X-136-periodic-modulation-external-research.md",
       "result_dir": "coordination/results/PC1X-136",
       "created_at_utc": "2026-12-05T23:23:40Z",
-      "updated_at_utc": "2026-12-05T23:23:40Z",
-      "claimed_at_utc": null,
+      "updated_at_utc": "2026-12-05T23:40:16Z",
+      "claimed_at_utc": "2026-12-05T23:40:16Z",
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
