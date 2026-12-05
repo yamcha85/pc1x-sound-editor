@@ -2864,7 +2864,7 @@
       "id": "PC1X-133",
       "title": "Breakthrough: identificare il compilatore nativo delle funzioni di modulazione FUN",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-034",
         "PC1X-064",
@@ -2877,9 +2877,9 @@
       "task_file": "coordination/tasks/PC1X-133-fun-native-modulation-compiler.md",
       "result_dir": "coordination/results/PC1X-133",
       "created_at_utc": "2026-12-05T23:17:00Z",
-      "updated_at_utc": "2026-12-05T23:25:34Z",
+      "updated_at_utc": "2026-12-05T23:30:56Z",
       "claimed_at_utc": "2026-12-05T23:25:34Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-12-05T23:30:56Z",
       "completed_at_utc": null,
       "blocking_reason": null
     },

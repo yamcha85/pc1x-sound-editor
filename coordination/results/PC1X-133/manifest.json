@@ -1,0 +1,96 @@
+{
+  "task": "PC1X-133",
+  "base_main": "9a8908fcf97b527cc4bc1dce9ec02b948f8fb36a",
+  "preregistration_commit": "58b2f3850bb1e065e65feaf91686a9ea56b3c555",
+  "reference_manifests": [
+    "../PC1X-034/manifest.json",
+    "../PC1X-064/manifest.json",
+    "../PC1X-068/manifest.json",
+    "../PC1X-086/manifest.json",
+    "../PC1X-087/manifest.json",
+    "../PC1X-094/manifest.json",
+    "../PC1X-110/manifest.json",
+    "../PC1X-125/manifest.json",
+    "../PC1X-128/manifest.json"
+  ],
+  "inputs": {
+    "atlas_sha256": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "ledger_sha256": "08804353c0799a8fde5a56d6449628d581d95fec1ecad9e26c5ad7b7be2829c6",
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "expanded_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "directory_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+  },
+  "results": {
+    "status": "GO_SCOPED_COMPILER",
+    "native_tag": "0x18",
+    "programs": 3,
+    "layers_with_native_tag": 11,
+    "full_selected_matches": 3,
+    "isolated_pc2_variants": 9,
+    "exact_resets": 3,
+    "replay_conditions": 12,
+    "handler_instructions_per_condition": 25,
+    "function_changes_pointer": 3,
+    "input_a_changes_only_its_traced_word": 3,
+    "adjacent_control_stable": 3,
+    "reserved_conditions": 4
+  },
+  "tested_source_commit": "180f5154cd5248510d4af4660bee615b5dc30577",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 9a8908fcf97b527cc4bc1dce9ec02b948f8fb36a",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. The private geometry.py and replay.py require verified local inputs. Preserve the frozen predictions.json and use an isolated private output directory for a fresh repeat."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-133/REPORT.md",
+      "storage": "git",
+      "bytes": 1845,
+      "sha256": "4df39db70c6a085acbea0b66279fdeead0d10c38101a32a9da2e28801872b28f"
+    },
+    {
+      "path": "coordination/results/PC1X-133/summary.md",
+      "storage": "git",
+      "bytes": 1592,
+      "sha256": "cd1e433e2291b3d7d665436441c14d519d43b3a91c14062b95845fe448f8c691"
+    },
+    {
+      "path": "coordination/results/PC1X-133/preregistration.md",
+      "storage": "git",
+      "bytes": 3215,
+      "sha256": "6b2e82a4ed119e2101aa4e5d50e19d7ee3c7d4b35cd00924913f6f1d159d1580"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-133/geometry.py",
+      "storage": "local_only",
+      "bytes": 7935,
+      "sha256": "4c16aa14f08c871df5cfff34d7d2c56c2296b0b1a0c12d20aa693f64ba915109"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-133/geometry.json",
+      "storage": "local_only",
+      "bytes": 3128,
+      "sha256": "ae8f237b0a2c56caafad4c16f2d84d06958dcda807461b357f54cc1521912693"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-133/replay.py",
+      "storage": "local_only",
+      "bytes": 9273,
+      "sha256": "ec76071ff6cb3c5a61fec48ae244a430f839856a34a995a2ed1ccc68d5e0b3e6"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-133/predictions.json",
+      "storage": "local_only",
+      "bytes": 4408,
+      "sha256": "4d86fda7f4300027e885614dbef0372b2ae526ae8b1c6124d4fd33f4285cab5c"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-133/replay.json",
+      "storage": "local_only",
+      "bytes": 69115,
+      "sha256": "0e9bdd7f4f104030084adee59649118610ca75acce25579285f243c56efd83dc"
+    }
+  ]
+}
