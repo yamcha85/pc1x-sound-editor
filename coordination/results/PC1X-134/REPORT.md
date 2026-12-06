@@ -1,0 +1,9 @@
+# PC1X-134 — Inventario FX e gate di attribuzione Program-common
+
+**NO-GO per il mapping binario di FX-A Select.** Il manuale PC1 documenta valori distinti per il selettore e distingue gli effetti associati a Program o Setup dalle regole globali. I tre riferimenti espansi già disponibili identificano i Program e la geometria dei layer. Le fonti locali consultate non associano due valori FX-A indipendentemente verificati ai relativi record. [Inventario e fonti](summary.md).
+
+L'appendice C del manuale PC1 assegna ai tre Program le manopole Wet/Dry. È evidenza del controllo disponibile, con l'ID del preset FX ancora ignoto per ciascun record. L'appendice B documenta i preset, con ID 1 e 2 come esempi distinti. La coincidenza di questi due esempi nel manuale PC2 attesta le voci nei rispettivi manuali. L'editor PC2 descrive anche FX-AB per alcuni effetti KB3, con applicabilità PC1X ignota.
+
+PC1X-064 identifica il tipo nativo Program. PC1X-106 delimita 1.760 record in 15 famiglie, con ID unici entro famiglia. Questi metadati non ancorano una famiglia FX o un riferimento dal Program a una risorsa. PC1X-087 e 094 consentono di riconoscere confini e identità dei Program. Il denominatore FX e gli offset di Program-common restano aperti. Il confronto di offset, il controllo dell'ID in altra famiglia e la verifica riservata non sono stati eseguiti perché il gate di contrasto si è fermato prima dell'analisi dei valori nei record.
+
+**Prerequisito discriminante.** Una coppia A/B archiviata e verificabile dello stesso Program, con un solo cambiamento documentato di FX-A Select, lettura dopo salvataggio e ripristino esatto. Servirebbe a verificare se cambia il prefisso Program-common o un riferimento tipizzato, preservando identità e geometria dei layer. Questa consegna riguarda esclusivamente documenti e archivi locali. Il gate e il commit verificato sono nel [manifest](manifest.json). [Preregistrazione](preregistration.md).

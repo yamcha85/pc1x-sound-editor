@@ -1,0 +1,68 @@
+{
+  "task": "PC1X-134",
+  "base_main": "77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+  "preregistration_commit": "e7ad9410994b54690f9bcb16eba0267b8478ef55",
+  "reference_manifests": [
+    "../PC1X-033/manifest.json",
+    "../PC1X-047/manifest.json",
+    "../PC1X-064/manifest.json",
+    "../PC1X-087/manifest.json",
+    "../PC1X-094/manifest.json",
+    "../PC1X-106/manifest.json"
+  ],
+  "inputs": {
+    "pc1_manual_910401_rev_b_sha256": "2068127f1cef34b222ced50af940aeff50de0aa9eaf434ea8bc2d90e0316c491",
+    "pc2_manual_910345_rev_a_sha256": "8ea21b2889e3ce386a8902d79380d51469063030026dd90cf5523c6229fde557",
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "expanded_sha256": "3236fe19fa7bf8a0d7d01a4b81decfc1774d97473fbb1b47e77b5e9abd94e483",
+    "directory_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+  },
+  "results": {
+    "status": "NO_GO_MISSING_INDEPENDENT_FX_CONTRAST",
+    "documented_control_groups": 6,
+    "selected_control": "FX-A Select",
+    "documented_example_ids": [
+      1,
+      2
+    ],
+    "expanded_program_identities": 3,
+    "verified_fx_contrasts": 0,
+    "candidate_binary_fields": 0,
+    "identified_native_fx_families": 0,
+    "new_replays": 0
+  },
+  "tested_source_commit": "4d7cc16213dc41b7ec84aa5fb5ad637e8afa8d53",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Verify the stated SHA-256 values against the local manuals and inputs. Extract the listed pages with Poppler and confirm the selector, scopes, documented examples and absence of Program-specific FX-A settings in the controller assignments. No binary comparison was eligible."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-134/REPORT.md",
+      "storage": "git",
+      "bytes": 1952,
+      "sha256": "f63efc8fa472a52a2d1dfaf387cb7fd1ad134c21bf7bf89891881067b38307a2"
+    },
+    {
+      "path": "coordination/results/PC1X-134/summary.md",
+      "storage": "git",
+      "bytes": 2462,
+      "sha256": "013d63a0937ae365e764949fe73688fd79dd573b4f5e10f745230a347f616778"
+    },
+    {
+      "path": "coordination/results/PC1X-134/preregistration.md",
+      "storage": "git",
+      "bytes": 1402,
+      "sha256": "7b8c6d73dfb3186c7158426c1b7eabc2b0b8a8593c416b7876e09f3b7c6ede38"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-134/source-audit.json",
+      "storage": "local_only",
+      "bytes": 943,
+      "sha256": "83618d24cdea5c210ece47b1e36e70ca3a85baaabaafea5929d376a994b9895b"
+    }
+  ]
+}
