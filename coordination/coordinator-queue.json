@@ -1153,6 +1153,20 @@
       "blocking_reason": null,
       "result_commit": "a8c755863d94bbdebe16a508103e4b80e150a40f",
       "evidence": "Una corrispondenza BE16 allineata della tabella ENVCTRL completa in ciascuna immagine PC1 2.02 e PC2 4.00. Nessuna corrispondenza nei controlli; lettore ignoto."
+    },
+    {
+      "id": "C-PC1X-075",
+      "title": "Audit indipendente perimetro keymap DSP filtri dell'ispettore",
+      "priority": 0,
+      "status": "done",
+      "depends_on": [
+        "PC1X-142"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-075-inspector-coverage-audit.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-075",
+      "result_commit": "593d8a03ed3f94e60235a09ffd8b6ba91ef30ff0",
+      "evidence": "6/6 JS metadata checks; 12 atlas IDs/14 bytes; union 17, selector +180 absent from atlas; no raw or local gate."
     }
   ]
 }

@@ -1,0 +1,3 @@
+# C-PC1X-075 — Audit coordinatore del perimetro di ispezione DSP/keymap/filtro
+
+Verificare indipendentemente l'atlante v0.14 contro i campi richiesti nel 144. Contare ID e byte distinti, controllare larghezze e sovrapposizioni con 142, identificare ID assenti e limiti di copertura. Solo metadata, nessun accesso binario o promozione. Consegnare una matrice che possa essere usata come controllo di accettazione del 144.
