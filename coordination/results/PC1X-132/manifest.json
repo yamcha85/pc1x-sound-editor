@@ -1,0 +1,147 @@
+{
+  "task": "PC1X-132",
+  "base_main": "25d96f46278ad46b81e23275498dacde539b2152",
+  "preregistration_commit": "71f097882c9d7d925f57d0b968b981fed9a9ef6c",
+  "tested_source_commit": "d5dada67fd2762304001cef35df24add92ef05cb",
+  "reference_manifests": [
+    "../PC1X-063/manifest.json",
+    "../PC1X-065/manifest.json",
+    "../PC1X-068/manifest.json",
+    "../PC1X-125/manifest.json",
+    "../PC1X-126/manifest.json",
+    "../PC1X-128/manifest.json",
+    "../PC1X-129/manifest.json",
+    "../PC1X-130/manifest.json",
+    "../PC1X-131/manifest.json",
+    "../../coordinator-results/C-PC1X-070/manifest.json"
+  ],
+  "inputs": {
+    "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "archive_sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+    "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+    "memory_map_sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "witnesses_sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8",
+    "historical_code_graph_sha256": "4abf0ac9847ff24c879b546ddabd12c40b4fe3e481cb426142a187fc8d0c8ad9",
+    "frozen_object_bounds_sha256": "da563459532cfe5e1068f86879382d49fe11d036371b26c1dce44922831ae231"
+  },
+  "results": {
+    "status": "NO_GO_GATE_A_WITH_BOUNDED_STRUCTURAL_RESULT",
+    "verified_prior_references": {
+      "068": {
+        "total": 15,
+        "local": 7
+      },
+      "131": {
+        "total": 7,
+        "local": 4
+      },
+      "065": {
+        "total": 13,
+        "local": 7
+      },
+      "125": {
+        "total": 7,
+        "local": 5
+      },
+      "126": {
+        "total": 4,
+        "local": 2
+      },
+      "128": {
+        "total": 5,
+        "local": 2
+      },
+      "129": {
+        "total": 7,
+        "local": 4
+      },
+      "130": {
+        "total": 5,
+        "local": 2
+      },
+      "063": {
+        "total": 1,
+        "local": 1
+      }
+    },
+    "archived_voice_snapshots": 6,
+    "known_voice_bytes_per_snapshot": 8,
+    "static_instructions": 104,
+    "archived_incoming_writer_edges": 2,
+    "hypotheses_examined": 2,
+    "static_controls_rejected": 18,
+    "qualifying_paths": 0,
+    "new_replays": 0,
+    "periodic_runtime_use": "UNKNOWN",
+    "c070_geometry_controls": {
+      "snapshots": 6,
+      "positive_geometries": 6,
+      "shift_rejections": 24,
+      "width_rejections": 10,
+      "width_not_applicable": 1,
+      "new_replays": 0
+    }
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 873ccd564c1a535420217463fd8618d81f7bc150",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. Run private audit.py with a fresh output filename in the PC1X-132 private directory. For the C070 follow-up, run private c070-controls.py from the worktree with a fresh output filename. It verifies all relevant archived inputs before projection.",
+    "coordination_followup": {
+      "audit_task": "C-PC1X-070",
+      "baseline": "873ccd564c1a535420217463fd8618d81f7bc150",
+      "method": "Project direct A3 accesses from archived PC1X-131 operand forms, compare with the C070 oracle and test static mutations against the same six archived snapshots. Runtime status remains unchanged.",
+      "entry_cursor_relative_to_voice": 306,
+      "next_fetch_relative_to_voice": [
+        318,
+        321
+      ],
+      "control_preregistration_commit": "e2a9ec790c373c7299d7b4ae15c69558a55b6dc5"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-132/REPORT.md",
+      "storage": "git",
+      "bytes": 3882,
+      "sha256": "a15c634a6180f54cda8126a06f46463ddfd9a49cdb45affa9f09abcfbfdd1d7f"
+    },
+    {
+      "path": "coordination/results/PC1X-132/graph.md",
+      "storage": "git",
+      "bytes": 3500,
+      "sha256": "626bece9fb100686e8dc767672b5c59eb3ddaf24d2b5f34f8d4e8bab49184937"
+    },
+    {
+      "path": "coordination/results/PC1X-132/preregistration.md",
+      "storage": "git",
+      "bytes": 4575,
+      "sha256": "3c11800087d5ab08d551667ed8e9a1e6c194d223e6ecd6d29147d6018981799d"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-132/audit.py",
+      "storage": "local_only",
+      "bytes": 12856,
+      "sha256": "9822647a6ee4f126466ffb5114a026b3eb89394c1d29c6cc2c6176f155d71a70"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-132/audit.json",
+      "storage": "local_only",
+      "bytes": 20919,
+      "sha256": "8e242ffffa40f0fe727b06d75bd428e28c069c94b68555b62ccbf84604b84cf4"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-132/c070-controls.py",
+      "storage": "local_only",
+      "bytes": 6560,
+      "sha256": "7ce9e60c7273b1e4c005ee2129180041ec22b60dca8ba3a54bbd5a7b2a6427a3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-132/c070-controls.json",
+      "storage": "local_only",
+      "bytes": 9206,
+      "sha256": "5f18d8b1bdd7e23b475e55d18ca0a9e1f5aeb97eeab71ec6b808e0abd1eaeb84"
+    }
+  ]
+}
