@@ -33,3 +33,5 @@ La coppia di istruzioni che legge un puntatore lungo via A3 con postincremento e
 | Prossimo fetch nelle sezioni Shape | +16 | +12 |
 
 I tre controlli statici, ripetuti sulle sei copie archiviate, convalidano il predicato di identità e geometria. Il Gate A richiede anche il trasferimento radicato e la provenienza del descrittore, che restano da dimostrare.
+
+Gli intervalli a voce+306–313 e voce+318–321 sono fuori dalle copie accertate. Il primo comprende gli otto byte tra puntatore e fase. Il secondo coincide con l'intervallo del fetch successivo atteso. In un percorso nativo occorre stabilire chi inizializza quei byte e verificare la loro provenienza nella stessa voce. [Audit C-PC1X-070](../../coordinator-results/C-PC1X-070/REPORT.md).
