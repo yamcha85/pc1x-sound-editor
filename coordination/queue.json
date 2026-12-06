@@ -3095,7 +3095,7 @@
       "id": "PC1X-142",
       "title": "Consegna concreta: ispettore offline di timbri reali PC1X con confronto LFO/FUN1",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-050",
         "PC1X-067",
@@ -3111,6 +3111,7 @@
       "result_dir": "coordination/results/PC1X-142",
       "claimed_at_utc": "2026-12-06T17:24:54Z",
       "result_branch": "codex/pc1x-142",
+      "submitted_at_utc": "2026-12-06T17:37:54Z",
       "blocking_reason": null
     }
   ]
