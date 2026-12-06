@@ -9,3 +9,7 @@ Usare al massimo due lettori e 140 istruzioni statiche. Cercare riferimenti dire
 ## Gate B condizionale
 
 Dopo un lettore radicato fissare i casi signed FD e positivo 01 degli stimoli PC2 esclusivamente per i campi con origine provata. Prevedere indice 40 e 44 rispettivamente con signed8 + 43, lettura BE16 e primo writer. Per i campioni confrontare anche unsigned, indice +1, endianness o tabella diversa, offset adiacente con geometria plausibile e Program/layer alternativo. Usare due Program di derivazione e un riservato, massimo dodici condizioni e ottanta istruzioni ciascuna. Stimoli fuori dominio solo se è radicata una guardia prima dell'accesso. Nessun replay senza il Gate A.
+
+## Controllo della base indicizzata prima di un replay
+
+Con `signed8 + 43`, una LEA può pubblicare la base già maggiorata di 86 byte prima del lookup a scala due. Cercare anche questa base con le stesse forme di riferimento del Gate A. Decodificare separatamente il displacement della LEA del gestore nativo, includendo i bit di soppressione di base e indice. Se l'indirizzo utile nel gestore diverge da quello dell'impronta, confrontare sulle due coppie simboliche gli indirizzi previsti senza eseguire il replay. Conservare il percorso alternativo e applicare i controlli di segno, shift e larghezza ai soli intervalli e valori noti.
