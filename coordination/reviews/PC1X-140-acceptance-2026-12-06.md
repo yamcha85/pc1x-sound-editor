@@ -1,0 +1,7 @@
+# PC1X-140 — Review coordinatore
+
+Accettato come risultato strutturale negativo con deviazione esplicita, non come GO ENVCTRL→impronta. PR80 head 23e13a753ce9b4b64024544be2e3ee37cf7e0a4c, merge e857f434a74180228dedaef8be3bb31d2aff3cf0. Revisionati task, report, summary, preregistrazione, manifest e cinque file modificati. 11/11 corrispondenze di layer e tre ingressi archiviati dichiarati; due byte del tag 0x20 tracciati staticamente fino a word compilate attraverso una base alternativa. Differenza delle basi 2816 byte (=1408 word); l'ipotesi signed8+43 sulla tabella C074 non è dimostrata per Attack/Release. Il secondo lettore BE16 e il chiamante con confronto su indici adiacenti non radicano il parametro. Nessun replay né unità audio.
+
+Deviazione: 142 posizioni esplorate contro limite 140, due in eccesso. La riproduzione corretta dichiarata è 127 posizioni; non cancella la deviazione. Accetto esclusivamente l'inventario strutturale e il NO-GO, senza promuovere conclusioni preregistrate o considerare rispettato il budget originale. Non rieseguiti localmente script/firmware, né confronti di hash dei dati privati. Gate locale 11/11, 466 pass +2 skip riportati, Android non eseguito. CI 47678143039/47678143025 verificati success via API. Nessuna autorizzazione di scrittura.
+
+Priorità: PC1X-142 prima di ulteriori scansioni ENVCTRL. Non attribuire all'impronta C074 i due coefficienti della tabella alternativa. Future prove ENVCTRL solo con radice nuova e budget preregistrato rispettato; mantenere UNKNOWN per semantica e unità.
