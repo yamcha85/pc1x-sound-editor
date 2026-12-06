@@ -2859,6 +2859,143 @@
       "submitted_at_utc": null,
       "completed_at_utc": null,
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-133",
+      "title": "Breakthrough: identificare il compilatore nativo delle funzioni di modulazione FUN",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-034",
+        "PC1X-064",
+        "PC1X-087",
+        "PC1X-094",
+        "PC1X-110",
+        "PC1X-131"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-133-fun-native-modulation-compiler.md",
+      "result_dir": "coordination/results/PC1X-133",
+      "created_at_utc": "2026-12-05T23:17:00Z",
+      "updated_at_utc": "2026-12-05T23:17:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-134",
+      "title": "Ricerca ad alto impatto: struttura Program-common, effetti e risorse FX native",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-033",
+        "PC1X-047",
+        "PC1X-064",
+        "PC1X-087",
+        "PC1X-094",
+        "PC1X-106"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-134-effects-program-common-resource-map.md",
+      "result_dir": "coordination/results/PC1X-134",
+      "created_at_utc": "2026-12-05T23:17:00Z",
+      "updated_at_utc": "2026-12-05T23:17:00Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-135",
+      "title": "Ricerca indipendente: architettura ASIC MABEL/LISA e interfaccia CPU32",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-065",
+        "PC1X-122",
+        "PC1X-123",
+        "PC1X-127"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-135-asic-mabel-lisa-architecture.md",
+      "result_dir": "coordination/results/PC1X-135",
+      "created_at_utc": "2026-12-05T23:23:40Z",
+      "updated_at_utc": "2026-12-05T23:23:40Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-136",
+      "title": "Ricerca indipendente: scheduling delle modulazioni e architetture threaded",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-065",
+        "PC1X-128",
+        "PC1X-129",
+        "PC1X-130",
+        "PC1X-131"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-136-periodic-modulation-external-research.md",
+      "result_dir": "coordination/results/PC1X-136",
+      "created_at_utc": "2026-12-05T23:23:40Z",
+      "updated_at_utc": "2026-12-05T23:23:40Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-137",
+      "title": "Ricerca brevetti e fonti tecniche primarie Kurzweil PC1/PC2",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-033",
+        "PC1X-064",
+        "PC1X-065",
+        "PC1X-127"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-137-patents-primary-source-research.md",
+      "result_dir": "coordination/results/PC1X-137",
+      "created_at_utc": "2026-12-05T23:23:40Z",
+      "updated_at_utc": "2026-12-05T23:23:40Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-138",
+      "title": "Ricerca comparativa: compatibilità del motore PC1/PC2 con VAST",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-076",
+        "PC1X-077",
+        "PC1X-078",
+        "PC1X-079",
+        "PC1X-086",
+        "PC1X-094",
+        "PC1X-109",
+        "C-PC1X-067",
+        "C-PC1X-068",
+        "C-PC1X-069"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-138-vast-pc1-pc2-compatibility-research.md",
+      "result_dir": "coordination/results/PC1X-138",
+      "created_at_utc": "2026-12-05T23:23:40Z",
+      "updated_at_utc": "2026-12-05T23:23:40Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
