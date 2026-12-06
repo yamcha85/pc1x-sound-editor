@@ -3060,7 +3060,7 @@
       "id": "PC1X-140",
       "title": "Ancorare il lettore nativo della tabella ENVCTRL",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-138",
         "PC1X-094",
@@ -3073,9 +3073,13 @@
       "created_at_utc": "2026-12-06T16:44:42Z",
       "updated_at_utc": "2026-12-06T17:15:34Z",
       "claimed_at_utc": "2026-12-06T17:06:19Z",
-      "result_branch": "codex/pc1x-140",
+      "result_branch": "main",
       "submitted_at_utc": "2026-12-06T17:15:34Z",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_commit": "23e13a753ce9b4b64024544be2e3ee37cf7e0a4c",
+      "merge_commit": "e857f434a74180228dedaef8be3bb31d2aff3cf0",
+      "review_file": "coordination/reviews/PC1X-140-acceptance-2026-12-06.md",
+      "review_note": "Accepted structural NO-GO with disclosed deviation: 142/140 exploratory locations; corrected reproduction 127, not independently rerun. Alternate ENVCTRL table, separate fingerprint reader, no same-layer link or replay. CI 2/2 success."
     },
     {
       "id": "PC1X-141",
@@ -3112,7 +3116,8 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-142-real-program-sound-inspector.md",
       "result_dir": "coordination/results/PC1X-142",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "execution_note": "Coordinator direction: execute this P0 concrete deliverable before further pending research; no new ENVCTRL scan ahead of it."
     }
   ]
 }
