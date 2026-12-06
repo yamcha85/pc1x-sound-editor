@@ -1,0 +1,138 @@
+{
+  "reference_manifests": [
+    "../PC1X-065/manifest.json",
+    "../PC1X-129/manifest.json",
+    "../PC1X-132/manifest.json",
+    "../PC1X-136/manifest.json",
+    "../../coordinator-results/C-PC1X-070/manifest.json"
+  ],
+  "results": {
+    "status": "NO_GO_SAME_VOICE_WITH_PIT_VECTOR_AND_ALTERNATE_DESCRIPTOR_PATH",
+    "static_decode_sites": 75,
+    "enabled_pit_configuration_sites": 2,
+    "pit_vector_writer_resolved": true,
+    "pit_callback_slot_writers": 2,
+    "alternate_slot_publisher_argument_origin": "UNKNOWN",
+    "lfovoice_match_proven": false,
+    "known_next_fetch_writer": false,
+    "gpt_immediate_config_writer_candidates": 0,
+    "negative_origin_controls_rejected": 30,
+    "disabled_pit_controls_rejected": 2,
+    "new_replays": 0
+  },
+  "task": "PC1X-141",
+  "base_main": "8f46d32ace67d214559e7d7602fd54425c5167a9",
+  "preregistration_commit": "bd37ca79f9a75a72014dd95b5e5ca1c80df718db",
+  "tested_source_commit": "0300fd581f749f02a41fe055920e1ee214bb4371",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 8f46d32ace67d214559e7d7602fd54425c5167a9",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Use the PC1X-062 research interpreter from the task worktree with PYTHONPATH set to its root. In order run descriptor_timer.py (output), pit_vector.py (descriptor_timer output, output), pit_handler.py (descriptor_timer and pit_vector outputs, output), pit_callback.py (descriptor_timer and pit_handler outputs, output), pit_stop.py (pit_callback output, output), pit_alternate.py (pit_stop and pit_callback outputs, output), pit_descriptor_provenance.py (pit_stop and pit_alternate outputs, output). Use a fresh private output filename at each stage. The last archive records the 75 distinct decode sites."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-141/REPORT.md",
+      "storage": "git",
+      "bytes": 3205,
+      "sha256": "0914e461a68897c7d7ff355322d0f5c1464da4fbe3f802432973d82312dd263c"
+    },
+    {
+      "path": "coordination/results/PC1X-141/graph.md",
+      "storage": "git",
+      "bytes": 1598,
+      "sha256": "8fe0f5c7f1c5b51d03168e407721c3c3cd404fd1e90f636895d9a0455975ff0e"
+    },
+    {
+      "path": "coordination/results/PC1X-141/preregistration.md",
+      "storage": "git",
+      "bytes": 1925,
+      "sha256": "edf549122a57e9a7ce57e1b67fa78d192912320892ff5f70902734e733fceac1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/descriptor_timer.py",
+      "storage": "local_only",
+      "bytes": 6040,
+      "sha256": "69d772ed143af47825f91e91a5a12364c16075b5f26a40ffb322ac92d98f749e"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/descriptor_timer.json",
+      "storage": "local_only",
+      "bytes": 1854,
+      "sha256": "c8e9387043ea149e909b2cc0ff092d23349dca6c9fc7350eb5db4e6d01983b48"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_vector.py",
+      "storage": "local_only",
+      "bytes": 4834,
+      "sha256": "d73647f3288324a017eedc8c2b70674dbf53efbc9b285c8878437e6871ce285f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_vector.json",
+      "storage": "local_only",
+      "bytes": 565,
+      "sha256": "8f35e0dd6ea44d31674297cd044818c8372e9fc9648d41807e2e99c0e73af86d"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_handler.py",
+      "storage": "local_only",
+      "bytes": 4323,
+      "sha256": "1b9c43967bb1eb8afe88585822e7edf4b170244967274e0fac06b1c7a3469341"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_handler.json",
+      "storage": "local_only",
+      "bytes": 2551,
+      "sha256": "0f60108d0e800c20fce1ca665629021a134c4e461c7dabc4fa8c5c38650534d8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_callback.py",
+      "storage": "local_only",
+      "bytes": 5024,
+      "sha256": "1927675b9a7fec4fcf16e73d5ab52b580d96f05bab024f490d3825af08e25882"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_callback.json",
+      "storage": "local_only",
+      "bytes": 1181,
+      "sha256": "d51680cd5898cc1202fc737e912659fb40cf981983d53e5ef93c96a0a4cfbdfd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_stop.py",
+      "storage": "local_only",
+      "bytes": 4839,
+      "sha256": "23e5c3b0d758247e2faac02d2d3ed07ab1bc6e42073aa4336ac8b7222fcc8a58"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_stop.json",
+      "storage": "local_only",
+      "bytes": 3734,
+      "sha256": "1509336d20c6f48ff17292b6099464f6d0cbe6639dc22ec92fe6817e1adbc3f8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_alternate.py",
+      "storage": "local_only",
+      "bytes": 4541,
+      "sha256": "f8a33364aab57d4680a316131493af0c9701232f53275551782a049394612405"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_alternate.json",
+      "storage": "local_only",
+      "bytes": 2158,
+      "sha256": "535464a04806a0a3d34c598a40affb443be19c59342ba952bec27fc3451f74e9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_descriptor_provenance.py",
+      "storage": "local_only",
+      "bytes": 5354,
+      "sha256": "53837d1a64310426cb53e55680605768033d680348c0acb187044f7261cc4152"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-141/pit_descriptor_provenance.json",
+      "storage": "local_only",
+      "bytes": 2058,
+      "sha256": "41ea6ea9c5a12bab0535fe2b6b4009ba33cb1bf047638b057dc3537516f77809"
+    }
+  ]
+}

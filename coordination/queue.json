@@ -3085,7 +3085,7 @@
       "id": "PC1X-141",
       "title": "Identificare produttore e primo ripristino del descrittore LFO",
       "priority": 1,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [
         "PC1X-132",
         "PC1X-136",
@@ -3095,7 +3095,10 @@
       "task_file": "coordination/tasks/PC1X-141-lfo-descriptor-native-provenance.md",
       "result_dir": "coordination/results/PC1X-141",
       "created_at_utc": "2026-12-06T16:44:42Z",
-      "updated_at_utc": "2026-12-06T16:44:42Z",
+      "updated_at_utc": "2026-12-06T17:23:08Z",
+      "claimed_at_utc": "2026-12-06T17:14:57Z",
+      "result_branch": "codex/pc1x-141",
+      "submitted_at_utc": "2026-12-06T17:23:08Z",
       "blocking_reason": null
     },
     {
