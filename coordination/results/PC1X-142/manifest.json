@@ -1,0 +1,88 @@
+{
+  "reference_manifests": [
+    "../PC1X-050/manifest.json",
+    "../PC1X-067/manifest.json",
+    "../PC1X-128/manifest.json",
+    "../PC1X-129/manifest.json",
+    "../PC1X-133/manifest.json",
+    "../PC1X-139/manifest.json",
+    "../../coordinator-results/C-PC1X-071/manifest.json",
+    "../../coordinator-results/C-PC1X-073/manifest.json"
+  ],
+  "results": {
+    "status": "GO_READ_ONLY_REAL_PROGRAM_INSPECTION",
+    "automated_inspector_tests": 7,
+    "focused_tests": 30,
+    "real_factory_programs": 2,
+    "native_layers_profiled": 8,
+    "real_ab_changed_fields": 1,
+    "real_ab_equal_lfo_fun_fields": 20,
+    "real_json_schema_validations": 3,
+    "real_human_processes": 2,
+    "unchanged_input_hashes": 5,
+    "unknown_os_capture_verified": true,
+    "editing_authorized": false
+  },
+  "demonstration_preregistration_commit": "2540b8395fafbabc1831e84f94b9f6ed6a6317d4",
+  "task": "PC1X-142",
+  "base_main": "12cedb32938041255f51097d8a7046df8a4c06ae",
+  "preregistration_commit": "e040dd24ce721742d64255731b4bc231f96fe894",
+  "tested_source_commit": "2a417e14c5f39b52fbaa3f3d7319b089c8115ab6",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 12cedb32938041255f51097d8a7046df8a4c06ae",
+    "gate": "PASS 12/12",
+    "python": "473 passed, 2 skipped",
+    "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest",
+    "reproduction": "From the worktree root, run the REPORT.md commands with the five pinned local files. Run the private verify_real_inspection.py with a fresh output filename to repeat the five CLI invocations, verify schema and compare the five hashes before and after. The verifier expects the worktree under the workspace tmp directory so it can resolve the archived capture path."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-142/REPORT.md",
+      "storage": "git",
+      "bytes": 3124,
+      "sha256": "603206302d88373dd6ff99708cce12211ccc2231410d5d4292d07996564e1054"
+    },
+    {
+      "path": "coordination/results/PC1X-142/preregistration.md",
+      "storage": "git",
+      "bytes": 2724,
+      "sha256": "b42b7958d81f494df02283f39713f0fdce3adc0a87bbbdcce1ca16c7fdd784d6"
+    },
+    {
+      "path": "tools/inspect_sound.py",
+      "storage": "git",
+      "bytes": 13330,
+      "sha256": "a88acd67eb0ae8635abbe5336baae4011b2186e818d24ea7ff87bf5fd13cb579"
+    },
+    {
+      "path": "tools/pc1x_discovery/engine.py",
+      "storage": "git",
+      "bytes": 14805,
+      "sha256": "836f244d562696c4b4d725e285f989f07f9b8ce95c475f472509dd578d988cd9"
+    },
+    {
+      "path": "schemas/pc1x-sound-inspection-v1.schema.json",
+      "storage": "git",
+      "bytes": 11212,
+      "sha256": "24ac6f71e82028f59d1c9c59293f8c71903dd3b038a82a98786aaa35aa1b5d58"
+    },
+    {
+      "path": "tests/test_inspect_sound.py",
+      "storage": "git",
+      "bytes": 6360,
+      "sha256": "4eddaa5c73b1e7d0db5b524c280d17f913823ee98646d5974e1ecbff112e91f7"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-142/verify_real_inspection.py",
+      "storage": "local_only",
+      "bytes": 4148,
+      "sha256": "879b767e5e80c89a6505b396753ae2b5425f6b78ed62b353d9f3af8c4fa7abd5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-142/real-summary.json",
+      "storage": "local_only",
+      "bytes": 474,
+      "sha256": "ebdbb48546dd90b71bc78c6442ec822b326d39f1fa075d1418541f279f1552e0"
+    }
+  ]
+}

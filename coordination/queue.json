@@ -3105,7 +3105,7 @@
       "id": "PC1X-142",
       "title": "Consegna concreta: ispettore offline di timbri reali PC1X con confronto LFO/FUN1",
       "priority": 0,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [
         "PC1X-050",
         "PC1X-067",
@@ -3120,7 +3120,11 @@
       "task_file": "coordination/tasks/PC1X-142-real-program-sound-inspector.md",
       "result_dir": "coordination/results/PC1X-142",
       "blocking_reason": null,
-      "execution_note": "Coordinator direction: execute this P0 concrete deliverable before further pending research; no new ENVCTRL scan ahead of it."
+      "execution_note": "Coordinator direction: execute this P0 concrete deliverable before further pending research; no new ENVCTRL scan ahead of it.",
+      "claimed_at_utc": "2026-12-06T17:24:54Z",
+      "submitted_at_utc": "2026-12-06T17:37:54Z",
+      "result_branch": "codex/pc1x-142",
+      "updated_at_utc": "2026-12-06T18:25:00Z"
     }
   ]
 }

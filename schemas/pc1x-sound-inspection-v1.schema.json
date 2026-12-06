@@ -1,0 +1,442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pc1x/sound-inspection-v1.schema.json",
+  "title": "PC1X read-only sound inspection v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "editing_authorized",
+    "program",
+    "comparison"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "pc1x-sound-inspection/1"
+    },
+    "editing_authorized": {
+      "const": false
+    },
+    "program": {
+      "$ref": "#/$defs/program"
+    },
+    "comparison": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "program",
+            "fields"
+          ],
+          "properties": {
+            "program": {
+              "$ref": "#/$defs/program"
+            },
+            "fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/difference"
+              },
+              "minItems": 6,
+              "maxItems": 24
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "unknown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "const": "unknown"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "raw": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/unknown"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "value",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "const": "known"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "raw",
+        "interpretation"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw": {
+          "$ref": "#/$defs/raw"
+        },
+        "interpretation": {
+          "$ref": "#/$defs/unknown"
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "fields",
+        "predictions",
+        "observations"
+      ],
+      "properties": {
+        "layer": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lfo1_phase_candidate",
+            "lfo1_shape_candidate",
+            "fun1_function_candidate",
+            "fun1_input_a_candidate",
+            "fun1_input_b_candidate",
+            "filter_coarse_candidate_unverified"
+          ],
+          "properties": {
+            "lfo1_phase_candidate": {
+              "$ref": "#/$defs/field"
+            },
+            "lfo1_shape_candidate": {
+              "$ref": "#/$defs/field"
+            },
+            "fun1_function_candidate": {
+              "$ref": "#/$defs/field"
+            },
+            "fun1_input_a_candidate": {
+              "$ref": "#/$defs/field"
+            },
+            "fun1_input_b_candidate": {
+              "$ref": "#/$defs/field"
+            },
+            "filter_coarse_candidate_unverified": {
+              "$ref": "#/$defs/field"
+            }
+          }
+        },
+        "predictions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lfo1_compiler_initial",
+            "fun1_compiler_selectors"
+          ],
+          "properties": {
+            "lfo1_compiler_initial": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/unknown"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "value",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "known"
+                    },
+                    "value": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "phase_word",
+                        "initial_word"
+                      ],
+                      "properties": {
+                        "phase_word": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "initial_word": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 65535
+                        }
+                      }
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "fun1_compiler_selectors": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/unknown"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "value",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "known"
+                    },
+                    "value": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "directory_selector",
+                        "input_a_word",
+                        "input_b_word"
+                      ],
+                      "properties": {
+                        "directory_selector": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "input_a_word": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "input_b_word": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 65535
+                        }
+                      }
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "observations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fun1_target_instruction"
+          ],
+          "properties": {
+            "fun1_target_instruction": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/unknown"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status",
+                    "value",
+                    "evidence"
+                  ],
+                  "properties": {
+                    "status": {
+                      "const": "known"
+                    },
+                    "value": {
+                      "enum": [
+                        "ADD.W",
+                        "SUB.W"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "program",
+        "model",
+        "os",
+        "format",
+        "input_sha256",
+        "provenance",
+        "layers"
+      ],
+      "properties": {
+        "program": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "enum": [
+            "Kurzweil PC1X",
+            "UNKNOWN"
+          ]
+        },
+        "os": {
+          "enum": [
+            "1.01",
+            "2.02",
+            "UNKNOWN"
+          ]
+        },
+        "format": {
+          "enum": [
+            "observed_form1_expanded_290_232",
+            "pinned_pc1_os202_primary_compact"
+          ]
+        },
+        "input_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "minItems": 1,
+          "maxItems": 4
+        }
+      }
+    },
+    "difference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "layer",
+        "id",
+        "left",
+        "right",
+        "status",
+        "reason",
+        "evidence_needed"
+      ],
+      "properties": {
+        "layer": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "id": {
+          "enum": [
+            "lfo1_phase_candidate",
+            "lfo1_shape_candidate",
+            "fun1_function_candidate",
+            "fun1_input_a_candidate",
+            "fun1_input_b_candidate",
+            "filter_coarse_candidate_unverified"
+          ]
+        },
+        "left": {
+          "$ref": "#/$defs/raw"
+        },
+        "right": {
+          "$ref": "#/$defs/raw"
+        },
+        "status": {
+          "enum": [
+            "equal",
+            "different",
+            "not_comparable"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_needed": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
