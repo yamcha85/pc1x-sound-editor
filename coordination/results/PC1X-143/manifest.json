@@ -1,0 +1,158 @@
+{
+  "task": "PC1X-143",
+  "base_main": "6735544633dac5eaf6a8ae32c86ac4560871a507",
+  "tested_source_commit": "616cfddb6f55bc2ee07f4e8d24804b2d6998ce09",
+  "preregistration_commit": "09ef3e26e16a9d1dfbe84cbe5e5ca1c80df718db",
+  "reference_manifests": [
+    "../PC1X-142/manifest.json",
+    "../PC1X-049/manifest.json",
+    "../PC1X-038/manifest.json",
+    "../PC1X-050/manifest.json"
+  ],
+  "results": {
+    "status": "SUBMITTED_WITH_REAL_EMULATOR_DEMO_GAP",
+    "editing_authorized": false,
+    "decoder_tests": 8,
+    "factory_layers": 8,
+    "factory_raw_differences": 15,
+    "archived_layers": 8,
+    "archived_raw_differences": 1,
+    "archived_equal_modulation_fields": 20,
+    "archived_os202_evidence": false,
+    "input_hashes_unchanged": 4,
+    "schema_validated_real_reports": 2,
+    "real_saf_demo": "not run",
+    "physical_device": "not used"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 6735544633dac5eaf6a8ae32c86ac4560871a507",
+    "gate": "PASS 12/12",
+    "python": "473 passed, 2 skipped",
+    "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest",
+    "compose_synthetic": "compiled; CI running at submission",
+    "compose_run": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/47708065134",
+    "reproduction": "Generate the actual reports with the local script from the source worktree and pinned inputs. Run VerifyReports.java with the debug Kotlin classes, Kotlin stdlib and org.json JVM test dependency; pass the two derived report paths as arguments."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-143/REPORT.md",
+      "storage": "git",
+      "bytes": 3573,
+      "sha256": "2539000fcfd27616ce231957bffb8096f970d9fa14a37cc460f4494b02880867"
+    },
+    {
+      "path": "android/app/src/androidTest/assets/sound-inspection-synthetic.json",
+      "storage": "git",
+      "bytes": 18882,
+      "sha256": "b753eceef6c24587895704b98b439f0673f191d82a9a300bcd12cb3957ed1fa3"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanelTest.kt",
+      "storage": "git",
+      "bytes": 4196,
+      "sha256": "956d86449546abb5a119896da89e9a1f101218367031fd9817efeb025e97a6ae"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/MainActivity.kt",
+      "storage": "git",
+      "bytes": 2627,
+      "sha256": "8443a886971a063067a4613f8e5e5370144cec1b64760ee9ccfcc6e9f9ad77d9"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/AndroidSoundInspectionImporter.kt",
+      "storage": "git",
+      "bytes": 1602,
+      "sha256": "6ac5dc38f0915660fa43b2e5122bba23a7a956ac7eb68787f27f4fd9dba619b6"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionReport.kt",
+      "storage": "git",
+      "bytes": 11010,
+      "sha256": "730aec278e05225706c0c871a353982672590cb5f7c38e4a18390b83c8a77f2a"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "storage": "git",
+      "bytes": 126213,
+      "sha256": "6ba3fc5ba7ee07979b39a380c5c27bddbed42fad07275b1f21675784a5106dd1"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanel.kt",
+      "storage": "git",
+      "bytes": 11426,
+      "sha256": "ba7d95968aa1b3041368733a743ca60acc2e66603b5908c860eac0284142c8e1"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionViewModel.kt",
+      "storage": "git",
+      "bytes": 1250,
+      "sha256": "076a14ed4cff241f6ee258b53df38f22fe9244362dfdb977ca6204be349b79c0"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionDecoderTest.kt",
+      "storage": "git",
+      "bytes": 5480,
+      "sha256": "629161d3dd5e38110b2af237fc3ab865ae35b6e03f407e588c66259319c670ed"
+    },
+    {
+      "path": "coordination/results/PC1X-143/preregistration.md",
+      "storage": "git",
+      "bytes": 1035,
+      "sha256": "4967fe5cfdc4d79f41451e87388ea7c44c8be6796e3dcb8457ba19bde77ae3f7"
+    },
+    {
+      "path": "tools/run_android_tablet_ux_qa.sh",
+      "storage": "git",
+      "bytes": 1769,
+      "sha256": "7ddc086359cda20ecba8153818a79cb4ed9d286bd6bdfe7bce3fb85f141d34ba"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/pc1x143-factory.json",
+      "storage": "local_only",
+      "bytes": 43652,
+      "sha256": "edeb1a2553228e03826ba56a2571e93542e466499391a2fe6bdaa2acebbb0987"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/pc1x143-archived-ab.json",
+      "storage": "local_only",
+      "bytes": 45155,
+      "sha256": "288068c795950e6dfdbc88cde7d7816e165ca16ea7e3c18d7b7526065afdf9d8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/generate-inspection-demonstrations.py",
+      "storage": "local_only",
+      "bytes": 2187,
+      "sha256": "0ca118ada09144a9e5ae013577a39ee24246f3edce36148d2797779098a2d13c"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/VerifyReports.java",
+      "storage": "local_only",
+      "bytes": 2430,
+      "sha256": "149e33cd629ab350585a37668d1508a29bed850ee1272d87051f9690308b02e0"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/jvm-real-summary.json",
+      "storage": "local_only",
+      "bytes": 174,
+      "sha256": "71ea7ba25a98906d03aa38bedeca867e4bd5f8766e36b00698c20a39dfc3f67a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/delivery-gate.out",
+      "storage": "local_only",
+      "bytes": 477,
+      "sha256": "4774423deff198e39767e7ec9739972f4cd2de8d77bd1ad32e423a4add86c505"
+    },
+    {
+      "path": "tmp/pc1x-143/android/app/build/outputs/apk/debug/app-debug.apk",
+      "storage": "local_only",
+      "bytes": 9871446,
+      "sha256": "7f6c6ba18de8fc917903f4392c6adc3aa54ec845403d1fa01140870e6b74855c"
+    },
+    {
+      "path": "tmp/pc1x-143/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "storage": "local_only",
+      "bytes": 5193223,
+      "sha256": "d40dad5b8cc2cde22c62e746e63f61ee4f1624a2a464f98ef7819cf790665936"
+    }
+  ]
+}
