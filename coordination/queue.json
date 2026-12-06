@@ -3133,6 +3133,22 @@
       "merge_commit": "d46083900c1cf511c28eeb895d635eb5c77b654f",
       "review_file": "coordination/reviews/PC1X-141-142-acceptance-2026-12-06.md",
       "review_note": "Accepted scoped read-only CLI GO: 2 factory Programs/8 layers, archived OS1.01 A/B, 5 unchanged hashes reported; CI 3/3 success. Local tests and private runs not independently rerun. No write permission."
+    },
+    {
+      "id": "PC1X-143",
+      "title": "Android: visualizzare e confrontare timbri reali con l'ispettore PC1X",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-142",
+        "PC1X-049",
+        "PC1X-038",
+        "PC1X-050"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-143-android-real-sound-inspector.md",
+      "result_dir": "coordination/results/PC1X-143",
+      "blocking_reason": null
     }
   ]
 }
