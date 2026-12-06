@@ -3149,6 +3149,25 @@
       "task_file": "coordination/tasks/PC1X-143-android-real-sound-inspector.md",
       "result_dir": "coordination/results/PC1X-143",
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-144",
+      "title": "Estendere l'ispettore a keymap, selettori DSP e filtri con prove reali",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-142",
+        "PC1X-089",
+        "PC1X-091",
+        "PC1X-094",
+        "PC1X-108",
+        "PC1X-116",
+        "PC1X-119"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-144-keymap-dsp-filter-inspection.md",
+      "result_dir": "coordination/results/PC1X-144",
+      "blocking_reason": null
     }
   ]
 }
