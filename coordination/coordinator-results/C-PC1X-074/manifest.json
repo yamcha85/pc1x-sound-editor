@@ -1,0 +1,49 @@
+{
+  "task": "C-PC1X-074",
+  "preregistration_commit": "5c3511c09619d424c6de08d74c5ea695cfd9b2f9",
+  "reference_manifests": [
+    "../../results/PC1X-138/manifest.json",
+    "../../results/PC1X-082/manifest.json",
+    "../../results/PC1X-086/manifest.json"
+  ],
+  "verification": {
+    "synthetic_encoding_and_alignment_checks": 4,
+    "exact_full_table_matches": {
+      "pc1_os202": 1,
+      "pc2_os400": 1
+    },
+    "representations_per_image": 4,
+    "wrong_image_order_rejected": true,
+    "swapped_table_matches": 0,
+    "positive_encoding": "be16",
+    "entries": 87,
+    "repeatable_counts": true
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-074/REPORT.md",
+      "storage": "git",
+      "bytes": 1537,
+      "sha256": "7c551084dd0ae201590e9d9cea8a223a1ae12bfc60c138e68c1b31154b3ce961"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-074/summary.json",
+      "storage": "git",
+      "bytes": 1213,
+      "sha256": "df534f348f2597a6bae91232b8b540a68e9a1fa0d4396180b18ea6db2a970702"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-074/scan_envctrl.py",
+      "storage": "git",
+      "bytes": 2746,
+      "sha256": "6d0435442649c352378a5f1721ce1f0abcf3870e3215e02b1a7d27bc22f105d4"
+    }
+  ],
+  "inputs": {
+    "krznames_git_blob": "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+    "source_tree": "a8490457e7adaa45a7b7dc976ef63d8abde909f7",
+    "pc1_image_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "pc2_image_sha256": "b09e70edd0eb13636cc3143a9ac3fa5323479285039274daac5abb0e9843b09c",
+    "policy": "local_only input sources and images; no raw output"
+  }
+}

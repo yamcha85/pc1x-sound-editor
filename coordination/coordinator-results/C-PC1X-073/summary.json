@@ -1,0 +1,86 @@
+{
+  "baselines": 3,
+  "synthetic_variants": 9,
+  "instructions_per_replay": 25,
+  "input_artifacts_sha256": {
+    "geometry.py": "4c16aa14f08c871df5cfff34d7d2c56c2296b0b1a0c12d20aa693f64ba915109",
+    "geometry.json": "ae8f237b0a2c56caafad4c16f2d84d06958dcda807461b357f54cc1521912693",
+    "replay.py": "57c0ab81202919abd096135866d4131967ab012da2a6c5ea38cfef38d5628c89",
+    "predictions.json": "4d86fda7f4300027e885614dbef0372b2ae526ae8b1c6124d4fd33f4285cab5c",
+    "replay.json": "0e9bdd7f4f104030084adee59649118610ca75acce25579285f243c56efd83dc"
+  },
+  "rows": [
+    {
+      "program": "Solar Lead",
+      "control": "A80",
+      "word_offset": 8,
+      "word": 1024,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    },
+    {
+      "program": "Solar Lead",
+      "control": "B80",
+      "word_offset": 10,
+      "word": 1024,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    },
+    {
+      "program": "Solar Lead",
+      "control": "BFF",
+      "word_offset": 10,
+      "word": 2040,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    },
+    {
+      "program": "Classic E Piano",
+      "control": "A80",
+      "word_offset": 8,
+      "word": 1024,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    },
+    {
+      "program": "Classic E Piano",
+      "control": "B80",
+      "word_offset": 10,
+      "word": 1024,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    },
+    {
+      "program": "Classic E Piano",
+      "control": "BFF",
+      "word_offset": 10,
+      "word": 2040,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    },
+    {
+      "program": "Piano & Strings",
+      "control": "A80",
+      "word_offset": 8,
+      "word": 1024,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    },
+    {
+      "program": "Piano & Strings",
+      "control": "B80",
+      "word_offset": 10,
+      "word": 1024,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    },
+    {
+      "program": "Piano & Strings",
+      "control": "BFF",
+      "word_offset": 10,
+      "word": 2040,
+      "other_cells_unchanged": true,
+      "negative_models_rejected": 3
+    }
+  ]
+}

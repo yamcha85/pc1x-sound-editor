@@ -1,0 +1,34 @@
+{
+  "task": "C-PC1X-073",
+  "preregistration_commit": "5c3511c09619d424c6de08d74c5ea695cfd9b2f9",
+  "reference_manifests": [
+    "../../results/PC1X-133/manifest.json"
+  ],
+  "verification": {
+    "baselines": 3,
+    "single_byte_variants": 9,
+    "negative_model_rejections": 27,
+    "instructions_per_replay": 25,
+    "scope": "bounded CPU32 replay to return, OS 2.02"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-073/REPORT.md",
+      "storage": "git",
+      "bytes": 1318,
+      "sha256": "09943426e998c5ef447f93a5ee059381d50934359edb6ab1271df70b99a30df4"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-073/summary.json",
+      "storage": "git",
+      "bytes": 2272,
+      "sha256": "624fddbd8726446d7291475cfd1b01eef6116e5edbc71dce10e5bfcf8974ba57"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-073/input-isolation.py",
+      "storage": "local_only",
+      "bytes": 5248,
+      "sha256": "755cfd66c141e47c21f7a2ca42655c1949c0d56eff0eaf541c7f8bc2fa32f3bb"
+    }
+  ]
+}

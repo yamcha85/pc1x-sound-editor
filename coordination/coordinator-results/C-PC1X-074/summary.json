@@ -1,0 +1,86 @@
+{
+  "pc1_os202": {
+    "be16": {
+      "exact": {
+        "even": 1,
+        "odd": 0
+      },
+      "swapped": {
+        "even": 0,
+        "odd": 0
+      }
+    },
+    "be32": {
+      "exact": {
+        "even": 0,
+        "odd": 0
+      },
+      "swapped": {
+        "even": 0,
+        "odd": 0
+      }
+    },
+    "le16": {
+      "exact": {
+        "even": 0,
+        "odd": 0
+      },
+      "swapped": {
+        "even": 0,
+        "odd": 0
+      }
+    },
+    "le32": {
+      "exact": {
+        "even": 0,
+        "odd": 0
+      },
+      "swapped": {
+        "even": 0,
+        "odd": 0
+      }
+    }
+  },
+  "pc2_os400": {
+    "be16": {
+      "exact": {
+        "even": 1,
+        "odd": 0
+      },
+      "swapped": {
+        "even": 0,
+        "odd": 0
+      }
+    },
+    "be32": {
+      "exact": {
+        "even": 0,
+        "odd": 0
+      },
+      "swapped": {
+        "even": 0,
+        "odd": 0
+      }
+    },
+    "le16": {
+      "exact": {
+        "even": 0,
+        "odd": 0
+      },
+      "swapped": {
+        "even": 0,
+        "odd": 0
+      }
+    },
+    "le32": {
+      "exact": {
+        "even": 0,
+        "odd": 0
+      },
+      "swapped": {
+        "even": 0,
+        "odd": 0
+      }
+    }
+  }
+}

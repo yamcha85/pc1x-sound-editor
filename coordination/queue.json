@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-12-05",
+  "last_planned_date": "2026-12-06",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -2839,7 +2839,7 @@
       "id": "PC1X-132",
       "title": "Breakthrough: ancorare il dispatch concatenato della voce verso le routine Shape",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-065",
         "PC1X-068",
@@ -2854,17 +2854,22 @@
       "task_file": "coordination/tasks/PC1X-132-voice-threaded-dispatch-anchor.md",
       "result_dir": "coordination/results/PC1X-132",
       "created_at_utc": "2026-12-05T23:15:56Z",
-      "updated_at_utc": "2026-12-05T23:24:33Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
       "claimed_at_utc": "2026-12-05T23:19:45Z",
       "submitted_at_utc": "2026-12-05T23:24:33Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "completed_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null,
+      "result_branch": "main",
+      "result_commit": "371c57baafe39df07ef2c9616366f885e3c8c932",
+      "merge_commit": "104f4337876bf65b620756873914803f163a1bf7",
+      "review_file": "coordination/reviews/PC1X-132-138-acceptance-2026-12-06.md",
+      "review_note": "NO-GO Gate A accettato come risultato strutturale; audit e controlli geometrici riprodotti con hash identico."
     },
     {
       "id": "PC1X-133",
       "title": "Breakthrough: identificare il compilatore nativo delle funzioni di modulazione FUN",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-034",
         "PC1X-064",
@@ -2877,17 +2882,22 @@
       "task_file": "coordination/tasks/PC1X-133-fun-native-modulation-compiler.md",
       "result_dir": "coordination/results/PC1X-133",
       "created_at_utc": "2026-12-05T23:17:00Z",
-      "updated_at_utc": "2026-12-05T23:30:56Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
       "claimed_at_utc": "2026-12-05T23:25:34Z",
       "submitted_at_utc": "2026-12-05T23:30:56Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "completed_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null,
+      "result_branch": "main",
+      "result_commit": "67489aef3dd0a651bd3fd5395b29a4cb2b13275f",
+      "merge_commit": "df9d49bda42b3b217753bd6c6ffb1eb1872edcfb",
+      "review_file": "coordination/reviews/PC1X-132-138-acceptance-2026-12-06.md",
+      "review_note": "GO compilatore FUN1 OS 2.02; geometria, predizioni e 12 replay riprodotti con hash identico."
     },
     {
       "id": "PC1X-134",
       "title": "Ricerca ad alto impatto: struttura Program-common, effetti e risorse FX native",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-033",
         "PC1X-047",
@@ -2900,17 +2910,22 @@
       "task_file": "coordination/tasks/PC1X-134-effects-program-common-resource-map.md",
       "result_dir": "coordination/results/PC1X-134",
       "created_at_utc": "2026-12-05T23:17:00Z",
-      "updated_at_utc": "2026-12-05T23:35:12Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
       "claimed_at_utc": "2026-12-05T23:33:08Z",
       "submitted_at_utc": "2026-12-05T23:35:12Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "completed_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null,
+      "result_branch": "main",
+      "result_commit": "7dc209e0d99e2a730ca0914ba39e42ee5236cfe5",
+      "merge_commit": "ae63c594072567977f6dcc3f4f19a2205629103f",
+      "review_file": "coordination/reviews/PC1X-132-138-acceptance-2026-12-06.md",
+      "review_note": "Inventario FX accettato; NO-GO sul mapping per assenza di contrasto FX-A ancorato."
     },
     {
       "id": "PC1X-135",
       "title": "Ricerca indipendente: architettura ASIC MABEL/LISA e interfaccia CPU32",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-065",
         "PC1X-122",
@@ -2921,17 +2936,22 @@
       "task_file": "coordination/tasks/PC1X-135-asic-mabel-lisa-architecture.md",
       "result_dir": "coordination/results/PC1X-135",
       "created_at_utc": "2026-12-05T23:23:40Z",
-      "updated_at_utc": "2026-12-05T23:53:17Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
       "claimed_at_utc": "2026-12-05T23:40:16Z",
       "submitted_at_utc": "2026-12-05T23:53:17Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "completed_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null,
+      "result_branch": "main",
+      "result_commit": "214bbeb733cc355d25b09d0b2e2e78c24b64280c",
+      "merge_commit": "1a4c323847d8201cf7dcec921959093b5e5cbeb7",
+      "review_file": "coordination/reviews/PC1X-132-138-acceptance-2026-12-06.md",
+      "review_note": "Riscontro schema/DAC e diagnosi PC2 accettato; nessun nuovo accesso ASIC PC1 dimostrato."
     },
     {
       "id": "PC1X-136",
       "title": "Ricerca indipendente: scheduling delle modulazioni e architetture threaded",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-065",
         "PC1X-128",
@@ -2943,17 +2963,22 @@
       "task_file": "coordination/tasks/PC1X-136-periodic-modulation-external-research.md",
       "result_dir": "coordination/results/PC1X-136",
       "created_at_utc": "2026-12-05T23:23:40Z",
-      "updated_at_utc": "2026-12-05T23:53:17Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
       "claimed_at_utc": "2026-12-05T23:40:16Z",
       "submitted_at_utc": "2026-12-05T23:53:17Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "completed_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null,
+      "result_branch": "main",
+      "result_commit": "5d179e6e4e4a9c6bdb404c5a97af0461a6ac7772",
+      "merge_commit": "0e84af669c9490aace7b0db71e91ff3e6a19c86e",
+      "review_file": "coordination/reviews/PC1X-132-138-acceptance-2026-12-06.md",
+      "review_note": "Discriminanti prospettici PIT/GPT accettati; radice nativa e frequenza ignote."
     },
     {
       "id": "PC1X-137",
       "title": "Ricerca brevetti e fonti tecniche primarie Kurzweil PC1/PC2",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-033",
         "PC1X-064",
@@ -2964,17 +2989,22 @@
       "task_file": "coordination/tasks/PC1X-137-patents-primary-source-research.md",
       "result_dir": "coordination/results/PC1X-137",
       "created_at_utc": "2026-12-05T23:23:40Z",
-      "updated_at_utc": "2026-12-05T23:53:17Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
       "claimed_at_utc": "2026-12-05T23:40:16Z",
       "submitted_at_utc": "2026-12-05T23:53:17Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "completed_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null,
+      "result_branch": "main",
+      "result_commit": "dd63a36a386ca87d27547e02c7effe59a654c7cc",
+      "merge_commit": "a88606ed47e15092f8ae120e47be26f92b1425b9",
+      "review_file": "coordination/reviews/PC1X-132-138-acceptance-2026-12-06.md",
+      "review_note": "Due discriminanti brevettuali accettati; implementazione sui modelli PC ignota."
     },
     {
       "id": "PC1X-138",
       "title": "Ricerca comparativa: compatibilità del motore PC1/PC2 con VAST",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-076",
         "PC1X-077",
@@ -2991,10 +3021,67 @@
       "task_file": "coordination/tasks/PC1X-138-vast-pc1-pc2-compatibility-research.md",
       "result_dir": "coordination/results/PC1X-138",
       "created_at_utc": "2026-12-05T23:23:40Z",
-      "updated_at_utc": "2026-12-05T23:53:18Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
       "claimed_at_utc": "2026-12-05T23:40:17Z",
       "submitted_at_utc": "2026-12-05T23:53:18Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null,
+      "result_branch": "main",
+      "result_commit": "ac6ed33e942539e981c1c9a158843b592c1f7271",
+      "merge_commit": "f2cd5406e77d40abd9a4df82aae912772b3be184",
+      "review_file": "coordination/reviews/PC1X-132-138-acceptance-2026-12-06.md",
+      "review_note": "Confronto PC2 riprodotto e attribuzione DSP corretta; 8/8 ENV e 4/4 FUN, senza estensione all'enum PC1X."
+    },
+    {
+      "id": "PC1X-139",
+      "title": "Dimostrare il primo calcolo FUN1 nativo e la destinazione del risultato",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-133",
+        "PC1X-138",
+        "C-PC1X-073"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-139-fun1-native-evaluator.md",
+      "result_dir": "coordination/results/PC1X-139",
+      "created_at_utc": "2026-12-06T16:44:42Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-140",
+      "title": "Ancorare il lettore nativo della tabella ENVCTRL",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-138",
+        "PC1X-094",
+        "PC1X-110",
+        "C-PC1X-074"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-140-envctrl-native-table-reader.md",
+      "result_dir": "coordination/results/PC1X-140",
+      "created_at_utc": "2026-12-06T16:44:42Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-141",
+      "title": "Identificare produttore e primo ripristino del descrittore LFO",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-132",
+        "PC1X-136",
+        "C-PC1X-070"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-141-lfo-descriptor-native-provenance.md",
+      "result_dir": "coordination/results/PC1X-141",
+      "created_at_utc": "2026-12-06T16:44:42Z",
+      "updated_at_utc": "2026-12-06T16:44:42Z",
       "blocking_reason": null
     }
   ]
