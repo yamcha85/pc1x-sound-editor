@@ -1085,6 +1085,30 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-070",
       "result_commit": "c6066446d8a57a841d322c87ef174eff4dea6400",
       "evidence": "7/7 JS metadata arithmetic checks; conditional cursor and next fetch geometry; no raw replay, gate or hardware; no promotion."
+    },
+    {
+      "id": "C-PC1X-071",
+      "title": "Oracolo numerico indipendente per compilazione Shape 20/21",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-070"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-071-shape-numeric-oracle.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-071"
+    },
+    {
+      "id": "C-PC1X-072",
+      "title": "Audit indipendente alias Phase raw e vettori discriminanti del compilatore",
+      "priority": 1,
+      "status": "pending",
+      "depends_on": [
+        "C-PC1X-071"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-072-phase-alias-audit.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-072"
     }
   ]
 }
