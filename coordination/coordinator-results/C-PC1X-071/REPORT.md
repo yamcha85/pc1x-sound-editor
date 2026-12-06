@@ -1,0 +1,7 @@
+# C-PC1X-071 — Oracolo numerico Shape 20/21
+
+Fonti: [126](../../results/PC1X-126/REPORT.md), [128](../../results/PC1X-128/summary.md). Derivazione indipendente aritmetica dalle istruzioni descritte, non dal firmware raw.
+
+Definire s16(x) come interpretazione signed della word, u16(x)=x modulo 65536. Shape20: n=2*s16(p); w=u16(n); se n fuori [-32768,32767], complementare tutti i 16 bit di w. Shape21: u16(s16((s16(w) >> 1)+16384) >> 2), con shift aritmetici. Questa è una funzione del compilatore, non una simulazione del runtime.
+
+Eseguita enumerazione JS completa dei 65536 input matematici: {"grid":[{"p":0,"shape20":0,"shape21":4096,"match":true},{"p":16384,"shape20":32767,"shape21":8191,"match":true},{"p":32768,"shape20":65535,"shape21":4095,"match":true},{"p":49152,"shape20":32768,"shape21":0,"match":true}],"distinct20":65536,"distinct21":8192,"min21":0,"max21":8191,"multiplicity20":[1],"multiplicity21":[8],"badOverflow":32768,"badShift":32768,"symmetry":65536}. 8/8 valori osservati della griglia 128 corrispondono. L'omissione del complemento differisce in 32768 input; sostituire il primo shift aritmetico con logico differisce in 32768 input. Shape20 ha 65536 valori distinti; Shape21 ha 8192 valori distinti, da 0 a 8191. Sono proprietà del modello, non osservazioni del firmware su tutto il dominio. Il chiamante documentato ammette solo quattro word iniziali, quindi nessuna nuova fase è dichiarata raggiungibile. Non usare queste formule per predire l'aggiornamento periodico o il suono. Gate Python non eseguito, nessun accesso hardware o promozione.
