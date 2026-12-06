@@ -1,0 +1,107 @@
+{
+  "reference_manifests": [
+    "../PC1X-094/manifest.json",
+    "../PC1X-110/manifest.json",
+    "../PC1X-133/manifest.json",
+    "../PC1X-138/manifest.json",
+    "../../coordinator-results/C-PC1X-074/manifest.json"
+  ],
+  "results": {
+    "status": "NO_GO_ENVCTRL_TO_FINGERPRINT_WITH_TWO_READERS_STRUCTURAL",
+    "full_layer_matches": 11,
+    "archived_handler_edges": 3,
+    "env_fields_structurally_traced": 2,
+    "fingerprint_readers": 1,
+    "observed_runtime_links": 0,
+    "planned_static_limit": 140,
+    "verified_path_static_locations": 127,
+    "exploration_locations_including_previews": 142,
+    "new_replays": 0
+  },
+  "followup_preregistration_commit": "81f6e16e5336b9806d1eb07eca553c6e7fd6bf3e",
+  "task": "PC1X-140",
+  "base_main": "8f46d32ace67d214559e7d7602fd54425c5167a9",
+  "preregistration_commit": "57377b17616bca12fb586ea5adc34daff0103b82",
+  "tested_source_commit": "5c83f2e1bffb17494a2e1cc92befba2ba738d67c",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 8f46d32ace67d214559e7d7602fd54425c5167a9",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "From the worktree using the PC1X-062 research interpreter and the repository root in PYTHONPATH, run private env_reader.py with a fresh output filename, env_bias_check.py using that output and a fresh filename, env_fingerprint_getter.py using both outputs and a new filename, and env_fingerprint_caller.py using the first and third outputs and a fresh filename. env_checked.json records the earlier count including the exploratory previews, which are excluded from the corrected replay of the static analysis."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-140/REPORT.md",
+      "storage": "git",
+      "bytes": 2646,
+      "sha256": "65e51221eb9fd92c92220921be77ae8c1c16105bfcee4267fdf6cb6cee73ef37"
+    },
+    {
+      "path": "coordination/results/PC1X-140/summary.md",
+      "storage": "git",
+      "bytes": 1474,
+      "sha256": "8e1d380dfbb568bc5eb40503c0910c92864492e8dfdf436bacd2cfa8f0bea094"
+    },
+    {
+      "path": "coordination/results/PC1X-140/preregistration.md",
+      "storage": "git",
+      "bytes": 2327,
+      "sha256": "3a526b2e9937ab5cc2de858289fbcd9e54682a14be6c40cd5e404756b40048f6"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_reader.py",
+      "storage": "local_only",
+      "bytes": 6594,
+      "sha256": "8ab07968d788ba63ec50761ed10540cb9d1bbed01a5430921a64e27adcecd8c6"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_native.json",
+      "storage": "local_only",
+      "bytes": 5653,
+      "sha256": "ba4b023bf5faf886671efe06e0b52179e58605e065ac1df07093678e8b80d5a4"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_bias_check.py",
+      "storage": "local_only",
+      "bytes": 6070,
+      "sha256": "a0280744470d12548b4c25d0aff4570f31181f61fb3ab2d47e14ccea3209fc80"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_bias_check.json",
+      "storage": "local_only",
+      "bytes": 1086,
+      "sha256": "60b779fe9b7fd4ba5b1763444deb43bfe597f2253381353180dca081fda15c2b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_fingerprint_getter.py",
+      "storage": "local_only",
+      "bytes": 4678,
+      "sha256": "5c9db2ecf55e2459eff0fdb5f602ec3d29a4d92417ce76f6c2feae907c1580e8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_getter.json",
+      "storage": "local_only",
+      "bytes": 459,
+      "sha256": "1445316c62ef2a98c7d173b7d7c0e0ee222c209cbbcbb7c8b7c32a1e49729309"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_fingerprint_caller.py",
+      "storage": "local_only",
+      "bytes": 3963,
+      "sha256": "1b289a66b276280e356ef5caca79f5cd3787b61ed7388450fbc818e7f0362410"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_caller-verified.json",
+      "storage": "local_only",
+      "bytes": 3504,
+      "sha256": "105323ec07738e905eb68f15e09c7a872f878a1322586a317abf8a670fffd57e"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_checked.json",
+      "storage": "local_only",
+      "bytes": 3537,
+      "sha256": "4b13fc87f37d55d111b6b4128b9cd2b4959407b0feda87b1c3b795b3991540f4"
+    }
+  ]
+}
