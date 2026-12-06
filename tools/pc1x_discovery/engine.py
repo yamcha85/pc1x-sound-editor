@@ -33,6 +33,28 @@ def require_keys(obj, required, label):
         raise ValueError(f"{label}: missing or unsupported fields")
 
 
+def decode_observed_program(raw, *, allow_attested_selector=False):
+    """Decode Form 1. Relax the selector only after verifying a known frame digest."""
+    if (len(raw) < 17 or raw[:7] != bytes.fromhex("F0 07 00 78 09 01 0A")
+            or raw[-1] != 0xF7 or (not allow_attested_selector and raw[7:9] != b"\x01\x02")):
+        raise ValueError("sample: invalid observed Program frame")
+    if any(byte >= 128 for byte in raw[1:-1]):
+        raise ValueError("sample: invalid MIDI data byte")
+    size = (raw[9] << 14) | (raw[10] << 7) | raw[11]
+    if size not in SIZES:
+        raise ValueError("sample: unsupported body size")
+    try:
+        end = raw.index(0, 13, -2)
+    except ValueError as exc:
+        raise ValueError("sample: missing Program name") from exc
+    if end == 13 or any(c < 32 or c > 126 for c in raw[13:end]) or raw[end + 1] != 1:
+        raise ValueError("sample: invalid name or form")
+    parsed = decode_reported_form1_frame(raw, size)
+    if parsed["prefix_bytes"] != end + 2 or parsed["trailing_value"] != 0:
+        raise ValueError("sample: invalid packing or padding")
+    return raw[13:end].decode("ascii"), parsed["decoded_body"]
+
+
 def sample(spec, directory):
     require_keys(spec, ("path", "sha256", "codec", "bytes", "body_bytes", "program", "slot",
                         "os", "layer", "algorithm", "timestamp"), "sample")
@@ -54,25 +76,9 @@ def sample(spec, directory):
     if spec["codec"] == "decoded_body":
         body = raw
     elif spec["codec"] == "pc1x_observed_form1":
-        if len(raw) < 17 or raw[:9] != bytes.fromhex("F0 07 00 78 09 01 0A 01 02") or raw[-1] != 0xF7:
-            raise ValueError("sample: invalid observed Program frame")
-        if any(byte >= 128 for byte in raw[1:-1]):
-            raise ValueError("sample: invalid MIDI data byte")
-        size = (raw[9] << 14) | (raw[10] << 7) | raw[11]
-        if size not in SIZES:
-            raise ValueError("sample: unsupported body size")
-        try:
-            end = raw.index(0, 13, -2)
-        except ValueError as exc:
-            raise ValueError("sample: missing Program name") from exc
-        if end == 13 or any(c < 32 or c > 126 for c in raw[13:end]) or raw[end + 1] != 1:
-            raise ValueError("sample: invalid name or form")
-        if spec["program"] != "UNKNOWN" and raw[13:end].decode("ascii") != spec["program"]:
+        program, body = decode_observed_program(raw)
+        if spec["program"] != "UNKNOWN" and program != spec["program"]:
             raise ValueError("sample: Program name does not match frame")
-        parsed = decode_reported_form1_frame(raw, size)
-        if parsed["prefix_bytes"] != end + 2 or parsed["trailing_value"] != 0:
-            raise ValueError("sample: invalid packing or padding")
-        body = parsed["decoded_body"]
     else:
         raise ValueError("sample: unsupported codec")
     if len(body) != spec["body_bytes"]:
