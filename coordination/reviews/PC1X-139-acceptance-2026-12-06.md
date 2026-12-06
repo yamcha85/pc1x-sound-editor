@@ -1,0 +1,7 @@
+# Review coordinatore PC1X-139 e proposta PR78
+
+Accettazione limitata del risultato strutturale NO-GO, non del calcolo nativo end-to-end. PR79 head 575846c4b1c455d51774c3312cbfd1bdfbd12aa4, merge ae578a89efd279a76dce4f660015d484a7aa8c92. PR78 head e0475b840342e7fa7c861cc7730116e3c2f798fa, merge 96239c0d4c4bf5768f7b798294b4ac420ac7a6bf: proposta acquisita come riferimento storico; il suo esperimento è già coperto da 139, non assegnarlo nuovamente senza nuova radice indipendente.
+
+Revisionati scheda, report, grafo, preregistrazione, manifest, elenco modifiche e patch della coda. 117 istruzioni statiche entro limite 150, due percorsi, zero replay rispettano STOP. ADD.W/SUB.W e limiti signed 8001/7FFF sono attribuzioni statiche; il target 02 nella baseline rende il solo indirizzo insufficiente per identificare FUN1. I writer effettivi degli operandi/risultato non sono dimostrati. Gate locale 11/11, 466 pass +2 skip dichiarati dal manifest, non rieseguiti. CI PR78 47671913723/47671913691 e PR79 47677507286/47677507523 con conclusion success verificata via API; non verificato il dettaglio dei singoli job. Diff documentale/coda; nessuna modifica Android. Nessuna prova OS1.01, periodicità, destinazione DSP/ASIC, hardware o scrivibilità.
+
+Prossimo requisito FUN1: radicare il fetch di blocco+4 e +8/+10 della stessa istanza con writer, cursore e voce identificati, non ripetere il percorso 139. Lasciare 140/141 proseguire; non inventare un nuovo esperimento runtime prima di una radice diversa. Nessun test generale del coordinatore eseguito localmente.
