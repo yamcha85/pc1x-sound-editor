@@ -1071,6 +1071,18 @@
       "completed_at_utc": "2026-12-02T01:05:18Z",
       "evidence": "Compared 8 PC2 atlas labels with 27-entry pinned Orkid getLfoShape87 map: 0/8 exact, 0 missing. Substantive enum contradictions; no raw capture replay or PC1X sonic mapping. Allowlist unchanged.",
       "blocking_reason": null
+    },
+    {
+      "id": "C-PC1X-070",
+      "title": "Audit indipendente geometria del record LFO runtime e predizioni di dispatch",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-069"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-070-runtime-layout-audit.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-070"
     }
   ]
 }
