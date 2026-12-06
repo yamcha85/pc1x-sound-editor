@@ -1,0 +1,51 @@
+{
+  "task": "C-PC1X-070",
+  "base_main": "77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+  "report_commit": "c6066446d8a57a841d322c87ef174eff4dea6400",
+  "cells": [
+    {
+      "name": "pointer",
+      "compiled": 4,
+      "relative": 0,
+      "voice": 302,
+      "width": 4
+    },
+    {
+      "name": "phase",
+      "compiled": 14,
+      "relative": 12,
+      "voice": 314,
+      "width": 2
+    },
+    {
+      "name": "output",
+      "compiled": 16,
+      "relative": 14,
+      "voice": 316,
+      "width": 2
+    }
+  ],
+  "checks": {
+    "relative_agreement": true,
+    "nonoverlap": true,
+    "byte_count": true,
+    "cursor_agreement": true,
+    "shift_controls": true,
+    "width_control": true,
+    "next_fetch": true
+  },
+  "verification": {
+    "metadata_only": true,
+    "gate": false,
+    "raw_replay": false,
+    "hardware": false
+  },
+  "conditional": {
+    "cursor": 306,
+    "next_fetch": 318,
+    "unknown_bytes": [
+      306,
+      313
+    ]
+  }
+}

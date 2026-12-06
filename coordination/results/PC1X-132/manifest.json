@@ -2,7 +2,7 @@
   "task": "PC1X-132",
   "base_main": "25d96f46278ad46b81e23275498dacde539b2152",
   "preregistration_commit": "71f097882c9d7d925f57d0b968b981fed9a9ef6c",
-  "tested_source_commit": "9d5733d09c79891d06f0a6b449966302d57910c9",
+  "tested_source_commit": "95f4b7c71f30e0d1b855d1d6bc39f7b1158d60fc",
   "reference_manifests": [
     "../PC1X-063/manifest.json",
     "../PC1X-065/manifest.json",
@@ -12,7 +12,8 @@
     "../PC1X-128/manifest.json",
     "../PC1X-129/manifest.json",
     "../PC1X-130/manifest.json",
-    "../PC1X-131/manifest.json"
+    "../PC1X-131/manifest.json",
+    "../../coordinator-results/C-PC1X-070/manifest.json"
   ],
   "inputs": {
     "firmware_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
@@ -74,24 +75,34 @@
     "periodic_runtime_use": "UNKNOWN"
   },
   "verification": {
-    "gate_command": "python tools/run_task_checks.py --base 25d96f46278ad46b81e23275498dacde539b2152",
+    "gate_command": "python tools/run_task_checks.py --base 9e76df4d960f4720d26a19f5db24aadb2a1c5f71",
     "gate": "PASS 11/11",
     "python": "466 passed, 2 skipped",
     "android": "NOT RUN: documentation/queue-only diff",
-    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. Run private audit.py with a fresh output filename in the PC1X-132 private directory."
+    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. Run private audit.py with a fresh output filename in the PC1X-132 private directory.",
+    "coordination_followup": {
+      "audit_task": "C-PC1X-070",
+      "baseline": "9e76df4d960f4720d26a19f5db24aadb2a1c5f71",
+      "method": "Arithmetic reconciliation with the independent metadata audit. Runtime status remains unchanged.",
+      "entry_cursor_relative_to_voice": 306,
+      "next_fetch_relative_to_voice": [
+        318,
+        321
+      ]
+    }
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-132/REPORT.md",
       "storage": "git",
-      "bytes": 2538,
-      "sha256": "e8afa53d23e0cfa649d0d85d594e60414bfa44c011f96314e91549863f71450b"
+      "bytes": 3097,
+      "sha256": "3f8f5df0762a89b21671a98f699024ad21514b1e032db0dcc7140a8097bcbd54"
     },
     {
       "path": "coordination/results/PC1X-132/graph.md",
       "storage": "git",
-      "bytes": 2482,
-      "sha256": "6118147a6a229dc4697684e51d26e3cfac320fb021f9fbbf2d909f93e9841920"
+      "bytes": 2873,
+      "sha256": "7885e50639aa1c6e3ace7ebb9af97e5f1fd05b10fb64566cdf7b0c4fad1cad36"
     },
     {
       "path": "coordination/results/PC1X-132/preregistration.md",
