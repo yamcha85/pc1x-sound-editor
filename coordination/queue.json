@@ -3154,7 +3154,7 @@
       "id": "PC1X-144",
       "title": "Estendere l'ispettore a keymap, selettori DSP e filtri con prove reali",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-142",
         "PC1X-089",
@@ -3167,7 +3167,10 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-144-keymap-dsp-filter-inspection.md",
       "result_dir": "coordination/results/PC1X-144",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-06T22:09:56Z",
+      "updated_at_utc": "2026-12-06T22:09:56Z",
+      "result_branch": "codex/pc1x-144"
     }
   ]
 }

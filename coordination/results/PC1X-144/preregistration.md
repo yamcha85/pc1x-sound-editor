@@ -1,0 +1,8 @@
+# PC1X-144 — Confronti preregistrati
+
+Baseline `abf56f4f1e1c3dcb4d22b0f998c96136f647dd83`. La modalità estesa usa `pc1x-sound-inspection/2`; l’output v1 continua a essere quello predefinito. Il perimetro è sola lettura.
+
+- Eseguire il CLI sui tre Program factory del firmware e della provenienza fissati dal 142. Confrontare, per Program e senza riordinare i layer, gli 11 valori BE16 del campo principale con le coordinate espanse del 089, e gli 11 codici DSP con il byte +180 del 116. Confrontare separatamente tutti i 48 byte dei gruppi DSP e verificare 9/11. Bloccare il GO se i due campi primari non coincidono in 11/11 ciascuno.
+- Verificare che little-endian e l’offset adiacente non riproducano il risultato della keymap principale. Usare layer permutati e Program errati come controlli del confronto, senza dedurre la corrispondenza dei layer da ID eventualmente ripetuti. Registrare separatamente le corrispondenze del secondo campo 3/4 e 2/3 dei Primary del 091, mantenendo distinte le coordinate native e la corrispondenza con l’espanso.
+- Eseguire il CLI sulle due coppie archiviate del 097 e sui restore disponibili. Verificare le word intere della keymap candidata (`174 → 177`, byte espansi 452–453), il candidato Filter Coarse (`F4 → 00`, byte 474), il singolo campo diverso in ciascuna coppia e l’identità dei restore. Verificare gli hash delle fonti prima e dopo.
+- Le coordinate compatte dipendono da tag e dimensioni delimitati. I test sintetici coprono endian, campo secondario, selettore adiacente, tag assente, confine fra layer, input troncato e OS ignoto. La verifica del lookup 108 e del lookup 116 cita i soli testimoni già attestati, con limiti espliciti. Nessun replay 119/127, attribuzione semantica, modifica di input o invio hardware.
