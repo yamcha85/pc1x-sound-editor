@@ -1,6 +1,6 @@
 # PC1X-138 — Confronto PC1/PC2 con VAST
 
-**Esito:** due predizioni indipendenti sono confermate nei campioni PC2 OS4. Il codec del moltiplicatore ENV Control coincide su 8/8 osservazioni e l'enum nominale FUN1 su 4/4. Il controllo con lo slittamento preregistrato coincide su 0/12. La [matrice](summary.md) indica la portata di ciascun riscontro per modello, struttura e semantica.
+**Esito:** due predizioni distinte, ricavate dallo stesso parser, sono confermate nei campioni PC2 OS4. Il codec del moltiplicatore ENV Control coincide su 8/8 osservazioni e l'enum nominale FUN1 su 4/4. Il controllo con lo slittamento preregistrato coincide su 0/12. La [matrice](summary.md) indica la portata di ciascun riscontro per modello, struttura e semantica.
 
 Base `77225d38f6ee17d66ffe81bb757e7bee6db0c5d4`. Predizioni registrate nel commit `254f2e3b84cade2ca19e87394602248e0b30fc82` prima del confronto con l'atlante. L'atlante PC2 del repository ha SHA-256 `2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4`. La licenza MIT e i due blob del parser Orkid sono fissati al riferimento `a8490457e7adaa45a7b7dc976ef63d8abde909f7`. [Preregistrazione](preregistration.md) · [Albero GitHub](https://api.github.com/repos/tweakoz/orkid/git/trees/a8490457e7adaa45a7b7dc976ef63d8abde909f7?recursive=1) · [Licenza](https://github.com/tweakoz/orkid/blob/a8490457e7adaa45a7b7dc976ef63d8abde909f7/license-mit.txt)
 
@@ -10,7 +10,7 @@ Base `77225d38f6ee17d66ffe81bb757e7bee6db0c5d4`. Predizioni registrate nel commi
 
 **FUN1 Function.** Il parser legge operatore e sorgenti A/B come campi separati e passa l'operatore a `getFunOpName`. Il confronto usa le quattro etichette preregistrate e il controllo con codice +1. La corrispondenza riguarda l'enum nominale nei quattro campioni. PC1X-133 riguarda il consumo di campi durante la compilazione nativa e studia una domanda distinta. La semantica aritmetica PC1X rimane da ancorare al consumatore. [Preregistrazione](preregistration.md) · [Orkid, operatori](https://raw.githubusercontent.com/tweakoz/orkid/a8490457e7adaa45a7b7dc976ef63d8abde909f7/ork.lev2/src/aud/singularity/krz/import/krznames.cpp)
 
-L'atlante preesistente è l'osservazione PC2 e Orkid è la fonte predittiva esterna. Il confronto eseguito usa esattamente i campioni previsti, senza escludere osservazioni dopo il confronto. Lo script e le osservazioni aggregate sono registrati nel manifest con archiviazione locale. Il controllo copre uno slittamento unitario su campi a byte singolo.
+L'atlante preesistente è l'osservazione PC2 e Orkid è la fonte predittiva esterna. Le 12 coppie distinte condividono questi riferimenti e misurano la concordanza dei campioni, con generalizzazione all'intero dominio ancora aperta. Il confronto eseguito usa esattamente i campioni previsti, senza escludere osservazioni dopo il confronto. Lo script e le osservazioni aggregate sono registrati nel manifest con archiviazione locale. Il controllo copre uno slittamento unitario su campi a byte singolo.
 
 ## Compatibilità documentale
 
