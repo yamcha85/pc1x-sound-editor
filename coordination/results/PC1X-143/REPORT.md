@@ -1,6 +1,6 @@
 # PC1X-143 — Ispezione timbro in Android
 
-**Consegna in revisione con gap sulla dimostrazione reale nell’emulatore.** L’app apre e confronta i rapporti `pc1x-sound-inspection/1` in sola lettura. Il parser Android ha verificato entrambi i rapporti reali sulla JVM. Il collaudo visivo di questi due file tramite SAF resta da eseguire.
+**GO per l’ispezione offline in sola lettura nell’emulatore Android.** L’app ha aperto tramite SAF i due rapporti reali `pc1x-sound-inspection/1`. Sono stati visitati quattro layer per Program in ciascuno dei due rapporti. Nel confronto storico l’app ha mostrato una differenza Filter Coarse e venti campi di modulazione uguali.
 
 ## Guida
 
@@ -24,7 +24,7 @@
 | CLI 142 e decoder Android su JVM, Solar Lead / Piano & Strings | Due profili, quattro layer ciascuno, 15 differenze raw. Il decoder ha letto predizioni e l’istruzione statica `ADD.W`. |
 | CLI 142 e decoder Android su JVM, A/B storico OS 1.01 | Due profili, quattro layer ciascuno. Un candidato Filter Coarse `F4 → 00`, venti campi di modulazione uguali, nessuna predizione o istruzione statica attribuita a OS 2.02. |
 | Integrità delle fonti | Quattro hash di input verificati prima e dopo l’esecuzione CLI. Due rapporti sotto 64 KiB e validi secondo lo schema v1. |
-| Test Compose con fixture sintetiche | Il run GitHub [Android tablet offline UX QA](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/47708065134) era in corso alla consegna. |
-| Demo reale con picker Android | L’SDK locale non disponeva di un’immagine di sistema avviabile. Il download tramite SDK Manager non si è completato. Demo e screenshot reali non eseguiti. |
+| Test Compose con fixture sintetiche | PASS 15/15 nel run [Android tablet offline UX QA](https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/47708065134) e 2/2 per l’ispettore sull’AVD locale dopo il riavvio offline. |
+| Demo reale con picker Android | PASS su Pixel Tablet AVD isolato, Android 15 (API 35). Importati entrambi i rapporti, visitati 8 layer per rapporto, verificate le evidenze statiche e le predizioni nei rispettivi contesti. Il filtro del confronto storico mostra solo `F4 → 00`. L’annullamento del picker mantiene il rapporto e Indietro torna ai parametri. |
 
-L’APK debug e quello strumentale sono nei percorsi Gradle `android/app/build/outputs/apk/debug/app-debug.apk` e `android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk`. Il manifest identifica gli artefatti locali, i riepiloghi e i percorsi riproducibili. I due JSON reali, il verificatore host e i relativi output restano locali. Nessuna prova fisica o operazione MIDI è stata eseguita.
+L’APK debug e quello strumentale sono nei percorsi Gradle `android/app/build/outputs/apk/debug/app-debug.apk` e `android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk`. Il manifest identifica gli artefatti locali, i riepiloghi e i percorsi riproducibili. I due JSON reali, il verificatore host e gli screenshot `real-factory-emulator.png` e `real-archived-ab-emulator.png` restano locali. Il collaudo riguarda esclusivamente l’emulatore e la lettura offline.

@@ -10,7 +10,7 @@
     "../PC1X-050/manifest.json"
   ],
   "results": {
-    "status": "SUBMITTED_WITH_REAL_EMULATOR_DEMO_GAP",
+    "status": "GO_OFFLINE_READ_ONLY_EMULATOR",
     "editing_authorized": false,
     "decoder_tests": 8,
     "factory_layers": 8,
@@ -21,24 +21,37 @@
     "archived_os202_evidence": false,
     "input_hashes_unchanged": 4,
     "schema_validated_real_reports": 2,
-    "real_saf_demo": "not run",
-    "physical_device": "not used"
+    "real_saf_demo": "PASS",
+    "physical_device": "not used",
+    "local_emulator": {
+      "api_level": 35,
+      "avd": "PC1X-143-Tablet",
+      "factory_layer_views": 8,
+      "archived_layer_views": 8,
+      "archived_raw_differences": 1,
+      "archived_equal_modulation": 20,
+      "archived_predictions_unknown": true,
+      "picker_cancel_preserved_report": true,
+      "back_returns_to_parameters": true,
+      "result": "pass"
+    }
   },
   "verification": {
     "gate_command": "python tools/run_task_checks.py --base 6735544633dac5eaf6a8ae32c86ac4560871a507",
     "gate": "PASS 12/12",
     "python": "473 passed, 2 skipped",
     "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest",
-    "compose_synthetic": "compiled; CI running at submission",
+    "compose_synthetic": "PASS: 15/15 tablet CI tests and 2/2 inspector tests on the local isolated AVD",
     "compose_run": "https://github.com/yamcha85/kurzweil-pc1x-research/actions/runs/47708065134",
-    "reproduction": "Generate the actual reports with the local script from the source worktree and pinned inputs. Run VerifyReports.java with the debug Kotlin classes, Kotlin stdlib and org.json JVM test dependency; pass the two derived report paths as arguments."
+    "reproduction": "Generate the actual reports with the local script from the source worktree and pinned inputs. Run VerifyReports.java with the debug Kotlin classes, Kotlin stdlib and org.json JVM test dependency; pass the two derived report paths as arguments.",
+    "actual_saf": "PASS: isolated Pixel Tablet AVD, Android 15/API 35, two reports, 16 layer views, screenshots local only"
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-143/REPORT.md",
       "storage": "git",
-      "bytes": 3573,
-      "sha256": "2539000fcfd27616ce231957bffb8096f970d9fa14a37cc460f4494b02880867"
+      "bytes": 3899,
+      "sha256": "a930c6099de704da6ecc38ef443c23ae3d9e3561b3ae2bba541a7955d39fab9f"
     },
     {
       "path": "android/app/src/androidTest/assets/sound-inspection-synthetic.json",
@@ -153,6 +166,43 @@
       "storage": "local_only",
       "bytes": 5193223,
       "sha256": "d40dad5b8cc2cde22c62e746e63f61ee4f1624a2a464f98ef7819cf790665936"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/real-factory-emulator.png",
+      "storage": "local_only",
+      "bytes": 103215,
+      "sha256": "5ebabe8a285472557210353ffbee553e5205716ab3a6d569fda9c969ec7f93a4"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/real-archived-ab-emulator.png",
+      "storage": "local_only",
+      "bytes": 111016,
+      "sha256": "2c3c4c7a7b0c181c2d69a344f3b39108b7c436a8c93b7f4766c0d822e0c84c4d"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/verify-saf.py",
+      "storage": "local_only",
+      "bytes": 5140,
+      "sha256": "56b45afb41351b511a8c6acc08414b8545bc1ca44a2d3567e9624d65d704d0f2"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/emulator-inspector.py",
+      "storage": "local_only",
+      "bytes": 2907,
+      "sha256": "dca56d590dbfb862550cd416d48bcd11160c5e99ef9b7ff683e23a76d37a4d71"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/local-saf-summary.json",
+      "storage": "local_only",
+      "bytes": 327,
+      "sha256": "2828f9de23c8bf5826821147adb904917f7d2a80e19e17378f3b2b3f0e08faa2"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-143/local-compose-retry.out",
+      "storage": "local_only",
+      "bytes": 153,
+      "sha256": "070747172166349182c602719ac13bd691d242d964f13854ec5b761e874d7176"
     }
-  ]
+  ],
+  "evidence_updated_at_utc": "2026-12-06T22:39:05Z"
 }
