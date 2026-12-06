@@ -32,20 +32,27 @@
     "python": "466 passed, 2 skipped",
     "android": "NOT RUN: documentation/queue-only diff",
     "reproduction": "From the worktree, run the archived compare.py with a fresh path for its output JSON. It verifies the pinned Orkid blobs, reads the atlas from the starting Git commit and checks each archived sample with the registered prediction and shifted control. A rerun produced a byte-identical result.",
-    "submission_metadata": "The source log was validated independently and added with the manifest and queue update after the documentation gate."
+    "submission_metadata": "The source log was validated independently and added with the manifest and queue update after the documentation gate.",
+    "coordinator_documentation_review": {
+      "tested_source_commit": "e1334066f069e902095c3666eac8e30aadb0f18e",
+      "gate_command": "python tools/run_task_checks.py --base edf540a6d506a034736c077949a4dc960a88a910",
+      "gate": "PASS 11/11; 466 passed, 2 skipped; Android skipped for the documentation delta",
+      "replayed_comparison": "Archived compare.py output SHA-256 matches archived comparison.json",
+      "correction": "Separate the PC2-versus-Orkid DSP contradictions from the unknown native PC1X enum and scope concordance to the shared parser and atlas sources"
+    }
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-138/REPORT.md",
       "storage": "git",
-      "bytes": 4147,
-      "sha256": "d7e344798918ac204fae3c31a2b5189c784ffb46016655124ab725f55d89bff6"
+      "bytes": 4322,
+      "sha256": "d26245040dd62aff06b5035dc8ef6ae8a3a871de2e1bcea5b65a776bc30f932e"
     },
     {
       "path": "coordination/results/PC1X-138/summary.md",
       "storage": "git",
-      "bytes": 2923,
-      "sha256": "1dc7301315cb3248d841060857014edcf0d5cb135e73e7006e3329d2e879857f"
+      "bytes": 2955,
+      "sha256": "ef711f6e7cde7a8f3c50092268a94b3fc922c1364dee6a846f6f8cc9cca6aad3"
     },
     {
       "path": "coordination/results/PC1X-138/preregistration.md",
