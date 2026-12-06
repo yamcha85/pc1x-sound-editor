@@ -1,0 +1,71 @@
+{
+  "task": "C-PC1X-072",
+  "report_commit": "855e044a7483f44cd0a41bdf910964b543625006",
+  "source_blobs": [
+    "ac57d3dd29574aad307d1adaf36c99bdc65a5e54",
+    "6fe289865619e4327d7933954f3e35851a748aed"
+  ],
+  "class_sizes": {
+    "4000": 64,
+    "8000": 64,
+    "0000": 64,
+    "c000": 64
+  },
+  "vectors": [
+    {
+      "raw": 0,
+      "phase": 0
+    },
+    {
+      "raw": 1,
+      "phase": 16384
+    },
+    {
+      "raw": 2,
+      "phase": 32768
+    },
+    {
+      "raw": 3,
+      "phase": 49152
+    },
+    {
+      "raw": 4,
+      "phase": 0
+    },
+    {
+      "raw": 128,
+      "phase": 0
+    },
+    {
+      "raw": 252,
+      "phase": 0
+    },
+    {
+      "raw": 253,
+      "phase": 16384
+    },
+    {
+      "raw": 254,
+      "phase": 32768
+    },
+    {
+      "raw": 255,
+      "phase": 49152
+    }
+  ],
+  "checks": {
+    "four_classes": true,
+    "uniform_classes": true,
+    "low_bits_only": true,
+    "high_bit_control": true,
+    "upper_six_control": true,
+    "wrong_mask_rejected": true,
+    "wrong_rotate_rejected": true
+  },
+  "verification": {
+    "js_executed": true,
+    "gate": false,
+    "raw_replay": false,
+    "hardware": false
+  }
+}
