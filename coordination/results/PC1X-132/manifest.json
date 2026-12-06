@@ -2,7 +2,7 @@
   "task": "PC1X-132",
   "base_main": "25d96f46278ad46b81e23275498dacde539b2152",
   "preregistration_commit": "71f097882c9d7d925f57d0b968b981fed9a9ef6c",
-  "tested_source_commit": "95f4b7c71f30e0d1b855d1d6bc39f7b1158d60fc",
+  "tested_source_commit": "d5dada67fd2762304001cef35df24add92ef05cb",
   "reference_manifests": [
     "../PC1X-063/manifest.json",
     "../PC1X-065/manifest.json",
@@ -72,43 +72,52 @@
     "static_controls_rejected": 18,
     "qualifying_paths": 0,
     "new_replays": 0,
-    "periodic_runtime_use": "UNKNOWN"
+    "periodic_runtime_use": "UNKNOWN",
+    "c070_geometry_controls": {
+      "snapshots": 6,
+      "positive_geometries": 6,
+      "shift_rejections": 24,
+      "width_rejections": 10,
+      "width_not_applicable": 1,
+      "new_replays": 0
+    }
   },
   "verification": {
-    "gate_command": "python tools/run_task_checks.py --base 9e76df4d960f4720d26a19f5db24aadb2a1c5f71",
+    "gate_command": "python tools/run_task_checks.py --base 873ccd564c1a535420217463fd8618d81f7bc150",
     "gate": "PASS 11/11",
     "python": "466 passed, 2 skipped",
     "android": "NOT RUN: documentation/queue-only diff",
-    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. Run private audit.py with a fresh output filename in the PC1X-132 private directory.",
+    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. Run private audit.py with a fresh output filename in the PC1X-132 private directory. For the C070 follow-up, run private c070-controls.py from the worktree with a fresh output filename. It verifies all relevant archived inputs before projection.",
     "coordination_followup": {
       "audit_task": "C-PC1X-070",
-      "baseline": "9e76df4d960f4720d26a19f5db24aadb2a1c5f71",
-      "method": "Arithmetic reconciliation with the independent metadata audit. Runtime status remains unchanged.",
+      "baseline": "873ccd564c1a535420217463fd8618d81f7bc150",
+      "method": "Project direct A3 accesses from archived PC1X-131 operand forms, compare with the C070 oracle and test static mutations against the same six archived snapshots. Runtime status remains unchanged.",
       "entry_cursor_relative_to_voice": 306,
       "next_fetch_relative_to_voice": [
         318,
         321
-      ]
+      ],
+      "control_preregistration_commit": "e2a9ec790c373c7299d7b4ae15c69558a55b6dc5"
     }
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-132/REPORT.md",
       "storage": "git",
-      "bytes": 3097,
-      "sha256": "3f8f5df0762a89b21671a98f699024ad21514b1e032db0dcc7140a8097bcbd54"
+      "bytes": 3882,
+      "sha256": "a15c634a6180f54cda8126a06f46463ddfd9a49cdb45affa9f09abcfbfdd1d7f"
     },
     {
       "path": "coordination/results/PC1X-132/graph.md",
       "storage": "git",
-      "bytes": 2873,
-      "sha256": "7885e50639aa1c6e3ace7ebb9af97e5f1fd05b10fb64566cdf7b0c4fad1cad36"
+      "bytes": 3500,
+      "sha256": "626bece9fb100686e8dc767672b5c59eb3ddaf24d2b5f34f8d4e8bab49184937"
     },
     {
       "path": "coordination/results/PC1X-132/preregistration.md",
       "storage": "git",
-      "bytes": 2743,
-      "sha256": "b25e83f7dbc44119d348046e3d396c6a937fa718201e29a504d2192c8c595801"
+      "bytes": 4575,
+      "sha256": "3c11800087d5ab08d551667ed8e9a1e6c194d223e6ecd6d29147d6018981799d"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-132/audit.py",
@@ -121,6 +130,18 @@
       "storage": "local_only",
       "bytes": 20919,
       "sha256": "8e242ffffa40f0fe727b06d75bd428e28c069c94b68555b62ccbf84604b84cf4"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-132/c070-controls.py",
+      "storage": "local_only",
+      "bytes": 6560,
+      "sha256": "7ce9e60c7273b1e4c005ee2129180041ec22b60dca8ba3a54bbd5a7b2a6427a3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-132/c070-controls.json",
+      "storage": "local_only",
+      "bytes": 9206,
+      "sha256": "5f18d8b1bdd7e23b475e55d18ca0a9e1f5aeb97eeab71ec6b808e0abd1eaeb84"
     }
   ]
 }
