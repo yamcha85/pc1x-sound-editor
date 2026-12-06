@@ -1090,19 +1090,21 @@
       "id": "C-PC1X-071",
       "title": "Oracolo numerico indipendente per compilazione Shape 20/21",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-070"
       ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-071-shape-numeric-oracle.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-071"
+      "result_dir": "coordination/coordinator-results/C-PC1X-071",
+      "result_commit": "8c2387636c3ff9618a581f885f017a8d15003a2f",
+      "evidence": "8/8 archived compiler values; 65536 theoretical inputs enumerated in JS; no firmware replay, gate or hardware."
     },
     {
       "id": "C-PC1X-072",
       "title": "Audit indipendente alias Phase raw e vettori discriminanti del compilatore",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "C-PC1X-071"
       ],
