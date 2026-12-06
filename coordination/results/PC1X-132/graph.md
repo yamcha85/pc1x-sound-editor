@@ -35,3 +35,13 @@ La coppia di istruzioni che legge un puntatore lungo via A3 con postincremento e
 I tre controlli statici, ripetuti sulle sei copie archiviate, convalidano il predicato di identità e geometria. Il Gate A richiede anche il trasferimento radicato e la provenienza del descrittore, che restano da dimostrare.
 
 Gli intervalli a voce+306–313 e voce+318–321 sono fuori dalle copie accertate. Il primo comprende gli otto byte tra puntatore e fase. Il secondo coincide con l'intervallo del fetch successivo atteso. In un percorso nativo occorre stabilire chi inizializza quei byte e verificare la loro provenienza nella stessa voce. [Audit C-PC1X-070](../../coordinator-results/C-PC1X-070/REPORT.md).
+
+## Controlli geometrici aggiunti da C-PC1X-070
+
+| Proiezione o mutazione | Risultato |
+| --- | ---: |
+| Operandi decodificati, con A3 d'ingresso a V+306 | 6/6 concordanti |
+| A3 spostato di −4, −2, +2 e +4 byte | 24/24 respinti |
+| Una scrittura fase o valore alla volta da word a long, a cursori fissi | 10/10 respinti sui cinque casi 20/21 |
+
+Nel caso Shape 0 la proiezione ha un solo fetch terminale e zero scritture. Nei casi 20/21 le proiezioni portano alle due scritture word previste. Le proiezioni registrano A3 prima e dopo ciascun accesso diretto. Il writer del prossimo puntatore rimane ignoto in tutti i casi.
