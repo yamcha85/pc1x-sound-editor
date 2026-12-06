@@ -16,4 +16,4 @@ capture() {
 }
 trap capture EXIT
 cd android
-bash ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest,it.giuseppe.pc1xcontrol.ui.SoundDesignBriefPanelTest,it.giuseppe.pc1xcontrol.ui.ResearchDiffPanelTest,it.giuseppe.pc1xcontrol.ui.ResearchLayerViewTest,it.giuseppe.pc1xcontrol.ui.OfflineEditPreviewTest,it.giuseppe.pc1xcontrol.pc1x.AndroidSyntheticArchiveStoreTest --no-daemon 2>&1 | tee tablet-qa/gradle-instrumentation.txt
+bash ./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=it.giuseppe.pc1xcontrol.ui.TabletMainActivityTest,it.giuseppe.pc1xcontrol.ui.SoundDesignBriefPanelTest,it.giuseppe.pc1xcontrol.ui.ResearchDiffPanelTest,it.giuseppe.pc1xcontrol.ui.ResearchLayerViewTest,it.giuseppe.pc1xcontrol.ui.OfflineEditPreviewTest,it.giuseppe.pc1xcontrol.ui.SoundInspectionPanelTest,it.giuseppe.pc1xcontrol.ui.SoundInspectionNavigationTest,it.giuseppe.pc1xcontrol.pc1x.AndroidSyntheticArchiveStoreTest --no-daemon 2>&1 | tee tablet-qa/gradle-instrumentation.txt
