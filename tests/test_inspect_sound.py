@@ -13,8 +13,9 @@ TOOLS = ROOT / "tools"
 if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
-from tools.inspect_sound import FACTORY, FORM1, FUNCTION, PHASE, SHAPE, compiler_values
+from tools.inspect_sound import FACTORY, FORM1, FUNCTION, PHASE, SHAPE, compact_layers, compiler_values
 from tools.probe_sound_engine import encode_stream
+from tools.sound_inspection_extended import ALGORITHM, DSP1, DSP2, FILTER, KEYMAP, SECONDARY
 
 
 class SoundInspectorTest(unittest.TestCase):
@@ -23,7 +24,7 @@ class SoundInspectorTest(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.directory = Path(temporary.name)
 
-    def form1(self, name, phases=(0,), *, shape=20, function=1, tags=True):
+    def form1(self, name, phases=(0,), *, shape=20, function=1, tags=True, structure=False):
         body = bytearray(290 + 232 * len(phases))
         for index, phase in enumerate(phases):
             base = 290 + index * 232
@@ -33,6 +34,13 @@ class SoundInspectorTest(unittest.TestCase):
             body[base + 51] = phase
             body[base + 52] = shape
             body[base + 39] = function
+            if structure:
+                for position, tag in ((150, 0x40), (182, 0x50), (198, 0x51), (214, 0x52)):
+                    body[base + position] = tag
+                body[base + 158:base + 160] = b"\x05\x67"
+                body[base + 162:base + 164] = b"\x12\x34"
+                body[base + 180:base + 185] = bytes((7, 91, 0x50, 19, 255))
+                body[base + 199] = 9
         packed = encode_stream(bytes(body), "msb")
         size = len(body)
         prefix = (
@@ -59,6 +67,15 @@ class SoundInspectorTest(unittest.TestCase):
         Draft202012Validator(schema).validate(document)
         self.assertFalse(document["editing_authorized"])
         return document
+
+    def extended_result(self, *args):
+        process = self.invoke(*args, "--extended")
+        self.assertEqual(process.returncode, 0, process.stderr)
+        document = json.loads(process.stdout)
+        schema = json.loads((ROOT / "schemas/pc1x-sound-inspection-v2.schema.json").read_text())
+        Draft202012Validator.check_schema(schema)
+        Draft202012Validator(schema).validate(document)
+        return document, Draft202012Validator(schema)
 
     def test_identity_read_only(self):
         path = self.form1("Identity")
@@ -116,6 +133,71 @@ class SoundInspectorTest(unittest.TestCase):
         result = self.invoke(path, "--factory", "Solar Lead", "--provenance", path)
         self.assertEqual(result.returncode, 2)
         self.assertIn("pinned decoded PC1 OS 2.02 image", result.stderr)
+
+    def test_extended_form1_is_raw_and_versioned_under_unknown_os(self):
+        path = self.form1("Extended", structure=True)
+        default = self.json_result(path)
+        self.assertNotIn(KEYMAP, default["program"]["layers"][0]["fields"])
+        result, _ = self.extended_result(path, "--compare", path)
+        self.assertEqual(result["schema_version"], "pc1x-sound-inspection/2")
+        self.assertFalse(result["editing_authorized"])
+        layer = result["program"]["layers"][0]
+        fields = layer["fields"]
+        expected = {KEYMAP: 0x1234, SECONDARY: 0x0567, ALGORITHM: 7, DSP1: 19, DSP2: 9, FILTER: 255}
+        for field, raw in expected.items():
+            self.assertEqual(fields[field]["raw"]["value"], raw)
+            self.assertEqual(fields[field]["context"]["os"], "UNKNOWN")
+            self.assertEqual(fields[field]["interpretation"]["status"], "unknown")
+            self.assertEqual(fields[field]["editing_domain"]["status"], "unknown")
+            self.assertNotIn("modeled_lookup", [ref["class"] for ref in fields[field]["references"]])
+        rows = {row["id"]: row for row in result["comparison"]["fields"]}
+        self.assertEqual(rows[KEYMAP]["status"], "equal")
+        self.assertEqual(rows[KEYMAP]["basis"], "raw")
+        self.assertEqual(rows[KEYMAP]["semantic"]["status"], "unknown")
+
+    def test_extended_schema_rejects_bad_raw_range_and_editing(self):
+        result, validator = self.extended_result(self.form1("Ranges", structure=True))
+        fields = result["program"]["layers"][0]["fields"]
+        fields[FILTER]["raw"]["value"] = 256
+        self.assertFalse(validator.is_valid(result))
+        fields[FILTER]["raw"]["value"] = 255
+        fields[KEYMAP]["raw"]["value"] = 65535
+        self.assertTrue(validator.is_valid(result))
+        result["editing_authorized"] = True
+        self.assertFalse(validator.is_valid(result))
+
+    def test_extended_does_not_read_absent_tags_or_other_layers(self):
+        left = self.form1("Two extended", phases=(0, 1), structure=True)
+        right = self.form1("Without structure")
+        result, _ = self.extended_result(left, "--compare", right)
+        keymap_rows = [row for row in result["comparison"]["fields"] if row["id"] == KEYMAP]
+        self.assertEqual([row["status"] for row in keymap_rows], ["not_comparable", "not_comparable"])
+        self.assertEqual(keymap_rows[1]["right"]["reason"], "layer absent on the right")
+        self.assertEqual(result["comparison"]["program"]["layers"][0]["fields"][KEYMAP]["evidence_class"], "unproven")
+        left.write_bytes(left.read_bytes()[:-3])
+        process = self.invoke(left, "--extended")
+        self.assertEqual((process.returncode, process.stdout), (2, ""))
+
+    def test_compact_extended_uses_only_bounded_native_segments(self):
+        sizes = {9: 2, 0x40: 32, 0x50: 16, 0x51: 16}
+        header = b"\0\0\0\0\0\x02"
+        layer_tag = b"\x09\0"
+        tag40 = bytearray(b"\x40" + bytes(31))
+        tag40[8:10] = b"\xab\xcd"
+        tag40[12:15] = b"\x12\x34\x98"
+        tag40[30:32] = b"\x07\x5b"
+        tag50 = b"\x50\x13\xff" + bytes(13)
+        tag51 = b"\x51\x09" + bytes(14)
+        record = header + layer_tag + tag40 + tag50 + tag51 + layer_tag + tag50 + b"\0"
+        first, second = compact_layers(record, sizes, extended=True)
+        self.assertEqual([first[f] for f in (KEYMAP, SECONDARY, ALGORITHM, DSP1, DSP2, FILTER)],
+                         [0x1234, 0xABCD, 7, 19, 9, 255])
+        self.assertEqual(second[FILTER], 255)
+        self.assertTrue({KEYMAP, SECONDARY, ALGORITHM, DSP2}.isdisjoint(second))
+        duplicate = header + layer_tag + tag40 + tag50 + tag40 + tag50 + b"\0"
+        self.assertEqual(list(compact_layers(duplicate, sizes, extended=True)), [{}])
+        with self.assertRaisesRegex(ValueError, "invalid compact Program tag chain"):
+            list(compact_layers(record[:-8], sizes, extended=True))
 
     def test_compiler_witness_grid_and_scope(self):
         from tools.inspect_sound import INPUT_A, INPUT_B
