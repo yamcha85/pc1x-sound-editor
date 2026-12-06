@@ -3060,7 +3060,7 @@
       "id": "PC1X-140",
       "title": "Ancorare il lettore nativo della tabella ENVCTRL",
       "priority": 0,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [
         "PC1X-138",
         "PC1X-094",
@@ -3071,7 +3071,10 @@
       "task_file": "coordination/tasks/PC1X-140-envctrl-native-table-reader.md",
       "result_dir": "coordination/results/PC1X-140",
       "created_at_utc": "2026-12-06T16:44:42Z",
-      "updated_at_utc": "2026-12-06T16:44:42Z",
+      "updated_at_utc": "2026-12-06T17:15:34Z",
+      "claimed_at_utc": "2026-12-06T17:06:19Z",
+      "result_branch": "codex/pc1x-140",
+      "submitted_at_utc": "2026-12-06T17:15:34Z",
       "blocking_reason": null
     },
     {
