@@ -1104,13 +1104,15 @@
       "id": "C-PC1X-072",
       "title": "Audit indipendente alias Phase raw e vettori discriminanti del compilatore",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-071"
       ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-072-phase-alias-audit.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-072"
+      "result_dir": "coordination/coordinator-results/C-PC1X-072",
+      "result_commit": "855e044a7483f44cd0a41bdf910964b543625006",
+      "evidence": "256 theoretical byte inputs, 4 equivalence classes of 64, 7/7 JS checks; no raw replay, gate or hardware."
     }
   ]
 }
