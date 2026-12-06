@@ -1,0 +1,87 @@
+{
+  "task": "PC1X-138",
+  "consulted_on": "2026-12-06",
+  "timezone": "Europe/Rome",
+  "query_log": [
+    "site:kurzweil.com K2000 K2600 VAST musician guide FUN envelope algorithm PC2",
+    "site:kurzweil.com PC2 official manual PC3 VAST compatibility K2000 program import",
+    "Orkid KRZ envelope conversion attack decay level times parse calvin getFParam Kurzweil github a8490457",
+    "site:kurzweil.com Kurzweil PC2 PC1 keymap VAST envelopes keymap K2600 PC3"
+  ],
+  "sources": [
+    {
+      "id": "orkid",
+      "title": "Orkid KRZ importer",
+      "url": "https://raw.githubusercontent.com/tweakoz/orkid/a8490457e7adaa45a7b7dc976ef63d8abde909f7/ork.lev2/src/aud/singularity/krz/import/parse_controllers.cpp",
+      "version": "a8490457e7adaa45a7b7dc976ef63d8abde909f7",
+      "reference": "parse_controllers.cpp, parsing ENVCTRL / FUN1. krznames.cpp, getEnvCtrl / getFunOpName.",
+      "access": "Sorgenti consultati localmente e verificati contro i blob dell'albero GitHub. API accessibile via HTTPS locale.",
+      "independence": "Implementazione esterna indipendente dall'atlante PC2, licenza MIT. Due file dello stesso progetto.",
+      "git_blobs": {
+        "parse_controllers.cpp": "9ea36cff5a9ec1e340cefc6bf976eb9a2eb47570",
+        "krznames.cpp": "dd3eceb8908f88224c0490e0f500c9a8cde14ca3",
+        "license-mit.txt": "8b346f2236db708c593b96937767c6a442bb8554"
+      },
+      "additional_urls": [
+        "https://raw.githubusercontent.com/tweakoz/orkid/a8490457e7adaa45a7b7dc976ef63d8abde909f7/ork.lev2/src/aud/singularity/krz/import/krznames.cpp",
+        "https://api.github.com/repos/tweakoz/orkid/git/trees/a8490457e7adaa45a7b7dc976ef63d8abde909f7?recursive=1",
+        "https://github.com/tweakoz/orkid/blob/a8490457e7adaa45a7b7dc976ef63d8abde909f7/license-mit.txt"
+      ]
+    },
+    {
+      "id": "atlas",
+      "title": "PC1X layer field atlas",
+      "url": "https://github.com/yamcha85/kurzweil-pc1x-research/blob/77225d38f6ee17d66ffe81bb757e7bee6db0c5d4/schemas/pc1x-layer-field-atlas-v0.14.json",
+      "version": "v0.14 alla baseline 77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+      "reference": "pc2_editor_sampled_values per Attack Adjust, Release Adjust e FUN1 Function",
+      "access": "Blob Git locale letto dopo fissaggio delle predizioni.",
+      "independence": "Misurazioni PC2 del progetto, indipendenti dal codice del parser.",
+      "sha256": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4"
+    },
+    {
+      "id": "pc2",
+      "title": "Kurzweil PC2 Musician's Guide",
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/pc2kbd.pdf#page=81",
+      "version": "910345 Rev. A, ©2000",
+      "reference": "Cap. 5, Timbre e Envelope",
+      "access": "Guida primaria consultata.",
+      "independence": "Fonte ufficiale PC2. Editore comune con PC2 Made Easy."
+    },
+    {
+      "id": "pc2-easy",
+      "title": "PC2 Made Easy",
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/PC2MadeEasy.pdf#page=51",
+      "version": "Guida PC2, PDF nell'archivio produttore",
+      "reference": "PDF p. 51, regolazioni dell'envelope",
+      "access": "Guida ufficiale consultata.",
+      "independence": "Produttore PC2, corroborazione semantica del moltiplicatore."
+    },
+    {
+      "id": "k2661",
+      "title": "K2661 Musician's Guide",
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/MG_K2661.pdf#page=98",
+      "version": "Guida K2661, PDF nell'archivio produttore",
+      "reference": "PDF p. 98, ENVCTL e note su K2000",
+      "access": "Guida ufficiale consultata.",
+      "independence": "Fonte primaria distinta per modello."
+    },
+    {
+      "id": "pc3a",
+      "title": "PC3A Musician's Guide",
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/PC3A-MusicianGuide_Rev-2.pdf#page=60",
+      "version": "Rev. 2",
+      "reference": "Cap. 6, fig. 6-1, Program e layer",
+      "access": "Guida ufficiale consultata.",
+      "independence": "Fonte primaria distinta per modello."
+    },
+    {
+      "id": "pc3",
+      "title": "Kurzweil File Compatibility",
+      "url": "https://kurzweil.com/2022/02/04/file-compatibility/",
+      "version": "2022-02-04",
+      "reference": "PC3 Series, import K2 e limiti",
+      "access": "Pagina del produttore consultata.",
+      "independence": "Fonte primaria sul percorso di conversione PC3."
+    }
+  ]
+}

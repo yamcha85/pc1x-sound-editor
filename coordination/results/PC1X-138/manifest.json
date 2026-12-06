@@ -1,0 +1,82 @@
+{
+  "task": "PC1X-138",
+  "base_main": "77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+  "preregistration_commit": "254f2e3b84cade2ca19e87394602248e0b30fc82",
+  "reference_manifests": [
+    "../PC1X-076/manifest.json",
+    "../PC1X-077/manifest.json",
+    "../PC1X-078/manifest.json",
+    "../PC1X-079/manifest.json",
+    "../PC1X-086/manifest.json",
+    "../PC1X-094/manifest.json",
+    "../PC1X-109/manifest.json"
+  ],
+  "results": {
+    "status": "GO_SAMPLED_PC2_CONCORDANCE",
+    "candidate_predictions": 2,
+    "env_attack_matches": 4,
+    "env_release_matches": 4,
+    "fun1_label_matches": 4,
+    "samples": 12,
+    "shift_control_matches": 0,
+    "pc1_runtime_confirmations": 0
+  },
+  "inputs": {
+    "atlas_sha256": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4",
+    "orkid_tree": "a8490457e7adaa45a7b7dc976ef63d8abde909f7"
+  },
+  "tested_source_commit": "145b2f5ccd717d9a48f6db193ab3aa0dfe2e3ada",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 77225d38f6ee17d66ffe81bb757e7bee6db0c5d4",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "From the worktree, run the archived compare.py with a fresh path for its output JSON. It verifies the pinned Orkid blobs, reads the atlas from the starting Git commit and checks each archived sample with the registered prediction and shifted control. A rerun produced a byte-identical result.",
+    "submission_metadata": "The source log was validated independently and added with the manifest and queue update after the documentation gate.",
+    "coordinator_documentation_review": {
+      "tested_source_commit": "e1334066f069e902095c3666eac8e30aadb0f18e",
+      "gate_command": "python tools/run_task_checks.py --base edf540a6d506a034736c077949a4dc960a88a910",
+      "gate": "PASS 11/11; 466 passed, 2 skipped; Android skipped for the documentation delta",
+      "replayed_comparison": "Archived compare.py output SHA-256 matches archived comparison.json",
+      "correction": "Separate the PC2-versus-Orkid DSP contradictions from the unknown native PC1X enum and scope concordance to the shared parser and atlas sources"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-138/REPORT.md",
+      "storage": "git",
+      "bytes": 4322,
+      "sha256": "d26245040dd62aff06b5035dc8ef6ae8a3a871de2e1bcea5b65a776bc30f932e"
+    },
+    {
+      "path": "coordination/results/PC1X-138/summary.md",
+      "storage": "git",
+      "bytes": 2955,
+      "sha256": "ef711f6e7cde7a8f3c50092268a94b3fc922c1364dee6a846f6f8cc9cca6aad3"
+    },
+    {
+      "path": "coordination/results/PC1X-138/preregistration.md",
+      "storage": "git",
+      "bytes": 1874,
+      "sha256": "315185e4b4c2203eff2329b4576ffe5647336fff1ebea41859ec31665a8f9ff3"
+    },
+    {
+      "path": "coordination/results/PC1X-138/sources.json",
+      "storage": "git",
+      "bytes": 4359,
+      "sha256": "e9427afee7c1b6b5f582ab2fa2161bfbaa9a4aad8f8adb0fd8396ec1e0f0cebf"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-138/compare.py",
+      "storage": "local_only",
+      "bytes": 2642,
+      "sha256": "f19b76c263e1e932536aee2c1aedc3b8174f5f1d59fc3834658c1ebfc3870cdf"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-138/comparison.json",
+      "storage": "local_only",
+      "bytes": 2380,
+      "sha256": "fbd5e6892996e50d88eb08a0e13917026d4dad339b8f1b1a6278bb49a0719cd7"
+    }
+  ]
+}
