@@ -1076,13 +1076,15 @@
       "id": "C-PC1X-070",
       "title": "Audit indipendente geometria del record LFO runtime e predizioni di dispatch",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-069"
       ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-070-runtime-layout-audit.md",
-      "result_dir": "coordination/coordinator-results/C-PC1X-070"
+      "result_dir": "coordination/coordinator-results/C-PC1X-070",
+      "result_commit": "c6066446d8a57a841d322c87ef174eff4dea6400",
+      "evidence": "7/7 JS metadata arithmetic checks; conditional cursor and next fetch geometry; no raw replay, gate or hardware; no promotion."
     }
   ]
 }
