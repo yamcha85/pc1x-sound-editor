@@ -1,5 +1,6 @@
 package it.giuseppe.pc1xcontrol.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import android.net.Uri
@@ -111,7 +112,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Composable
-fun Pc1xApp(controller: Pc1xController) {
+internal fun Pc1xApp(controller: Pc1xController, inspection: SoundInspectionViewModel) {
     val state by controller.state.collectAsStateWithLifecycle()
     val vaultState by controller.sysExVault.state.collectAsStateWithLifecycle()
     val rangeLearnState by controller.rangeLearnState.collectAsStateWithLifecycle()
@@ -154,6 +155,8 @@ fun Pc1xApp(controller: Pc1xController) {
     var diffState by remember { mutableStateOf(diffModel.state) }
     var diffLoading by remember { mutableStateOf(false) }
     var diffGeneration by remember { mutableIntStateOf(0) }
+    val showSoundInspection = !showAllSounds && showAdvanced && advancedTab == "SOUND INSPECTOR"
+    BackHandler(enabled = showSoundInspection) { advancedTab = "PARAMETERS" }
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -210,6 +213,9 @@ fun Pc1xApp(controller: Pc1xController) {
     }
     val diffPickerA = rememberLauncherForActivityResult(LocalOpenDocument()) { uri -> loadDiff(uri, ResearchDiffModel.Side.A) }
     val diffPickerB = rememberLauncherForActivityResult(LocalOpenDocument()) { uri -> loadDiff(uri, ResearchDiffModel.Side.B) }
+    val inspectionPicker = rememberLauncherForActivityResult(LocalOpenDocument()) { uri ->
+        inspection.select(context.applicationContext.contentResolver, uri)
+    }
 
     LaunchedEffect(demoRun) {
         if (demoRun > 0) {
@@ -387,7 +393,20 @@ fun Pc1xApp(controller: Pc1xController) {
                         newSound = CurrentPc1xSoundTrials.newSound,
                     )
                 }
-                if (!showAllSounds && showAdvanced && advancedTab == "PARAMETERS") ParameterCatalogPanel()
+                if (!showAllSounds && showAdvanced && advancedTab == "PARAMETERS") {
+                    OutlinedButton(onClick = { advancedTab = "SOUND INSPECTOR" }, modifier = Modifier.fillMaxWidth()) {
+                        Text("ISPEZIONE TIMBRO")
+                    }
+                    ParameterCatalogPanel()
+                }
+                if (showSoundInspection) {
+                    SoundInspectionPanel(
+                        state = inspection.state,
+                        loading = inspection.loading,
+                        onOpen = { inspectionPicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+                        onBack = { advancedTab = "PARAMETERS" },
+                    )
+                }
                 if (!showAllSounds && showAdvanced && advancedTab == "ABOUT") {
                     val phase = RxDiagnosticView.from(midiStartupState, state).phase.name.replace('_', ' ')
                     AboutDiagnosticsPanel(phase)
@@ -1084,6 +1103,7 @@ private fun AdvancedHeader(selectedTab: String, onTabSelected: (String) -> Unit,
                                 "SOUND DESIGN" -> "Describe a sound"
                                 "SOUND TEST" -> "Original versus new Program · gated"
                                 "PARAMETERS" -> "Program parameters · read-only"
+                                  "SOUND INSPECTOR" -> "Ispezione timbro · sola lettura"
                                 else -> "MIDI configuration and diagnostics"
                             },
                             style = MaterialTheme.typography.titleMedium,
