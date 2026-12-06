@@ -1,0 +1,73 @@
+{
+  "reference_manifests": [
+    "../PC1X-068/manifest.json",
+    "../PC1X-133/manifest.json",
+    "../PC1X-138/manifest.json",
+    "../../coordinator-results/C-PC1X-073/manifest.json"
+  ],
+  "results": {
+    "status": "NO_GO_ROOTED_FUN1_INSTANCE_WITH_STRUCTURAL_ARITHMETIC",
+    "resources": 2,
+    "resource_size_bytes": 136,
+    "selector_displacements_verified": 4,
+    "observed_targets_in_baseline": 2,
+    "selected_writer_paths_proved": 0,
+    "static_instructions": 117,
+    "new_replays": 0
+  },
+  "task": "PC1X-139",
+  "base_main": "8f46d32ace67d214559e7d7602fd54425c5167a9",
+  "preregistration_commit": "e2ccae8224e4df16c023cb755779e7f3dfcb5f85",
+  "tested_source_commit": "d01b4d63a50eb3a7d62e9c22e62f7bee0d7b754a",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 8f46d32ace67d214559e7d7602fd54425c5167a9",
+    "gate": "PASS 11/11",
+    "python": "466 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue-only diff",
+    "reproduction": "Use the PC1X-062 research interpreter in the task worktree with PYTHONPATH set to its root. Run private fun_resources.py with a fresh result filename, then fun_operand_probe.py on that result and a fresh output filename. Inspect the two record-local operations, the initializers, and the archived trace edges. The witness stops short of associating the fetch with the selected block."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-139/REPORT.md",
+      "storage": "git",
+      "bytes": 2424,
+      "sha256": "a771e057db6c3b085bda81506ed132940c4026e5e32900498d5cdddd4dce5eb6"
+    },
+    {
+      "path": "coordination/results/PC1X-139/graph.md",
+      "storage": "git",
+      "bytes": 1311,
+      "sha256": "f27032917ee894fdc9480f1266d395567f177a9f89f35e091f6ea53c60169455"
+    },
+    {
+      "path": "coordination/results/PC1X-139/preregistration.md",
+      "storage": "git",
+      "bytes": 1928,
+      "sha256": "02929fe9f8a746206212bd796dbba62211bcde9d4805c9e3c27b6c5bfa3ba18a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-139/fun_resources.py",
+      "storage": "local_only",
+      "bytes": 6366,
+      "sha256": "c283164a10c7f438e9aa09f7a66530ed50a48ab3e9d58b93a113779f47dccb15"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-139/inspect.json",
+      "storage": "local_only",
+      "bytes": 12649,
+      "sha256": "65015e77ac0118a685184736707a9e9202a42410ff0e80c879f8de7d4b9128fa"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-139/fun_operand_probe.py",
+      "storage": "local_only",
+      "bytes": 3579,
+      "sha256": "43ebfde68891be390dff0034200e425d665a3ab0ea53f5012022aff712844e9f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-139/operand-probe.json",
+      "storage": "local_only",
+      "bytes": 6506,
+      "sha256": "d1f1f5a93efc2238ac42cc4b24d98eae1ac05035c649045e14d657d04d6184bd"
+    }
+  ]
+}
