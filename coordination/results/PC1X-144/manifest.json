@@ -1,0 +1,181 @@
+{
+  "task": "PC1X-144",
+  "base_main": "abf56f4f1e1c3dcb4d22b0f998c96136f647dd83",
+  "tested_source_commit": "84030a3dab0a935c05f2ae39816ca105708c7c41",
+  "preregistration_commit": "de0a9a75451dbf035c3e95142e1ec12ffb331fe4",
+  "preregistration_amendment": "8e324ba9af591c730a38870f6a458b75a3630205",
+  "reference_manifests": [
+    "../PC1X-142/manifest.json",
+    "../PC1X-089/manifest.json",
+    "../PC1X-091/manifest.json",
+    "../PC1X-094/manifest.json",
+    "../PC1X-097/manifest.json",
+    "../PC1X-108/manifest.json",
+    "../PC1X-116/manifest.json",
+    "../PC1X-119/manifest.json"
+  ],
+  "results": {
+    "status": "GO_EXTENDED_READ_ONLY_STRUCTURAL_INSPECTION",
+    "editing_authorized": false,
+    "dsp_routing": "unknown",
+    "read_only_v2": true,
+    "focused_tests": 11,
+    "programs": {
+      "Solar Lead": {
+        "layers": 4,
+        "main_be16": 4,
+        "secondary_be16": 3,
+        "selector": 4,
+        "tag40_block": 3,
+        "dsp_group": 4,
+        "little_endian": 0,
+        "adjacent_keymap": 0,
+        "adjacent_selector": 0
+      },
+      "Classic E Piano": {
+        "layers": 3,
+        "main_be16": 3,
+        "secondary_be16": 2,
+        "selector": 3,
+        "tag40_block": 2,
+        "dsp_group": 3,
+        "little_endian": 0,
+        "adjacent_keymap": 0,
+        "adjacent_selector": 0
+      },
+      "Piano & Strings": {
+        "layers": 4,
+        "main_be16": 4,
+        "secondary_be16": 4,
+        "selector": 4,
+        "tag40_block": 4,
+        "dsp_group": 4,
+        "little_endian": 0,
+        "adjacent_keymap": 0,
+        "adjacent_selector": 0
+      }
+    },
+    "archived": {
+      "historical-keymap": {
+        "raw_changed_fields": 1,
+        "raw_changed_body_bytes": 1,
+        "byte_identical_restore": true,
+        "os": "1.01"
+      },
+      "historical-filter": {
+        "raw_changed_fields": 1,
+        "raw_changed_body_bytes": 1,
+        "byte_identical_restore": true,
+        "os": "1.01"
+      }
+    },
+    "pinned_inputs_unchanged": 9,
+    "v1_byte_identical_reports": 2,
+    "valid_v2_cli_reports": 7
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base abf56f4f1e1c3dcb4d22b0f998c96136f647dd83",
+    "gate": "PASS 12/12",
+    "python": "477 passed, 2 skipped",
+    "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest",
+    "reproduction": "From the source worktree run the local verify-real.py with the test Python environment. It requires the three pinned firmware, provenance and PC2 reference files, six archives from the PC1X-097 manifest, and two earlier v1 JSON reports from PC1X-143. Existing derived outputs are checked for identical bytes."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-144/REPORT.md",
+      "storage": "git",
+      "bytes": 3919,
+      "sha256": "099718e4efbf25c01696ce2a6583c24cbfff29a692ebf5ab285e5f1cbe6fc2e0"
+    },
+    {
+      "path": "coordination/results/PC1X-144/preregistration.md",
+      "storage": "git",
+      "bytes": 1886,
+      "sha256": "784c5fc06a50d9944eb410914a84573fa8cf61ae29f732578994ebfc6e31f150"
+    },
+    {
+      "path": "schemas/pc1x-sound-inspection-v2.schema.json",
+      "storage": "git",
+      "bytes": 7834,
+      "sha256": "a45b07e19aa3b82a64acbafb6fa039306b942c5278da3296765ec8eced10ada4"
+    },
+    {
+      "path": "tests/test_inspect_sound.py",
+      "storage": "git",
+      "bytes": 11247,
+      "sha256": "1424e2dbd4fe2b2d595985b9518abfd51832361d07ff999e544ad3d18f99fc5f"
+    },
+    {
+      "path": "tools/inspect_sound.py",
+      "storage": "git",
+      "bytes": 16632,
+      "sha256": "0e2629d31856f825566cc2931b3f89d683f766e1b52235d05f252904e6bd8934"
+    },
+    {
+      "path": "tools/sound_inspection_extended.py",
+      "storage": "git",
+      "bytes": 6409,
+      "sha256": "b0641dbc8fdf374c75a8c2b0491bcc9e968839ba498d9ba8116f436b2715a7b9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/verify-real.py",
+      "storage": "local_only",
+      "bytes": 8860,
+      "sha256": "d461a78e1bf09c2c5042be20cb14ec77c65da1e22fb1011a34fcf49161fddd44"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/real-summary.json",
+      "storage": "local_only",
+      "bytes": 1197,
+      "sha256": "99482a285aa0aae2824dec3c17fc4254b2e742b81f59e09bc8e6721ae67e4870"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/delivery-gate.out",
+      "storage": "local_only",
+      "bytes": 477,
+      "sha256": "858b3a2fd8a5064b47f2a5814653e1ea830234dc2d6cfe6270062e6588c5fed4"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/factory-81.json",
+      "storage": "local_only",
+      "bytes": 94983,
+      "sha256": "722975e433fd90cb92bc472483e465b9c49e1bd6b98d82d088ca851e4cdd163e"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/factory-17.json",
+      "storage": "local_only",
+      "bytes": 71309,
+      "sha256": "29c4f51675029c02c0faa422b2c55d43d55da2f5e19a5e68c1b8152ff17d2520"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/factory-16.json",
+      "storage": "local_only",
+      "bytes": 94854,
+      "sha256": "929427e3fe4d8e5e28059e30e0290b1395a08a17c8220f01929d802fe31eb9c5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/historical-keymap.json",
+      "storage": "local_only",
+      "bytes": 252591,
+      "sha256": "2def53bc889056c3cc6fabb637c75545b787c9266dca3d8a1cd970ee5ff87691"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/historical-keymap-restore.json",
+      "storage": "local_only",
+      "bytes": 252587,
+      "sha256": "60e3c32cfc6152050ca208de988cad4e24808e4139e8b3b1b32e306c22d1fbd3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/historical-filter.json",
+      "storage": "local_only",
+      "bytes": 252587,
+      "sha256": "c3d8a5da92fbbea380b5a55818142c1401808b88be5a57bbfddbc1c1feb64e41"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/historical-filter-restore.json",
+      "storage": "local_only",
+      "bytes": 252587,
+      "sha256": "60e3c32cfc6152050ca208de988cad4e24808e4139e8b3b1b32e306c22d1fbd3"
+    }
+  ]
+}

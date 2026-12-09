@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 
 from tools.inspect_pc1x_program_layers import COMMON, STRIDE
 from tools.pc1x_discovery import engine, preset_alignment
+from tools import sound_inspection_extended as extension
 
 ATLAS = ROOT / "schemas/pc1x-layer-field-atlas-v0.14.json"
 OS101_EVIDENCE = ROOT / "evidence/pc1x-next-os101-solar-lead.json"
@@ -47,11 +48,13 @@ def bounded_read(path, limit):
     return data
 
 
-def catalog_fields():
-    fields = engine.strict_load(ATLAS)["fields"]
-    result = {field["id"]: field for field in fields if field["id"] in LABELS}
+def catalog_fields(extended=False):
+    fields = {field["id"]: field for field in engine.strict_load(ATLAS)["fields"]}
+    result = {field_id: fields[field_id] for field_id in LABELS if field_id in fields}
     if set(result) != set(LABELS) or any(row["width_bytes"] != 1 for row in result.values()):
         raise ValueError("inspector field definitions disagree with the v0.14 catalog")
+    if extended:
+        extension.catalog_check(fields)
     return result
 
 
@@ -74,7 +77,7 @@ def frame_context(digest):
     return UNKNOWN, UNKNOWN, ["validated Form 1 envelope; no matching device attestation"]
 
 
-def expanded_layers(body, catalog):
+def expanded_layers(body, catalog, *, extended=False):
     count, remainder = divmod(len(body) - COMMON, STRIDE)
     if remainder or not 1 <= count <= 4:
         raise ValueError("invalid observed expanded layer count")
@@ -84,12 +87,14 @@ def expanded_layers(body, catalog):
         for tag, (_, fields) in NATIVE_FIELDS.items():
             if layer[EXPANDED_START[tag]] == tag:
                 raw.update((field, layer[catalog[field]["relative_offset"]]) for field in fields)
-        if tuple(layer[182:230:16]) == tuple(preset_alignment.MARKERS):
+        if extended:
+            raw.update(extension.raw_fields(extension.expanded_blocks(layer)))
+        elif tuple(layer[182:230:16]) == tuple(preset_alignment.MARKERS):
             raw[FILTER] = layer[catalog[FILTER]["relative_offset"]]
         yield raw
 
 
-def compact_layers(record, sizes):
+def compact_layers(record, sizes, *, extended=False):
     from tools.pc1x_discovery.pc1x_rom_loader import walk_program_tags
 
     tags, terminator = walk_program_tags(record, 4 + int.from_bytes(record[4:6], "big"), sizes)
@@ -100,12 +105,15 @@ def compact_layers(record, sizes):
         raise ValueError("invalid compact layer count")
     for begin, end in zip(starts, (*starts[1:], terminator), strict=True):
         raw = {}
-        for pos, tag in tags:
-            if begin <= pos < end and tag in NATIVE_FIELDS:
+        sections = [(pos, tag) for pos, tag in tags if begin <= pos < end]
+        for pos, tag in sections:
+            if tag in NATIVE_FIELDS:
                 length, fields = NATIVE_FIELDS[tag]
                 if sizes[tag] != length or pos + length > end or raw.keys() & fields.keys():
                     raise ValueError("ambiguous compact modulation segment")
                 raw.update((field, record[pos + relative]) for field, relative in fields.items())
+        if extended:
+            raw.update(extension.raw_fields(extension.compact_blocks(record, end, sections, sizes)))
         yield raw
 
 
@@ -171,7 +179,37 @@ def layer_profile(name, number, values, input_format):
     }
 
 
-def profile(path, factory_name, provenance, catalog):
+def extend_layer(layer, values, catalog, model, os_version, input_format):
+    factory = input_format == FACTORY
+    origins = {
+        field: (f"bounded compact tag 0x{tag:02X} +{offset}, 1 byte" if factory else
+                f"observed Form 1 layer +{catalog[field]['relative_offset']}, 1 byte")
+        for tag, (_, fields) in NATIVE_FIELDS.items() for field, offset in fields.items()
+    }
+    for field_id, field in extension.FIELDS.items():
+        coordinate = extension.origin(field, factory)
+        origins[field_id] = coordinate
+        layer["fields"][field_id] = {
+            "label": field.label,
+            "raw": (known(values[field_id], [coordinate]) if field_id in values else
+                    unknown("required bounded tag or layer layout is absent or ambiguous")),
+            "interpretation": unknown("PC1X consumer, musical meaning and units are unverified"),
+        }
+    context = {"model": model, "os": os_version, "format": input_format, "layer": layer["layer"]}
+    for field_id, row in layer["fields"].items():
+        present = row["raw"]["status"] == "known"
+        references = extension.field_references(field_id, factory, present)
+        row.update(
+            origin=origins[field_id], context=context,
+            evidence_class="raw" if present else "unproven",
+            references=references,
+            editing_domain=unknown("legal PC1X values for editing are not established"),
+            evidence_needed=(extension.editing_evidence(field_id) if field_id in extension.FIELDS else
+                             evidence_needed(field_id)),
+        )
+
+
+def profile(path, factory_name, provenance, catalog, *, extended=False):
     if factory_name is None:
         raw = bounded_read(path, 1500)
         digest = sha256(raw).hexdigest()
@@ -180,7 +218,7 @@ def profile(path, factory_name, provenance, catalog):
         )
         model, os_version, source = frame_context(digest)
         input_format = FORM1
-        decoded = expanded_layers(body, catalog)
+        decoded = expanded_layers(body, catalog, extended=extended)
     else:
         from tools.pc1x_discovery.frq_firmware_anchor import PC1_SHA
         from tools.pc1x_discovery.pc1x_memory_edges import verify_provenance
@@ -198,25 +236,31 @@ def profile(path, factory_name, provenance, catalog):
         name = factory_name
         model, os_version, source = PC1X, "2.02", ["PC1X-067: pinned decoded PC1 image and PC1X-064 loader map"]
         input_format = FACTORY
-        decoded = compact_layers(records[key], sizes)
+        decoded = compact_layers(records[key], sizes, extended=extended)
 
+    layers = []
+    for number, values in enumerate(decoded, 1):
+        layer = layer_profile(name, number, values, input_format)
+        if extended:
+            extend_layer(layer, values, catalog, model, os_version, input_format)
+        layers.append(layer)
     return {
         "program": name, "model": model, "os": os_version, "format": input_format,
         "input_sha256": digest, "provenance": source,
-        "layers": [layer_profile(name, number, values, input_format)
-                   for number, values in enumerate(decoded, 1)],
+        "layers": layers,
     }
 
 
-def compare(left, right):
+def compare(left, right, *, extended=False):
     rows = []
     left_layers = {layer["layer"]: layer for layer in left["layers"]}
     right_layers = {layer["layer"]: layer for layer in right["layers"]}
     compatible = all(left[key] == right[key] for key in ("format", "model", "os"))
+    fields = dict.fromkeys((*LABELS, *extension.FIELDS) if extended else LABELS)
     for number in sorted(left_layers.keys() | right_layers.keys()):
         left_fields = left_layers.get(number, {}).get("fields", {})
         right_fields = right_layers.get(number, {}).get("fields", {})
-        for field in LABELS:
+        for field in fields:
             a = left_fields.get(field, {}).get("raw", unknown("layer absent on the left"))
             b = right_fields.get(field, {}).get("raw", unknown("layer absent on the right"))
             if not compatible:
@@ -226,8 +270,13 @@ def compare(left, right):
             else:
                 status = "equal" if a["value"] == b["value"] else "different"
                 reason = "raw values in the same layout context"
-            rows.append({"layer": number, "id": field, "left": a, "right": b,
-                         "status": status, "reason": reason, "evidence_needed": evidence_needed(field)})
+            needed = (extension.editing_evidence(field) if extended and field in extension.FIELDS else
+                      evidence_needed(field))
+            row = {"layer": number, "id": field, "left": a, "right": b,
+                   "status": status, "reason": reason, "evidence_needed": needed}
+            if extended:
+                row.update(basis="raw", semantic=unknown("PC1X musical equivalence is unverified"))
+            rows.append(row)
     return rows
 
 
@@ -253,24 +302,29 @@ def main(argv=None):
     parser.add_argument("--compare", type=Path, help="Optional second local input")
     parser.add_argument("--compare-factory", metavar="NAME", help="Select a named Primary Program for the second input")
     parser.add_argument("--json", action="store_true", help="Print the versioned machine-readable profile and diff")
+    parser.add_argument("--extended", action="store_true", help="Inspect keymap, DSP and filter raw fields (report v2)")
     args = parser.parse_args(argv)
     if args.compare_factory is not None and args.compare is None:
         parser.error("--compare-factory requires --compare")
     if (args.factory is not None or args.compare_factory is not None) and args.provenance is None:
         parser.error("factory mode requires --provenance")
     try:
-        catalog = catalog_fields()
-        left = profile(args.program, args.factory, args.provenance, catalog)
-        right = (profile(args.compare, args.compare_factory, args.provenance, catalog)
+        catalog = catalog_fields(args.extended)
+        left = profile(args.program, args.factory, args.provenance, catalog, extended=args.extended)
+        right = (profile(args.compare, args.compare_factory, args.provenance, catalog, extended=args.extended)
                  if args.compare is not None else None)
-        document = {"schema_version": VERSION, "editing_authorized": False, "program": left,
-                    "comparison": None if right is None else {"program": right, "fields": compare(left, right)}}
+        document = {"schema_version": extension.VERSION if args.extended else VERSION,
+                    "editing_authorized": False, "program": left, "comparison": None}
+        if right is not None:
+            document["comparison"] = {"program": right, "fields": compare(left, right, extended=args.extended)}
     except (OSError, ValueError, ImportError) as exc:
         parser.error(str(exc))
     if args.json:
         print(json.dumps(document, indent=2, ensure_ascii=True))
     else:
         print("Read-only inspection. Editing is not authorized.")
+        if args.extended:
+            print("Extended report v2. PC1X sound meaning is UNKNOWN. --json includes provenance and modeled references.")
         print_profile(left)
         if right is not None:
             print_profile(right)
@@ -279,7 +333,10 @@ def main(argv=None):
                 detail = f'{a} -> {b} ({row["reason"]})'
                 if row["status"] != "equal":
                     detail += f'. Evidence needed: {row["evidence_needed"]}'
-                print(f'  Layer {row["layer"]} {LABELS[row["id"]]} {row["status"]}  {detail}')
+                field_id = row["id"]
+                label = (extension.FIELDS[field_id].label if args.extended and field_id in extension.FIELDS
+                         else LABELS[field_id])
+                print(f'  Layer {row["layer"]} {label} {row["status"]}  {detail}')
     return 0
 
 
