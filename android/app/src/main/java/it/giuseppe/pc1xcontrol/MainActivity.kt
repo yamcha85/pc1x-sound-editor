@@ -6,9 +6,11 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.lifecycle.ViewModelProvider
 import it.giuseppe.pc1xcontrol.midi.AndroidMidiManager
 import it.giuseppe.pc1xcontrol.pc1x.Pc1xController
 import it.giuseppe.pc1xcontrol.ui.Pc1xApp
+import it.giuseppe.pc1xcontrol.ui.SoundInspectionViewModel
 
 class MainActivity : ComponentActivity() {
     private lateinit var controller: Pc1xController
@@ -17,7 +19,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         controller = Pc1xController(AndroidMidiManager(applicationContext), applicationContext)
-        setContent { Pc1xApp(controller) }
+        val inspection = ViewModelProvider(this)[SoundInspectionViewModel::class.java]
+        setContent { Pc1xApp(controller, inspection) }
         // The Compose content creates the decor view; apply immersive mode afterwards.
         window.decorView.post { enterTouchscreenMode() }
     }

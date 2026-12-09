@@ -1,0 +1,5 @@
+# PC1X-143 — Piano di verifica dell'ispettore su Android
+
+Baseline `6735544633dac5eaf6a8ae32c86ac4560871a507`. Integrare l'import del rapporto read-only dell'ispettore 142 nel percorso Parametri, con picker Android SAF e nessuna nuova decodifica dei Program. Fissare i controlli di validazione al contratto `pc1x-sound-inspection/1`. I nomi e la provenienza del rapporto sono dichiarazioni, con predizioni e istruzioni statiche visibili separatamente. Il confronto è raw anche con due contesti UNKNOWN.
+
+Verificare il rifiuto di JSON alterato, duplicati, dimensione e tipi, incoerenze di layer e confronto, e conservazione dell'ultimo rapporto su errore o annullamento. Usare fixture sintetiche nei test pubblicati. Generare le due dimostrazioni reali dal CLI accettato, senza ristampare o salvare i Program. Confrontare 4+4 layer Solar Lead/Piano & Strings e una sola differenza Filter Coarse con 20 valori di modulazione uguali nelle catture A/B OS 1.01. Verificare su emulatore isolato se disponibile. Nessun dispositivo fisico.

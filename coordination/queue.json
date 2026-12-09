@@ -3138,7 +3138,7 @@
       "id": "PC1X-143",
       "title": "Android: visualizzare e confrontare timbri reali con l'ispettore PC1X",
       "priority": 0,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [
         "PC1X-142",
         "PC1X-049",
@@ -3148,7 +3148,11 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-143-android-real-sound-inspector.md",
       "result_dir": "coordination/results/PC1X-143",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-06T18:47:56Z",
+      "updated_at_utc": "2026-12-06T22:12:36Z",
+      "result_branch": "codex/pc1x-143",
+      "submitted_at_utc": "2026-12-06T22:12:36Z"
     },
     {
       "id": "PC1X-144",
