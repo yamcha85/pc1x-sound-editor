@@ -3138,7 +3138,7 @@
       "id": "PC1X-143",
       "title": "Android: visualizzare e confrontare timbri reali con l'ispettore PC1X",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-142",
         "PC1X-049",
@@ -3151,14 +3151,18 @@
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-06T18:47:56Z",
       "updated_at_utc": "2026-12-06T22:12:36Z",
-      "result_branch": "codex/pc1x-143",
-      "submitted_at_utc": "2026-12-06T22:12:36Z"
+      "result_branch": "main",
+      "submitted_at_utc": "2026-12-06T22:12:36Z",
+      "result_commit": "cae18a41608d8ae8b705bb0846a34d80758faa52",
+      "merge_commit": "73a53b109ff5ddff049bb431fa9d2406ffac3b6c",
+      "review_file": "coordination/reviews/PC1X-143-144-acceptance-2026-12-10.md",
+      "review_note": "Accepted v1 offline Android emulator GO, CI 6/6; physical tablet untested."
     },
     {
       "id": "PC1X-144",
       "title": "Estendere l'ispettore a keymap, selettori DSP e filtri con prove reali",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-142",
         "PC1X-089",
@@ -3174,8 +3178,26 @@
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-06T22:09:56Z",
       "updated_at_utc": "2026-12-06T22:32:02Z",
-      "result_branch": "codex/pc1x-144",
-      "submitted_at_utc": "2026-12-06T22:32:02Z"
+      "result_branch": "main",
+      "submitted_at_utc": "2026-12-06T22:32:02Z",
+      "result_commit": "3c764802f6c78802604ef26b43a75b10d1e94c2e",
+      "merge_commit": "991bf4e8e136676fb828fababa364f33a48e6c9f",
+      "review_file": "coordination/reviews/PC1X-143-144-acceptance-2026-12-10.md",
+      "review_note": "Accepted structural v2 CLI GO, 11/11 main keymap and selector reported; CI 3/3; no write promotion."
+    },
+    {
+      "id": "PC1X-145",
+      "title": "Android: integrare i 18 campi strutturali del rapporto v2",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-143",
+        "PC1X-144"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-145-android-extended-inspection.md",
+      "result_dir": "coordination/results/PC1X-145",
+      "blocking_reason": null
     }
   ]
 }
