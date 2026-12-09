@@ -58,6 +58,38 @@ class SoundInspectionPanelTest {
         compose.onNodeWithText("Parametri").performScrollTo().performClick()
         compose.runOnIdle { assertTrue(backed) }
     }
+
+    @Test fun extendedReportShowsRawWordsAndSeparatedReferences() {
+        val bytes = InstrumentationRegistry.getInstrumentation().context.assets
+            .open("sound-inspection-v2-synthetic.json").use(SoundInspectionDecoder::readBounded)
+        val report = SoundInspectionDecoder.decode(bytes)
+        compose.setContent {
+            MaterialTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    SoundInspectionPanel(SoundInspectionState(report), false, {}, {})
+                }
+            }
+        }
+        compose.onNodeWithText("Rapporto v2 · 18 campi per layer").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Keymap A candidata · 0x12AB").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Keymap B candidata · 0xFFFF").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Selettore algoritmo DSP · 0x07").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Candidati filtro").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Riferimenti modellati").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Riferimenti PC2").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("inspection-field-details").performScrollTo().performClick()
+        compose.onNodeWithText("Origine e limiti dichiarati").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("inspection-layer-2").performScrollTo().performClick()
+        compose.onNodeWithText("Valori raw del layer 2").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("inspection-program-b").performScrollTo().performClick()
+        compose.onNodeWithText("Keymap A candidata · 0xFFEE").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("inspection-comparison").performScrollTo().performClick()
+        compose.onNodeWithTag("inspection-changed-only").performScrollTo().performClick()
+        compose.onNodeWithText("Keymap A candidata · Diverso").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("A 0x12AB  /  B 0xFFEE").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Equivalenza semantica · UNKNOWN").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("inspection-diff-stereo_keymap_selector_b_candidate").assertDoesNotExist()
+    }
 }
 
 @RunWith(AndroidJUnit4::class)

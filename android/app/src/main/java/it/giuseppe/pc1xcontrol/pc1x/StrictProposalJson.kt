@@ -4,8 +4,8 @@ import org.json.JSONObject
 
 /** Strict grammar before org.json: no duplicate keys, extensions, trailing input or deep nesting. */
 internal object StrictProposalJson {
-    fun parse(input: String): JSONObject {
-        require(input.length <= 65536)
+    fun parse(input: String, maxChars: Int = 65536): JSONObject {
+        require(input.length <= maxChars)
         val parser = Parser(input)
         parser.value(0); parser.ws(); require(parser.index == input.length)
         return JSONObject(input)

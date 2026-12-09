@@ -6,16 +6,62 @@ import java.nio.ByteBuffer
 import org.json.JSONArray
 import org.json.JSONObject
 
-internal enum class SoundInspectionField(val id: String, val label: String) {
-    LFO_PHASE("lfo1_phase_candidate", "Phase"),
-    LFO_SHAPE("lfo1_shape_candidate", "Shape"),
-    FUN_FUNCTION("fun1_function_candidate", "Function"),
-    FUN_INPUT_A("fun1_input_a_candidate", "Input A"),
-    FUN_INPUT_B("fun1_input_b_candidate", "Input B"),
-    FILTER_COARSE("filter_coarse_candidate_unverified", "Filter Coarse"),
+internal enum class InspectionVersion(val wire: String, val maxBytes: Int) {
+    V1("pc1x-sound-inspection/1", 64 * 1024),
+    V2("pc1x-sound-inspection/2", 384 * 1024),
+}
+
+internal enum class InspectionSection(val title: String) {
+    KEYMAP("Keymap"), DSP("DSP"), FILTER("Candidati filtro"), LFO("LFO1"), FUN("FUN1"),
+}
+
+internal enum class SoundInspectionField(
+    val id: String,
+    val label: String,
+    val section: InspectionSection,
+    val width: Int = 1,
+) {
+    LFO_PHASE("lfo1_phase_candidate", "Phase", InspectionSection.LFO),
+    LFO_SHAPE("lfo1_shape_candidate", "Shape", InspectionSection.LFO),
+    FUN_FUNCTION("fun1_function_candidate", "Function", InspectionSection.FUN),
+    FUN_INPUT_A("fun1_input_a_candidate", "Input A", InspectionSection.FUN),
+    FUN_INPUT_B("fun1_input_b_candidate", "Input B", InspectionSection.FUN),
+    FILTER_COARSE("filter_coarse_candidate_unverified", "Filter Coarse", InspectionSection.FILTER),
+    KEYMAP_A("keymap_id_candidate", "Keymap A candidata", InspectionSection.KEYMAP, 2),
+    KEYMAP_B("stereo_keymap_selector_b_candidate", "Keymap B candidata", InspectionSection.KEYMAP, 2),
+    DSP_ALGORITHM("structure.dsp_algorithm_selector", "Selettore algoritmo DSP", InspectionSection.DSP),
+    DSP1("dsp1_function_selector_candidate", "Selettore DSP1 candidato", InspectionSection.DSP),
+    DSP2("dsp2_function_selector_candidate", "Selettore DSP2 candidato", InspectionSection.DSP),
+    DSP_BYTE_227("dsp1_clipping_related_byte_candidate", "Byte DSP +227 candidato", InspectionSection.DSP),
+    FILTER_SOURCE_1("filter_source1_candidate", "Sorgente 1", InspectionSection.FILTER),
+    FILTER_SOURCE_1_DEPTH("filter_source1_depth_candidate", "Profondità sorgente 1", InspectionSection.FILTER),
+    FILTER_DEPTH_SOURCE("filter_depth_source_selector_candidate", "Sorgente profondità", InspectionSection.FILTER),
+    FILTER_MIN_DEPTH("filter_min_depth_candidate", "Profondità minima", InspectionSection.FILTER),
+    FILTER_MAX_DEPTH("filter_max_depth_candidate", "Profondità massima", InspectionSection.FILTER),
+    FILTER_SOURCE_2("filter_source2_candidate", "Sorgente 2", InspectionSection.FILTER),
+    ;
+
+    val isModulation: Boolean get() = section == InspectionSection.LFO || section == InspectionSection.FUN
+    val rawRange: IntRange get() = if (width == 2) 0..65535 else 0..255
 }
 
 internal data class InspectionValue<T>(val value: T?, val reason: String?, val evidence: List<String> = emptyList())
+internal enum class InspectionReferenceClass(val wire: String, val label: String) {
+    RAW("raw", "Riferimenti sui dati raw"),
+    MODELED_LOOKUP("modeled_lookup", "Riferimenti modellati"),
+    PC2_LABEL("pc2_label", "Riferimenti PC2"),
+}
+
+internal data class InspectionReference(val type: InspectionReferenceClass, val source: String, val scope: String)
+
+internal data class InspectionFieldDetails(
+    val origin: String,
+    val interpretationReason: String,
+    val editingDomainReason: String,
+    val evidenceNeeded: String,
+    val references: List<InspectionReference>,
+)
+
 internal data class InspectionLfoWords(val phase: Int, val initial: Int)
 internal data class InspectionFunSelectors(val directory: Int, val inputA: Int, val inputB: Int)
 internal data class InspectionLayer(
@@ -24,6 +70,7 @@ internal data class InspectionLayer(
     val lfo: InspectionValue<InspectionLfoWords>,
     val funSelectors: InspectionValue<InspectionFunSelectors>,
     val instruction: InspectionValue<String>,
+    val details: Map<SoundInspectionField, InspectionFieldDetails>,
 )
 
 internal data class InspectionProgram(
@@ -55,25 +102,35 @@ internal data class InspectionDifference(
 )
 
 internal data class SoundInspectionReport(
+    val version: InspectionVersion,
     val program: InspectionProgram,
     val other: InspectionProgram?,
     val differences: List<InspectionDifference>,
 )
 
-internal class SoundInspectionTooLarge : IllegalArgumentException()
+internal class SoundInspectionTooLarge(val limitBytes: Int) : IllegalArgumentException()
 
 /** Validates the CLI report. None of its assertions set device capabilities. */
 internal object SoundInspectionDecoder {
-    const val MAX_BYTES = 64 * 1024
-    private const val VERSION = "pc1x-sound-inspection/1"
     private const val FACTORY = "pinned_pc1_os202_primary_compact"
-    private val fields = SoundInspectionField.entries.associateBy { it.id }
+    private val legacyFields = listOf(
+        SoundInspectionField.LFO_PHASE, SoundInspectionField.LFO_SHAPE, SoundInspectionField.FUN_FUNCTION,
+        SoundInspectionField.FUN_INPUT_A, SoundInspectionField.FUN_INPUT_B, SoundInspectionField.FILTER_COARSE,
+    )
+
+    private data class ProfileContext(val model: String, val os: String, val format: String) {
+        val isFactory: Boolean get() = model == "Kurzweil PC1X" && os == "2.02" && format == FACTORY
+    }
+
+    private fun fieldCatalog(version: InspectionVersion) =
+        (if (version == InspectionVersion.V1) legacyFields else SoundInspectionField.entries).associateBy { it.id }
 
     fun readBounded(stream: InputStream): ByteArray {
+        val limit = InspectionVersion.V2.maxBytes
         val result = ByteArrayOutputStream()
         val buffer = ByteArray(4096)
         while (true) {
-            val count = stream.read(buffer, 0, minOf(buffer.size, MAX_BYTES + 1 - result.size()))
+            val count = stream.read(buffer, 0, minOf(buffer.size, limit + 1 - result.size()))
             when {
                 count < 0 -> return result.toByteArray()
                 count > 0 -> result.write(buffer, 0, count)
@@ -83,53 +140,76 @@ internal object SoundInspectionDecoder {
                     result.write(byte)
                 }
             }
-            if (result.size() > MAX_BYTES) throw SoundInspectionTooLarge()
+            if (result.size() > limit) throw SoundInspectionTooLarge(limit)
         }
     }
 
     fun decode(bytes: ByteArray): SoundInspectionReport {
-        if (bytes.size > MAX_BYTES) throw SoundInspectionTooLarge()
+        val limit = InspectionVersion.V2.maxBytes
+        if (bytes.size > limit) throw SoundInspectionTooLarge(limit)
         val text = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()
-        val root = StrictProposalJson.parse(text)
+        val root = StrictProposalJson.parse(text, maxChars = limit)
         root.exact("schema_version", "editing_authorized", "program", "comparison")
-        require(root.get("schema_version") == VERSION && root.get("editing_authorized") == false)
-        val left = program(root.getJSONObject("program"))
-        if (root.isNull("comparison")) return SoundInspectionReport(left, null, emptyList())
+        val version = InspectionVersion.entries.firstOrNull { it.wire == root.text("schema_version") } ?: invalid()
+        if (bytes.size > version.maxBytes) throw SoundInspectionTooLarge(version.maxBytes)
+        require(root.get("editing_authorized") == false)
+        val fields = fieldCatalog(version)
+        val left = program(root.getJSONObject("program"), version, fields)
+        if (root.isNull("comparison")) return SoundInspectionReport(version, left, null, emptyList())
 
         val comparison = root.getJSONObject("comparison")
         comparison.exact("program", "fields")
-        val right = program(comparison.getJSONObject("program"))
-        return SoundInspectionReport(left, right, differences(comparison.getJSONArray("fields"), left, right))
+        val right = program(comparison.getJSONObject("program"), version, fields)
+        val rows = differences(comparison.getJSONArray("fields"), left, right, version, fields)
+        return SoundInspectionReport(version, left, right, rows)
     }
 
-    private fun program(obj: JSONObject): InspectionProgram {
+    private fun program(
+        obj: JSONObject,
+        version: InspectionVersion,
+        fields: Map<String, SoundInspectionField>,
+    ): InspectionProgram {
         obj.exact("program", "model", "os", "format", "input_sha256", "provenance", "layers")
         val name = obj.text("program")
-        val model = obj.oneOf("model", "Kurzweil PC1X", "UNKNOWN")
-        val os = obj.oneOf("os", "1.01", "2.02", "UNKNOWN")
-        val format = obj.oneOf("format", "observed_form1_expanded_290_232", FACTORY)
+        val context = ProfileContext(
+            obj.oneOf("model", "Kurzweil PC1X", "UNKNOWN"),
+            obj.oneOf("os", "1.01", "2.02", "UNKNOWN"),
+            obj.oneOf("format", "observed_form1_expanded_290_232", FACTORY),
+        )
         require(obj.text("input_sha256").matches(Regex("[0-9a-f]{64}")))
         val layers = obj.getJSONArray("layers")
         require(layers.length() in 1..4)
         val decoded = List(layers.length()) { index ->
-            layer(layers.getJSONObject(index), model == "Kurzweil PC1X" && os == "2.02" && format == FACTORY)
+            layer(layers.getJSONObject(index), name, context, version, fields)
         }.sortedBy { it.number }
         require(decoded.map { it.number } == (1..decoded.size).toList())
-        return InspectionProgram(name, model, os, format, obj.getJSONArray("provenance").texts(), decoded)
+        return InspectionProgram(name, context.model, context.os, context.format, obj.getJSONArray("provenance").texts(), decoded)
     }
 
-    private fun layer(obj: JSONObject, isFactory: Boolean): InspectionLayer {
+    private fun layer(
+        obj: JSONObject,
+        name: String,
+        context: ProfileContext,
+        version: InspectionVersion,
+        fields: Map<String, SoundInspectionField>,
+    ): InspectionLayer {
         obj.exact("layer", "fields", "predictions", "observations")
         val number = int(obj.get("layer"), 1..4)
         val rawFields = obj.getJSONObject("fields")
         require(rawFields.keys().asSequence().toSet() == fields.keys)
-        val fieldValues = fields.map { (id, field) ->
-            val item = rawFields.getJSONObject(id)
-            item.exact("label", "raw", "interpretation")
+        val details = mutableMapOf<SoundInspectionField, InspectionFieldDetails>()
+        val fieldValues = fields.values.associateWith { field ->
+            val item = rawFields.getJSONObject(field.id)
             item.text("label")
-            unknownReason(item.getJSONObject("interpretation"))
-            field to raw(item.getJSONObject("raw"))
-        }.toMap()
+            val interpretation = unknownReason(item.getJSONObject("interpretation"))
+            val raw = raw(item.getJSONObject("raw"), field)
+            if (version == InspectionVersion.V2) {
+                details[field] = fieldDetails(item, field, raw, interpretation, context, number)
+            } else {
+                item.exact("label", "raw", "interpretation")
+            }
+            raw
+        }
 
         val predictions = obj.getJSONObject("predictions")
         predictions.exact("lfo1_compiler_initial", "fun1_compiler_selectors")
@@ -153,11 +233,75 @@ internal object SoundInspectionDecoder {
             require(it == "ADD.W" || it == "SUB.W")
             it as String
         }
-        require(isFactory && number == 1 || (lfo.value == null && funSelectors.value == null && instruction.value == null))
-        return InspectionLayer(number, fieldValues, lfo, funSelectors, instruction)
+        require(context.isFactory && number == 1 || (lfo.value == null && funSelectors.value == null && instruction.value == null))
+        val layer = InspectionLayer(number, fieldValues, lfo, funSelectors, instruction, details.toMap())
+        if (version == InspectionVersion.V2) checkPredictionInputs(name, layer)
+        return layer
     }
 
-    private fun differences(rows: JSONArray, left: InspectionProgram, right: InspectionProgram): List<InspectionDifference> {
+    private fun fieldDetails(
+        item: JSONObject,
+        field: SoundInspectionField,
+        raw: InspectionValue<Int>,
+        interpretation: String,
+        context: ProfileContext,
+        layer: Int,
+    ): InspectionFieldDetails {
+        item.exact("label", "raw", "interpretation", "origin", "context", "evidence_class", "references",
+            "editing_domain", "evidence_needed")
+        val fieldContext = item.getJSONObject("context")
+        fieldContext.exact("model", "os", "format", "layer")
+        require(fieldContext.get("model") == context.model && fieldContext.get("os") == context.os &&
+            fieldContext.get("format") == context.format && int(fieldContext.get("layer"), 1..4) == layer)
+        require(item.get("evidence_class") == if (raw.value != null) "raw" else "unproven")
+        val refs = item.getJSONArray("references")
+        val references = List(refs.length()) { index ->
+            val obj = refs.getJSONObject(index)
+            obj.exact("class", "source", "scope")
+            val type = InspectionReferenceClass.entries.firstOrNull { it.wire == obj.text("class") } ?: invalid()
+            if (type == InspectionReferenceClass.MODELED_LOOKUP) {
+                require(context.isFactory && raw.value != null &&
+                    (field == SoundInspectionField.KEYMAP_A || field == SoundInspectionField.DSP_ALGORITHM))
+            }
+            InspectionReference(type, obj.text("source"), obj.text("scope"))
+        }
+        require(references.distinct().size == references.size)
+        return InspectionFieldDetails(item.text("origin"), interpretation,
+            unknownReason(item.getJSONObject("editing_domain")), item.text("evidence_needed"), references)
+    }
+
+    private fun checkPredictionInputs(name: String, layer: InspectionLayer) {
+        val function = layer.fields.getValue(SoundInspectionField.FUN_FUNCTION).value
+        layer.lfo.value?.let { words ->
+            val phase = layer.fields.getValue(SoundInspectionField.LFO_PHASE).value ?: invalid()
+            val shape = layer.fields.getValue(SoundInspectionField.LFO_SHAPE).value
+            require(name == "Solar Lead" && phase in 0..3 && (shape == 20 || shape == 21) ||
+                name == "Piano & Strings" && phase == 1 && shape == 20)
+            val phaseWord = phase shl 14
+            val doubled = phaseWord.toShort().toInt() * 2
+            val folded = doubled and 0xFFFF
+            val index = if (doubled in Short.MIN_VALUE..Short.MAX_VALUE) folded else folded xor 0xFFFF
+            val initial = if (shape == 21) ((index.toShort().toInt() shr 1) + 16384) shr 2 else index
+            require(words.phase == phaseWord && words.initial == initial)
+        }
+        layer.funSelectors.value?.let { words ->
+            val inputA = layer.fields.getValue(SoundInspectionField.FUN_INPUT_A).value ?: invalid()
+            val inputB = layer.fields.getValue(SoundInspectionField.FUN_INPUT_B).value ?: invalid()
+            require(name in setOf("Solar Lead", "Classic E Piano", "Piano & Strings"))
+            require(words.directory == function && words.inputA == (inputA shl 3) && words.inputB == (inputB shl 3))
+        }
+        layer.instruction.value?.let { opcode ->
+            require(name == "Solar Lead" && (function == 1 && opcode == "ADD.W" || function == 2 && opcode == "SUB.W"))
+        }
+    }
+
+    private fun differences(
+        rows: JSONArray,
+        left: InspectionProgram,
+        right: InspectionProgram,
+        version: InspectionVersion,
+        fields: Map<String, SoundInspectionField>,
+    ): List<InspectionDifference> {
         val leftLayers = left.layers.associateBy { it.number }
         val rightLayers = right.layers.associateBy { it.number }
         val layerNumbers = leftLayers.keys + rightLayers.keys
@@ -166,12 +310,19 @@ internal object SoundInspectionDecoder {
         val keys = mutableSetOf<Pair<Int, SoundInspectionField>>()
         return List(rows.length()) { index ->
             val row = rows.getJSONObject(index)
-            row.exact("layer", "id", "left", "right", "status", "reason", "evidence_needed")
+            val keysExpected = arrayOf("layer", "id", "left", "right", "status", "reason", "evidence_needed")
+            if (version == InspectionVersion.V2) {
+                row.exact(*keysExpected, "basis", "semantic")
+                require(row.get("basis") == "raw")
+                unknownReason(row.getJSONObject("semantic"))
+            } else {
+                row.exact(*keysExpected)
+            }
             val layer = int(row.get("layer"), 1..4)
             val field = fields[row.text("id")] ?: invalid()
             require(layer in layerNumbers && keys.add(layer to field))
-            val a = raw(row.getJSONObject("left"))
-            val b = raw(row.getJSONObject("right"))
+            val a = raw(row.getJSONObject("left"), field)
+            val b = raw(row.getJSONObject("right"), field)
             require(matchesProfile(a, leftLayers[layer]?.fields?.getValue(field)))
             require(matchesProfile(b, rightLayers[layer]?.fields?.getValue(field)))
             val status = when {
@@ -210,7 +361,7 @@ internal object SoundInspectionDecoder {
         return obj.text("reason")
     }
 
-    private fun raw(obj: JSONObject) = value(obj) { int(it, 0..255) }
+    private fun raw(obj: JSONObject, field: SoundInspectionField) = value(obj) { int(it, field.rawRange) }
 
     private fun <T> value(obj: JSONObject, decode: (Any) -> T): InspectionValue<T> =
         when (obj.get("status")) {
