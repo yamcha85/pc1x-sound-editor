@@ -1,0 +1,5 @@
+# PC1X-145 coordinator review
+
+Accepted offline v1/v2 Android inspection, PR85 head 9e726b203dbb10e0047ac397f24538dadf38ed24, merge be4e988ef201f9ab3581d016a2e32cfaa79aaafa. Reviewed typed decoder, UI diff, strict JSON parser limit change, regression tests, manifest and report. Exact field sets, byte/word range, per-field context, comparison rows and prediction arithmetic checked in code. Imported provenance remains declared, never establishes device capability. 384 KiB cap for v2 vs 252591-byte maximum measured report; 64 KiB v1 retained. 14 JVM/3 Compose tests and four real report imports on AVD reported; local runs and private fixtures not independently repeated. CI 48436493801/48436493969/48436494413/48436493748/48436493695 verified success via API. Physical tablet and MIDI untested. No edit promotion.
+
+Next milestone must address an evidence-backed edit path rather than expanding read-only UI indefinitely. Preserve current stable app. No generic allowlist expansion or device operation without specific consent.
