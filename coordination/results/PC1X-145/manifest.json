@@ -1,0 +1,184 @@
+{
+  "task": "PC1X-145",
+  "base_main": "d1a8c284e136bc3d19b1c5a61f78839946b29f87",
+  "tested_source_commit": "c978a3f86aff238bed6da1f3188ceb8f0fb51a73",
+  "preregistration_commit": "e68462f424a629ba6b3283db6bdb8c2216d39414",
+  "reference_manifests": [
+    "../PC1X-143/manifest.json",
+    "../PC1X-144/manifest.json"
+  ],
+  "results": {
+    "status": "GO_OFFLINE_V1_V2_INSPECTION_EMULATOR",
+    "editing_authorized": false,
+    "schema_v2_fields": 18,
+    "be16_fields": 2,
+    "inspected_real_sizes": 7,
+    "largest_measured_v2_bytes": 252591,
+    "v1_limit_bytes": 65536,
+    "v2_limit_bytes": 393216,
+    "decoder_tests": 14,
+    "compose_tests": 3,
+    "emulator": {
+      "result": "pass",
+      "avd": "PC1X-143-Tablet",
+      "api_level": 35,
+      "factory_layers": 4,
+      "v2_comparisons": 2,
+      "v1_comparisons": 1,
+      "cancel_preserved_report": true
+    }
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base d1a8c284e136bc3d19b1c5a61f78839946b29f87",
+    "gate": "PASS 12/12",
+    "python": "477 passed, 2 skipped",
+    "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest",
+    "reproduction": "Verify the four local reports against accepted manifests with prepare-emulator-inputs.py. Install the two tested APKs on the isolated API 35 emulator and run verify-emulator.py. The assertions use the SAF route and app accessibility tree. Run SoundInspectionPanelTest and SoundInspectionNavigationTest through AndroidJUnitRunner."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-145/REPORT.md",
+      "storage": "git",
+      "bytes": 2972,
+      "sha256": "53a443541b7adfbbbfbb4fa71f7545548bd2bd7d89fb9e79e952d79f3209d37e"
+    },
+    {
+      "path": "android/app/src/androidTest/assets/sound-inspection-v2-synthetic.json",
+      "storage": "git",
+      "bytes": 41349,
+      "sha256": "d867d031c706eec866eb9a72a6cce04f2952e5bc57535bafab64e38484e6e737"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanelTest.kt",
+      "storage": "git",
+      "bytes": 6590,
+      "sha256": "912ae6fb29c9403e9a889c0f9c00494d1aa4897a354c3158a5663ba5e9758043"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/AndroidSoundInspectionImporter.kt",
+      "storage": "git",
+      "bytes": 1630,
+      "sha256": "dd9a9bb0cccfa4cdf6832afa1e499f048c949488868ab212f11990bebf75f07b"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionReport.kt",
+      "storage": "git",
+      "bytes": 19103,
+      "sha256": "62717db9d49d3e20fee87d816b21e6be130d1f2e9f1bcf93b02114573dca2f05"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/StrictProposalJson.kt",
+      "storage": "git",
+      "bytes": 3450,
+      "sha256": "37f4cc9bdaf2eda40a8aec578cfc88cf3fa5d76c4b2ee81ee305e66e97aed8c3"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanel.kt",
+      "storage": "git",
+      "bytes": 13793,
+      "sha256": "1fff17a087c942ad21dddcb71bb80754458d96fdfa25fcd88c1a82f6983e45a3"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionDecoderTest.kt",
+      "storage": "git",
+      "bytes": 11644,
+      "sha256": "264a7c85d7e4f53f78f61fa956be7b5abc9de1a543be7dad3f43bdd2228d7324"
+    },
+    {
+      "path": "coordination/results/PC1X-145/preregistration.md",
+      "storage": "git",
+      "bytes": 1137,
+      "sha256": "b585a826553ab24b2f584192b90ff6cffa36e40ce718c5e8e3a5ee69752aeec0"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/prepare-emulator-inputs.py",
+      "storage": "local_only",
+      "bytes": 1120,
+      "sha256": "8613f44e059118fe56ca582688a462d1545972dbf4d55d854d84d6f7d87789b6"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/verify-emulator.py",
+      "storage": "local_only",
+      "bytes": 5451,
+      "sha256": "394c8abe9c1305b6c82750a9aa0b9ab4b8a8258f89e56cc380056f1247cc2458"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/delivery-gate.out",
+      "storage": "local_only",
+      "bytes": 477,
+      "sha256": "1c5b113bd2864d557287d3ba243e22f33361b689f5fd4075877722346745e87a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/pc1x145-factory-v2.json",
+      "storage": "local_only",
+      "bytes": 94983,
+      "sha256": "722975e433fd90cb92bc472483e465b9c49e1bd6b98d82d088ca851e4cdd163e"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/pc1x145-keymap-v2.json",
+      "storage": "local_only",
+      "bytes": 252591,
+      "sha256": "2def53bc889056c3cc6fabb637c75545b787c9266dca3d8a1cd970ee5ff87691"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/pc1x145-filter-v2.json",
+      "storage": "local_only",
+      "bytes": 252587,
+      "sha256": "c3d8a5da92fbbea380b5a55818142c1401808b88be5a57bbfddbc1c1feb64e41"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/pc1x145-compat-v1.json",
+      "storage": "local_only",
+      "bytes": 45155,
+      "sha256": "288068c795950e6dfdbc88cde7d7816e165ca16ea7e3c18d7b7526065afdf9d8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/factory-v2-evidence.png",
+      "storage": "local_only",
+      "bytes": 147913,
+      "sha256": "a601541eb5bd765144eb94bb544f8a0c386d99d0059234a4f83f7e11dd01b226"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/keymap-comparison.png",
+      "storage": "local_only",
+      "bytes": 115514,
+      "sha256": "5fa0730cec429435cbdc332535e80de242e87c196a875efc59e0253c6d68c766"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/filter-comparison.png",
+      "storage": "local_only",
+      "bytes": 114653,
+      "sha256": "910413a57e9051f3bd3ba1b329c2333910116479cd8688161bef26a6390e8383"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/v1-comparison.png",
+      "storage": "local_only",
+      "bytes": 116857,
+      "sha256": "200f4cc318e43d6f9b2bad56b476431d6b00cac914673477d2b56bcd4f1c4ac1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/emulator-demo-summary.json",
+      "storage": "local_only",
+      "bytes": 183,
+      "sha256": "2e1f3bfef8ea147f4e6fa25f199abed1af7527ce5c0004331f4414c9ae244b5d"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-145/instrumentation.out",
+      "storage": "local_only",
+      "bytes": 310,
+      "sha256": "4bdef3b112f7dab44878d66bfcffea0e225ba760f53195c2a90e3d51c3d0a4e6"
+    },
+    {
+      "path": "tmp/pc1x-145/android/app/build/outputs/apk/debug/app-debug.apk",
+      "storage": "local_only",
+      "bytes": 9453954,
+      "sha256": "54a1957cc705fd39edd52e351b484f7a3ad7d2d2ec162ae390e503bf137e8a0e"
+    },
+    {
+      "path": "tmp/pc1x-145/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "storage": "local_only",
+      "bytes": 5196150,
+      "sha256": "f82e1ab02d5db0105d0dd717c51b9c0ec04094b846c5f11fb745a9459d5eefc2"
+    }
+  ]
+}
