@@ -3222,6 +3222,22 @@
       "task_file": "coordination/tasks/PC1X-146-resource-semantic-discriminator.md",
       "result_dir": "coordination/results/PC1X-146",
       "blocking_reason": null
+    },
+    {
+      "id": "PC1X-147",
+      "title": "Verificare il roundtrip binario completo di Program reali senza modifiche",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-013",
+        "PC1X-050",
+        "PC1X-097",
+        "PC1X-144"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-147-offline-program-identity-roundtrip.md",
+      "result_dir": "coordination/results/PC1X-147",
+      "blocking_reason": null
     }
   ]
 }
