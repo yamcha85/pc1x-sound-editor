@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -23,8 +24,11 @@ import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.InspectionDifference
 import it.giuseppe.pc1xcontrol.pc1x.InspectionLayer
 import it.giuseppe.pc1xcontrol.pc1x.InspectionProgram
+import it.giuseppe.pc1xcontrol.pc1x.InspectionReferenceClass
+import it.giuseppe.pc1xcontrol.pc1x.InspectionSection
 import it.giuseppe.pc1xcontrol.pc1x.InspectionStatus
 import it.giuseppe.pc1xcontrol.pc1x.InspectionValue
+import it.giuseppe.pc1xcontrol.pc1x.InspectionVersion
 import it.giuseppe.pc1xcontrol.pc1x.SoundInspectionField
 import it.giuseppe.pc1xcontrol.pc1x.SoundInspectionReport
 import it.giuseppe.pc1xcontrol.pc1x.SoundInspectionState
@@ -67,6 +71,11 @@ private fun InspectionReportContent(report: SoundInspectionReport) {
     val maxLayer = if (showComparison && right != null) maxOf(report.program.layers.size, right.layers.size)
                    else current.layers.size
     val displayedLayer = layerNumber.coerceAtMost(maxLayer)
+    val extended = report.version == InspectionVersion.V2
+
+    if (extended) {
+        Text("Rapporto v2 · 18 campi per layer", style = MaterialTheme.typography.bodyMedium)
+    }
 
     if (right != null) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -106,9 +115,9 @@ private fun InspectionReportContent(report: SoundInspectionReport) {
         }
     }
     if (showComparison && right != null) {
-        InspectionComparison(report.differences, displayedLayer, changedOnly, { changedOnly = it })
+        InspectionComparison(report.differences, displayedLayer, changedOnly, { changedOnly = it }, extended)
     } else {
-        InspectionLayerFields(layer)
+        InspectionLayerFields(layer, extended)
     }
 }
 
@@ -125,13 +134,15 @@ private fun InspectionProgramHeader(program: InspectionProgram) {
 }
 
 @Composable
-private fun InspectionLayerFields(layer: InspectionLayer) {
+private fun InspectionLayerFields(layer: InspectionLayer, extended: Boolean) {
     Text("Valori raw del layer ${layer.number}", style = MaterialTheme.typography.titleSmall)
-    InspectionFieldGroup("LFO1", layer, SoundInspectionField.LFO_PHASE, SoundInspectionField.LFO_SHAPE)
-    InspectionFieldGroup(
-        "FUN1", layer, SoundInspectionField.FUN_FUNCTION, SoundInspectionField.FUN_INPUT_A, SoundInspectionField.FUN_INPUT_B,
-    )
-    InspectionFieldGroup("Candidato filtro", layer, SoundInspectionField.FILTER_COARSE)
+    val sections = if (extended) InspectionSection.entries else
+        listOf(InspectionSection.LFO, InspectionSection.FUN, InspectionSection.FILTER)
+    for (section in sections) {
+        val title = if (!extended && section == InspectionSection.FILTER) "Candidato filtro" else section.title
+        InspectionFieldGroup(title, layer, layer.fields.keys.filter { it.section == section })
+    }
+    if (extended) InspectionExtendedEvidence(layer)
     EvidenceSection("Previsioni del compilatore") {
         val lfo = layer.lfo
         if (lfo.value != null) {
@@ -158,13 +169,45 @@ private fun InspectionLayerFields(layer: InspectionLayer) {
 }
 
 @Composable
-private fun InspectionFieldGroup(title: String, layer: InspectionLayer, vararg fields: SoundInspectionField) {
+private fun InspectionFieldGroup(title: String, layer: InspectionLayer, fields: List<SoundInspectionField>) {
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
         Text(title, style = MaterialTheme.typography.titleSmall)
         fields.forEach { field ->
             val raw = layer.fields.getValue(field)
-            Text("${field.label} · ${rawDisplay(raw)}", style = MaterialTheme.typography.bodyMedium,
+            Text("${field.label} · ${rawDisplay(raw, field.width)}", style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.testTag("inspection-field-${field.id}"))
+        }
+    }
+}
+
+@Composable
+private fun InspectionExtendedEvidence(layer: InspectionLayer) {
+    var showDetails by remember(layer) { mutableStateOf(false) }
+    Text("Semantica PC1X · UNKNOWN", style = MaterialTheme.typography.bodyMedium)
+    val references = layer.details.flatMap { (field, details) ->
+        details.references.map { field to it }
+    }.groupBy { (_, reference) -> reference.type }
+    for (type in InspectionReferenceClass.entries) {
+        val entries = references[type] ?: continue
+        EvidenceSection(type.label) {
+            for ((field, reference) in entries) {
+                Text("${field.label} · ${reference.source}", style = MaterialTheme.typography.bodyMedium)
+                Text(reference.scope, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    }
+    TextButton(onClick = { showDetails = !showDetails }, modifier = Modifier.testTag("inspection-field-details")) {
+        Text(if (showDetails) "Nascondi origine e limiti" else "Mostra origine e limiti")
+    }
+    if (showDetails) {
+        EvidenceSection("Origine e limiti dichiarati") {
+            for ((field, details) in layer.details) {
+                Text(field.label, style = MaterialTheme.typography.titleSmall)
+                Text(details.origin, style = MaterialTheme.typography.bodySmall)
+                Text("Interpretazione · ${details.interpretationReason}", style = MaterialTheme.typography.bodySmall)
+                Text("Dominio di modifica · ${details.editingDomainReason}", style = MaterialTheme.typography.bodySmall)
+                Text(details.evidenceNeeded, style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }
@@ -181,13 +224,16 @@ private fun EvidenceSection(title: String, content: @Composable () -> Unit) {
 
 @Composable
 private fun InspectionComparison(differences: List<InspectionDifference>, layer: Int,
-    changedOnly: Boolean, setChangedOnly: (Boolean) -> Unit) {
+    changedOnly: Boolean, setChangedOnly: (Boolean) -> Unit, extended: Boolean) {
     val counts = differences.groupingBy { it.status }.eachCount()
-    val equalModulation = differences.count { it.field != SoundInspectionField.FILTER_COARSE && it.status == InspectionStatus.EQUAL }
+    val equalModulation = differences.count { it.field.isModulation && it.status == InspectionStatus.EQUAL }
     Text("Confronto raw del rapporto", style = MaterialTheme.typography.titleMedium)
     Text("Uguali: ${counts[InspectionStatus.EQUAL] ?: 0} · Differenze: ${counts[InspectionStatus.DIFFERENT] ?: 0} · Non confrontabili: ${counts[InspectionStatus.NOT_COMPARABLE] ?: 0}",
         style = MaterialTheme.typography.bodyMedium)
     Text("LFO1/FUN1 uguali (raw): $equalModulation", style = MaterialTheme.typography.bodySmall)
+    if (extended) {
+        Text("Equivalenza semantica · UNKNOWN", style = MaterialTheme.typography.bodySmall)
+    }
     FilterChip(selected = changedOnly, onClick = { setChangedOnly(!changedOnly) },
         label = { Text("Solo differenze") }, modifier = Modifier.testTag("inspection-changed-only"))
     val rows = differences.filter { it.layer == layer && (!changedOnly || it.status == InspectionStatus.DIFFERENT) }
@@ -199,14 +245,15 @@ private fun InspectionComparison(differences: List<InspectionDifference>, layer:
             InspectionStatus.DIFFERENT -> "Diverso"
             InspectionStatus.NOT_COMPARABLE -> "Non confrontabile"
         }
-        val label = when (item.field) {
-            SoundInspectionField.FILTER_COARSE -> "Filter Coarse candidato"
-            SoundInspectionField.LFO_PHASE, SoundInspectionField.LFO_SHAPE -> "LFO1 ${item.field.label}"
-            else -> "FUN1 ${item.field.label}"
+        val label = when {
+            item.field == SoundInspectionField.FILTER_COARSE -> "Filter Coarse candidato"
+            item.field.isModulation -> "${item.field.section.title} ${item.field.label}"
+            else -> item.field.label
         }
         Text("$label · $status", style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.testTag("inspection-diff-${item.field.id}"))
-        Text("A ${rawDisplay(item.left)}  /  B ${rawDisplay(item.right)}", style = MaterialTheme.typography.bodyMedium)
+        Text("A ${rawDisplay(item.left, item.field.width)}  /  B ${rawDisplay(item.right, item.field.width)}",
+            style = MaterialTheme.typography.bodyMedium)
         if (item.status != InspectionStatus.EQUAL) {
             Text(item.reason, style = MaterialTheme.typography.bodySmall)
             Text(item.evidenceNeeded, style = MaterialTheme.typography.bodySmall)
@@ -215,5 +262,5 @@ private fun InspectionComparison(differences: List<InspectionDifference>, layer:
 }
 
 private fun word(value: Int): String = "0x" + value.toString(16).uppercase().padStart(4, '0')
-private fun rawDisplay(raw: InspectionValue<Int>): String =
-    raw.value?.let { "0x" + it.toString(16).uppercase().padStart(2, '0') } ?: "UNKNOWN · ${raw.reason}"
+private fun rawDisplay(raw: InspectionValue<Int>, width: Int): String =
+    raw.value?.let { "0x" + it.toString(16).uppercase().padStart(width * 2, '0') } ?: "UNKNOWN · ${raw.reason}"

@@ -17,8 +17,8 @@ internal object AndroidSoundInspectionImporter {
                 SoundInspectionSelection.Accepted(report)
             } ?: SoundInspectionSelection.Failed("Impossibile aprire il rapporto.")
         }
-    } catch (_: SoundInspectionTooLarge) {
-        SoundInspectionSelection.Failed("Il rapporto supera il limite di 64 KiB.")
+    } catch (error: SoundInspectionTooLarge) {
+        SoundInspectionSelection.Failed("Il rapporto supera il limite di ${error.limitBytes / 1024} KiB.")
     } catch (_: CharacterCodingException) {
         SoundInspectionSelection.Failed("Il rapporto deve essere un documento UTF-8.")
     } catch (_: IllegalArgumentException) {
