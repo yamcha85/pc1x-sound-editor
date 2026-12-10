@@ -3189,7 +3189,7 @@
       "id": "PC1X-145",
       "title": "Android: integrare i 18 campi strutturali del rapporto v2",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-143",
         "PC1X-144"
@@ -3200,8 +3200,12 @@
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-09T23:47:44Z",
       "updated_at_utc": "2026-12-10T00:04:44Z",
-      "result_branch": "codex/pc1x-145",
-      "submitted_at_utc": "2026-12-10T00:04:44Z"
+      "result_branch": "main",
+      "submitted_at_utc": "2026-12-10T00:04:44Z",
+      "result_commit": "9e726b203dbb10e0047ac397f24538dadf38ed24",
+      "merge_commit": "be4e988ef201f9ab3581d016a2e32cfaa79aaafa",
+      "review_file": "coordination/reviews/PC1X-145-acceptance-2026-12-11.md",
+      "review_note": "Accepted offline v1/v2 Android emulator GO, 18 fields, 14 JVM/3 Compose reported, CI 5/5 success; physical tablet untested, no edit promotion."
     }
   ]
 }
