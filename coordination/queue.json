@@ -3211,7 +3211,7 @@
       "id": "PC1X-146",
       "title": "Breakthrough: identificare le risorse timbriche PC1X con un discriminante indipendente",
       "priority": 0,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [
         "PC1X-108",
         "PC1X-113",
@@ -3221,7 +3221,11 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-146-resource-semantic-discriminator.md",
       "result_dir": "coordination/results/PC1X-146",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-11T03:33:59Z",
+      "updated_at_utc": "2026-12-11T03:41:40Z",
+      "result_branch": "codex/pc1x-146",
+      "submitted_at_utc": "2026-12-11T03:41:40Z"
     },
     {
       "id": "PC1X-147",
