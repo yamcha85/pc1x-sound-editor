@@ -1,0 +1,7 @@
+# PC1X-146 — Confronto preregistrato
+
+Baseline `d49126774e14f747a8e7ad99a29ef263413a497c`. Selezione per numero, nome e controller del manuale PC1 Rev. B, prima di leggere i selettori. Pianoforte di riferimento 000 Stereo Grand e 003 Warm Grand, riservato 004 Solo Grand Piano (C-1). Organo di riferimento 049 Ballad Of 3 Bars e 050 Prog Rocker's B, riservato 053 Uptown Gospel (C-8/9, rotary). Il manuale descrive tre gruppi di campioni di Stereo Grand per dinamica. L’attivazione dei layer dei singoli casi va considerata ambigua.
+
+Predizione fissata senza ID numerici. Il riservato di ciascuna categoria deve intersecare l’insieme dei record famiglia 133 dei riferimenti propri ed essere disgiunto dall’insieme opposto. Gli ID condivisi rimangono nel conteggio. Usare lo stesso criterio con la word invertita, il campo secondario e il riservato errato dell’altra categoria. Invertire l’ordine dei layer e verificare separatamente il legame posizionale. Controllare le etichette PC2 per uguaglianza di ID come riferimento negativo di provenienza.
+
+Per i record associati, provare un solo percorso dati radicato nella directory del lookup 108. Verificare delimitazione e presenza di un’eventuale intestazione con nome secondo la coordinata +6 dei record nominati. Fermarsi in assenza di struttura o metadati PC1 indipendenti. Nessuna nuova istruzione del percorso 113. Confrontare i due A/B storici del 144 separatamente per OS 1.01, senza proiettare la directory 2.02.
