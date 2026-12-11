@@ -1,0 +1,164 @@
+{
+  "task": "PC1X-146",
+  "base_main": "d49126774e14f747a8e7ad99a29ef263413a497c",
+  "tested_source_commit": "eb7d5f70278f192947fde0b027c5e0c2b6ab14b9",
+  "preregistration_commit": "265fb74184c23eda41f4c5b02a4436cae75efa75",
+  "reference_manifests": [
+    "../PC1X-064/manifest.json",
+    "../PC1X-108/manifest.json",
+    "../PC1X-113/manifest.json",
+    "../PC1X-144/manifest.json"
+  ],
+  "results": {
+    "status": "NO_GO_SAMPLE_CONTENT_SEMANTICS",
+    "editing_authorized": false,
+    "focused_tests": 3,
+    "held_out": {
+      "main": {
+        "piano": {
+          "held_out_records": 2,
+          "same_group": 0,
+          "wrong_program_group": 0,
+          "prediction_met": false,
+          "reference_overlap": 0
+        },
+        "organ": {
+          "held_out_records": 2,
+          "same_group": 1,
+          "wrong_program_group": 0,
+          "prediction_met": true,
+          "reference_overlap": 0
+        }
+      },
+      "secondary": {
+        "piano": {
+          "held_out_records": 2,
+          "same_group": 0,
+          "wrong_program_group": 0,
+          "prediction_met": false,
+          "reference_overlap": 0
+        },
+        "organ": {
+          "held_out_records": 0,
+          "same_group": 0,
+          "wrong_program_group": 0,
+          "prediction_met": false,
+          "reference_overlap": 0
+        }
+      },
+      "swapped_endian": {
+        "piano": {
+          "held_out_records": 0,
+          "same_group": 0,
+          "wrong_program_group": 0,
+          "prediction_met": false,
+          "reference_overlap": 0
+        },
+        "organ": {
+          "held_out_records": 0,
+          "same_group": 0,
+          "wrong_program_group": 0,
+          "prediction_met": false,
+          "reference_overlap": 0
+        }
+      }
+    },
+    "reversed_layers_differ": 6,
+    "pc2_label_id_hits": 2,
+    "layers": 20,
+    "resolved_layers": 20,
+    "name_like_headers": 20,
+    "descriptive_lexical_hints": {
+      "piano": {
+        "piano": 8,
+        "organ": 0,
+        "synth": 0
+      },
+      "organ": {
+        "piano": 0,
+        "organ": 10,
+        "synth": 2
+      }
+    },
+    "archived": {
+      "historical-keymap.json": {
+        "raw_differences": 1,
+        "semantic": "unknown"
+      },
+      "historical-filter.json": {
+        "raw_differences": 1,
+        "semantic": "unknown"
+      }
+    },
+    "hashes_unchanged": 4
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base d49126774e14f747a8e7ad99a29ef263413a497c",
+    "gate": "PASS 12/12",
+    "python": "480 passed, 2 skipped",
+    "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest",
+    "reproduction": "From the source worktree, run the local verify-local.py with the pinned files from the reference manifests."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-146/REPORT.md",
+      "storage": "git",
+      "bytes": 2366,
+      "sha256": "1a450d49ae626d102f267eb3f3537b1c1d20bb755d13f4cfcdfbe46b9d26ad9c"
+    },
+    {
+      "path": "coordination/results/PC1X-146/preregistration.md",
+      "storage": "git",
+      "bytes": 1485,
+      "sha256": "e20390fa8b59c166f55a32f96eb784330d3bf9779fa12d4835a9c9d252f3571c"
+    },
+    {
+      "path": "tests/test_inspect_pc1_resource.py",
+      "storage": "git",
+      "bytes": 2492,
+      "sha256": "19da5dcab6af9b3b8c55ca888b8b4e390711057778d04db858629b8ec06975aa"
+    },
+    {
+      "path": "tools/inspect_pc1_resource.py",
+      "storage": "git",
+      "bytes": 7284,
+      "sha256": "9d32e983cacc2bb9fc346160ae3719f58db0e79ae5c618a6db7531f82630f2d7"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-146/verify-local.py",
+      "storage": "local_only",
+      "bytes": 1802,
+      "sha256": "ef5ce0a54dcd243da6a924f7be25158950d6ae3a8878d52434b8ea2757e965af"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-146/summary.json",
+      "storage": "local_only",
+      "bytes": 1805,
+      "sha256": "ba6c27a63c9132638db35caf064ff701f776888b2685472ccce5145cd13b217c"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-146/gate.out",
+      "storage": "local_only",
+      "bytes": 477,
+      "sha256": "9388048ec53817cbeddb2713482bec0574b9426465f66d4581589044c6b05fad"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-146/audit-final.json",
+      "storage": "local_only",
+      "bytes": 10474,
+      "sha256": "62f5eb0af81ca3273bda94d1d188dbc845985585a7eeaffc492c0f7a4534b8ed"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-146/single-final.json",
+      "storage": "local_only",
+      "bytes": 1401,
+      "sha256": "e0adaf35e929a682f10c0dc72f60c3d742e7a2aeb1a2daeabb1b4d7f4e4b455b"
+    },
+    {
+      "path": "tmp/manual/PC1_Manual_Rev_B_Ver4.txt",
+      "storage": "local_only",
+      "bytes": 544533,
+      "sha256": "ab25937c023d78c38f5e416b0a286b2ad7d8f43f0f7d8927a30fccd334670bed"
+    }
+  ]
+}
