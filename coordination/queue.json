@@ -3211,7 +3211,7 @@
       "id": "PC1X-146",
       "title": "Breakthrough: identificare le risorse timbriche PC1X con un discriminante indipendente",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-108",
         "PC1X-113",
@@ -3224,14 +3224,18 @@
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-11T03:33:59Z",
       "updated_at_utc": "2026-12-11T03:41:40Z",
-      "result_branch": "codex/pc1x-146",
-      "submitted_at_utc": "2026-12-11T03:41:40Z"
+      "result_branch": "main",
+      "submitted_at_utc": "2026-12-11T03:41:40Z",
+      "result_commit": "8ebf27a80212b295aaf83f2e2730ec3492d3e03b",
+      "merge_commit": "b21ee9515c6a08bdbb6fce5b91822b4d3b522f8d",
+      "review_file": "coordination/reviews/PC1X-146-147-acceptance-2026-12-11.md",
+      "review_note": "Accepted structural directory association and semantic NO-GO; 20/20 layers, piano holdout fails, organ passes. CI 3/3 success. No active sample proof."
     },
     {
       "id": "PC1X-147",
       "title": "Verificare il roundtrip binario completo di Program reali senza modifiche",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-013",
         "PC1X-050",
@@ -3244,8 +3248,12 @@
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-11T03:37:31Z",
       "updated_at_utc": "2026-12-11T03:45:20Z",
-      "result_branch": "codex/pc1x-147",
-      "submitted_at_utc": "2026-12-11T03:45:20Z"
+      "result_branch": "main",
+      "submitted_at_utc": "2026-12-11T03:45:20Z",
+      "result_commit": "b5f385039c160f106c6748946741a2075e215ea8",
+      "merge_commit": "7256c00b896795126629b8f32efebc4d317c767a",
+      "review_file": "coordination/reviews/PC1X-146-147-acceptance-2026-12-11.md",
+      "review_note": "Accepted observed offline identity GO, 7/7 frames, 4 distinct hashes, 9938 bytes reported; CI 3/3 success. No editing or TX permission."
     }
   ]
 }
