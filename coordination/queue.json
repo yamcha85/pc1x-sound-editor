@@ -3227,7 +3227,7 @@
       "id": "PC1X-147",
       "title": "Verificare il roundtrip binario completo di Program reali senza modifiche",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-013",
         "PC1X-050",
@@ -3237,7 +3237,10 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-147-offline-program-identity-roundtrip.md",
       "result_dir": "coordination/results/PC1X-147",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-11T03:37:31Z",
+      "updated_at_utc": "2026-12-11T03:37:31Z",
+      "result_branch": "codex/pc1x-147"
     }
   ]
 }
