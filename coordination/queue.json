@@ -3259,7 +3259,7 @@
       "id": "PC1X-148",
       "title": "Breakthrough: ancorare una trasformazione temporale degli inviluppi a evidenza indipendente",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-115",
         "PC1X-140",
@@ -3271,8 +3271,9 @@
       "result_dir": "coordination/results/PC1X-148",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-13T23:17:15Z",
-      "updated_at_utc": "2026-12-13T23:17:15Z",
-      "result_branch": "codex/pc1x-148"
+      "updated_at_utc": "2026-12-13T23:21:03Z",
+      "result_branch": "codex/pc1x-148",
+      "submitted_at_utc": "2026-12-13T23:21:03Z"
     },
     {
       "id": "PC1X-149",
