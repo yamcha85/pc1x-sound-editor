@@ -3275,7 +3275,7 @@
       "id": "PC1X-149",
       "title": "Pianificatore verificabile di un timbro originale con blocchi di evidenza",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-144",
         "PC1X-146",
@@ -3286,8 +3286,9 @@
       "result_dir": "coordination/results/PC1X-149",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-13T23:17:15Z",
-      "updated_at_utc": "2026-12-13T23:17:15Z",
-      "result_branch": "codex/pc1x-149"
+      "updated_at_utc": "2026-12-13T23:24:38Z",
+      "result_branch": "codex/pc1x-149",
+      "submitted_at_utc": "2026-12-13T23:24:38Z"
     }
   ]
 }

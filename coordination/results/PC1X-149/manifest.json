@@ -1,0 +1,86 @@
+{
+  "task": "PC1X-149",
+  "base_main": "e1d88c057c078b6094e50206a2c797cd45e3a9f7",
+  "tested_source_commit": "9c38f4f112bc6ef53b52962ad1237315a1f0a730",
+  "preregistration_commit": "7db80dd0343b6c855810ecfddb29bfb7348b9b79",
+  "reference_manifests": [
+    "../PC1X-035/manifest.json",
+    "../PC1X-115/manifest.json",
+    "../PC1X-144/manifest.json",
+    "../PC1X-146/manifest.json",
+    "../PC1X-147/manifest.json"
+  ],
+  "results": {
+    "status": "RESEARCH_ONLY_NO_AUTHORIZED_OPERATIONS",
+    "editing_authorized": false,
+    "focused_new_tests": 5,
+    "proposed": 4,
+    "authorized": 0,
+    "donors": 2,
+    "hashed_inputs_unchanged": 2,
+    "missing_requirements": 6
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base e1d88c057c078b6094e50206a2c797cd45e3a9f7",
+    "gate": "PASS 12/12",
+    "python": "490 passed, 2 skipped",
+    "android": "PASS unit and debug/instrumentation APK builds",
+    "reproduction": "From the source worktree run the local verify-local.py, using the evidence manifests referenced here."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-149/REPORT.md",
+      "storage": "git",
+      "bytes": 2379,
+      "sha256": "8c0114b6397cfed7a24855b50ea8253de7c394f697df45f2551fe664c608a423"
+    },
+    {
+      "path": "coordination/results/PC1X-149/brief.json",
+      "storage": "git",
+      "bytes": 556,
+      "sha256": "0179b6ca452c858e4a6090f43f87aa8d92ccc1271e7444f5ce263953f4df9fd8"
+    },
+    {
+      "path": "coordination/results/PC1X-149/preregistration.md",
+      "storage": "git",
+      "bytes": 834,
+      "sha256": "48b6ad87a9db82310aa7a0f8b646e98f259809f55a6de9fe91096c23a8569438"
+    },
+    {
+      "path": "tests/test_sound_feasibility.py",
+      "storage": "git",
+      "bytes": 4007,
+      "sha256": "1ddf2e71a162e6ab073a9388bd1d3f7d9aa8ac6aa7c2214a3bda02581538d714"
+    },
+    {
+      "path": "tools/assess_sound_feasibility.py",
+      "storage": "git",
+      "bytes": 6524,
+      "sha256": "44bb75afd34bf30644b3b2ea9dfe680292c0174e7aac647d1913fa7d5b18a43f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-149/summary.json",
+      "storage": "local_only",
+      "bytes": 122,
+      "sha256": "0a97d9c188843a2af2944d39bbcb5f2c57e8b09e211625befc480c63694c3594"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-149/gate.out",
+      "storage": "local_only",
+      "bytes": 477,
+      "sha256": "d5fcf55802aa4fc4702feab358b36b66c353be9ca99c0a519cc526690db1c680"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-149/verify-local.py",
+      "storage": "local_only",
+      "bytes": 1340,
+      "sha256": "4b868da95870f20f50f2c8bf224e98b1442712a7ae28a0ce3b985303c5dcd16d"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-149/assessment.json",
+      "storage": "local_only",
+      "bytes": 7313,
+      "sha256": "b016065141884ebc6443f72fd3cd13e0bcbc05d0fa0fd74efe4b14193e10f69a"
+    }
+  ]
+}
