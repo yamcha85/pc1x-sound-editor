@@ -3254,6 +3254,37 @@
       "merge_commit": "7256c00b896795126629b8f32efebc4d317c767a",
       "review_file": "coordination/reviews/PC1X-146-147-acceptance-2026-12-11.md",
       "review_note": "Accepted observed offline identity GO, 7/7 frames, 4 distinct hashes, 9938 bytes reported; CI 3/3 success. No editing or TX permission."
+    },
+    {
+      "id": "PC1X-148",
+      "title": "Breakthrough: ancorare una trasformazione temporale degli inviluppi a evidenza indipendente",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-115",
+        "PC1X-140",
+        "PC1X-138",
+        "PC1X-147"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-148-envelope-independent-timing-anchor.md",
+      "result_dir": "coordination/results/PC1X-148",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-149",
+      "title": "Pianificatore verificabile di un timbro originale con blocchi di evidenza",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-144",
+        "PC1X-146",
+        "PC1X-147"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-149-original-sound-feasibility-planner.md",
+      "result_dir": "coordination/results/PC1X-149",
+      "blocking_reason": null
     }
   ]
 }
