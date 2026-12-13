@@ -1,0 +1,80 @@
+import copy
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from tools.assess_sound_feasibility import ATTACK, KEYMAP, SCHEMAS, assess
+from tools.inspect_sound import FACTORY, catalog_fields, extend_layer, layer_profile
+from tools.pc1x_discovery.engine import strict_load
+from tools.plan_sound_recipe import BriefError
+
+
+def profile(name):
+    raw = {KEYMAP: 128}
+    layer = layer_profile(name, 1, raw, FACTORY)
+    extend_layer(layer, raw, catalog_fields(), "Kurzweil PC1X", "2.02", FACTORY)
+    return {"schema_version": "pc1x-sound-inspection/2", "editing_authorized": False,
+            "comparison": None, "program": {"program": name, "model": "Kurzweil PC1X", "os": "2.02",
+                                           "format": FACTORY, "input_sha256": "0" * 64,
+                                           "provenance": ["Synthetic"], "layers": [layer]}}
+
+
+class SoundFeasibilityTest(unittest.TestCase):
+    def setUp(self):
+        self.brief = strict_load(ROOT / "coordination/results/PC1X-149/brief.json")
+        self.atlas = strict_load(SCHEMAS / "pc1x-layer-field-atlas-v0.14.json")
+        self.validator = Draft202012Validator(strict_load(SCHEMAS / "pc1x-sound-inspection-v2.schema.json"))
+        self.profiles = [profile("Solar Lead"), profile("Piano & Strings")]
+
+    def assessment(self):
+        return assess(self.brief, self.profiles, self.atlas, self.validator)
+
+    def test_original_brief_separates_donor_values_and_blocks_all_intents(self):
+        before = copy.deepcopy(self.profiles)
+        out = self.assessment()
+        self.assertEqual(self.profiles, before)
+        self.assertEqual(out["status"], "NO_AUTHORIZED_OPERATIONS")
+        self.assertEqual(len(out["proposal"]), 4)
+        self.assertEqual(len(out["donor_observations"]), 2)
+        self.assertTrue(all(not row["authorized"] and "observed_raw" not in row for row in out["proposal"]))
+        by_id = {row["id"]: row for row in out["proposal"]}
+        self.assertIn("PC2-only", by_id[ATTACK]["evidence"])
+        self.assertEqual(by_id[ATTACK]["feasibility"]["semantics"], "unproven")
+        self.assertIn("grants no editing permission", out["identity_scope"])
+
+    def test_unknown_os_is_blocked(self):
+        self.brief["constraints"]["os_version"] = "UNKNOWN"
+        self.assertTrue(all(row["feasibility"]["os"] == "unverified" for row in self.assessment()["proposal"]))
+
+    def test_rejects_incompatible_brief_and_missing_atlas_field(self):
+        self.brief["characteristics"]["family"] = "lead"
+        with self.assertRaisesRegex(BriefError, "incompatible"):
+            self.assessment()
+        self.brief["characteristics"]["family"] = "pad"
+        self.atlas["fields"] = [field for field in self.atlas["fields"] if field["id"] != ATTACK]
+        with self.assertRaisesRegex(BriefError, "missing a required field"):
+            self.assessment()
+
+    def test_rejects_missing_field_and_wrong_donor_context(self):
+        field = self.profiles[0]["program"]["layers"][0]["fields"].pop(KEYMAP)
+        with self.assertRaisesRegex(BriefError, "valid standalone"):
+            self.assessment()
+        self.profiles[0]["program"]["layers"][0]["fields"][KEYMAP] = field
+        field["context"]["os"] = "UNKNOWN"
+        with self.assertRaisesRegex(BriefError, "disagrees"):
+            self.assessment()
+
+    def test_export_is_rejected_at_brief_and_cli_boundaries(self):
+        self.brief["deliverable"]["installability"] = "device_verified"
+        with self.assertRaisesRegex(BriefError, "No installed"):
+            self.assessment()
+        invoked = subprocess.run([sys.executable, str(ROOT / "tools/assess_sound_feasibility.py"),
+                                  "brief.json", "a.json", "b.json", "--export"], capture_output=True, check=False)
+        self.assertEqual(invoked.returncode, 2)
+        self.assertEqual(invoked.stdout, b"")
