@@ -75,7 +75,7 @@
     },
     {
       "id": "PC1X-005",
-      "title": "Confermare Pad Amplification 0→6dB con rollback",
+      "title": "Confermare Pad Amplification 0â†’6dB con rollback",
       "priority": 2,
       "depends_on": [
         "PC1X-001"
@@ -284,7 +284,7 @@
       "result_branch": "main",
       "completed_at_utc": "2026-11-26T11:09:08Z",
       "review_file": "coordination/reviews/PC1X-014-015-acceptance-2026-11-26.md",
-      "review_note": "Percorso sintetico frame → codec → stato → UI, con 8 esecuzioni registrate e 4 artefatti verificati."
+      "review_note": "Percorso sintetico frame â†’ codec â†’ stato â†’ UI, con 8 esecuzioni registrate e 4 artefatti verificati."
     },
     {
       "id": "PC1X-016",
@@ -343,7 +343,7 @@
       "result_branch": "main",
       "review_file": "coordination/reviews/PC1X-backlog-triage-2026-11-26.md",
       "completed_at_utc": "2026-11-26T17:43:00Z",
-      "review_note": "Chiusura su richiesta utente limitata alla preview read-only già integrata e documentata. Perimetro di editing reale annullato nel 018 e trasferito al 071; nessun controllo sonoro abilitato, nessuna nuova validazione Android/CI. Non riaprire il 018."
+      "review_note": "Chiusura su richiesta utente limitata alla preview read-only giÃ  integrata e documentata. Perimetro di editing reale annullato nel 018 e trasferito al 071; nessun controllo sonoro abilitato, nessuna nuova validazione Android/CI. Non riaprire il 018."
     },
     {
       "id": "PC1X-019",
@@ -367,7 +367,7 @@
     },
     {
       "id": "PC1X-020",
-      "title": "Parser PC1X read-only: header completo e vettori 1–4 layer Python/Kotlin",
+      "title": "Parser PC1X read-only: header completo e vettori 1â€“4 layer Python/Kotlin",
       "priority": 1,
       "status": "accepted",
       "depends_on": [
@@ -520,7 +520,7 @@
     },
     {
       "id": "PC1X-028",
-      "title": "Protocollo e validatore evidenze per futura verifica Android ↔ PC1X MIDI RX read-only",
+      "title": "Protocollo e validatore evidenze per futura verifica Android â†” PC1X MIDI RX read-only",
       "priority": 1,
       "status": "accepted",
       "depends_on": [
@@ -737,7 +737,7 @@
     },
     {
       "id": "PC1X-039",
-      "title": "Audit offline dell'editabilità PC1X e delle lacune nella mappatura profonda",
+      "title": "Audit offline dell'editabilitÃ  PC1X e delle lacune nella mappatura profonda",
       "priority": 1,
       "status": "accepted",
       "depends_on": [
@@ -925,7 +925,7 @@
     },
     {
       "id": "PC1X-048",
-      "title": "Flusso AI esterna → JSON → anteprima Android senza scrittura",
+      "title": "Flusso AI esterna â†’ JSON â†’ anteprima Android senza scrittura",
       "priority": 1,
       "status": "accepted",
       "depends_on": [
@@ -1391,7 +1391,7 @@
     },
     {
       "id": "PC1X-070",
-      "title": "Liquid T Lead: benchmark musicale e matrice compatibilità PC3 → PC1X",
+      "title": "Liquid T Lead: benchmark musicale e matrice compatibilitÃ  PC3 â†’ PC1X",
       "priority": 3,
       "status": "blocked",
       "depends_on": [],
@@ -1589,7 +1589,7 @@
     },
     {
       "id": "PC1X-079",
-      "title": "Prototipo conversione timbri PC2/PC2X → PC1X (dry-run)",
+      "title": "Prototipo conversione timbri PC2/PC2X â†’ PC1X (dry-run)",
       "priority": 0,
       "status": "accepted",
       "depends_on": [
@@ -1631,7 +1631,7 @@
       "blocking_reason": null,
       "result_branch": "codex/pc1x-080",
       "result_commit": "fa6e531d7763cf04cb2901a6b951c06268868a64",
-      "review_note": "Accepted historical NO-GO and integrity stop only. Merge d93d38b120f7bd0e0966268ff3912453bafffd12; PR #18 review 7226807775. 8/8 aggregate checks; both actual blobs match pinned public tree, all five audit pins checked. Coordinator transcription error d071→d271 corrected with errata; 081 resumes using existing local files. 0/28 Depth and 0/5 Coarse compared, no semantic promotion. Gate 11/11, 450 Python pass +2 skip reported, not rerun; CI runner0/steps0. No hardware.",
+      "review_note": "Accepted historical NO-GO and integrity stop only. Merge d93d38b120f7bd0e0966268ff3912453bafffd12; PR #18 review 7226807775. 8/8 aggregate checks; both actual blobs match pinned public tree, all five audit pins checked. Coordinator transcription error d071â†’d271 corrected with errata; 081 resumes using existing local files. 0/28 Depth and 0/5 Coarse compared, no semantic promotion. Gate 11/11, 450 Python pass +2 skip reported, not rerun; CI runner0/steps0. No hardware.",
       "result_pull_request": "https://github.com/yamcha85/kurzweil-pc1x-research/pull/18"
     },
     {
@@ -1847,7 +1847,7 @@
     },
     {
       "id": "PC1X-090",
-      "title": "Cercare il Program GM Sawtooth Wave nei record factory PC1 già delimitati",
+      "title": "Cercare il Program GM Sawtooth Wave nei record factory PC1 giÃ  delimitati",
       "priority": 1,
       "status": "accepted",
       "depends_on": [
@@ -2177,7 +2177,7 @@
     },
     {
       "id": "PC1X-104",
-      "title": "Breakthrough: verificare disponibilità MIDI simulata per editor PC2 originale",
+      "title": "Breakthrough: verificare disponibilitÃ  MIDI simulata per editor PC2 originale",
       "priority": 0,
       "status": "accepted",
       "depends_on": [
@@ -2201,7 +2201,7 @@
     },
     {
       "id": "PC1X-105",
-      "title": "Recuperare i due holdout già salvati e verificare la grammatica degli inviluppi",
+      "title": "Recuperare i due holdout giÃ  salvati e verificare la grammatica degli inviluppi",
       "priority": 0,
       "status": "accepted",
       "depends_on": [
@@ -2276,7 +2276,7 @@
     },
     {
       "id": "PC1X-108",
-      "title": "Breakthrough: collegare il campo keymap candidato al lookup nativo già tracciato",
+      "title": "Breakthrough: collegare il campo keymap candidato al lookup nativo giÃ  tracciato",
       "priority": 0,
       "status": "accepted",
       "depends_on": [
@@ -2668,7 +2668,7 @@
       "submitted_at_utc": "2026-11-30T20:11:04Z",
       "completed_at_utc": "2026-11-30T20:16:44Z",
       "blocking_reason": null,
-      "review_note": "Accepted bounded reference-gate NO-GO, merged PR63 23aabcf98256e1dbfbeb617647d32e2e6e49f4a4. PC2 four GUI labels 20–23, three isolated variants at +52, exact reset verified by executor; only Piano & Strings among three original 110 witnesses has verified expanded reference. Inventory 326 archives, no further repeat inventory. No native Shape replay or semantic promotion. Report/manifest/preregistration and isolated queue submission reviewed; gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked. New separately preregistered witness design required."
+      "review_note": "Accepted bounded reference-gate NO-GO, merged PR63 23aabcf98256e1dbfbeb617647d32e2e6e49f4a4. PC2 four GUI labels 20â€“23, three isolated variants at +52, exact reset verified by executor; only Piano & Strings among three original 110 witnesses has verified expanded reference. Inventory 326 archives, no further repeat inventory. No native Shape replay or semantic promotion. Report/manifest/preregistration and isolated queue submission reviewed; gate 11/11, 466 Python pass +2 skip reported, not independently rerun; Android omitted docs-only. CI runner0/steps0 independently checked. New separately preregistered witness design required."
     },
     {
       "id": "PC1X-125",
@@ -2712,7 +2712,7 @@
       "submitted_at_utc": "2026-12-02T01:04:17Z",
       "completed_at_utc": "2026-12-02T01:05:18Z",
       "blocking_reason": null,
-      "review_note": "Accepted bounded routine execution; merged PR65 6e9888aca353c54a61c10d4b94edcb696181cbc4. Nine calls return in 3–7 instructions with stack provenance; phase zero only. Solar 20→21 D0.w 0→4096, others 0→0; returned A0 changes 3/3, Min Rate control stable 3/3. No waveform or downstream use established. Report, manifest, preregistration and isolated submission reviewed. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun. Independently checked CI runs 46784246583/46784246520: both success, actual runners and 7/8 steps. Android omitted from local docs-only gate."
+      "review_note": "Accepted bounded routine execution; merged PR65 6e9888aca353c54a61c10d4b94edcb696181cbc4. Nine calls return in 3â€“7 instructions with stack provenance; phase zero only. Solar 20â†’21 D0.w 0â†’4096, others 0â†’0; returned A0 changes 3/3, Min Rate control stable 3/3. No waveform or downstream use established. Report, manifest, preregistration and isolated submission reviewed. Local gate 11/11, 466 Python pass +2 skip reported, not independently rerun. Independently checked CI runs 46784246583/46784246520: both success, actual runners and 7/8 steps. Android omitted from local docs-only gate."
     },
     {
       "id": "PC1X-127",
@@ -3002,7 +3002,7 @@
     },
     {
       "id": "PC1X-138",
-      "title": "Ricerca comparativa: compatibilità del motore PC1/PC2 con VAST",
+      "title": "Ricerca comparativa: compatibilitÃ  del motore PC1/PC2 con VAST",
       "priority": 1,
       "status": "accepted",
       "depends_on": [
@@ -3308,7 +3308,7 @@
       "id": "PC1X-150",
       "title": "Breakthrough: identificare l'abilitazione del layer per nota e velocity",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-113",
         "PC1X-144",
@@ -3318,7 +3318,9 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-150-active-layer-selection.md",
       "result_dir": "coordination/results/PC1X-150",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-18T22:31:58Z",
+      "updated_at_utc": "2026-12-18T22:31:58Z"
     },
     {
       "id": "PC1X-151",
