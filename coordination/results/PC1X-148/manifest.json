@@ -1,0 +1,73 @@
+{
+  "task": "PC1X-148",
+  "base_main": "e1d88c057c078b6094e50206a2c797cd45e3a9f7",
+  "tested_source_commit": "daaba3c91520bf7cdc3b8e80da24dede66f3f795",
+  "preregistration_commit": "daaba3c91520bf7cdc3b8e80da24dede66f3f795",
+  "reference_manifests": [
+    "../PC1X-115/manifest.json",
+    "../PC1X-120/manifest.json",
+    "../PC1X-121/manifest.json",
+    "../PC1X-138/manifest.json",
+    "../PC1X-140/manifest.json"
+  ],
+  "results": {
+    "status": "NO_GO_INDEPENDENT_TIMING_ANCHOR",
+    "editing_authorized": false,
+    "focused_new_tests": 0,
+    "archived_copy_witnesses": 3,
+    "archived_adjacent_controls": 3,
+    "held_out": 1,
+    "manual_directional_examples": 3,
+    "independent_numeric_anchor": false,
+    "new_consumer_root": false,
+    "static_instructions": 0,
+    "replays": 0,
+    "unchanged_inputs": 5,
+    "manual_sha256": "ab25937c023d78c38f5e416b0a286b2ad7d8f43f0f7d8927a30fccd334670bed"
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base e1d88c057c078b6094e50206a2c797cd45e3a9f7",
+    "gate": "PASS 11/11",
+    "python": "485 passed, 2 skipped",
+    "android": "SKIP documentation/queue only",
+    "reproduction": "From the source worktree run the local audit-archived.py, using the evidence manifests referenced here."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-148/REPORT.md",
+      "storage": "git",
+      "bytes": 2240,
+      "sha256": "85262c222e9f78a08624158d24c6be6d6878641e662531ecd15834b2536df567"
+    },
+    {
+      "path": "coordination/results/PC1X-148/preregistration.md",
+      "storage": "git",
+      "bytes": 829,
+      "sha256": "9cc23c0ba12a931b218df722168e755dfc1b76d6e638b1474756b5bf3e5d8e26"
+    },
+    {
+      "path": "tmp/manual/PC1_Manual_Rev_B_Ver4.txt",
+      "storage": "local_only",
+      "bytes": 544533,
+      "sha256": "ab25937c023d78c38f5e416b0a286b2ad7d8f43f0f7d8927a30fccd334670bed"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-148/summary.json",
+      "storage": "local_only",
+      "bytes": 360,
+      "sha256": "ef385b323fa242bd7e2767a1723192cd4304113465fe729982f5f47fdd5d4744"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-148/gate.out",
+      "storage": "local_only",
+      "bytes": 512,
+      "sha256": "89de9c6c925aedd3c5a0b8564121ccef34244394c19c5453c738b4d15a7f30c1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-148/audit-archived.py",
+      "storage": "local_only",
+      "bytes": 1542,
+      "sha256": "8b1d64bb646db623b682b1e1c36afb769e9e75c6d02a08bde05fbdecca9aef47"
+    }
+  ]
+}
