@@ -3308,7 +3308,7 @@
       "id": "PC1X-150",
       "title": "Breakthrough: identificare l'abilitazione del layer per nota e velocity",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-113",
         "PC1X-144",
@@ -3320,16 +3320,19 @@
       "result_dir": "coordination/results/PC1X-150",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-18T22:31:58Z",
-      "updated_at_utc": "2026-12-18T22:42:41Z",
+      "updated_at_utc": "2026-12-18T22:54:00.788Z",
       "result_branch": "main",
-      "result_commit": "30446c7",
-      "submitted_at_utc": "2026-12-18T22:42:41Z"
+      "result_commit": "30446c7d7eaeaf64efafe22328ac4e0f10187852",
+      "submitted_at_utc": "2026-12-18T22:42:41Z",
+      "review_file": "coordination/reviews/PC1X-150-151-acceptance-2026-12-18.md",
+      "completed_at_utc": "2026-12-18T22:54:00.788Z",
+      "review_note": "Accepted bounded NO-GO: 128 records, 416 archived witnesses, 12 controls; no independent layer boundary or new root, zero new instructions/replays. CI 2/2; local data not rerun."
     },
     {
       "id": "PC1X-151",
       "title": "Protocollo minimo di evidenza PC1X OS1.01 per sbloccare il timbro originale",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-147",
         "PC1X-148",
@@ -3340,10 +3343,42 @@
       "result_dir": "coordination/results/PC1X-151",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-18T22:42:41Z",
-      "updated_at_utc": "2026-12-18T22:44:48Z",
+      "updated_at_utc": "2026-12-18T22:54:00.788Z",
       "result_branch": "main",
       "result_commit": "018fb04772c7a4342d2670189909fb8ea982531c",
-      "submitted_at_utc": "2026-12-18T22:44:48Z"
+      "submitted_at_utc": "2026-12-18T22:44:48Z",
+      "review_file": "coordination/reviews/PC1X-150-151-acceptance-2026-12-18.md",
+      "completed_at_utc": "2026-12-18T22:54:00.788Z",
+      "review_note": "Accepted provenance inventory and prospective protocol: 142 files/62 hashes, 5 fail-closed planner controls, 3 proposed observations, 0 hardware. CI 2/2; local data not rerun. No authorization."
+    },
+    {
+      "id": "PC1X-152",
+      "title": "Audit differenziale completo delle catture storiche PC1X reali",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-097",
+        "PC1X-147",
+        "PC1X-151"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-152-historical-capture-differential-audit.md",
+      "result_dir": "coordination/results/PC1X-152",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-153",
+      "title": "Ricerca mirata di una fonte firmware PC1X OS1.01 e confronto di provenienza",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-061",
+        "PC1X-151"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-153-os101-firmware-provenance.md",
+      "result_dir": "coordination/results/PC1X-153",
+      "blocking_reason": null
     }
   ]
 }
