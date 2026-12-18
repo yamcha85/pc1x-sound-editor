@@ -1,0 +1,8 @@
+# PC1X-150 — Identificare l'abilitazione del layer per nota e velocity (P0)
+
+Obiettivo: risolvere un prerequisito del Pad Stratificato Alba: distinguere layer memorizzato da layer eleggibile per una nota. Non riprendere la selezione campione saturata del 113, i confronti lessicali del 146, le finestre Note On 120/121 o le tracce DSP già esaurite.
+
+1. Inventariare manuale PC1, dati factory PC1 e tracce archiviate in locale per trovare un contrasto indipendente esplicito di split, zona, velocity o layer enable nello stesso contesto Program (non Setup, controller esterno o PC2). Scegliere una sola famiglia e preregistrare prima della scansione una predizione falsificabile inclusi confini inclusivo/esclusivo, differente layer e scambio nota/velocity; se non c'è contrasto indipendente, STOP documentato.
+2. Usare almeno due Program e un riservato, con layer distinti. Identificare campo, contesto, lettore e condizione nativa di eleggibilità, non solo correlazione statistica. Massimo due nuove radici, 120 istruzioni statiche totali, sei replay da massimo 80 istruzioni soltanto se esiste radice nuova ancorata. Preferire gli stimoli già archiviati, nessun invio o cattura nuova da hardware. Non etichettare un codice come campione o un layer come udibile sulla sola eleggibilità.
+3. GO limitato a dominio osservato e OS effettivo solo con predizione, controlli negativi e riservato discriminanti; altrimenti NO-GO con una specifica evidenza mancante. Se emerge un campo fuori atlas, documentarlo come candidato read-only, senza promuovere mappatura o scrivibilità.
+4. Report, preregistrazione, manifest e gate unico. Dati proprietari local_only. Nessun MIDI, hardware, cambio Program, export, allowlist, UI o riattivazione 098/099.
