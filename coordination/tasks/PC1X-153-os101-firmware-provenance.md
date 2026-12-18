@@ -1,0 +1,7 @@
+# PC1X-153 — Fonte firmware PC1X OS1.01 (P0)
+
+Obiettivo: verificare se esista una fonte legittimamente disponibile dell'OS effettivamente riferito dal proprietario, oggi 1.01, evitando di proiettare conclusioni 2.02. Non chiedere dump o aggiornamento dello strumento.
+
+1. Inventariare pacchetti già archiviati, fonti ufficiali e documentate nel 061, eventuali archivi pubblici legittimi di release. Budget massimo 30 minuti di ricerca mirata, registrare fonti, date/versioni e risultato, distinguere PC1/PC1X, OS, Sound ROM, editor. Nessuna credenziale, circumvention, download da fonte dubbia o pubblicazione di firmware proprietario. Se non c'è immagine verificabile, STOP con fonti consultate e un requisito preciso; non ripetere una scansione 2.02.
+2. Solo se si trova un'immagine OS1.01 con provenienza verificabile, fissare hash, layout, versione/target e integrità del contenitore. Separare metadati dichiarati da attestati. Confrontare esclusivamente massimo due ancore strutturali già provate in 2.02 (famiglia 133 e writer Ampenv tag21), con almeno due controlli negativi e condizioni di non trasferibilità. Limitare a 80 istruzioni statiche per ancora, zero replay nuovi. Nessuna attribuzione semantica da sola identità byte.
+3. GO solo per presenza/provenienza o corrispondenza strutturale effettivamente osservata. Report/manifest/gate unico; immagini e risultati raw local_only. Nessun flash, macchina fisica, MIDI, export, allowlist, riattivazione 070/098/099. Non assumere che il recupero del firmware risolva i prerequisiti del 151.
