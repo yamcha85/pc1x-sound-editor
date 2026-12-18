@@ -1,0 +1,66 @@
+{
+  "task": "PC1X-150",
+  "base_main": "ca54f402cc631ad0f886c255e1bcc5e69542b719",
+  "tested_source_commit": "e8a702db92a2b5785ac2100df247d3d8d30bf1ca",
+  "results": {
+    "status": "NO_GO_NO_INDEPENDENT_LAYER_BOUNDARY",
+    "editing_authorized": false,
+    "primary_records": 128,
+    "archived_witnesses": 416,
+    "archived_controls": 12,
+    "new_roots": 0,
+    "static_instructions": 0,
+    "replays": 0
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base ca54f402cc631ad0f886c255e1bcc5e69542b719",
+    "gate": "PASS 11/11",
+    "python": "490 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue only",
+    "initial_gate": "11/12: abbreviated base unintentionally invoked Android without SDK configuration; corrected by using full base SHA"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-150/preregistration.md",
+      "storage": "git",
+      "bytes": 1269,
+      "sha256": "c84633ba63895259f40f50d1c9671569afbf3bf10dff30747b4c001ce390db72"
+    },
+    {
+      "path": "coordination/results/PC1X-150/REPORT.md",
+      "storage": "git",
+      "bytes": 2527,
+      "sha256": "0cf6be39c0f551d8b9eaa3c5683125522b04b134c87c6c2376aa2f2813706390"
+    },
+    {
+      "path": "tmp/manual/PC1_Manual_Rev_B_Ver4.txt",
+      "storage": "local_only",
+      "bytes": 544533,
+      "sha256": "ab25937c023d78c38f5e416b0a286b2ad7d8f43f0f7d8927a30fccd334670bed"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/strict-final-local.json",
+      "storage": "local_only",
+      "bytes": 3010763,
+      "sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-archived-voice/result.json",
+      "storage": "local_only",
+      "bytes": 1012,
+      "sha256": "6e4628d00057cd9a45774f74be01589ce0a818d32643ef85169904ce3aced35e"
+    }
+  ]
+}
