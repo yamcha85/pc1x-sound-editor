@@ -3355,7 +3355,7 @@
       "id": "PC1X-152",
       "title": "Audit differenziale completo delle catture storiche PC1X reali",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-097",
         "PC1X-147",
@@ -3364,7 +3364,9 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-152-historical-capture-differential-audit.md",
       "result_dir": "coordination/results/PC1X-152",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-18T22:54:52Z",
+      "updated_at_utc": "2026-12-18T22:54:52Z"
     },
     {
       "id": "PC1X-153",
