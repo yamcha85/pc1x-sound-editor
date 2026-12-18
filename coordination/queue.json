@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-12-06",
+  "last_planned_date": "2026-12-18",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -3259,7 +3259,7 @@
       "id": "PC1X-148",
       "title": "Breakthrough: ancorare una trasformazione temporale degli inviluppi a evidenza indipendente",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-115",
         "PC1X-140",
@@ -3271,15 +3271,20 @@
       "result_dir": "coordination/results/PC1X-148",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-13T23:17:15Z",
-      "updated_at_utc": "2026-12-13T23:21:03Z",
-      "result_branch": "codex/pc1x-148",
-      "submitted_at_utc": "2026-12-13T23:21:03Z"
+      "updated_at_utc": "2026-12-18T22:24:42.054Z",
+      "result_branch": "main",
+      "submitted_at_utc": "2026-12-13T23:21:03Z",
+      "result_commit": "bc77627aad398022c9388a60074be40106b5e9c7",
+      "merge_commit": "da74dace306584a0c87ee68f836d1174ca3b993c",
+      "review_file": "coordination/reviews/PC1X-148-149-acceptance-2026-12-18.md",
+      "completed_at_utc": "2026-12-18T22:24:42.054Z",
+      "review_note": "Accepted bounded NO-GO: 3 archived witnesses, 3 adjacent controls, 5 unchanged hashes reported; no independent numeric anchor/consumer, zero new instructions or replays; CI 2/2. Private evidence not rerun."
     },
     {
       "id": "PC1X-149",
       "title": "Pianificatore verificabile di un timbro originale con blocchi di evidenza",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-144",
         "PC1X-146",
@@ -3290,9 +3295,45 @@
       "result_dir": "coordination/results/PC1X-149",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-13T23:17:15Z",
-      "updated_at_utc": "2026-12-13T23:24:38Z",
-      "result_branch": "codex/pc1x-149",
-      "submitted_at_utc": "2026-12-13T23:24:38Z"
+      "updated_at_utc": "2026-12-18T22:24:42.054Z",
+      "result_branch": "main",
+      "submitted_at_utc": "2026-12-13T23:24:38Z",
+      "result_commit": "cd04987a04ebe1864ef24ea610db9c9092dcda29",
+      "merge_commit": "5f934bb43012f2b5e73bd763226c01b0dc7f6599",
+      "review_file": "coordination/reviews/PC1X-148-149-acceptance-2026-12-18.md",
+      "completed_at_utc": "2026-12-18T22:24:42.054Z",
+      "review_note": "Accepted pad-specific research-only planner: 4 intents, 2 reference profiles, 0 authorized operations; declared provenance only, no general inference or write authority. CI 3/3; private evidence not rerun."
+    },
+    {
+      "id": "PC1X-150",
+      "title": "Breakthrough: identificare l'abilitazione del layer per nota e velocity",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-113",
+        "PC1X-144",
+        "PC1X-146",
+        "PC1X-149"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-150-active-layer-selection.md",
+      "result_dir": "coordination/results/PC1X-150",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-151",
+      "title": "Protocollo minimo di evidenza PC1X OS1.01 per sbloccare il timbro originale",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-147",
+        "PC1X-148",
+        "PC1X-149"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-151-os101-evidence-gap-protocol.md",
+      "result_dir": "coordination/results/PC1X-151",
+      "blocking_reason": null
     }
   ]
 }
