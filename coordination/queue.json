@@ -3308,7 +3308,7 @@
       "id": "PC1X-150",
       "title": "Breakthrough: identificare l'abilitazione del layer per nota e velocity",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-113",
         "PC1X-144",
@@ -3320,13 +3320,16 @@
       "result_dir": "coordination/results/PC1X-150",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-18T22:31:58Z",
-      "updated_at_utc": "2026-12-18T22:31:58Z"
+      "updated_at_utc": "2026-12-18T22:42:41Z",
+      "result_branch": "main",
+      "result_commit": "30446c7",
+      "submitted_at_utc": "2026-12-18T22:42:41Z"
     },
     {
       "id": "PC1X-151",
       "title": "Protocollo minimo di evidenza PC1X OS1.01 per sbloccare il timbro originale",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-147",
         "PC1X-148",
@@ -3335,7 +3338,9 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-151-os101-evidence-gap-protocol.md",
       "result_dir": "coordination/results/PC1X-151",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-18T22:42:41Z",
+      "updated_at_utc": "2026-12-18T22:42:41Z"
     }
   ]
 }
