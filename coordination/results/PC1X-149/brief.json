@@ -1,0 +1,9 @@
+{
+  "schema_version": "0.1",
+  "target_instrument": "Kurzweil PC1X internal sound engine",
+  "request_text": "Pad Stratificato Alba: corpo sostenuto con emersione progressiva, componente brillante distinguibile e coda lunga.",
+  "reference": {"kind": "description_only", "evidence": "described_only"},
+  "characteristics": {"family": "pad", "attack": "slow", "release": "long", "brightness": 4},
+  "constraints": {"os_version": "2.02", "assessment": "structural_only"},
+  "deliverable": {"format": "pc1x_sound_recipe", "installability": "research_only"}
+}
