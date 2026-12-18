@@ -1,0 +1,190 @@
+{
+  "task": "PC1X-151",
+  "base_main": "30446c7d7eaeaf64efafe22328ac4e0f10187852",
+  "tested_source_commit": "018fb04772c7a4342d2670189909fb8ea982531c",
+  "results": {
+    "status": "RESEARCH_ONLY_NO_AUTHORIZED_OPERATIONS",
+    "editing_authorized": false,
+    "observations_proposed": 3,
+    "hardware_observations": 0,
+    "files": 142,
+    "unique_sha256": 62,
+    "size_histogram": {
+      "1424": 31,
+      "1419": 89,
+      "16": 21,
+      "17": 1
+    },
+    "pinned_097_files": 6,
+    "piano_pin_present": true,
+    "extra_variant_hashes_present": 4,
+    "planner_controls": {
+      "actual": {
+        "status": "NO_AUTHORIZED_OPERATIONS",
+        "os": "unverified",
+        "missing_requirements": 6,
+        "authorized": 0
+      },
+      "duplicate_named": {
+        "status": "NO_AUTHORIZED_OPERATIONS",
+        "os": "unverified",
+        "missing_requirements": 6,
+        "authorized": 0
+      },
+      "unknown_os": {
+        "status": "NO_AUTHORIZED_OPERATIONS",
+        "os": "unverified",
+        "missing_requirements": 6,
+        "authorized": 0
+      },
+      "requested_202": {
+        "status": "NO_AUTHORIZED_OPERATIONS",
+        "os": "matching_declared_profiles_only",
+        "missing_requirements": 6,
+        "authorized": 0
+      },
+      "declared_101": {
+        "status": "NO_AUTHORIZED_OPERATIONS",
+        "os": "matching_declared_profiles_only",
+        "missing_requirements": 6,
+        "authorized": 0
+      }
+    },
+    "real_donor_input_hashes_equal": true
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 30446c7d7eaeaf64efafe22328ac4e0f10187852",
+    "gate": "PASS 11/11",
+    "python": "490 passed, 2 skipped",
+    "android": "NOT RUN: documentation/queue only",
+    "reproduction": "Run local PC1X-151-audit.py from repository root with PC1X-062 Python environment; outputs count/hash inventory and five planner controls."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-151/REPORT.md",
+      "storage": "git",
+      "bytes": 8535,
+      "sha256": "06bd8434ee34d463955a6cd3d5b7790b4242f88f1a9fe91be0cfd70fa5d89111"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-151-audit.py",
+      "storage": "local_only",
+      "bytes": 3322,
+      "sha256": "ce787981800c07ed31fabb9acfd7605e6e9beee2fa2df52cfb04c25fd94ac660"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-151/archive-inventory.json",
+      "storage": "local_only",
+      "bytes": 39161,
+      "sha256": "9ddb860d962302d91895c6a38142d10d88be500660b02259ddf3067936ed60e7"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-151/summary.json",
+      "storage": "local_only",
+      "bytes": 1141,
+      "sha256": "4dea039024dde6056e28b9cc130e95cf3496b77f1e5a5284e50b16f3ede95cdf"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/factory-81.json",
+      "storage": "local_only",
+      "bytes": 94983,
+      "sha256": "722975e433fd90cb92bc472483e465b9c49e1bd6b98d82d088ca851e4cdd163e"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-144/factory-16.json",
+      "storage": "local_only",
+      "bytes": 94854,
+      "sha256": "929427e3fe4d8e5e28059e30e0290b1395a08a17c8220f01929d802fe31eb9c5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-138/comparison.json",
+      "storage": "local_only",
+      "bytes": 2380,
+      "sha256": "fbd5e6892996e50d88eb08a0e13917026d4dad339b8f1b1a6278bb49a0719cd7"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "research/captures/2026-11-12-audible-batch-proof/README.md",
+      "storage": "local_only",
+      "bytes": 5614,
+      "sha256": "ae8f0e4133252cec4ce05225bb02b0ec810d3741e832af2745acb6cac2b963cf"
+    },
+    {
+      "path": "research/captures/2026-11-11-amp-proof/README.md",
+      "storage": "local_only",
+      "bytes": 2348,
+      "sha256": "42c10e8488be19018242802c4a8c554b727c5e556d42ff6c57e6ca2ecf9796b6"
+    },
+    {
+      "path": "research/captures/2026-11-12-resonance-proof/README.md",
+      "storage": "local_only",
+      "bytes": 2123,
+      "sha256": "2619cebd915475214b135956b1446ef51f75d32301eb7ff2009badc1d04f17a8"
+    },
+    {
+      "path": "research/captures/2026-11-12-multifield-proof/README.md",
+      "storage": "local_only",
+      "bytes": 1395,
+      "sha256": "28a1f7273ee4b9a686d6fe291ab1b49411c3290ae1536bf6803d241a316d9c2d"
+    },
+    {
+      "path": "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514187704-24a739d7-1240-428a-9e51-e488a1bb1527.syx",
+      "storage": "local_only",
+      "bytes": 1419,
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893"
+    },
+    {
+      "path": "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514479749-edcfb36e-9cbc-4583-8423-079eb69a3137.syx",
+      "storage": "local_only",
+      "bytes": 1419,
+      "sha256": "ee43422a839917bbbc5a23136abfb0901e26998fb19ab54f7097e66ad8ec6566"
+    },
+    {
+      "path": "research/captures/2026-11-12-isolated-filter-proof/PC1X-1794514569573-89554ae0-e4f8-4187-b576-176405b58711.syx",
+      "storage": "local_only",
+      "bytes": 1419,
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893"
+    },
+    {
+      "path": "research/captures/2026-11-11-keymap-proof/PC1X-1794418308428-3d9feccf-c82e-48ec-afe6-d448a097bf76.syx",
+      "storage": "local_only",
+      "bytes": 1419,
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893"
+    },
+    {
+      "path": "research/captures/2026-11-11-keymap-proof/PC1X-1794419117041-7047a4fa-3665-4a1b-9da8-240b80ab1703.syx",
+      "storage": "local_only",
+      "bytes": 1419,
+      "sha256": "e0e5e021e428c035a88b80452d1b9d3b2172923d89e2c85a313db030800c1626"
+    },
+    {
+      "path": "research/captures/2026-11-11-keymap-proof/PC1X-1794419262737-ffd4b362-06f3-4f2e-ae6e-9c2e4c978fd6.syx",
+      "storage": "local_only",
+      "bytes": 1419,
+      "sha256": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893"
+    },
+    {
+      "path": "research/captures/2026-11-08/PC1X-1794160416195-665f3c3f-879b-405a-bb9c-6eb01c93097a.syx",
+      "storage": "local_only",
+      "bytes": 1424,
+      "sha256": "c12a0494991cd3d9c4ca6ad2644f9728d1f9e02ac999c3f70353d01159538521"
+    },
+    {
+      "path": "tmp/manual/PC1_Manual_Rev_B_Ver4.txt",
+      "storage": "local_only",
+      "bytes": 544533,
+      "sha256": "ab25937c023d78c38f5e416b0a286b2ad7d8f43f0f7d8927a30fccd334670bed"
+    }
+  ]
+}

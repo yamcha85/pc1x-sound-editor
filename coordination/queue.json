@@ -3329,7 +3329,7 @@
       "id": "PC1X-151",
       "title": "Protocollo minimo di evidenza PC1X OS1.01 per sbloccare il timbro originale",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-147",
         "PC1X-148",
@@ -3340,7 +3340,10 @@
       "result_dir": "coordination/results/PC1X-151",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-18T22:42:41Z",
-      "updated_at_utc": "2026-12-18T22:42:41Z"
+      "updated_at_utc": "2026-12-18T22:44:48Z",
+      "result_branch": "main",
+      "result_commit": "018fb04772c7a4342d2670189909fb8ea982531c",
+      "submitted_at_utc": "2026-12-18T22:44:48Z"
     }
   ]
 }
