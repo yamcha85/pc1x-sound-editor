@@ -38,3 +38,5 @@ python tools/run_task_checks.py
 ```
 
 Tre test sintetici mirati superati, inclusi involucro/checksum non valido, selettore non attestato, baseline incerta, restore inesatto e duplicazione conservando ruoli. Il CLI emette solo aggregati e scrive i confronti dettagliati in un nuovo file fuori Git. Le annotazioni dichiarate dei README non costituiscono attestazione autonoma dell'OS o delle condizioni acustiche. Nessun campo promosso.
+
+Gate 12/12 sul commit 30c5b4981b5e9bacb7304177f8afcd2863cc82c1. Python 493 passati e 2 saltati. Build debug, test JVM e APK strumentale passati.

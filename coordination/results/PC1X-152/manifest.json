@@ -1,0 +1,70 @@
+{
+  "task": "PC1X-152",
+  "base_main": "399197b7d574035c5988f532390f69ea01ce5330",
+  "tested_source_commit": "30c5b4981b5e9bacb7304177f8afcd2863cc82c1",
+  "results": {
+    "status": "GO_OBSERVED_RAW_CONTRASTS",
+    "editing_authorized": false,
+    "files": 142,
+    "unique_hashes": 62,
+    "program_verified": 72,
+    "unattested_selector": 48,
+    "short_response": 22,
+    "metadata_mismatch": 0,
+    "documented_chains": 32,
+    "distinct_pairs": 27,
+    "distinct_pairs_beyond_097": 25,
+    "duplicate_pairs": 5,
+    "isolated": 19,
+    "multifield": 8,
+    "exact_restores": 30,
+    "nonidentical_restores": 2,
+    "changed_positions": 29,
+    "additional_positions_beyond_097": 27
+  },
+  "verification": {
+    "gate": "PASS 12/12",
+    "gate_command": "python tools/run_task_checks.py",
+    "python": "493 passed, 2 skipped",
+    "android": "PASS unit and debug/instrumentation APK builds",
+    "focused_tests": 3
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-152/REPORT.md",
+      "storage": "git",
+      "bytes": 5179,
+      "sha256": "dff5ae987949e8cc4c4e9661130e1c81a41e4ae12320bbdc43734a381d89fcfb"
+    },
+    {
+      "path": "tools/audit_historical_captures.py",
+      "storage": "git",
+      "bytes": 6555,
+      "sha256": "38d0d1cad404da3e00300ad6a649d041309fbe4f2378ea58ef7bbeaf61659d1c"
+    },
+    {
+      "path": "tests/test_audit_historical_captures.py",
+      "storage": "git",
+      "bytes": 3240,
+      "sha256": "d25b547912c150e139fab0ae0d80f85f120cb32c10b1d81aba9b22d2c13c1ba1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-151/archive-inventory.json",
+      "storage": "local_only",
+      "bytes": 39161,
+      "sha256": "9ddb860d962302d91895c6a38142d10d88be500660b02259ddf3067936ed60e7"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-152/chains.json",
+      "storage": "local_only",
+      "bytes": 15953,
+      "sha256": "3bdb57994427fe6540160b71dfa99b17ad540fcbc56b583a91d714bc5ab6ac6f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-152/audit-final.json",
+      "storage": "local_only",
+      "bytes": 153010,
+      "sha256": "b8e6f00302db5e7d986e2dae531786de85143cd46aa756a6e7d1bd01976fe1c1"
+    }
+  ]
+}
