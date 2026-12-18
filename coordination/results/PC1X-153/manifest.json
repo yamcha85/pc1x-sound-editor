@@ -1,0 +1,101 @@
+{
+  "task": "PC1X-153",
+  "base_main": "1719cb6f2373816ef65230ef55ac7ebe81effad9",
+  "tested_source_commit": "eb355ea04075689670e905f4a0e03f547121f169",
+  "results": {
+    "status": "GO_OFFICIAL_PC1X_101_PROVENANCE_AND_TWO_STRUCTURAL_ANCHORS",
+    "editing_authorized": false,
+    "source_url": "https://kurzweil.com/wp-content/uploads/2019/10/PC1X_COMB101.zip",
+    "archive_bytes": 917476,
+    "archive_sha256": "e89d48300790400af88ff2936fa0dbd373e9330268f411f7be689eed866422d1",
+    "image_sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+    "exact_transport_roundtrips": 27,
+    "blocks": 27,
+    "bytes": 1769472,
+    "family133_counts": [
+      357,
+      355
+    ],
+    "shared_family133_ids": 355,
+    "witness_records_exact": 3,
+    "witness_records": 3,
+    "tag21_full_matches": 8,
+    "tag21_wrong_program_matches": 2,
+    "family_static_instructions": 30,
+    "amp_static_instructions": 40,
+    "zero_replays": true,
+    "lookup_unique": true,
+    "amp_unique": true,
+    "registration_unique": true,
+    "negative_controls_passed": 6
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "gate_command": "python tools/run_task_checks.py --base 1719cb6f2373816ef65230ef55ac7ebe81effad9",
+    "python": "493 passed, 2 skipped",
+    "android": "NOT RUN documentation/queue only",
+    "reproduction": "From repository root execute local PC1X-153/verify-anchors.py with PC1X-062 Python environment; SHA-pinned inputs and output local_only."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-153/REPORT.md",
+      "storage": "git",
+      "bytes": 5883,
+      "sha256": "f208a0dce4fe92c4cd886cdbff185de839a32b28cbc1cdacd56749fccdf35729"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/PC1X_COMB101.zip",
+      "storage": "local_only",
+      "bytes": 917476,
+      "sha256": "e89d48300790400af88ff2936fa0dbd373e9330268f411f7be689eed866422d1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "storage": "local_only",
+      "bytes": 1769472,
+      "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/verify-anchors.py",
+      "storage": "local_only",
+      "bytes": 4536,
+      "sha256": "7e9e03f6193fcbcbbb65982fa5bf09c5ae835e103ee14ea1aa5fe1b0b8adf1f3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/anchor-detail.json",
+      "storage": "local_only",
+      "bytes": 7709,
+      "sha256": "bebff216b018a3929e5f5d581fce92aae6a8f3f8d62645ac09441d5941574659"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-108/details.json",
+      "storage": "local_only",
+      "bytes": 944,
+      "sha256": "613dd99db9c1e9a3d70b53d484ee2399769f891eeadfabd8e98a226d2a161045"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/handler-reads.json",
+      "storage": "local_only",
+      "bytes": 3559,
+      "sha256": "b9166d18fe4f0e1f02de5f0d9f27b4188cda0e4382b1b25b3cb0743b2af8385f"
+    }
+  ]
+}

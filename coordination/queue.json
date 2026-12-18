@@ -3375,7 +3375,7 @@
       "id": "PC1X-153",
       "title": "Ricerca mirata di una fonte firmware PC1X OS1.01 e confronto di provenienza",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-061",
         "PC1X-151"
@@ -3384,8 +3384,11 @@
       "task_file": "coordination/tasks/PC1X-153-os101-firmware-provenance.md",
       "result_dir": "coordination/results/PC1X-153",
       "blocking_reason": null,
-      "updated_at_utc": "2026-12-18T23:03:05Z",
-      "claimed_at_utc": "2026-12-18T23:03:05Z"
+      "updated_at_utc": "2026-12-18T23:04:41Z",
+      "claimed_at_utc": "2026-12-18T23:03:05Z",
+      "result_branch": "main",
+      "result_commit": "eb355ea04075689670e905f4a0e03f547121f169",
+      "submitted_at_utc": "2026-12-18T23:04:41Z"
     }
   ]
 }

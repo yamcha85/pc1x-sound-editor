@@ -31,3 +31,5 @@ Usati il digest 2.02 del 063, la provenienza 064, i siti già attestati da 108 e
 Tutti e sei i controlli locali su finestra traslata e word invertite respingono le corrispondenze; le due ancore e la registrazione presentano lo stesso scostamento di posizione fra le immagini. Gli indirizzi eseguibili, i byte di firma, i record e la disassembly restano local_only. Zero replay e zero operazioni fisiche. Nessuna deduzione di unità, dominio scrivibile o resa audio. Il riscontro consente di iniziare studi futuri direttamente sul codice 1.01 nel perimetro di una nuova scheda, senza assumere che la stessa relazione valga per ogni routine o ogni risorsa.
 
 Riproduzione locale: script verify-anchors.py registrato nel manifest, eseguito dalla radice del worktree con Python e Capstone della venv PC1X-062. Ricontrolla i pin, l'archivio, le due ancore, la registrazione e le corrispondenze dei record. Le fonti proprietarie rimangono in %%LOCALAPPDATA%%/Pc1xResearch.
+
+Gate 11/11 sul commit eb355ea04075689670e905f4a0e03f547121f169. Python 493 passati e 2 saltati. Android omesso per diff documentale e di coda.
