@@ -1,0 +1,87 @@
+{
+  "task": "PC1X-161",
+  "base_main": "a64a188",
+  "tested_source_commit": "494dcc0892f1d23d9682bb6df2887cd0558e54c2",
+  "results": {
+    "status": "GO_SCOPED_FACTORY_INSPECTION",
+    "profiles": 3,
+    "authorized": 0,
+    "requirements": 6,
+    "editing_authorized": false
+  },
+  "verification": {
+    "gate": "PASS 12/12",
+    "python": "497 passed, 2 skipped",
+    "android": "PASS unit and debug/instrumentation builds",
+    "focused_tests": 17,
+    "real_schemas": "v1/v2 PASS"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-161/REPORT.md",
+      "storage": "git",
+      "bytes": 1505,
+      "sha256": "decf23b4b7715c8d019edb56dae47bedf9474c69eb377e9fd556144da37dea02"
+    },
+    {
+      "path": "tools/inspect_sound.py",
+      "storage": "git",
+      "bytes": 17304,
+      "sha256": "00d7d79abdc5672a7c706033b047f322952b280e13aa53855541fb268e3aac9b"
+    },
+    {
+      "path": "tools/assess_sound_feasibility.py",
+      "storage": "git",
+      "bytes": 6815,
+      "sha256": "db3943bc14c0a73155f4acdddcfe872414348ad42272b575e0a88a6d61be2d88"
+    },
+    {
+      "path": "schemas/pc1x-sound-inspection-v1.schema.json",
+      "storage": "git",
+      "bytes": 11260,
+      "sha256": "b72f42372553002bd38406f4894d6b28c1939808595a708cd3757451ec578634"
+    },
+    {
+      "path": "schemas/pc1x-sound-inspection-v2.schema.json",
+      "storage": "git",
+      "bytes": 7870,
+      "sha256": "140b94d73edfcd9ec3bd7529145acaa47b23dc5d9a244dc8bd4c61a072945995"
+    },
+    {
+      "path": "tests/test_sound_feasibility.py",
+      "storage": "git",
+      "bytes": 4969,
+      "sha256": "b1291cf0468965a21fabccb1a44f4e87e9474384e471203f7cc43443673cc46a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/Solar-Lead.json",
+      "storage": "local_only",
+      "bytes": 102821,
+      "sha256": "db760861f98fd6badbfd909c1a576e5f81805921c39c6339d4671fe2159cc754"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/Piano-and-Strings.json",
+      "storage": "local_only",
+      "bytes": 102810,
+      "sha256": "cc11ade984b96f80c46fa2b57191449f14ab73cca12b60aff1b05b83b306f069"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/Warm-Grand.json",
+      "storage": "local_only",
+      "bytes": 77213,
+      "sha256": "01524b61e7f7469acb6070a636f96d69b80e8a6dfbc74ecaa6a1d9947b1e6e55"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/brief-101.json",
+      "storage": "local_only",
+      "bytes": 633,
+      "sha256": "5af77eb0667960643ad712579748b52da993f08aaf3394226a250c1be35505a6"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/assessment.json",
+      "storage": "local_only",
+      "bytes": 7313,
+      "sha256": "d3251bace1e81234f73b8dfd5bd0b0626a02a43c3bb1d2d3a5fad199ca3b6ada"
+    }
+  ]
+}
