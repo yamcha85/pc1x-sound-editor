@@ -362,7 +362,8 @@
         "format": {
           "enum": [
             "observed_form1_expanded_290_232",
-            "pinned_pc1_os202_primary_compact"
+            "pinned_pc1_os202_primary_compact",
+            "pinned_pc1_os101_primary_compact"
           ]
         },
         "input_sha256": {

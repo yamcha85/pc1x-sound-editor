@@ -27,7 +27,7 @@
     "word": {"type": "integer", "minimum": 0, "maximum": 65535},
     "model": {"enum": ["Kurzweil PC1X", "UNKNOWN"]},
     "os": {"enum": ["1.01", "2.02", "UNKNOWN"]},
-    "format": {"enum": ["observed_form1_expanded_290_232", "pinned_pc1_os202_primary_compact"]},
+    "format": {"enum": ["observed_form1_expanded_290_232", "pinned_pc1_os202_primary_compact", "pinned_pc1_os101_primary_compact"]},
     "layerNumber": {"type": "integer", "minimum": 1, "maximum": 4},
     "fieldId": {
       "enum": ["lfo1_phase_candidate", "lfo1_shape_candidate", "fun1_function_candidate", "fun1_input_a_candidate",

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from tools.assess_sound_feasibility import ATTACK, KEYMAP, SCHEMAS, assess
-from tools.inspect_sound import FACTORY, catalog_fields, extend_layer, layer_profile
+from tools.inspect_sound import FACTORY, FACTORY_101, FACTORY_101_SHA256, catalog_fields, extend_layer, layer_profile
 from tools.pc1x_discovery.engine import strict_load
 from tools.plan_sound_recipe import BriefError
 
@@ -51,6 +51,24 @@ class SoundFeasibilityTest(unittest.TestCase):
     def test_unknown_os_is_blocked(self):
         self.brief["constraints"]["os_version"] = "UNKNOWN"
         self.assertTrue(all(row["feasibility"]["os"] == "unverified" for row in self.assessment()["proposal"]))
+
+    def test_os101_factory_identity_and_relabelled_profiles(self):
+        self.brief["constraints"]["os_version"] = "1.01"
+        for doc in self.profiles:
+            p = doc["program"]
+            p.update(format=FACTORY_101, os="1.01", input_sha256=FACTORY_101_SHA256)
+            for layer in p["layers"]:
+                for field in layer["fields"].values():
+                    field["context"].update(format=FACTORY_101, os="1.01")
+        result = self.assessment()
+        self.assertTrue(all(not row["authorized"] for row in result["proposal"]))
+        self.profiles[0]["program"]["input_sha256"] = "0" * 64
+        with self.assertRaisesRegex(BriefError, "identity"):
+            self.assessment()
+        self.profiles[0]["program"]["input_sha256"] = FACTORY_101_SHA256
+        self.profiles[0]["program"]["os"] = "2.02"
+        with self.assertRaisesRegex(BriefError, "identity"):
+            self.assessment()
 
     def test_rejects_incompatible_brief_and_missing_atlas_field(self):
         self.brief["characteristics"]["family"] = "lead"

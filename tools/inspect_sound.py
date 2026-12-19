@@ -37,6 +37,8 @@ NATIVE_FIELDS = {
 EXPANDED_START = {0x14: 46, 0x18: 38}
 FORM1 = "observed_form1_expanded_290_232"
 FACTORY = "pinned_pc1_os202_primary_compact"
+FACTORY_101 = "pinned_pc1_os101_primary_compact"
+FACTORY_101_SHA256 = "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
 PC1X = "Kurzweil PC1X"
 
 
@@ -162,7 +164,7 @@ def evidence_needed(field):
 
 def layer_profile(name, number, values, input_format):
     lfo, fun, operation = compiler_values(name, number, values, input_format)
-    basis = "native tag geometry" if input_format == FACTORY else "observed expanded tag or DSP geometry"
+    basis = "native tag geometry" if input_format in (FACTORY, FACTORY_101) else "observed expanded tag or DSP geometry"
     return {
         "layer": number,
         "fields": {
@@ -180,7 +182,7 @@ def layer_profile(name, number, values, input_format):
 
 
 def extend_layer(layer, values, catalog, model, os_version, input_format):
-    factory = input_format == FACTORY
+    factory = input_format in (FACTORY, FACTORY_101)
     origins = {
         field: (f"bounded compact tag 0x{tag:02X} +{offset}, 1 byte" if factory else
                 f"observed Form 1 layer +{catalog[field]['relative_offset']}, 1 byte")
@@ -199,6 +201,9 @@ def extend_layer(layer, values, catalog, model, os_version, input_format):
     for field_id, row in layer["fields"].items():
         present = row["raw"]["status"] == "known"
         references = extension.field_references(field_id, factory, present)
+        if input_format == FACTORY_101:
+            references = [{"class": "raw", "source": "PC1X-160",
+                           "scope": "OS 1.01 factory structural extraction; runtime interpretation unverified."}]
         row.update(
             origin=origins[field_id], context=context,
             evidence_class="raw" if present else "unproven",
@@ -225,8 +230,8 @@ def profile(path, factory_name, provenance, catalog, *, extended=False):
 
         image = bounded_read(path, 31 * preset_alignment.BLOCK_SIZE)
         digest = sha256(image).hexdigest()
-        if digest != PC1_SHA:
-            raise ValueError("factory mode requires the pinned decoded PC1 OS 2.02 image")
+        if digest not in (PC1_SHA, FACTORY_101_SHA256):
+            raise ValueError("factory mode requires the pinned decoded PC1 OS 2.02 image or OS 1.01 image")
         details = verify_provenance(bounded_read(provenance, 400_000))["details"]["native_loader"]
         sizes = {int(tag): width for tag, width in details["initialized_tag_sizes"].items()}
         records = preset_alignment.primary_records(image)
@@ -234,8 +239,13 @@ def profile(path, factory_name, provenance, catalog, *, extended=False):
         if key not in records:
             raise ValueError(f"Program not present in the pinned Primary bank: {factory_name}")
         name = factory_name
-        model, os_version, source = PC1X, "2.02", ["PC1X-067: pinned decoded PC1 image and PC1X-064 loader map"]
-        input_format = FACTORY
+        if digest == FACTORY_101_SHA256:
+            model, os_version = PC1X, "1.01"
+            source = ["PC1X-160: pinned OS 1.01 image; compact grammar compared with PC1X-064"]
+            input_format = FACTORY_101
+        else:
+            model, os_version, source = PC1X, "2.02", ["PC1X-067: pinned decoded PC1 image and PC1X-064 loader map"]
+            input_format = FACTORY
         decoded = compact_layers(records[key], sizes, extended=extended)
 
     layers = []
@@ -297,7 +307,7 @@ def print_profile(data):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("program", type=Path, help="Local Form 1 .syx, or the pinned decoded image in factory mode")
-    parser.add_argument("--factory", metavar="NAME", help="Inspect a named Primary Program from the pinned PC1 OS 2.02 image")
+    parser.add_argument("--factory", metavar="NAME", help="Inspect a Primary Program from a pinned PC1 OS 1.01 or 2.02 image")
     parser.add_argument("--provenance", type=Path, help="Pinned PC1X-064 provenance JSON, required in factory mode")
     parser.add_argument("--compare", type=Path, help="Optional second local input")
     parser.add_argument("--compare-factory", metavar="NAME", help="Select a named Primary Program for the second input")

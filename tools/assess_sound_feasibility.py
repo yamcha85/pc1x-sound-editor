@@ -12,6 +12,7 @@ if str(ROOT) not in sys.path:
 
 from tools.pc1x_discovery.engine import strict_load
 from tools.plan_sound_recipe import BriefError, plan
+from tools.inspect_sound import FACTORY_101, FACTORY_101_SHA256
 
 SCHEMAS = ROOT / "schemas"
 KEYMAP = "keymap_id_candidate"
@@ -53,6 +54,10 @@ def assess(brief, documents, atlas, profile_validator):
         if not profile_validator.is_valid(doc) or doc["comparison"] is not None:
             raise BriefError("Each donor must be a valid standalone v2 profile")
         profile = doc["program"]
+        if profile["format"] == FACTORY_101 and (
+            profile["os"] != "1.01" or profile["input_sha256"] != FACTORY_101_SHA256
+        ):
+            raise BriefError("OS 1.01 factory profile identity is inconsistent")
         layers = profile["layers"]
         if sorted(layer["layer"] for layer in layers) != list(range(1, len(layers) + 1)):
             raise BriefError("Donor layer identities are inconsistent")
