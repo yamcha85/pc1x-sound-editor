@@ -3519,7 +3519,7 @@
       "id": "PC1X-159",
       "title": "Estendere l'evidenza Program-common FX con un controllo indipendente e decoder dei punti osservati",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-134",
         "PC1X-152",
@@ -3530,7 +3530,10 @@
       "result_dir": "coordination/results/PC1X-159",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T06:27:42Z",
-      "updated_at_utc": "2026-12-19T06:27:42Z"
+      "updated_at_utc": "2026-12-19T06:31:05Z",
+      "submitted_at_utc": "2026-12-19T06:31:05Z",
+      "result_branch": "main",
+      "result_commit": "bc0afd0cadd670d072ee977d33f042c0d3cb2bc8"
     },
     {
       "id": "PC1X-160",
