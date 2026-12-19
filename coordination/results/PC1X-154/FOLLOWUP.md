@@ -1,0 +1,7 @@
+# Riesame delle evidenze locali
+
+La prima consegna si è fermata troppo presto nell'inventario del riservato. Il riesame ha controllato hash e decodifica dei 142 file dell'inventario 151. Fra i frame Program che passano i controlli di formato con selettore anche non attestato compaiono solo due nomi, Solar Lead in 89 file e Piano & Strings in 31. Le ripetizioni e i selettori non attestati non sono Program indipendenti. Questo non esclude un terzo Program in altre fonti locali non incluse nell'inventario 151.
+
+Ho confrontato le 28 registrazioni native già inventariate nel 064 con l'immagine 1.01, usando per ogni record una finestra di 16 byte fissata sul record 2.02. Tutte le 28 finestre compaiono una sola volta nella 1.01. Le 28 posizioni candidate di ingresso e le 23 coppie di siti e destinazioni candidate si decodificano come istruzioni. Il controllo si limita alla decodificabilità e alle corrispondenze di frammenti. Non verifica che siano eseguite, né che le scritture raggiungano quelle destinazioni nella 1.01. Tutti gli spostamenti di record coincidono in questo insieme; ciò non prova una traslazione globale.
+
+Risulta necessario seguire in modo specifico il percorso di inizializzazione che chiama i registratori e identificare origine e percorso del writer. I riscontri ottenuti non bastano ancora per calibrare il replay o dichiarare trovato un consumer del filtro. Script locale riproducibile in %LOCALAPPDATA%/Pc1xResearch/PC1X-153/review154.py, con hash degli input verificati. Nessun replay o accesso hardware.
