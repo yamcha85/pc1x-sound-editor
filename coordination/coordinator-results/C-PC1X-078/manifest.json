@@ -1,0 +1,56 @@
+{
+  "task": "C-PC1X-078",
+  "review_of": "PC1X-162",
+  "base_main": "2395b18a9f088f700f5ce5a48ed0b30689205a2c",
+  "reviewed_source_commit": "e4184056d4f715f56d650143158117197ff3fb40",
+  "review_commit": "f255a70aa9a80fbdfc350d87ecd9dd665ec71b2a",
+  "tested_source_commit": "f255a70aa9a80fbdfc350d87ecd9dd665ec71b2a",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "decision": "accepted_scoped_read_only",
+    "pc1x_162_status": "accepted",
+    "chains_decoded": 5,
+    "chain_frames_verified": 15,
+    "unique_frame_hashes": 6,
+    "selector_offset": 44,
+    "width": 2,
+    "endian": "big",
+    "selector_points": [102, 200, 335],
+    "fxb_negative_controls": 2,
+    "initial_restore_exact": false,
+    "final_restore_exact": true,
+    "authorized_operations": 0,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "review_probe": "PASS",
+    "focused_decoder_tests": "4 passed",
+    "gate": "PASS 12/12",
+    "gate_head": "f255a70aa9a80fbdfc350d87ecd9dd665ec71b2a",
+    "python": "498 passed, 2 skipped (500 collected)",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; no emulator or instrumented execution",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-xfisepwn",
+    "ci": "NOT RUN: GitHub CLI unavailable",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/reviews/PC1X-162.md",
+      "storage": "git",
+      "bytes": 2641,
+      "sha256": "0b5655124c53f813c77d4d0859a58fbfa6af5cd80104ea94d26f2dfde1ffea81"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-078/REPORT.md",
+      "storage": "git",
+      "bytes": 1705,
+      "sha256": "7c530f407192041fea01fa4195e3167d45fb5a68b296471357ea427fb01fd95d"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-078/verify_review.py",
+      "storage": "git",
+      "bytes": 7556,
+      "sha256": "b25e0e5b0f10e15b3deced4676d357829b588109ee18dc4b4d3f9f588aa421d8"
+    }
+  ]
+}

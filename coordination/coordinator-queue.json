@@ -1208,7 +1208,7 @@
       "id": "C-PC1X-078",
       "title": "Review della consegna FX-A PC1X-162",
       "priority": 0,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-077"
       ],
@@ -1217,9 +1217,11 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-078",
       "created_at_utc": "2026-12-19T21:02:32Z",
       "claimed_at_utc": "2026-12-19T21:02:32Z",
-      "updated_at_utc": "2026-12-19T21:02:32Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "updated_at_utc": "2026-12-19T21:06:32Z",
+      "completed_at_utc": "2026-12-19T21:06:32Z",
+      "blocking_reason": null,
+      "result_commit": "f255a70aa9a80fbdfc350d87ecd9dd665ec71b2a",
+      "evidence": "Accepted scoped read-only FX-A selector points 102/200/335. Probe indipendente PASS: 5 catene, 15 riferimenti frame, 6 hash, negativi FX-B e restore; 4 test decoder. Gate 12/12 su f255a70; 498 passati, 2 skip; build Android PASS. Nessun dispositivo/CI; 0 promozioni."
     }
   ]
 }

@@ -3594,7 +3594,7 @@
       "id": "PC1X-162",
       "title": "Decodificare selezione FX-A e dipendenza dei mix nelle catture storiche",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-134",
         "PC1X-152",
@@ -3606,10 +3606,13 @@
       "result_dir": "coordination/results/PC1X-162",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T08:40:39Z",
-      "updated_at_utc": "2026-12-19T08:43:55Z",
+      "updated_at_utc": "2026-12-19T21:06:32Z",
       "submitted_at_utc": "2026-12-19T08:43:55Z",
+      "completed_at_utc": "2026-12-19T21:06:32Z",
       "result_branch": "main",
-      "result_commit": "e4184056d4f715f56d650143158117197ff3fb40"
+      "result_commit": "e4184056d4f715f56d650143158117197ff3fb40",
+      "review_file": "coordination/reviews/PC1X-162.md",
+      "review_note": "Accepted scoped read-only: BE16 44-45 points 102/200/335 only for declared Solar Lead User 001 series. Independent probe PASS on 5 chains/15 frame refs/6 hashes, FX-B negatives and restores; gate 12/12 on f255a70. No general enum, default causality, audio/OS attestation or writes."
     },
     {
       "id": "PC1X-163",
