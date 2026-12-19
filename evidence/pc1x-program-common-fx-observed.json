@@ -4,6 +4,19 @@
   "editing_authorized": false,
   "observations": [
     {
+      "id": "fxa_selection_candidate",
+      "offset": 44,
+      "width": 2,
+      "endian": "big",
+      "program": "Solar Lead",
+      "slot": "User 001",
+      "effect": "FX-A selection",
+      "os_reported": "1.01",
+      "provenance": "PC1X-162 declared panel series, 9 November 2026",
+      "dependency": "FX-A changes co-occurred with mix changes; initial return had residual differences.",
+      "points": {"102": "4-Tap Delay", "200": "Basic Chorus Delay", "335": "Synth Distortion"}
+    },
+    {
       "id": "fxa_basic_chorus_delay_mix_chorus",
       "offset": 56,
       "program": "Solar Lead",

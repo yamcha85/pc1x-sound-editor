@@ -31,3 +31,10 @@ class ObservedFxTest(unittest.TestCase):
         for value in (0, 50, 100):
             self.assertEqual(decode("fxa_basic_chorus_delay_mix_chorus", value, context)["label"], f"{value}%")
         self.assertEqual(decode("fxa_basic_chorus_delay_mix_chorus", 14, context)["status"], "unverified")
+
+    def test_scoped_selector_uses_big_endian_numeric_points(self):
+        context = dict(self.context, effect="FX-A selection")
+        for value, label in ((102, "4-Tap Delay"), (200, "Basic Chorus Delay"), (335, "Synth Distortion")):
+            self.assertEqual(decode("fxa_selection_candidate", value, context)["label"], label)
+        self.assertEqual(decode("fxa_selection_candidate", 79, context)["status"], "unverified")
+        self.assertEqual(decode("fxa_basic_chorus_delay_mix_chorus", 335, context)["status"], "unverified")
