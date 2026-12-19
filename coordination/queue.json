@@ -3539,7 +3539,7 @@
       "id": "PC1X-160",
       "title": "Inventario strutturale dei Program factory OS1.01 per la scelta di risorse originali",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-144",
         "PC1X-146",
@@ -3550,7 +3550,9 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-160-os101-factory-structural-corpus.md",
       "result_dir": "coordination/results/PC1X-160",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-19T06:31:18Z",
+      "updated_at_utc": "2026-12-19T06:31:18Z"
     }
   ]
 }
