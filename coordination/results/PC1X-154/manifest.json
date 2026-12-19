@@ -33,6 +33,20 @@
       "storage": "git",
       "bytes": 2390,
       "sha256": "f99c40a24648de7a011d8d29be95361f04b2b7dd1030c98c6cf5422e0993c39e"
+    },
+    {
+      "path": "coordination/results/PC1X-154/FOLLOWUP.md",
+      "storage": "git",
+      "bytes": 1543,
+      "sha256": "69a14c1595bc18285261e702869b6d7eb5bc664d5a1edac986a862afec6b6f1b"
     }
-  ]
+  ],
+  "followup": {
+    "tested_source_commit": "c082479f3c907fe6acefe0c1c70df9ee8d84ccde",
+    "gate": "PASS 11/11; 493 passed, 2 skipped; Android NOT RUN documentation only",
+    "capture_program_names": 2,
+    "native_record_signatures_unique": 28,
+    "decode_only_not_execution": true,
+    "local_script_sha256": "af3cc0dbcb18d7be49807ec3d0c6dc5b2277ead09b3c062a390dc3ca01ab92d3"
+  }
 }
