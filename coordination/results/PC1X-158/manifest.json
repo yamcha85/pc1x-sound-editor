@@ -1,0 +1,25 @@
+{
+  "task": "PC1X-158",
+  "base_main": "d34b4aa",
+  "tested_source_commit": "ce8402964b90af1aa178864baba8d9437b644fac",
+  "results": {
+    "status": "STOP_NO_VERIFIABLE_BOOT_SOURCE",
+    "roots": 0,
+    "static_instructions": 0,
+    "replays": 0,
+    "editing_authorized": false
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python": "493 passed, 2 skipped",
+    "android": "NOT RUN documentation-only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-158/REPORT.md",
+      "storage": "git",
+      "bytes": 1838,
+      "sha256": "d5e70e45d02a03b4c088b0cf97d1f77631d93da73f7192d35161c6def412e9e0"
+    }
+  ]
+}

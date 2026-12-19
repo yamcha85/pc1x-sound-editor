@@ -3500,7 +3500,7 @@
       "id": "PC1X-158",
       "title": "Ricercare una fonte indipendente per boot block ed entry OS1.01",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-153",
         "PC1X-156"
@@ -3510,7 +3510,10 @@
       "result_dir": "coordination/results/PC1X-158",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T06:26:24Z",
-      "updated_at_utc": "2026-12-19T06:26:24Z"
+      "updated_at_utc": "2026-12-19T06:27:28Z",
+      "submitted_at_utc": "2026-12-19T06:27:28Z",
+      "result_branch": "main",
+      "result_commit": "ce8402964b90af1aa178864baba8d9437b644fac"
     },
     {
       "id": "PC1X-159",
