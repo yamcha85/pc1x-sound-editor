@@ -1,0 +1,142 @@
+{
+  "task": "PC1X-160",
+  "base_main": "4c61316",
+  "tested_source_commit": "97555689404a4b99c5e4699acd81efa92bb5ef2e",
+  "results": {
+    "status": "GO_SCOPED_FACTORY_GEOMETRY",
+    "editing_authorized": false,
+    "programs": 128,
+    "duplicates_101": 0,
+    "name_mismatch": 0,
+    "layer_count_mismatch": 0,
+    "tag_mismatch": 0,
+    "raw_field_mismatch": 0,
+    "main_resolution_mismatch": 0,
+    "layers_101": 416,
+    "main_resolved": 416,
+    "main_missing": 0,
+    "main_unresolved": 0,
+    "resource_counts": [
+      355,
+      357
+    ],
+    "only_202": 2,
+    "exclusive_reference_count": 0,
+    "chosen": {
+      "Stereo Grand": {
+        "layers": 3,
+        "resolved": [
+          true,
+          true,
+          true
+        ]
+      },
+      "Warm Grand": {
+        "layers": 3,
+        "resolved": [
+          true,
+          true,
+          true
+        ]
+      },
+      "Piano & Strings": {
+        "layers": 4,
+        "resolved": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "Solar Lead": {
+        "layers": 4,
+        "resolved": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python": "496 passed, 2 skipped",
+    "android": "NOT RUN documentation-only",
+    "reproduction": "Run local PC1X-160-audit.py from repository root using PC1X-062 Python environment."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-160/preregistration.md",
+      "storage": "git",
+      "bytes": 867,
+      "sha256": "71f82752df4e49f543fea9f02ab47e05e0b387bb9968d53d08b66409f611162c"
+    },
+    {
+      "path": "coordination/results/PC1X-160/REPORT.md",
+      "storage": "git",
+      "bytes": 2723,
+      "sha256": "f4869d83d10cd0154168848370ce32e39506997ac98959244763b1d70637dcaf"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-160-audit.py",
+      "storage": "local_only",
+      "bytes": 4259,
+      "sha256": "5d72153b2b1d5432a6b010d8b33e5e58bb5d296eb8471944ecfd2c199892f423"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-160/corpus-local.json",
+      "storage": "local_only",
+      "bytes": 957596,
+      "sha256": "24c32eb6e90477f62f86bccadd54c0912fd93addd74e15dd99c6b87220fd81ef"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-160/summary.json",
+      "storage": "local_only",
+      "bytes": 929,
+      "sha256": "9924765ecd918e4f36b05536d9dbff363da0fae01f33671b60f7e61eeee6694c"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-160/Solar-Lead.json",
+      "storage": "local_only",
+      "bytes": 4335,
+      "sha256": "fe69dc487edb3b3aedcf8f3ccd60c6016056a561e973177f7cdfe8a811d27fc1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-160/Piano-and-Strings.json",
+      "storage": "local_only",
+      "bytes": 4201,
+      "sha256": "db5efdef1f2aa1f465b7fe8ad9d34849028995c8fae2e68efa6b6c3a66e4482b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-160/Stereo-Grand.json",
+      "storage": "local_only",
+      "bytes": 3304,
+      "sha256": "65fe9825bd4eb338004fa951299023eac442fe90cb887b4df93193237e012b49"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-160/Warm-Grand.json",
+      "storage": "local_only",
+      "bytes": 3260,
+      "sha256": "a34169e47a047ed074741c50edd0e36be38eb33da2e4589601d0a70860716a94"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "storage": "local_only",
+      "bytes": 1769472,
+      "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    }
+  ]
+}
