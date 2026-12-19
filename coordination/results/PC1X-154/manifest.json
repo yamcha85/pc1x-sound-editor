@@ -37,8 +37,8 @@
     {
       "path": "coordination/results/PC1X-154/FOLLOWUP.md",
       "storage": "git",
-      "bytes": 1543,
-      "sha256": "69a14c1595bc18285261e702869b6d7eb5bc664d5a1edac986a862afec6b6f1b"
+      "bytes": 2879,
+      "sha256": "9436c9d65a8d6e867b694157efa0504c4907748ec3fd54bd2f68eb2e5953efc9"
     }
   ],
   "followup": {
@@ -47,6 +47,14 @@
     "capture_program_names": 2,
     "native_record_signatures_unique": 28,
     "decode_only_not_execution": true,
-    "local_script_sha256": "af3cc0dbcb18d7be49807ec3d0c6dc5b2277ead09b3c062a390dc3ca01ab92d3"
+    "local_script_sha256": "af3cc0dbcb18d7be49807ec3d0c6dc5b2277ead09b3c062a390dc3ca01ab92d3",
+    "expanded_static_inspection": {
+      "tested_source_commit": "e7ae74e6820499295730ffdf321c385c01ae1621",
+      "scope_violation": "28 candidate entry roots inspected, task allowed 2",
+      "bounded_returns": 28,
+      "ampenv_origin_matches": 1,
+      "runtime_replays": 0,
+      "gate": "PASS 11/11; 493 passed, 2 skipped; Android NOT RUN documentation only"
+    }
   }
 }
