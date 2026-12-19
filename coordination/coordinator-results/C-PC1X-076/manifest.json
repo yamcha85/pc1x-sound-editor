@@ -1,0 +1,52 @@
+{
+  "task": "C-PC1X-076",
+  "base_main": "cae5adad8f3bfd042acf7128fd3380c7ea16459a",
+  "tested_source_commit": "618c9251ead0411f7afe239df03d84779c09c50f",
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base cae5adad8f3bfd042acf7128fd3380c7ea16459a",
+    "gate": "PASS 11/11",
+    "python_tests": 500,
+    "python_passed": 498,
+    "python_skipped": 2,
+    "android": "NOT RUN: documentation/queue-only diff",
+    "local_markdown_links_verified": 26
+  },
+  "artifacts": [
+    {
+      "path": "AGENTS.md",
+      "storage": "git",
+      "bytes": 3614,
+      "sha256": "c70226acc2651de83ce2e3f4d391850267d612ed28d05203f87959352c811b45"
+    },
+    {
+      "path": "README.md",
+      "storage": "git",
+      "bytes": 1145,
+      "sha256": "2fddf94bc0a1c6334dfabb87e1d17259c459c250714ef20cf06d82b40ccb6fc7"
+    },
+    {
+      "path": "coordination/COORDINATOR.md",
+      "storage": "git",
+      "bytes": 10469,
+      "sha256": "af706f6d877f4ee003f18f36a7e6dc47b497db8f38dadca8fd21c723fe034a8e"
+    },
+    {
+      "path": "coordination/DUAL-QUEUE-RULES.md",
+      "storage": "git",
+      "bytes": 1329,
+      "sha256": "4c9fa4d246f69674ed2aec4bcfd6f51615e70816ccdbf704f0dda34cba9ad1bc"
+    },
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-076-coordinator-handoff.md",
+      "storage": "git",
+      "bytes": 974,
+      "sha256": "d5667af17cb40ef04ea2e71de49738b1260eda3ec3d943d3795ab3d7c627c91a"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-076/REPORT.md",
+      "storage": "git",
+      "bytes": 1748,
+      "sha256": "6304ba594a82629f81cd0b9bc861f2f8f0a8c1a8726a3b9f86dd495325f4a82c"
+    }
+  ]
+}
