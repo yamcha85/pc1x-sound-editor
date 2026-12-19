@@ -1,0 +1,27 @@
+{
+  "schema_version": "pc1x-program-common-observed/1",
+  "scope": "research_only",
+  "editing_authorized": false,
+  "observations": [
+    {
+      "id": "fxa_basic_chorus_delay_mix_chorus",
+      "offset": 56,
+      "program": "Solar Lead",
+      "slot": "User 001",
+      "effect": "FX-A 200 Basic Chorus Delay",
+      "os_reported": "1.01",
+      "provenance": "PC1X-157 declared panel series, 9 November 2026",
+      "points": {"0": "0%", "50": "50%", "100": "100%"}
+    },
+    {
+      "id": "fxb_sax_chamber_reverb_time",
+      "offset": 60,
+      "program": "Solar Lead",
+      "slot": "User 001",
+      "effect": "FX-B 18 Sax Chamber",
+      "os_reported": "1.01",
+      "provenance": "PC1X-159 declared panel series, 9 November 2026",
+      "points": {"5": "1.0 s", "14": "1.9 s", "20": "3.0 s", "27": "5.0 s"}
+    }
+  ]
+}
