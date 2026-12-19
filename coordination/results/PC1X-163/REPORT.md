@@ -22,4 +22,17 @@ Solar Lead e Piano & Strings, già usati nel 153, e Warm Grand come holdout fact
 | Runtime, audio, campione selezionato e scrivibilità | Non determinati dal confronto statico |
 | Firmware effettivamente installato sullo strumento | Non attestato dagli archivi |
 
-Il verificatore locale PC1X-163-audit.py controlla i pin SHA-256, usa i parser 160, confronta record completi, verifica i controlli e scrive i diff dettagliati fuori Git. Le immagini restano locali. Non sono stati eseguiti replay, disassembly o prove hardware.
+Il verificatore locale PC1X-163-audit.py controlla i pin SHA-256, usa i parser 160, confronta record completi, verifica i controlli e scrive i diff dettagliati fuori Git. Le immagini restano locali.
+
+## Verifica della correzione
+
+- Sorgente testata: `669c476b1f3afeeeecba2f6609f90f358f9acd2f`; base main: `63f41639baa6b84db51acd247b092601a2220b0a`.
+- Riesecuzione di `PC1X-163-audit.py` con l'ambiente PC1X-062 e `PYTHONPATH` fissato alla radice del repository: **PASS**. Ha riprodotto 128/128 Primary identici, 353/355 risorse comuni identiche e il riferimento non ambiguo a Tripkit/Trashkit.
+- `python coordination/coordinator-results/C-PC1X-079/verify_review.py`: **PASS**. Riferimento atteso e riportato coincidenti; controllo puntuale di hash e dimensioni degli artefatti del manifest: **PASS**.
+- `python tools/run_task_checks.py --base 63f41639baa6b84db51acd247b092601a2220b0a` sul sorgente testato: **PASS 12/12**; 500 test Python raccolti, 498 passati e 2 saltati. Passo Android **PASS** con `:app:testDebugUnitTest`, `:app:assembleDebug` e `:app:assembleDebugAndroidTest`. Log: `%LOCALAPPDATA%/Temp/pc1x-checks-jwrnckki`.
+
+Lo skip Android non è stato applicato perché il diff include `manifest.json`; la build è stata realmente eseguita. `assembleDebugAndroidTest` è soltanto compilazione del test APK, non esecuzione strumentale.
+
+## Limiti
+
+Nessuna inferenza su runtime, audio, campione selezionato, scrivibilità o firmware installato; zero autorizzazioni di editing e allowlist invariata. Non sono stati eseguiti replay, disassembly, scansioni fuori record, hardware, MIDI, export, installazione, emulatore o prove fisiche. CI non verificata. Immagini, record e diff raw restano `local_only` e non sono pubblicati.
