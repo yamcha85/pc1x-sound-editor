@@ -1,0 +1,7 @@
+# PC1X-162 — Selezione FX-A e dipendenze dei mix (P0)
+
+Nuovo obiettivo: sfruttare i due cambi FX-A da pannello con ripristino iniziale non identico nel 152/157, non ripetere la verifica Mix Chorus o Reverb Time. Il 134 non aveva contrasto FX-A ancorato.
+
+1. Fissare frame, annotazioni e cronologia del 152. Scegliere famiglia selettore FX-A e preregistrare ipotesi candidate (selettore uno/due byte, ID vs indice, default dei mix) con predizioni distinte, negativo su FX-B, offset adiacente e riservato se genuinamente indipendente. Occorrono etichette e contesto documentati; se mancano, STOP. Non cercare nuovi offset al di fuori delle 16 posizioni già note.
+2. Analizzare integralmente differenze dei frame con ritorni iniziali e finali. Separare associazione selettore/effetto da side effect osservati 56/58 e ipotesi default/ripristino; il cambio multi-campo non prova un selettore isolato. Se disponibile un riferimento nativo indipendente a ID FX nel corpus 134/160, verificare solo corrispondenza strutturale su record delimitati, zero replay/disassembly. Non trasferire semantica da PC2.
+3. GO circoscritto solo se etichette, predizioni e controlli distinguono campo e contesto; se non c'è holdout indipendente, limitare ai punti osservati. Aggiungere al catalogo 159 solo evidenza sostenuta e dipendenza esplicita, senza operazioni autorizzate; test read-only ove utile. Report, manifest, preregistrazione e gate unico. Nessun MIDI, hardware, generazione, export, allowlist, riattivazione 070/098/099.
