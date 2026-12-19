@@ -1222,6 +1222,23 @@
       "blocking_reason": null,
       "result_commit": "f255a70aa9a80fbdfc350d87ecd9dd665ec71b2a",
       "evidence": "Accepted scoped read-only FX-A selector points 102/200/335. Probe indipendente PASS: 5 catene, 15 riferimenti frame, 6 hash, negativi FX-B e restore; 4 test decoder. Gate 12/12 su f255a70; 498 passati, 2 skip; build Android PASS. Nessun dispositivo/CI; 0 promozioni."
+    },
+    {
+      "id": "C-PC1X-079",
+      "title": "Review del confronto integrale PC1X-163",
+      "priority": 0,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-078"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-079-review-pc1x-163.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-079",
+      "created_at_utc": "2026-12-19T21:09:07Z",
+      "claimed_at_utc": "2026-12-19T21:09:07Z",
+      "updated_at_utc": "2026-12-19T21:09:07Z",
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
