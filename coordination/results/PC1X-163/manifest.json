@@ -1,0 +1,131 @@
+{
+  "task": "PC1X-163",
+  "base_main": "5bc9888",
+  "tested_source_commit": "5e2cb79ef5f25649499e2021fa251b1986d9094a",
+  "results": {
+    "status": "GO_EXACT_BOUNDED_RECORD_COMPARISON",
+    "editing_authorized": false,
+    "programs": {
+      "count": 128,
+      "identical": 128,
+      "different": 0,
+      "length_mismatch": 0,
+      "changed_bytes_common": 0,
+      "length_extra_bytes": 0
+    },
+    "resources": {
+      "count": 355,
+      "identical": 353,
+      "different": 2,
+      "length_mismatch": 0,
+      "changed_bytes_common": 3,
+      "length_extra_bytes": 0
+    },
+    "program_diff_regions": {},
+    "controls": {
+      "Solar Lead": {
+        "correct_exact": true,
+        "wrong_program_rejected": true,
+        "shifted_boundary_rejected": true,
+        "reversed_layers_rejected": true,
+        "reversed_discriminating": true,
+        "layers": 4
+      },
+      "Piano & Strings": {
+        "correct_exact": true,
+        "wrong_program_rejected": true,
+        "shifted_boundary_rejected": true,
+        "reversed_layers_rejected": true,
+        "reversed_discriminating": true,
+        "layers": 4
+      },
+      "Warm Grand": {
+        "correct_exact": true,
+        "wrong_program_rejected": true,
+        "shifted_boundary_rejected": true,
+        "reversed_layers_rejected": true,
+        "reversed_discriminating": true,
+        "layers": 3
+      }
+    },
+    "resource_controls": {
+      "241": {
+        "swapped_id_rejected": true,
+        "shifted_boundary_rejected": true
+      },
+      "242": {
+        "swapped_id_rejected": true,
+        "shifted_boundary_rejected": true
+      }
+    },
+    "changed_resource_references": [
+      {
+        "program": 118,
+        "layer": 2,
+        "field": "keymap_id_candidate",
+        "id": 241
+      }
+    ],
+    "exclusive_202_count": 2,
+    "exclusive_202_lengths": [
+      564,
+      160
+    ]
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python": "498 passed, 2 skipped",
+    "android": "NOT RUN documentation-only",
+    "reproduction": "Run local PC1X-163-audit.py from repository root using PC1X-062 Python environment."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-163/preregistration.md",
+      "storage": "git",
+      "bytes": 894,
+      "sha256": "18dd6045a05565064dbf6685aff9804d06392a328cf4e7d918687382e5536a2b"
+    },
+    {
+      "path": "coordination/results/PC1X-163/REPORT.md",
+      "storage": "git",
+      "bytes": 2573,
+      "sha256": "a3ead5b4e8f363b5f8829e1f975f76b0d39dedecf949578319cc648df61b3958"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-163-audit.py",
+      "storage": "local_only",
+      "bytes": 4550,
+      "sha256": "65fb9478fc92671a22941104b5d3ca65a6164a83989b7d52e3f22e9a35905272"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-163/detail.json",
+      "storage": "local_only",
+      "bytes": 62885,
+      "sha256": "b7de85c464f484358af7faa89fb43249385c6acb516cc06d5fdfacdd400da1ab"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-163/summary.json",
+      "storage": "local_only",
+      "bytes": 1597,
+      "sha256": "4f9bf409f7d62c34b11d3584c5b3bbf5a5d3588b2a27341af15f5720cc93ac18"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "storage": "local_only",
+      "bytes": 1769472,
+      "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    }
+  ]
+}

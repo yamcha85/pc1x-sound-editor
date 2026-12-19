@@ -3613,7 +3613,7 @@
       "id": "PC1X-163",
       "title": "Confronto integrale dei record Program e risorsa OS1.01/2.02",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-146",
         "PC1X-153",
@@ -3624,7 +3624,10 @@
       "result_dir": "coordination/results/PC1X-163",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T08:44:08Z",
-      "updated_at_utc": "2026-12-19T08:44:08Z"
+      "updated_at_utc": "2026-12-19T20:28:57Z",
+      "submitted_at_utc": "2026-12-19T20:28:57Z",
+      "result_branch": "main",
+      "result_commit": "5e2cb79ef5f25649499e2021fa251b1986d9094a"
     }
   ]
 }
