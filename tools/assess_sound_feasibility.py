@@ -11,10 +11,16 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.pc1x_discovery.engine import strict_load
+from tools.pc1x_discovery.frq_firmware_anchor import PC1_SHA
 from tools.plan_sound_recipe import BriefError, plan
-from tools.inspect_sound import FACTORY_101, FACTORY_101_SHA256
+from tools.inspect_sound import FACTORY, FACTORY_101, FACTORY_101_SHA256
 
 SCHEMAS = ROOT / "schemas"
+FACTORY_IDENTITIES = {
+    FACTORY: ("2.02", PC1_SHA),
+    FACTORY_101: ("1.01", FACTORY_101_SHA256),
+}
+PINNED_FACTORY_FORMATS = {sha256: format_name for format_name, (_, sha256) in FACTORY_IDENTITIES.items()}
 KEYMAP = "keymap_id_candidate"
 FILTER = "filter_coarse_candidate_unverified"
 ATTACK = "ampenv_attack1_segment_time_candidate"
@@ -36,6 +42,16 @@ INTENTS = (
 )
 
 
+def check_factory_identity(format_name, os_version, input_sha256=None, *, subject="profile"):
+    expected = FACTORY_IDENTITIES.get(format_name)
+    if expected is not None:
+        expected_os, expected_hash = expected
+        if os_version != expected_os or (input_sha256 is not None and input_sha256 != expected_hash):
+            raise BriefError(f"Factory {subject} identity is inconsistent")
+    elif input_sha256 in PINNED_FACTORY_FORMATS:
+        raise BriefError(f"Factory {subject} identity is inconsistent")
+
+
 def assess(brief, documents, atlas, profile_validator):
     validated = plan(brief)
     goals = validated["timbral_goals"]
@@ -54,18 +70,18 @@ def assess(brief, documents, atlas, profile_validator):
         if not profile_validator.is_valid(doc) or doc["comparison"] is not None:
             raise BriefError("Each donor must be a valid standalone v2 profile")
         profile = doc["program"]
-        if profile["format"] == FACTORY_101 and (
-            profile["os"] != "1.01" or profile["input_sha256"] != FACTORY_101_SHA256
-        ):
-            raise BriefError("OS 1.01 factory profile identity is inconsistent")
+        check_factory_identity(profile["format"], profile["os"], profile["input_sha256"])
         layers = profile["layers"]
         if sorted(layer["layer"] for layer in layers) != list(range(1, len(layers) + 1)):
             raise BriefError("Donor layer identities are inconsistent")
         for layer in layers:
             expected = {key: profile[key] for key in ("model", "os", "format")}
             expected["layer"] = layer["layer"]
-            if any(field["context"] != expected for field in layer["fields"].values()):
-                raise BriefError("Donor field context disagrees with profile")
+            for field in layer["fields"].values():
+                context = field["context"]
+                check_factory_identity(context["format"], context["os"], subject="field context")
+                if context != expected:
+                    raise BriefError("Donor field context disagrees with profile")
         profiles.append(profile)
     if {profile["program"] for profile in profiles} != REFERENCES.keys():
         raise BriefError("The contrast requires Solar Lead and Piano & Strings")
