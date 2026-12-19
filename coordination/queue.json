@@ -3630,10 +3630,10 @@
       "result_dir": "coordination/results/PC1X-163",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T22:54:54Z",
-      "updated_at_utc": "2026-12-19T23:08:02Z",
-      "submitted_at_utc": "2026-12-19T23:08:02Z",
+      "updated_at_utc": "2026-12-19T23:12:48Z",
+      "submitted_at_utc": "2026-12-19T23:12:48Z",
       "result_branch": "codex/pc1x-163-program-identity-fix",
-      "result_commit": "669c476b1f3afeeeecba2f6609f90f358f9acd2f",
+      "result_commit": "83743ebb9773601ac61ce5a393a9f2b88e51dda1",
       "review_file": "coordination/reviews/PC1X-163.md",
       "review_note": "changes_requested: 128/128 Primary e 353/355 risorse identiche riprodotte, ma program=118 è indice 1-based, non ID originario. Correggere report/manifest/summary con program=Tripkit/Trashkit, primary_index=118, program_id=43126 (0xA876), layer2/risorsa241; aggiornare hash e probe fino a PASS. Gate review 12/12 su 1661492; nessuna nuova ricerca."
     }

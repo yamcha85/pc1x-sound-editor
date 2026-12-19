@@ -26,10 +26,10 @@ Il verificatore locale PC1X-163-audit.py controlla i pin SHA-256, usa i parser 1
 
 ## Verifica della correzione
 
-- Sorgente testata: `669c476b1f3afeeeecba2f6609f90f358f9acd2f`; base main: `63f41639baa6b84db51acd247b092601a2220b0a`.
+- Sorgente testata: `83743ebb9773601ac61ce5a393a9f2b88e51dda1`, che integra `origin/main` `1d4e355aa12de1dc2f8983bd8c7ffe0c6c304034`; base inizio task: `63f41639baa6b84db51acd247b092601a2220b0a`.
 - Riesecuzione di `PC1X-163-audit.py` con l'ambiente PC1X-062 e `PYTHONPATH` fissato alla radice del repository: **PASS**. Ha riprodotto 128/128 Primary identici, 353/355 risorse comuni identiche e il riferimento non ambiguo a Tripkit/Trashkit.
 - `python coordination/coordinator-results/C-PC1X-079/verify_review.py`: **PASS**. Riferimento atteso e riportato coincidenti; controllo puntuale di hash e dimensioni degli artefatti del manifest: **PASS**.
-- `python tools/run_task_checks.py --base 63f41639baa6b84db51acd247b092601a2220b0a` sul sorgente testato: **PASS 12/12**; 500 test Python raccolti, 498 passati e 2 saltati. Passo Android **PASS** con `:app:testDebugUnitTest`, `:app:assembleDebug` e `:app:assembleDebugAndroidTest`. Log: `%LOCALAPPDATA%/Temp/pc1x-checks-jwrnckki`.
+- `python tools/run_task_checks.py --base 63f41639baa6b84db51acd247b092601a2220b0a` sul sorgente testato: **PASS 12/12**; 501 test Python raccolti, 499 passati e 2 saltati. Passo Android **PASS** con `:app:testDebugUnitTest`, `:app:assembleDebug` e `:app:assembleDebugAndroidTest`. Log: `%LOCALAPPDATA%/Temp/pc1x-checks-gu_3sgl6`.
 
 Lo skip Android non è stato applicato perché il diff include `manifest.json`; la build è stata realmente eseguita. `assembleDebugAndroidTest` è soltanto compilazione del test APK, non esecuzione strumentale.
 

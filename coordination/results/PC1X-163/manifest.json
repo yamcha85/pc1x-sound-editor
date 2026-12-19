@@ -1,7 +1,7 @@
 {
   "task": "PC1X-163",
   "base_main": "63f41639baa6b84db51acd247b092601a2220b0a",
-  "tested_source_commit": "669c476b1f3afeeeecba2f6609f90f358f9acd2f",
+  "tested_source_commit": "83743ebb9773601ac61ce5a393a9f2b88e51dda1",
   "results": {
     "status": "GO_EXACT_BOUNDED_RECORD_COMPARISON",
     "editing_authorized": false,
@@ -75,14 +75,14 @@
     ]
   },
   "verification": {
-    "gate": "PASS 12/12 on 669c476b1f3afeeeecba2f6609f90f358f9acd2f",
-    "python": "498 passed, 2 skipped (500 collected)",
+    "gate": "PASS 12/12 on 83743ebb9773601ac61ce5a393a9f2b88e51dda1",
+    "python": "499 passed, 2 skipped (501 collected)",
     "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; AndroidTest compilation only",
     "android_skip": "NOT APPLIED: manifest.json is included in the diff",
     "local_audit": "PASS with PC1X-062 environment and repository-root PYTHONPATH",
     "probe": "PASS coordination/coordinator-results/C-PC1X-079/verify_review.py; unambiguous_identity=true",
     "artifact_verification": "PASS SHA-256 and byte sizes for all manifest artifacts",
-    "gate_logs": "%LOCALAPPDATA%/Temp/pc1x-checks-jwrnckki",
+    "gate_logs": "%LOCALAPPDATA%/Temp/pc1x-checks-gu_3sgl6",
     "reproduction": "From repository root using PC1X-062 Python environment with PYTHONPATH set to repository root: run %LOCALAPPDATA%/Pc1xResearch/PC1X-163-audit.py, then coordination/coordinator-results/C-PC1X-079/verify_review.py."
   },
   "artifacts": [
@@ -95,8 +95,8 @@
     {
       "path": "coordination/results/PC1X-163/REPORT.md",
       "storage": "git",
-      "bytes": 4148,
-      "sha256": "f9d26022de032bd2ffb980aeaa167785da58771116d25e82d7caabaf5ccc040e"
+      "bytes": 4225,
+      "sha256": "d71f38e8923dd69f9f8b052bad923a6503682ef659931bc90d544a1e5f1cc93c"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-163-audit.py",
