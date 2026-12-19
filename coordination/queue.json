@@ -3619,7 +3619,7 @@
       "id": "PC1X-163",
       "title": "Confronto integrale dei record Program e risorsa OS1.01/2.02",
       "priority": 0,
-      "status": "pending",
+      "status": "submitted",
       "depends_on": [
         "PC1X-146",
         "PC1X-153",
@@ -3629,11 +3629,11 @@
       "task_file": "coordination/tasks/PC1X-163-cross-os-full-record-differential.md",
       "result_dir": "coordination/results/PC1X-163",
       "blocking_reason": null,
-      "claimed_at_utc": "2026-12-19T08:44:08Z",
-      "updated_at_utc": "2026-12-19T21:10:57Z",
-      "submitted_at_utc": "2026-12-19T20:28:57Z",
-      "result_branch": "main",
-      "result_commit": "5e2cb79ef5f25649499e2021fa251b1986d9094a",
+      "claimed_at_utc": "2026-12-19T22:54:54Z",
+      "updated_at_utc": "2026-12-19T23:12:48Z",
+      "submitted_at_utc": "2026-12-19T23:12:48Z",
+      "result_branch": "codex/pc1x-163-program-identity-fix",
+      "result_commit": "83743ebb9773601ac61ce5a393a9f2b88e51dda1",
       "review_file": "coordination/reviews/PC1X-163.md",
       "review_note": "changes_requested: 128/128 Primary e 353/355 risorse identiche riprodotte, ma program=118 è indice 1-based, non ID originario. Correggere report/manifest/summary con program=Tripkit/Trashkit, primary_index=118, program_id=43126 (0xA876), layer2/risorsa241; aggiornare hash e probe fino a PASS. Gate review 12/12 su 1661492; nessuna nuova ricerca."
     }
