@@ -3519,7 +3519,7 @@
       "id": "PC1X-159",
       "title": "Estendere l'evidenza Program-common FX con un controllo indipendente e decoder dei punti osservati",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-134",
         "PC1X-152",
@@ -3528,7 +3528,9 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-159-fx-observed-points.md",
       "result_dir": "coordination/results/PC1X-159",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-19T06:27:42Z",
+      "updated_at_utc": "2026-12-19T06:27:42Z"
     },
     {
       "id": "PC1X-160",
