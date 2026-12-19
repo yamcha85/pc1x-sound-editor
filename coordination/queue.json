@@ -3,7 +3,7 @@
   "project": "kurzweil-pc1x-research",
   "queue_owner": "PC1X coordinator",
   "executor": "PC1X Next",
-  "last_planned_date": "2026-12-18",
+  "last_planned_date": "2026-12-19",
   "note": "Mission v3: PC1X complete PARAMETER EDITOR; manual user input or JSON patches provided by ChatGPT/external AI; NO built-in sound generation and NO MCP now. This queue only for PC1X Next; coordinator has separate coordinator-queue.json.",
   "tasks": [
     {
@@ -3355,7 +3355,7 @@
       "id": "PC1X-152",
       "title": "Audit differenziale completo delle catture storiche PC1X reali",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-097",
         "PC1X-147",
@@ -3366,16 +3366,19 @@
       "result_dir": "coordination/results/PC1X-152",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-18T22:54:52Z",
-      "updated_at_utc": "2026-12-18T23:02:56Z",
+      "updated_at_utc": "2026-12-19T05:52:36.687Z",
       "result_branch": "main",
       "result_commit": "30c5b4981b5e9bacb7304177f8afcd2863cc82c1",
-      "submitted_at_utc": "2026-12-18T23:02:56Z"
+      "submitted_at_utc": "2026-12-18T23:02:56Z",
+      "review_file": "coordination/reviews/PC1X-152-153-acceptance-2026-12-19.md",
+      "completed_at_utc": "2026-12-19T05:52:36.687Z",
+      "review_note": "Accepted observed raw contrasts: 142 files, 27 pairs (19 isolated), 29 positions, 30/32 exact restores; 48 selector-unattested and 22 short responses excluded. CI 3/3. Private inputs not rerun. No semantic/write promotion."
     },
     {
       "id": "PC1X-153",
       "title": "Ricerca mirata di una fonte firmware PC1X OS1.01 e confronto di provenienza",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-061",
         "PC1X-151"
@@ -3384,11 +3387,49 @@
       "task_file": "coordination/tasks/PC1X-153-os101-firmware-provenance.md",
       "result_dir": "coordination/results/PC1X-153",
       "blocking_reason": null,
-      "updated_at_utc": "2026-12-18T23:04:41Z",
+      "updated_at_utc": "2026-12-19T05:52:36.687Z",
       "claimed_at_utc": "2026-12-18T23:03:05Z",
       "result_branch": "main",
       "result_commit": "eb355ea04075689670e905f4a0e03f547121f169",
-      "submitted_at_utc": "2026-12-18T23:04:41Z"
+      "submitted_at_utc": "2026-12-18T23:04:41Z",
+      "review_file": "coordination/reviews/PC1X-152-153-acceptance-2026-12-19.md",
+      "completed_at_utc": "2026-12-19T05:52:36.687Z",
+      "review_note": "Accepted executor-reported official OS1.01 archive/provenance and two bounded structural anchors, 27/27 transport roundtrips, 3/3 records, 8/8 tag21. CI 2/2; coordinator could not independently retrieve ZIP or rerun private evidence. No hardware or semantic promotion."
+    },
+    {
+      "id": "PC1X-154",
+      "title": "Calibrare il modello di analisi nativa direttamente su PC1X OS1.01",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-068",
+        "PC1X-107",
+        "PC1X-152",
+        "PC1X-153"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-154-os101-native-model-calibration.md",
+      "result_dir": "coordination/results/PC1X-154",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-155",
+      "title": "Breakthrough OS1.01: individuare il primo consumer del filtro con due A/B reali archiviati",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-060",
+        "PC1X-116",
+        "PC1X-119",
+        "PC1X-152",
+        "PC1X-153",
+        "PC1X-154"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-155-os101-filter-consumer.md",
+      "result_dir": "coordination/results/PC1X-155",
+      "blocking_reason": null
     }
   ]
 }
