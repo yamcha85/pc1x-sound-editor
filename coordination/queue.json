@@ -3400,7 +3400,7 @@
       "id": "PC1X-154",
       "title": "Calibrare il modello di analisi nativa direttamente su PC1X OS1.01",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-068",
@@ -3413,16 +3413,19 @@
       "result_dir": "coordination/results/PC1X-154",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T05:54:15Z",
-      "updated_at_utc": "2026-12-19T05:57:40Z",
+      "updated_at_utc": "2026-12-19T06:11:19.800Z",
       "submitted_at_utc": "2026-12-19T05:57:40Z",
       "result_branch": "main",
-      "result_commit": "dfbcb80ad92e9057c239a27a28614f58de33379b"
+      "result_commit": "dfbcb80ad92e9057c239a27a28614f58de33379b",
+      "review_file": "coordination/reviews/PC1X-154-155-acceptance-2026-12-19.md",
+      "completed_at_utc": "2026-12-19T06:11:19.800Z",
+      "review_note": "Accepted initial geometry/static registration STOP plus capture inventory only. Rejected 28-entry expanded static inspection as validated evidence: exceeds 2-root budget; exploratory only. No runtime calibration or replay. CI initial and followups 6/6; private analysis not rerun."
     },
     {
       "id": "PC1X-155",
       "title": "Breakthrough OS1.01: individuare il primo consumer del filtro con due A/B reali archiviati",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-060",
         "PC1X-116",
@@ -3436,10 +3439,46 @@
       "result_dir": "coordination/results/PC1X-155",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T05:57:53Z",
-      "updated_at_utc": "2026-12-19T05:58:47Z",
+      "updated_at_utc": "2026-12-19T06:11:19.800Z",
       "submitted_at_utc": "2026-12-19T05:58:47Z",
       "result_branch": "main",
-      "result_commit": "a0cf2c9a4ea718bc16eb7d33cf925d99141cf1c2"
+      "result_commit": "a0cf2c9a4ea718bc16eb7d33cf925d99141cf1c2",
+      "review_file": "coordination/reviews/PC1X-154-155-acceptance-2026-12-19.md",
+      "completed_at_utc": "2026-12-19T06:11:19.800Z",
+      "review_note": "Accepted preflight STOP: two isolated contrasts, same baseline, exact restores; calibration unavailable, no consumer or replay. CI 2/2; private inputs not rerun. No semantic/write promotion."
+    },
+    {
+      "id": "PC1X-156",
+      "title": "Ancorare una sola catena di inizializzazione nativa OS1.01",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-064",
+        "PC1X-065",
+        "PC1X-127",
+        "PC1X-153",
+        "PC1X-154"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-156-os101-startup-registration-chain.md",
+      "result_dir": "coordination/results/PC1X-156",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-157",
+      "title": "Decodificare gli effetti Program-common dalle variazioni storiche del pannello",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-134",
+        "PC1X-147",
+        "PC1X-152",
+        "PC1X-153"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-157-program-common-fx-historical-contrasts.md",
+      "result_dir": "coordination/results/PC1X-157",
+      "blocking_reason": null
     }
   ]
 }
