@@ -1,0 +1,7 @@
+# PC1X-158 — Fonte indipendente boot block/entry OS1.01 (P0)
+
+Obiettivo: risolvere il dato mancante del 156, non ripetere la disassembly. Il pacchetto ufficiale 1.01 inizia a 0x010000, quindi non basta a dimostrare il trasferimento di controllo dal boot block.
+
+1. Ricerca mirata massimo 30 minuti: archivio locale, documenti ufficiali Kurzweil/PC1X (service, aggiornamento, note bootloader), eventuali vecchie release pubbliche legittime contenenti boot block o specifica del contratto entry. Separare PC1X da altri modelli, bootloader da OS e versione. Registrare fonti, risultato e limiti. Nessuna credenziale, circumvention o estrazione fisica; nessuna fonte dubbia.
+2. Se disponibile una fonte verificabile, fissare hash/provenienza, esaminare esclusivamente relazione fra entry applicativa, puntatore 153/156, memoria e registri iniziali. Preregistrare prima della verifica, massimo 1 radice e 80 istruzioni statiche totali con contatore, zero replay. Non riusare i 28 candidati scartati del 154. Se non c'è ancora radice autonoma, STOP prima del disassemblaggio. Non interpretare stesso puntatore 2.02 come prova della 1.01.
+3. GO solo per specifica/relazione realmente documentata o collegamento statico dimostrato; non dichiarare runtime calibrato. Report, manifest, gate unico. Dati proprietari local_only. Nessuna sessione hardware, MIDI, firmware modificato o installabile, export, allowlist, riattivazione 070/098/099.
