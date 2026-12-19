@@ -1,0 +1,3 @@
+# PC1X-156 — Preregistrazione
+
+Fissare gli SHA del pacchetto e dell'immagine 1.01 nel manifest 153. La candidata iniziale è la word big-endian all'inizio dei dati del primo blocco, interpretata come puntatore secondo il modello 065 della 2.02. Prima di disassemblare, verificare che la sua origine sia effettivamente attestata come entry nella 1.01, che l'indirizzo cada nel contenitore e che una fonte indipendente stabilisca il passaggio dal boot block e lo stato A5/SRAM. Un offset errato, l'endianness invertita e un puntatore fuori immagine sono controlli negativi. Se manca il collegamento del bootloader o dell'entry, fermarsi prima di decodificare istruzioni.

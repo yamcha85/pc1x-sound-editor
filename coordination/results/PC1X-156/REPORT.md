@@ -1,0 +1,9 @@
+# PC1X-156 — Punto di ingresso e STOP
+
+**STOP prima del disassemblaggio.** L'immagine ufficiale 1.01 verificata nel 153 contiene 27 blocchi consecutivi il cui primo indirizzo riportato nel trasporto è 0x010000. La prima word lunga dei dati è pari e punta dentro l'immagine candidata. Coincide numericamente con quella usata dal modello applicativo 2.02 del 065. Questa coincidenza non verifica che il boot block della 1.01 usi la word come PC iniziale.
+
+Il 065 ancora il percorso applicativo alla propria immagine 2.02 e a condizioni hardware esplicite; il 063 riconosce che il percorso reset non è coperto. Il pacchetto 1.01 inizia dopo l'area iniziale della Flash ipotizzata nel milestone storico. Il boot block e il passaggio che installa o seleziona il PC iniziale non sono disponibili come prova indipendente nel corpus verificato. Anche lo stato A5 e la mappa SRAM 1.01 al punto di ingresso restano da stabilire. Non si può preregistrare una radice 1.01 autonoma con la provenienza richiesta.
+
+Sono stati ricontrollati SHA-256 delle immagini 1.01 e 2.02 e la collocazione numerica del puntatore candidato. Il confronto non assegna una mappa runtime al dispositivo. Nessuna istruzione è stata disassemblata, nessuna radice avviata e nessun replay eseguito. I negativi preregistrati sul flusso di codice non sono stati eseguiti perché mancava la radice; pertanto nessun GO sulla registrazione Ampenv.
+
+Il dato preciso mancante è una fonte PC1X 1.01 affidabile che colleghi il boot block o una entry applicativa attestata al puntatore nel contenitore, con condizioni di memoria e registri iniziali. Le osservazioni fuori budget del 154 restano esplorative e non sono usate come radice. I risultati si limitano all'analisi offline e non identificano il contenuto della Flash della tastiera dell'utente.
