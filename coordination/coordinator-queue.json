@@ -1167,6 +1167,21 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-075",
       "result_commit": "593d8a03ed3f94e60235a09ffd8b6ba91ef30ff0",
       "evidence": "6/6 JS metadata checks; 12 atlas IDs/14 bytes; union 17, selector +180 absent from atlas; no raw or local gate."
+    },
+    {
+      "id": "C-PC1X-076",
+      "title": "Passaggio di consegne del coordinatore",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-076-coordinator-handoff.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-076",
+      "created_at_utc": "2026-12-19T20:40:24Z",
+      "claimed_at_utc": "2026-12-19T20:40:24Z",
+      "updated_at_utc": "2026-12-19T20:40:24Z",
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
