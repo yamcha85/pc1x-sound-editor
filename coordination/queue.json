@@ -3613,7 +3613,7 @@
       "id": "PC1X-163",
       "title": "Confronto integrale dei record Program e risorsa OS1.01/2.02",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-146",
         "PC1X-153",
@@ -3622,7 +3622,9 @@
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-163-cross-os-full-record-differential.md",
       "result_dir": "coordination/results/PC1X-163",
-      "blocking_reason": null
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-19T08:44:08Z",
+      "updated_at_utc": "2026-12-19T08:44:08Z"
     }
   ]
 }
