@@ -1,0 +1,45 @@
+{
+  "task": "PC1X-157",
+  "base_main": "cd86f64",
+  "tested_source_commit": "411fe9f7afbee355316d769aa0563b114adefb5f",
+  "results": {
+    "status": "GO_SCOPED_DECLARED_PANEL_RAW",
+    "body_offset": 56,
+    "observed_values": [
+      0,
+      50,
+      100
+    ],
+    "independent_series": 1,
+    "exact_restores": 1,
+    "editing_authorized": false
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python": "493 passed, 2 skipped",
+    "android": "NOT RUN documentation-only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-157/preregistration.md",
+      "storage": "git",
+      "bytes": 1005,
+      "sha256": "4ade1c55b98f954be6dfcb30655bc32d7177f477a438a7dcdb6717b3f401472f"
+    },
+    {
+      "path": "coordination/results/PC1X-157/REPORT.md",
+      "storage": "git",
+      "bytes": 2099,
+      "sha256": "0be2938a35ca4ea7e4d0833ac9a6bb7c6a67e264d69920752a6f5b09dbe06105"
+    }
+  ],
+  "inputs": {
+    "baseline_50": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "variant_0": "4f3198c7f4a679848bf5eaaeb3798d6f6773bdfacde59ebeed7a3fcabd183a39",
+    "variant_100": "8effb2c3a25aa130afbf2ed50a26783730f60e90d43311ea527d2b153f771dad",
+    "restore_50": "44ed6e939120de4722c919841187c8daa5cbc5d39a042b9d74487a43e8262893",
+    "storage": "local_only",
+    "auditor": "tools/audit_historical_captures.py",
+    "detail": "%LOCALAPPDATA%/Pc1xResearch/PC1X-152/audit-final.json"
+  }
+}

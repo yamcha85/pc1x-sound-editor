@@ -3473,7 +3473,7 @@
       "id": "PC1X-157",
       "title": "Decodificare gli effetti Program-common dalle variazioni storiche del pannello",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-134",
         "PC1X-147",
@@ -3485,7 +3485,10 @@
       "result_dir": "coordination/results/PC1X-157",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T06:16:50Z",
-      "updated_at_utc": "2026-12-19T06:16:50Z"
+      "updated_at_utc": "2026-12-19T06:18:25Z",
+      "submitted_at_utc": "2026-12-19T06:18:25Z",
+      "result_branch": "main",
+      "result_commit": "411fe9f7afbee355316d769aa0563b114adefb5f"
     }
   ]
 }
