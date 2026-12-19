@@ -3619,7 +3619,7 @@
       "id": "PC1X-163",
       "title": "Confronto integrale dei record Program e risorsa OS1.01/2.02",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-146",
         "PC1X-153",
@@ -3630,12 +3630,13 @@
       "result_dir": "coordination/results/PC1X-163",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T22:54:54Z",
-      "updated_at_utc": "2026-12-19T23:12:48Z",
+      "updated_at_utc": "2026-12-19T23:20:38Z",
       "submitted_at_utc": "2026-12-19T23:12:48Z",
-      "result_branch": "codex/pc1x-163-program-identity-fix",
+      "completed_at_utc": "2026-12-19T23:20:38Z",
+      "result_branch": "main",
       "result_commit": "83743ebb9773601ac61ce5a393a9f2b88e51dda1",
       "review_file": "coordination/reviews/PC1X-163.md",
-      "review_note": "changes_requested: 128/128 Primary e 353/355 risorse identiche riprodotte, ma program=118 è indice 1-based, non ID originario. Correggere report/manifest/summary con program=Tripkit/Trashkit, primary_index=118, program_id=43126 (0xA876), layer2/risorsa241; aggiornare hash e probe fino a PASS. Gate review 12/12 su 1661492; nessuna nuova ricerca."
+      "review_note": "Accepted scoped static comparison: 128/128 Primary e 353/355 risorse comuni identiche; Tripkit/Trashkit primary_index=118 program_id=43126/0xA876 layer2 risorsa241 ora non ambiguo. Probe indipendente PASS, 8 artefatti verificati, gate 12/12 su 235d729 con 499 test passati/2 skip e build Android PASS. Runtime/audio/scrittura/firmware installato non attestati; 0 promozioni, nessun dispositivo/CI."
     }
   ]
 }
