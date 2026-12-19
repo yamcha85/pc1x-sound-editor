@@ -1,0 +1,57 @@
+{
+  "task": "PC1X-162",
+  "base_main": "152dd06",
+  "tested_source_commit": "e4184056d4f715f56d650143158117197ff3fb40",
+  "results": {
+    "status": "GO_DECLARED_CONTEXT_OBSERVED_SELECTOR",
+    "selector_offset": 44,
+    "width": 2,
+    "values": [
+      102,
+      200,
+      335
+    ],
+    "initial_restore_exact": false,
+    "final_restore_exact": true,
+    "editing_authorized": false
+  },
+  "verification": {
+    "gate": "PASS 12/12",
+    "python": "498 passed, 2 skipped",
+    "android": "PASS unit and debug/instrumentation builds",
+    "focused_tests": 4,
+    "local_evidence": "%LOCALAPPDATA%/Pc1xResearch/PC1X-152/audit-final.json"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-162/preregistration.md",
+      "storage": "git",
+      "bytes": 881,
+      "sha256": "47431ba6f7055b999fa229f1633d1f50a902788a3c9df93a185218a259df9814"
+    },
+    {
+      "path": "coordination/results/PC1X-162/REPORT.md",
+      "storage": "git",
+      "bytes": 1987,
+      "sha256": "73be6b21712c64d77e94b72a0336f46bfbded671c5cc9f21ccb0eae92e327fdd"
+    },
+    {
+      "path": "evidence/pc1x-program-common-fx-observed.json",
+      "storage": "git",
+      "bytes": 1336,
+      "sha256": "cd53935834f316d975f2eb6355c9947569caa6c169b68d066b1497fedcb77dbc"
+    },
+    {
+      "path": "tools/decode_pc1x_fx_observed.py",
+      "storage": "git",
+      "bytes": 1471,
+      "sha256": "7c673337d53f99107549ad1389fa81b1754d1c7f19c62191ffd7a85bf0122cb7"
+    },
+    {
+      "path": "tests/test_decode_pc1x_fx_observed.py",
+      "storage": "git",
+      "bytes": 2423,
+      "sha256": "4515293954391f45b7272f24a5d05d8b3fe77eb526b2a3e2dff6b96f5493ba95"
+    }
+  ]
+}

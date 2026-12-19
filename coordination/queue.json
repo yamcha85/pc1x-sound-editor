@@ -3592,7 +3592,7 @@
       "id": "PC1X-162",
       "title": "Decodificare selezione FX-A e dipendenza dei mix nelle catture storiche",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-134",
         "PC1X-152",
@@ -3604,7 +3604,10 @@
       "result_dir": "coordination/results/PC1X-162",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T08:40:39Z",
-      "updated_at_utc": "2026-12-19T08:40:39Z"
+      "updated_at_utc": "2026-12-19T08:43:55Z",
+      "submitted_at_utc": "2026-12-19T08:43:55Z",
+      "result_branch": "main",
+      "result_commit": "e4184056d4f715f56d650143158117197ff3fb40"
     },
     {
       "id": "PC1X-163",
