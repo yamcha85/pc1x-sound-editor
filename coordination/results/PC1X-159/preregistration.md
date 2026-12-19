@@ -1,0 +1,5 @@
+# PC1X-159 — Preregistrazione
+
+Secondo controllo Reverb Time in FX-B 18 Sax Chamber, Solar Lead User 001. I resoconti del pannello 9 novembre riportano 1.9 s, 3.0 s, 1.0 s e 5.0 s, con ritorni 1.9 s. Predizione basata su audit storico 152: il solo byte Program-common 60 assume rispettivamente 0E, 14, 05 e 1B, con frame di ritorno identico alla baseline. I 1.0 s e 5.0 s sono prove dichiarate nella stessa serie e non sono una sessione indipendente. La ripetizione 3.0 s il 10 novembre è un secondo riscontro storico della stessa coppia, da riportare senza conteggiarla come coppia binaria indipendente. Verificare confronto integrale, checksum/packing e ritorno, negative su offset adiacente e controllo di cambio FX-A con side effect. Zero replay e nessuna nuova ricerca di offset.
+
+Il catalogo riporta solo punti, contesto e fonte dichiarata. Il decoder richiede Program, slot, effetto, OS riferito, provenienza e restore identico, riconosce soltanto i punti elencati e conserva raw quando mancano condizioni.
