@@ -1,0 +1,31 @@
+{
+  "task": "PC1X-156",
+  "base_main": "00e8961",
+  "tested_source_commit": "02c6865b1f9754cce14dd18865533d2cdb8ac980",
+  "results": {
+    "status": "STOP_NO_INDEPENDENT_STARTUP_ROOT",
+    "disassembled_instructions": 0,
+    "roots": 0,
+    "replays": 0,
+    "editing_authorized": false
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python": "493 passed, 2 skipped",
+    "android": "NOT RUN documentation-only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-156/preregistration.md",
+      "storage": "git",
+      "bytes": 671,
+      "sha256": "10a872b84bc3ac496741dfcf78cfcec31651eb676e44fc305069c42c468f93a6"
+    },
+    {
+      "path": "coordination/results/PC1X-156/REPORT.md",
+      "storage": "git",
+      "bytes": 1814,
+      "sha256": "5e9220ba2b187870cc0569438c8263b666dc9ffc319dcb4fbd9c046bff26f53c"
+    }
+  ]
+}

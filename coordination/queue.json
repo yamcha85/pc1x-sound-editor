@@ -3451,7 +3451,7 @@
       "id": "PC1X-156",
       "title": "Ancorare una sola catena di inizializzazione nativa OS1.01",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-064",
         "PC1X-065",
@@ -3464,7 +3464,10 @@
       "result_dir": "coordination/results/PC1X-156",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T06:15:15Z",
-      "updated_at_utc": "2026-12-19T06:15:15Z"
+      "updated_at_utc": "2026-12-19T06:16:37Z",
+      "submitted_at_utc": "2026-12-19T06:16:37Z",
+      "result_branch": "main",
+      "result_commit": "02c6865b1f9754cce14dd18865533d2cdb8ac980"
     },
     {
       "id": "PC1X-157",
