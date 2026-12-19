@@ -1,0 +1,38 @@
+{
+  "task": "PC1X-154",
+  "base_main": "dcf42e0",
+  "tested_source_commit": "dfbcb80ad92e9057c239a27a28614f58de33379b",
+  "results": {
+    "status": "STOP_RUNTIME_CALIBRATION_UNANCHORED",
+    "replays": 0,
+    "editing_authorized": false,
+    "factory_objects": 1757,
+    "family133": 355,
+    "primary_programs": 128
+  },
+  "verification": {
+    "gate": "PASS 12/12",
+    "python": "493 passed, 2 skipped",
+    "android": "PASS unit and debug/instrumentation builds"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-154/native-profile.json",
+      "storage": "git",
+      "bytes": 595,
+      "sha256": "edb18e8523c4ae6b1ba67b4a4a0f6ceb299e4ed2aedffb75f0f8746a8d583298"
+    },
+    {
+      "path": "coordination/results/PC1X-154/preregistration.md",
+      "storage": "git",
+      "bytes": 897,
+      "sha256": "b5bde531dad8ca05f12ccdd3f6afa12cfff780d860952367cfa70af403b5b148"
+    },
+    {
+      "path": "coordination/results/PC1X-154/REPORT.md",
+      "storage": "git",
+      "bytes": 2390,
+      "sha256": "f99c40a24648de7a011d8d29be95361f04b2b7dd1030c98c6cf5422e0993c39e"
+    }
+  ]
+}

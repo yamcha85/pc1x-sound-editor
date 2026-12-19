@@ -3400,7 +3400,7 @@
       "id": "PC1X-154",
       "title": "Calibrare il modello di analisi nativa direttamente su PC1X OS1.01",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-064",
         "PC1X-068",
@@ -3413,7 +3413,10 @@
       "result_dir": "coordination/results/PC1X-154",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T05:54:15Z",
-      "updated_at_utc": "2026-12-19T05:54:15Z"
+      "updated_at_utc": "2026-12-19T05:57:40Z",
+      "submitted_at_utc": "2026-12-19T05:57:40Z",
+      "result_branch": "main",
+      "result_commit": "dfbcb80ad92e9057c239a27a28614f58de33379b"
     },
     {
       "id": "PC1X-155",
