@@ -1,0 +1,51 @@
+{
+  "task": "C-PC1X-077",
+  "review_of": "PC1X-161",
+  "base_main": "168cf701ab59ce4b2bcb82e6b7fe569949b563fd",
+  "reviewed_source_commit": "494dcc0892f1d23d9682bb6df2887cd0558e54c2",
+  "review_commit": "a63e8d4d8b343b990635696996f19a7ca81551d0",
+  "tested_source_commit": "a63e8d4d8b343b990635696996f19a7ca81551d0",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "decision": "changes_requested",
+    "pc1x_161_status": "pending",
+    "profiles_v1_v2_regenerated": 3,
+    "os202_profiles_regenerated": 2,
+    "planner_exact": true,
+    "planner_intents": 4,
+    "ordered_requirements": 6,
+    "authorized_operations": 0,
+    "identity_gap": "os101_relabelled_as_os202_format_accepted",
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "gate": "PASS 12/12",
+    "gate_head": "a63e8d4d8b343b990635696996f19a7ca81551d0",
+    "python": "498 passed, 2 skipped (500 collected)",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; builds/tests JVM only, no emulator",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-cy2x4lro",
+    "review_probe": "FAIL_IDENTITY_GAP, exit 1: expected blocking defect reproduced; all positive checks passed",
+    "ci": "NOT RUN: GitHub CLI unavailable",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/reviews/PC1X-161.md",
+      "storage": "git",
+      "bytes": 3536,
+      "sha256": "cfef4370bd7eb3a4f33f61d4f9f527fcaa35f2b051e73784081cfd3971e5acc6"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-077/REPORT.md",
+      "storage": "git",
+      "bytes": 2380,
+      "sha256": "ad66ce874243439549285ee72b1907659a8d99a53657effd1f3a37b59bc474e1"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-077/verify_review.py",
+      "storage": "git",
+      "bytes": 5238,
+      "sha256": "5e967bf9b9b8697b4c0522a4c54b330309301f7babe56e7aa73cb041f31894ac"
+    }
+  ]
+}

@@ -1189,7 +1189,7 @@
       "id": "C-PC1X-077",
       "title": "Review della consegna OS1.01 PC1X-161",
       "priority": 0,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-076"
       ],
@@ -1198,9 +1198,11 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-077",
       "created_at_utc": "2026-12-19T20:47:23Z",
       "claimed_at_utc": "2026-12-19T20:47:23Z",
-      "updated_at_utc": "2026-12-19T20:47:23Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "updated_at_utc": "2026-12-19T20:58:51Z",
+      "completed_at_utc": "2026-12-19T20:58:51Z",
+      "blocking_reason": null,
+      "result_commit": "a63e8d4d8b343b990635696996f19a7ca81551d0",
+      "evidence": "changes_requested: profili v1/v2, planner e regressione OS2.02 riprodotti; varco formato OS2.02 con OS/hash OS1.01 confermato da probe FAIL_IDENTITY_GAP. Gate 12/12 su a63e8d4; 498 test passati, 2 skip; build Android PASS; nessuna esecuzione dispositivo/CI."
     }
   ]
 }

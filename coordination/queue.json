@@ -3588,7 +3588,7 @@
       "result_branch": "main",
       "result_commit": "494dcc0892f1d23d9682bb6df2887cd0558e54c2",
       "review_file": "coordination/reviews/PC1X-161.md",
-      "review_note": "changes_requested: il planner accetta formato factory OS2.02 con OS e hash OS1.01 se Program e contesti sono rietichettati insieme. Rendere fail-closed l'associazione formato/OS/hash, aggiungere la regressione e rieseguire probe e gate. Gate ordinario 12/12 su 168cf70; nessuna promozione."
+      "review_note": "changes_requested: il planner accetta formato factory OS2.02 con OS e hash OS1.01 se Program e contesti sono rietichettati insieme. Rendere fail-closed l'associazione formato/OS/hash, aggiungere la regressione e rieseguire probe e gate. Gate ordinario 12/12 su a63e8d4; nessuna promozione."
     },
     {
       "id": "PC1X-162",
