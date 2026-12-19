@@ -3451,7 +3451,7 @@
       "id": "PC1X-156",
       "title": "Ancorare una sola catena di inizializzazione nativa OS1.01",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-064",
         "PC1X-065",
@@ -3464,16 +3464,19 @@
       "result_dir": "coordination/results/PC1X-156",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T06:15:15Z",
-      "updated_at_utc": "2026-12-19T06:16:37Z",
+      "updated_at_utc": "2026-12-19T06:25:15.231Z",
       "submitted_at_utc": "2026-12-19T06:16:37Z",
       "result_branch": "main",
-      "result_commit": "02c6865b1f9754cce14dd18865533d2cdb8ac980"
+      "result_commit": "02c6865b1f9754cce14dd18865533d2cdb8ac980",
+      "review_file": "coordination/reviews/PC1X-156-157-acceptance-2026-12-19.md",
+      "completed_at_utc": "2026-12-19T06:25:15.231Z",
+      "review_note": "Accepted bounded STOP before disassembly: boot-to-entry and initial state not independently anchored; zero roots/instructions/replays. CI 2/2; private inputs not rerun."
     },
     {
       "id": "PC1X-157",
       "title": "Decodificare gli effetti Program-common dalle variazioni storiche del pannello",
       "priority": 0,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-134",
         "PC1X-147",
@@ -3485,10 +3488,59 @@
       "result_dir": "coordination/results/PC1X-157",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T06:16:50Z",
-      "updated_at_utc": "2026-12-19T06:18:25Z",
+      "updated_at_utc": "2026-12-19T06:25:15.231Z",
       "submitted_at_utc": "2026-12-19T06:18:25Z",
       "result_branch": "main",
-      "result_commit": "411fe9f7afbee355316d769aa0563b114adefb5f"
+      "result_commit": "411fe9f7afbee355316d769aa0563b114adefb5f",
+      "review_file": "coordination/reviews/PC1X-156-157-acceptance-2026-12-19.md",
+      "completed_at_utc": "2026-12-19T06:25:15.231Z",
+      "review_note": "Accepted single declared panel/raw series: FX-A 200 Mix Chorus body56 raw 0/50/100, isolated contrasts and exact restore; no independent holdout, authenticated display, general codec or editing. CI 2/2; private inputs not rerun."
+    },
+    {
+      "id": "PC1X-158",
+      "title": "Ricercare una fonte indipendente per boot block ed entry OS1.01",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-153",
+        "PC1X-156"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-158-os101-boot-source.md",
+      "result_dir": "coordination/results/PC1X-158",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-159",
+      "title": "Estendere l'evidenza Program-common FX con un controllo indipendente e decoder dei punti osservati",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-134",
+        "PC1X-152",
+        "PC1X-157"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-159-fx-observed-points.md",
+      "result_dir": "coordination/results/PC1X-159",
+      "blocking_reason": null
+    },
+    {
+      "id": "PC1X-160",
+      "title": "Inventario strutturale dei Program factory OS1.01 per la scelta di risorse originali",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-144",
+        "PC1X-146",
+        "PC1X-149",
+        "PC1X-153",
+        "PC1X-154"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-160-os101-factory-structural-corpus.md",
+      "result_dir": "coordination/results/PC1X-160",
+      "blocking_reason": null
     }
   ]
 }
