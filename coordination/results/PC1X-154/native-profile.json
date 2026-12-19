@@ -1,0 +1,16 @@
+{
+  "schema_version": "pc1x-native-calibration/1",
+  "target": "PC1X OS 1.01 official update",
+  "archive_sha256": "e89d48300790400af88ff2936fa0dbd373e9330268f411f7be689eed866422d1",
+  "image_sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+  "transport_blocks": 27,
+  "factory_objects": 1757,
+  "family_133_objects": 355,
+  "primary_programs": 128,
+  "ampenv_registration_static_target": "matched",
+  "startup_chain": "unverified",
+  "independent_holdout": "unavailable",
+  "runtime_mapping": "unverified",
+  "replay_enabled": false,
+  "editing_authorized": false
+}
