@@ -3634,7 +3634,7 @@
       "result_branch": "main",
       "result_commit": "5e2cb79ef5f25649499e2021fa251b1986d9094a",
       "review_file": "coordination/reviews/PC1X-163.md",
-      "review_note": "changes_requested: 128/128 Primary e 353/355 risorse identiche riprodotte, ma program=118 è indice 1-based, non ID originario. Correggere report/manifest/summary con program=Tripkit/Trashkit, primary_index=118, program_id=43126 (0xA876), layer2/risorsa241; aggiornare hash e probe fino a PASS. Nessuna nuova ricerca."
+      "review_note": "changes_requested: 128/128 Primary e 353/355 risorse identiche riprodotte, ma program=118 è indice 1-based, non ID originario. Correggere report/manifest/summary con program=Tripkit/Trashkit, primary_index=118, program_id=43126 (0xA876), layer2/risorsa241; aggiornare hash e probe fino a PASS. Gate review 12/12 su 1661492; nessuna nuova ricerca."
     }
   ]
 }

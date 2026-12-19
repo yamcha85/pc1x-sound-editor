@@ -1227,7 +1227,7 @@
       "id": "C-PC1X-079",
       "title": "Review del confronto integrale PC1X-163",
       "priority": 0,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-078"
       ],
@@ -1236,9 +1236,11 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-079",
       "created_at_utc": "2026-12-19T21:09:07Z",
       "claimed_at_utc": "2026-12-19T21:09:07Z",
-      "updated_at_utc": "2026-12-19T21:09:07Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "updated_at_utc": "2026-12-19T21:13:24Z",
+      "completed_at_utc": "2026-12-19T21:13:24Z",
+      "blocking_reason": null,
+      "result_commit": "16614923150b8c5ef8b13b66675acbbfa009e8bf",
+      "evidence": "changes_requested: confronto riprodotto 128/128 Primary e 353/355 risorse identiche; program=118 è indice, non ID. Richiesto Tripkit/Trashkit primary_index118 program_id43126/0xA876. Probe FAIL_PROGRAM_IDENTITY_LABEL; gate 12/12 su 1661492, 498 passati/2 skip, build Android PASS; 0 promozioni."
     }
   ]
 }

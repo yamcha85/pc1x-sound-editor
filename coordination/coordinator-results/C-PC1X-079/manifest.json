@@ -1,0 +1,62 @@
+{
+  "task": "C-PC1X-079",
+  "review_of": "PC1X-163",
+  "base_main": "489770f1955ca1611ba1569c26078d513544ff1c",
+  "reviewed_source_commit": "5e2cb79ef5f25649499e2021fa251b1986d9094a",
+  "review_commit": "16614923150b8c5ef8b13b66675acbbfa009e8bf",
+  "tested_source_commit": "16614923150b8c5ef8b13b66675acbbfa009e8bf",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "decision": "changes_requested",
+    "pc1x_163_status": "pending",
+    "programs_identical": 128,
+    "resources_common": 355,
+    "resources_identical": 353,
+    "resources_different": {
+      "241": [21],
+      "242": [23, 330]
+    },
+    "exclusive_202_lengths": [160, 564],
+    "identity_defect": "program_index_reported_as_original_id",
+    "required_reference": {
+      "program": "Tripkit/Trashkit",
+      "primary_index": 118,
+      "program_id": 43126,
+      "layer": 2,
+      "field": "keymap_id_candidate",
+      "id": 241
+    },
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "original_audit_replay": "detail.json and summary.json regenerated with unchanged hashes",
+    "review_probe": "FAIL_PROGRAM_IDENTITY_LABEL, exit 1; all binary comparison checks passed",
+    "gate": "PASS 12/12",
+    "gate_head": "16614923150b8c5ef8b13b66675acbbfa009e8bf",
+    "python": "498 passed, 2 skipped (500 collected)",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; no emulator or instrumented execution",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-8lqv9okd",
+    "ci": "NOT RUN: GitHub CLI unavailable",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/reviews/PC1X-163.md",
+      "storage": "git",
+      "bytes": 2823,
+      "sha256": "ccc76252d7f4924f4977ebfe7a0b6a3a7e04f6bae0d446a91ee6a8dbac1b0982"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-079/REPORT.md",
+      "storage": "git",
+      "bytes": 1909,
+      "sha256": "5c1c0f2fc44ec70d0cdc8bdb8284340da808614340ccb6ed903c1e987921466f"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-079/verify_review.py",
+      "storage": "git",
+      "bytes": 7394,
+      "sha256": "6144454aae6ac770da89e963815e678683cf9b3ec4e5408496397772da02fab0"
+    }
+  ]
+}
