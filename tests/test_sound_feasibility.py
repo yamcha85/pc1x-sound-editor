@@ -1,4 +1,5 @@
 import copy
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -12,7 +13,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 from tools.assess_sound_feasibility import ATTACK, KEYMAP, SCHEMAS, assess
 from tools.inspect_sound import FACTORY, FACTORY_101, FACTORY_101_SHA256, catalog_fields, extend_layer, layer_profile
 from tools.pc1x_discovery.engine import strict_load
+from tools.pc1x_discovery.frq_firmware_anchor import PC1_SHA
 from tools.plan_sound_recipe import BriefError
+
+LOCAL_SOLAR = (Path(os.environ["LOCALAPPDATA"]) / "Pc1xResearch/PC1X-161/Solar-Lead.json"
+               if os.environ.get("LOCALAPPDATA") else None)
 
 
 def profile(name):
@@ -21,7 +26,7 @@ def profile(name):
     extend_layer(layer, raw, catalog_fields(), "Kurzweil PC1X", "2.02", FACTORY)
     return {"schema_version": "pc1x-sound-inspection/2", "editing_authorized": False,
             "comparison": None, "program": {"program": name, "model": "Kurzweil PC1X", "os": "2.02",
-                                           "format": FACTORY, "input_sha256": "0" * 64,
+                                           "format": FACTORY, "input_sha256": PC1_SHA,
                                            "provenance": ["Synthetic"], "layers": [layer]}}
 
 
@@ -69,6 +74,33 @@ class SoundFeasibilityTest(unittest.TestCase):
         self.profiles[0]["program"]["os"] = "2.02"
         with self.assertRaisesRegex(BriefError, "identity"):
             self.assessment()
+        self.profiles[0]["program"].update(format=FACTORY, os="1.01")
+        for layer in self.profiles[0]["program"]["layers"]:
+            for field in layer["fields"].values():
+                field["context"]["format"] = FACTORY
+        with self.assertRaisesRegex(BriefError, "identity"):
+            self.assessment()
+
+    @unittest.skipUnless(LOCAL_SOLAR is not None and LOCAL_SOLAR.is_file(),
+                         "local PC1X-161 Solar Lead OS 1.01 profile required")
+    def test_real_os101_solar_rejects_os202_format_relabel(self):
+        solar = strict_load(LOCAL_SOLAR)
+        program = solar["program"]
+        self.assertEqual((program["format"], program["os"], program["input_sha256"]),
+                         (FACTORY_101, "1.01", FACTORY_101_SHA256))
+        self.assertTrue(self.validator.is_valid(solar))
+        self.assertTrue(all(prediction["status"] == "unknown"
+                            for layer in program["layers"] for prediction in layer["predictions"].values()))
+        program["format"] = FACTORY
+        for layer in program["layers"]:
+            for field in layer["fields"].values():
+                field["context"]["format"] = FACTORY
+        self.assertTrue(self.validator.is_valid(solar))
+        with self.assertRaisesRegex(BriefError, "profile identity"):
+            assess(self.brief, [solar, self.profiles[1]], self.atlas, self.validator)
+        program.update(os="2.02", input_sha256=PC1_SHA)
+        with self.assertRaisesRegex(BriefError, "field context identity"):
+            assess(self.brief, [solar, self.profiles[1]], self.atlas, self.validator)
 
     def test_rejects_incompatible_brief_and_missing_atlas_field(self):
         self.brief["characteristics"]["family"] = "lead"
@@ -85,7 +117,7 @@ class SoundFeasibilityTest(unittest.TestCase):
             self.assessment()
         self.profiles[0]["program"]["layers"][0]["fields"][KEYMAP] = field
         field["context"]["os"] = "UNKNOWN"
-        with self.assertRaisesRegex(BriefError, "disagrees"):
+        with self.assertRaisesRegex(BriefError, "field context identity"):
             self.assessment()
 
     def test_export_is_rejected_at_brief_and_cli_boundaries(self):

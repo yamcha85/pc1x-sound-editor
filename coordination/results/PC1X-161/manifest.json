@@ -1,27 +1,32 @@
 {
   "task": "PC1X-161",
-  "base_main": "a64a188",
-  "tested_source_commit": "494dcc0892f1d23d9682bb6df2887cd0558e54c2",
+  "base_main": "63f4163",
+  "tested_source_commit": "e6fa1848190b5bf7071931dba39f4b8549d0ea1e",
   "results": {
     "status": "GO_SCOPED_FACTORY_INSPECTION",
     "profiles": 3,
     "authorized": 0,
     "requirements": 6,
-    "editing_authorized": false
+    "editing_authorized": false,
+    "factory_identity": "FAIL_CLOSED_OS101_OS202_PROGRAM_AND_FIELD_CONTEXTS"
   },
   "verification": {
     "gate": "PASS 12/12",
-    "python": "497 passed, 2 skipped",
+    "python": "499 passed, 2 skipped (501 collected)",
     "android": "PASS unit and debug/instrumentation builds",
-    "focused_tests": 17,
-    "real_schemas": "v1/v2 PASS"
+    "focused_tests": "18/18 PASS",
+    "review_probe": "coordination/coordinator-results/C-PC1X-077/verify_review.py PASS",
+    "real_schemas": "v1/v2 PASS",
+    "os101_runtime_predictions": "unknown",
+    "os202_regression_profiles": 2,
+    "authorized_operations": 0
   },
   "artifacts": [
     {
       "path": "coordination/results/PC1X-161/REPORT.md",
       "storage": "git",
-      "bytes": 1505,
-      "sha256": "decf23b4b7715c8d019edb56dae47bedf9474c69eb377e9fd556144da37dea02"
+      "bytes": 2689,
+      "sha256": "183779568b7dfd858596ffeebd2b5b60a588d1ab50a252887a96f120c9910477"
     },
     {
       "path": "tools/inspect_sound.py",
@@ -32,8 +37,8 @@
     {
       "path": "tools/assess_sound_feasibility.py",
       "storage": "git",
-      "bytes": 6815,
-      "sha256": "db3943bc14c0a73155f4acdddcfe872414348ad42272b575e0a88a6d61be2d88"
+      "bytes": 7627,
+      "sha256": "56bd0e2d3d6bc21c02be3a127095a18cd13369c34a9dcdb7a1a9f7cf92855a1c"
     },
     {
       "path": "schemas/pc1x-sound-inspection-v1.schema.json",
@@ -50,8 +55,8 @@
     {
       "path": "tests/test_sound_feasibility.py",
       "storage": "git",
-      "bytes": 4969,
-      "sha256": "b1291cf0468965a21fabccb1a44f4e87e9474384e471203f7cc43443673cc46a"
+      "bytes": 6815,
+      "sha256": "a6e8d3528dea95a9e3d6bd58bce60031cd0b1adc7a766da321a76efadbcb903b"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/Solar-Lead.json",
