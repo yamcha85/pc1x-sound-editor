@@ -3422,7 +3422,7 @@
       "id": "PC1X-155",
       "title": "Breakthrough OS1.01: individuare il primo consumer del filtro con due A/B reali archiviati",
       "priority": 0,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "PC1X-060",
         "PC1X-116",
@@ -3436,7 +3436,10 @@
       "result_dir": "coordination/results/PC1X-155",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-19T05:57:53Z",
-      "updated_at_utc": "2026-12-19T05:57:53Z"
+      "updated_at_utc": "2026-12-19T05:58:47Z",
+      "submitted_at_utc": "2026-12-19T05:58:47Z",
+      "result_branch": "main",
+      "result_commit": "a0cf2c9a4ea718bc16eb7d33cf925d99141cf1c2"
     }
   ]
 }

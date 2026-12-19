@@ -1,0 +1,26 @@
+{
+  "task": "PC1X-155",
+  "base_main": "1eaa267",
+  "tested_source_commit": "a0cf2c9a4ea718bc16eb7d33cf925d99141cf1c2",
+  "results": {
+    "status": "STOP_CALIBRATED_RUNTIME_ROOT_UNAVAILABLE",
+    "baseline_matches": true,
+    "variants": 2,
+    "exact_restores": 2,
+    "replays": 0,
+    "editing_authorized": false
+  },
+  "verification": {
+    "gate": "PASS 11/11",
+    "python": "493 passed, 2 skipped",
+    "android": "NOT RUN documentation-only"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-155/REPORT.md",
+      "storage": "git",
+      "bytes": 1317,
+      "sha256": "dc9b85d5b090938c511d642d3e05995f2349839154b30af0756004917c463794"
+    }
+  ]
+}
