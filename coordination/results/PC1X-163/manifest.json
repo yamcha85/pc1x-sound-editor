@@ -1,6 +1,6 @@
 {
   "task": "PC1X-163",
-  "base_main": "5bc9888",
+  "base_main": "63f41639baa6b84db51acd247b092601a2220b0a",
   "tested_source_commit": "5e2cb79ef5f25649499e2021fa251b1986d9094a",
   "results": {
     "status": "GO_EXACT_BOUNDED_RECORD_COMPARISON",
@@ -60,7 +60,9 @@
     },
     "changed_resource_references": [
       {
-        "program": 118,
+        "program": "Tripkit/Trashkit",
+        "primary_index": 118,
+        "program_id": 43126,
         "layer": 2,
         "field": "keymap_id_candidate",
         "id": 241
@@ -88,26 +90,26 @@
     {
       "path": "coordination/results/PC1X-163/REPORT.md",
       "storage": "git",
-      "bytes": 2573,
-      "sha256": "a3ead5b4e8f363b5f8829e1f975f76b0d39dedecf949578319cc648df61b3958"
+      "bytes": 2676,
+      "sha256": "89f1a11266f4ba3cbb747433d223169252d595a84ca0339a3478144489311265"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-163-audit.py",
       "storage": "local_only",
-      "bytes": 4550,
-      "sha256": "65fb9478fc92671a22941104b5d3ca65a6164a83989b7d52e3f22e9a35905272"
+      "bytes": 4690,
+      "sha256": "c52823480d65b77fe24112a90a772293e01d1c48e1b5c8b08f4b9c57d870ae08"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-163/detail.json",
       "storage": "local_only",
-      "bytes": 62885,
-      "sha256": "b7de85c464f484358af7faa89fb43249385c6acb516cc06d5fdfacdd400da1ab"
+      "bytes": 62961,
+      "sha256": "48710bf318893ca930f426667294742e667884073b80eea83c57518d9e8c8e49"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-163/summary.json",
       "storage": "local_only",
-      "bytes": 1597,
-      "sha256": "4f9bf409f7d62c34b11d3584c5b3bbf5a5d3588b2a27341af15f5720cc93ac18"
+      "bytes": 1669,
+      "sha256": "ff1aad248bc21680d4b330724e1e140f700ac1d9f8023e5c02fb348f643dfba3"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",

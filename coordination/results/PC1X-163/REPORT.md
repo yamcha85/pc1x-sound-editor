@@ -7,7 +7,7 @@
 | Program Primary | 128 | 128 | 0 | 0 |
 | Famiglia 133, ID comuni | 355 | 353 | 2 | 0 |
 
-Il confronto include intestazione e contenuto integralmente, senza normalizzazione. I due record differenti hanno lunghezza 3.122 e 692 byte. Le differenze rispetto all'inizio dei rispettivi record sono all'offset 21 per ID 241 e agli offset 23 e 330 per ID 242. I valori raw e i diff rimangono nel dettaglio locale. Tra i 128 Primary, un selettore principale candidato del layer 2 del Program con ID numerico 118 fa riferimento a ID 241. Questo identifica una possibile priorità di studio: il record Program identico può rimandare a una risorsa diversa tra le due immagini. Il significato dei tre byte e l'effetto sul suono restano ignoti.
+Il confronto include intestazione e contenuto integralmente, senza normalizzazione. I due record differenti hanno lunghezza 3.122 e 692 byte. Le differenze rispetto all'inizio dei rispettivi record sono all'offset 21 per ID 241 e agli offset 23 e 330 per ID 242. I valori raw e i diff rimangono nel dettaglio locale. Tra i 128 Primary, il Program **Tripkit/Trashkit**, in posizione Primary 1-based **118** e con `program_id` **43126** (`0xA876`), fa riferimento alla risorsa **ID 241** tramite il campo `keymap_id_candidate` del **layer 2**. Questo identifica una possibile priorità di studio: il record Program identico può rimandare a una risorsa diversa tra le due immagini. Il significato dei tre byte e l'effetto sul suono restano ignoti.
 
 I due record esclusivi 2.02 sono delimitati e misurano 564 e 160 byte. Il 160 non aveva rilevato riferimenti principali o secondari dai 128 Primary esaminati. Nessun timbro è stato attribuito a questi record.
 
