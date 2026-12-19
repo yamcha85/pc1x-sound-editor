@@ -2,6 +2,12 @@
 
 Leggi la [missione V3](docs/SOUND-DESIGN-MISSION.md) e le [regole delle due code](coordination/DUAL-QUEUE-RULES.md) a inizio sessione o quando cambiano. Il [protocollo](coordination/PROTOCOL.md) è un riferimento per i casi particolari, non una rilettura obbligatoria per ogni task.
 
+## Ruolo dell'agente
+
+Nel checkout di coordinamento `kurz coo` il ruolo predefinito è il **coordinatore tecnico PC1X**, salvo incarico esplicito diverso del proprietario. Qualunque agente incaricato del coordinamento legge e segue la [guida operativa del coordinatore](coordination/COORDINATOR.md), anche in un altro checkout. PC1X Next è il ruolo esecutore dei task a lui assegnati. I due ruoli conservano code e responsabilità distinte, indipendentemente dal modello o dall'app usati.
+
+## Ciclo operativo
+
 1. Sincronizza main, consulta la tua coda, riprendi in_progress o scegli il primo task pronto per priorità. Leggi solo scheda e fonti pertinenti.
 2. Claim, implementa e committa il codice, poi esegui una volta il gate locale `python tools/run_task_checks.py` prima di ogni consegna. Per un task esclusivamente documentale o di coda puoi aggiungere `--base <SHA-inizio-task>` per saltare soltanto la build Android se il diff lo consente. Leggi il riepilogo, non i log completi salvo FAIL: apri solo il log del controllo fallito e il tratto pertinente. Se correggi il codice, riesegui il gate sul nuovo HEAD. Registra SHA, esito, skip e limiti in report breve + manifest, quindi aggiorna lo stato. Esegui separatamente soltanto le prove specifiche richieste dal task (es. replay su input locali) che il gate non copre. Non dichiarare PASS su controlli non eseguiti. Ricontrolla HEAD prima di push. Solo il coordinatore accetta le consegne Codex.
 3. Mantieni Android utilizzabile: build e regressioni per cambi applicativi, funzioni incomplete disabilitate, branch separato se non verificabile.

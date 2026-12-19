@@ -7,6 +7,7 @@ Editor parametrico completo per tablet Android: la PC1X genera il suono, l'utent
 - [Roadmap operativa](docs/roadmap.md)
 - [Bacheca](coordination/WORKBOARD.md)
 - [Istruzioni agenti](AGENTS.md)
+- [Guida e passaggio di consegne del coordinatore](coordination/COORDINATOR.md)
 
 ## Limiti attuali
 56 campi candidati nell'[atlante v0.14](schemas/pc1x-layer-field-atlas-v0.14.json), 0 autorizzati alla scrittura generica. I controlli documentali supplementari non provano indirizzi binari o editabilità. PC2 non prova PC1X; OS1.01 non prova OS2.02. Nessuna prova fisica o MIDI outbound senza consenso specifico.
