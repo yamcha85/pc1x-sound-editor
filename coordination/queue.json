@@ -3644,7 +3644,7 @@
       "id": "PC1X-164",
       "title": "Android: ispezione read-only dei profili factory OS1.01",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-143",
         "PC1X-145",
@@ -3655,8 +3655,9 @@
       "result_dir": "coordination/results/PC1X-164",
       "blocking_reason": null,
       "created_at_utc": "2026-12-20T08:06:40Z",
-      "claimed_at_utc": null,
-      "updated_at_utc": "2026-12-20T08:06:40Z"
+      "claimed_at_utc": "2026-12-20T08:11:25Z",
+      "updated_at_utc": "2026-12-20T08:11:25Z",
+      "result_branch": "codex/pc1x-164-android-os101"
     }
   ]
 }
