@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 PYTHON = sys.executable
@@ -18,35 +19,65 @@ def git(*args):
     ).decode("utf-8", errors="replace").strip()
 
 
-def android_needed(base):
-    # Without a known task-start commit, be conservative.
-    if not base:
+QUEUE_FILES = {
+    "coordination/queue.json",
+    "coordination/coordinator-queue.json",
+    "coordination/hardware-queue.json",
+}
+
+
+def metadata_path(path):
+    """Only passive documents and delivery metadata qualify for focused checks."""
+    if path.endswith(".md") or path in QUEUE_FILES:
         return True
+    parts = path.split("/")
+    return (len(parts) >= 4 and parts[0] == "coordination"
+            and parts[1] in {"results", "coordinator-results"}
+            and parts[-1] == "manifest.json")
+
+
+def changed_metadata(base):
+    """Return a non-empty metadata-only diff, or None for the full fail-safe gate."""
+    if not base or not re.fullmatch(r"[0-9a-fA-F]{40}", base):
+        return None
     try:
-        # Validate a task-start ancestor, not a moving branch name.
-        if not re.fullmatch(r"[0-9a-fA-F]{40}", base):
-            return True
         subprocess.check_call(
             ["git", "-C", str(ROOT), "merge-base", "--is-ancestor", base, "HEAD"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
         paths = git("diff", "--name-only", "--no-renames", base, "--").splitlines()
         paths += git("ls-files", "--others", "--exclude-standard").splitlines()
-        # Shared code, contracts, fixtures or build configuration may affect Android.
-        # Only known documentation/coordination-only changes can skip the build.
-        return any(not (p.endswith(".md") or p.startswith("coordination/tasks/")
-                        or p.startswith("coordination/coordinator-tasks/")
-                        or p in ("coordination/queue.json",
-                                 "coordination/coordinator-queue.json",
-                                 "coordination/hardware-queue.json"))
-                   for p in paths)
+        return paths if paths and all(metadata_path(path) for path in paths) else None
     except (OSError, subprocess.SubprocessError):
-        return True
+        return None
 
 
-def plan(build_android):
+def android_needed(base):
+    return changed_metadata(base) is None
+
+
+def plan(build_android, metadata=None):
     def py(*args):
         return [PYTHON, *args]
+    if metadata is not None:
+        steps = []
+        json_paths = [path for path in metadata if path.endswith(".json")]
+        if json_paths:
+            steps.append(("metadata-json", py(
+                "-c",
+                "import json,sys; from pathlib import Path; "
+                "[json.loads(Path(p).read_text(encoding='utf-8')) for p in sys.argv[1:]]",
+                *json_paths,
+            ), ROOT))
+        steps.extend([
+            ("coordination-queue", py(
+                "-m", "unittest", "discover", "-s", "tests", "-p", "test_coordination_queue.py", "-q"
+            ), ROOT),
+            ("coordinator-queue", py(
+                "-m", "unittest", "discover", "-s", "tests", "-p", "test_coordinator_queue.py", "-q"
+            ), ROOT),
+        ])
+        return steps
     steps = [
         ("test-dependencies", py("-c", "import capstone, jsonschema"), ROOT),
         ("python-tests", py("-m", "unittest", "discover", "-s", "tests", "-q"), ROOT),
@@ -77,6 +108,7 @@ def plan(build_android):
 
 
 def run_step(name, command, cwd, logs):
+    started = time.monotonic()
     path = logs / (name + ".log")
     with path.open("xb") as output:
         try:
@@ -85,7 +117,7 @@ def run_step(name, command, cwd, logs):
         except OSError as exc:
             output.write((str(exc) + "\n").encode("utf-8", errors="replace"))
             rc = 127
-    return rc
+    return rc, time.monotonic() - started
 
 
 def test_count(log):
@@ -115,19 +147,24 @@ def main():
     except (OSError, subprocess.SubprocessError):
         print(f"FAIL: cannot identify Git checkout; logs={logs}")
         return 2
-    build_android = android_needed(args.base)
-    print(f"HEAD={head} dirty={str(dirty).lower()} logs={logs}", flush=True)
+    metadata = changed_metadata(args.base)
+    build_android = metadata is None
+    scope = "metadata-only" if metadata is not None else "full"
+    print(f"HEAD={head} dirty={str(dirty).lower()} scope={scope} logs={logs}", flush=True)
     failed = []
-    steps = plan(build_android)
+    steps = plan(build_android, metadata)
     for name, command, cwd in steps:
-        rc = run_step(name, command, cwd, logs)
+        rc, seconds = run_step(name, command, cwd, logs)
         if rc:
             failed.append(name)
-        detail = test_count(logs / (name + ".log")) if name == "python-tests" else ""
-        print(f"{name}: {'PASS' if rc == 0 else 'FAIL (exit ' + str(rc) + ')'}{detail}",
-              flush=True)
+        detail = (test_count(logs / (name + ".log"))
+                  if name in {"python-tests", "coordination-queue", "coordinator-queue"} else "")
+        print(f"{name}: {'PASS' if rc == 0 else 'FAIL (exit ' + str(rc) + ')'} "
+              f"({seconds:.1f}s){detail}", flush=True)
+    if metadata is not None:
+        print("full-suite: NOT RUN (metadata-only diff; omit --base for the full gate)", flush=True)
     if not build_android:
-        print("android: NOT RUN (documentation/queue-only diff)", flush=True)
+        print("android: NOT RUN (metadata-only diff)", flush=True)
     print(f"RESULT: {'FAIL' if failed else 'PASS'} "
           f"{len(steps)-len(failed)}/{len(steps)} checks; "
           f"failed={','.join(failed) or 'none'}; logs={logs}", flush=True)

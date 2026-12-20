@@ -46,7 +46,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def build():
+def build(output_dir=OUT):
     atlas = load(ATLAS_PATH)
     proof = load(PROOF_PATH)
     allow = load(ALLOW_PATH)
@@ -138,8 +138,8 @@ def build():
             "historical_device_readback_is_reported_not_independently_reproduced": True,
         },
     }
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "parameter-gap-inventory.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "parameter-gap-inventory.json").write_text(json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = [
         "# PC1X-047 — gap analysis del catalogo parametri",
@@ -173,7 +173,7 @@ def build():
         "",
         "Eseguire `python -m unittest tests.test_parameter_discovery_inventory -v`. Il test controlla unicità e riferimenti degli ID, copertura senza duplicati, dieci verifiche e zero campi scrivibili.",
     ]
-    (OUT / "REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (output_dir / "REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

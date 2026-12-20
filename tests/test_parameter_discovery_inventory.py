@@ -1,6 +1,7 @@
 import hashlib
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,13 +14,26 @@ import build_parameter_gap_inventory
 class ParameterDiscoveryInventoryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        build_parameter_gap_inventory.build()
-        cls.inventory = json.loads(
-            (ROOT / "coordination/results/PC1X-047/parameter-gap-inventory.json").read_text(encoding="utf-8")
+        cls.historical_paths = (
+            ROOT / "coordination/results/PC1X-047/REPORT.md",
+            ROOT / "coordination/results/PC1X-047/parameter-gap-inventory.json",
         )
+        cls.historical_bytes = {path: path.read_bytes() for path in cls.historical_paths}
+        cls.temporary = tempfile.TemporaryDirectory(prefix="pc1x-047-inventory-")
+        output = Path(cls.temporary.name) / "PC1X-047"
+        build_parameter_gap_inventory.build(output_dir=output)
+        cls.inventory = json.loads((output / "parameter-gap-inventory.json").read_text(encoding="utf-8"))
         cls.atlas = json.loads((ROOT / "schemas/pc1x-layer-field-atlas-v0.14.json").read_text(encoding="utf-8"))
         cls.proof = json.loads((ROOT / "evidence/pc1x-field-proof-cards-v0.1.json").read_text(encoding="utf-8"))
         cls.allow = json.loads((ROOT / "evidence/pc1x-edit-allowlist-matrix-v0.14.json").read_text(encoding="utf-8"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.temporary.cleanup()
+
+    def test_temporary_build_preserves_historical_git_artifacts(self):
+        for path, original in self.historical_bytes.items():
+            self.assertEqual(original, path.read_bytes(), str(path))
 
     def test_groups_cover_each_source_field_once(self):
         ids = [field_id for group in self.inventory["groups"] for field_id in group["field_ids"]]
