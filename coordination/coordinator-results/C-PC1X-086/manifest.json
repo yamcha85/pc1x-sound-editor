@@ -1,7 +1,7 @@
 {
   "task": "C-PC1X-086",
   "base_main": "7ec299297bbd729506ee2d789b13097219d7b073",
-  "tested_source_commit": "PENDING",
+  "tested_source_commit": "e371dc62c9da1db84449cc64d78fedaea56de839",
   "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
   "results": {
     "status": "GO_DSP1_ALMOST_PARTITIONED",
@@ -25,6 +25,10 @@
       "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
     },
     "determinism": "two full extractions compared equal",
+    "gate": "PASS 12/12 on e371dc62c9da1db84449cc64d78fedaea56de839",
+    "gate_python": "510 passed, 2 skipped (512 collected)",
+    "gate_android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; compilation only",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-0i2urf9g",
     "hardware_midi_audio": "NOT RUN",
     "ci": "NOT RUN (unavailable)",
     "allowlist_promotions": 0
