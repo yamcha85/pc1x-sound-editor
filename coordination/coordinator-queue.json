@@ -1260,6 +1260,23 @@
       "blocking_reason": null,
       "result_commit": "c5cdb59e3d2e018ed971b125838adfb60441f3b8",
       "evidence": "GO strutturale: nomi invariati; risorsa 241 solo residuo intestazione e payload identico; 242 residuo e un byte payload relativo 306. 355 record comuni, controlli 174/274 e 5 test mirati PASS; gate 12/12, 501 test passati, 2 skip, build Android PASS; nessuna prova hardware/audio o promozione."
+    },
+    {
+      "id": "C-PC1X-081",
+      "title": "Review delimitata dell'adapter PC1X-054",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-080"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-081-review-pc1x-054.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-081",
+      "created_at_utc": "2026-12-20T07:52:00Z",
+      "claimed_at_utc": "2026-12-20T07:52:00Z",
+      "updated_at_utc": "2026-12-20T07:52:00Z",
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
