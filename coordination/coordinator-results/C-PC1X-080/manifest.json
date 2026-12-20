@@ -1,0 +1,45 @@
+{
+  "task": "C-PC1X-080",
+  "base_main": "0cd25d4",
+  "preregistration_commit": "1ff1b72",
+  "tested_source_commit": "c5cdb59e3d2e018ed971b125838adfb60441f3b8",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "status": "GO_SCOPED_REGION_CLASSIFICATION",
+    "records_common": 355,
+    "records_identical": 353,
+    "different_resource_ids": [241, 242],
+    "resource_241": {"record_offsets": [21], "regions": ["header_remainder"], "name_changed": false, "payload_changed": false, "payload_start": 22},
+    "resource_242": {"record_offsets": [23, 330], "regions": ["header_remainder", "payload"], "name_changed": false, "payload_changed": true, "payload_start": 24, "payload_relative_offset": 306},
+    "control_ids": [174, 274],
+    "runtime_audio_semantics": "UNKNOWN",
+    "editing_authorized": false
+  },
+  "verification": {
+    "real_input_analysis": "PASS: pinned images, 355 common records, controls and three differences",
+    "focused_tests": "PASS 5/5",
+    "gate": "PASS 12/12",
+    "gate_head": "c5cdb59e3d2e018ed971b125838adfb60441f3b8",
+    "python": "501 passed, 2 skipped (503 collected)",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; no instrumented execution",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/opencode/pc1x-checks-29clngxq",
+    "documentary_name_lookup": "NOT RUN: both names unchanged",
+    "ci": "NOT VERIFIED",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {"path": "coordination/coordinator-tasks/C-PC1X-080-resource-version-difference-regions.md", "storage": "git", "bytes": 2803, "sha256": "7378574d4fdbe7795280120a779dcd1c7f5587c386993c301073ccab7f0a19f9"},
+    {"path": "coordination/coordinator-results/C-PC1X-080/preregistration.md", "storage": "git", "bytes": 2163, "sha256": "635a4622fa615af224f8a75774531955f45cf0f86172e6980d58146798c2c9ea"},
+    {"path": "coordination/coordinator-results/C-PC1X-080/REPORT.md", "storage": "git", "bytes": 2929, "sha256": "25c7fe79a8641c419020ae11082313c3db32a32421b5f917068b0c9176916308"},
+    {"path": "coordination/coordinator-results/C-PC1X-080/analyze_resources.py", "storage": "git", "bytes": 7170, "sha256": "5da6ec6e09e3a5f9ad642cbeb54109f5de967f7d1ed69687fb3888f1c12d3b6b"},
+    {"path": "tools/inspect_pc1_resource.py", "storage": "git", "bytes": 8159, "sha256": "6198bfa6841f85a6708257297855165d4c5a819e332e1ba1f4510400b7fae5b3"},
+    {"path": "tests/test_inspect_pc1_resource.py", "storage": "git", "bytes": 4468, "sha256": "95b62c99fecaa3ea650f755934bc5ca419891b358f8d45e2274a66110cf6c3d7"},
+    {"path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-080-final-check/summary.json", "storage": "local_only", "bytes": 1639, "sha256": "ebdc8dae5eb18f97295d354943882f644a1fa84b0c0c071f893269f82e064a60"},
+    {"path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-080-final-check/detail.json", "storage": "local_only", "bytes": 915, "sha256": "1e783587cc5ad4ccdd8fd5988bca83a187d3b92484bb5f864057f02697d51215"}
+  ],
+  "pinned_inputs": [
+    {"path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin", "storage": "local_only", "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"},
+    {"path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin", "storage": "local_only", "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"},
+    {"path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json", "storage": "local_only", "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"}
+  ]
+}
