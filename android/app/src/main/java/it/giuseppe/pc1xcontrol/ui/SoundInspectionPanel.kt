@@ -126,7 +126,8 @@ private fun InspectionProgramHeader(program: InspectionProgram) {
     Text(program.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("inspection-program-name"))
     Text("${program.model} · OS ${program.os}", style = MaterialTheme.typography.bodyMedium)
     val format = when (program.format) {
-        "pinned_pc1_os202_primary_compact" -> "Primary compatto"
+        "pinned_pc1_os101_primary_compact" -> "Primary compatto OS 1.01"
+        "pinned_pc1_os202_primary_compact" -> "Primary compatto OS 2.02"
         else -> "Form 1 espanso"
     }
     Text("Formato dichiarato: $format", style = MaterialTheme.typography.bodySmall)

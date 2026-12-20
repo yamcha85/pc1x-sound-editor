@@ -38,6 +38,22 @@ mantiene la selezione precedente. Il confronto legge al massimo 1500 byte per fi
 non modifica i file né invia dati MIDI. Il selettore richiede sorgenti locali, ma
 Android può consentire anche provider esterni che ignorano questa indicazione.
 
+## Ispezionare i profili factory OS 1.01 e 2.02
+
+In **Advanced → PARAMS → ISPEZIONE TIMBRO**, tocca **Apri rapporto JSON** e scegli un rapporto
+`pc1x-sound-inspection/2` tramite il selettore Android. I profili factory OS 1.01 mostrano 18 campi
+raw per layer; i layer disponibili sono quelli dichiarati dal documento. L'header distingue
+**Primary compatto OS 1.01** da **Primary compatto OS 2.02** e riporta modello, OS e provenienza
+dichiarata. I percorsi Form 1 e i rapporti v1 già supportati restano disponibili.
+
+Per entrambi i factory pinned, formato, OS e SHA-256 dell'immagine dichiarata devono corrispondere
+alla coppia 1.01 oppure 2.02; un'identità incoerente viene rifiutata prima di sostituire il rapporto
+aperto. Anche un rifiuto o l'annullamento del selettore conserva l'ultimo rapporto valido. Nei profili
+factory OS 1.01 i riferimenti sono soltanto raw e previsioni del compilatore e istruzione statica
+restano **UNKNOWN**: non vengono ereditati lookup modellati, etichette PC2 o semantica da OS 2.02.
+La consultazione non modifica il documento, non promuove capability e non abilita editing, MIDI o
+trasferimenti. La provenienza resta una dichiarazione del rapporto, non una prova sul dispositivo.
+
 ## Avvio
 
 1. Collegare PC1X, interfaccia USB-MIDI e tablet.

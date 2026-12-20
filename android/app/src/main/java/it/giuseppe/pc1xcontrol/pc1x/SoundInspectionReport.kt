@@ -112,14 +112,34 @@ internal class SoundInspectionTooLarge(val limitBytes: Int) : IllegalArgumentExc
 
 /** Validates the CLI report. None of its assertions set device capabilities. */
 internal object SoundInspectionDecoder {
-    private const val FACTORY = "pinned_pc1_os202_primary_compact"
+    private enum class FactoryIdentity(val os: String, val format: String, val inputSha256: String) {
+        OS101(
+            "1.01",
+            "pinned_pc1_os101_primary_compact",
+            "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+        ),
+        OS202(
+            "2.02",
+            "pinned_pc1_os202_primary_compact",
+            "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+        ),
+    }
+
     private val legacyFields = listOf(
         SoundInspectionField.LFO_PHASE, SoundInspectionField.LFO_SHAPE, SoundInspectionField.FUN_FUNCTION,
         SoundInspectionField.FUN_INPUT_A, SoundInspectionField.FUN_INPUT_B, SoundInspectionField.FILTER_COARSE,
     )
 
-    private data class ProfileContext(val model: String, val os: String, val format: String) {
-        val isFactory: Boolean get() = model == "Kurzweil PC1X" && os == "2.02" && format == FACTORY
+    private data class ProfileContext(
+        val model: String,
+        val os: String,
+        val format: String,
+        val inputSha256: String,
+    ) {
+        val factory: FactoryIdentity? get() = FactoryIdentity.entries.firstOrNull {
+            it.os == os && it.format == format && it.inputSha256 == inputSha256
+        }
+        val supportsOs202Evidence: Boolean get() = model == "Kurzweil PC1X" && factory == FactoryIdentity.OS202
     }
 
     private fun fieldCatalog(version: InspectionVersion) =
@@ -171,12 +191,23 @@ internal object SoundInspectionDecoder {
     ): InspectionProgram {
         obj.exact("program", "model", "os", "format", "input_sha256", "provenance", "layers")
         val name = obj.text("program")
+        val inputSha256 = obj.text("input_sha256")
+        require(inputSha256.matches(Regex("[0-9a-f]{64}")))
         val context = ProfileContext(
             obj.oneOf("model", "Kurzweil PC1X", "UNKNOWN"),
             obj.oneOf("os", "1.01", "2.02", "UNKNOWN"),
-            obj.oneOf("format", "observed_form1_expanded_290_232", FACTORY),
+            obj.oneOf(
+                "format",
+                "observed_form1_expanded_290_232",
+                FactoryIdentity.OS101.format,
+                FactoryIdentity.OS202.format,
+            ),
+            inputSha256,
         )
-        require(obj.text("input_sha256").matches(Regex("[0-9a-f]{64}")))
+        val relatedFactory = FactoryIdentity.entries.firstOrNull {
+            it.format == context.format || it.inputSha256 == context.inputSha256
+        }
+        require(relatedFactory == null || context.factory == relatedFactory)
         val layers = obj.getJSONArray("layers")
         require(layers.length() in 1..4)
         val decoded = List(layers.length()) { index ->
@@ -233,7 +264,8 @@ internal object SoundInspectionDecoder {
             require(it == "ADD.W" || it == "SUB.W")
             it as String
         }
-        require(context.isFactory && number == 1 || (lfo.value == null && funSelectors.value == null && instruction.value == null))
+        require(context.supportsOs202Evidence && number == 1 ||
+            (lfo.value == null && funSelectors.value == null && instruction.value == null))
         val layer = InspectionLayer(number, fieldValues, lfo, funSelectors, instruction, details.toMap())
         if (version == InspectionVersion.V2) checkPredictionInputs(name, layer)
         return layer
@@ -259,8 +291,9 @@ internal object SoundInspectionDecoder {
             val obj = refs.getJSONObject(index)
             obj.exact("class", "source", "scope")
             val type = InspectionReferenceClass.entries.firstOrNull { it.wire == obj.text("class") } ?: invalid()
+            if (context.factory == FactoryIdentity.OS101) require(type == InspectionReferenceClass.RAW)
             if (type == InspectionReferenceClass.MODELED_LOOKUP) {
-                require(context.isFactory && raw.value != null &&
+                require(context.supportsOs202Evidence && raw.value != null &&
                     (field == SoundInspectionField.KEYMAP_A || field == SoundInspectionField.DSP_ALGORITHM))
             }
             InspectionReference(type, obj.text("source"), obj.text("scope"))

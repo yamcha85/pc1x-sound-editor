@@ -2,6 +2,7 @@ package it.giuseppe.pc1xcontrol.pc1x
 
 import java.io.ByteArrayInputStream
 import java.io.File
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
@@ -19,6 +20,40 @@ class SoundInspectionDecoderTest {
 
     private fun layer(json: JSONObject) = json.getJSONObject("program").getJSONArray("layers").getJSONObject(0)
     private fun field(json: JSONObject, field: SoundInspectionField) = layer(json).getJSONObject("fields").getJSONObject(field.id)
+
+    private val os101Format = "pinned_pc1_os101_primary_compact"
+    private val os202Format = "pinned_pc1_os202_primary_compact"
+    private val form1Format = "observed_form1_expanded_290_232"
+    private val os101Hash = "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
+    private val os202Hash = "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+
+    private fun setIdentity(program: JSONObject, os: String, format: String, hash: String) {
+        program.put("os", os).put("format", format).put("input_sha256", hash)
+        val layers = program.getJSONArray("layers")
+        for (layerIndex in 0 until layers.length()) {
+            val fields = layers.getJSONObject(layerIndex).getJSONObject("fields")
+            for (id in fields.keys()) {
+                fields.getJSONObject(id).getJSONObject("context").put("os", os).put("format", format)
+            }
+        }
+    }
+
+    private fun os101Document(): JSONObject {
+        val json = extendedDocument().put("comparison", JSONObject.NULL)
+        val program = json.getJSONObject("program").put("program", "OS 1.01 Synthetic")
+        setIdentity(program, "1.01", os101Format, os101Hash)
+        val layers = program.getJSONArray("layers")
+        for (layerIndex in 0 until layers.length()) {
+            val layer = layers.getJSONObject(layerIndex)
+            val fields = layer.getJSONObject("fields")
+            for (id in fields.keys()) {
+                val reference = JSONObject().put("class", "raw").put("source", "Synthetic OS 1.01 raw")
+                    .put("scope", "Synthetic raw-only scope")
+                fields.getJSONObject(id).put("references", JSONArray().put(reference))
+            }
+        }
+        return json
+    }
 
     @Test fun acceptsSingleAndComparison() {
         val raw = document()
@@ -165,6 +200,93 @@ class SoundInspectionDecoderTest {
         rejected(extendedDocument()) { rows(it).getJSONObject(0).getJSONObject("left").put("evidence", org.json.JSONArray(listOf("Other"))) }
         rejected(extendedDocument()) { rows(it).getJSONObject(0).put("basis", "semantic") }
         rejected(extendedDocument()) { rows(it).getJSONObject(0).getJSONObject("semantic").put("status", "known") }
+    }
+
+    @Test fun factoryOs101AcceptsOnlyRawReferencesAndKeepsRuntimeEvidenceUnknown() {
+        val report = decode(os101Document())
+        assertEquals(InspectionVersion.V2, report.version)
+        assertEquals("1.01", report.program.os)
+        assertEquals(os101Format, report.program.format)
+        assertEquals(2, report.program.layers.size)
+        for (layer in report.program.layers) {
+            assertEquals(18, layer.fields.size)
+            assertNull(layer.lfo.value)
+            assertNull(layer.funSelectors.value)
+            assertNull(layer.instruction.value)
+            val references = layer.details.values.flatMap { it.references }
+            assertTrue(references.isNotEmpty())
+            assertTrue(references.all { it.type == InspectionReferenceClass.RAW })
+        }
+    }
+
+    @Test fun factoryOs101RejectsWrongHashAndCoherentlyRelabeledIdentities() {
+        rejected(os101Document()) {
+            it.getJSONObject("program").put("input_sha256", "0".repeat(64))
+        }
+        rejected(os101Document()) {
+            setIdentity(it.getJSONObject("program"), "2.02", os101Format, os101Hash)
+        }
+        rejected(os101Document()) {
+            setIdentity(it.getJSONObject("program"), "1.01", os202Format, os101Hash)
+        }
+        rejected(os101Document()) {
+            setIdentity(it.getJSONObject("program"), "2.02", os202Format, os101Hash)
+        }
+        rejected(os101Document()) {
+            setIdentity(it.getJSONObject("program"), "1.01", form1Format, os101Hash)
+        }
+    }
+
+    @Test fun factoryOs202KeepsRegressionAndRequiresTheSameFailClosedIdentity() {
+        assertEquals(os202Format, decode(extendedDocument()).program.format)
+        rejected(extendedDocument()) {
+            it.getJSONObject("program").put("input_sha256", os101Hash)
+        }
+        rejected(extendedDocument()) {
+            setIdentity(it.getJSONObject("program"), "1.01", os202Format, os202Hash)
+        }
+        rejected(extendedDocument()) {
+            setIdentity(it.getJSONObject("program"), "2.02", os101Format, os202Hash)
+        }
+        rejected(extendedDocument()) {
+            setIdentity(it.getJSONObject("program"), "2.02", form1Format, os202Hash)
+        }
+        rejected(extendedDocument()) {
+            it.getJSONObject("comparison").getJSONObject("program").put("input_sha256", os101Hash)
+        }
+    }
+
+    @Test fun factoryOs101RejectsNonRawReferences() {
+        for (referenceClass in listOf("modeled_lookup", "pc2_label")) {
+            rejected(os101Document()) {
+                field(it, SoundInspectionField.KEYMAP_A).getJSONArray("references")
+                    .getJSONObject(0).put("class", referenceClass)
+            }
+        }
+    }
+
+    @Test fun factoryOs101RejectsOtherwiseValidKnownPredictionsAndInstructions() {
+        rejected(os101Document()) {
+            it.getJSONObject("program").put("program", "Solar Lead")
+            field(it, SoundInspectionField.LFO_PHASE).getJSONObject("raw").put("value", 1)
+            field(it, SoundInspectionField.LFO_SHAPE).getJSONObject("raw").put("value", 20)
+            layer(it).getJSONObject("predictions").put("lfo1_compiler_initial", JSONObject(
+                """{"status":"known","value":{"phase_word":16384,"initial_word":32767},"evidence":["Synthetic"]}""",
+            ))
+        }
+        rejected(os101Document()) {
+            it.getJSONObject("program").put("program", "Solar Lead")
+            layer(it).getJSONObject("predictions").put("fun1_compiler_selectors", JSONObject(
+                """{"status":"known","value":{"directory_selector":3,"input_a_word":32,"input_b_word":40},"evidence":["Synthetic"]}""",
+            ))
+        }
+        rejected(os101Document()) {
+            it.getJSONObject("program").put("program", "Solar Lead")
+            field(it, SoundInspectionField.FUN_FUNCTION).getJSONObject("raw").put("value", 1)
+            layer(it).getJSONObject("observations").put("fun1_target_instruction", JSONObject(
+                """{"status":"known","value":"ADD.W","evidence":["Synthetic"]}""",
+            ))
+        }
     }
 
     @Test fun extendedPredictionsMustAgreeWithTheirDeclaredInputs() {

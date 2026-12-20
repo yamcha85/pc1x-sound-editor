@@ -25,6 +25,7 @@ limiti e prova richiesta. I dettagli operativi restano nel manuale d'uso e nella
 | SysEx Vault | Inspector sperimentale delle keymap | Implementato e verificato visivamente sul tablet | Quattro ID candidati nei dump Solar Lead e Piano & Strings; nomi da tabella PC2 storica, nessun editing |
 | SysEx Vault | Inspector sperimentale DSP per layer | Implementato e verificato visivamente sul tablet | ID algoritmo e tre ID raw per layer; interpretazione dipendente dall’algoritmo, nessun editing generale |
 | SysEx Vault | Prove FX e keymap generate con rollback User 001 | Verificate con dump di ritorno l'11 novembre | Solo build debug, due modifiche isolate vincolate da hash; effetto timbrico della keymap non chiaro; nessun editor generale |
+| Parametri | Ispezione SAF dei profili factory OS 1.01 e 2.02 | Implementata in sola lettura nell'ispettore esistente | 18 campi/layer; identità formato/OS/hash fail-closed; su 1.01 factory soli riferimenti raw e UNKNOWN, nessun lookup PC2/modellato, capability o editing; hardware non provato |
 | Programs | Browser touch delle bank PC1X | Disponibile | Nomi limitati alle mappe Kurzweil documentate |
 | Programs | Bank Select, Program Change e Control Change | Verificata su hardware | Canale MIDI selezionabile 1–16 |
 | Library | Rudess Lead e Sherinian Monster | Disponibile | Ricette lato app; non scrivono la memoria PC1X |
