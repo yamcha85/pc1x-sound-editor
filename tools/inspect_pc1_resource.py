@@ -50,15 +50,34 @@ def resource_directory(image, provenance):
     return resources
 
 
+def split_resource(record):
+    """Split a bounded resource into printable name, header remainder and payload."""
+    if not isinstance(record, bytes) or len(record) < 8:
+        raise ValueError("invalid or truncated resource record")
+    declared_size = int.from_bytes(record[2:4], "big")
+    if declared_size < 8 or (declared_size + 1) & ~1 != len(record):
+        raise ValueError("resource size disagrees with bounded record")
+    payload_start = 4 + int.from_bytes(record[4:6], "big")
+    if not 7 < payload_start <= len(record):
+        raise ValueError("invalid resource payload boundary")
+    name_end = record.find(b"\0", 6, payload_start)
+    if name_end <= 6 or not all(32 <= byte <= 126 for byte in record[6:name_end]):
+        raise ValueError("invalid resource name or missing terminator")
+    return {
+        "name": record[6:name_end],
+        "header_remainder": record[name_end:payload_start],
+        "payload": record[payload_start:],
+        "name_end": name_end,
+        "payload_start": payload_start,
+    }
+
+
 def native_name_hint(record):
     """Describe a printable header label without exporting the label or inferring its content."""
-    payload = 4 + int.from_bytes(record[4:6], "big")
-    if not 7 < payload <= len(record):
+    try:
+        name = split_resource(record)["name"].decode("ascii").lower()
+    except (TypeError, ValueError):
         return None
-    end = record.find(b"\0", 6, payload)
-    if end <= 6 or not all(32 <= byte <= 126 for byte in record[6:end]):
-        return None
-    name = record[6:end].decode("ascii").lower()
     return [category for category, pattern in NAME_HINTS.items() if pattern.search(name)]
 
 

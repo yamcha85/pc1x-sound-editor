@@ -2,16 +2,23 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from tools.inspect_pc1_resource import COHORTS, cohort_audit, inspect_resources, native_name_hint, swapped_word
+from tools.inspect_pc1_resource import (COHORTS, cohort_audit, inspect_resources, native_name_hint,
+                                        resource_directory, split_resource, swapped_word)
 from tools.sound_inspection_extended import KEYMAP, SECONDARY
 
 
-def record(label):
-    return b"\x94\x01\0\x10" + (len(label) + 3).to_bytes(2, "big") + label + b"\0"
+def record(label, payload=b""):
+    remainder = b"\0" + (b"\0" if (7 + len(label)) % 2 else b"")
+    header_size = 2 + len(label) + len(remainder)
+    length = 4 + header_size + len(payload)
+    if length % 2:
+        raise ValueError("synthetic record must have an even length")
+    return b"\x94\x01" + length.to_bytes(2, "big") + header_size.to_bytes(2, "big") + label + remainder + payload
 
 
 class ResourceInspectionTest(unittest.TestCase):
@@ -26,6 +33,34 @@ class ResourceInspectionTest(unittest.TestCase):
         self.assertEqual((row["directory_record_id"], row["semantic_class"], row["sample_content"]),
                          (1, "correlation", "UNKNOWN"))
         self.assertEqual(swapped_word(0x0123), 0x2301)
+
+    def test_split_resource_separates_name_and_payload_fail_closed(self):
+        short = record(b"A", b"payload!")
+        longer = record(b"Long", b"payload!")
+        for fixture, name in ((short, b"A"), (longer, b"Long")):
+            parts = split_resource(fixture)
+            self.assertEqual(parts["name"], name)
+            self.assertTrue(parts["header_remainder"].startswith(b"\0"))
+            self.assertEqual(parts["payload"], b"payload!")
+            self.assertEqual(parts["payload_start"], len(fixture) - len(b"payload!"))
+        bad_boundary = bytearray(short)
+        bad_boundary[4:6] = (len(short) + 1).to_bytes(2, "big")
+        shifted_boundary = bytearray(short)
+        shifted_boundary[4:6] = (3).to_bytes(2, "big")
+        missing_nul = bytearray(record(b"Grand"))
+        missing_nul[11:] = b"X" * (len(missing_nul) - 11)
+        for fixture in (record(b"Grand")[:-1], record(b"\xff"), bytes(missing_nul),
+                        bytes(bad_boundary), bytes(shifted_boundary), b""):
+            with self.assertRaises(ValueError):
+                split_resource(fixture)
+
+    def test_duplicate_resource_id_is_rejected(self):
+        fixture = record(b"Grand")
+        row = {"family": 133, "ident": 1, "size": len(fixture), "address": 65536}
+        provenance = {"details": {"native_loader": {"factory_objects": [row, row]}}}
+        with patch("tools.inspect_pc1_resource.verify_provenance", return_value=provenance):
+            with self.assertRaisesRegex(ValueError, "ambiguous"):
+                resource_directory(fixture, b"synthetic")
 
     def test_reserved_cross_group_overlap_fails(self):
         profiles = {}
