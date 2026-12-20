@@ -3668,7 +3668,7 @@
       "id": "PC1X-165",
       "title": "Separare parser sintetico e guardie catalogo dalla UI",
       "priority": 2,
-      "status": "in_progress",
+      "status": "submitted",
       "depends_on": [
         "C-PC1X-081"
       ],
@@ -3676,11 +3676,13 @@
       "task_file": "coordination/tasks/PC1X-165-separate-synthetic-contract-parser.md",
       "result_dir": "coordination/results/PC1X-165",
       "created_at_utc": "2026-12-20T08:07:54Z",
-      "updated_at_utc": "2026-12-20T15:47:47Z",
+      "updated_at_utc": "2026-12-20T15:59:28Z",
       "claimed_at_utc": "2026-12-20T15:47:47Z",
-      "submitted_at_utc": null,
+      "submitted_at_utc": "2026-12-20T15:59:28Z",
       "completed_at_utc": null,
-      "blocking_reason": null
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-165",
+      "result_commit": "7648066c1a124418b15eed3bbeedb229ea9f8cb7"
     }
   ]
 }

@@ -1,0 +1,103 @@
+{
+  "task": "PC1X-165",
+  "title": "Separare parser sintetico e guardie catalogo dalla UI",
+  "base_main": "f864e8be3c8c8134ee165e94ac28c55f6de3bf14",
+  "claim_commit": "72fdaeeeac9a580890a63487f3b965789b82303e",
+  "tested_source_commit": "7648066c1a124418b15eed3bbeedb229ea9f8cb7",
+  "branch": "codex/pc1x-165",
+  "consulted_source_commit": "ac0dacd61772e27dbc10273a28597aeff9ec8eb3",
+  "reference_reviews": [
+    "coordination/reviews/PC1X-054.md",
+    "coordination/coordinator-results/C-PC1X-081/REPORT.md"
+  ],
+  "results": {
+    "status": "submitted",
+    "ui_files_changed": 0,
+    "app_assets_changed": 0,
+    "catalog_56_ids_changed": false,
+    "c_pc1x_060_contract_changed": false,
+    "synthetic_nodes_in_ui": 0,
+    "real_parameter_id_mapping": false,
+    "editing_or_capability_enabled": false,
+    "new_components": [
+      "SyntheticDependencyContract",
+      "ParameterCatalogGuards"
+    ],
+    "tests_added": {
+      "SyntheticDependencyContractTest": 7,
+      "ParameterCatalogTest.capabilityMetadataRequiresExactJsonTypes": 1
+    }
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py",
+    "gate": "PASS 12/12 on 7648066c1a124418b15eed3bbeedb229ea9f8cb7 (scope full, dirty=false)",
+    "gate_python": "512 passed, 2 skipped",
+    "gate_android": "PASS :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest (--offline); assembleDebugAndroidTest is compilation, not execution",
+    "android_jvm": "157 results, 32 skipped, 0 failures/errors",
+    "focused_pre_check": "PASS: ParameterCatalogTest 5/5, SyntheticDependencyContractTest 7/7 (compiled and executed before the gate)",
+    "python_runtime": "venv %LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv (Python 3.12, capstone + jsonschema)",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-p6af19_t",
+    "emulator_or_device": "NOT RUN (not required by the task)",
+    "compose_tests_executed": 0,
+    "midi_audio_hardware": "NOT RUN",
+    "ci": "NOT RUN (unavailable)"
+  },
+  "newline_hash_convention": "SHA-256 and byte count are computed on the Git blob content (LF newlines). The working tree is CRLF because core.autocrlf=true; no undeclared CRLF conversion is used.",
+  "fixture_provenance": {
+    "path": "android/app/src/test/resources/semantic-dependencies.synthetic.json",
+    "source": "coordination/coordinator-results/C-PC1X-060/semantic-dependencies.synthetic.json",
+    "relation": "byte-identical to the LF Git blob of the C-PC1X-060 source",
+    "sha256_lf": "b722faff3dd8fac5157b6f87ffb4cdd1f12aa7238d7c9eb426d888c0e05232bb",
+    "asserted_by_test": "SyntheticDependencyContractTest.fixtureMatchesSyntheticProvenance"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-165/REPORT.md",
+      "storage": "git",
+      "bytes": 5350,
+      "sha256": "e063d5a15431242600935ae6ff799f729e8048aa0139af4ded9fb552d6c4ce7c"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticDependencyContract.kt",
+      "storage": "git",
+      "bytes": 7701,
+      "sha256": "5a08f877d95ef242b64a34ed4a3fb9c1be86bde1d7d657954d85e4910cf98583"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ParameterCatalogGuards.kt",
+      "storage": "git",
+      "bytes": 2122,
+      "sha256": "57c5477e7c40bf51e99345897c276e77a855879d0f8dfd660679e41e5273e915"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ParameterCatalog.kt",
+      "storage": "git",
+      "bytes": 5288,
+      "sha256": "768ec325f33a27ef2ec8d930c6dea48f01ea8f71291028efa3d5018468909a8d"
+    },
+    {
+      "path": "android/app/src/test/resources/semantic-dependencies.synthetic.json",
+      "storage": "git",
+      "bytes": 5346,
+      "sha256": "b722faff3dd8fac5157b6f87ffb4cdd1f12aa7238d7c9eb426d888c0e05232bb"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SyntheticDependencyContractTest.kt",
+      "storage": "git",
+      "bytes": 5461,
+      "sha256": "9f9f620ec2907ebdc79fdf7829d68fea0ef933c84d6372cb97fa97a6228ae5c6"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ParameterCatalogTest.kt",
+      "storage": "git",
+      "bytes": 4544,
+      "sha256": "d662c745a054ff0d675324051d06f555b2620599ddb8c6fb6f5e6b8a1301e8e9"
+    }
+  ],
+  "limits": [
+    "Gate is local; CI not run.",
+    "AndroidTest is compiled but not executed; no emulator, device, MIDI, audio or hardware used.",
+    "PC1X-054 remains blocked; the real navigation and synthetic UI are out of scope and were not attempted.",
+    "Catalog guard extraction was implemented by delegation from ParameterCatalog.parse; the 56-ID asset and the C-PC1X-060 contract are untouched."
+  ]
+}
