@@ -1241,6 +1241,23 @@
       "blocking_reason": null,
       "result_commit": "16614923150b8c5ef8b13b66675acbbfa009e8bf",
       "evidence": "changes_requested: confronto riprodotto 128/128 Primary e 353/355 risorse identiche; program=118 è indice, non ID. Richiesto Tripkit/Trashkit primary_index118 program_id43126/0xA876. Probe FAIL_PROGRAM_IDENTITY_LABEL; gate 12/12 su 1661492, 498 passati/2 skip, build Android PASS; 0 promozioni."
+    },
+    {
+      "id": "C-PC1X-080",
+      "title": "Regioni delle differenze nelle risorse 241/242",
+      "priority": 0,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-163"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-080-resource-version-difference-regions.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-080",
+      "created_at_utc": "2026-12-20T00:00:23Z",
+      "claimed_at_utc": "2026-12-20T00:00:23Z",
+      "updated_at_utc": "2026-12-20T00:00:23Z",
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
