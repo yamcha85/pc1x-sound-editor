@@ -3660,6 +3660,24 @@
       "submitted_at_utc": "2026-12-20T08:52:36Z",
       "result_branch": "codex/pc1x-164-android-os101",
       "result_commit": "7657c91a0540d79bc1ad2a00ea91fd52acd0230f"
+    },
+    {
+      "id": "PC1X-165",
+      "title": "Separare parser sintetico e guardie catalogo dalla UI",
+      "priority": 2,
+      "status": "pending",
+      "depends_on": [
+        "C-PC1X-081"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-165-separate-synthetic-contract-parser.md",
+      "result_dir": "coordination/results/PC1X-165",
+      "created_at_utc": "2026-12-20T08:07:54Z",
+      "updated_at_utc": "2026-12-20T08:07:54Z",
+      "claimed_at_utc": null,
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
