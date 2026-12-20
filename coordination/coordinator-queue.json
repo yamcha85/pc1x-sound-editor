@@ -1313,6 +1313,20 @@
       "blocking_reason": null,
       "result_commit": "04d448323fea69b7528ae838e668ca1a90a5391b",
       "evidence": "Gate metadata-only fail-safe: probe 3/3 in circa 0.8s con full-suite/Android NOT RUN; full gate 12/12 su 04d4483, 510 test passati/2 skip e Android PASS. Test PC1X-047 temporanei, checkout pulito; cache Gradle cross-worktree 39 FROM-CACHE. Nessun risparmio monetario/token dichiarato, nessun hardware/CI."
+    },
+    {
+      "id": "C-PC1X-084",
+      "title": "Variabilità dei campi candidati nel corpus factory OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["C-PC1X-080"],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-084-factory-field-variability.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-084",
+      "created_at_utc": "2026-12-20T16:36:15Z",
+      "claimed_at_utc": "2026-12-20T16:36:15Z",
+      "updated_at_utc": "2026-12-20T16:36:15Z",
+      "blocking_reason": null
     }
   ]
 }
