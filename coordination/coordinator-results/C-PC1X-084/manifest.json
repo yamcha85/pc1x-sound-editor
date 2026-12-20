@@ -1,0 +1,55 @@
+{
+  "task": "C-PC1X-084",
+  "base_main": "397d55fc8e922d6ad65ba76f4b633641875888e1",
+  "tested_source_commit": "PENDING",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "status": "GO_STRUCTURAL_VARIABILITY",
+    "programs": 128,
+    "layers": 416,
+    "field_count": 18,
+    "varying_fields": 18,
+    "constant_fields": 0,
+    "always_absent_fields": 0,
+    "deterministic": true,
+    "editing_authorized": false,
+    "semantics_units_writability": "UNKNOWN",
+    "tiny_domain_fields": ["structure.dsp_algorithm_selector", "lfo1_phase_candidate"],
+    "conditional_presence_layers": {"lfo1_phase_candidate": 16, "lfo1_shape_candidate": 16,
+                                    "fun1_function_candidate": 3, "fun1_input_a_candidate": 3,
+                                    "fun1_input_b_candidate": 3}
+  },
+  "verification": {
+    "reproduce_command": "python coordination/coordinator-results/C-PC1X-084/variability_audit.py",
+    "inputs": {
+      "image": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "image_sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "provenance": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    "determinism": "two full extractions compared equal",
+    "hardware_midi_audio": "NOT RUN",
+    "ci": "NOT RUN (unavailable)",
+    "allowlist_promotions": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-084/variability_audit.py",
+      "storage": "git",
+      "bytes": 4872,
+      "sha256": "d2282f8a464d646e93b13246aaec5ad7f5a6980686161f853771714b1bdd0064"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-084/REPORT.md",
+      "storage": "git",
+      "bytes": 4483,
+      "sha256": "284d43677f4f260fee614216276b32da416f716f8bbc83b26c71ba625e0886a3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-084/variability.json",
+      "storage": "local_only",
+      "bytes": 6734,
+      "sha256": "215bbc3ff34a04c1b7b0b18afce9ccb442cc2f65da67f82d82bf7b5bf7e6ed96"
+    }
+  ]
+}
