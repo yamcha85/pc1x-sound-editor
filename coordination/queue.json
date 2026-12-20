@@ -3639,6 +3639,24 @@
       "result_commit": "83743ebb9773601ac61ce5a393a9f2b88e51dda1",
       "review_file": "coordination/reviews/PC1X-163.md",
       "review_note": "Accepted scoped static comparison: 128/128 Primary e 353/355 risorse comuni identiche; Tripkit/Trashkit primary_index=118 program_id=43126/0xA876 layer2 risorsa241 ora non ambiguo. Probe indipendente PASS, 8 artefatti verificati, gate 12/12 su 235d729 con 499 test passati/2 skip e build Android PASS. Runtime/audio/scrittura/firmware installato non attestati; 0 promozioni, nessun dispositivo/CI."
+    },
+    {
+      "id": "PC1X-164",
+      "title": "Android: ispezione read-only dei profili factory OS1.01",
+      "priority": 0,
+      "status": "pending",
+      "depends_on": [
+        "PC1X-143",
+        "PC1X-145",
+        "PC1X-161"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-164-android-os101-factory-inspection.md",
+      "result_dir": "coordination/results/PC1X-164",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-20T08:06:40Z",
+      "claimed_at_utc": null,
+      "updated_at_utc": "2026-12-20T08:06:40Z"
     }
   ]
 }
