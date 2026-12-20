@@ -2,7 +2,8 @@
   "task": "PC1X-164",
   "base_main": "7bde4ed9bb03324830f78d527d8e9a924867247b",
   "claim_commit": "c706782afe5f90ae38eb77bd63e279e74b7aa70d",
-  "tested_source_commit": "7657c91a0540d79bc1ad2a00ea91fd52acd0230f",
+  "tested_source_commit": "2d967196de18793f6413832981e4b3079c7a47ae",
+  "emulator_source_commit": "7657c91a0540d79bc1ad2a00ea91fd52acd0230f",
   "reference_manifests": [
     "../PC1X-143/manifest.json",
     "../PC1X-145/manifest.json",
@@ -28,14 +29,27 @@
     "focused_jvm_command": ".\\gradlew.bat testDebugUnitTest --tests \"it.giuseppe.pc1xcontrol.pc1x.SoundInspectionDecoderTest\"",
     "focused_jvm": "PASS 19/19",
     "gate_command": "python tools/run_task_checks.py",
-    "gate": "PASS 12/12",
-    "python": "501 passed, 2 skipped (503 collected)",
+    "gate": "PASS 12/12 on the synchronized source; earlier PASS 12/12 on the emulator source",
+    "gate_runs": [
+      {
+        "sha": "7657c91a0540d79bc1ad2a00ea91fd52acd0230f",
+        "result": "PASS 12/12",
+        "python": "501 passed, 2 skipped"
+      },
+      {
+        "sha": "2d967196de18793f6413832981e4b3079c7a47ae",
+        "result": "PASS 12/12",
+        "python": "506 passed, 2 skipped"
+      }
+    ],
+    "python": "506 passed, 2 skipped (508 collected) on the synchronized source",
     "android_jvm": "149 results, 32 skipped, 0 failures/errors",
     "android_build": "PASS: :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest; AndroidTest compilation is not execution",
     "compose_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File %LOCALAPPDATA%/Pc1xResearch/PC1X-164/run-compose.ps1",
-    "compose_execution": "PASS OK (4 tests) on PC1X-143-Tablet, Android 15/API 35",
+    "compose_execution": "PASS OK (4 tests) on emulator source 7657c91, PC1X-143-Tablet, Android 15/API 35",
     "saf_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File %LOCALAPPDATA%/Pc1xResearch/PC1X-164/run-saf.ps1",
-    "saf_execution": "PASS: 3 local reports, 11/11 layers, 18 fields/layer, raw-only references, UNKNOWN, picker cancel and back",
+    "saf_execution": "PASS on emulator source 7657c91: 3 local reports, 11/11 layers, 18 fields/layer, raw-only references, UNKNOWN, picker cancel and back",
+    "android_source_diff_7657c91_to_2d96719": "empty",
     "ci": "not run",
     "hardware_midi_audio": "not used",
     "reproduction": "Verify local input hashes with the PC1X-161 manifest and run the two local scripts from the tested worktree after the gate. verify-emulator.py compares every raw value, raw reference and UNKNOWN reason against the local documents through the emulator accessibility tree."
@@ -44,8 +58,8 @@
     {
       "path": "coordination/results/PC1X-164/REPORT.md",
       "storage": "git",
-      "bytes": 3940,
-      "sha256": "8a46e72e164d5293a8bc2412bec3d6c49622b1126db64449bd1676b3d88a16db"
+      "bytes": 4406,
+      "sha256": "c2a2e358af93af78cd6188f93777d18d5b100da4884d681ceb2c354914befc84"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionReport.kt",
@@ -132,6 +146,12 @@
       "sha256": "ed4b49d73706d9891612713b67f7714eafd0a5681f155a119b73b444fc2c4ff7"
     },
     {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/delivery-gate-merged.out",
+      "storage": "local_only",
+      "bytes": 956,
+      "sha256": "fec0fcbe391004231cf95909db87e3ed8b95ca20c7d7ec249e19e35c983b3c00"
+    },
+    {
       "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/instrumentation.out",
       "storage": "local_only",
       "bytes": 312,
@@ -206,15 +226,15 @@
     {
       "path": "tmp/pc1x-164/android/app/build/outputs/apk/debug/app-debug.apk",
       "storage": "local_only",
-      "bytes": 9453947,
-      "sha256": "c396d8d53efe9949d23a95091b3abb470f277724c2f9c16dde36f84c7a98cbbc"
+      "bytes": 9905669,
+      "sha256": "f72b606cd5d052ea28a204d0d482a6edcb6fe950cd9fc7fa18f8a8ee6e2acc1d"
     },
     {
       "path": "tmp/pc1x-164/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
       "storage": "local_only",
-      "bytes": 5198487,
-      "sha256": "23e506197d9ac2e8897083640cd17e94a8e4049fcd8b2b3fda530847c798aa01"
+      "bytes": 5205807,
+      "sha256": "4008d2c0c0f736684efbf6e9e16e48681b81e5ebf805fe283baeb9abc7362bd0"
     }
   ],
-  "evidence_updated_at_utc": "2026-12-20T08:50:54Z"
+  "evidence_updated_at_utc": "2026-12-20T09:07:02Z"
 }
