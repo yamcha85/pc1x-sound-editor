@@ -92,7 +92,9 @@ def main():
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         print(f"snapshot failed: {exc}", file=sys.stderr)
         return 1
-    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+    # ASCII-safe so the compact output decodes identically regardless of the
+    # console/locale encoding used when this command is run in a subprocess.
+    print(json.dumps(result, ensure_ascii=True, separators=(",", ":")))
     return 0
 
 
