@@ -1279,6 +1279,21 @@
       "blocking_reason": null,
       "result_commit": "ac0dacd61772e27dbc10273a28597aeff9ec8eb3",
       "evidence": "changes_requested; PC1X-054 blocked e non integrata: esempi sintetici nella UI reale e navigazione incompleta. Hash artefatti verificati, due convenzioni CRLF non dichiarate; 11/12 controlli disponibili PASS, storico FAIL dipendenza cross-queue corretto sul main; Android PASS, 134 JVM test/32 skip. Gate main 12/12 su 9f9113d, 501 passati/2 skip; nessuna prova Compose/CI/hardware."
+    },
+    {
+      "id": "C-PC1X-082",
+      "title": "Ridurre letture e duplicazioni nel coordinamento",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["C-PC1X-081"],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-082-cost-workflow.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-082",
+      "created_at_utc": "2026-12-20T08:23:51Z",
+      "claimed_at_utc": "2026-12-20T08:23:51Z",
+      "updated_at_utc": "2026-12-20T08:23:51Z",
+      "completed_at_utc": null,
+      "blocking_reason": null
     }
   ]
 }
