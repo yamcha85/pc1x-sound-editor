@@ -1,7 +1,7 @@
 {
   "task": "C-PC1X-084",
   "base_main": "397d55fc8e922d6ad65ba76f4b633641875888e1",
-  "tested_source_commit": "PENDING",
+  "tested_source_commit": "963d439201325e50123f344b7fe17bc866334cdc",
   "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
   "results": {
     "status": "GO_STRUCTURAL_VARIABILITY",
@@ -17,7 +17,8 @@
     "tiny_domain_fields": ["structure.dsp_algorithm_selector", "lfo1_phase_candidate"],
     "conditional_presence_layers": {"lfo1_phase_candidate": 16, "lfo1_shape_candidate": 16,
                                     "fun1_function_candidate": 3, "fun1_input_a_candidate": 3,
-                                    "fun1_input_b_candidate": 3}
+                                    "fun1_input_b_candidate": 3},
+    "support_fix": "tools/coordination_snapshot.py now emits ASCII-safe JSON (encoding-deterministic)"
   },
   "verification": {
     "reproduce_command": "python coordination/coordinator-results/C-PC1X-084/variability_audit.py",
@@ -28,6 +29,11 @@
       "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
     },
     "determinism": "two full extractions compared equal",
+    "gate": "PASS 12/12 on 963d439201325e50123f344b7fe17bc866334cdc",
+    "gate_python": "510 passed, 2 skipped (512 collected)",
+    "gate_android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; compilation only",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-aoqioyco",
+    "snapshot_tests": "5/5 PASS after the encoding fix",
     "hardware_midi_audio": "NOT RUN",
     "ci": "NOT RUN (unavailable)",
     "allowlist_promotions": 0
@@ -42,8 +48,14 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-084/REPORT.md",
       "storage": "git",
-      "bytes": 4483,
-      "sha256": "284d43677f4f260fee614216276b32da416f716f8bbc83b26c71ba625e0886a3"
+      "bytes": 4946,
+      "sha256": "8fb32eb094b27bde8690c1d165eb33caf6d3d0f761fcd204b8ad83615b045486"
+    },
+    {
+      "path": "tools/coordination_snapshot.py",
+      "storage": "git",
+      "bytes": 4895,
+      "sha256": "4383fc0f43153902f6cecf669134daeed959b2ee83728c24eb7ffba133034e66"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-084/variability.json",

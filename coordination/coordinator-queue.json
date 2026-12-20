@@ -1318,15 +1318,18 @@
       "id": "C-PC1X-084",
       "title": "Variabilità dei campi candidati nel corpus factory OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["C-PC1X-080"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-084-factory-field-variability.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-084",
       "created_at_utc": "2026-12-20T16:36:15Z",
       "claimed_at_utc": "2026-12-20T16:36:15Z",
-      "updated_at_utc": "2026-12-20T16:36:15Z",
-      "blocking_reason": null
+      "updated_at_utc": "2026-12-20T16:47:43Z",
+      "completed_at_utc": "2026-12-20T16:47:43Z",
+      "blocking_reason": null,
+      "result_commit": "963d439201325e50123f344b7fe17bc866334cdc",
+      "evidence": "GO strutturale: 128 Program/416 layer, 18/18 campi variabili, 0 costanti e 0 sempre assenti, estrazione deterministica. Domini tiny {1,2,4} algoritmo DSP e 0-3 fase LFO. Gate 12/12 su 963d439, 510 passati/2 skip, Android PASS. Corretto un difetto di codifica dello snapshot (C-PC1X-082) esposto dal titolo non ASCII; test snapshot 5/5. Nessuna semantica/scrittura, 0 promozioni, nessun hardware/CI."
     }
   ]
 }

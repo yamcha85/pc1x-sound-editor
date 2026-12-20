@@ -45,6 +45,10 @@ Osservazioni strutturali, senza attribuzione semantica: il selettore algoritmo D
 - La classe di dominio è solo un conteggio di valori distinti su 416 layer: non è un range valido, un'enumerazione verificata o un'unità.
 - Nessun valore è promosso: allowlist invariata, 0 writable. Nessun hardware, MIDI, audio, emulatore o installazione.
 
+## Correzione di supporto
+
+Il gate ha esposto un difetto latente di `tools/coordination_snapshot.py` (C-PC1X-082) su Windows: l'output era codificato con la code page locale, quindi non decodificabile con UTF-8 in sottoprocesso quando un titolo contiene caratteri non ASCII. Il tool ora emette JSON ASCII-safe (`ensure_ascii=True`), indipendente dalla code page; `tests/test_coordination_snapshot` torna 5/5. Non cambia contenuto né informazione del riepilogo.
+
 ## Riproduzione
 
 `python coordination/coordinator-results/C-PC1X-084/variability_audit.py`
