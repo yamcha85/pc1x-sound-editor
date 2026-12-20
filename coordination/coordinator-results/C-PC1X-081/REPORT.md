@@ -5,3 +5,5 @@ Review conclusa con **correzioni richieste e nessuna integrazione**. La submissi
 Verificati i quattro artefatti del manifest; due hash richiedono conversione CRLF non documentata. L'asset sintetico coincide con la fonte C-PC1X-060. Checkout separato di `ac0dacd`: 11/12 controlli disponibili PASS, un fallimento Python cross-queue storico; Android build PASS, 134 test JVM con 32 skip e nessun fallimento. Il branch precede il gate unico: **gate corrente NON ESEGUITO**. Nessuna esecuzione Compose, CI, emulatore, installazione, hardware o MIDI.
 
 Decisione e rimedio minimo in `coordination/reviews/PC1X-054.md`. PC1X-054 è `blocked` in attesa di una consegna separabile e dell'evidenza necessaria alla UI; non è stata aperta alcuna nuova ricerca.
+
+Gate corrente su `9f9113dd6656afb60682a83cd399bb337ac64a73`: **12/12 PASS**, 501 test Python passati e 2 saltati; build Android PASS. Log locali `%LOCALAPPDATA%/Temp/opencode/pc1x-checks-71aox6vl`. Gli artefatti PC1X-047 rigenerati sono stati ripristinati.

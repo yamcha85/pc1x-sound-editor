@@ -1278,7 +1278,7 @@
       "completed_at_utc": "2026-12-20T07:57:05Z",
       "blocking_reason": null,
       "result_commit": "ac0dacd61772e27dbc10273a28597aeff9ec8eb3",
-      "evidence": "changes_requested; PC1X-054 blocked e non integrata: esempi sintetici nella UI reale e navigazione incompleta. Hash artefatti verificati, due convenzioni CRLF non dichiarate; 11/12 controlli disponibili PASS, storico FAIL dipendenza cross-queue corretto sul main; Android PASS, 134 JVM test/32 skip. Branch senza gate unico; nessuna prova Compose/CI/hardware."
+      "evidence": "changes_requested; PC1X-054 blocked e non integrata: esempi sintetici nella UI reale e navigazione incompleta. Hash artefatti verificati, due convenzioni CRLF non dichiarate; 11/12 controlli disponibili PASS, storico FAIL dipendenza cross-queue corretto sul main; Android PASS, 134 JVM test/32 skip. Gate main 12/12 su 9f9113d, 501 passati/2 skip; nessuna prova Compose/CI/hardware."
     }
   ]
 }

@@ -22,7 +22,8 @@
     "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; 134 JVM tests, 0 failures/errors, 32 skipped; no instrumented execution",
     "review_logs_local_only": "%LOCALAPPDATA%/Temp/opencode/pc1x-review-054-_3iprgqq",
     "queue_tests": "PASS 7/7 on current main",
-    "current_main_gate": "PENDING documentation-only delivery",
+    "current_main_gate": "PASS 12/12 on 9f9113dd6656afb60682a83cd399bb337ac64a73; 501 Python tests passed, 2 skipped; Android build PASS",
+    "current_main_gate_logs_local_only": "%LOCALAPPDATA%/Temp/opencode/pc1x-checks-71aox6vl",
     "ci": "NOT RUN: GitHub CLI unavailable",
     "hardware": "NOT RUN"
   },
@@ -44,8 +45,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-081/REPORT.md",
       "storage": "git",
-      "bytes": 1043,
-      "sha256": "067dc1818f6ca68bb6571827a86d287befb56b34c7da9b235d1ff510419865fc"
+      "bytes": 1301,
+      "sha256": "2c74a89a578b1884712086db511d385356ad3970b5229ec247d36952db2d3fe5"
     }
   ]
 }
