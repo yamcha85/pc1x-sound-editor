@@ -3668,7 +3668,7 @@
       "id": "PC1X-165",
       "title": "Separare parser sintetico e guardie catalogo dalla UI",
       "priority": 2,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-081"
       ],
@@ -3676,13 +3676,15 @@
       "task_file": "coordination/tasks/PC1X-165-separate-synthetic-contract-parser.md",
       "result_dir": "coordination/results/PC1X-165",
       "created_at_utc": "2026-12-20T08:07:54Z",
-      "updated_at_utc": "2026-12-20T15:59:28Z",
+      "updated_at_utc": "2026-12-20T16:07:59Z",
       "claimed_at_utc": "2026-12-20T15:47:47Z",
       "submitted_at_utc": "2026-12-20T15:59:28Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-12-20T16:07:59Z",
       "blocking_reason": null,
-      "result_branch": "codex/pc1x-165",
-      "result_commit": "7648066c1a124418b15eed3bbeedb229ea9f8cb7"
+      "result_branch": "main",
+      "result_commit": "7648066c1a124418b15eed3bbeedb229ea9f8cb7",
+      "review_file": "coordination/reviews/PC1X-165.md",
+      "review_note": "Accepted scoped extraction only: SyntheticDependencyContract e ParameterCatalogGuards riutilizzabili, delega di parse() senza cambiare ID/offset, fixture interna identica al blob C-PC1X-060, nessuna modifica a UI/asset/56 ID/contratto. Gate 12/12 su 669f8e8 con 510 passati/2 skip; ParameterCatalogTest 5/5 e SyntheticDependencyContractTest 7/7 eseguiti; 7/7 artefatti verificati. UI sintetica e navigazione non tentate, 0 promozioni, nessun hardware/CI."
     }
   ]
 }
