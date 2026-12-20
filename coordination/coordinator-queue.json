@@ -1265,7 +1265,7 @@
       "id": "C-PC1X-081",
       "title": "Review delimitata dell'adapter PC1X-054",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-080"
       ],
