@@ -1,0 +1,91 @@
+{
+  "task": "C-PC1X-083",
+  "base_main": "a67f06d320e3651a7254554ee6ef6f8d397075ab",
+  "tested_source_commit": "04d448323fea69b7528ae838e668ca1a90a5391b",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "status": "GO_SCOPED_DEVELOPMENT_COST_REDUCTION",
+    "metadata_gate": "focused checks for Markdown, queues and result manifests only; full fail-safe preserved otherwise",
+    "historical_artifacts_modified_by_tests": 0,
+    "gradle_cache_cross_worktree_from_cache_tasks": 39,
+    "application_behavior_changed": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused_tests": "10/10 PASS",
+    "metadata_probe": "PASS 3/3; metadata-json 0.2s, coordination queues 0.3s each; Android/full-suite NOT RUN",
+    "metadata_probe_logs": "%LOCALAPPDATA%/Temp/pc1x-checks-23i4r1__",
+    "full_gate": "PASS 12/12 on 04d448323fea69b7528ae838e668ca1a90a5391b",
+    "python": "510 passed, 2 skipped (512 collected)",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; compilation only",
+    "full_gate_logs": "%LOCALAPPDATA%/Temp/pc1x-checks-za7vsd65",
+    "cross_worktree_cache_build": "PASS in 87.8s; 39 FROM-CACHE tasks on same SHA",
+    "cross_worktree_cache_log": "%LOCALAPPDATA%/Temp/opencode/pc1x-083-cache-second.log",
+    "checkout_after_full_gate": "clean; no PC1X-047 restore required",
+    "ci": "NOT RUN: GitHub CLI unavailable",
+    "hardware": "NOT RUN",
+    "monetary_or_token_savings": "NOT MEASURED"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-083/REPORT.md",
+      "storage": "git",
+      "bytes": 3025,
+      "sha256": "80e802aabf86972b621a86dbc317426dcfe67f56e5fc7f8aa45dc3ad911a86e8"
+    },
+    {
+      "path": "tools/run_task_checks.py",
+      "storage": "git",
+      "bytes": 7326,
+      "sha256": "97d0f2d25b83a5d46c68259fa1c87f7313a9910d0a0e1648f8a95aa236e760ba"
+    },
+    {
+      "path": "tests/test_run_task_checks.py",
+      "storage": "git",
+      "bytes": 3143,
+      "sha256": "70ad8cca66328e77835f4eec0e3888182eb19c1131d0ff60d725ece4bab74a49"
+    },
+    {
+      "path": "tools/build_parameter_gap_inventory.py",
+      "storage": "git",
+      "bytes": 11228,
+      "sha256": "71793521e32ea38b3f1494f915624fc737593150712977e7193f2b8e4dfc0e2b"
+    },
+    {
+      "path": "tests/test_parameter_discovery_inventory.py",
+      "storage": "git",
+      "bytes": 6338,
+      "sha256": "96a497053266d694b56a06b71d72e51da39773cd68d5ee83cab4069eafd66c88"
+    },
+    {
+      "path": "android/gradle.properties",
+      "storage": "git",
+      "bytes": 160,
+      "sha256": "a0bddd2d05aaa50e1ce8ca144b344a89311de0017768a3173e9de3c66885a4e7"
+    },
+    {
+      "path": "AGENTS.md",
+      "storage": "git",
+      "bytes": 3824,
+      "sha256": "c745b796922bf4f529d226e947b2d75a63480576a52aed63121cd935beeb90c0"
+    },
+    {
+      "path": "coordination/COORDINATOR.md",
+      "storage": "git",
+      "bytes": 10965,
+      "sha256": "572e8e4dfb5aad88835f98a317371dcfca7ad95911614d2652b4c6d7531b44a8"
+    },
+    {
+      "path": "coordination/PROTOCOL.md",
+      "storage": "git",
+      "bytes": 5418,
+      "sha256": "bf917b32d34d87e1cb11e088cf90e105187aec7eed4c77bd4525287941fbb181"
+    },
+    {
+      "path": ".agents/skills/pc1x-delivery-review/SKILL.md",
+      "storage": "git",
+      "bytes": 1344,
+      "sha256": "fae936aa1b78b4fa272b0586b18385de07295d5b4d3fb8bf7f654b2a52d1dbd3"
+    }
+  ]
+}

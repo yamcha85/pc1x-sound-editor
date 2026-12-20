@@ -1301,15 +1301,18 @@
       "id": "C-PC1X-083",
       "title": "Ridurre tempi e scritture del gate",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["C-PC1X-082"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-083-gate-costs.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-083",
       "created_at_utc": "2026-12-20T08:41:56Z",
       "claimed_at_utc": "2026-12-20T08:41:56Z",
-      "updated_at_utc": "2026-12-20T08:41:56Z",
-      "blocking_reason": null
+      "updated_at_utc": "2026-12-20T09:08:47Z",
+      "completed_at_utc": "2026-12-20T09:08:47Z",
+      "blocking_reason": null,
+      "result_commit": "04d448323fea69b7528ae838e668ca1a90a5391b",
+      "evidence": "Gate metadata-only fail-safe: probe 3/3 in circa 0.8s con full-suite/Android NOT RUN; full gate 12/12 su 04d4483, 510 test passati/2 skip e Android PASS. Test PC1X-047 temporanei, checkout pulito; cache Gradle cross-worktree 39 FROM-CACHE. Nessun risparmio monetario/token dichiarato, nessun hardware/CI."
     }
   ]
 }
