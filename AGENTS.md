@@ -8,7 +8,7 @@ Nel checkout di coordinamento `kurz coo` il ruolo predefinito è il **coordinato
 
 ## Ciclo operativo
 
-1. Sincronizza main, consulta la tua coda, riprendi in_progress o scegli il primo task pronto per priorità. Leggi solo scheda e fonti pertinenti.
+1. Sincronizza main, consulta la tua coda, riprendi in_progress o scegli il primo task pronto per priorità. Per una sintesi usa `python tools/coordination_snapshot.py`: i ref sono locali, non prova stato PR né disponibilità del task. Leggi solo scheda e fonti pertinenti.
 2. Claim, implementa e committa il codice, poi esegui una volta il gate locale `python tools/run_task_checks.py` prima di ogni consegna. Per un task esclusivamente documentale o di coda puoi aggiungere `--base <SHA-inizio-task>` per saltare soltanto la build Android se il diff lo consente. Leggi il riepilogo, non i log completi salvo FAIL: apri solo il log del controllo fallito e il tratto pertinente. Se correggi il codice, riesegui il gate sul nuovo HEAD. Registra SHA, esito, skip e limiti in report breve + manifest, quindi aggiorna lo stato. Esegui separatamente soltanto le prove specifiche richieste dal task (es. replay su input locali) che il gate non copre. Non dichiarare PASS su controlli non eseguiti. Ricontrolla HEAD prima di push. Solo il coordinatore accetta le consegne PC1X Next.
 3. Mantieni Android utilizzabile: build e regressioni per cambi applicativi, funzioni incomplete disabilitate, branch separato se non verificabile.
 4. Campi non provati read-only; PC2 non prova PC1X. Nessuna scrittura, MIDI outbound, flash, installazione o prova fisica senza consenso specifico. Mai pubblicare dump, firmware, audio proprietari o segreti.

@@ -1,0 +1,33 @@
+{
+  "task": "C-PC1X-082",
+  "base_main": "52be34a40d2304bfe7c7b0b7d3dab44017c3fc04",
+  "tested_source_commit": "d12de7953a3eabe968dade45f436000b1ef8293b",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "measurement": {
+    "scope": "Local two-queue byte sizes versus one snapshot stdout, including in-progress C-PC1X-082 and cached refs; measured before documentation/queue closure",
+    "queue_bytes": 252316,
+    "snapshot_utf8_bytes": 2756,
+    "byte_reduction_percent_approx": 98.9,
+    "cost_savings": "NOT MEASURED: bytes are not tokens, and provider prices/cache were not measured"
+  },
+  "verification": {
+    "focused_tests": "PASS 5/5",
+    "gate": "PASS 12/12 on d12de7953a3eabe968dade45f436000b1ef8293b",
+    "python": "506 passed, 2 skipped (508 collected)",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; no instrumented execution",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/opencode/pc1x-checks-wox6b11n",
+    "post_gate_documentation": "7/7 queue tests PASS after AGENTS.md change; no source-code changes",
+    "skills": "Both discovered by OpenCode in this session",
+    "ci": "NOT VERIFIED",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {"path": "coordination/coordinator-tasks/C-PC1X-082-cost-workflow.md", "storage": "git", "bytes": 1490, "sha256": "399a57153b7f1a7ee90d5371f42baf0af0fe9ce968dcff0df9e4ee6e4e44c0f8"},
+    {"path": "coordination/coordinator-results/C-PC1X-082/REPORT.md", "storage": "git", "bytes": 2735, "sha256": "fab563afd1d92c81274527eb3ae6a4ceb179247bb8302ad8576d9aedbb83375a"},
+    {"path": "tools/coordination_snapshot.py", "storage": "git", "bytes": 4742, "sha256": "1ae7a9b013222060a6378381e4b61307be000a5c098f084e1a301be73eaa79fc"},
+    {"path": "tests/test_coordination_snapshot.py", "storage": "git", "bytes": 3558, "sha256": "c9a8a6f09cf3532c77420b350027000b558911337bdc7b96010dd3a4fc13e793"},
+    {"path": ".agents/skills/pc1x-coordination/SKILL.md", "storage": "git", "bytes": 1149, "sha256": "05582a9c1a6840420acd470d9667f5a92685002e84e8005eaee842e98f8ab9a9"},
+    {"path": ".agents/skills/pc1x-delivery-review/SKILL.md", "storage": "git", "bytes": 1267, "sha256": "8d0b0762195b4bc4e3e431b14972db6fcdc09697e2e4b522c48c9e972b46fc7d"},
+    {"path": "AGENTS.md", "storage": "git", "bytes": 3742, "sha256": "534a7b0ee7b853914abd59430a1e52baf671c941f4845fb477bcb3e9e90a9f60"}
+  ]
+}

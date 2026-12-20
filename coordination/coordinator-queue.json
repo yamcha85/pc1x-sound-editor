@@ -1284,16 +1284,18 @@
       "id": "C-PC1X-082",
       "title": "Ridurre letture e duplicazioni nel coordinamento",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["C-PC1X-081"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-082-cost-workflow.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-082",
       "created_at_utc": "2026-12-20T08:23:51Z",
       "claimed_at_utc": "2026-12-20T08:23:51Z",
-      "updated_at_utc": "2026-12-20T08:23:51Z",
-      "completed_at_utc": null,
-      "blocking_reason": null
+      "updated_at_utc": "2026-12-20T08:29:06Z",
+      "completed_at_utc": "2026-12-20T08:29:06Z",
+      "blocking_reason": null,
+      "result_commit": "d12de7953a3eabe968dade45f436000b1ef8293b",
+      "evidence": "Snapshot read-only code/ref e due skill rilevate da OpenCode; output 2.756 vs 252.316 byte su stato locale, non risparmio economico misurato. Test 5/5; gate 12/12 su d12de79, 506 test passati/2 skip e build Android PASS. Nessuna modifica ai gate o prova hardware/CI."
     }
   ]
 }
