@@ -1,0 +1,220 @@
+{
+  "task": "PC1X-164",
+  "base_main": "7bde4ed9bb03324830f78d527d8e9a924867247b",
+  "claim_commit": "c706782afe5f90ae38eb77bd63e279e74b7aa70d",
+  "tested_source_commit": "7657c91a0540d79bc1ad2a00ea91fd52acd0230f",
+  "reference_manifests": [
+    "../PC1X-143/manifest.json",
+    "../PC1X-145/manifest.json",
+    "../PC1X-161/manifest.json"
+  ],
+  "results": {
+    "status": "GO_OFFLINE_OS101_FACTORY_INSPECTION_EMULATOR",
+    "editing_authorized": false,
+    "factory_identity": "FAIL_CLOSED_FORMAT_OS_HASH_OS101_OS202",
+    "decoder_tests": 19,
+    "compose_tests_executed": 4,
+    "real_reports": 3,
+    "layers_navigated": 11,
+    "raw_fields_per_layer": 18,
+    "raw_only_references": true,
+    "os101_predictions_and_instructions": "unknown",
+    "picker_cancel_preserved_report": true,
+    "back_returned_to_parameters": true,
+    "input_hashes_unchanged": true,
+    "physical_device": "not used"
+  },
+  "verification": {
+    "focused_jvm_command": ".\\gradlew.bat testDebugUnitTest --tests \"it.giuseppe.pc1xcontrol.pc1x.SoundInspectionDecoderTest\"",
+    "focused_jvm": "PASS 19/19",
+    "gate_command": "python tools/run_task_checks.py",
+    "gate": "PASS 12/12",
+    "python": "501 passed, 2 skipped (503 collected)",
+    "android_jvm": "149 results, 32 skipped, 0 failures/errors",
+    "android_build": "PASS: :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest; AndroidTest compilation is not execution",
+    "compose_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File %LOCALAPPDATA%/Pc1xResearch/PC1X-164/run-compose.ps1",
+    "compose_execution": "PASS OK (4 tests) on PC1X-143-Tablet, Android 15/API 35",
+    "saf_command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File %LOCALAPPDATA%/Pc1xResearch/PC1X-164/run-saf.ps1",
+    "saf_execution": "PASS: 3 local reports, 11/11 layers, 18 fields/layer, raw-only references, UNKNOWN, picker cancel and back",
+    "ci": "not run",
+    "hardware_midi_audio": "not used",
+    "reproduction": "Verify local input hashes with the PC1X-161 manifest and run the two local scripts from the tested worktree after the gate. verify-emulator.py compares every raw value, raw reference and UNKNOWN reason against the local documents through the emulator accessibility tree."
+  },
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-164/REPORT.md",
+      "storage": "git",
+      "bytes": 3940,
+      "sha256": "8a46e72e164d5293a8bc2412bec3d6c49622b1126db64449bd1676b3d88a16db"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionReport.kt",
+      "storage": "git",
+      "bytes": 20733,
+      "sha256": "82b0fdbc22d10de59af0a8ddecc36c03f5b94f66817e7300c0d81a34137e907a"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanel.kt",
+      "storage": "git",
+      "bytes": 14141,
+      "sha256": "03d605e5f0302827d05692015a3a6a7e8fa1a59740ef6bd0a3014ddcdedff374"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionDecoderTest.kt",
+      "storage": "git",
+      "bytes": 17822,
+      "sha256": "f178e41675d63f8299ab5adf381be4b240d8c4592d0dc8a033919f06bd81bd9a"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanelTest.kt",
+      "storage": "git",
+      "bytes": 10637,
+      "sha256": "3afb28be5a1624d73d7ec60b5b6eb46fdc0165e72cec7a3d3f698439a23047a8"
+    },
+    {
+      "path": "android/app/src/androidTest/assets/sound-inspection-v2-synthetic.json",
+      "storage": "git",
+      "bytes": 41350,
+      "sha256": "1de2e89e2fbbc149b78ede26d426be0a0b3e85ba17812cd4ed901b9f81d963a1"
+    },
+    {
+      "path": "android/docs/USER_GUIDE.md",
+      "storage": "git",
+      "bytes": 22213,
+      "sha256": "b2a64915d6ef017d651d4645c1d156cbb26f447cebbdc3791795cbfdef149bf5"
+    },
+    {
+      "path": "android/docs/FEATURES.md",
+      "storage": "git",
+      "bytes": 43910,
+      "sha256": "a4d280f053df84da288964a8de628817d2b2d46aa277761bc4a7104a9615a342"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/Solar-Lead.json",
+      "storage": "local_only",
+      "bytes": 102821,
+      "sha256": "db760861f98fd6badbfd909c1a576e5f81805921c39c6339d4671fe2159cc754"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/Piano-and-Strings.json",
+      "storage": "local_only",
+      "bytes": 102810,
+      "sha256": "cc11ade984b96f80c46fa2b57191449f14ab73cca12b60aff1b05b83b306f069"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-161/Warm-Grand.json",
+      "storage": "local_only",
+      "bytes": 77213,
+      "sha256": "01524b61e7f7469acb6070a636f96d69b80e8a6dfbc74ecaa6a1d9947b1e6e55"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/verify-emulator.py",
+      "storage": "local_only",
+      "bytes": 10090,
+      "sha256": "ac6b07acb14c584d05f1fb37e7b43641ef3bd4f0fb260539936fb96a9d5f71fd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/run-compose.ps1",
+      "storage": "local_only",
+      "bytes": 1630,
+      "sha256": "29c581b3e5c0cd8b54cd5fc9dcf2fa0cd9a05e22e0ee0150e3e6c3a5726fb492"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/run-saf.ps1",
+      "storage": "local_only",
+      "bytes": 1074,
+      "sha256": "56f6054a34659e5c925c14528338af845d999d4b1bf1576fe22b03041de8a29a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/delivery-gate.out",
+      "storage": "local_only",
+      "bytes": 956,
+      "sha256": "ed4b49d73706d9891612713b67f7714eafd0a5681f155a119b73b444fc2c4ff7"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/instrumentation.out",
+      "storage": "local_only",
+      "bytes": 312,
+      "sha256": "3f180240cd2a3b4d99898424f135c96d65b1b6914e3be50b580dff932d9a7c9b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/instrumentation.exit",
+      "storage": "local_only",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/saf.out",
+      "storage": "local_only",
+      "bytes": 9642,
+      "sha256": "bf0c938732c13a0dcdb0706e5638a3ee35b9d6c53b50743966eb68cfb446fe95"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/saf.exit",
+      "storage": "local_only",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/emulator-summary.json",
+      "storage": "local_only",
+      "bytes": 3631,
+      "sha256": "3d4a596bcfae4a28939f70cd9d65adce1310e02921d057c33616208c4bc06b13"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/solar-lead-header.png",
+      "storage": "local_only",
+      "bytes": 135480,
+      "sha256": "3c6b3189e5d2d40c3f25fd2c13190c3245b3bee18b5e9d59f4b4f689038b2ceb"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/solar-lead-layer-4-unknown.png",
+      "storage": "local_only",
+      "bytes": 186901,
+      "sha256": "5ad5dcdfe7cf8706c0a0014f6a7e8133db11c64b272fe8c77a60fde866a27932"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/piano-and-strings-header.png",
+      "storage": "local_only",
+      "bytes": 129121,
+      "sha256": "bfbc1340252aa1a70a4a4e95976b0bb98a728accecb9e798d0db94da1a36aaf1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/piano-and-strings-layer-4-unknown.png",
+      "storage": "local_only",
+      "bytes": 186901,
+      "sha256": "5ad5dcdfe7cf8706c0a0014f6a7e8133db11c64b272fe8c77a60fde866a27932"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/warm-grand-header.png",
+      "storage": "local_only",
+      "bytes": 136326,
+      "sha256": "03f9f16dd70c1b45838c65aba133d001c06d172e1b0f31b6c71f4d9d5f242bb3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/warm-grand-layer-3-unknown.png",
+      "storage": "local_only",
+      "bytes": 196180,
+      "sha256": "a4f515589fc077e0e37dcaaade4306349b4408fe15cbccaf73f0710d0c98251f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-164/picker-cancel-preserved-warm-grand.png",
+      "storage": "local_only",
+      "bytes": 134395,
+      "sha256": "9853d23285f6e3e42424e2185f9d1191c5c74bcc34d7b8fc25e1f13e2c94f45f"
+    },
+    {
+      "path": "tmp/pc1x-164/android/app/build/outputs/apk/debug/app-debug.apk",
+      "storage": "local_only",
+      "bytes": 9453947,
+      "sha256": "c396d8d53efe9949d23a95091b3abb470f277724c2f9c16dde36f84c7a98cbbc"
+    },
+    {
+      "path": "tmp/pc1x-164/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "storage": "local_only",
+      "bytes": 5198487,
+      "sha256": "23e506197d9ac2e8897083640cd17e94a8e4049fcd8b2b3fda530847c798aa01"
+    }
+  ],
+  "evidence_updated_at_utc": "2026-12-20T08:50:54Z"
+}
