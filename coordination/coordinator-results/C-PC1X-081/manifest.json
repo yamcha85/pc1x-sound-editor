@@ -1,0 +1,51 @@
+{
+  "task": "C-PC1X-081",
+  "review_of": "PC1X-054",
+  "base_main": "445680dec6fa25dc99e833d188a777786c4d3547",
+  "review_start_commit": "dc26daf93f7c84d9aef8713a53bdc5b16e1dc6cd",
+  "reviewed_source_commit": "ac0dacd61772e27dbc10273a28597aeff9ec8eb3",
+  "merge_base": "f4b1ad8bb7db9e4d1f90f8e00831065e8be8ca34",
+  "integrated": false,
+  "results": {
+    "decision": "changes_requested",
+    "pc1x_054_status": "blocked",
+    "synthetic_nodes_in_real_catalog_ui": 7,
+    "real_parameter_mapping_established": false,
+    "source_manifest_artifacts_checked": 4,
+    "source_manifest_crlf_hashes_undeclared": 2,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "source_gate": "NOT AVAILABLE: tools/run_task_checks.py was introduced after the reviewed branch",
+    "available_checks": "11/12 PASS",
+    "python": "295 collected, 1 known cross-queue dependency failure; fixed separately on main by PC1X-056",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; 134 JVM tests, 0 failures/errors, 32 skipped; no instrumented execution",
+    "review_logs_local_only": "%LOCALAPPDATA%/Temp/opencode/pc1x-review-054-_3iprgqq",
+    "queue_tests": "PASS 7/7 on current main",
+    "current_main_gate": "PENDING documentation-only delivery",
+    "ci": "NOT RUN: GitHub CLI unavailable",
+    "hardware": "NOT RUN"
+  },
+  "source_artifact_hashing": "All four artifacts match their declared SHA-256 using Git LF content for two files and LF-to-CRLF conversion for the UI and synthetic asset; convention was not declared in the source manifest.",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-081-review-pc1x-054.md",
+      "storage": "git",
+      "bytes": 2172,
+      "sha256": "4480f2c74f7c9c72ebad643b9beec45e374937749e3ba6279e649cb2fb91c170"
+    },
+    {
+      "path": "coordination/reviews/PC1X-054.md",
+      "storage": "git",
+      "bytes": 3116,
+      "sha256": "5e656cbcabc2fb0a668c5c4092be556b4efc23ca32ad6db5c521487fab741205"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-081/REPORT.md",
+      "storage": "git",
+      "bytes": 1043,
+      "sha256": "067dc1818f6ca68bb6571827a86d287befb56b34c7da9b235d1ff510419865fc"
+    }
+  ]
+}

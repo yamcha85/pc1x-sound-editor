@@ -1058,7 +1058,7 @@
       "id": "PC1X-054",
       "title": "Adapter editor typed per contratto semantico e dipendenze",
       "priority": 2,
-      "status": "submitted",
+      "status": "blocked",
       "depends_on": [
         "PC1X-037",
         "PC1X-038",
@@ -1073,9 +1073,11 @@
       "result_branch": "codex/pc1x-054",
       "result_commit": "ac0dacd",
       "submitted_at_utc": "2026-11-25T13:16:02Z",
-      "updated_at_utc": "2026-11-26T22:22:06Z",
-      "review_file": "coordination/reviews/PC1X-backlog-triage-2026-11-26.md",
-      "review_note": "Deferred until first verified real parameter/dependency or a concrete release need. Preserve branch and parser work; do not extend synthetic-only user UI or invent real algorithm mapping. On reopening separate parser/catalog guard changes from UI, refresh from main and execute applicable JVM/Compose/JSON checks. Existing submission remains unaccepted."
+      "updated_at_utc": "2026-12-20T07:57:05Z",
+      "blocking_reason": "Review C-PC1X-081: submission not integrated; synthetic-only UI and incomplete real navigation. Separate parser/catalog guards from UI, refresh main and provide supported real contexts before a new submission.",
+      "review_file": "coordination/reviews/PC1X-054.md",
+      "review_outcome": "changes_requested",
+      "review_note": "Review C-PC1X-081 on ac0dacd: 11/12 available checks PASS; one historical Python cross-queue failure fixed separately on main; Android build PASS, 134 JVM tests, 32 skipped. Branch predates current unified gate; no Compose execution or integration."
     },
     {
       "id": "PC1X-055",
