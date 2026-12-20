@@ -52,12 +52,10 @@ data class ParameterCatalog(val candidates: List<ParameterCandidate>, val contro
             val root = JSONObject(json)
             val registry = root.getJSONObject("registry")
             val raw = registry.getJSONArray("parameters")
-            require(registry.getInt("candidate_count") == raw.length() && registry.getInt("writable_count") == 0)
+            ParameterCatalogGuards.checkRegistry(registry, raw)
             val candidates = (0 until raw.length()).map { i ->
                 val p = raw.getJSONObject(i)
-                val access = p.getJSONObject("access")
-                require(access.getString("mode") == "candidate_read_only" && !access.getBoolean("can_stage_edit") &&
-                    !access.getBoolean("can_export_installable") && !access.getBoolean("can_transmit"))
+                ParameterCatalogGuards.checkCandidateAccess(p)
                 val loc = p.getJSONObject("location")
                 val ev = p.getJSONObject("evidence")
                 val positions = loc.getJSONArray("candidate_offsets_per_layer")
@@ -85,8 +83,7 @@ data class ParameterCatalog(val candidates: List<ParameterCandidate>, val contro
             val docs = root.getJSONArray("documentary_controls")
             val controls = (0 until docs.length()).map { i ->
                 val d = docs.getJSONObject(i)
-                require(!d.getBoolean("editable") && !d.getBoolean("writeAuthorized") &&
-                    !d.getBoolean("deviceReadVerified") && d.isNull("binaryOffset") && d.isNull("currentValue"))
+                ParameterCatalogGuards.checkDocumentaryControl(d)
                 val ctx = d.getJSONObject("context")
                 DocumentaryControl(d.getString("id"), d.getString("label"), ctx.getString("type"),
                     if (ctx.has("bank")) ctx.getInt("bank") else null,

@@ -55,4 +55,26 @@ class ParameterCatalogTest {
         try { ParameterCatalog.parse(root2.toString()); fail("fake value accepted") }
         catch (_: IllegalArgumentException) { }
     }
+
+    @Test fun capabilityMetadataRequiresExactJsonTypes() {
+        val mutations: List<(JSONObject) -> Unit> = listOf(
+            { it.getJSONObject("registry").put("writable_count", "0") },
+            { it.getJSONObject("registry").put("candidate_count", "56") },
+            { it.getJSONObject("registry").put("writable_count", false) },
+            { it.getJSONObject("registry").getJSONArray("parameters").getJSONObject(0).getJSONObject("access").put("can_transmit", "false") },
+            { it.getJSONArray("documentary_controls").getJSONObject(0).put("editable", "false") },
+            { it.getJSONArray("documentary_controls").getJSONObject(0).remove("currentValue") },
+            { it.getJSONObject("registry").getJSONArray("parameters").getJSONObject(0).put("scope", "program") },
+            { it.getJSONObject("registry").getJSONArray("parameters").getJSONObject(0).getJSONObject("value_constraints").put("units_verified_pc1x", "Hz") },
+            { it.getJSONObject("registry").getJSONArray("parameters").getJSONObject(0).getJSONObject("value_constraints").remove("valid_write_range") }
+        )
+        mutations.forEach { mutate ->
+            val root = JSONObject(source())
+            mutate(root)
+            try {
+                ParameterCatalog.parse(root.toString())
+                fail("Invalid capability metadata accepted")
+            } catch (_: IllegalArgumentException) { }
+        }
+    }
 }
