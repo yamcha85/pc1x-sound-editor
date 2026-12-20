@@ -1,0 +1,56 @@
+{
+  "task": "C-PC1X-085",
+  "base_main": "ac7949033dc8f42580b037875941db16cc1dcb4b",
+  "tested_source_commit": "PENDING",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "status": "GO_STRUCTURAL_COVARIATION",
+    "layers": 416,
+    "fields": 18,
+    "directed_pairs": 306,
+    "deterministic_pairs": 0,
+    "strong_dependency": {
+      "source": "dsp1_function_selector_candidate",
+      "target": "structure.dsp_algorithm_selector",
+      "conditional_purity": 0.9928,
+      "normalized_mutual_information": 0.9842,
+      "layers": 416
+    },
+    "support_filter": "source distinct <= 32 and min support >= 3; strong purity >= 0.99",
+    "editing_authorized": false,
+    "semantics_causality_writability": "UNKNOWN"
+  },
+  "verification": {
+    "reproduce_command": "python coordination/coordinator-results/C-PC1X-085/covariation_audit.py",
+    "inputs": {
+      "image": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "image_sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "provenance": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    "determinism": "two full extractions compared equal",
+    "hardware_midi_audio": "NOT RUN",
+    "ci": "NOT RUN (unavailable)",
+    "allowlist_promotions": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-085/covariation_audit.py",
+      "storage": "git",
+      "bytes": 6615,
+      "sha256": "d2785ed1a10777c5741441d1f5c3b4c0cc46b3de88c434cba4cb6abac45eea84"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-085/REPORT.md",
+      "storage": "git",
+      "bytes": 2659,
+      "sha256": "5855a8e71ad2a7a9cc1a36b58070dac2bc160fb83edd493ae30b1b61bf365b92"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-085/covariation.json",
+      "storage": "local_only",
+      "bytes": 6945,
+      "sha256": "4174283c749239045a70c5fb343b8379ba92d9aa9c2aed3e412712a44f6bd8b8"
+    }
+  ]
+}
