@@ -1335,15 +1335,18 @@
       "id": "C-PC1X-085",
       "title": "Co-variazione strutturale fra campi candidati nel corpus factory OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["C-PC1X-084"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-085-factory-field-covariation.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-085",
       "created_at_utc": "2026-12-20T16:49:09Z",
       "claimed_at_utc": "2026-12-20T16:49:09Z",
-      "updated_at_utc": "2026-12-20T16:49:09Z",
-      "blocking_reason": null
+      "updated_at_utc": "2026-12-20T16:55:57Z",
+      "completed_at_utc": "2026-12-20T16:55:57Z",
+      "blocking_reason": null,
+      "result_commit": "f27dcb3f7bcb75b1c083b300bad22472da6211fa",
+      "evidence": "GO strutturale: 306 coppie dirette su 416 layer; una sola dipendenza forte dopo filtro di supporto, dsp1_function_selector_candidate -> structure.dsp_algorithm_selector (purezza 0,9928, nMI 0,9842), 0 coppie deterministiche. MI grezza esclusa per bias di cardinalità. Gate 12/12 su f27dcb3, 510 passati/2 skip, Android PASS. Nessuna semantica/causalità/scrittura, 0 promozioni, nessun hardware/CI."
     }
   ]
 }

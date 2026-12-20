@@ -1,7 +1,7 @@
 {
   "task": "C-PC1X-085",
   "base_main": "ac7949033dc8f42580b037875941db16cc1dcb4b",
-  "tested_source_commit": "PENDING",
+  "tested_source_commit": "f27dcb3f7bcb75b1c083b300bad22472da6211fa",
   "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
   "results": {
     "status": "GO_STRUCTURAL_COVARIATION",
@@ -29,6 +29,10 @@
       "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
     },
     "determinism": "two full extractions compared equal",
+    "gate": "PASS 12/12 on f27dcb3f7bcb75b1c083b300bad22472da6211fa",
+    "gate_python": "510 passed, 2 skipped (512 collected)",
+    "gate_android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest; compilation only",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-teway2jw",
     "hardware_midi_audio": "NOT RUN",
     "ci": "NOT RUN (unavailable)",
     "allowlist_promotions": 0
