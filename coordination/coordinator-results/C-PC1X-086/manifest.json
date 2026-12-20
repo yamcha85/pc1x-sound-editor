@@ -1,0 +1,52 @@
+{
+  "task": "C-PC1X-086",
+  "base_main": "7ec299297bbd729506ee2d789b13097219d7b073",
+  "tested_source_commit": "PENDING",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "status": "GO_DSP1_ALMOST_PARTITIONED",
+    "layers": 416,
+    "algorithm_values": [1, 2, 4],
+    "dsp1_shared_value_count": 1,
+    "dsp1_total_value_count": 20,
+    "dsp1_to_algorithm_purity": 0.9928,
+    "algorithm_to_dsp1_purity": 0.3798,
+    "dsp2_shared_codes": 8,
+    "algorithm_4_layers": 3,
+    "editing_authorized": false,
+    "semantics_causality_writability": "UNKNOWN"
+  },
+  "verification": {
+    "reproduce_command": "python coordination/coordinator-results/C-PC1X-086/conditional_domain_audit.py",
+    "inputs": {
+      "image": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "image_sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "provenance": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    "determinism": "two full extractions compared equal",
+    "hardware_midi_audio": "NOT RUN",
+    "ci": "NOT RUN (unavailable)",
+    "allowlist_promotions": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-086/conditional_domain_audit.py",
+      "storage": "git",
+      "bytes": 5480,
+      "sha256": "8dbfa31ca230b7e3391c49a535d843079d8b16448b5248b506531d48ccf8d46b"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-086/REPORT.md",
+      "storage": "git",
+      "bytes": 2744,
+      "sha256": "e60375d13b240c9015d1eb80adaa5e5c75c67e77734e50193c6054c75b69aef3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-086/conditional_domain.json",
+      "storage": "local_only",
+      "bytes": 2208,
+      "sha256": "14428ec32792a1e6001c945772e3b7ff23a2f8037daef77c945265a4807d1fa1"
+    }
+  ]
+}
