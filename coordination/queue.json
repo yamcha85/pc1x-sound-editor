@@ -3835,6 +3835,24 @@
       "result_commit": "5a257a678ea705c690acdce4c8604354634ad6bc",
       "review_file": "coordination/reviews/PC1X-173.md",
       "review_note": "Accettato in self-review, non indipendente. Pannello SysEx separa raw e punti del solo catalogo dichiarato, espone contesto/provenienza/limiti; altri byte e contesti restano UNKNOWN. Test sintetici mirati 5/5; gate 12/12 sul commit 5a257a6 (544 Python, 2 skip; Android PASS; JVM 163, 29 skip). APK e AndroidTest APK compilati; Compose UI non eseguito su emulatore/dispositivo. Branch locale non pubblicato."
+    },
+    {
+      "id": "PC1X-174",
+      "title": "Mostrare i riferimenti FX nella vista Program importato",
+      "priority": 0,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-173",
+        "PC1X-018"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-174-imported-program-fx-evidence.md",
+      "result_dir": "coordination/results/PC1X-174",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-21T09:47:27Z",
+      "claimed_at_utc": "2026-12-21T09:47:27Z",
+      "updated_at_utc": "2026-12-21T09:47:27Z",
+      "result_branch": "codex/pc1x-174-imported-fx-panel"
     }
   ]
 }
