@@ -187,14 +187,16 @@ def layer_profile(name, number, values, input_format):
     }
 
 
-def extend_layer(layer, values, catalog, model, os_version, input_format):
+def extend_layer(layer, values, catalog, model, os_version, input_format, *, include_envelopes=False):
     factory = input_format in (FACTORY, FACTORY_101)
+    field_definitions = extension.FIELDS if include_envelopes else extension.V2_FIELDS
+    envelope_field_ids = extension.ENVELOPE_FIELD_IDS if include_envelopes else frozenset()
     origins = {
         field: (f"bounded compact tag 0x{tag:02X} +{offset}, 1 byte" if factory else
                 f"observed Form 1 layer +{catalog[field]['relative_offset']}, 1 byte")
         for tag, (_, fields) in NATIVE_FIELDS.items() for field, offset in fields.items()
     }
-    for field_id, field in extension.FIELDS.items():
+    for field_id, field in field_definitions.items():
         coordinate = extension.origin(field, factory)
         origins[field_id] = coordinate
         layer["fields"][field_id] = {
@@ -208,14 +210,27 @@ def extend_layer(layer, values, catalog, model, os_version, input_format):
         present = row["raw"]["status"] == "known"
         references = extension.field_references(field_id, factory, present)
         if input_format == FACTORY_101:
-            references = [{"class": "raw", "source": "PC1X-160",
-                           "scope": "OS 1.01 factory structural extraction; runtime interpretation unverified."}]
+            if field_id in envelope_field_ids:
+                field = field_definitions[field_id]
+                if field.tag == 0x20:
+                    references = [{
+                        "class": "raw", "source": "PC1X-140 / PC1X-163 / PC1X-166",
+                        "scope": "Raw tag 0x20 coordinate transferred through byte-identical pinned Primary records; OS 1.01 tag-0x20 dispatch, ENVCTRL semantics and coefficient meaning remain unverified.",
+                    }]
+                else:
+                    references = [{
+                        "class": "raw", "source": "PC1X-115 / PC1X-153 / PC1X-163 / PC1X-166",
+                        "scope": "Raw tag 0x21 coordinate structurally anchored and transferred through byte-identical pinned Primary records; OS 1.01 timing meaning, runtime behavior and writability remain unverified.",
+                    }]
+            else:
+                references = [{"class": "raw", "source": "PC1X-160",
+                               "scope": "OS 1.01 factory structural extraction; runtime interpretation unverified."}]
         row.update(
             origin=origins[field_id], context=context,
             evidence_class="raw" if present else "unproven",
             references=references,
             editing_domain=unknown("legal PC1X values for editing are not established"),
-            evidence_needed=(extension.editing_evidence(field_id) if field_id in extension.FIELDS else
+            evidence_needed=(extension.editing_evidence(field_id) if field_id in field_definitions else
                              evidence_needed(field_id)),
         )
 
@@ -258,7 +273,7 @@ def profile(path, factory_name, provenance, catalog, *, extended=False):
     for number, values in enumerate(decoded, 1):
         layer = layer_profile(name, number, values, input_format)
         if extended:
-            extend_layer(layer, values, catalog, model, os_version, input_format)
+            extend_layer(layer, values, catalog, model, os_version, input_format, include_envelopes=True)
         layers.append(layer)
     return {
         "program": name, "model": model, "os": os_version, "format": input_format,
@@ -318,7 +333,8 @@ def main(argv=None):
     parser.add_argument("--compare", type=Path, help="Optional second local input")
     parser.add_argument("--compare-factory", metavar="NAME", help="Select a named Primary Program for the second input")
     parser.add_argument("--json", action="store_true", help="Print the versioned machine-readable profile and diff")
-    parser.add_argument("--extended", action="store_true", help="Inspect keymap, DSP and filter raw fields (report v2)")
+    parser.add_argument("--extended", action="store_true",
+                        help="Inspect extended raw fields including envelope candidates (report v3)")
     args = parser.parse_args(argv)
     if args.compare_factory is not None and args.compare is None:
         parser.error("--compare-factory requires --compare")
@@ -340,7 +356,7 @@ def main(argv=None):
     else:
         print("Read-only inspection. Editing is not authorized.")
         if args.extended:
-            print("Extended report v2. PC1X sound meaning is UNKNOWN. --json includes provenance and modeled references.")
+            print("Extended report v3. PC1X sound meaning is UNKNOWN. --json includes provenance and raw references.")
         print_profile(left)
         if right is not None:
             print_profile(right)

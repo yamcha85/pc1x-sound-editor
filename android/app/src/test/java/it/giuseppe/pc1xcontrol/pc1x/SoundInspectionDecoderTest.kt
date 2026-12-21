@@ -12,6 +12,7 @@ class SoundInspectionDecoderTest {
     private fun extendedFixture() = File("src/androidTest/assets/sound-inspection-v2-synthetic.json").readText()
     private fun document() = JSONObject(fixture())
     private fun extendedDocument() = JSONObject(extendedFixture())
+    private val envelopeFields get() = SoundInspectionField.entries.filter { it.isEnvelope }
     private fun decode(json: JSONObject) = SoundInspectionDecoder.decode(json.toString().encodeToByteArray())
     private fun rejected(json: JSONObject = document(), edit: (JSONObject) -> Unit) {
         edit(json)
@@ -20,6 +21,10 @@ class SoundInspectionDecoderTest {
 
     private fun layer(json: JSONObject) = json.getJSONObject("program").getJSONArray("layers").getJSONObject(0)
     private fun field(json: JSONObject, field: SoundInspectionField) = layer(json).getJSONObject("fields").getJSONObject(field.id)
+    private fun difference(json: JSONObject, field: SoundInspectionField) =
+        json.getJSONObject("comparison").getJSONArray("fields").let { rows ->
+            (0 until rows.length()).map { rows.getJSONObject(it) }.first { it.getString("id") == field.id }
+        }
 
     private val os101Format = "pinned_pc1_os101_primary_compact"
     private val os202Format = "pinned_pc1_os202_primary_compact"
@@ -54,6 +59,134 @@ class SoundInspectionDecoderTest {
         }
         return json
     }
+
+    private fun v3Document(source: JSONObject = extendedDocument()): JSONObject {
+        val json = source.put("schema_version", "pc1x-sound-inspection/3")
+        val programs = buildList {
+            add(json.getJSONObject("program"))
+            if (!json.isNull("comparison")) add(json.getJSONObject("comparison").getJSONObject("program"))
+        }
+        for (program in programs) {
+            val programSalt = if (program.getString("program").endsWith("B")) 1 else 0
+            val layers = program.getJSONArray("layers")
+            for (index in 0 until layers.length()) {
+                val layer = layers.getJSONObject(index)
+                val layerNumber = layer.getInt("layer")
+                val fields = layer.getJSONObject("fields")
+                val context = fields.getJSONObject(SoundInspectionField.LFO_PHASE.id).getJSONObject("context")
+                for (field in envelopeFields) {
+                    val tag = field.envelopeTag!!
+                    val offset = field.envelopeOffset!!
+                    val origin = if (context.getString("format").startsWith("pinned_")) {
+                        "bounded compact tag 0x${tag.toString(16).uppercase().padStart(2, '0')} +$offset, 1 byte(s), big-endian"
+                    } else {
+                        val start = if (tag == 0x20) 70 else 102
+                        "observed Form 1 layer +${start + offset}, 1 byte(s), big-endian"
+                    }
+                    val reference = when {
+                        context.getString("os") == "1.01" && tag == 0x20 ->
+                            "PC1X-140 / PC1X-163 / PC1X-166" to
+                                "Raw tag 0x20 coordinate transferred through byte-identical pinned Primary records; OS 1.01 tag-0x20 dispatch, ENVCTRL semantics and coefficient meaning remain unverified."
+                        context.getString("os") == "1.01" ->
+                            "PC1X-115 / PC1X-153 / PC1X-163 / PC1X-166" to
+                                "Raw tag 0x21 coordinate structurally anchored and transferred through byte-identical pinned Primary records; OS 1.01 timing meaning, runtime behavior and writability remain unverified."
+                        tag == 0x20 ->
+                            "PC1X-140" to
+                                "Tag 0x20 is a bounded 16-byte raw block aligned to the expanded geometry in 11/11 examined layers; OS 1.01 dispatch, ENVCTRL semantics and coefficient meaning are not established."
+                        else ->
+                            "PC1X-115" to
+                                "Tag 0x21 is a bounded 16-byte raw block aligned to expanded and historical layers 8/8; timing meaning, Natural-branch behavior and writability are not established."
+                    }
+                    val rawValue = (offset + layerNumber + programSalt) and 0xFF
+                    fields.put(field.id, JSONObject()
+                        .put("label", field.label)
+                        .put("raw", JSONObject().put("status", "known").put("value", rawValue)
+                            .put("evidence", JSONArray().put("Synthetic raw candidate")))
+                        .put("interpretation", JSONObject().put("status", "unknown")
+                            .put("reason", "PC1X consumer, musical meaning and units are unverified"))
+                        .put("origin", origin)
+                        .put("context", JSONObject(context.toString()).put("layer", layerNumber))
+                        .put("evidence_class", "raw")
+                        .put("references", JSONArray().put(JSONObject().put("class", "raw")
+                            .put("source", reference.first).put("scope", reference.second)))
+                        .put("editing_domain", JSONObject().put("status", "unknown")
+                            .put("reason", "legal PC1X values for editing are not established"))
+                        .put("evidence_needed",
+                            "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect, then a scoped write/readback and byte-identical rollback."))
+                }
+            }
+        }
+
+        if (!json.isNull("comparison")) {
+            val comparison = json.getJSONObject("comparison")
+            val left = json.getJSONObject("program")
+            val right = comparison.getJSONObject("program")
+            val leftLayers = left.getJSONArray("layers").let { array ->
+                (0 until array.length()).associateBy { array.getJSONObject(it).getInt("layer") }
+            }
+            val rightLayers = right.getJSONArray("layers").let { array ->
+                (0 until array.length()).associateBy { array.getJSONObject(it).getInt("layer") }
+            }
+            val rows = comparison.getJSONArray("fields")
+            for (rowIndex in 0 until rows.length()) {
+                val row = rows.getJSONObject(rowIndex)
+                val leftRaw = row.getJSONObject("left")
+                val rightRaw = row.getJSONObject("right")
+                val field = SoundInspectionField.entries.first { it.id == row.getString("id") }
+                row.put("reason", when {
+                    left.getString("format") != right.getString("format") ||
+                        left.getString("model") != right.getString("model") ||
+                        left.getString("os") != right.getString("os") ->
+                        "different format, model or OS context"
+                    leftRaw.getString("status") != "known" || rightRaw.getString("status") != "known" ->
+                        "layer or anchored field missing"
+                    else -> "raw values in the same layout context"
+                })
+                row.put("evidence_needed", field.comparisonEvidenceNeeded)
+                row.put("semantic", JSONObject().put("status", "unknown")
+                    .put("reason", "PC1X musical equivalence is unverified"))
+            }
+            for (layerNumber in (leftLayers.keys + rightLayers.keys).sorted()) {
+                for (field in envelopeFields) {
+                    val leftField = leftLayers[layerNumber]?.let {
+                        left.getJSONArray("layers").getJSONObject(it).getJSONObject("fields").getJSONObject(field.id)
+                    }
+                    val rightField = rightLayers[layerNumber]?.let {
+                        right.getJSONArray("layers").getJSONObject(it).getJSONObject("fields").getJSONObject(field.id)
+                    }
+                    val a = leftField?.getJSONObject("raw")
+                        ?: JSONObject().put("status", "unknown").put("reason", "layer absent on the left")
+                    val b = rightField?.getJSONObject("raw")
+                        ?: JSONObject().put("status", "unknown").put("reason", "layer absent on the right")
+                    val status = when {
+                        leftField == null || rightField == null -> "not_comparable"
+                        a.getString("status") != "known" || b.getString("status") != "known" -> "not_comparable"
+                        a.getInt("value") == b.getInt("value") -> "equal"
+                        else -> "different"
+                    }
+                    val reason = when {
+                        left.getString("format") != right.getString("format") ||
+                            left.getString("model") != right.getString("model") ||
+                            left.getString("os") != right.getString("os") ->
+                            "different format, model or OS context"
+                        a.getString("status") != "known" || b.getString("status") != "known" ->
+                            "layer or anchored field missing"
+                        else -> "raw values in the same layout context"
+                    }
+                    rows.put(JSONObject().put("layer", layerNumber).put("id", field.id)
+                        .put("left", a).put("right", b).put("status", status)
+                        .put("reason", reason)
+                        .put("evidence_needed", field.comparisonEvidenceNeeded)
+                        .put("basis", "raw")
+                        .put("semantic", JSONObject().put("status", "unknown")
+                            .put("reason", "PC1X musical equivalence is unverified")))
+                }
+            }
+        }
+        return json
+    }
+
+    private fun v3Os101Document() = v3Document(os101Document())
 
     @Test fun acceptsSingleAndComparison() {
         val raw = document()
@@ -127,7 +260,7 @@ class SoundInspectionDecoderTest {
     @Test fun rejectsTruncatedOversizedAndMalformedUtf8() {
         val bytes = fixture().encodeToByteArray()
         assertTrue(runCatching { SoundInspectionDecoder.decode(bytes.copyOf(bytes.size / 2)) }.isFailure)
-        val large = ByteArray(InspectionVersion.V2.maxBytes + 1)
+        val large = ByteArray(InspectionVersion.V3.maxBytes + 1)
         assertTrue(runCatching { SoundInspectionDecoder.readBounded(ByteArrayInputStream(large)) }.exceptionOrNull() is SoundInspectionTooLarge)
         assertTrue(runCatching { SoundInspectionDecoder.decode(large) }.exceptionOrNull() is SoundInspectionTooLarge)
         assertTrue(runCatching { SoundInspectionDecoder.decode(byteArrayOf(0xC3.toByte(), 0x28)) }.isFailure)
@@ -135,7 +268,11 @@ class SoundInspectionDecoderTest {
     }
 
     @Test fun versionBoundariesUseUtf8BytesAndShareBoundedStreaming() {
-        for ((version, fixture) in listOf(InspectionVersion.V1 to fixture(), InspectionVersion.V2 to extendedFixture())) {
+        for ((version, fixture) in listOf(
+            InspectionVersion.V1 to fixture(),
+            InspectionVersion.V2 to extendedFixture(),
+            InspectionVersion.V3 to v3Document().toString(),
+        )) {
             val utf8 = fixture.replace("Synthetic", "Sìntetico").encodeToByteArray()
             val atLimit = utf8 + ByteArray(version.maxBytes - utf8.size) { ' '.code.toByte() }
             assertEquals(version, SoundInspectionDecoder.decode(
@@ -163,6 +300,75 @@ class SoundInspectionDecoderTest {
         assertEquals(SoundInspectionField.KEYMAP_A, difference.field)
         assertEquals(0xFFEE, difference.right.value)
         assertTrue(report.differences.filter { it.layer == 2 }.all { it.status == InspectionStatus.NOT_COMPARABLE })
+    }
+
+    @Test fun v3ReportAddsSeventeenRawOnlyEnvelopeCandidates() {
+        val report = decode(v3Document())
+        assertEquals(InspectionVersion.V3, report.version)
+        assertEquals(35, report.program.layers.first().fields.size)
+        assertEquals(17, envelopeFields.size)
+        assertEquals(70, report.differences.size)
+        for (field in envelopeFields) {
+            assertNotNull(report.program.layers.first().fields.getValue(field).value)
+            val details = report.program.layers.first().details.getValue(field)
+            assertTrue(details.interpretationReason.contains("unverified"))
+            assertEquals("legal PC1X values for editing are not established", details.editingDomainReason)
+            assertEquals(listOf(InspectionReferenceClass.RAW), details.references.map { it.type })
+            assertTrue(details.origin.contains("bounded compact tag"))
+        }
+        assertEquals(InspectionStatus.NOT_COMPARABLE,
+            report.differences.single { it.layer == 2 && it.field == SoundInspectionField.AMPENV_NATURAL }.status)
+        assertEquals(InspectionStatus.DIFFERENT,
+            report.differences.single { it.layer == 1 && it.field == SoundInspectionField.AMPENV_NATURAL }.status)
+    }
+
+    @Test fun v3RejectsEnvelopeSemanticEditingAndCoordinateClaims() {
+        rejected(v3Document()) {
+            field(it, SoundInspectionField.AMPENV_NATURAL).getJSONObject("interpretation")
+                .put("status", "known").put("reason", "Synthetic")
+        }
+        rejected(v3Document()) {
+            field(it, SoundInspectionField.ENV_CONTROL_ATTACK).getJSONObject("editing_domain")
+                .put("status", "known").put("reason", "Synthetic")
+        }
+        rejected(v3Document()) {
+            field(it, SoundInspectionField.AMPENV_LOOP_COUNT).getJSONObject("raw").put("value", 256)
+        }
+        rejected(v3Document()) {
+            field(it, SoundInspectionField.AMPENV_NATURAL).put("origin", "semantic ENVCTRL value")
+        }
+        rejected(v3Document()) {
+            field(it, SoundInspectionField.AMPENV_NATURAL).getJSONArray("references")
+                .getJSONObject(0).put("class", "modeled_lookup")
+        }
+        rejected(v3Document()) {
+            field(it, SoundInspectionField.AMPENV_NATURAL).getJSONArray("references")
+                .getJSONObject(0).put("scope", "Verified runtime behavior")
+        }
+        rejected(v3Document()) { layer(it).getJSONObject("fields").remove(SoundInspectionField.AMPENV_NATURAL.id) }
+        rejected(v3Document()) {
+            it.getJSONObject("comparison").getJSONArray("fields").getJSONObject(0)
+                .getJSONObject("semantic").put("status", "known")
+        }
+    }
+
+    @Test fun v3RejectsUntrustedComparisonTextClaims() {
+        rejected(v3Document()) {
+            difference(it, SoundInspectionField.AMPENV_NATURAL)
+                .put("reason", "This byte is an attack time in milliseconds")
+        }
+        rejected(v3Document()) {
+            difference(it, SoundInspectionField.AMPENV_NATURAL)
+                .put("evidence_needed", "The milliseconds scale is verified")
+        }
+        rejected(v3Document()) {
+            difference(it, SoundInspectionField.AMPENV_NATURAL)
+                .put("evidence_needed", SoundInspectionField.FILTER_COARSE.comparisonEvidenceNeeded)
+        }
+        rejected(v3Document()) {
+            difference(it, SoundInspectionField.AMPENV_NATURAL).getJSONObject("semantic")
+                .put("reason", "Musical equivalence is verified in milliseconds")
+        }
     }
 
     @Test fun extendedReportRejectsMissingFieldsAndWrongNumericWidths() {
@@ -216,6 +422,18 @@ class SoundInspectionDecoderTest {
             val references = layer.details.values.flatMap { it.references }
             assertTrue(references.isNotEmpty())
             assertTrue(references.all { it.type == InspectionReferenceClass.RAW })
+        }
+    }
+
+    @Test fun factoryOs101V3KeepsTransferredEnvelopeCoordinatesRawOnly() {
+        val report = decode(v3Os101Document())
+        assertEquals(InspectionVersion.V3, report.version)
+        assertEquals(35, report.program.layers.first().fields.size)
+        for (field in envelopeFields) {
+            val details = report.program.layers.first().details.getValue(field)
+            assertEquals(listOf(InspectionReferenceClass.RAW), details.references.map { it.type })
+            assertTrue(details.references.single().source.contains("PC1X-163"))
+            assertTrue(details.references.single().scope.contains("remain unverified"))
         }
     }
 

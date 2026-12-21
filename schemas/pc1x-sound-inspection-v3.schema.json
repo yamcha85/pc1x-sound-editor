@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pc1x/sound-inspection-v3.schema.json",
+  "title": "PC1X read-only extended sound inspection v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "editing_authorized", "program", "comparison"],
+  "properties": {
+    "schema_version": {"const": "pc1x-sound-inspection/3"},
+    "editing_authorized": {"const": false},
+    "program": {"$ref": "#/$defs/program"},
+    "comparison": {
+      "type": ["null", "object"],
+      "additionalProperties": false,
+      "required": ["program", "fields"],
+      "properties": {
+        "program": {"$ref": "#/$defs/program"},
+        "fields": {"type": "array", "minItems": 35, "maxItems": 140, "uniqueItems": true,
+                   "items": {"$ref": "#/$defs/difference"}}
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "texts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "byte": {"type": "integer", "minimum": 0, "maximum": 255},
+    "word": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "model": {"enum": ["Kurzweil PC1X", "UNKNOWN"]},
+    "os": {"enum": ["1.01", "2.02", "UNKNOWN"]},
+    "format": {"enum": ["observed_form1_expanded_290_232", "pinned_pc1_os202_primary_compact", "pinned_pc1_os101_primary_compact"]},
+    "layerNumber": {"type": "integer", "minimum": 1, "maximum": 4},
+    "fieldId": {
+      "enum": [
+        "lfo1_phase_candidate", "lfo1_shape_candidate", "fun1_function_candidate", "fun1_input_a_candidate",
+        "fun1_input_b_candidate", "keymap_id_candidate", "stereo_keymap_selector_b_candidate",
+        "structure.dsp_algorithm_selector", "dsp1_function_selector_candidate", "dsp2_function_selector_candidate",
+        "filter_coarse_candidate_unverified", "filter_source1_candidate", "filter_source1_depth_candidate",
+        "filter_depth_source_selector_candidate", "filter_min_depth_candidate", "filter_max_depth_candidate",
+        "filter_source2_candidate", "dsp1_clipping_related_byte_candidate",
+        "ampenv_natural_flag_candidate", "env_control_attack_adjust_candidate", "env_control_release_adjust_candidate",
+        "ampenv_loop_selector_and_count_candidate", "ampenv_attack1_level_candidate",
+        "ampenv_attack1_segment_time_candidate", "ampenv_attack2_level_candidate",
+        "ampenv_attack2_segment_time_candidate", "ampenv_attack3_level_candidate",
+        "ampenv_attack3_segment_time_candidate", "ampenv_decay3_level_candidate",
+        "ampenv_decay3_segment_time_candidate", "ampenv_release1_level_candidate",
+        "ampenv_release1_segment_time_candidate", "ampenv_release2_level_candidate",
+        "ampenv_release2_segment_time_candidate", "ampenv_release3_segment_time_candidate"
+      ]
+    },
+    "wordFieldId": {"enum": ["keymap_id_candidate", "stereo_keymap_selector_b_candidate"]},
+    "comparisonReason": {
+      "enum": [
+        "different format, model or OS context",
+        "layer or anchored field missing",
+        "raw values in the same layout context"
+      ]
+    },
+    "lfoComparisonEvidence": {
+      "const": "Verify LFO consumer and control effect in the same layer and OS, then a scoped write/readback and rollback."
+    },
+    "funComparisonEvidence": {
+      "const": "Verify operand and result provenance in this FUN1 instance, then a scoped write/readback and rollback."
+    },
+    "envelopeComparisonEvidence": {
+      "const": "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect, then a scoped write/readback and byte-identical rollback."
+    },
+    "keymapComparisonEvidence": {
+      "const": "Verify this OS and layer's resource consumer, allowed IDs and controlled audible effect, then a scoped write/readback and byte-identical rollback."
+    },
+    "secondaryKeymapComparisonEvidence": {
+      "const": "Verify secondary-field activation, same-layout consumer and allowed resource IDs, then a scoped write/readback and byte-identical rollback."
+    },
+    "dspAlgorithmComparisonEvidence": {
+      "const": "Verify this OS and layer's active DSP routing, legal algorithm/slot combinations and audible effect, then a scoped write/readback and byte-identical rollback."
+    },
+    "dspSlotComparisonEvidence": {
+      "const": "Verify the active DSP slot consumer, valid codes and control effect in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+    },
+    "filterComparisonEvidence": {
+      "const": "Verify the active filter consumer, source mapping, scale and allowed domain in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+    },
+    "comparisonEvidenceNeeded": {
+      "oneOf": [
+        {"$ref": "#/$defs/lfoComparisonEvidence"},
+        {"$ref": "#/$defs/funComparisonEvidence"},
+        {"$ref": "#/$defs/envelopeComparisonEvidence"},
+        {"$ref": "#/$defs/keymapComparisonEvidence"},
+        {"$ref": "#/$defs/secondaryKeymapComparisonEvidence"},
+        {"$ref": "#/$defs/dspAlgorithmComparisonEvidence"},
+        {"$ref": "#/$defs/dspSlotComparisonEvidence"},
+        {"$ref": "#/$defs/filterComparisonEvidence"}
+      ]
+    },
+    "comparisonSemantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason"],
+      "properties": {
+        "status": {"const": "unknown"},
+        "reason": {"const": "PC1X musical equivalence is unverified"}
+      }
+    },
+    "unknown": {
+      "type": "object", "additionalProperties": false, "required": ["status", "reason"],
+      "properties": {"status": {"const": "unknown"}, "reason": {"$ref": "#/$defs/text"}}
+    },
+    "known": {
+      "type": "object", "additionalProperties": false, "required": ["status", "value", "evidence"],
+      "properties": {"status": {"const": "known"}, "value": {}, "evidence": {"$ref": "#/$defs/texts"}}
+    },
+    "raw": {
+      "oneOf": [
+        {"$ref": "#/$defs/unknown"},
+        {"$ref": "#/$defs/known", "properties": {"value": {"$ref": "#/$defs/word"}}}
+      ]
+    },
+    "byteRaw": {
+      "oneOf": [
+        {"$ref": "#/$defs/unknown"},
+        {"$ref": "#/$defs/known", "properties": {"value": {"$ref": "#/$defs/byte"}}}
+      ]
+    },
+    "byteValue": {"properties": {"value": {"$ref": "#/$defs/byte"}}},
+    "context": {
+      "type": "object", "additionalProperties": false, "required": ["model", "os", "format", "layer"],
+      "properties": {"model": {"$ref": "#/$defs/model"}, "os": {"$ref": "#/$defs/os"},
+                     "format": {"$ref": "#/$defs/format"}, "layer": {"$ref": "#/$defs/layerNumber"}}
+    },
+    "reference": {
+      "type": "object", "additionalProperties": false, "required": ["class", "source", "scope"],
+      "properties": {"class": {"enum": ["raw", "modeled_lookup", "pc2_label"]},
+                     "source": {"$ref": "#/$defs/text"}, "scope": {"$ref": "#/$defs/text"}}
+    },
+    "field": {
+      "type": "object", "additionalProperties": false,
+      "required": ["label", "raw", "interpretation", "origin", "context", "evidence_class", "references",
+                   "editing_domain", "evidence_needed"],
+      "properties": {
+        "label": {"$ref": "#/$defs/text"}, "raw": {"$ref": "#/$defs/raw"},
+        "interpretation": {"$ref": "#/$defs/unknown"}, "origin": {"$ref": "#/$defs/text"},
+        "context": {"$ref": "#/$defs/context"}, "evidence_class": {"enum": ["raw", "unproven"]},
+        "references": {"type": "array", "items": {"$ref": "#/$defs/reference"}},
+        "editing_domain": {"$ref": "#/$defs/unknown"}, "evidence_needed": {"$ref": "#/$defs/text"}
+      },
+      "if": {"properties": {"evidence_class": {"const": "raw"}}},
+      "then": {"properties": {"raw": {"$ref": "#/$defs/known"}}},
+      "else": {"properties": {"raw": {"$ref": "#/$defs/unknown"}}}
+    },
+    "envelopeField": {
+      "$ref": "#/$defs/field",
+      "properties": {
+        "raw": {"$ref": "#/$defs/byteRaw"},
+        "references": {
+          "items": {"properties": {"class": {"const": "raw"}}}
+        }
+      }
+    },
+    "lfoWords": {
+      "type": "object", "additionalProperties": false, "required": ["phase_word", "initial_word"],
+      "properties": {"phase_word": {"$ref": "#/$defs/word"}, "initial_word": {"$ref": "#/$defs/word"}}
+    },
+    "funWords": {
+      "type": "object", "additionalProperties": false,
+      "required": ["directory_selector", "input_a_word", "input_b_word"],
+      "properties": {"directory_selector": {"$ref": "#/$defs/byte"}, "input_a_word": {"$ref": "#/$defs/word"},
+                     "input_b_word": {"$ref": "#/$defs/word"}}
+    },
+    "layer": {
+      "type": "object", "additionalProperties": false, "required": ["layer", "fields", "predictions", "observations"],
+      "properties": {
+        "layer": {"$ref": "#/$defs/layerNumber"},
+        "fields": {
+          "type": "object", "minProperties": 35, "maxProperties": 35,
+          "propertyNames": {"$ref": "#/$defs/fieldId"},
+          "properties": {
+            "keymap_id_candidate": {"$ref": "#/$defs/field"},
+            "stereo_keymap_selector_b_candidate": {"$ref": "#/$defs/field"},
+            "ampenv_natural_flag_candidate": {"$ref": "#/$defs/envelopeField"},
+            "env_control_attack_adjust_candidate": {"$ref": "#/$defs/envelopeField"},
+            "env_control_release_adjust_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_loop_selector_and_count_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_attack1_level_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_attack1_segment_time_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_attack2_level_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_attack2_segment_time_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_attack3_level_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_attack3_segment_time_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_decay3_level_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_decay3_segment_time_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_release1_level_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_release1_segment_time_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_release2_level_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_release2_segment_time_candidate": {"$ref": "#/$defs/envelopeField"},
+            "ampenv_release3_segment_time_candidate": {"$ref": "#/$defs/envelopeField"}
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/field",
+            "properties": {"raw": {"$ref": "#/$defs/byteValue"}}
+          }
+        },
+        "predictions": {
+          "type": "object", "additionalProperties": false, "required": ["lfo1_compiler_initial", "fun1_compiler_selectors"],
+          "properties": {
+            "lfo1_compiler_initial": {"oneOf": [{"$ref": "#/$defs/unknown"},
+              {"$ref": "#/$defs/known", "properties": {"value": {"$ref": "#/$defs/lfoWords"}}}]},
+            "fun1_compiler_selectors": {"oneOf": [{"$ref": "#/$defs/unknown"},
+              {"$ref": "#/$defs/known", "properties": {"value": {"$ref": "#/$defs/funWords"}}}]}
+          }
+        },
+        "observations": {
+          "type": "object", "additionalProperties": false, "required": ["fun1_target_instruction"],
+          "properties": {"fun1_target_instruction": {"oneOf": [{"$ref": "#/$defs/unknown"},
+            {"$ref": "#/$defs/known", "properties": {"value": {"enum": ["ADD.W", "SUB.W"]}}}]}}
+        }
+      }
+    },
+    "program": {
+      "type": "object", "additionalProperties": false,
+      "required": ["program", "model", "os", "format", "input_sha256", "provenance", "layers"],
+      "properties": {
+        "program": {"$ref": "#/$defs/text"}, "model": {"$ref": "#/$defs/model"}, "os": {"$ref": "#/$defs/os"},
+        "format": {"$ref": "#/$defs/format"}, "input_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "provenance": {"$ref": "#/$defs/texts"},
+        "layers": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/layer"}}
+      }
+    },
+    "difference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["layer", "id", "left", "right", "status", "reason", "evidence_needed", "basis", "semantic"],
+      "properties": {
+        "layer": {"$ref": "#/$defs/layerNumber"}, "id": {"$ref": "#/$defs/fieldId"},
+        "left": {"$ref": "#/$defs/raw"}, "right": {"$ref": "#/$defs/raw"},
+        "status": {"enum": ["equal", "different", "not_comparable"]}, "reason": {"$ref": "#/$defs/comparisonReason"},
+        "evidence_needed": {"$ref": "#/$defs/comparisonEvidenceNeeded"}, "basis": {"const": "raw"},
+        "semantic": {"$ref": "#/$defs/comparisonSemantic"}
+      },
+      "if": {"properties": {"id": {"$ref": "#/$defs/wordFieldId"}}},
+      "else": {"properties": {"left": {"$ref": "#/$defs/byteValue"}, "right": {"$ref": "#/$defs/byteValue"}}},
+      "allOf": [
+        {
+          "if": {"properties": {"id": {"enum": ["lfo1_phase_candidate", "lfo1_shape_candidate"]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/lfoComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"enum": [
+            "fun1_function_candidate", "fun1_input_a_candidate", "fun1_input_b_candidate"
+          ]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/funComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"enum": [
+            "ampenv_natural_flag_candidate", "env_control_attack_adjust_candidate",
+            "env_control_release_adjust_candidate", "ampenv_loop_selector_and_count_candidate",
+            "ampenv_attack1_level_candidate", "ampenv_attack1_segment_time_candidate",
+            "ampenv_attack2_level_candidate", "ampenv_attack2_segment_time_candidate",
+            "ampenv_attack3_level_candidate", "ampenv_attack3_segment_time_candidate",
+            "ampenv_decay3_level_candidate", "ampenv_decay3_segment_time_candidate",
+            "ampenv_release1_level_candidate", "ampenv_release1_segment_time_candidate",
+            "ampenv_release2_level_candidate", "ampenv_release2_segment_time_candidate",
+            "ampenv_release3_segment_time_candidate"
+          ]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/envelopeComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"const": "keymap_id_candidate"}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/keymapComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"const": "stereo_keymap_selector_b_candidate"}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/secondaryKeymapComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"const": "structure.dsp_algorithm_selector"}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/dspAlgorithmComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"enum": [
+            "dsp1_function_selector_candidate", "dsp2_function_selector_candidate",
+            "dsp1_clipping_related_byte_candidate"
+          ]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/dspSlotComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"enum": [
+            "filter_coarse_candidate_unverified", "filter_source1_candidate",
+            "filter_source1_depth_candidate", "filter_depth_source_selector_candidate",
+            "filter_min_depth_candidate", "filter_max_depth_candidate", "filter_source2_candidate"
+          ]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/filterComparisonEvidence"}}}
+        }
+      ]
+    }
+  }
+}
