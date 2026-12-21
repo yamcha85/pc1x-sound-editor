@@ -3690,7 +3690,7 @@
       "id": "PC1X-166",
       "title": "Mappa hardware verificabile e correlazione con il firmware",
       "priority": 1,
-      "status": "todo",
+      "status": "pending",
       "depends_on": [
         "PC1X-135",
         "PC1X-123",
@@ -3708,7 +3708,7 @@
       "id": "PC1X-167",
       "title": "Indice incrementale delle evidenze e metriche di avanzamento",
       "priority": 0,
-      "status": "todo",
+      "status": "pending",
       "depends_on": [
         "PC1X-047",
         "PC1X-067",
@@ -3726,7 +3726,7 @@
       "id": "PC1X-168",
       "title": "Validatore consultivo DSP riutilizzabile nell'editor",
       "priority": 0,
-      "status": "todo",
+      "status": "pending",
       "depends_on": [
         "C-PC1X-086",
         "C-PC1X-087",
@@ -3743,7 +3743,7 @@
       "id": "PC1X-169",
       "title": "Modello numerico offline delimitato LFO e FUN",
       "priority": 1,
-      "status": "todo",
+      "status": "pending",
       "depends_on": [
         "PC1X-128",
         "PC1X-139",
