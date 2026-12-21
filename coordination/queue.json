@@ -3757,7 +3757,7 @@
       "id": "PC1X-169",
       "title": "Modello numerico offline delimitato LFO e FUN",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-128",
         "PC1X-139",
@@ -3769,8 +3769,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-21T06:00:00Z",
       "claimed_at_utc": "2026-12-21T09:10:31Z",
-      "updated_at_utc": "2026-12-21T09:10:31Z",
-      "result_branch": "codex/pc1x-169-modulation-reference-main"
+      "updated_at_utc": "2026-12-21T09:12:34Z",
+      "submitted_at_utc": "2026-12-21T09:12:34Z",
+      "completed_at_utc": "2026-12-21T09:12:34Z",
+      "result_branch": "codex/pc1x-169-modulation-reference-main",
+      "result_commit": "6f35819328c2fadfef3994396fcf4f8d5ab651fe",
+      "review_file": "coordination/reviews/PC1X-169.md",
+      "review_note": "Accettato in self-review, non indipendente, sulla base PC1X-168 verificata. Gate PASS 12/12 su 6f35819, modello 7/7, regressione inspector 12/12, Python 535/2 skip, Android PASS via SDK locale process-only. Matematica/compilazione/runtime separati; FUN runtime UNKNOWN; 0 promozioni."
     }
   ]
 }
