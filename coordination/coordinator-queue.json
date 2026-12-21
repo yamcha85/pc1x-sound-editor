@@ -1437,18 +1437,18 @@
       "id": "C-PC1X-091",
       "title": "Ancorare il consumer strutturale del tag 0x20 in OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["C-PC1X-090", "PC1X-140", "PC1X-153", "PC1X-154"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-091-os101-envctrl-registration.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-091",
       "created_at_utc": "2026-12-21T17:52:46Z",
       "claimed_at_utc": "2026-12-21T17:52:46Z",
-      "updated_at_utc": "2026-12-21T18:01:41Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-21T18:07:10Z",
+      "completed_at_utc": "2026-12-21T18:07:10Z",
       "blocking_reason": null,
-      "result_commit": null,
-      "evidence": null
+      "result_commit": "ccdafe7178efadac12214d470abbb3165b445382",
+      "evidence": "NO-GO: tre ancore OS 1.01 univoche con spostamento comune e 6 controlli negativi passati; trace rooted al limite 80, consumer OS 1.01 non chiuso. Test 6/6; gate PASS 12/12 (550 Python passati, 2 skipped) dopo ANDROID_HOME temporaneo. Self-review; zero replay/hardware."
     }
   ]
 }
