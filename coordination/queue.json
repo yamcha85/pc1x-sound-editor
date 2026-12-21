@@ -3840,7 +3840,7 @@
       "id": "PC1X-174",
       "title": "Mostrare i riferimenti FX nella vista Program importato",
       "priority": 0,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-173",
         "PC1X-018"
@@ -3851,8 +3851,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-21T09:47:27Z",
       "claimed_at_utc": "2026-12-21T09:47:27Z",
-      "updated_at_utc": "2026-12-21T09:47:27Z",
-      "result_branch": "codex/pc1x-174-imported-fx-panel"
+      "updated_at_utc": "2026-12-21T09:55:52Z",
+      "submitted_at_utc": "2026-12-21T09:55:52Z",
+      "completed_at_utc": "2026-12-21T09:55:52Z",
+      "result_branch": "codex/pc1x-174-imported-fx-panel",
+      "result_commit": "207db6b012f1cc23e203486480d6a1d7186f0110",
+      "review_file": "coordination/reviews/PC1X-174.md",
+      "review_note": "Accepted in self-review, non-independent. Imported-program FX panel reuses PC1X-173 catalog/inspector; original bytes only, unsupported catalog/frame stays UNKNOWN; raw Program-name context gates reference labels. FX JVM 8/8; full gate 12/12 on 207db6b (Python 544/2 skipped; JVM 166/29 skipped; Android PASS, Debug and AndroidTest APK assembled). Compose UI test compiled, not run; no device/emulator, CI, install, MIDI/audio or physical test. Branch local; PR unverified."
     }
   ]
 }
