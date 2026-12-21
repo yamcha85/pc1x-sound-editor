@@ -51,6 +51,16 @@ class PatchValidatorTest(unittest.TestCase):
         self.assertIn("unknown_parameter", issue_codes(out))
         self.assertIn("unexpected_change_keys", issue_codes(out))
 
+    def test_non_string_parameter_ids_are_structurally_rejected(self):
+        for pid in ([], {}, ["keymap_id_candidate"], {"id": "keymap_id_candidate"}, None, True, 1):
+            with self.subTest(pid=pid):
+                p = sample()
+                p["changes"][0]["parameter_id"] = pid
+                out = validate_patch(p, registry=REGISTRY)
+                self.assertFalse(out["can_apply"])
+                self.assertIn("invalid_parameter_id", issue_codes(out))
+                self.assertIsNone(out["changes"][0]["parameter_id"])
+
     def test_wrong_model_or_requested_write_mode_does_not_escalate(self):
         p = sample()
         p["instrument"] = "External software synth"
