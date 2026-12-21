@@ -3788,7 +3788,7 @@
       "id": "PC1X-172",
       "title": "Integrare l'ispezione raw Envelope v3 sulla base aggiornata",
       "priority": 0,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-143",
         "PC1X-145",
@@ -3803,8 +3803,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-21T09:23:48Z",
       "claimed_at_utc": "2026-12-21T09:23:48Z",
-      "updated_at_utc": "2026-12-21T09:23:48Z",
-      "result_branch": "codex/pc1x-172-envelope-v3-integration"
+      "updated_at_utc": "2026-12-21T09:29:57Z",
+      "submitted_at_utc": "2026-12-21T09:29:57Z",
+      "completed_at_utc": "2026-12-21T09:29:57Z",
+      "result_branch": "codex/pc1x-172-envelope-v3-integration",
+      "result_commit": "82fc01c4249185fc01657664b555cbef05ad0219",
+      "review_file": "coordination/reviews/PC1X-172.md",
+      "review_note": "Accettato in self-review, non indipendente. Port selettivo del v3 Envelope dalla consegna PC1X-166, preservati PC1X-169 e i report v1/v2. Gate 12/12 su 82fc01c (543 Python, 2 skip; Android PASS via SDK locale process-only), test mirati Python 21/21 e JVM 23/23; audit locale 128/128 record, 17/17 coordinate in 416/416 layer. Campi raw/UNKNOWN, non editabili; Compose runtime non eseguito; ramo remoto non modificato."
     }
   ]
 }
