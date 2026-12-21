@@ -16,7 +16,7 @@
     "external_address_width_bits": 24,
     "external_data_width_bits": 16,
     "access_width_bits": 16,
-    "interpretation": "Intervals below are the chip-select windows decoded from the pinned OS 2.02 initialization and board wiring; they do not prove the installed unit's jumper or runtime accesses.",
+    "interpretation": "Intervals below are chip-select windows decoded from the pinned OS 2.02 initialization and board wiring. Per-region read/write booleans describe MC68331 chip-select cycle settings only; they do not prove physical device response, runtime operations, flash programming, parameter editing, or the installed unit's jumper.",
     "internal_control_registers": [
       {
         "name": "SIMCR",
