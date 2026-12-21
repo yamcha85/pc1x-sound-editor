@@ -3,6 +3,7 @@
   "title": "Continuazione delimitata del consumer Release1 dopo PC1X-121",
   "task_start_commit": "f935bab850d2d69e459b7bdbd4b19458e2962d33",
   "claim_commit": "c06528b980a00f717322595b7c8d5c7e68d73005",
+  "result_commit": "98118f83f59166758bb7a8ca15cd1d0868c36fa3",
   "implementation_commits": [],
   "repository_gate_commit": "c06528b980a00f717322595b7c8d5c7e68d73005",
   "analysis_script_sha256": "39f5f7210adb8f9700921e7998d70c5e884b5ac943095a882fa8b4b5635e8489",
