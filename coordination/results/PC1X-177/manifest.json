@@ -1,0 +1,97 @@
+{
+  "task": "PC1X-177",
+  "title": "Percorso navigazione parametri con algoritmo e blocco UNKNOWN",
+  "task_start_commit": "fcb4e21d0fa0504c5d7e39c2d583d618a8cca6d9",
+  "claim_commit": "1a9a00f",
+  "implementation_commits": [
+    "511a8e930d1eb881b81c11b8b5b43956a9f6d5db"
+  ],
+  "tested_source_commit": "511a8e930d1eb881b81c11b8b5b43956a9f6d5db",
+  "branch": "codex/pc1x-177-explicit-unknown-navigation",
+  "pull_request_status": "Local branch not published to origin; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review_unknown_navigation",
+    "independent_review": false,
+    "candidate_count": 56,
+    "unique_candidate_ids": true,
+    "writable_count": 0,
+    "program_identity": "UNKNOWN",
+    "algorithm": "UNKNOWN",
+    "dsp_block": "UNKNOWN",
+    "catalog_category_is_dsp_block": false,
+    "candidate_id_shown_only_when_selected": true,
+    "synthetic_nodes_mapped_to_catalog": false,
+    "catalog_semantics_or_allowlist_changed": false,
+    "serializer_export_or_transmit_added": false,
+    "private_inputs_accessed": false,
+    "branch_published": false
+  },
+  "verification": {
+    "focused_jvm": "PASS 4/4: ParameterCatalogBreadcrumbTest.",
+    "gate_command": "python tools/run_task_checks.py --base fcb4e21d0fa0504c5d7e39c2d583d618a8cca6d9",
+    "gate": "PASS 12/12 checks, full scope, dirty=false, on 511a8e930d1eb881b81c11b8b5b43956a9f6d5db.",
+    "gate_python": "550 tests, 2 skipped.",
+    "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug and :app:assembleDebugAndroidTest.",
+    "compose_runtime": "NOT RUN: adb devices -l returned no devices; AndroidTest APK compiled.",
+    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-17uy2d_i",
+    "ci": "NOT RUN",
+    "private_capture_access": "NOT RUN",
+    "installation_midi_sysex_audio_or_physical_tests": "NOT RUN"
+  },
+  "limits": [
+    "UNKNOWN labels do not establish Program identity, algorithm, DSP block, sound semantics, OS, compatibility or write capability.",
+    "The catalog remains read-only with 0 of 56 candidates writable.",
+    "Compose runtime, CI, independent review and real-device behavior were not verified."
+  ],
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-177-explicit-unknown-navigation.md",
+      "storage": "git",
+      "bytes": 2586,
+      "sha256": "a86846e0a8a43266a8b2c3b6b4ffbe3af9d4f03153b7979e61fce752d5cedb30"
+    },
+    {
+      "path": "coordination/results/PC1X-177/REPORT.md",
+      "storage": "git",
+      "bytes": 2029,
+      "sha256": "b6943a2d5e5eb22da9154932ffad686480a5837e56ccc0a5634f5c22841d6a9c"
+    },
+    {
+      "path": "coordination/reviews/PC1X-177.md",
+      "storage": "git",
+      "bytes": 1305,
+      "sha256": "403528bf2d35d0067626a00ed10c00d869dce35553e088cfdcccf60c59454448"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 205042,
+      "sha256": "94e129b3706e3e3d05090bd98d907bba7f8fba8f9a166586f40cb0a383b32878"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogBreadcrumb.kt",
+      "storage": "git",
+      "bytes": 1315,
+      "sha256": "6ec2310129a0c676df5db10bf6eecec2530528cad4718c307889c1aa33f866a1"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "storage": "git",
+      "bytes": 21735,
+      "sha256": "ceba392538112df376fd346d2d7cdd0e3281ab164648528b14a230c4d508acf5"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogBreadcrumbTest.kt",
+      "storage": "git",
+      "bytes": 1592,
+      "sha256": "cf005e0bbf2798359aea2ff66ad66bd5c819f50d3566c7925a55b56b7c712f76"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanelTabletTest.kt",
+      "storage": "git",
+      "bytes": 10204,
+      "sha256": "ff46c7af133652cd57036434d4f14737349babb19e8dbbbccccf980ff85ad2fd"
+    }
+  ]
+}
