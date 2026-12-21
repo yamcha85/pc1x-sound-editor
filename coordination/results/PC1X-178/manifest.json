@@ -216,7 +216,7 @@
       "path": "coordination/queue.json",
       "storage": "git",
       "bytes": 206447,
-      "sha256": "af84962d7486638fb498072f2d66fa838fa9bce7081dde374d5181e3bc45b33e"
+      "sha256": "ea41f5529d97d627363937bd6c62e07c61ee21ccf4ce2ce6cd04e60d0f8388d0"
     },
     {
       "path": "coordination/PRODUCT-FOCUS-RECOMMENDATIONS.md",
