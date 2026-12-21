@@ -6,9 +6,10 @@
   "claim_commit": "b4f037eab75d85a59df9feb9b97329bf531f16f3",
   "preregistration_commit": "8c9f18f36a619e2341c6f3135b04ce6e5114282a",
   "implementation_commits": [
-    "dda3431d73b345faff9eb286f307f3c2d3ba8515"
+    "dda3431d73b345faff9eb286f307f3c2d3ba8515",
+    "7383eacdcbdbdaf014c4232431d45c9aa6817887"
   ],
-  "tested_source_commit": "dda3431d73b345faff9eb286f307f3c2d3ba8515",
+  "tested_source_commit": "7383eacdcbdbdaf014c4232431d45c9aa6817887",
   "branch": "codex/pc1x-175-synthetic-fx-candidate",
   "pull_request_status": "Local branch not published to origin; PR status UNVERIFIED.",
   "results": {
@@ -40,10 +41,10 @@
     "android_fx_jvm_focused": "PASS 9/9: ExperimentalFxInspectorTest.",
     "android_jvm_full": "PASS: 167 tests, 0 failures, 29 skipped.",
     "gate_command": "python tools/run_task_checks.py --base d341a064fad6111b71a410cca588d39bb04030f7",
-    "gate": "PASS 12/12 checks, full scope, dirty=false, on dda3431d73b345faff9eb286f307f3c2d3ba8515.",
+    "gate": "PASS 12/12 checks, full scope, dirty=false, on 7383eacdcbdbdaf014c4232431d45c9aa6817887.",
     "gate_python": "544 tests, 2 skipped.",
     "android": "PASS; Debug APK and AndroidTest APK build steps completed.",
-    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-41h8u8fp",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-v_df6t0z",
     "ci": "NOT RUN",
     "private_capture_access": "NOT RUN",
     "frame_export_installation_midi_audio_or_physical_tests": "NOT RUN"
@@ -71,20 +72,20 @@
     {
       "path": "coordination/results/PC1X-175/REPORT.md",
       "storage": "git",
-      "bytes": 2500,
-      "sha256": "3d848f47c8c39003b0988e1e72af498a722dcd52fa87632745adf5e3072cdcb2"
+      "bytes": 2613,
+      "sha256": "7ac4db48550ac64779dd9968c1a670865faafc09f5d407f67c512fc2f3b7f65a"
     },
     {
       "path": "coordination/reviews/PC1X-175.md",
       "storage": "git",
-      "bytes": 1101,
-      "sha256": "9754895f839e971605e9791573292ecef487620fb9f2d0552e707373d8a3ec10"
+      "bytes": 1127,
+      "sha256": "d578c58a8e669ba0191c5d3f4d2153c537b63d932cf2f4d0efbcbe89dd00485c"
     },
     {
       "path": "coordination/queue.json",
       "storage": "git",
-      "bytes": 202366,
-      "sha256": "7f01f24d22a7218fb9d83a92535d24db5e4e89db2d86f0b3a3a27d5d2f902244"
+      "bytes": 202400,
+      "sha256": "99d1d34bd4bfd67488ce90cfc52dc88eee4da6312c4c7124444e4db978730138"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ResearchProgramCodec.kt",

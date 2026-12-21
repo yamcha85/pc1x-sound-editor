@@ -3875,13 +3875,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-21T09:58:52Z",
       "claimed_at_utc": "2026-12-21T09:58:52Z",
-      "updated_at_utc": "2026-12-21T10:01:40Z",
-      "submitted_at_utc": "2026-12-21T10:01:40Z",
-      "completed_at_utc": "2026-12-21T10:01:40Z",
+      "updated_at_utc": "2026-12-21T10:05:07Z",
+      "submitted_at_utc": "2026-12-21T10:05:07Z",
+      "completed_at_utc": "2026-12-21T10:05:07Z",
       "result_branch": "codex/pc1x-175-synthetic-fx-candidate",
-      "result_commit": "dda3431d73b345faff9eb286f307f3c2d3ba8515",
+      "result_commit": "7383eacdcbdbdaf014c4232431d45c9aa6817887",
       "review_file": "coordination/reviews/PC1X-175.md",
-      "review_note": "Accepted in self-review, synthetic mechanics only; does not resume PC1X-098 or authorize editing. In-memory body+56 50→0 candidate round-trips; body diff {56}, frame diff {89,1417}; invalid checksum and unobserved 25 remain fail-closed. Target 9/9; gate 12/12 on dda3431 (Python 544/2 skip, JVM 167/29 skip, Android PASS). PC1X-147/152/157 cited but private inputs not rerun. No production code, export, install, MIDI/audio, CI or physical test. Branch local; PR unverified."
+      "review_note": "Accepted in self-review, synthetic mechanics only; does not resume PC1X-098 or authorize editing. In-memory body+56 50→0 candidate round-trips using independent fixture encoder; body diff {56}, frame diff {89,1417}; invalid checksum and unobserved 25 remain fail-closed. Target 9/9; gate 12/12 on 7383eac (Python 544/2 skip, JVM 167/29 skip, Android PASS). PC1X-147/152/157 cited but private inputs not rerun. No production code, export, install, MIDI/audio, CI or physical test. Branch local; PR unverified."
     }
   ]
 }
