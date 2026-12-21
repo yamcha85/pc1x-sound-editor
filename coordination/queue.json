@@ -3687,10 +3687,10 @@
       "review_note": "Accepted scoped extraction only: SyntheticDependencyContract e ParameterCatalogGuards riutilizzabili, delega di parse() senza cambiare ID/offset, fixture interna identica al blob C-PC1X-060, nessuna modifica a UI/asset/56 ID/contratto. Gate 12/12 su 669f8e8 con 510 passati/2 skip; ParameterCatalogTest 5/5 e SyntheticDependencyContractTest 7/7 eseguiti; 7/7 artefatti verificati. UI sintetica e navigazione non tentate, 0 promozioni, nessun hardware/CI."
     },
     {
-      "id": "PC1X-166",
+      "id": "PC1X-171",
       "title": "Mappa hardware verificabile e correlazione con il firmware",
       "priority": 1,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-135",
         "PC1X-123",
@@ -3698,11 +3698,13 @@
         "PC1X-163"
       ],
       "owner": "PC1X Next",
-      "task_file": "coordination/tasks/PC1X-166-hardware-address-map.md",
-      "result_dir": "coordination/results/PC1X-166",
+      "task_file": "coordination/tasks/PC1X-171-hardware-address-map.md",
+      "result_dir": "coordination/results/PC1X-171",
       "blocking_reason": null,
       "created_at_utc": "2026-12-21T06:00:00Z",
-      "updated_at_utc": "2026-12-21T06:00:00Z"
+      "claimed_at_utc": "2026-12-21T09:14:04Z",
+      "updated_at_utc": "2026-12-21T09:14:04Z",
+      "result_branch": "codex/pc1x-171-hardware-map-main"
     },
     {
       "id": "PC1X-167",
