@@ -1,6 +1,9 @@
 import unittest
+from pathlib import Path
 
 from tools.decode_pc1x_fx_observed import decode
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class ObservedFxTest(unittest.TestCase):
@@ -38,3 +41,8 @@ class ObservedFxTest(unittest.TestCase):
             self.assertEqual(decode("fxa_selection_candidate", value, context)["label"], label)
         self.assertEqual(decode("fxa_selection_candidate", 79, context)["status"], "unverified")
         self.assertEqual(decode("fxa_basic_chorus_delay_mix_chorus", 335, context)["status"], "unverified")
+
+    def test_android_asset_is_an_exact_copy_of_the_canonical_catalog(self):
+        canonical = ROOT / "evidence/pc1x-program-common-fx-observed.json"
+        android_asset = ROOT / "android/app/src/main/assets/pc1x-program-common-fx-observed.json"
+        self.assertEqual(android_asset.read_bytes(), canonical.read_bytes())

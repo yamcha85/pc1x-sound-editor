@@ -24,6 +24,7 @@
       "effect": "FX-A 200 Basic Chorus Delay",
       "os_reported": "1.01",
       "provenance": "PC1X-157 declared panel series, 9 November 2026",
+      "dependency": "Only the three panel-declared points are recorded; no intermediate-value mapping, acoustic dB scale, general domain, or independent control series is established.",
       "points": {"0": "0%", "50": "50%", "100": "100%"}
     },
     {
@@ -34,6 +35,7 @@
       "effect": "FX-B 18 Sax Chamber",
       "os_reported": "1.01",
       "provenance": "PC1X-159 declared panel series, 9 November 2026",
+      "dependency": "The four points are from the declared panel series without an independent holdout; not every value has an independent display readback. No interpolation or general domain is established.",
       "points": {"5": "1.0 s", "14": "1.9 s", "20": "3.0 s", "27": "5.0 s"}
     }
   ]
