@@ -85,6 +85,8 @@ class FxEvidencePanelTest {
         compose.onNodeWithText("not a verified value for this frame", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Program, User 001 slot, installed OS, restore state and provenance are not authenticated", substring = true)
             .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Reverb Time context gating uses body+49 only as a raw candidate", substring = true)
+            .performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("fx-evidence-raw-only").performScrollTo().assertIsDisplayed()
     }
 }

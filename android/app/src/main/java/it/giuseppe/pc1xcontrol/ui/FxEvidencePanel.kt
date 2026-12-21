@@ -33,6 +33,10 @@ internal fun FxEvidencePanel(report: ExperimentalFxReport, modifier: Modifier = 
                 "A match does not prove the current sound, a general value range, or writability.",
             style = MaterialTheme.typography.bodySmall,
         )
+        Text(
+            "Reverb Time context gating uses body+49 only as a raw candidate; this view does not verify that byte's meaning.",
+            style = MaterialTheme.typography.bodySmall,
+        )
         report.fields.forEach { field -> FxEvidenceFieldView(field) }
         Text(
             "Additional body bytes · raw only; parameter identity and meaning UNKNOWN",
