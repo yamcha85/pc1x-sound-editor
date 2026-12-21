@@ -12,6 +12,7 @@ Il risultato utile è circoscritto alla presenza, registrazione e corrispondenza
 - Dipendenze: PC1X-140, PC1X-153, PC1X-154 accepted; C-PC1X-090 done.
 - Immagine OS 1.01 PC1X-153: `%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin`, SHA-256 `be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630`.
 - Immagine OS 2.02 PC1X-063: SHA-256 `36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725`.
+- Archivio OS 2.02 PC1X-061 usato dal loader verificato: SHA-256 `648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd`.
 - Provenance PC1X-064: SHA-256 `58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318`.
 - Trace OS 2.02 PC1X-140 `env_native.json`: local-only, SHA-256 `ba4b023bf5faf886671efe06e0b52179e58605e065ac1df07093678e8b80d5a4`; verificatore `env_reader.py`: SHA-256 `8ab07968d788ba63ec50761ed10540cb9d1bbed01a5430921a64e27adcecd8c6`.
 - Metodo di ancoraggio OS 1.01 PC1X-153: `verify-anchors.py`, SHA-256 `7e9e03f6193fcbcbbb65982fa5bf09c5ae835e103ee14ea1aa5fe1b0b8adf1f3`.
@@ -21,8 +22,8 @@ Tutti i file locali restano `local_only`; il repository conterrà solo script no
 ## Metodo e budget
 
 1. Verificare hash e dimensioni delle fonti fissate prima di analizzare i byte.
-2. Dal trace OS 2.02 e dalla registrazione già tracciata in PC1X-140, fissare prima della ricerca 1.01 al massimo due finestre contigue e allineate a istruzione attorno alle letture candidate dal tag 0x20 (+3 e +12). Registrare localmente lunghezza e hash di ogni firma; non includere firma, indirizzi o disassembly nei risultati Git.
-3. Cercare esclusivamente queste firme e la registrazione tag 0x20 derivata dal medesimo gestore nell'immagine OS 1.01. Richiedere unicità, allineamento e legame coerente fra slot registrato e target; usare i controlli di offset/word già stabiliti da PC1X-153. La routine OS 1.01 deve mostrare i displacement candidati attesi entro un massimo di 80 istruzioni statiche.
+2. Dal trace OS 2.02 PC1X-140, ricavare con la progressione del cursore già documentata in PC1X-140 le due istruzioni `move.b (a3)+, d0` che consumano gli offset di tag +3 e +12. Fissare due finestre da 48 byte, 15 istruzioni, una a partire da ciascuna lettura. Dal binding nativo PC1X-064, fissare inoltre una finestra di registrazione da 16 byte/5 istruzioni a partire dalla scrittura del tag 0x20. Confermare le tre firme univoche in OS 2.02 e fissarne localmente lunghezza e hash prima di cercare nell'immagine 1.01; non includere firma, indirizzi o disassembly nei risultati Git.
+3. Cercare esclusivamente le tre firme fissate in OS 1.01. Richiedere unicità e allineamento; i controlli di offset +2 e word invertite devono respingere ogni finestra. Le tre corrispondenze devono condividere lo stesso spostamento fra immagini, così le due letture restano nel target strutturale della registrazione 0x20. Verificare che gli offset di tag +3/+12 restino collegati alle letture entro un massimo di 80 istruzioni statiche complessive.
 4. Se la firma 2.02 non può essere isolata senza ambiguità, la corrispondenza 1.01 è multipla, manca il legame registrazione→target o la finestra supera il budget: STOP/NO-GO. Non cercare pattern alternativi, non inferire dalla sola somiglianza o dal tag 0x21.
 
 ## Criteri e limiti
