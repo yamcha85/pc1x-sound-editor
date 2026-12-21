@@ -43,4 +43,4 @@ Il verificatore stampa solo pin, conteggi e coordinate; non salva valori raw, re
 
 ## Consegna e limiti
 
-Self-review sullo SHA sorgente sopra: **non indipendente**. Consegna mantenuta `submitted` sul branch locale `codex/pc1x-166`, non dichiarata pronta per il merge: manca l'esecuzione runtime Compose; non è disponibile una PR/review indipendente. Nessun campo è stato aggiunto all'allowlist e nessuna capability o autorizzazione di modifica è stata introdotta. Firmware, provenance dettagliata e output raw restano `local_only`.
+Accettato tramite **self-review**, non indipendente, sullo SHA sorgente sopra. La scheda esclude esplicitamente le prove su emulatore/dispositivo: `assembleDebugAndroidTest` ha compilato il test APK, mentre il runtime Compose non è stato eseguito e non viene dichiarato verificato. L'accettazione è limitata all'ispezione raw posizionale e non equivale a readiness del prodotto completo. Nessun campo è stato aggiunto all'allowlist e nessuna capability o autorizzazione di modifica è stata introdotta. Firmware, provenance dettagliata e output raw restano `local_only`.

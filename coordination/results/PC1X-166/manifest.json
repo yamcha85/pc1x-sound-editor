@@ -5,7 +5,7 @@
   "result_branch": "codex/pc1x-166",
   "git_artifact_hashing": "SHA-256 and byte count after CRLF-to-LF normalization",
   "results": {
-    "status": "SUBMITTED_RAW_POSITIONAL_MAPPING_ONLY",
+    "status": "ACCEPTED_SELF_REVIEW_RAW_POSITIONAL_MAPPING_ONLY",
     "editing_authorized": false,
     "allowlist_promotions": 0,
     "primary_records": {
@@ -64,8 +64,8 @@
   "self_review": {
     "reviewer": "same agent as executor",
     "independent": false,
-    "decision": "submitted, not accepted as merge-ready",
-    "reason": "Compose runtime display was not exercised; keep on local topic branch for review/validation"
+    "decision": "accepted via scoped self-review; not an independent review",
+    "reason": "The task explicitly excludes emulator/device testing. The AndroidTest APK compiled; Compose runtime remains unverified and is not claimed."
   },
   "artifacts": [
     {
@@ -77,8 +77,8 @@
     {
       "path": "coordination/results/PC1X-166/REPORT.md",
       "storage": "git",
-      "bytes": 4883,
-      "sha256": "16c01960b6de5a16973ff767efee1abc49fd043e51c428441ada43d30dc5f1c0"
+      "bytes": 5027,
+      "sha256": "9a3a74027cddb18b9e0e64847a2a4307b7b9fa2a2ac99ea5491390575f37f48a"
     },
     {
       "path": "coordination/results/PC1X-166/verify-envelope-map.py",

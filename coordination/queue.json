@@ -3690,7 +3690,7 @@
       "id": "PC1X-166",
       "title": "Ispezione raw dei 17 campi Envelope nel report Android v3",
       "priority": 1,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-115",
         "PC1X-140",
@@ -3705,11 +3705,14 @@
       "result_dir": "coordination/results/PC1X-166",
       "created_at_utc": "2026-12-21T05:01:19Z",
       "claimed_at_utc": "2026-12-21T05:01:19Z",
-      "updated_at_utc": "2026-12-21T05:16:32Z",
+      "updated_at_utc": "2026-12-21T05:21:07Z",
       "submitted_at_utc": "2026-12-21T05:16:32Z",
+      "completed_at_utc": "2026-12-21T05:21:07Z",
       "result_branch": "codex/pc1x-166",
       "result_commit": "63e9bf9e87293063d5038fd8ad591c59a3428981",
-      "blocking_reason": "Self-review only; Compose runtime display not executed. Keep on topic branch pending independent review/runtime validation."
+      "blocking_reason": null,
+      "review_file": "coordination/reviews/PC1X-166.md",
+      "review_note": "Accepted in scoped self-review (not independent): raw positional mapping only; local pinned-input audit and artifact hashes verified; gate 12/12 on source 63e9bf9. Compose runtime/device testing expressly excluded by task and not claimed."
     }
   ]
 }
