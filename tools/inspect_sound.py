@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
 from tools.inspect_pc1x_program_layers import COMMON, STRIDE
 from tools.pc1x_discovery import engine, preset_alignment
 from tools import sound_inspection_extended as extension
+from tools.modulation_reference import evaluate_lfo, observe_fun_operation
 
 ATLAS = ROOT / "schemas/pc1x-layer-field-atlas-v0.14.json"
 OS101_EVIDENCE = ROOT / "evidence/pc1x-next-os101-solar-lead.json"
@@ -127,28 +128,33 @@ def compiler_values(name, number, raw, input_format):
         return lfo, fun, operation
 
     phase, shape = raw.get(PHASE), raw.get(SHAPE)
-    supported = (
-        name == "Solar Lead" and phase in range(4) and shape in (20, 21)
-        or name == "Piano & Strings" and (phase, shape) == (1, 20)
-    )
-    if supported:
+    context = {
+        "instrument": PC1X,
+        "os_version": "2.02",
+        "program": name,
+        "program_format": input_format,
+        "layer": number,
+    }
+    if type(phase) is int and phase in range(4) and type(shape) is int:
         phase_word = phase << 14
-        signed_phase = phase_word if phase_word < 0x8000 else phase_word - 0x10000
-        doubled = 2 * signed_phase
-        word = doubled & 0xFFFF
-        if not -32768 <= doubled <= 32767:
-            word ^= 0xFFFF
-        if shape == 21:
-            signed_word = word if word < 0x8000 else word - 0x10000
-            word = ((signed_word >> 1) + 16384) >> 2
-        lfo = known({"phase_word": phase_word, "initial_word": word}, ["PC1X-128", "C-PC1X-071"])
+        prediction = evaluate_lfo(context, phase_word, shape)
+        if prediction["compilation"]["status"] == "observed_context_match":
+            lfo = known(
+                {"phase_word": phase_word,
+                 "initial_word": prediction["compilation"]["initial_word"]},
+                ["PC1X-128", "C-PC1X-071"],
+            )
     if name in ("Solar Lead", "Classic E Piano", "Piano & Strings") and all(
         field in raw for field in (FUNCTION, INPUT_A, INPUT_B)
     ):
         fun = known({"directory_selector": raw[FUNCTION], "input_a_word": raw[INPUT_A] << 3,
                      "input_b_word": raw[INPUT_B] << 3}, ["PC1X-133", "C-PC1X-073"])
-    if name == "Solar Lead" and raw.get(FUNCTION) in (1, 2):
-        operation = known({1: "ADD.W", 2: "SUB.W"}[raw[FUNCTION]], ["PC1X-139: static instruction forms"])
+    fun_operation = observe_fun_operation(context, raw.get(FUNCTION))
+    if fun_operation["status"] == "observed_structural_operation":
+        operation = known(
+            fun_operation["operation"],
+            ["PC1X-139: static instruction forms"],
+        )
     return lfo, fun, operation
 
 

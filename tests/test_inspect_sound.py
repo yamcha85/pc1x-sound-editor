@@ -214,3 +214,18 @@ class SoundInspectorTest(unittest.TestCase):
                     self.assertEqual(instruction["value"], "SUB.W")
                     self.assertTrue(all(v["status"] == "unknown"
                                         for v in compiler_values("Solar Lead", 2, raw, FACTORY)))
+
+    def test_reserved_piano_strings_compile_vectors_use_shared_lfo_model(self):
+        for phase, expected in ((0, 0x0000), (1, 0x7FFF)):
+            with self.subTest(phase=phase):
+                lfo, _, _ = compiler_values(
+                    "Piano & Strings", 1, {PHASE: phase, SHAPE: 20}, FACTORY
+                )
+                self.assertEqual("known", lfo["status"])
+                self.assertEqual(phase << 14, lfo["value"]["phase_word"])
+                self.assertEqual(expected, lfo["value"]["initial_word"])
+
+        lfo, _, _ = compiler_values(
+            "Piano & Strings", 1, {PHASE: 0, SHAPE: 21}, FACTORY
+        )
+        self.assertEqual("unknown", lfo["status"])
