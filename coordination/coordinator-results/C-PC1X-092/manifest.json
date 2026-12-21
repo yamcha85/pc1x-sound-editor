@@ -1,0 +1,71 @@
+{
+  "task": "C-PC1X-092",
+  "base": "1cc8144c2be82778c855b4c936231d956f81a724",
+  "tested_source_commit": "5bba54deba361b688ab0ae830754974213d9f572",
+  "source_refs": [
+    "coordination/results/PC1X-168/REPORT.md",
+    "coordination/results/PC1X-173/REPORT.md",
+    "coordination/results/PC1X-174/REPORT.md",
+    "coordination/results/PC1X-175/REPORT.md",
+    "coordination/results/PC1X-176/REPORT.md",
+    "coordination/coordinator-results/C-PC1X-091/REPORT.md"
+  ],
+  "queue_state_checked": {
+    "PC1X-168": "accepted",
+    "PC1X-173": "accepted",
+    "PC1X-174": "accepted",
+    "PC1X-175": "accepted",
+    "PC1X-176": "accepted",
+    "C-PC1X-091": "done",
+    "PC1X-098": "blocked",
+    "PC1X-099": "blocked"
+  },
+  "results": {
+    "status": "DONE_DOCUMENT_RECONCILIATION",
+    "recommendations_updated": [
+      "P0 UI FX reference-only delivered, runtime/device unverified",
+      "P0 Mix Chorus synthetic mechanics only; application editing remains blocked",
+      "P0 consultative DSP validator delivered",
+      "P1 Envelope tag 0x20 OS 1.01 consumer remains NO-GO"
+    ],
+    "recommendation_files_changed": 1,
+    "application_code_changed": false,
+    "allowlist_changed": false,
+    "pc1x_next_states_changed": false,
+    "authorization_changed": false
+  },
+  "verification": {
+    "git_diff_check": "PASS",
+    "gate_command": "python tools/run_task_checks.py --base 1cc8144c2be82778c855b4c936231d956f81a724",
+    "gate": "PASS 3/3 metadata-only on 5bba54deba361b688ab0ae830754974213d9f572",
+    "coordination_queue_tests": "PASS 3/3",
+    "coordinator_queue_tests": "PASS 4/4",
+    "full_suite": "NOT RUN (metadata-only diff)",
+    "android": "NOT RUN (metadata-only diff)",
+    "ci_emulator_hardware_midi": "NOT RUN",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-377u67wg",
+    "self_review": true,
+    "independent_review": false
+  },
+  "artifact_hashing": "Git artifact sizes and SHA-256 are calculated after CRLF-to-LF normalization",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-092-focus-recommendation-sync.md",
+      "storage": "git",
+      "bytes": 2029,
+      "sha256": "d77274b9dc8c18540fdf185ee852edf2fb5b3535f8ec19ab940e15cfa0af027e"
+    },
+    {
+      "path": "coordination/PRODUCT-FOCUS-RECOMMENDATIONS.md",
+      "storage": "git",
+      "bytes": 3024,
+      "sha256": "b521fbc97be6faf72f3bf8a1baedaa71b8bbadbc438c6d7994d3c7e8d8ce1797"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-092/REPORT.md",
+      "storage": "git",
+      "bytes": 1233,
+      "sha256": "9504caa97c9340cefe3e7f0878a02f0ac25a56112ce23f6ac1208f3acd29901f"
+    }
+  ]
+}
