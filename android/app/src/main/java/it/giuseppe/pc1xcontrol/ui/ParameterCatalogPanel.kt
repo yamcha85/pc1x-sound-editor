@@ -90,7 +90,13 @@ internal fun ParameterCatalogPanel(importedSession: OfflineEditSession? = null) 
             }
         }
         Text("LAYER", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text("PROGRAM IDENTITY UNKNOWN  ›  LAYER $visibleLayer  ›  FAMILY $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        val breadcrumb = ParameterCatalogBreadcrumb.forCatalog(visibleLayer, category, detail?.id)
+        Text(breadcrumb.programAndLayer, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text(breadcrumb.algorithmAndBlock, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(breadcrumb.category, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(breadcrumb.candidate, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             (1..layerCount).forEach { n ->
                 androidx.compose.material3.FilterChip(selected = visibleLayer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f).testTag("catalog-layer-$n"))

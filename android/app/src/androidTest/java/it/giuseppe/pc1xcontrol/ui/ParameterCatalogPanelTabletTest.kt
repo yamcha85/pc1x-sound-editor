@@ -58,6 +58,9 @@ class ParameterCatalogPanelTabletTest {
     @Test fun catalogAndInvalidProposalAreReadOnly() {
         compose.setContent { MaterialTheme { Column(Modifier.verticalScroll(rememberScrollState())) { ParameterCatalogPanel() } } }
         compose.onNodeWithText("READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE", substring = true).assertExists()
+        compose.onNodeWithText("ALGORITHM UNKNOWN  ›  BLOCK UNKNOWN").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("CATALOG CATEGORY FILTER: ALL").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("CANDIDATE NOT SELECTED").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("External JSON proposal").performClick()
         compose.onNodeWithText("Paste proposal JSON").performScrollTo().performTextInput("not json")
         compose.onNodeWithText("Preview", useUnmergedTree = true).performScrollTo().performClick()
@@ -81,6 +84,7 @@ class ParameterCatalogPanelTabletTest {
             .get(1) // The first match is the search field's entered text; the second is the result card.
             .performScrollTo()
             .performClick()
+        compose.onNodeWithText("CANDIDATE ID: keymap_id_candidate").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Current raw: UNKNOWN · no Program imported", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Editing unavailable:", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("catalog-layer-2").performScrollTo().performClick()
@@ -100,8 +104,10 @@ class ParameterCatalogPanelTabletTest {
         compose.onNodeWithText("Local frame checksum validated", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Program identity, model, OS and PC1X applicability remain UNKNOWN.", substring = true)
             .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("ALGORITHM UNKNOWN  ›  BLOCK UNKNOWN").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Search ID, name or category").performScrollTo().performTextInput("keymap_id_candidate")
         compose.onAllNodesWithText("keymap_id_candidate", substring = true).get(1).performScrollTo().performClick()
+        compose.onNodeWithText("CANDIDATE ID: keymap_id_candidate").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Observed raw bytes: A5 5C", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Body offsets: 452, 453", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE", substring = true).assertExists()
