@@ -9,10 +9,11 @@ import org.json.JSONObject
 internal enum class InspectionVersion(val wire: String, val maxBytes: Int) {
     V1("pc1x-sound-inspection/1", 64 * 1024),
     V2("pc1x-sound-inspection/2", 384 * 1024),
+    V3("pc1x-sound-inspection/3", 512 * 1024),
 }
 
 internal enum class InspectionSection(val title: String) {
-    KEYMAP("Keymap"), DSP("DSP"), FILTER("Candidati filtro"), LFO("LFO1"), FUN("FUN1"),
+    KEYMAP("Keymap"), DSP("DSP"), FILTER("Candidati filtro"), ENVELOPE("AmpEnv / Env Control"), LFO("LFO1"), FUN("FUN1"),
 }
 
 internal enum class SoundInspectionField(
@@ -20,6 +21,8 @@ internal enum class SoundInspectionField(
     val label: String,
     val section: InspectionSection,
     val width: Int = 1,
+    val envelopeTag: Int? = null,
+    val envelopeOffset: Int? = null,
 ) {
     LFO_PHASE("lfo1_phase_candidate", "Phase", InspectionSection.LFO),
     LFO_SHAPE("lfo1_shape_candidate", "Shape", InspectionSection.LFO),
@@ -39,9 +42,44 @@ internal enum class SoundInspectionField(
     FILTER_MIN_DEPTH("filter_min_depth_candidate", "Profondità minima", InspectionSection.FILTER),
     FILTER_MAX_DEPTH("filter_max_depth_candidate", "Profondità massima", InspectionSection.FILTER),
     FILTER_SOURCE_2("filter_source2_candidate", "Sorgente 2", InspectionSection.FILTER),
+    AMPENV_NATURAL("ampenv_natural_flag_candidate", "AmpEnv Natural candidata", InspectionSection.ENVELOPE,
+        envelopeTag = 0x20, envelopeOffset = 2),
+    ENV_CONTROL_ATTACK("env_control_attack_adjust_candidate", "Env Control Attack Adjust candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x20, envelopeOffset = 3),
+    ENV_CONTROL_RELEASE("env_control_release_adjust_candidate", "Env Control Release Adjust candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x20, envelopeOffset = 12),
+    AMPENV_LOOP_COUNT("ampenv_loop_selector_and_count_candidate", "AmpEnv Loop/Count candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 1),
+    AMPENV_ATTACK_1_LEVEL("ampenv_attack1_level_candidate", "AmpEnv Attack 1 level candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 2),
+    AMPENV_ATTACK_1_TIME("ampenv_attack1_segment_time_candidate", "AmpEnv Attack 1 time candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 3),
+    AMPENV_ATTACK_2_LEVEL("ampenv_attack2_level_candidate", "AmpEnv Attack 2 level candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 4),
+    AMPENV_ATTACK_2_TIME("ampenv_attack2_segment_time_candidate", "AmpEnv Attack 2 time candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 5),
+    AMPENV_ATTACK_3_LEVEL("ampenv_attack3_level_candidate", "AmpEnv Attack 3 level candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 6),
+    AMPENV_ATTACK_3_TIME("ampenv_attack3_segment_time_candidate", "AmpEnv Attack 3 time candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 7),
+    AMPENV_DECAY_3_LEVEL("ampenv_decay3_level_candidate", "AmpEnv Decay 3 level candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 8),
+    AMPENV_DECAY_3_TIME("ampenv_decay3_segment_time_candidate", "AmpEnv Decay 3 time candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 9),
+    AMPENV_RELEASE_1_LEVEL("ampenv_release1_level_candidate", "AmpEnv Release 1 level candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 10),
+    AMPENV_RELEASE_1_TIME("ampenv_release1_segment_time_candidate", "AmpEnv Release 1 time candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 11),
+    AMPENV_RELEASE_2_LEVEL("ampenv_release2_level_candidate", "AmpEnv Release 2 level candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 12),
+    AMPENV_RELEASE_2_TIME("ampenv_release2_segment_time_candidate", "AmpEnv Release 2 time candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 13),
+    AMPENV_RELEASE_3_TIME("ampenv_release3_segment_time_candidate", "AmpEnv Release 3 time candidato",
+        InspectionSection.ENVELOPE, envelopeTag = 0x21, envelopeOffset = 15),
     ;
 
     val isModulation: Boolean get() = section == InspectionSection.LFO || section == InspectionSection.FUN
+    val isEnvelope: Boolean get() = envelopeTag != null && envelopeOffset != null
     val rawRange: IntRange get() = if (width == 2) 0..65535 else 0..255
 }
 
@@ -142,11 +180,14 @@ internal object SoundInspectionDecoder {
         val supportsOs202Evidence: Boolean get() = model == "Kurzweil PC1X" && factory == FactoryIdentity.OS202
     }
 
-    private fun fieldCatalog(version: InspectionVersion) =
-        (if (version == InspectionVersion.V1) legacyFields else SoundInspectionField.entries).associateBy { it.id }
+    private fun fieldCatalog(version: InspectionVersion) = when (version) {
+        InspectionVersion.V1 -> legacyFields
+        InspectionVersion.V2 -> SoundInspectionField.entries.filterNot { it.isEnvelope }
+        InspectionVersion.V3 -> SoundInspectionField.entries
+    }.associateBy { it.id }
 
     fun readBounded(stream: InputStream): ByteArray {
-        val limit = InspectionVersion.V2.maxBytes
+        val limit = InspectionVersion.V3.maxBytes
         val result = ByteArrayOutputStream()
         val buffer = ByteArray(4096)
         while (true) {
@@ -165,7 +206,7 @@ internal object SoundInspectionDecoder {
     }
 
     fun decode(bytes: ByteArray): SoundInspectionReport {
-        val limit = InspectionVersion.V2.maxBytes
+        val limit = InspectionVersion.V3.maxBytes
         if (bytes.size > limit) throw SoundInspectionTooLarge(limit)
         val text = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()
         val root = StrictProposalJson.parse(text, maxChars = limit)
@@ -234,7 +275,7 @@ internal object SoundInspectionDecoder {
             item.text("label")
             val interpretation = unknownReason(item.getJSONObject("interpretation"))
             val raw = raw(item.getJSONObject("raw"), field)
-            if (version == InspectionVersion.V2) {
+            if (version != InspectionVersion.V1) {
                 details[field] = fieldDetails(item, field, raw, interpretation, context, number)
             } else {
                 item.exact("label", "raw", "interpretation")
@@ -267,7 +308,7 @@ internal object SoundInspectionDecoder {
         require(context.supportsOs202Evidence && number == 1 ||
             (lfo.value == null && funSelectors.value == null && instruction.value == null))
         val layer = InspectionLayer(number, fieldValues, lfo, funSelectors, instruction, details.toMap())
-        if (version == InspectionVersion.V2) checkPredictionInputs(name, layer)
+        if (version != InspectionVersion.V1) checkPredictionInputs(name, layer)
         return layer
     }
 
@@ -292,6 +333,7 @@ internal object SoundInspectionDecoder {
             obj.exact("class", "source", "scope")
             val type = InspectionReferenceClass.entries.firstOrNull { it.wire == obj.text("class") } ?: invalid()
             if (context.factory == FactoryIdentity.OS101) require(type == InspectionReferenceClass.RAW)
+            if (field.isEnvelope) require(type == InspectionReferenceClass.RAW)
             if (type == InspectionReferenceClass.MODELED_LOOKUP) {
                 require(context.supportsOs202Evidence && raw.value != null &&
                     (field == SoundInspectionField.KEYMAP_A || field == SoundInspectionField.DSP_ALGORITHM))
@@ -299,8 +341,58 @@ internal object SoundInspectionDecoder {
             InspectionReference(type, obj.text("source"), obj.text("scope"))
         }
         require(references.distinct().size == references.size)
-        return InspectionFieldDetails(item.text("origin"), interpretation,
-            unknownReason(item.getJSONObject("editing_domain")), item.text("evidence_needed"), references)
+        val origin = item.text("origin")
+        val editingDomain = unknownReason(item.getJSONObject("editing_domain"))
+        val evidenceNeeded = item.text("evidence_needed")
+        if (field.isEnvelope) {
+            validateEnvelopeDetails(field, context, origin, interpretation, editingDomain, evidenceNeeded, references)
+        }
+        return InspectionFieldDetails(origin, interpretation, editingDomain, evidenceNeeded, references)
+    }
+
+    private fun validateEnvelopeDetails(
+        field: SoundInspectionField,
+        context: ProfileContext,
+        origin: String,
+        interpretation: String,
+        editingDomain: String,
+        evidenceNeeded: String,
+        references: List<InspectionReference>,
+    ) {
+        val tag = field.envelopeTag ?: invalid()
+        val offset = field.envelopeOffset ?: invalid()
+        require(field.width == 1)
+        val expectedOrigin = if (context.factory != null) {
+            "bounded compact tag 0x${tag.toString(16).uppercase().padStart(2, '0')} +$offset, 1 byte(s), big-endian"
+        } else {
+            val expandedStart = if (tag == 0x20) 70 else 102
+            "observed Form 1 layer +${expandedStart + offset}, 1 byte(s), big-endian"
+        }
+        require(origin == expectedOrigin)
+        require(interpretation == "PC1X consumer, musical meaning and units are unverified")
+        require(editingDomain == "legal PC1X values for editing are not established")
+        require(evidenceNeeded ==
+            "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect, then a scoped write/readback and byte-identical rollback.")
+
+        val expectedReference = when {
+            context.factory == FactoryIdentity.OS101 && tag == 0x20 -> InspectionReference(
+                InspectionReferenceClass.RAW, "PC1X-140 / PC1X-163 / PC1X-166",
+                "Raw tag 0x20 coordinate transferred through byte-identical pinned Primary records; OS 1.01 tag-0x20 dispatch, ENVCTRL semantics and coefficient meaning remain unverified.",
+            )
+            context.factory == FactoryIdentity.OS101 -> InspectionReference(
+                InspectionReferenceClass.RAW, "PC1X-115 / PC1X-153 / PC1X-163 / PC1X-166",
+                "Raw tag 0x21 coordinate structurally anchored and transferred through byte-identical pinned Primary records; OS 1.01 timing meaning, runtime behavior and writability remain unverified.",
+            )
+            tag == 0x20 -> InspectionReference(
+                InspectionReferenceClass.RAW, "PC1X-140",
+                "Tag 0x20 is a bounded 16-byte raw block aligned to the expanded geometry in 11/11 examined layers; OS 1.01 dispatch, ENVCTRL semantics and coefficient meaning are not established.",
+            )
+            else -> InspectionReference(
+                InspectionReferenceClass.RAW, "PC1X-115",
+                "Tag 0x21 is a bounded 16-byte raw block aligned to expanded and historical layers 8/8; timing meaning, Natural-branch behavior and writability are not established.",
+            )
+        }
+        require(references == listOf(expectedReference))
     }
 
     private fun checkPredictionInputs(name: String, layer: InspectionLayer) {
@@ -344,7 +436,7 @@ internal object SoundInspectionDecoder {
         return List(rows.length()) { index ->
             val row = rows.getJSONObject(index)
             val keysExpected = arrayOf("layer", "id", "left", "right", "status", "reason", "evidence_needed")
-            if (version == InspectionVersion.V2) {
+            if (version != InspectionVersion.V1) {
                 row.exact(*keysExpected, "basis", "semantic")
                 require(row.get("basis") == "raw")
                 unknownReason(row.getJSONObject("semantic"))

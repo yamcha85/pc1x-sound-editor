@@ -71,10 +71,12 @@ private fun InspectionReportContent(report: SoundInspectionReport) {
     val maxLayer = if (showComparison && right != null) maxOf(report.program.layers.size, right.layers.size)
                    else current.layers.size
     val displayedLayer = layerNumber.coerceAtMost(maxLayer)
-    val extended = report.version == InspectionVersion.V2
+    val extended = report.version != InspectionVersion.V1
 
-    if (extended) {
-        Text("Rapporto v2 · 18 campi per layer", style = MaterialTheme.typography.bodyMedium)
+    when (report.version) {
+        InspectionVersion.V1 -> Unit
+        InspectionVersion.V2 -> Text("Rapporto v2 · 18 campi per layer", style = MaterialTheme.typography.bodyMedium)
+        InspectionVersion.V3 -> Text("Rapporto v3 · 35 campi per layer", style = MaterialTheme.typography.bodyMedium)
     }
 
     if (right != null) {
@@ -140,8 +142,10 @@ private fun InspectionLayerFields(layer: InspectionLayer, extended: Boolean) {
     val sections = if (extended) InspectionSection.entries else
         listOf(InspectionSection.LFO, InspectionSection.FUN, InspectionSection.FILTER)
     for (section in sections) {
+        val fields = layer.fields.keys.filter { it.section == section }
+        if (fields.isEmpty()) continue
         val title = if (!extended && section == InspectionSection.FILTER) "Candidato filtro" else section.title
-        InspectionFieldGroup(title, layer, layer.fields.keys.filter { it.section == section })
+        InspectionFieldGroup(title, layer, fields)
     }
     if (extended) InspectionExtendedEvidence(layer)
     EvidenceSection("Previsioni del compilatore") {
