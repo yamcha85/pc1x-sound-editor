@@ -13,6 +13,6 @@ Non cambia la classificazione dei campi: semantica, unità, dominio lecito, effe
 - Confronto statico: atlante 56 ID; mappe precedenti 33 + 6; Envelope 17/17; famiglie 15/2; unione 56/56.
 - Tabella del report sorgente PC1X-166 confrontata con tutti i 17 mapping locali: **17/17**.
 - `python -m unittest tests.test_inspect_sound -q`: **14/14 PASS**.
-- Gate `python tools/run_task_checks.py --base 903da0fce4a3b857c79e64765026598c6033a977`: **PASS 3/3 metadata-only** su `9a30d7b664ec7bcef0838c50f71f7776c27795b8`. `full-suite` e Android **NOT RUN**, come previsto dal gate focused per il diff documentale. Log: `%LOCALAPPDATA%/Temp/pc1x-checks-yu7v8ipe`.
+- Gate `python tools/run_task_checks.py --base 903da0fce4a3b857c79e64765026598c6033a977`: **PASS 3/3 metadata-only** su `0b31e9ae5e4b7a473e54792c19199d2065d55907`. `full-suite` e Android **NOT RUN**, come previsto dal gate focused per il diff documentale. Log: `%LOCALAPPDATA%/Temp/pc1x-checks-esi7mmjl`.
 
 Self-review del coordinatore, non review indipendente. I riferimenti e i commit esatti sono nel manifest.
