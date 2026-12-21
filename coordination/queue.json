@@ -3925,6 +3925,26 @@
       "result_commit": "511a8e930d1eb881b81c11b8b5b43956a9f6d5db",
       "review_file": "coordination/reviews/PC1X-177.md",
       "review_note": "Accepted in self-review, non-independent. Breadcrumb explicitly separates Program/layer, ALGORITHM UNKNOWN, BLOCK UNKNOWN, catalog category and selected stable ID; no synthetic mapping or semantic inference. 56 unique IDs, writable_count=0. Dedicated JVM 4/4; gate 12/12 (Python 550/2 skipped; Android unit/app/AndroidTest builds PASS). Compose UI compiled but not run (adb returned no devices). No private input, CI, install, MIDI/audio or physical test. Branch local; PR unverified."
+    },
+    {
+      "id": "PC1X-178",
+      "title": "Continuazione delimitata del consumer Release1 dopo PC1X-121",
+      "priority": 0,
+      "status": "in_progress",
+      "depends_on": ["PC1X-068", "PC1X-118", "PC1X-120", "PC1X-121"],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-178-release1-consumer-continuation.md",
+      "result_dir": "coordination/results/PC1X-178",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-21T22:21:18Z",
+      "claimed_at_utc": "2026-12-21T22:21:18Z",
+      "updated_at_utc": "2026-12-21T22:21:18Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "result_branch": "codex/pc1x-178-release1-consumer-continuation",
+      "result_commit": null,
+      "review_file": "coordination/reviews/PC1X-178.md",
+      "review_note": null
     }
   ]
 }
