@@ -167,7 +167,7 @@ def validate_patch(patch, *, registry=None, snapshot_hash=None, observed_values=
             problems.append(_issue("no_change", "Proposal does not change the value", index))
         if "reason" in change and not isinstance(change["reason"], str):
             problems.append(_issue("invalid_reason", "reason must be text", index))
-        if pid in entries:
+        if isinstance(pid, str) and pid in entries:
             f = entries[pid]
             if f["access"]["mode"] not in ("offline_edit_verified", "device_write_verified") \
                     or not f["access"]["can_stage_edit"]:
