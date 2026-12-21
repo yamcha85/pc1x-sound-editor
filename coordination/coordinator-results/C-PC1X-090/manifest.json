@@ -1,0 +1,104 @@
+{
+  "task": "C-PC1X-090",
+  "base": "903da0fce4a3b857c79e64765026598c6033a977",
+  "source_refs": {
+    "PC1X-166_branch_head": "77a840af3f92b84c1c01bc40f730aca560529412",
+    "PC1X-166_tested_source": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6",
+    "PC1X-172_tested_source": "82fc01c4249185fc01657664b555cbef05ad0219",
+    "C-PC1X-089_tested_source": "50e94d8863897124e6d733e759c4108d958233e5"
+  },
+  "input_refs": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-089/REPORT.md",
+      "revision": "50e94d8863897124e6d733e759c4108d958233e5",
+      "bytes": 2878,
+      "sha256": "42eb51a8273a142028eb624c5d8c1f5d0fb3ae0dc4b278f3ae5f75b0fb291aba"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-089/atlas_residual_map_audit.py",
+      "revision": "50e94d8863897124e6d733e759c4108d958233e5",
+      "bytes": 12416,
+      "sha256": "b1d10aa038b166bf79be437c6065e577eb0dadfa43da750cfa0e1df90366faa4"
+    },
+    {
+      "path": "origin/codex/pc1x-166:coordination/results/PC1X-166/REPORT.md",
+      "revision": "77a840af3f92b84c1c01bc40f730aca560529412",
+      "bytes": 5833,
+      "sha256": "c9e1706518fc616d380bd18a6d0fde7ed5d8f2ce0e7d173c2467f7c662e54bea"
+    },
+    {
+      "path": "coordination/results/PC1X-172/REPORT.md",
+      "revision": "82fc01c4249185fc01657664b555cbef05ad0219",
+      "bytes": 3240,
+      "sha256": "f251d2eb7c297d3066a99b7bf2a4fc57ed5087e880d06e836ea8a1cb8d0ae51c"
+    },
+    {
+      "path": "schemas/pc1x-layer-field-atlas-v0.14.json",
+      "revision": "82fc01c4249185fc01657664b555cbef05ad0219",
+      "bytes": 198890,
+      "sha256": "2fa6ea0f6fc3ae1ee92fe6dd5b043c05c9abc6834773a9e932a76c3fa6f978e4"
+    },
+    {
+      "path": "tools/sound_inspection_extended.py",
+      "revision": "82fc01c4249185fc01657664b555cbef05ad0219",
+      "bytes": 9190,
+      "sha256": "2c2d318ed7206c35618d3ffa8c84f3da3ae8979fc0286e66e3f3bac9d275001b"
+    }
+  ],
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF-to-LF normalization",
+  "results": {
+    "status": "GO_STRUCTURAL_RECONCILIATION",
+    "atlas_candidates": 56,
+    "previously_mapped": 39,
+    "envelope_candidates": 17,
+    "envelope_families": {
+      "ampenv": 15,
+      "env_control": 2
+    },
+    "mapping_union": 56,
+    "source_report_rows_matched": 17,
+    "atlas_tag_offset_width_matches": 17,
+    "reported_factory_tag_coverage": "416/416, inherited from PC1X-166/172; not rerun",
+    "per_layer_presence": "conditional for some mapped tags",
+    "tag_0x20_os101_consumer": "not established",
+    "semantics_domain_runtime_compatibility_writability": "UNKNOWN",
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "metadata_reconciliation": "PASS: 33 prior + 6 C-PC1X-089 + 17 Envelope; disjoint union 56/56",
+    "PC1X-166_report_table_vs_integrated_map": "PASS 17/17",
+    "test_command": "python -m unittest tests.test_inspect_sound -q",
+    "test_result": "PASS 14/14",
+    "gate_command": "python tools/run_task_checks.py --base 903da0fce4a3b857c79e64765026598c6033a977",
+    "gate": "PENDING",
+    "hardware_firmware_raw_midi_audio_emulator_installation_ci": "NOT RUN",
+    "self_review": true,
+    "independent_review": false
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-090-envelope-map-reconciliation.md",
+      "storage": "git",
+      "bytes": 3269,
+      "sha256": "8c209ba6a6c95d944304fa4a66eb76c9c7881da827be9c6a2f6056967f1888fb"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-090/preregistration.md",
+      "storage": "git",
+      "bytes": 1782,
+      "sha256": "773976bdc60d42035437fde2bf812855e61e7a9b1dff4bd3fc784c4b48a62b58"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-090/REPORT.md",
+      "storage": "git",
+      "bytes": 2143,
+      "sha256": "503c465891ea7797898c1cb4a3926e131aafde1bcc69481e51d3e43f655bb5bf"
+    },
+    {
+      "path": "coordination/PRODUCT-FOCUS-RECOMMENDATIONS.md",
+      "storage": "git",
+      "bytes": 2949,
+      "sha256": "1da20c43cda4a3ff81c5dfcd93f0f533703c0e79796aaff804c0da997fd16957"
+    }
+  ]
+}
