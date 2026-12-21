@@ -1364,6 +1364,20 @@
       "blocking_reason": null,
       "result_commit": "e371dc62c9da1db84449cc64d78fedaea56de839",
       "evidence": "GO strutturale: 416 layer, algoritmo {1,2,4}; DSP1 quasi partizionato per algoritmo (1 solo codice su 20 condiviso, 23 sotto algo 2/4), DSP2 condiviso (8 codici). Direzione a senso unico: DSP1->algoritmo purezza 0,9928 vs algoritmo->DSP1 0,3798. Algo 4 solo 3 layer (debole). Gate 12/12 su e371dc6, 510 passati/2 skip, Android PASS. Nessuna semantica/scrittura, 0 promozioni, nessun hardware/CI."
+    },
+    {
+      "id": "C-PC1X-087",
+      "title": "Supporto per codice e relazione DSP1/DSP2 entro l'algoritmo",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["C-PC1X-086"],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-087-dsp1-domain-support.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-087",
+      "created_at_utc": "2026-12-21T00:01:21Z",
+      "claimed_at_utc": "2026-12-21T00:01:21Z",
+      "updated_at_utc": "2026-12-21T00:01:21Z",
+      "blocking_reason": null
     }
   ]
 }
