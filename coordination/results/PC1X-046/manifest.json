@@ -7,13 +7,133 @@
   "artifacts": [
     {
       "path": "REPORT.md",
-      "bytes": 1448,
-      "sha256": "c701e96fc42ae75f4e753777b6299f300718926394204e96ff07d52812a558b3"
+      "bytes": 4264,
+      "sha256": "bffe6fe32a240608bd6a199e02a94e86a774d3b2f60fa4690a1a2e62bd758f16"
     },
     {
       "path": "USER-CHECKLIST.md",
-      "bytes": 3428,
-      "sha256": "2f7e5868059e0197399e006b7638aaa2cb0a27ef2e7a8bf0205b521aabf9ea5a"
+      "bytes": 3998,
+      "sha256": "fde1eddea1b152e934d00fb5c3b6b9edc465d9addd78c3c9ff7846c4e657069f"
     }
-  ]
+  ],
+  "coordinator_review": {
+    "status": "accepted",
+    "review_file": "coordination/reviews/PC1X-046-review-2026-12-21.md",
+    "review_sha256": "6fc78c71b34dd740e4d88b3d29816bf285436f39b60aebb4989443f6767c8da8",
+    "reviewed_at_utc": "2026-12-21T00:24:09Z",
+    "review_bytes": 2331
+  },
+  "verification": {
+    "emulator": {
+      "avd": "PC1X_Tablet_API_35",
+      "profile": "Pixel Tablet",
+      "android": "15 / API 35",
+      "abi": "x86_64",
+      "emulator_version": "37.3.10",
+      "boot_completed": true
+    },
+    "source_commit": "7ec299297bbd729506ee2d789b13097219d7b073",
+    "temporary_upgrade_build": {
+      "version_code": 2,
+      "version_name": "0.1.1-qa",
+      "apk_bytes": 9453961,
+      "apk_sha256": "1790e8c7c1367ed923d150d0172d00a55d9a0608da2a3e1b22ea832ba79747fc",
+      "signing_certificate_sha256": "d94a2513fbdd9f48165b613a3ebb827c8bc27af3cbf1aaf85bf3f0129989d8fe",
+      "external_gradle_init_script_sha256": "782c592fe4e5e712e7e6e4a71fa639c03d5e89815d6d85521b4e2835a8da2085",
+      "build": "PASS :app:assembleDebug; 37 actionable tasks, 12 executed, 25 up-to-date",
+      "product_source_modified": false
+    },
+    "in_place_upgrade": {
+      "base_version": "0.1.0 / versionCode 1",
+      "base_apk_sha256": "b3074405a7b00bcffaa560f20ce80ede5a9abe94d9ebfb2620c61d0b1bfc5f8c",
+      "install": "PASS adb install, then PASS adb install -r to versionCode 2",
+      "uninstall_or_wipe": false,
+      "synthetic_record_visible_after_upgrade": "QA Persistence 046",
+      "shared_preferences_sha256_before": "61f731dd71b98ebe6eee7c83fd8f52b0809e5d656df3f7852a6bb3c2851cac9a",
+      "shared_preferences_sha256_after": "61f731dd71b98ebe6eee7c83fd8f52b0809e5d656df3f7852a6bb3c2851cac9a",
+      "data_seed_method": "ADB root wrote a synthetic SharedPreferences fixture on the new AVD; user-facing library creation was not tested"
+    },
+    "saf": {
+      "open_json_cancel": "PASS; Back closed DocumentsUI and returned focus to MainActivity",
+      "synthetic_import": {
+        "source": "coordination/results/PC1X-048/sample-patch.synthetic.json",
+        "sha256": "d641376689ffa55fa79e139ac26922a87b3b0a56b5b0738ff40ebe2eda86f04e",
+        "ui_result": "File loaded locally"
+      },
+      "registry_export": {
+        "destination": "Downloads/pc1x-registry.json",
+        "bytes": 7194,
+        "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734",
+        "valid_json": true,
+        "ui_result": "Registry metadata saved locally"
+      },
+      "preview": "Covered by verified PC1X-045 screenshot and test log; not repeated in this emulator follow-up"
+    },
+    "about": {
+      "source_commit_displayed": "7ec299297bbd",
+      "android_api_displayed": 35,
+      "midi_session": "OFFLINE",
+      "permission_or_usb_scan": "not requested/not performed"
+    },
+    "previous_evidence_rechecked": {
+      "pc1x_045_instrumentation": "OK (28 tests); manifest SHA-256 verified",
+      "startup_screenshot_manifest_hash": "verified",
+      "synthetic_preview_screenshot_manifest_hash": "verified",
+      "instrumentation_rerun": false
+    },
+    "hardware_or_physical_device": "NOT RUN",
+    "midi_tx_or_sysex_tx": false,
+    "full_suite_rerun": false
+  },
+  "local_only_evidence": [
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/pc1x-current-upgrade-v2.apk",
+      "storage": "local_only",
+      "bytes": 9453961,
+      "sha256": "1790e8c7c1367ed923d150d0172d00a55d9a0608da2a3e1b22ea832ba79747fc"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/pc1x046-before-upgrade.png",
+      "storage": "local_only",
+      "bytes": 169281,
+      "sha256": "7b57d44b5e6ff34ad72e8b30345740b8aa607f449fb6f393f324ab251c9fe38c"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/pc1x046-prefs-before.xml",
+      "storage": "local_only",
+      "bytes": 217,
+      "sha256": "61f731dd71b98ebe6eee7c83fd8f52b0809e5d656df3f7852a6bb3c2851cac9a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/pc1x046-saf-picker-before-cancel.png",
+      "storage": "local_only",
+      "bytes": 57332,
+      "sha256": "62fb5c545ca1a00a5bbb6a59646c164c3042060315e8c5f7e3d3c06d9fb5b1e6"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/pc1x046-open-picker.png",
+      "storage": "local_only",
+      "bytes": 67869,
+      "sha256": "bd606f780059394f09af557f8352106ce25088b38fc08da5adb9d1ecac886c8f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/pc1x046-save-picker.png",
+      "storage": "local_only",
+      "bytes": 49912,
+      "sha256": "49768e4208d11d417f25b1302ec67e61204dcd4eb01d40a7c5378eaebb6f751a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/pc1x046-after-save.png",
+      "storage": "local_only",
+      "bytes": 173462,
+      "sha256": "940b99b12e8d122606697c870bdef01e70dcee6d7a6cfd45c300186b855a0fa1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Temp/opencode/pc1x046-registry.json",
+      "storage": "local_only",
+      "bytes": 7194,
+      "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734"
+    }
+  ],
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization"
 }

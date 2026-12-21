@@ -886,7 +886,7 @@
       "id": "PC1X-046",
       "title": "Primo avvio Android: checklist utente e diagnosi problemi",
       "priority": 2,
-      "status": "submitted",
+      "status": "accepted",
       "depends_on": [
         "PC1X-045"
       ],
@@ -895,14 +895,14 @@
       "owner": "PC1X Next",
       "created_at_utc": "2026-11-21T17:32:00Z",
       "claimed_at_utc": "2026-11-21T18:56:25Z",
-      "updated_at_utc": "2026-11-26T22:22:06Z",
+      "updated_at_utc": "2026-12-21T00:24:09Z",
       "submitted_at_utc": "2026-11-21T18:56:25Z",
-      "completed_at_utc": null,
+      "completed_at_utc": "2026-12-21T00:24:09Z",
       "blocking_reason": null,
       "result_branch": "main",
       "result_commit": "800071f9aad26ac25fbd16c2b4ed3c415347cc20",
-      "review_file": "coordination/reviews/PC1X-046-review-2026-11-22.md",
-      "review_note": "Deferred QA corrections until next useful Android release or available authorized emulator evidence. Checklist SAF return/cancel and in-place upgrade preserving synthetic data still required; no new user device installation, no claim of completion. Reopen only on coordinator decision; keep existing evidence."
+      "review_file": "coordination/reviews/PC1X-046-review-2026-12-21.md",
+      "review_note": "Accepted after coordinator verification on Pixel Tablet API 35 AVD: in-place versionCode 1 to temporary versionCode 2 retained synthetic SharedPreferences; SAF cancel/import/export and About offline verified. Temporary version override and ADB-root fixture are documented; no physical/MIDI test. PC1X-045 28/28 log and screenshot hashes rechecked."
     },
     {
       "id": "PC1X-047",
