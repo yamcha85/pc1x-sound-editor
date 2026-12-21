@@ -197,6 +197,28 @@ class SoundInspectorTest(unittest.TestCase):
         result["editing_authorized"] = True
         self.assertFalse(validator.is_valid(result))
 
+    def test_extended_schema_rejects_untrusted_comparison_claims(self):
+        left = self.form1("Comparison text left", structure=True)
+        right = self.form1("Comparison text right", structure=True)
+        result, validator = self.extended_result(left, "--compare", right)
+        row = result["comparison"]["fields"][0]
+
+        original = row["reason"]
+        row["reason"] = "This byte is a time in milliseconds"
+        self.assertFalse(validator.is_valid(result))
+        row["reason"] = original
+
+        original = row["evidence_needed"]
+        row["evidence_needed"] = "Milliseconds are verified"
+        self.assertFalse(validator.is_valid(result))
+        row["evidence_needed"] = original
+
+        original = row["semantic"]["reason"]
+        row["semantic"]["reason"] = "Musical equivalence is verified"
+        self.assertFalse(validator.is_valid(result))
+        row["semantic"]["reason"] = original
+        self.assertTrue(validator.is_valid(result))
+
     def test_extended_does_not_read_absent_tags_or_other_layers(self):
         left = self.form1("Two extended", phases=(0, 1), structure=True)
         right = self.form1("Without structure")

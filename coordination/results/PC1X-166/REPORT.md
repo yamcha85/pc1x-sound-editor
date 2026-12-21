@@ -1,6 +1,6 @@
 # PC1X-166 — Ispezione raw dei 17 campi Envelope nel report Android v3
 
-**Esito strutturale: mapping raw posizionale verificato; 0 promozioni semantiche o di scrittura.**
+**Esito strutturale: mapping raw posizionale verificato; 0 promozioni semantiche o di scrittura. Consegna riaperta per correggere un P2 della review indipendente.**
 
 Il report `pc1x-sound-inspection/3` espone 35 campi per layer: i 18 già presenti più 17 candidati AmpEnv/Env Control. I report v1 e v2 restano decodificabili. I 17 nuovi campi sono byte raw, con interpretazione e dominio di modifica UNKNOWN; restano non editabili.
 
@@ -43,4 +43,4 @@ Il verificatore stampa solo pin, conteggi e coordinate; non salva valori raw, re
 
 ## Consegna e limiti
 
-Accettato tramite **self-review**, non indipendente, sullo SHA sorgente sopra. La scheda esclude esplicitamente le prove su emulatore/dispositivo: `assembleDebugAndroidTest` ha compilato il test APK, mentre il runtime Compose non è stato eseguito e non viene dichiarato verificato. L'accettazione è limitata all'ispezione raw posizionale e non equivale a readiness del prodotto completo. Nessun campo è stato aggiunto all'allowlist e nessuna capability o autorizzazione di modifica è stata introdotta. Firmware, provenance dettagliata e output raw restano `local_only`.
+La self-review iniziale era **non indipendente**. Una review indipendente successiva ha rilevato che il decoder v3 accettava testo arbitrario in `reason` e `evidence_needed` delle righe di confronto, mostrate dalla UI: la correzione è in corso e l'accettazione precedente è sospesa. La scheda esclude esplicitamente le prove su emulatore/dispositivo: `assembleDebugAndroidTest` ha compilato il test APK, mentre il runtime Compose non è stato eseguito e non viene dichiarato verificato. Nessun campo è stato aggiunto all'allowlist e nessuna capability o autorizzazione di modifica è stata introdotta. Firmware, provenance dettagliata e output raw restano `local_only`.

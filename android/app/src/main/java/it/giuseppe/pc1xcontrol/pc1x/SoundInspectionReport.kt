@@ -81,6 +81,27 @@ internal enum class SoundInspectionField(
     val isModulation: Boolean get() = section == InspectionSection.LFO || section == InspectionSection.FUN
     val isEnvelope: Boolean get() = envelopeTag != null && envelopeOffset != null
     val rawRange: IntRange get() = if (width == 2) 0..65535 else 0..255
+    val comparisonEvidenceNeeded: String
+        get() = when (section) {
+            InspectionSection.LFO ->
+                "Verify LFO consumer and control effect in the same layer and OS, then a scoped write/readback and rollback."
+            InspectionSection.FUN ->
+                "Verify operand and result provenance in this FUN1 instance, then a scoped write/readback and rollback."
+            InspectionSection.ENVELOPE ->
+                "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect, then a scoped write/readback and byte-identical rollback."
+            InspectionSection.KEYMAP -> if (this == KEYMAP_A) {
+                "Verify this OS and layer's resource consumer, allowed IDs and controlled audible effect, then a scoped write/readback and byte-identical rollback."
+            } else {
+                "Verify secondary-field activation, same-layout consumer and allowed resource IDs, then a scoped write/readback and byte-identical rollback."
+            }
+            InspectionSection.DSP -> if (this == DSP_ALGORITHM) {
+                "Verify this OS and layer's active DSP routing, legal algorithm/slot combinations and audible effect, then a scoped write/readback and byte-identical rollback."
+            } else {
+                "Verify the active DSP slot consumer, valid codes and control effect in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+            }
+            InspectionSection.FILTER ->
+                "Verify the active filter consumer, source mapping, scale and allowed domain in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+        }
 }
 
 internal data class InspectionValue<T>(val value: T?, val reason: String?, val evidence: List<String> = emptyList())
@@ -439,7 +460,10 @@ internal object SoundInspectionDecoder {
             if (version != InspectionVersion.V1) {
                 row.exact(*keysExpected, "basis", "semantic")
                 require(row.get("basis") == "raw")
-                unknownReason(row.getJSONObject("semantic"))
+                val semanticReason = unknownReason(row.getJSONObject("semantic"))
+                if (version == InspectionVersion.V3) {
+                    require(semanticReason == "PC1X musical equivalence is unverified")
+                }
             } else {
                 row.exact(*keysExpected)
             }
@@ -456,7 +480,18 @@ internal object SoundInspectionDecoder {
                 else -> InspectionStatus.DIFFERENT
             }
             require(row.get("status") == status.wire)
-            InspectionDifference(layer, field, a, b, status, row.text("reason"), row.text("evidence_needed"))
+            val reason = row.text("reason")
+            val evidenceNeeded = row.text("evidence_needed")
+            if (version == InspectionVersion.V3) {
+                val expectedReason = when {
+                    !compatible -> "different format, model or OS context"
+                    a.value == null || b.value == null -> "layer or anchored field missing"
+                    else -> "raw values in the same layout context"
+                }
+                require(reason == expectedReason)
+                require(evidenceNeeded == field.comparisonEvidenceNeeded)
+            }
+            InspectionDifference(layer, field, a, b, status, reason, evidenceNeeded)
         }.sortedWith(compareBy({ it.layer }, { it.field.ordinal }))
     }
 

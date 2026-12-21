@@ -48,6 +48,34 @@
       ]
     },
     "wordFieldId": {"enum": ["keymap_id_candidate", "stereo_keymap_selector_b_candidate"]},
+    "comparisonReason": {
+      "enum": [
+        "different format, model or OS context",
+        "layer or anchored field missing",
+        "raw values in the same layout context"
+      ]
+    },
+    "comparisonEvidenceNeeded": {
+      "enum": [
+        "Verify LFO consumer and control effect in the same layer and OS, then a scoped write/readback and rollback.",
+        "Verify operand and result provenance in this FUN1 instance, then a scoped write/readback and rollback.",
+        "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect, then a scoped write/readback and byte-identical rollback.",
+        "Verify this OS and layer's resource consumer, allowed IDs and controlled audible effect, then a scoped write/readback and byte-identical rollback.",
+        "Verify secondary-field activation, same-layout consumer and allowed resource IDs, then a scoped write/readback and byte-identical rollback.",
+        "Verify this OS and layer's active DSP routing, legal algorithm/slot combinations and audible effect, then a scoped write/readback and byte-identical rollback.",
+        "Verify the active DSP slot consumer, valid codes and control effect in this algorithm and OS, then a scoped write/readback and byte-identical rollback.",
+        "Verify the active filter consumer, source mapping, scale and allowed domain in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+      ]
+    },
+    "comparisonSemantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reason"],
+      "properties": {
+        "status": {"const": "unknown"},
+        "reason": {"const": "PC1X musical equivalence is unverified"}
+      }
+    },
     "unknown": {
       "type": "object", "additionalProperties": false, "required": ["status", "reason"],
       "properties": {"status": {"const": "unknown"}, "reason": {"$ref": "#/$defs/text"}}
@@ -178,9 +206,9 @@
       "properties": {
         "layer": {"$ref": "#/$defs/layerNumber"}, "id": {"$ref": "#/$defs/fieldId"},
         "left": {"$ref": "#/$defs/raw"}, "right": {"$ref": "#/$defs/raw"},
-        "status": {"enum": ["equal", "different", "not_comparable"]}, "reason": {"$ref": "#/$defs/text"},
-        "evidence_needed": {"$ref": "#/$defs/text"}, "basis": {"const": "raw"},
-        "semantic": {"$ref": "#/$defs/unknown"}
+        "status": {"enum": ["equal", "different", "not_comparable"]}, "reason": {"$ref": "#/$defs/comparisonReason"},
+        "evidence_needed": {"$ref": "#/$defs/comparisonEvidenceNeeded"}, "basis": {"const": "raw"},
+        "semantic": {"$ref": "#/$defs/comparisonSemantic"}
       },
       "if": {"properties": {"id": {"$ref": "#/$defs/wordFieldId"}}},
       "else": {"properties": {"left": {"$ref": "#/$defs/byteValue"}, "right": {"$ref": "#/$defs/byteValue"}}}

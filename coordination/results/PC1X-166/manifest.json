@@ -5,7 +5,7 @@
   "result_branch": "codex/pc1x-166",
   "git_artifact_hashing": "SHA-256 and byte count after CRLF-to-LF normalization",
   "results": {
-    "status": "ACCEPTED_SELF_REVIEW_RAW_POSITIONAL_MAPPING_ONLY",
+    "status": "REOPENED_PENDING_P2_FIX",
     "editing_authorized": false,
     "allowlist_promotions": 0,
     "primary_records": {
@@ -64,8 +64,13 @@
   "self_review": {
     "reviewer": "same agent as executor",
     "independent": false,
-    "decision": "accepted via scoped self-review; not an independent review",
-    "reason": "The task explicitly excludes emulator/device testing. The AndroidTest APK compiled; Compose runtime remains unverified and is not claimed."
+    "decision": "initial scoped self-review; acceptance later suspended",
+    "reason": "Independent review found a P2 validation gap in free-text v3 comparison reason/evidence strings."
+  },
+  "independent_review": {
+    "verdict": "CHANGES_REQUESTED",
+    "finding": "P2: v3 decoder/schema accepted arbitrary comparison reason and evidence_needed text that the UI displays, allowing unsupported semantic claims alongside UNKNOWN labels.",
+    "state": "fix_in_progress"
   },
   "artifacts": [
     {

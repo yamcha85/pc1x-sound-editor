@@ -21,6 +21,10 @@ class SoundInspectionDecoderTest {
 
     private fun layer(json: JSONObject) = json.getJSONObject("program").getJSONArray("layers").getJSONObject(0)
     private fun field(json: JSONObject, field: SoundInspectionField) = layer(json).getJSONObject("fields").getJSONObject(field.id)
+    private fun difference(json: JSONObject, field: SoundInspectionField) =
+        json.getJSONObject("comparison").getJSONArray("fields").let { rows ->
+            (0 until rows.length()).map { rows.getJSONObject(it) }.first { it.getString("id") == field.id }
+        }
 
     private val os101Format = "pinned_pc1_os101_primary_compact"
     private val os202Format = "pinned_pc1_os202_primary_compact"
@@ -124,6 +128,24 @@ class SoundInspectionDecoderTest {
                 (0 until array.length()).associateBy { array.getJSONObject(it).getInt("layer") }
             }
             val rows = comparison.getJSONArray("fields")
+            for (rowIndex in 0 until rows.length()) {
+                val row = rows.getJSONObject(rowIndex)
+                val leftRaw = row.getJSONObject("left")
+                val rightRaw = row.getJSONObject("right")
+                val field = SoundInspectionField.entries.first { it.id == row.getString("id") }
+                row.put("reason", when {
+                    left.getString("format") != right.getString("format") ||
+                        left.getString("model") != right.getString("model") ||
+                        left.getString("os") != right.getString("os") ->
+                        "different format, model or OS context"
+                    leftRaw.getString("status") != "known" || rightRaw.getString("status") != "known" ->
+                        "layer or anchored field missing"
+                    else -> "raw values in the same layout context"
+                })
+                row.put("evidence_needed", field.comparisonEvidenceNeeded)
+                row.put("semantic", JSONObject().put("status", "unknown")
+                    .put("reason", "PC1X musical equivalence is unverified"))
+            }
             for (layerNumber in (leftLayers.keys + rightLayers.keys).sorted()) {
                 for (field in envelopeFields) {
                     val leftField = leftLayers[layerNumber]?.let {
@@ -138,13 +160,23 @@ class SoundInspectionDecoderTest {
                         ?: JSONObject().put("status", "unknown").put("reason", "layer absent on the right")
                     val status = when {
                         leftField == null || rightField == null -> "not_comparable"
+                        a.getString("status") != "known" || b.getString("status") != "known" -> "not_comparable"
                         a.getInt("value") == b.getInt("value") -> "equal"
                         else -> "different"
                     }
+                    val reason = when {
+                        left.getString("format") != right.getString("format") ||
+                            left.getString("model") != right.getString("model") ||
+                            left.getString("os") != right.getString("os") ->
+                            "different format, model or OS context"
+                        a.getString("status") != "known" || b.getString("status") != "known" ->
+                            "layer or anchored field missing"
+                        else -> "raw values in the same layout context"
+                    }
                     rows.put(JSONObject().put("layer", layerNumber).put("id", field.id)
                         .put("left", a).put("right", b).put("status", status)
-                        .put("reason", "Synthetic raw comparison")
-                        .put("evidence_needed", "Synthetic consumer verification remains UNKNOWN")
+                        .put("reason", reason)
+                        .put("evidence_needed", field.comparisonEvidenceNeeded)
                         .put("basis", "raw")
                         .put("semantic", JSONObject().put("status", "unknown")
                             .put("reason", "PC1X musical equivalence is unverified")))
@@ -317,6 +349,25 @@ class SoundInspectionDecoderTest {
         rejected(v3Document()) {
             it.getJSONObject("comparison").getJSONArray("fields").getJSONObject(0)
                 .getJSONObject("semantic").put("status", "known")
+        }
+    }
+
+    @Test fun v3RejectsUntrustedComparisonTextClaims() {
+        rejected(v3Document()) {
+            difference(it, SoundInspectionField.AMPENV_NATURAL)
+                .put("reason", "This byte is an attack time in milliseconds")
+        }
+        rejected(v3Document()) {
+            difference(it, SoundInspectionField.AMPENV_NATURAL)
+                .put("evidence_needed", "The milliseconds scale is verified")
+        }
+        rejected(v3Document()) {
+            difference(it, SoundInspectionField.AMPENV_NATURAL)
+                .put("evidence_needed", SoundInspectionField.FILTER_COARSE.comparisonEvidenceNeeded)
+        }
+        rejected(v3Document()) {
+            difference(it, SoundInspectionField.AMPENV_NATURAL).getJSONObject("semantic")
+                .put("reason", "Musical equivalence is verified in milliseconds")
         }
     }
 
