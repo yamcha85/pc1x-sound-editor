@@ -3705,13 +3705,13 @@
       "result_dir": "coordination/results/PC1X-166",
       "created_at_utc": "2026-12-21T05:01:19Z",
       "claimed_at_utc": "2026-12-21T05:01:19Z",
-      "updated_at_utc": "2026-12-21T05:29:49Z",
-      "submitted_at_utc": "2026-12-21T05:16:32Z",
+      "updated_at_utc": "2026-12-21T05:41:23Z",
+      "submitted_at_utc": "2026-12-21T05:41:23Z",
       "result_branch": "codex/pc1x-166",
-      "result_commit": "63e9bf9e87293063d5038fd8ad591c59a3428981",
+      "result_commit": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6",
       "blocking_reason": null,
       "review_file": "coordination/reviews/PC1X-166.md",
-      "review_note": "Reopened after independent review requested P2 changes: v3 comparison reason/evidence strings accepted as arbitrary text and surfaced by UI. Fix and gate in progress."
+      "review_note": "P2 corretto in e83d575; il follow-up indipendente ha rilevato P3: schema permissivo su motivazione canonica fuori classe. Corretto in 23ac19e con vincoli per le 8 classi e test Python su tutte le 35 righe. Gate PASS 12/12 (514 Python, 2 skip; Android PASS); ulteriore follow-up indipendente in attesa."
     }
   ]
 }

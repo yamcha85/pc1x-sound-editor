@@ -1,6 +1,6 @@
 # PC1X-166 — Ispezione raw dei 17 campi Envelope nel report Android v3
 
-**Esito strutturale: mapping raw posizionale verificato; 0 promozioni semantiche o di scrittura. Consegna riaperta per correggere un P2 della review indipendente.**
+**Esito strutturale: mapping raw posizionale verificato; 0 promozioni semantiche o di scrittura. P2 e successivo P3 corretti; gate PASS sul fix, nuovo follow-up indipendente in attesa.**
 
 Il report `pc1x-sound-inspection/3` espone 35 campi per layer: i 18 già presenti più 17 candidati AmpEnv/Env Control. I report v1 e v2 restano decodificabili. I 17 nuovi campi sono byte raw, con interpretazione e dominio di modifica UNKNOWN; restano non editabili.
 
@@ -36,11 +36,13 @@ Il verificatore stampa solo pin, conteggi e coordinate; non salva valori raw, re
 
 - `tools/inspect_sound.py --extended` emette v3; schema e test vietano claim semantici, domini noti e riferimenti non raw per i nuovi campi. Nel parser compatto, un tag assente, duplicato, di dimensione errata, ambiguo o fuori bounds non produce un valore noto; nell'espanso un anchor errato o troncato resta UNKNOWN.
 - Android mostra la sezione “AmpEnv / Env Control” e continua a decodificare v1/v2. Il decoder v3 applica controlli di contesto, coordinate dichiarate, byte width e riferimenti raw canonici.
+- Correzione P2: il decoder Android v3 vincola `reason` al contesto e alla disponibilità dei byte, `evidence_needed` al campo e `semantic.reason` al testo UNKNOWN canonico.
+- Correzione P3: lo schema vincola ciascuna delle otto classi di campo alla propria motivazione canonica. Il test Python sostituisce, per tutte le 35 righe del confronto, `evidence_needed` con una motivazione canonica di classe diversa e verifica il rifiuto.
 - Audit locale: **PASS**, 128/128 Primary identici; 416 layer; 17/17 coordinate 416/416; payload 0x20/0x21 da 16 byte, unici e bounded.
 - Profili factory reali OS 1.01 e 2.02 generati in memoria: schema v3 **PASS**, 35 campi per layer e 17/17 campi Envelope raw noti; nessun valore è stato riportato qui.
-- Gate `python tools/run_task_checks.py --base d4d7f539bfbb7ea0531ffb8536b782ca45f536bd`, sullo SHA sorgente **63e9bf9e87293063d5038fd8ad591c59a3428981**: **PASS 12/12, scope full**. Python: 513 test, 2 skip. Android: `testDebugUnitTest`, `assembleDebug` e `assembleDebugAndroidTest` **PASS**; JVM 160 test, 32 skip; `SoundInspectionDecoderTest` 22/22, nessuno skip.
+- Gate `python tools/run_task_checks.py --base d4d7f539bfbb7ea0531ffb8536b782ca45f536bd`, sullo SHA sorgente **23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6**: **PASS 12/12, scope full**. Python: 514 test, 2 skip; Android PASS. Il primo tentativo sullo stesso SHA si è fermato perché l'ambiente non esponeva `ANDROID_HOME`; il retry, impostando solo per il processo il percorso SDK già installato, ha passato il gate. Log finale: `%LOCALAPPDATA%/Temp/pc1x-checks-pcb1eycn`.
 - `assembleDebugAndroidTest` compila il test APK ma non esegue Compose. Il nuovo test Compose è stato aggiunto, non eseguito; nessun emulatore installato/avviato, dispositivo, MIDI/TX, audio, installazione, hardware o CI.
 
 ## Consegna e limiti
 
-La self-review iniziale era **non indipendente**. Una review indipendente successiva ha rilevato che il decoder v3 accettava testo arbitrario in `reason` e `evidence_needed` delle righe di confronto, mostrate dalla UI: la correzione è in corso e l'accettazione precedente è sospesa. La scheda esclude esplicitamente le prove su emulatore/dispositivo: `assembleDebugAndroidTest` ha compilato il test APK, mentre il runtime Compose non è stato eseguito e non viene dichiarato verificato. Nessun campo è stato aggiunto all'allowlist e nessuna capability o autorizzazione di modifica è stata introdotta. Firmware, provenance dettagliata e output raw restano `local_only`.
+La self-review iniziale era **non indipendente**. La review indipendente ha richiesto il P2, corretto in `e83d575`, e poi un P3 sul legame tra ID del campo e motivazione canonica, corretto in `23ac19e`. Il gate completo sul nuovo fix passa; l'accettazione resta sospesa in attesa di un ulteriore follow-up indipendente. La scheda esclude esplicitamente le prove su emulatore/dispositivo: il gate Android è passato ma il runtime Compose non è stato eseguito e non viene dichiarato verificato. Nessun campo è stato aggiunto all'allowlist e nessuna capability o autorizzazione di modifica è stata introdotta. Firmware, provenance dettagliata e output raw restano `local_only`.

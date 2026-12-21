@@ -1,11 +1,11 @@
 {
   "task": "PC1X-166",
   "task_start_commit": "d4d7f539bfbb7ea0531ffb8536b782ca45f536bd",
-  "tested_source_commit": "63e9bf9e87293063d5038fd8ad591c59a3428981",
+  "tested_source_commit": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6",
   "result_branch": "codex/pc1x-166",
   "git_artifact_hashing": "SHA-256 and byte count after CRLF-to-LF normalization",
   "results": {
-    "status": "REOPENED_PENDING_P2_FIX",
+    "status": "P2_P3_FIXED_GATE_PASS_INDEPENDENT_FOLLOWUP_PENDING",
     "editing_authorized": false,
     "allowlist_promotions": 0,
     "primary_records": {
@@ -52,13 +52,14 @@
     "factory_profiles": "PASS v3 schema validation for OS 1.01 and 2.02; 35 fields/layer and 17/17 raw envelope candidates known in each; raw values not emitted",
     "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base d4d7f539bfbb7ea0531ffb8536b782ca45f536bd",
     "gate_scope": "full",
-    "gate": "PASS 12/12 on 63e9bf9e87293063d5038fd8ad591c59a3428981",
-    "python": "513 test cases; 2 skipped",
-    "android": "PASS :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest",
-    "jvm": "160 test cases; 32 skipped; 0 failures/errors",
-    "sound_inspection_decoder_test": "22/22; 0 skipped",
+    "gate": "PASS 12/12 on 23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6",
+    "python": "514 test cases; 2 skipped",
+    "android": "PASS; Android unit/build/test-APK gate checks succeeded",
+    "jvm": "PASS as part of Android gate; detailed counts not emitted in the gate summary",
+    "sound_inspection_decoder_test": "23/23; 0 skipped in the previous Android gate on e83d575; Kotlin source unchanged in 23ac19e",
     "compose_runtime": "NOT RUN; AndroidTest APK compiled only",
-    "gate_logs": "%LOCALAPPDATA%/Temp/opencode/pc1x-checks-m625a22l",
+    "gate_logs": "%LOCALAPPDATA%/Temp/pc1x-checks-pcb1eycn",
+    "gate_initial_attempt": "Android check initially could not locate the installed SDK because ANDROID_HOME/ANDROID_SDK_ROOT were unset; retry on the same SHA with process-local SDK environment passed.",
     "ci_emulator_device_midi_tx_audio_installation_hardware": "NOT RUN"
   },
   "self_review": {
@@ -69,8 +70,10 @@
   },
   "independent_review": {
     "verdict": "CHANGES_REQUESTED",
-    "finding": "P2: v3 decoder/schema accepted arbitrary comparison reason and evidence_needed text that the UI displays, allowing unsupported semantic claims alongside UNKNOWN labels.",
-    "state": "fix_in_progress"
+    "finding": "P2: arbitrary comparison text; P3: JSON Schema accepted canonical evidence_needed text from the wrong field class although Android rejected it.",
+    "state": "P2 fixed in e83d575; P3 fixed in 23ac19e; independent_followup_pending",
+    "fix_commit": "e83d5754341ba7662c01545a5929b1467e4a0cc1",
+    "p3_fix_commit": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6"
   },
   "artifacts": [
     {
@@ -82,8 +85,8 @@
     {
       "path": "coordination/results/PC1X-166/REPORT.md",
       "storage": "git",
-      "bytes": 5027,
-      "sha256": "9a3a74027cddb18b9e0e64847a2a4307b7b9fa2a2ac99ea5491390575f37f48a"
+      "bytes": 5757,
+      "sha256": "e6f21ca08ca465dabf44620beadf5aa0724f59f5c58c639ac35563533c3303ff"
     },
     {
       "path": "coordination/results/PC1X-166/verify-envelope-map.py",
@@ -94,8 +97,8 @@
     {
       "path": "schemas/pc1x-sound-inspection-v3.schema.json",
       "storage": "git",
-      "bytes": 10481,
-      "sha256": "48b7edd832ad973a0e5498a3677d6ad213a491164fda0dfd8c3b7bd466da49ea"
+      "bytes": 15978,
+      "sha256": "7b9bd914564135f85562a90773ea99cbc210c02b3a6458be896da4b84e1b456b"
     },
     {
       "path": "tools/inspect_sound.py",
@@ -112,8 +115,8 @@
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionReport.kt",
       "storage": "git",
-      "bytes": 26687,
-      "sha256": "3250c9845eb25924d801d04a40467dd764a6f3e79bf3c214b92b4d362210463e"
+      "bytes": 29153,
+      "sha256": "a1925096162ff9056fae34fb49c7ae486f77600ae579e0bb7e7ec0dbb055d414"
     },
     {
       "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanel.kt",
@@ -124,14 +127,14 @@
     {
       "path": "tests/test_inspect_sound.py",
       "storage": "git",
-      "bytes": 17056,
-      "sha256": "ed9fa25e73b9ce71ad6c59e9d433ed70f4baf4ab9f280313a4fc2afd203239aa"
+      "bytes": 18947,
+      "sha256": "54c21a99805770b6b24b0d7d190a4125bd2ae420b4a69d4b85bbdcf97504d832"
     },
     {
       "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionDecoderTest.kt",
       "storage": "git",
-      "bytes": 27725,
-      "sha256": "a97201ec724514c51dfed006fe5a5edd653767c78f318e08c2e8c70ab245e2da"
+      "bytes": 30673,
+      "sha256": "1a5e17184fa2aa01c92ec7da284ca0d188062072d432a30bb02371f82c66e7db"
     },
     {
       "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanelTest.kt",
@@ -144,6 +147,6 @@
     "The 0x20 OS 1.01 consumer was not independently verified; coordinate transfer is structural through identical Primary records.",
     "No runtime semantics, units, legal value ranges, audio effect, or write capability are established.",
     "PC1X-163/detail.json local hash discrepancy remains unresolved; the file was not read as an audit input, overwritten, or published.",
-    "No independent review, PR status, CI, Compose runtime, emulator, device, MIDI/TX, audio, installation, or physical test."
+    "A further independent follow-up after the P3 fix is pending. No PR status, CI, Compose runtime, emulator, device, MIDI/TX, audio, installation, or physical test."
   ]
 }
