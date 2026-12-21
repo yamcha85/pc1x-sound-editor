@@ -23,12 +23,12 @@ Tutti i file locali restano `local_only`; il repository conterrà solo script no
 
 1. Verificare hash e dimensioni delle fonti fissate prima di analizzare i byte.
 2. Dal trace OS 2.02 PC1X-140, ricavare con la progressione del cursore già documentata in PC1X-140 le due istruzioni `move.b (a3)+, d0` che consumano gli offset di tag +3 e +12. Fissare due finestre da 48 byte, 15 istruzioni, una a partire da ciascuna lettura. Dal binding nativo PC1X-064, fissare inoltre una finestra di registrazione da 16 byte/5 istruzioni a partire dalla scrittura del tag 0x20. Confermare le tre firme univoche in OS 2.02 e fissarne localmente lunghezza e hash prima di cercare nell'immagine 1.01; non includere firma, indirizzi o disassembly nei risultati Git.
-3. Cercare esclusivamente le tre firme fissate in OS 1.01. Richiedere unicità e allineamento; i controlli di offset +2 e word invertite devono respingere ogni finestra. Le tre corrispondenze devono condividere lo stesso spostamento fra immagini, così le due letture restano nel target strutturale della registrazione 0x20. Verificare che gli offset di tag +3/+12 restino collegati alle letture entro un massimo di 80 istruzioni statiche complessive.
-4. Se la firma 2.02 non può essere isolata senza ambiguità, la corrispondenza 1.01 è multipla, manca il legame registrazione→target o la finestra supera il budget: STOP/NO-GO. Non cercare pattern alternativi, non inferire dalla sola somiglianza o dal tag 0x21.
+3. Cercare esclusivamente le tre firme fissate in OS 1.01. Richiedere unicità e allineamento; i controlli di offset +2 e word invertite devono respingere ogni finestra. Le tre corrispondenze devono condividere lo stesso spostamento fra immagini. Da questo ricavare una sola entry candidata e seguirla con il tracer CPU32 già esistente, bound di 256 byte e massimo 80 istruzioni statiche. Verificare che la progressione del cursore colleghi le letture ai due offset di tag +3/+12 e all'indicizzazione signed osservata nel trace 2.02.
+4. Se la firma 2.02 non può essere isolata senza ambiguità, la corrispondenza 1.01 è multipla, manca il legame registrazione→target, la root è ambigua o il trace supera il budget: STOP/NO-GO. Non cercare pattern alternativi, non inferire dalla sola somiglianza o dal tag 0x21.
 
 ## Criteri e limiti
 
-- `GO_STRUCTURAL_OS101_MATCH` solo se entrambe le letture candidate, la registrazione del tag e il target sono ancorati univocamente con controlli negativi discriminanti.
+- `GO_STRUCTURAL_OS101_MATCH` solo se le due letture candidate e la registrazione del tag sono ancorate univocamente, condividono la stessa traslazione, e la root candidata 1.01 ripete il collegamento statico cursor→offset→lookup entro il budget e con controlli negativi discriminanti.
 - Anche con GO: riportare solo corrispondenza strutturale di codice/registrazione. PC1X-158 non ha ancorato il boot entry 1.01; non dichiarare esecuzione o consumer runtime attivo.
 - Il codice PC1X-140 è OS 2.02. Non trasferire semantica PC2/OS2.02, unità, dominio o scrivibilità a OS 1.01.
 - Nessun replay, disassembly esteso, modifica firmware, raw in Git, hardware, MIDI, audio, installazione o allowlist.
