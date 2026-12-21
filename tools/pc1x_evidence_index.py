@@ -711,7 +711,7 @@ def main(argv=None):
         )
         print(
             f"Candidates {index['metrics']['catalog_candidates']['count']}/"
-            f"{index['metrics']['catalog_candidates']['denominator']} · "
+            f"{index['metrics']['catalog_candidates']['denominator']} | "
             f"compact mapped {index['metrics']['compact_mappings']['count']}/"
             f"{index['metrics']['compact_mappings']['denominator']} | "
             f"writable {index['metrics']['general_android_writable']['count']}/"
