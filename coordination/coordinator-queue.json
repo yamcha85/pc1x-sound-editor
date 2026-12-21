@@ -1420,18 +1420,18 @@
       "id": "C-PC1X-090",
       "title": "Riconciliare la mappa compatta AmpEnv/Env Control dopo PC1X-166/172",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["C-PC1X-089"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-090-envelope-map-reconciliation.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-090",
       "created_at_utc": "2026-12-21T16:15:31Z",
       "claimed_at_utc": "2026-12-21T16:15:31Z",
-      "updated_at_utc": "2026-12-21T16:15:31Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-21T16:18:40Z",
+      "completed_at_utc": "2026-12-21T16:18:40Z",
       "blocking_reason": null,
-      "result_commit": null,
-      "evidence": null
+      "result_commit": "9a30d7b664ec7bcef0838c50f71f7776c27795b8",
+      "evidence": "GO di riconciliazione strutturale: 39 mappe precedenti + 17 Envelope (15 AmpEnv, 2 Env Control), unione 56/56; 17/17 righe PC1X-166 allineate a codice e atlante. Test mirato 14/14; gate PASS 3/3 metadata-only su 9a30d7b (full-suite/Android NOT RUN). Copertura 416/416 solo riferita a PC1X-166/172. Semantica/dominio/runtime/scrivibilità UNKNOWN, 0 promozioni; self-review, nessun raw/hardware."
     }
   ]
 }

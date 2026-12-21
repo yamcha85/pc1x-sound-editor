@@ -1,6 +1,7 @@
 {
   "task": "C-PC1X-090",
   "base": "903da0fce4a3b857c79e64765026598c6033a977",
+  "tested_source_commit": "9a30d7b664ec7bcef0838c50f71f7776c27795b8",
   "source_refs": {
     "PC1X-166_branch_head": "77a840af3f92b84c1c01bc40f730aca560529412",
     "PC1X-166_tested_source": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6",
@@ -70,7 +71,10 @@
     "test_command": "python -m unittest tests.test_inspect_sound -q",
     "test_result": "PASS 14/14",
     "gate_command": "python tools/run_task_checks.py --base 903da0fce4a3b857c79e64765026598c6033a977",
-    "gate": "PENDING",
+    "gate": "PASS 3/3 metadata-only on 9a30d7b664ec7bcef0838c50f71f7776c27795b8",
+    "full_suite": "NOT RUN (metadata-only diff)",
+    "android": "NOT RUN (metadata-only diff)",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-yu7v8ipe",
     "hardware_firmware_raw_midi_audio_emulator_installation_ci": "NOT RUN",
     "self_review": true,
     "independent_review": false
@@ -91,8 +95,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-090/REPORT.md",
       "storage": "git",
-      "bytes": 2143,
-      "sha256": "503c465891ea7797898c1cb4a3926e131aafde1bcc69481e51d3e43f655bb5bf"
+      "bytes": 2334,
+      "sha256": "fe9f8c0cd207af2951e51fcdda83d568cfb03bcecbe4f3a7f674e71395520b59"
     },
     {
       "path": "coordination/PRODUCT-FOCUS-RECOMMENDATIONS.md",
