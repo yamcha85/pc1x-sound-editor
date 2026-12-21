@@ -1381,6 +1381,20 @@
       "blocking_reason": null,
       "result_commit": "c1714a8d96241ede6cadc45582a08ded3b958b04",
       "evidence": "GO strutturale: supporto per codice DSP1/DSP2 nei due algoritmi principali. DSP1 senza codici isolati (dominio robusto), DSP2 con isolati (22/34/45 algo1; 27/41 algo2). Relazione DSP1/DSP2 non indipendente entro algoritmo (purezze 0,43-0,68), non vicina a 1. Algo 4 solo 3 layer (debole). Gate 12/12 su c1714a8, 510 passati/2 skip, Android PASS. Nessuna semantica/scrittura, 0 promozioni, nessun hardware/CI."
+    },
+    {
+      "id": "C-PC1X-088",
+      "title": "Localizzabilità dei 56 campi dell'atlante nella geometria compatta e variabilità/co-variazione",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["C-PC1X-087"],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-088-atlas-compact-locatability.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-088",
+      "created_at_utc": "2026-12-21T00:22:10Z",
+      "claimed_at_utc": "2026-12-21T00:22:10Z",
+      "updated_at_utc": "2026-12-21T00:22:10Z",
+      "blocking_reason": null
     }
   ]
 }
