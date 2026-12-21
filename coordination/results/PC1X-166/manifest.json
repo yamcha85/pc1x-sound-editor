@@ -1,0 +1,144 @@
+{
+  "task": "PC1X-166",
+  "task_start_commit": "d4d7f539bfbb7ea0531ffb8536b782ca45f536bd",
+  "tested_source_commit": "63e9bf9e87293063d5038fd8ad591c59a3428981",
+  "result_branch": "codex/pc1x-166",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF-to-LF normalization",
+  "results": {
+    "status": "SUBMITTED_RAW_POSITIONAL_MAPPING_ONLY",
+    "editing_authorized": false,
+    "allowlist_promotions": 0,
+    "primary_records": {
+      "os101_vs_os202": 128,
+      "byte_identical": 128
+    },
+    "layers_os101": 416,
+    "tag_payload_bytes": {
+      "0x20": 16,
+      "0x21": 16
+    },
+    "unique_bounded_tag_layers": {
+      "0x20": 416,
+      "0x21": 416
+    },
+    "candidate_fields": 17,
+    "candidate_coverage_per_field": "416/416",
+    "report_fields_per_layer": 35,
+    "runtime_semantics_units_legal_values_writability": "UNKNOWN"
+  },
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "storage": "local_only",
+      "bytes": 1769472,
+      "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    }
+  ],
+  "verification": {
+    "audit_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe coordination/results/PC1X-166/verify-envelope-map.py",
+    "audit": "PASS: pinned firmware/provenance, 128/128 Primary record equality, 416 layers, two unique bounded 16-byte tags, all 17 atlas coordinates 416/416; aggregate output only",
+    "factory_profiles": "PASS v3 schema validation for OS 1.01 and 2.02; 35 fields/layer and 17/17 raw envelope candidates known in each; raw values not emitted",
+    "gate_command": "%LOCALAPPDATA%/Pc1xResearch/PC1X-062/venv/Scripts/python.exe tools/run_task_checks.py --base d4d7f539bfbb7ea0531ffb8536b782ca45f536bd",
+    "gate_scope": "full",
+    "gate": "PASS 12/12 on 63e9bf9e87293063d5038fd8ad591c59a3428981",
+    "python": "513 test cases; 2 skipped",
+    "android": "PASS :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest",
+    "jvm": "160 test cases; 32 skipped; 0 failures/errors",
+    "sound_inspection_decoder_test": "22/22; 0 skipped",
+    "compose_runtime": "NOT RUN; AndroidTest APK compiled only",
+    "gate_logs": "%LOCALAPPDATA%/Temp/opencode/pc1x-checks-m625a22l",
+    "ci_emulator_device_midi_tx_audio_installation_hardware": "NOT RUN"
+  },
+  "self_review": {
+    "reviewer": "same agent as executor",
+    "independent": false,
+    "decision": "submitted, not accepted as merge-ready",
+    "reason": "Compose runtime display was not exercised; keep on local topic branch for review/validation"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-166-android-envelope-raw-inspection.md",
+      "storage": "git",
+      "bytes": 4334,
+      "sha256": "a5288ad3ab7bfd5f141806973d225ee9bcb0fee238f84f7984df3b9410756ab5"
+    },
+    {
+      "path": "coordination/results/PC1X-166/REPORT.md",
+      "storage": "git",
+      "bytes": 4883,
+      "sha256": "16c01960b6de5a16973ff767efee1abc49fd043e51c428441ada43d30dc5f1c0"
+    },
+    {
+      "path": "coordination/results/PC1X-166/verify-envelope-map.py",
+      "storage": "git",
+      "bytes": 7861,
+      "sha256": "d8ab793142ce3ea2a21ce10bdac5d32918286c6ae4890e71f18f255bc5080611"
+    },
+    {
+      "path": "schemas/pc1x-sound-inspection-v3.schema.json",
+      "storage": "git",
+      "bytes": 10481,
+      "sha256": "48b7edd832ad973a0e5498a3677d6ad213a491164fda0dfd8c3b7bd466da49ea"
+    },
+    {
+      "path": "tools/inspect_sound.py",
+      "storage": "git",
+      "bytes": 18483,
+      "sha256": "c401f5d44ed0e87775b212d4e4e53181438ff396a8ea2f0bf9426dad833182cd"
+    },
+    {
+      "path": "tools/sound_inspection_extended.py",
+      "storage": "git",
+      "bytes": 9190,
+      "sha256": "2c2d318ed7206c35618d3ffa8c84f3da3ae8979fc0286e66e3f3bac9d275001b"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionReport.kt",
+      "storage": "git",
+      "bytes": 26687,
+      "sha256": "3250c9845eb25924d801d04a40467dd764a6f3e79bf3c214b92b4d362210463e"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanel.kt",
+      "storage": "git",
+      "bytes": 14129,
+      "sha256": "ec5dab8f1d02ea469b75d2ea409d676333261a7350c05736f2bced6bc2f47fc5"
+    },
+    {
+      "path": "tests/test_inspect_sound.py",
+      "storage": "git",
+      "bytes": 17056,
+      "sha256": "ed9fa25e73b9ce71ad6c59e9d433ed70f4baf4ab9f280313a4fc2afd203239aa"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionDecoderTest.kt",
+      "storage": "git",
+      "bytes": 27725,
+      "sha256": "a97201ec724514c51dfed006fe5a5edd653767c78f318e08c2e8c70ab245e2da"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanelTest.kt",
+      "storage": "git",
+      "bytes": 14784,
+      "sha256": "9a20552cb5fa04cba3ff79813410896be98db840febb24bf51bb550d975434d1"
+    }
+  ],
+  "limits": [
+    "The 0x20 OS 1.01 consumer was not independently verified; coordinate transfer is structural through identical Primary records.",
+    "No runtime semantics, units, legal value ranges, audio effect, or write capability are established.",
+    "PC1X-163/detail.json local hash discrepancy remains unresolved; the file was not read as an audit input, overwritten, or published.",
+    "No independent review, PR status, CI, Compose runtime, emulator, device, MIDI/TX, audio, installation, or physical test."
+  ]
+}
