@@ -404,7 +404,9 @@ internal fun Pc1xApp(controller: Pc1xController, inspection: SoundInspectionView
                     OutlinedButton(onClick = { advancedTab = "SOUND INSPECTOR" }, modifier = Modifier.fillMaxWidth()) {
                         Text("ISPEZIONE TIMBRO")
                     }
-                    ParameterCatalogPanel()
+                    ParameterCatalogPanel(
+                        importedSession = (importedProgram as? ResearchProgramImport.Result.Success)?.session,
+                    )
                 }
                 if (showSoundInspection) {
                     SoundInspectionPanel(

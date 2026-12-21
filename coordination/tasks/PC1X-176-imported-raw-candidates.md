@@ -18,14 +18,14 @@ Il catalogo ha 56 candidati, tutti read-only; le coordinate sono candidate e la 
 ## Lavoro
 
 1. Esporre dal Program importato solo un accesso read-only ai byte del body originale già validato. Non leggere il draft, non mutare il frame e non aggiungere serializer/export/TX.
-2. Nel dettaglio del candidato selezionato mostrare i byte separati, in esadecimale, ai suoi offset body candidati per il layer selezionato. Mostrare coordinate e stato `CANDIDATE RAW`; non aggregare byte multi-byte in un intero né applicare label/unità/range semantici.
+2. Nel dettaglio del candidato selezionato mostrare i byte separati, in esadecimale, ai suoi offset body candidati per il layer selezionato. Gli array del catalogo possono ripetere una coordinata (per esempio un candidato width 1): verificare i distinti indirizzi rispetto a width/geometria e leggere ogni indirizzo una sola volta, mantenendo visibili le coordinate dichiarate. Mostrare stato `CANDIDATE RAW`; non aggregare byte multi-byte in un intero né applicare label/unità/range semantici.
 3. Riconoscere il Program solo come file locale importato con checksum osservato valido. Lasciare modello, OS e identità/autenticità `UNKNOWN`. Senza Program importato mantenere lo stato UNKNOWN corrente.
 4. Fallire chiuso: se offset, larghezza, layer o copertura del body non concordano con la geometria già dichiarata o con i layer presenti, mostrare UNKNOWN/motivo e non tentare offset alternativi. Nessun campo diventa modificabile.
 5. Aggiornare solo UI/modello/test strettamente necessari; non cambiare atlante, matrice allowlist, semantica del catalogo, limiti dell'import o codec di scrittura.
 
 ## Criteri osservabili e verifiche
 
-- Fixture sintetiche positive: per candidati width 1 e 2 i byte visualizzati corrispondono esattamente agli offset body dichiarati; il buffer originale resta immutato.
+- Fixture sintetiche positive: per tutti i candidati dei quattro layer, i byte visualizzati corrispondono agli indirizzi body distinti dichiarati e alla width candidata; il buffer originale resta immutato.
 - Controlli negativi: layer assente, offset/width non coerenti, frame/import non valido e assenza di Program non mostrano valori inventati e non aggirano il blocco.
 - La UI conserva tutti i 56 candidati e `0 editable`; il Program e l'OS non vengono inferiti dal nome o dai byte.
 - Eseguire i test JVM pertinenti e `python tools/run_task_checks.py --base eb40e636c876ec6b069d17134a7782a35cbc25a0` dopo il commit del codice. Il gate deve includere build APK e compilazione AndroidTest; eseguire il test Compose solo se un emulatore è disponibile e riportare esplicitamente ogni skip.

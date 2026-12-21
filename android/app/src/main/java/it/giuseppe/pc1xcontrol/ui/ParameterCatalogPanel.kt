@@ -34,12 +34,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.ParameterCatalog
 import it.giuseppe.pc1xcontrol.pc1x.ExternalPatchPreview
+import it.giuseppe.pc1xcontrol.pc1x.OfflineEditSession
 import java.io.ByteArrayOutputStream
 import java.io.InputStreamReader
 import java.nio.charset.CodingErrorAction
 
 @Composable
-internal fun ParameterCatalogPanel() {
+internal fun ParameterCatalogPanel(importedSession: OfflineEditSession? = null) {
     val context = LocalContext.current
     val result = remember {
         runCatching { context.assets.open("parameter_catalog.json").bufferedReader(Charsets.UTF_8).use { ParameterCatalog.parse(it.readText()) } }
@@ -68,21 +69,31 @@ internal fun ParameterCatalogPanel() {
     val pages = maxOf(1, (filtered.size + 5) / 6)
     val currentPage = page.coerceIn(0, pages - 1)
     val detail = catalog.candidates.firstOrNull { it.id == selected }
+    val layerCount = importedSession?.program?.layers?.size ?: 4
+    val visibleLayer = layer.coerceIn(1, layerCount)
     Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("PROGRAM PARAMETERS", style = MaterialTheme.typography.headlineSmall)
         ExternalPatchPanel(catalog)
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), shape = RoundedCornerShape(14.dp)) {
             Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("READ ONLY · ${catalog.candidates.size} CANDIDATE FIELDS · 0 EDITABLE", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text("Program not imported · current raw values unknown", style = MaterialTheme.typography.bodyMedium)
+                if (importedSession == null) {
+                    Text("Program not imported · current raw values UNKNOWN", style = MaterialTheme.typography.bodyMedium)
+                } else {
+                    Text(
+                        "Local frame checksum ${if (importedSession.program.checksumValidated) "validated" else "not validated"} · ${importedSession.program.layers.size} layer(s)",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text("Program identity, model, OS and PC1X applicability remain UNKNOWN.", style = MaterialTheme.typography.bodySmall)
+                }
                 Text("PC2 observations are research evidence, not verified PC1X behavior. OS 1.01 offsets remain candidates; OS 2.02 is unknown.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Text("LAYER", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text("PROGRAM IDENTITY UNKNOWN  ›  LAYER $layer  ›  FAMILY $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+        Text("PROGRAM IDENTITY UNKNOWN  ›  LAYER $visibleLayer  ›  FAMILY $category", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            (1..4).forEach { n ->
-                androidx.compose.material3.FilterChip(selected = layer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f).testTag("catalog-layer-$n"))
+            (1..layerCount).forEach { n ->
+                androidx.compose.material3.FilterChip(selected = visibleLayer == n, onClick = { layer = n; selected = "" }, label = { Text("$n") }, modifier = Modifier.weight(1f).testTag("catalog-layer-$n"))
             }
         }
         OutlinedTextField(value = query, onValueChange = { query = it; page = 0; selected = "" },
@@ -132,11 +143,11 @@ internal fun ParameterCatalogPanel() {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (sideBySide) {
                         CandidateResults(resultItems, selected, onSelect = { selected = it }, modifier = Modifier.weight(0.9f))
-                        detail?.let { CandidateDetail(it, layer, modifier = Modifier.weight(1.1f)) }
+                        detail?.let { CandidateDetail(it, visibleLayer, importedSession, modifier = Modifier.weight(1.1f)) }
                     } else if (detail == null) {
                         CandidateResults(resultItems, selected, onSelect = { selected = it }, modifier = Modifier.weight(1f))
                     } else {
-                        CandidateDetail(detail, layer, modifier = Modifier.weight(1f))
+                        CandidateDetail(detail, visibleLayer, importedSession, modifier = Modifier.weight(1f))
                     }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -199,14 +210,32 @@ private fun CandidateResults(
 }
 
 @Composable
-private fun CandidateDetail(candidate: it.giuseppe.pc1xcontrol.pc1x.ParameterCandidate, layer: Int, modifier: Modifier = Modifier) {
+private fun CandidateDetail(
+    candidate: it.giuseppe.pc1xcontrol.pc1x.ParameterCandidate,
+    layer: Int,
+    importedSession: OfflineEditSession?,
+    modifier: Modifier = Modifier,
+) {
     Card(modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text("FIELD DETAILS · READ ONLY", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
             Text(candidate.label, style = MaterialTheme.typography.titleLarge)
             Text("${candidate.id} · ${candidate.category} · Layer $layer", style = MaterialTheme.typography.bodyMedium)
             Text("Candidate body offsets: ${candidate.offsets[layer - 1].joinToString()} · layer +${candidate.relativeOffset} · width ${candidate.width} byte(s)")
-            Text("Current raw: UNKNOWN · units/range: UNKNOWN", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (importedSession == null) {
+                Text("Current raw: UNKNOWN · no Program imported", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                val raw = remember(importedSession, candidate, layer) { importedSession.candidateRawBytes(candidate, layer) }
+                if (raw == null) {
+                    Text("Observed raw bytes: UNKNOWN · candidate coordinates unavailable or inconsistent for this frame", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    Text(
+                        "Observed raw bytes: ${raw.bytes.joinToString(" ") { "%02X".format(it) }} · CANDIDATE RAW",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text("Body offsets: ${raw.bodyOffsets.joinToString()} · interpretation, units/range and PC1X applicability UNKNOWN")
+                }
+            }
             Text("Evidence: ${candidate.evidence.joinToString().ifBlank { "UNKNOWN" }}")
             Text("Device readback status: ${candidate.deviceReadbackStatus}")
             Text("Editing unavailable: ${candidate.missingProof}")
