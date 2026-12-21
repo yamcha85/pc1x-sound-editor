@@ -1454,18 +1454,18 @@
       "id": "C-PC1X-092",
       "title": "Riallineare il focus P0 alle consegne FX",
       "priority": 2,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["C-PC1X-091", "PC1X-168", "PC1X-173", "PC1X-174", "PC1X-175", "PC1X-176"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-092-focus-recommendation-sync.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-092",
       "created_at_utc": "2026-12-21T18:09:09Z",
       "claimed_at_utc": "2026-12-21T18:09:09Z",
-      "updated_at_utc": "2026-12-21T18:09:09Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-21T18:11:06Z",
+      "completed_at_utc": "2026-12-21T18:11:06Z",
       "blocking_reason": null,
-      "result_commit": null,
-      "evidence": null
+      "result_commit": "d80d21bac8b25b7e2174844b7661615136ce1e7b",
+      "evidence": "P0 riallineato: UI FX PC1X-173/174 reference-only, PC1X-168 consultivo, PC1X-175 solo sintetico; PC1X-098 sospeso e 099 bloccato. C-PC1X-091 resta NO-GO per il consumer 0x20. Un solo documento aggiornato; gate metadata-only PASS 3/3; self-review, nessun codice/allowlist o claim runtime."
     }
   ]
 }
