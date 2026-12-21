@@ -1,0 +1,51 @@
+{
+  "task": "C-PC1X-087",
+  "base_main": "4a08c897cba8248dcf1221a9bd57ef458e50d882",
+  "tested_source_commit": "PENDING",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "status": "GO_DSP1_DOMAIN_SUPPORT",
+    "layers": 416,
+    "algorithms": [1, 2, 4],
+    "dsp1_isolated_codes": {"1": [], "2": [], "4": []},
+    "dsp2_isolated_codes": {"1": [22, 34, 45], "2": [27, 41]},
+    "dsp1_to_dsp2_purity": {"1": 0.6758, "2": 0.4330, "unconditional": 0.5601},
+    "dsp2_to_dsp1_purity": {"1": 0.4749, "2": 0.3918, "unconditional": 0.3125},
+    "algorithm_4_layers": 3,
+    "editing_authorized": false,
+    "semantics_causality_writability": "UNKNOWN"
+  },
+  "verification": {
+    "reproduce_command": "python coordination/coordinator-results/C-PC1X-087/domain_support_audit.py",
+    "inputs": {
+      "image": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "image_sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "provenance": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    "determinism": "two full extractions compared equal",
+    "hardware_midi_audio": "NOT RUN",
+    "ci": "NOT RUN (unavailable)",
+    "allowlist_promotions": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-087/domain_support_audit.py",
+      "storage": "git",
+      "bytes": 4721,
+      "sha256": "9f12a16413d058cf14312ae060612c134053c250d539ef3d206035bd8f404665"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-087/REPORT.md",
+      "storage": "git",
+      "bytes": 2931,
+      "sha256": "687eec7f2d02c3ba97ffffabae45762d01e415d5822fe3b7f44a4b1551c56473"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-087/domain_support.json",
+      "storage": "local_only",
+      "bytes": 3754,
+      "sha256": "d796ce3c55e5d68a2b8819216c38475a4176efef4350ffec1556dc0aaf3c9de1"
+    }
+  ]
+}
