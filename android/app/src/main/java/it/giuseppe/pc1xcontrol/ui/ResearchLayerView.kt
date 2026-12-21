@@ -20,10 +20,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramCodec
+import it.giuseppe.pc1xcontrol.pc1x.ExperimentalFxReport
 
 /** Read-only view of candidate bytes; selecting a layer never touches the instrument. */
 @Composable
-internal fun ResearchLayerView(decoded: ResearchProgramCodec.Decoded) {
+internal fun ResearchLayerView(
+    decoded: ResearchProgramCodec.Decoded,
+    fxEvidence: ExperimentalFxReport? = null,
+    fxEvidenceUnavailable: String? = null,
+) {
     var selected by remember(decoded) { mutableIntStateOf(0) }
     Surface(Modifier.fillMaxWidth(), color = Color(0xFF202A36), contentColor = Color(0xFFF2F6FA)) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -50,6 +55,8 @@ internal fun ResearchLayerView(decoded: ResearchProgramCodec.Decoded) {
                 }
                 Text("+227 is shared; bit 0x04 remains unknown.", style = MaterialTheme.typography.bodySmall)
             }
+            fxEvidence?.let { FxEvidencePanel(it) }
+            fxEvidenceUnavailable?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
     }
 }

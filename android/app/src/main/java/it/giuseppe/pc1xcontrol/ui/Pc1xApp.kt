@@ -450,6 +450,7 @@ internal fun Pc1xApp(controller: Pc1xController, inspection: SoundInspectionView
                     onResearchResonanceProbe = controller::sendResearchResonanceProbe,
                     onResearchMultiFieldProbe = controller::sendResearchAudibleBatchProbe,
                     exportFeedback = exportFeedback,
+                    fxCatalogJson = fxCatalogJson,
                     onStartCapture = controller.sysExVault::startCapture,
                     onStopCapture = controller.sysExVault::stopCapture,
                     onCompare = { first, second -> compareSysEx(controller.sysExVault.payload(first), controller.sysExVault.payload(second)) },
@@ -582,6 +583,7 @@ private fun SysExVaultCard(
     onResearchResonanceProbe: ((Result<Unit>) -> Unit) -> Unit,
     onResearchMultiFieldProbe: ((Result<Unit>) -> Unit) -> Unit,
     exportFeedback: String?,
+    fxCatalogJson: String?,
     onStartCapture: (String) -> Unit,
     onStopCapture: () -> Unit,
     onCompare: (SysExCaptureRecord, SysExCaptureRecord) -> String,
@@ -679,7 +681,26 @@ private fun SysExVaultCard(
             when (val imported = importedProgram) {
                 is ResearchProgramImport.Result.Success -> {
                     OfflineEditPreview(imported.session)
-                    ResearchLayerView(imported.program)
+                    val importedFxEvidence = remember(imported.session, fxCatalogJson) {
+                        fxCatalogJson?.let { catalog ->
+                            ExperimentalFxInspector.inspect(
+                                imported.session.originalBytesForLocalBackup(),
+                                catalog,
+                            )
+                        }
+                    }
+                    val importedFxUnavailable = when {
+                        importedFxEvidence != null -> null
+                        fxCatalogJson == null ->
+                            "FX reference catalog unavailable; no labels are applied and the FX fields remain UNKNOWN."
+                        else ->
+                            "FX reference comparison unavailable for this imported frame; no labels are applied and the FX fields remain UNKNOWN."
+                    }
+                    ResearchLayerView(
+                        decoded = imported.program,
+                        fxEvidence = importedFxEvidence,
+                        fxEvidenceUnavailable = importedFxUnavailable,
+                    )
                     Text("Backup saves only the validated original frame to the SAF location you choose. It is not a modified Program and cannot be sent from this feature.", style = MaterialTheme.typography.bodySmall)
                 }
                 is ResearchProgramImport.Result.Error -> Text(imported.message, color = MaterialTheme.colorScheme.error)

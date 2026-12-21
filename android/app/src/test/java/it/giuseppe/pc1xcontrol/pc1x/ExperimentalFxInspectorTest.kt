@@ -1,6 +1,7 @@
 package it.giuseppe.pc1xcontrol.pc1x
 
 import java.io.File
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -108,6 +109,27 @@ class ExperimentalFxInspectorTest {
         assertNull(ExperimentalFxInspector.inspect(frame, catalog()))
     }
 
+    @Test fun importedOriginalBytesFeedTheInspectorWithoutMutation() {
+        val source = syntheticFrame()
+        val before = source.copyOf()
+        val imported = ResearchProgramImport.parse(source) as ResearchProgramImport.Result.Success
+        val inspectedCopy = imported.session.originalBytesForLocalBackup()
+        val report = requireNotNull(ExperimentalFxInspector.inspect(inspectedCopy, catalog()))
+        assertEquals("50%", report.fields.single { it.id == ExperimentalFxInspector.FXA_CHORUS_ID }.referenceLabel)
+        assertArrayEquals(before, source)
+        assertArrayEquals(before, inspectedCopy)
+    }
+
+    @Test fun importerAcceptedShortFrameRemainsUnsupportedByFxInspector() {
+        val imported = ResearchProgramImport.parse(
+            syntheticImportedFrame(ByteArray(522), "Synthetic"),
+        ) as ResearchProgramImport.Result.Success
+        assertNull(ExperimentalFxInspector.inspect(
+            imported.session.originalBytesForLocalBackup(),
+            catalog(),
+        ))
+    }
+
     private fun syntheticFrame(
         fxA: Int = 200,
         mixChorus: Int = 50,
@@ -135,19 +157,21 @@ class ExperimentalFxInspectorTest {
         body[55] = 2
         body[56] = mixChorus.toByte()
         body[60] = reverbTime.toByte()
-        val encoded = encodeSevenBit(body)
+        return syntheticImportedFrame(body, "Solar Lead")
+    }
 
-        val frame = ByteArray(1419)
-        byteArrayOf(0xF0.toByte(), 0x07, 0x00, 0x78, 0x09, 0x01, 0x0A).copyInto(frame)
-        frame[10] = 9
-        frame[11] = 66
-        "Solar Lead".toByteArray(Charsets.US_ASCII).copyInto(frame, 13)
-        frame[23] = 0
-        byteArrayOf(1, 0x04, 0x01, 0x20, 0x40, 0x11, 0x5C, 0x62).copyInto(frame, 24)
-        encoded.copyInto(frame, 25)
-        frame[1417] = (encoded.sumOf { it.toInt() and 0x7F } and 0x7F).toByte()
-        frame[1418] = 0xF7.toByte()
-        return frame
+    private fun syntheticImportedFrame(body: ByteArray, name: String): ByteArray {
+        val encoded = encodeSevenBit(body)
+        val size = body.size
+        val header = byteArrayOf(
+            0xF0.toByte(), 0x07, 0x00, 0x78, 0x09, 0x01, 0x0A, 0x01, 0x02, 0, 0, 0, 0,
+        )
+        header[9] = ((size shr 14) and 0x7F).toByte()
+        header[10] = ((size shr 7) and 0x7F).toByte()
+        header[11] = (size and 0x7F).toByte()
+        val checksum = (encoded.sumOf { it.toInt() and 0x7F } and 0x7F).toByte()
+        return header + name.toByteArray(Charsets.US_ASCII) + byteArrayOf(0, 1) +
+            encoded + byteArrayOf(checksum, 0xF7.toByte())
     }
 
     private fun encodeSevenBit(body: ByteArray): ByteArray {
