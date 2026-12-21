@@ -27,3 +27,7 @@ Verifiche aggiuntive sul Pixel Tablet AVD `PC1X_Tablet_API_35` (Android 15/API 3
 Il test di upgrade è una build di verifica (versionName/versionCode temporanei), non una nuova release. Il record sintetico è stato predisposto con ADB root e il test non verifica il flusso UI di creazione libreria. L'hash e il contenuto del log strumentale PC1X-045 (`OK (28 tests)`) e gli hash della schermata startup/preview JSON sono stati verificati contro il manifest originale; i test strumentali non sono stati rieseguiti in questo follow-up.
 
 Screenshot, APK di verifica, SharedPreferences e JSON esportato restano **local_only** sotto `%LOCALAPPDATA%/Temp/opencode/`; dimensioni e SHA-256 sono elencati in `manifest.json`. L'AVD è stato arrestato dopo le prove. Nessun campo è stato promosso o reso scrivibile.
+
+## Gate documentale
+
+Sul commit `0124573cd7bf33623521d60822ccb74148a40342`, `python tools/run_task_checks.py --base 7ec299297bbd729506ee2d789b13097219d7b073`: **PASS**, metadata-only, 3/3 controlli (metadata JSON; queue PC1X 3 test; queue coordinatore 4 test), zero skip. Full suite e Android **NOT RUN** per scope metadata-only. Il controllo è stato ripetuto dopo aver registrato questo esito nel commit finale; il riepilogo è riportato nella consegna.

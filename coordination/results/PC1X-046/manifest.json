@@ -1,14 +1,14 @@
 {
   "task_id": "PC1X-046",
-  "status": "submitted",
+  "status": "accepted",
   "result_branch": "main",
   "app_source_commit": "2af075b5b29a149b3b6574ee78952f09cbd09496",
   "generated_at_utc": "2026-11-21T18:56:02Z",
   "artifacts": [
     {
       "path": "REPORT.md",
-      "bytes": 4264,
-      "sha256": "bffe6fe32a240608bd6a199e02a94e86a774d3b2f60fa4690a1a2e62bd758f16"
+      "bytes": 4721,
+      "sha256": "8987a6842e74d0b1a66e6b6030d110d9e7897ccbb052830a545f104a6041657d"
     },
     {
       "path": "USER-CHECKLIST.md",
@@ -135,5 +135,21 @@
       "sha256": "7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734"
     }
   ],
-  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization"
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "local_gate": {
+    "command": "python tools/run_task_checks.py --base 7ec299297bbd729506ee2d789b13097219d7b073",
+    "tested_commit": "0124573cd7bf33623521d60822ccb74148a40342",
+    "scope": "metadata-only",
+    "result": "PASS",
+    "checks": "3/3",
+    "unittest_counts": {
+      "pc1x_queue": 3,
+      "coordinator_queue": 4
+    },
+    "skipped": 0,
+    "full_suite": "NOT RUN (metadata-only diff)",
+    "android": "NOT RUN (metadata-only diff)",
+    "logs": "local_only; C:/Users/Giuseppe/AppData/Local/Temp/pc1x-checks-2qv9iycv",
+    "post_recording_gate": "Rerun after committing this recorded result; final summary reported at handoff"
+  }
 }
