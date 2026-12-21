@@ -45,6 +45,13 @@ Per i parametri distingui presenza ipotizzata, posizione identificata, codifica,
 
 I file di riferimento per la copertura e la promozione dei parametri sono l'[atlante v0.14](../schemas/pc1x-layer-field-atlas-v0.14.json), la [matrice allowlist](../evidence/pc1x-edit-allowlist-matrix-v0.14.json), gli schemi, le prove e i validatori presenti nel repository. Verifica sempre le versioni effettivamente utilizzate dall'app.
 
+## Efficienza operativa e percorso critico
+
+- Consultare lo snapshot delle code e lo stato remoto prima di aprire report; caricare solo scheda, fonti e prove pertinenti. Usare l'indice delle evidenze quando disponibile, verificando la fonte originale per decisioni decisive. Le raccomandazioni in [PRODUCT-FOCUS-RECOMMENDATIONS.md](PRODUCT-FOCUS-RECOMMENDATIONS.md) sono proposte da confrontare con le consegne esistenti, non una seconda coda.
+- Preferire un task attivo per volta nell'agente unificato, salvo dipendenze o parallelismo realmente utile. Prima di un nuovo esperimento indicare quale funzionalità editor sblocca, il controllo discriminante e il limite di tentativi; dopo due iterazioni senza nuova evidenza rivalutare o registrare STOP motivato, salvo budget diverso nella scheda.
+- Riutilizzare script, fixture e risultati per hash; non duplicare atlante, decoder o report. Per ogni task registrare soltanto il delta e i riferimenti alle evidenze precedenti. Misurare tempo, byte di contesto o token solo se effettivamente disponibili; non stimare risparmi economici senza dati.
+- Dare precedenza alle funzionalità verificabili e alle prove che rimuovono blocchi di editabilità; le ottimizzazioni infrastrutturali devono avere un beneficio misurabile e non diventare un filone indefinito. Non ridurre gate, controlli negativi o indipendenza delle revisioni per risparmiare.
+
 ## Autonomia, sicurezza e continuità
 
 Le funzioni hardware, la scrittura Program, l'installazione, il MIDI/SysEx in uscita e il flash richiedono consenso specifico del proprietario. Le regole relative alle sessioni fisiche sono in AGENTS.md e la relativa coda si attiva su richiesta del proprietario. Riutilizza le evidenze offline e raggruppa eventuali prove fisiche autorizzate in una o due verifiche discriminanti.
