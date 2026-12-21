@@ -1398,6 +1398,20 @@
       "blocking_reason": null,
       "result_commit": "01c820a66a609ab01008ec42335660e1a16c4233",
       "evidence": "GO strutturale: 33/56 campi localizzabili nella geometria compatta con le sole mappature dichiarate (25 blocchi + 5 LFO1 + 3 FUN1), 23 non localizzabili (LFO2, ampenv, env control, stereo enable). Tutti i 33 variano; dominio tiny per amplification_pad. Nessuna coppia di co-variazione forte (soglia 0,99). Gate 12/12 su 01c820a, 510 passati/2 skip, Android PASS. Nessuna semantica/scrittura, 0 promozioni, nessun hardware/CI."
+    },
+    {
+      "id": "C-PC1X-089",
+      "title": "Audit delle mappature compatte residue dell'atlante",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["C-PC1X-088"],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-089-remaining-atlas-compact-maps.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-089",
+      "created_at_utc": "2026-12-21T04:29:26Z",
+      "claimed_at_utc": "2026-12-21T04:29:26Z",
+      "updated_at_utc": "2026-12-21T04:29:26Z",
+      "blocking_reason": null
     }
   ]
 }

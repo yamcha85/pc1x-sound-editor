@@ -10,7 +10,7 @@ Dei **56 campi** dell'atlante v0.14, **33 sono localizzabili** nella geometria c
 - **5** LFO1 nel tag 0x14 (rate/min/max/phase/shape);
 - **3** FUN1 nel tag 0x18 (function, input A, input B).
 
-I restanti **23 non sono localizzabili** con le mappature dichiarate e restano un **gap di mappatura**: LFO2 (5), ampenv (13), env control (2), stereo enable mask (1). Non è stata inventata alcuna nuova mappatura.
+I restanti **23 non sono localizzabili** con le mappature dichiarate e restano un **gap di mappatura**: LFO2 (5), AmpEnv (15: 13 campi di segmento, Natural e loop/count), Env Control (2), stereo enable mask (1). La famiglia AmpEnv era conteggiata erroneamente come 13; il totale dei campi non localizzati resta 23. Non è stata inventata alcuna nuova mappatura.
 
 ## Variabilità (33 campi localizzabili, 416 layer)
 

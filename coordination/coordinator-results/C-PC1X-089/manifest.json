@@ -1,0 +1,107 @@
+{
+  "task": "C-PC1X-089",
+  "base_main": "05c9f2edd4ecb7b2c5f9f5f530f119adb564b4c9",
+  "tested_source_commit": "PENDING",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "status": "GO_SCOPED_RESIDUAL_MAPS",
+    "atlas_fields": 56,
+    "previously_mapped": 33,
+    "newly_mapped": 6,
+    "now_mapped": 39,
+    "still_unmapped": 17,
+    "unmapped_families": {
+      "ampenv": 15,
+      "env_control": 2
+    },
+    "tag09_header_field_layers": 416,
+    "tag14_tag15_adjacent_layers": 133,
+    "new_field_variability": {
+      "stereo_enable_mask_candidate": {
+        "present": 416,
+        "absent": 0,
+        "distinct_values": 17,
+        "min": 0,
+        "max": 255
+      },
+      "lfo2_rate_control_candidate": {
+        "present": 133,
+        "absent": 283,
+        "distinct_values": 7,
+        "min": 0,
+        "max": 127
+      },
+      "lfo2_min_rate_candidate": {
+        "present": 133,
+        "absent": 283,
+        "distinct_values": 7,
+        "min": 0,
+        "max": 102
+      },
+      "lfo2_max_rate_candidate": {
+        "present": 133,
+        "absent": 283,
+        "distinct_values": 8,
+        "min": 0,
+        "max": 93
+      },
+      "lfo2_phase_candidate": {
+        "present": 133,
+        "absent": 283,
+        "distinct_values": 1,
+        "min": 0,
+        "max": 0
+      },
+      "lfo2_shape_candidate": {
+        "present": 133,
+        "absent": 283,
+        "distinct_values": 11,
+        "min": 0,
+        "max": 25
+      }
+    },
+    "editing_authorized": false,
+    "semantics_units_causality_writability": "UNKNOWN"
+  },
+  "verification": {
+    "reproduce_command": "python coordination/coordinator-results/C-PC1X-089/atlas_residual_map_audit.py",
+    "inputs": {
+      "image": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "image_sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "provenance": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+      "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json"
+    },
+    "determinism": "two full extractions compared equal",
+    "synthetic_mapping_guards": "PASS positive/negative tag identity, size, uniqueness, adjacency, and layer bounds",
+    "gate": "PENDING",
+    "hardware_midi_audio_emulator_installation_ci": "NOT RUN",
+    "allowlist_promotions": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-089/atlas_residual_map_audit.py",
+      "storage": "git",
+      "bytes": 12416,
+      "sha256": "b1d10aa038b166bf79be437c6065e577eb0dadfa43da750cfa0e1df90366faa4"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-089/REPORT.md",
+      "storage": "git",
+      "bytes": 2878,
+      "sha256": "42eb51a8273a142028eb624c5d8c1f5d0fb3ae0dc4b278f3ae5f75b0fb291aba"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-088/REPORT.md",
+      "storage": "git",
+      "bytes": 3773,
+      "sha256": "affa9801ee3b6eddcf6782aa14a9f811aebd67baa68d6a68c8ef01202e3f6b8f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-089/residual_maps.json",
+      "storage": "local_only",
+      "bytes": 3082,
+      "sha256": "1c8595c0c5478eea0c54570f33db1e1aa15c1220b1d2e685e9f1e4d5b81d2406"
+    }
+  ]
+}
