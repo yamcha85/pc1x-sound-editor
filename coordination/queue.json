@@ -3815,7 +3815,7 @@
       "id": "PC1X-173",
       "title": "Mostrare i punti FX osservati con contesto e limiti",
       "priority": 0,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-157",
         "PC1X-159",
@@ -3828,8 +3828,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-21T09:32:12Z",
       "claimed_at_utc": "2026-12-21T09:32:12Z",
-      "updated_at_utc": "2026-12-21T09:32:12Z",
-      "result_branch": "codex/pc1x-173-fx-evidence-ui"
+      "updated_at_utc": "2026-12-21T09:45:44Z",
+      "submitted_at_utc": "2026-12-21T09:45:44Z",
+      "completed_at_utc": "2026-12-21T09:45:44Z",
+      "result_branch": "codex/pc1x-173-fx-evidence-ui",
+      "result_commit": "5a257a678ea705c690acdce4c8604354634ad6bc",
+      "review_file": "coordination/reviews/PC1X-173.md",
+      "review_note": "Accettato in self-review, non indipendente. Pannello SysEx separa raw e punti del solo catalogo dichiarato, espone contesto/provenienza/limiti; altri byte e contesti restano UNKNOWN. Test sintetici mirati 5/5; gate 12/12 sul commit 5a257a6 (544 Python, 2 skip; Android PASS; JVM 163, 29 skip). APK e AndroidTest APK compilati; Compose UI non eseguito su emulatore/dispositivo. Branch locale non pubblicato."
     }
   ]
 }
