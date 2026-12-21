@@ -3708,7 +3708,7 @@
       "id": "PC1X-167",
       "title": "Indice incrementale delle evidenze e metriche di avanzamento",
       "priority": 0,
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "PC1X-047",
         "PC1X-067",
@@ -3720,7 +3720,9 @@
       "result_dir": "coordination/results/PC1X-167",
       "blocking_reason": null,
       "created_at_utc": "2026-12-21T06:00:00Z",
-      "updated_at_utc": "2026-12-21T06:00:00Z"
+      "claimed_at_utc": "2026-12-21T09:04:20Z",
+      "updated_at_utc": "2026-12-21T09:04:20Z",
+      "result_branch": "codex/pc1x-167-evidence-index-main"
     },
     {
       "id": "PC1X-168",
