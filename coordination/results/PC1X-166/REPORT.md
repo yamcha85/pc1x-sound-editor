@@ -1,6 +1,6 @@
 # PC1X-166 — Ispezione raw dei 17 campi Envelope nel report Android v3
 
-**Esito strutturale: mapping raw posizionale verificato; 0 promozioni semantiche o di scrittura. P2 e successivo P3 corretti; gate PASS sul fix, nuovo follow-up indipendente in attesa.**
+**Esito strutturale: mapping raw posizionale verificato; 0 promozioni semantiche o di scrittura. P2/P3 corretti, follow-up indipendente APPROVE; task accettato con self-review del coordinatore/esecutore.**
 
 Il report `pc1x-sound-inspection/3` espone 35 campi per layer: i 18 già presenti più 17 candidati AmpEnv/Env Control. I report v1 e v2 restano decodificabili. I 17 nuovi campi sono byte raw, con interpretazione e dominio di modifica UNKNOWN; restano non editabili.
 
@@ -45,4 +45,4 @@ Il verificatore stampa solo pin, conteggi e coordinate; non salva valori raw, re
 
 ## Consegna e limiti
 
-La self-review iniziale era **non indipendente**. La review indipendente ha richiesto il P2, corretto in `e83d575`, e poi un P3 sul legame tra ID del campo e motivazione canonica, corretto in `23ac19e`. Il gate completo sul nuovo fix passa; l'accettazione resta sospesa in attesa di un ulteriore follow-up indipendente. La scheda esclude esplicitamente le prove su emulatore/dispositivo: il gate Android è passato ma il runtime Compose non è stato eseguito e non viene dichiarato verificato. Nessun campo è stato aggiunto all'allowlist e nessuna capability o autorizzazione di modifica è stata introdotta. Firmware, provenance dettagliata e output raw restano `local_only`.
+La self-review del coordinatore/esecutore è esplicitamente distinta dalla review indipendente separata. Il follow-up indipendente ha approvato il fix `23ac19e` senza rilievi, verificando l'associazione dei 35 ID alle otto classi e il test mirato Python (1/1 PASS). Non ha ripetuto il gate completo: il PASS 12/12 è quello eseguito dall'esecutore sullo stesso commit sorgente; Android, runtime Compose, CI e hardware non sono stati verificati dal revisore indipendente. PC1X-166 è accettato in self-review circoscritta, con i limiti sopra indicati. Nessun campo è stato aggiunto all'allowlist e nessuna capability o autorizzazione di modifica è stata introdotta. Firmware, provenance dettagliata e output raw restano `local_only`.

@@ -5,7 +5,7 @@
   "result_branch": "codex/pc1x-166",
   "git_artifact_hashing": "SHA-256 and byte count after CRLF-to-LF normalization",
   "results": {
-    "status": "P2_P3_FIXED_GATE_PASS_INDEPENDENT_FOLLOWUP_PENDING",
+    "status": "ACCEPTED_SELF_REVIEW_WITH_INDEPENDENT_FOLLOWUP_APPROVED",
     "editing_authorized": false,
     "allowlist_promotions": 0,
     "primary_records": {
@@ -65,15 +65,18 @@
   "self_review": {
     "reviewer": "same agent as executor",
     "independent": false,
-    "decision": "initial scoped self-review; acceptance later suspended",
-    "reason": "Independent review found a P2 validation gap in free-text v3 comparison reason/evidence strings."
+    "decision": "coordinator self-review accepted after separate independent follow-up approval",
+    "reason": "The coordinator also executed the task; the independent reviewer separately approved the P3 fix."
   },
   "independent_review": {
-    "verdict": "CHANGES_REQUESTED",
-    "finding": "P2: arbitrary comparison text; P3: JSON Schema accepted canonical evidence_needed text from the wrong field class although Android rejected it.",
-    "state": "P2 fixed in e83d575; P3 fixed in 23ac19e; independent_followup_pending",
+    "verdict": "APPROVE",
+    "finding": "No findings. All 35 field IDs map to one of eight canonical evidence classes; mismatched canonical strings are rejected.",
+    "state": "P2 and P3 fixes approved; task accepted after independent follow-up",
     "fix_commit": "e83d5754341ba7662c01545a5929b1467e4a0cc1",
-    "p3_fix_commit": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6"
+    "p3_fix_commit": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6",
+    "reviewed_source_commit": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6",
+    "test": "test_extended_schema_rejects_untrusted_comparison_claims: 1/1 PASS",
+    "full_gate_repeated_by_reviewer": false
   },
   "artifacts": [
     {
@@ -85,8 +88,8 @@
     {
       "path": "coordination/results/PC1X-166/REPORT.md",
       "storage": "git",
-      "bytes": 5757,
-      "sha256": "e6f21ca08ca465dabf44620beadf5aa0724f59f5c58c639ac35563533c3303ff"
+      "bytes": 5833,
+      "sha256": "c9e1706518fc616d380bd18a6d0fde7ed5d8f2ce0e7d173c2467f7c662e54bea"
     },
     {
       "path": "coordination/results/PC1X-166/verify-envelope-map.py",
@@ -147,6 +150,6 @@
     "The 0x20 OS 1.01 consumer was not independently verified; coordinate transfer is structural through identical Primary records.",
     "No runtime semantics, units, legal value ranges, audio effect, or write capability are established.",
     "PC1X-163/detail.json local hash discrepancy remains unresolved; the file was not read as an audit input, overwritten, or published.",
-    "A further independent follow-up after the P3 fix is pending. No PR status, CI, Compose runtime, emulator, device, MIDI/TX, audio, installation, or physical test."
+    "The independent reviewer did not repeat the executor's full gate; their follow-up ran only the focused Python test. No PR status, CI, Compose runtime, emulator, device, MIDI/TX, audio, installation, or physical test."
   ]
 }

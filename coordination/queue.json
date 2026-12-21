@@ -3690,7 +3690,7 @@
       "id": "PC1X-166",
       "title": "Ispezione raw dei 17 campi Envelope nel report Android v3",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-115",
         "PC1X-140",
@@ -3705,13 +3705,14 @@
       "result_dir": "coordination/results/PC1X-166",
       "created_at_utc": "2026-12-21T05:01:19Z",
       "claimed_at_utc": "2026-12-21T05:01:19Z",
-      "updated_at_utc": "2026-12-21T05:41:23Z",
+      "updated_at_utc": "2026-12-21T05:44:37Z",
       "submitted_at_utc": "2026-12-21T05:41:23Z",
+      "completed_at_utc": "2026-12-21T05:44:37Z",
       "result_branch": "codex/pc1x-166",
       "result_commit": "23ac19ef4d3d4427a00678c4ebd5d64cc556eaa6",
       "blocking_reason": null,
       "review_file": "coordination/reviews/PC1X-166.md",
-      "review_note": "P2 corretto in e83d575; il follow-up indipendente ha rilevato P3: schema permissivo su motivazione canonica fuori classe. Corretto in 23ac19e con vincoli per le 8 classi e test Python su tutte le 35 righe. Gate PASS 12/12 (514 Python, 2 skip; Android PASS); ulteriore follow-up indipendente in attesa."
+      "review_note": "Accettato in self-review del coordinatore/esecutore, supportata da follow-up indipendente APPROVE su 23ac19e senza rilievi; test mirato indipendente 1/1 PASS. Gate completo dell'esecutore PASS 12/12 (514 Python, 2 skip; Android PASS). Restano non verificati Compose runtime, CI e hardware; 0 promozioni."
     }
   ]
 }
