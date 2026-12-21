@@ -39,6 +39,7 @@ object ExperimentalFxInspector {
      * Returns null for unsupported frames or a malformed/unexpected catalog.
      */
     fun inspect(bytes: ByteArray, catalogJson: String): ExperimentalFxReport? {
+        val program = ExperimentalProgramInspector.inspect(bytes) ?: return null
         val body = ExperimentalProgramBodyDecoder.decode(bytes) ?: return null
         val observations = parseCatalog(catalogJson) ?: return null
         val byId = observations.associateBy { it.id }
@@ -63,13 +64,17 @@ object ExperimentalFxInspector {
         val fields = observations.map { observation ->
             val value = raw(observation.offset, observation.width, observation.endian)
             val requiredSelector = observation.effectSelector
-            val contextMatches = when (observation.id) {
+            val selectorContextMatches = when (observation.id) {
                 FXA_CHORUS_ID -> requiredSelector == selectorRaw
                 FXB_REVERB_TIME_ID -> requiredSelector == fxBSelectorRaw
                 else -> true
             }
+            val programContextMatches = observation.program == program.name
+            val contextMatches = programContextMatches && selectorContextMatches
             val contextNote = when {
                 contextMatches -> null
+                !programContextMatches ->
+                    "UNKNOWN — declared context requires Program ${observation.program}; this frame's raw Program name candidate is ${program.name}."
                 observation.id == FXA_CHORUS_ID ->
                     "UNKNOWN — declared context requires raw FX-A selector $requiredSelector; this frame's raw candidate word is $selectorRaw."
                 observation.id == FXB_REVERB_TIME_ID ->

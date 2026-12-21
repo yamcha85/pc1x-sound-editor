@@ -95,6 +95,17 @@ class ExperimentalFxInspectorTest {
         assertNull(unknownSelector.fields.single { it.id == ExperimentalFxInspector.FXA_SELECTOR_ID }.referenceLabel)
     }
 
+    @Test fun aDifferentRawProgramNameCannotInheritSolarLeadReferences() {
+        val report = requireNotNull(ExperimentalFxInspector.inspect(
+            syntheticFrame(name = "Piano & Strings"),
+            catalog(),
+        ))
+        assertTrue(report.fields.all { it.referenceLabel == null })
+        assertTrue(report.fields.all {
+            it.contextNote.orEmpty().contains("requires Program Solar Lead")
+        })
+    }
+
     @Test fun rejectsCatalogThatWouldAuthorizeEditingOrChangeCoordinateScope() {
         assertNull(ExperimentalFxInspector.inspect(
             syntheticFrame(),
@@ -135,6 +146,7 @@ class ExperimentalFxInspectorTest {
         mixChorus: Int = 50,
         fxB: Int = 18,
         reverbTime: Int = 14,
+        name: String = "Solar Lead",
     ): ByteArray {
         val body = ByteArray(1218)
         val packedPrefix = intArrayOf(0x04, 0x01, 0x20, 0x40, 0x11, 0x5C, 0x62)
@@ -157,7 +169,7 @@ class ExperimentalFxInspectorTest {
         body[55] = 2
         body[56] = mixChorus.toByte()
         body[60] = reverbTime.toByte()
-        return syntheticImportedFrame(body, "Solar Lead")
+        return syntheticImportedFrame(body, name)
     }
 
     private fun syntheticImportedFrame(body: ByteArray, name: String): ByteArray {
