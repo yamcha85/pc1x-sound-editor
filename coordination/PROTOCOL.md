@@ -19,8 +19,11 @@ Il coordinatore verifica la scheda prima di pubblicarla e corregge le ambiguità
 - Riprendere in_progress; altrimenti pending con dipendenze submitted/accepted, salvo requisiti più restrittivi della scheda. Claim con claimed_at_utc.
 - REPORT.md: risultato, test realmente eseguiti, limiti o blocco. Per piccoli task bastano poche righe; niente duplicazione del diff.
 - manifest.json: artefatti pertinenti e storage (git/local_only); hash e dimensioni quando necessari a riprodurre la prova. Preservare struttura richiesta dai validatori esistenti.
-- Aggiornare solo il task pertinente: submitted, oppure blocked con blocking_reason. Il coordinatore decide accepted o correzioni; per i propri task usa gli stati della propria coda. Continuare sui task pronti indipendenti.
+- Aggiornare solo il task pertinente: submitted, oppure blocked con blocking_reason. Il coordinatore decide accepted o correzioni; l'agente unificato può svolgere entrambi i passaggi mantenendo la coda corretta e gli stati previsti.
 - Nuove idee Codex in proposals/, pianificazione a cura del coordinatore. Le code JSON sono la fonte degli stati.
+
+### Self-review nel modello a agente unificato
+Quando lo stesso agente esegue e coordina un task, può chiuderlo solo dopo aver applicato i criteri e i gate documentati, verificato gli artefatti e registrato la decisione come `self-review` (non indipendente), con SHA, esiti e limiti. Se il task richiede espressamente una review indipendente, oppure le prove/gli strumenti non consentono una decisione affidabile, non auto-accettare: mantenere `submitted` o `blocked` e richiedere un revisore separato. Questo non sostituisce consenso specifico, vincoli di sicurezza o evidenze hardware.
 
 ## Date essenziali (entrambe le code)
 - `created_at_utc`: creazione del task; `claimed_at_utc`: presa in carico (inizio lavoro).
