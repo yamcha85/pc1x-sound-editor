@@ -1,0 +1,52 @@
+{
+  "task": "C-PC1X-088",
+  "base_main": "a2ca5b9d474ef4409a54a2063870cc0c4ac1ce03",
+  "tested_source_commit": "PENDING",
+  "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
+  "results": {
+    "status": "GO_ATLAS_COMPACT_LOCATABILITY",
+    "atlas_fields": 56,
+    "locatable_fields": 33,
+    "unmapped_fields": 23,
+    "varying_fields": 33,
+    "constant_fields": 0,
+    "strong_covariation_pairs": 0,
+    "tiny_domain_fields": ["amplification_pad_candidate"],
+    "editing_authorized": false,
+    "semantics_causality_writability": "UNKNOWN"
+  },
+  "verification": {
+    "reproduce_command": "python coordination/coordinator-results/C-PC1X-088/atlas_locatability_audit.py",
+    "inputs": {
+      "image": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "image_sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "provenance": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "provenance_sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318",
+      "atlas": "schemas/pc1x-layer-field-atlas-v0.14.json"
+    },
+    "determinism": "two full extractions compared equal",
+    "hardware_midi_audio": "NOT RUN",
+    "ci": "NOT RUN (unavailable)",
+    "allowlist_promotions": 0
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-results/C-PC1X-088/atlas_locatability_audit.py",
+      "storage": "git",
+      "bytes": 7734,
+      "sha256": "f84144b41b0d5737bd299e37031a09c964cabaf9bebc8c9d454b551362fd98be"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-088/REPORT.md",
+      "storage": "git",
+      "bytes": 3626,
+      "sha256": "ddff6b67ad2e77fbfa4a7035dca00496c7f12d7bba1508688728d01e41a9cf62"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-088/locatability.json",
+      "storage": "local_only",
+      "bytes": 12100,
+      "sha256": "96e59913bfe2519ceeaada25a18335580507211bfe976f6c947001815638114f"
+    }
+  ]
+}
