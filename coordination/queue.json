@@ -3882,6 +3882,24 @@
       "result_commit": "7383eacdcbdbdaf014c4232431d45c9aa6817887",
       "review_file": "coordination/reviews/PC1X-175.md",
       "review_note": "Accepted in self-review, synthetic mechanics only; does not resume PC1X-098 or authorize editing. In-memory body+56 50→0 candidate round-trips using independent fixture encoder; body diff {56}, frame diff {89,1417}; invalid checksum and unobserved 25 remain fail-closed. Target 9/9; gate 12/12 on 7383eac (Python 544/2 skip, JVM 167/29 skip, Android PASS). PC1X-147/152/157 cited but private inputs not rerun. No production code, export, install, MIDI/audio, CI or physical test. Branch local; PR unverified."
+    },
+    {
+      "id": "PC1X-176",
+      "title": "Valori raw candidati del Program importato nel catalogo parametri",
+      "priority": 0,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-018",
+        "PC1X-036"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-176-imported-raw-candidates.md",
+      "result_dir": "coordination/results/PC1X-176",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-21T11:04:17Z",
+      "claimed_at_utc": "2026-12-21T11:04:17Z",
+      "updated_at_utc": "2026-12-21T11:04:17Z",
+      "result_branch": "codex/pc1x-176-imported-raw-candidates"
     }
   ]
 }
