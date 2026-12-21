@@ -141,6 +141,43 @@ class ExperimentalFxInspectorTest {
         ))
     }
 
+    @Test fun syntheticMixChorusCandidateRoundTripsAndChangesOnlyTheDeclaredByte() {
+        val source = syntheticFrame(fxA = 200, mixChorus = 50)
+        val sourceBefore = source.copyOf()
+        val parsed = ResearchProgramCodec.parseObservedFrame(source)
+        assertEquals("Solar Lead", parsed.decoded.name)
+
+        val roundTrip = reencodeObservedFrame(source, parsed.decodedBody)
+        assertArrayEquals(source, roundTrip)
+
+        val candidateBody = parsed.decodedBody.copyOf()
+        candidateBody[56] = 0
+        val candidate = reencodeObservedFrame(source, candidateBody)
+        val candidateParsed = ResearchProgramCodec.parseObservedFrame(candidate)
+        assertArrayEquals(candidateBody, candidateParsed.decodedBody)
+        assertEquals(listOf(56), parsed.decodedBody.indices.filter {
+            parsed.decodedBody[it] != candidateParsed.decodedBody[it]
+        })
+        assertEquals(listOf(89, 1417), source.indices.filter { source[it] != candidate[it] })
+        val report = requireNotNull(ExperimentalFxInspector.inspect(candidate, catalog()))
+        assertEquals(0, report.fields.single { it.id == ExperimentalFxInspector.FXA_CHORUS_ID }.raw)
+        assertEquals("0%", report.fields.single { it.id == ExperimentalFxInspector.FXA_CHORUS_ID }.referenceLabel)
+        assertArrayEquals(sourceBefore, source)
+
+        val unknownBody = parsed.decodedBody.copyOf().apply { this[56] = 25 }
+        val unknownReport = requireNotNull(ExperimentalFxInspector.inspect(
+            reencodeObservedFrame(source, unknownBody),
+            catalog(),
+        ))
+        assertNull(unknownReport.fields.single { it.id == ExperimentalFxInspector.FXA_CHORUS_ID }.referenceLabel)
+
+        val corrupt = candidate.copyOf().apply {
+            this[lastIndex - 1] = (this[lastIndex - 1].toInt() xor 1).toByte()
+        }
+        assertNull(ExperimentalProgramBodyDecoder.decode(corrupt))
+        assertNull(ExperimentalFxInspector.inspect(corrupt, catalog()))
+    }
+
     private fun syntheticFrame(
         fxA: Int = 200,
         mixChorus: Int = 50,
@@ -184,6 +221,14 @@ class ExperimentalFxInspectorTest {
         val checksum = (encoded.sumOf { it.toInt() and 0x7F } and 0x7F).toByte()
         return header + name.toByteArray(Charsets.US_ASCII) + byteArrayOf(0, 1) +
             encoded + byteArrayOf(checksum, 0xF7.toByte())
+    }
+
+    private fun reencodeObservedFrame(original: ByteArray, body: ByteArray): ByteArray {
+        val parsed = ResearchProgramCodec.parseObservedFrame(original)
+        require(body.size == parsed.decodedBody.size)
+        val encoded = encodeSevenBit(body)
+        val checksum = (encoded.sumOf { it.toInt() and 0x7F } and 0x7F).toByte()
+        return parsed.prefix + encoded + byteArrayOf(checksum, 0xF7.toByte())
     }
 
     private fun encodeSevenBit(body: ByteArray): ByteArray {
