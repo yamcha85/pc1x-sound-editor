@@ -1449,6 +1449,23 @@
       "blocking_reason": null,
       "result_commit": "ccdafe7178efadac12214d470abbb3165b445382",
       "evidence": "NO-GO: tre ancore OS 1.01 univoche con spostamento comune e 6 controlli negativi passati; trace rooted al limite 80, consumer OS 1.01 non chiuso. Test 6/6; gate PASS 12/12 (550 Python passati, 2 skipped) dopo ANDROID_HOME temporaneo. Self-review; zero replay/hardware."
+    },
+    {
+      "id": "C-PC1X-092",
+      "title": "Riallineare il focus P0 alle consegne FX",
+      "priority": 2,
+      "status": "in_progress",
+      "depends_on": ["C-PC1X-091", "PC1X-168", "PC1X-173", "PC1X-174", "PC1X-175", "PC1X-176"],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-092-focus-recommendation-sync.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-092",
+      "created_at_utc": "2026-12-21T18:09:09Z",
+      "claimed_at_utc": "2026-12-21T18:09:09Z",
+      "updated_at_utc": "2026-12-21T18:09:09Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_commit": null,
+      "evidence": null
     }
   ]
 }
