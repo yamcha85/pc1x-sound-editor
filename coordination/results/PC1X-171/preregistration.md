@@ -10,7 +10,7 @@ Il perimetro resta lo schema Young Chang PC1 Engine Board Rev A Ver. 1 e la conf
 
 ## Ipotesi riproducibili
 
-1. I sette input local-only elencati in `sources.json` conservano i byte e gli SHA-256 già fissati. Qualsiasi mismatch arresta il riuso e non aggiorna la mappa.
+1. I sette input local-only fissati dal manifest precedente conservano byte e SHA-256: i cinque riferimenti locali e l’aggregato descritti in `sources.json`, più il provenance pin PC1X-064. Qualsiasi mismatch arresta il riuso e non aggiorna la mappa.
 2. Le sei finestre CPU half-open riprodotte dal reperto aggregato PC1X-065 coincidono con le regioni della mappa. Una discrepanza rende la portata NO-GO fino a chiarimento.
 3. I test sintetici confermano i confini, i gap e il comportamento fail-closed del classificatore; ciò non prova una risposta hardware.
 
