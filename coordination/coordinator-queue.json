@@ -1403,15 +1403,18 @@
       "id": "C-PC1X-089",
       "title": "Audit delle mappature compatte residue dell'atlante",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["C-PC1X-088"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-089-remaining-atlas-compact-maps.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-089",
       "created_at_utc": "2026-12-21T04:29:26Z",
       "claimed_at_utc": "2026-12-21T04:29:26Z",
-      "updated_at_utc": "2026-12-21T04:29:26Z",
-      "blocking_reason": null
+      "updated_at_utc": "2026-12-21T04:36:43Z",
+      "completed_at_utc": "2026-12-21T04:36:43Z",
+      "blocking_reason": null,
+      "result_commit": "50e94d8863897124e6d733e759c4108d958233e5",
+      "evidence": "GO strutturale circoscritto: 6 nuove posizioni candidate localizzate (tag09+7 in 416 layer; tag15+2..6 con tag14/15 adiacenti in 133/133 layer), copertura 39/56. Restano 17 gap (15 AmpEnv, 2 Env Control), nessuna assegnazione per analogia. Variabilità raw solo aggregata; phase LFO2 candidata costante a 0. Gate 12/12 sul source commit 50e94d8 (510 passati/2 skip, Android PASS dopo configurazione SDK). Nessuna semantica/scrittura, 0 promozioni, nessun hardware/CI."
     }
   ]
 }

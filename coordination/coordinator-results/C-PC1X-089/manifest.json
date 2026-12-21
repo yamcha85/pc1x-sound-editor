@@ -1,7 +1,7 @@
 {
   "task": "C-PC1X-089",
   "base_main": "05c9f2edd4ecb7b2c5f9f5f530f119adb564b4c9",
-  "tested_source_commit": "PENDING",
+  "tested_source_commit": "50e94d8863897124e6d733e759c4108d958233e5",
   "git_artifact_hashing": "SHA-256 and byte count after CRLF to LF normalization",
   "results": {
     "status": "GO_SCOPED_RESIDUAL_MAPS",
@@ -74,7 +74,11 @@
     },
     "determinism": "two full extractions compared equal",
     "synthetic_mapping_guards": "PASS positive/negative tag identity, size, uniqueness, adjacency, and layer bounds",
-    "gate": "PENDING",
+    "gate": "PASS 12/12 on 50e94d8863897124e6d733e759c4108d958233e5",
+    "gate_python": "510 passed, 2 skipped (512 collected)",
+    "gate_android": "PASS with ANDROID_HOME/SDK and JAVA_HOME configured; unit tests and debug/test APK compilation",
+    "gate_initial_attempt": "Android SDK not found because ANDROID_HOME was unset; rerun with configured local SDK passed",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-gkujdjkh",
     "hardware_midi_audio_emulator_installation_ci": "NOT RUN",
     "allowlist_promotions": 0
   },
