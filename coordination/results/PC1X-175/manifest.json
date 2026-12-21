@@ -1,0 +1,156 @@
+{
+  "task": "PC1X-175",
+  "title": "Candidato Mix Chorus esclusivamente sintetico",
+  "base_main": "2bf01e066dec9e7d3e1a9717b1b9937bc0c78bad",
+  "task_start_commit": "d341a064fad6111b71a410cca588d39bb04030f7",
+  "claim_commit": "b4f037eab75d85a59df9feb9b97329bf531f16f3",
+  "preregistration_commit": "8c9f18f36a619e2341c6f3135b04ce6e5114282a",
+  "implementation_commits": [
+    "dda3431d73b345faff9eb286f307f3c2d3ba8515"
+  ],
+  "tested_source_commit": "dda3431d73b345faff9eb286f307f3c2d3ba8515",
+  "branch": "codex/pc1x-175-synthetic-fx-candidate",
+  "pull_request_status": "Local branch not published to origin; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review_synthetic_scope",
+    "independent_review": false,
+    "candidate": "In-memory synthetic frame only: Mix Chorus body+56 raw 50 to raw 0 under declared FX-A 200 context.",
+    "body_diff": [
+      56
+    ],
+    "frame_diff": [
+      89,
+      1417
+    ],
+    "roundtrip": "PASS: synthetic baseline reconstructs byte-identically; candidate re-decodes to the expected full synthetic body.",
+    "negative_controls": "PASS: raw 25 has no catalog reference label; corrupted checksum is rejected.",
+    "historical_sources": [
+      "PC1X-147 report commit 6af91563585b0aecd8ef3639c1b8205618b1eda5",
+      "PC1X-152 report/manifest commit 30c5b4981b5e9bacb7304177f8afcd2863cc82c1",
+      "PC1X-157 report/manifest commit 411fe9f7afbee355316d769aa0563b114adefb5"
+    ],
+    "historical_private_inputs_rerun": false,
+    "production_code_changed": false,
+    "editing_authorized": false,
+    "serializer_or_export_added": false,
+    "pc1x_098_reopened": false,
+    "branch_published": false
+  },
+  "verification": {
+    "android_fx_jvm_focused": "PASS 9/9: ExperimentalFxInspectorTest.",
+    "android_jvm_full": "PASS: 167 tests, 0 failures, 29 skipped.",
+    "gate_command": "python tools/run_task_checks.py --base d341a064fad6111b71a410cca588d39bb04030f7",
+    "gate": "PASS 12/12 checks, full scope, dirty=false, on dda3431d73b345faff9eb286f307f3c2d3ba8515.",
+    "gate_python": "544 tests, 2 skipped.",
+    "android": "PASS; Debug APK and AndroidTest APK build steps completed.",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-41h8u8fp",
+    "ci": "NOT RUN",
+    "private_capture_access": "NOT RUN",
+    "frame_export_installation_midi_audio_or_physical_tests": "NOT RUN"
+  },
+  "limits": [
+    "Only synthetic packing, checksum and mutation isolation were demonstrated.",
+    "No PC1X Program write semantics, acoustic meaning, legal domain, OS compatibility, persistence or transmission are established.",
+    "The declared percentage is a catalog reference only; this task creates no editable capability.",
+    "Independent review is required before any future promotion."
+  ],
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-175-synthetic-fx-candidate.md",
+      "storage": "git",
+      "bytes": 2638,
+      "sha256": "f47599514ea160bb5c963ffa21536c0d679be3190fb30114956df07da854a4ca"
+    },
+    {
+      "path": "coordination/results/PC1X-175/preregistration.md",
+      "storage": "git",
+      "bytes": 2111,
+      "sha256": "94507590728a814ac22f65f09f23c2801aa3e1f52f255aead71493de53dbe984"
+    },
+    {
+      "path": "coordination/results/PC1X-175/REPORT.md",
+      "storage": "git",
+      "bytes": 2500,
+      "sha256": "3d848f47c8c39003b0988e1e72af498a722dcd52fa87632745adf5e3072cdcb2"
+    },
+    {
+      "path": "coordination/reviews/PC1X-175.md",
+      "storage": "git",
+      "bytes": 1101,
+      "sha256": "9754895f839e971605e9791573292ecef487620fb9f2d0552e707373d8a3ec10"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 202366,
+      "sha256": "7f01f24d22a7218fb9d83a92535d24db5e4e89db2d86f0b3a3a27d5d2f902244"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ResearchProgramCodec.kt",
+      "storage": "git",
+      "bytes": 4300,
+      "sha256": "40aa24f99fef2989cb580fcf2e0fdd30ff9a79a24cbb4120e7d782f7b79d3873"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalProgramBodyDecoder.kt",
+      "storage": "git",
+      "bytes": 1337,
+      "sha256": "5060fa0c53d4449c65da0e0e7845d99901acfde3f3fa0250a37c286dd8ac630d"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspector.kt",
+      "storage": "git",
+      "bytes": 7526,
+      "sha256": "4f36b49c2a08ae1ae7fdc50715291a3bd922f80a71575b00b06bce679db25475"
+    },
+    {
+      "path": "evidence/pc1x-program-common-fx-observed.json",
+      "storage": "git",
+      "bytes": 1732,
+      "sha256": "9aa1d82f187394668fe294897917481eda20c874ae19bb2c5f4a4ca54daa5d11"
+    },
+    {
+      "path": "android/app/src/main/assets/pc1x-program-common-fx-observed.json",
+      "storage": "git",
+      "bytes": 1732,
+      "sha256": "9aa1d82f187394668fe294897917481eda20c874ae19bb2c5f4a4ca54daa5d11"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspectorTest.kt",
+      "storage": "git",
+      "bytes": 12828,
+      "sha256": "5eecc0e95ee6e29bfdd1e6dd4c59e6f823df067da637915c4ac212e8441afec1"
+    },
+    {
+      "path": "coordination/results/PC1X-147/REPORT.md",
+      "storage": "git",
+      "bytes": 1842,
+      "sha256": "2e6e62cb5856fe26e015c583051cfc21c2957ebf22182dd2ee7bf5c765be8b96"
+    },
+    {
+      "path": "coordination/results/PC1X-152/REPORT.md",
+      "storage": "git",
+      "bytes": 5179,
+      "sha256": "dff5ae987949e8cc4c4e9661130e1c81a41e4ae12320bbdc43734a381d89fcfb"
+    },
+    {
+      "path": "coordination/results/PC1X-152/manifest.json",
+      "storage": "git",
+      "bytes": 2199,
+      "sha256": "c2d1139e793f4ef331aeaf19dbf264651965673c17897a88e80876211f085bef"
+    },
+    {
+      "path": "coordination/results/PC1X-157/REPORT.md",
+      "storage": "git",
+      "bytes": 2099,
+      "sha256": "0be2938a35ca4ea7e4d0833ac9a6bb7c6a67e264d69920752a6f5b09dbe06105"
+    },
+    {
+      "path": "coordination/results/PC1X-157/manifest.json",
+      "storage": "git",
+      "bytes": 1433,
+      "sha256": "57c4c3e931ca4ff2b3e3b7c342e915560efd80f99e1ee3e41c8d1fe04970762c"
+    }
+  ]
+}

@@ -142,7 +142,10 @@ class ExperimentalFxInspectorTest {
     }
 
     @Test fun syntheticMixChorusCandidateRoundTripsAndChangesOnlyTheDeclaredByte() {
-        val source = syntheticFrame(fxA = 200, mixChorus = 50)
+        val body = ResearchProgramCodec.parseObservedFrame(
+            syntheticFrame(fxA = 200, mixChorus = 50),
+        ).decodedBody
+        val source = syntheticImportedFrame(body, "Solar Lead", encodeSevenBitBitwise(body))
         val sourceBefore = source.copyOf()
         val parsed = ResearchProgramCodec.parseObservedFrame(source)
         assertEquals("Solar Lead", parsed.decoded.name)
@@ -209,8 +212,11 @@ class ExperimentalFxInspectorTest {
         return syntheticImportedFrame(body, name)
     }
 
-    private fun syntheticImportedFrame(body: ByteArray, name: String): ByteArray {
-        val encoded = encodeSevenBit(body)
+    private fun syntheticImportedFrame(
+        body: ByteArray,
+        name: String,
+        encoded: ByteArray = encodeSevenBit(body),
+    ): ByteArray {
         val size = body.size
         val header = byteArrayOf(
             0xF0.toByte(), 0x07, 0x00, 0x78, 0x09, 0x01, 0x0A, 0x01, 0x02, 0, 0, 0, 0,
@@ -247,5 +253,16 @@ class ExperimentalFxInspectorTest {
         if (bits > 0) encoded += ((accumulator shl (7 - bits)) and 0x7F).toByte()
         assertEquals((body.size * 8 + 6) / 7, encoded.size)
         return encoded.toByteArray()
+    }
+
+    private fun encodeSevenBitBitwise(body: ByteArray): ByteArray {
+        val encoded = ByteArray((body.size * 8 + 6) / 7)
+        for (sourceBit in 0 until body.size * 8) {
+            val bit = (body[sourceBit / 8].toInt() ushr (7 - sourceBit % 8)) and 1
+            val targetByte = sourceBit / 7
+            val targetBit = 6 - sourceBit % 7
+            encoded[targetByte] = (encoded[targetByte].toInt() or (bit shl targetBit)).toByte()
+        }
+        return encoded
     }
 }
