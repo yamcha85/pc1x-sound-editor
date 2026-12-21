@@ -3905,6 +3905,26 @@
       "result_commit": "dc395cf832d424704c38f9123cc29928b5cfea74",
       "review_file": "coordination/reviews/PC1X-176.md",
       "review_note": "Accepted in self-review, non-independent, raw inspection only. All 56 candidates × 4 synthetic layers match declared coordinates; repeated width-1 addresses read once; invalid/absent geometry stays UNKNOWN. Gate 12/12 (Python 544/2 skip; Android PASS incl unit/APK/AndroidTest builds). Compose runtime not run (no adb devices). No private input, device, CI or outbound action; local branch, PR unverified."
+    },
+    {
+      "id": "PC1X-177",
+      "title": "Percorso navigazione parametri con algoritmo e blocco UNKNOWN",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["PC1X-165", "PC1X-176"],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-177-explicit-unknown-navigation.md",
+      "result_dir": "coordination/results/PC1X-177",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-21T22:12:45Z",
+      "claimed_at_utc": "2026-12-21T22:12:45Z",
+      "updated_at_utc": "2026-12-21T22:12:45Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "result_branch": "codex/pc1x-177-explicit-unknown-navigation",
+      "result_commit": null,
+      "review_file": "coordination/reviews/PC1X-177.md",
+      "review_note": null
     }
   ]
 }
