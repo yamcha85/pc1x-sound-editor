@@ -217,6 +217,24 @@ class SoundInspectorTest(unittest.TestCase):
         row["semantic"]["reason"] = "Musical equivalence is verified"
         self.assertFalse(validator.is_valid(result))
         row["semantic"]["reason"] = original
+
+        envelope_evidence = (
+            "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain "
+            "and control effect, then a scoped write/readback and byte-identical rollback."
+        )
+        filter_evidence = (
+            "Verify the active filter consumer, source mapping, scale and allowed domain "
+            "in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+        )
+        for candidate in result["comparison"]["fields"]:
+            with self.subTest(field=candidate["id"]):
+                original = candidate["evidence_needed"]
+                candidate["evidence_needed"] = (
+                    filter_evidence if candidate["id"] in ENVELOPE_FIELD_IDS else envelope_evidence
+                )
+                self.assertFalse(validator.is_valid(result))
+                candidate["evidence_needed"] = original
+
         self.assertTrue(validator.is_valid(result))
 
     def test_extended_does_not_read_absent_tags_or_other_layers(self):

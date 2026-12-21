@@ -55,16 +55,40 @@
         "raw values in the same layout context"
       ]
     },
+    "lfoComparisonEvidence": {
+      "const": "Verify LFO consumer and control effect in the same layer and OS, then a scoped write/readback and rollback."
+    },
+    "funComparisonEvidence": {
+      "const": "Verify operand and result provenance in this FUN1 instance, then a scoped write/readback and rollback."
+    },
+    "envelopeComparisonEvidence": {
+      "const": "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect, then a scoped write/readback and byte-identical rollback."
+    },
+    "keymapComparisonEvidence": {
+      "const": "Verify this OS and layer's resource consumer, allowed IDs and controlled audible effect, then a scoped write/readback and byte-identical rollback."
+    },
+    "secondaryKeymapComparisonEvidence": {
+      "const": "Verify secondary-field activation, same-layout consumer and allowed resource IDs, then a scoped write/readback and byte-identical rollback."
+    },
+    "dspAlgorithmComparisonEvidence": {
+      "const": "Verify this OS and layer's active DSP routing, legal algorithm/slot combinations and audible effect, then a scoped write/readback and byte-identical rollback."
+    },
+    "dspSlotComparisonEvidence": {
+      "const": "Verify the active DSP slot consumer, valid codes and control effect in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+    },
+    "filterComparisonEvidence": {
+      "const": "Verify the active filter consumer, source mapping, scale and allowed domain in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+    },
     "comparisonEvidenceNeeded": {
-      "enum": [
-        "Verify LFO consumer and control effect in the same layer and OS, then a scoped write/readback and rollback.",
-        "Verify operand and result provenance in this FUN1 instance, then a scoped write/readback and rollback.",
-        "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect, then a scoped write/readback and byte-identical rollback.",
-        "Verify this OS and layer's resource consumer, allowed IDs and controlled audible effect, then a scoped write/readback and byte-identical rollback.",
-        "Verify secondary-field activation, same-layout consumer and allowed resource IDs, then a scoped write/readback and byte-identical rollback.",
-        "Verify this OS and layer's active DSP routing, legal algorithm/slot combinations and audible effect, then a scoped write/readback and byte-identical rollback.",
-        "Verify the active DSP slot consumer, valid codes and control effect in this algorithm and OS, then a scoped write/readback and byte-identical rollback.",
-        "Verify the active filter consumer, source mapping, scale and allowed domain in this algorithm and OS, then a scoped write/readback and byte-identical rollback."
+      "oneOf": [
+        {"$ref": "#/$defs/lfoComparisonEvidence"},
+        {"$ref": "#/$defs/funComparisonEvidence"},
+        {"$ref": "#/$defs/envelopeComparisonEvidence"},
+        {"$ref": "#/$defs/keymapComparisonEvidence"},
+        {"$ref": "#/$defs/secondaryKeymapComparisonEvidence"},
+        {"$ref": "#/$defs/dspAlgorithmComparisonEvidence"},
+        {"$ref": "#/$defs/dspSlotComparisonEvidence"},
+        {"$ref": "#/$defs/filterComparisonEvidence"}
       ]
     },
     "comparisonSemantic": {
@@ -211,7 +235,60 @@
         "semantic": {"$ref": "#/$defs/comparisonSemantic"}
       },
       "if": {"properties": {"id": {"$ref": "#/$defs/wordFieldId"}}},
-      "else": {"properties": {"left": {"$ref": "#/$defs/byteValue"}, "right": {"$ref": "#/$defs/byteValue"}}}
+      "else": {"properties": {"left": {"$ref": "#/$defs/byteValue"}, "right": {"$ref": "#/$defs/byteValue"}}},
+      "allOf": [
+        {
+          "if": {"properties": {"id": {"enum": ["lfo1_phase_candidate", "lfo1_shape_candidate"]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/lfoComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"enum": [
+            "fun1_function_candidate", "fun1_input_a_candidate", "fun1_input_b_candidate"
+          ]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/funComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"enum": [
+            "ampenv_natural_flag_candidate", "env_control_attack_adjust_candidate",
+            "env_control_release_adjust_candidate", "ampenv_loop_selector_and_count_candidate",
+            "ampenv_attack1_level_candidate", "ampenv_attack1_segment_time_candidate",
+            "ampenv_attack2_level_candidate", "ampenv_attack2_segment_time_candidate",
+            "ampenv_attack3_level_candidate", "ampenv_attack3_segment_time_candidate",
+            "ampenv_decay3_level_candidate", "ampenv_decay3_segment_time_candidate",
+            "ampenv_release1_level_candidate", "ampenv_release1_segment_time_candidate",
+            "ampenv_release2_level_candidate", "ampenv_release2_segment_time_candidate",
+            "ampenv_release3_segment_time_candidate"
+          ]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/envelopeComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"const": "keymap_id_candidate"}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/keymapComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"const": "stereo_keymap_selector_b_candidate"}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/secondaryKeymapComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"const": "structure.dsp_algorithm_selector"}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/dspAlgorithmComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"enum": [
+            "dsp1_function_selector_candidate", "dsp2_function_selector_candidate",
+            "dsp1_clipping_related_byte_candidate"
+          ]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/dspSlotComparisonEvidence"}}}
+        },
+        {
+          "if": {"properties": {"id": {"enum": [
+            "filter_coarse_candidate_unverified", "filter_source1_candidate",
+            "filter_source1_depth_candidate", "filter_depth_source_selector_candidate",
+            "filter_min_depth_candidate", "filter_max_depth_candidate", "filter_source2_candidate"
+          ]}}},
+          "then": {"properties": {"evidence_needed": {"$ref": "#/$defs/filterComparisonEvidence"}}}
+        }
+      ]
     }
   }
 }
