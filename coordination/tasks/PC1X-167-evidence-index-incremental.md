@@ -1,0 +1,7 @@
+# PC1X-167 — Indice incrementale delle evidenze e metriche di avanzamento
+
+Owner PC1X Next. Priorità P0. Dipendenze PC1X-047, PC1X-067, C-PC1X-082, C-PC1X-089. Fissare HEAD iniziale.
+
+Prima inventariare catalogo, manifest, snapshot e strumenti esistenti: estendere una fonte canonica, non creare un secondo atlante. Implementare query CLI per ID parametro, formato/OS, posizione, dominio osservato, evidenze e blocchi; distinguere localizzazione, semantica, dominio, autorizzazione. Indice derivato deterministico con riferimenti a commit/file, cache per hash e invalidazione su cambiamenti; nessuna duplicazione dei dati proprietari. Output breve JSON e testo, metriche 56 campi con denominatori e UNKNOWN espliciti. Test di equivalenza full/incremental, invalidazione, conflitti, fonte mancante e nessuna promozione. Misurare byte letti/output e tempo su stesso checkout, senza inventare costi monetari. Se gli strumenti esistenti coprono già tutto, consegnare audit e solo delta utile.
+
+Budget iniziale: un audit mirato, una implementazione e massimo due cicli di correzione; se non basta, documentare blocco e proposta motivata. Riutilizzare strumenti esistenti e snapshot sintetico; non rileggere report non pertinenti. REPORT.md e manifest.json in coordination/results/PC1X-167. Gate python tools/run_task_checks.py --base <SHA-inizio-task>; distinguere self-review da review indipendente. Nessun hardware, MIDI outbound, flash, installazione, modifica dump reali, export operativo, pubblicazione dati proprietari o promozione allowlist.
