@@ -1432,6 +1432,23 @@
       "blocking_reason": null,
       "result_commit": "0b31e9ae5e4b7a473e54792c19199d2065d55907",
       "evidence": "GO di riconciliazione strutturale: 39 mappe precedenti + 17 Envelope (15 AmpEnv, 2 Env Control), unione 56/56; 17/17 righe PC1X-166 allineate a codice e atlante. Test mirato 14/14; gate PASS 3/3 metadata-only su 0b31e9a (full-suite/Android NOT RUN). Copertura 416/416 solo riferita a PC1X-166/172. Semantica/dominio/runtime/scrivibilità UNKNOWN, 0 promozioni; self-review, nessun raw/hardware."
+    },
+    {
+      "id": "C-PC1X-091",
+      "title": "Ancorare il consumer strutturale del tag 0x20 in OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["C-PC1X-090", "PC1X-140", "PC1X-153", "PC1X-154"],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-091-os101-envctrl-registration.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-091",
+      "created_at_utc": "2026-12-21T17:52:46Z",
+      "claimed_at_utc": "2026-12-21T17:52:46Z",
+      "updated_at_utc": "2026-12-21T17:52:46Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_commit": null,
+      "evidence": null
     }
   ]
 }
