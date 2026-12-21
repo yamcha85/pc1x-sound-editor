@@ -3690,7 +3690,7 @@
       "id": "PC1X-171",
       "title": "Mappa hardware verificabile e correlazione con il firmware",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-135",
         "PC1X-123",
@@ -3703,8 +3703,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-21T06:00:00Z",
       "claimed_at_utc": "2026-12-21T09:14:04Z",
-      "updated_at_utc": "2026-12-21T09:14:04Z",
-      "result_branch": "codex/pc1x-171-hardware-map-main"
+      "updated_at_utc": "2026-12-21T09:20:45Z",
+      "submitted_at_utc": "2026-12-21T09:20:45Z",
+      "completed_at_utc": "2026-12-21T09:20:45Z",
+      "result_branch": "codex/pc1x-171-hardware-map-main",
+      "result_commit": "0f3c3f417bb088697be9d822e117cbf6b49140f2",
+      "review_file": "coordination/reviews/PC1X-171.md",
+      "review_note": "Accettato in self-review, non indipendente, come classificazione statica per schema Rev A Ver. 1 e OS 2.02. Gate finale PASS 12/12 su b13770e (541 Python, 2 skip; Android PASS via SDK locale process-only), test mirati 6/6; input locali verificati 7/7 e finestre riprodotte 6/6. Jumper, OS 1.01, semantica, trasferimento/runtime restano UNKNOWN. PC1X-166 Envelope remoto non modificato; PR non verificata."
     },
     {
       "id": "PC1X-167",

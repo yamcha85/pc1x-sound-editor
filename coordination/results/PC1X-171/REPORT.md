@@ -4,7 +4,7 @@
 
 ## Base e perimetro
 
-- Task start sulla base aggiornata: `95739be7dada502c58faeee2308b265de31f9a7f`; claim `ad0a493`; implementazione riusata `125298d`; gate eseguito sull'HEAD `469c6df078003441fd215dac90cb234341c2e604`.
+- Task start sulla base aggiornata: `95739be7dada502c58faeee2308b265de31f9a7f`; claim `ad0a493`; implementazione riusata `125298d`, chiarimento dei limiti JSON `0f3c3f4`; gate finale eseguito sull'HEAD pulito `b13770efe9d8a05c5b9fae5ede5e0f3ce13d605f`.
 - Branch locale: `codex/pc1x-171-hardware-map-main`. La mappa e il classificatore riusano il risultato PC1X-171 già prodotto; non è stata avviata una nuova ricerca o scansione.
 - PC1X-166 resta la diversa consegna Android Envelope sul branch remoto `origin/codex/pc1x-166`; nessuna modifica a quel branch. Lo storico conflitto d'ID è risolto rinominando il task hardware PC1X-171.
 - Perimetro della mappa: schema Young Chang PC1 Engine Board Rev A Ver. 1 e configurazione chip-select dell'immagine PC1X OS 2.02 fissata da PC1X-065. Revisione installata, jumper J2, firmware installato e mappa OS 1.01 restano `UNKNOWN`.
@@ -47,8 +47,8 @@ flowchart LR
 - Riprodotte dall'aggregato PC1X-065 **6/6** finestre `rooted_windows`; intervalli e valori coincidono con `hardware-map.json`.
 - `python -m unittest tests.test_pc1x_hardware_map -q`: **6/6 PASS**. I casi coprono limiti inclusivi/esclusivi positivi e negativi per ogni finestra, gap, range figli ASIC non noti, input invalido, sovrapposizioni e fail-closed.
 - JSON mappa e fonti validi.
-- `python tools/run_task_checks.py --base 95739be`: gate completo **PASS 12/12**, scope `full`; Python **541 test, 2 skip**; Android PASS usando l'SDK locale tramite `ANDROID_HOME` e `ANDROID_SDK_ROOT` impostati solo per il processo. Lo SHA sorgente pulito e il log dell'esecuzione finale sono registrati nel manifest.
-- Nessun emulatore/dispositivo, test strumentale, CI, MIDI, audio o hardware.
+- `python tools/run_task_checks.py --base 95739be`: gate completo **PASS 12/12**, scope `full`, `dirty=false`; Python **541 test, 2 skip**; Android PASS usando l'SDK locale tramite `ANDROID_HOME` e `ANDROID_SDK_ROOT` impostati solo per il processo.
+- Log gate locale: `%LOCALAPPDATA%/Temp/pc1x-checks-c8v7xi92`. Nessun emulatore/dispositivo, test strumentale, CI, MIDI, audio o hardware.
 
 ## Prossimi esperimenti offline discriminanti
 
