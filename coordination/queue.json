@@ -4055,6 +4055,24 @@
       "result_commit": "ce2d39d904b3d90ab385ef775abd37cebedd35c9",
       "review_file": "coordination/reviews/PC1X-183.md",
       "review_note": "Accepted in self-review, non-independent. Added strict research_only recipe validation and a separate blocked UI preview; catalog IDs remain read-only with existing missing-proof notes, unknown IDs remain visible without inferred requirements. Full gate PASS 12/12 on 7053a49 including JVM tests and Android debug/instrumentation APK builds. No semantic/raw diff, device run, write, MIDI/SysEx or install."
+    },
+    {
+      "id": "PC1X-184",
+      "title": "Riferimento raw locale nella preview recipe research_only",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["PC1X-176", "PC1X-179", "PC1X-183"],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-184-recipe-source-raw-preflight.md",
+      "result_dir": "coordination/results/PC1X-184",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-22T12:14:26Z",
+      "claimed_at_utc": "2026-12-22T12:14:26Z",
+      "updated_at_utc": "2026-12-22T12:14:26Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "result_branch": "codex/pc1x-184-recipe-source-raw-preflight",
+      "task_start_commit": "21a05a2a3aa0d799e09a62f563a0287feeef6ad2"
     }
   ]
 }
