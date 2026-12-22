@@ -3950,7 +3950,7 @@
       "id": "PC1X-179",
       "title": "Esportazione JSON esplicita di osservazioni raw read-only",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": ["PC1X-038", "PC1X-177"],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-179-explicit-readonly-observation-snapshot.md",
@@ -3958,9 +3958,14 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-22T07:27:04Z",
       "claimed_at_utc": "2026-12-22T07:27:04Z",
-      "updated_at_utc": "2026-12-22T07:27:04Z",
+      "updated_at_utc": "2026-12-22T07:35:06Z",
+      "submitted_at_utc": "2026-12-22T07:35:06Z",
+      "completed_at_utc": "2026-12-22T07:35:06Z",
       "result_branch": "codex/pc1x-179-readonly-raw-json-snapshot",
-      "task_start_commit": "a0a762b17a1fb308da79916c144e5d571c6bc37a"
+      "task_start_commit": "a0a762b17a1fb308da79916c144e5d571c6bc37a",
+      "result_commit": "18bd797c3baaa34a39a8573ec55cac144194b89f",
+      "review_file": "coordination/reviews/PC1X-179.md",
+      "review_note": "Accepted in self-review, non-independent. Explicit local raw-observation JSON only; synthetic tests and full gate PASS 12/12. No semantic promotion or device proof."
     }
   ]
 }
