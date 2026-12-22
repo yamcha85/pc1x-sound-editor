@@ -15,6 +15,16 @@ Nel checkout di coordinamento `kurz coo`, l'agente opera **sia come coordinatore
 
 Priorità: editor dei suoni, non performance o AI integrata. Evita lavoro e documentazione duplicati.
 
+## Priorità operativa: dal dato al timbro modificabile
+
+Il successo si misura in capacità di editing effettivamente ottenute, non in numero di task chiusi, report, byte localizzati o campi mostrati in sola lettura. Dopo ogni consegna rivaluta quale attività riduce maggiormente la distanza dalla modifica reale di un Program su PC1X OS1.01, senza alterare i prerequisiti o i gate della missione V3.
+
+- Distribuzione indicativa dell'impegno sulle attività autorizzate: 45% decodifica, semantica e fattibilità di modifica dei parametri; 30% funzionalità concrete dell'editor Android e del flusso JSON; 15% ricerca firmware/hardware mirata a lacune decisive (offline salvo consenso); 10% infrastruttura e coordinamento. Sono orientamenti, non quote rigide, misurazioni retroattive o nuovi budget. Le dipendenze, i controlli obbligatori e la sicurezza prevalgono.
+- Privilegia prove discriminanti: riutilizza le acquisizioni reali disponibili per passare da posizione candidata a semantica e dominio dimostrati, quindi a capacità di modifica documentata per OS, algoritmo e contesto. Evita altri inventari o analisi statistiche quando non identificano un prossimo passo verificabile verso l'editing.
+- Prossimo traguardo funzionale: un percorso locale riproducibile da una ricetta JSON di timbro originale fino a validazione, piano delle modifiche, diff semantico/raw quando giustificato e verifica offline di un candidato Program, con preservazione dei campi estranei e rollback. Procedi per incrementi minimi e verificabili; usa esclusivamente simulazioni non installabili per modifiche non autorizzate o non comprovate. Se mancano evidenze per il codec o la scrittura, consegna il massimo sottoinsieme sicuro e indica esattamente il gap residuo, senza simulare un successo sul dispositivo.
+- Nei riepiloghi periodici separa campi inventariati, posizioni strutturali candidate, semantica verificata, capacità di modifica offline comprovata e scrittura reale autorizzata/verificata; indica il delta rispetto alla precedente verifica e il prossimo ostacolo concreto. Non equiparare queste categorie.
+- Non riaprire automaticamente le attività hardware o la milestone Solar Lead sospese dal proprietario; non generare payload installabili, effettuare scritture, inviare MIDI/SysEx o installare APK senza il consenso specifico richiesto. Il traguardo offline non è una deroga all'allowlist, alla sola lettura o ai vincoli permanenti.
+
 ## Autonomia continuativa e condizioni di arresto
 
 L'obiettivo della sessione ordinaria è avanzare autonomamente verso la missione V3, non limitarsi a completare un singolo task o produrre un riepilogo. Finché la sessione e le risorse disponibili lo consentono, ripeti il ciclo operativo: dopo ogni consegna verificata, aggiorna entrambe le code pertinenti, rivaluta il percorso critico e passa al prossimo task pronto senza chiedere conferma. Non attendere un nuovo messaggio del proprietario per normali decisioni tecniche reversibili comprese nella missione.
