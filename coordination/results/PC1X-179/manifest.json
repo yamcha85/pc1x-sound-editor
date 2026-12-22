@@ -1,0 +1,107 @@
+{
+  "task": "PC1X-179",
+  "title": "Esportazione JSON esplicita di osservazioni raw read-only",
+  "task_start_commit": "a0a762b17a1fb308da79916c144e5d571c6bc37a",
+  "claim_commit": "18bd797c3baaa34a39a8573ec55cac144194b89f",
+  "implementation_commits": [
+    "18bd797c3baaa34a39a8573ec55cac144194b89f"
+  ],
+  "tested_source_commit": "18bd797c3baaa34a39a8573ec55cac144194b89f",
+  "delivery_metadata_commit": "6e0abd4b97fe2fae72e53a4f359bf8b74bf5fdd6",
+  "branch": "codex/pc1x-179-readonly-raw-json-snapshot",
+  "pull_request_status": "Local branch not published to origin; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review_read_only_snapshot",
+    "independent_review": false,
+    "candidate_count": 56,
+    "write_allowlist_count": 0,
+    "max_layers": 4,
+    "max_candidate_observations": 224,
+    "sample_frame4_observations": 224,
+    "sample_frame1_observations": 56,
+    "raw_output_limit_bytes": 65536,
+    "raw_output_requires_explicit_user_action": true,
+    "registry_export_remains_metadata_only": true,
+    "raw_frame_included": false,
+    "semantic_values_or_edit_permissions_added": false,
+    "private_inputs_accessed_or_published": false,
+    "device_install_midi_sysex_or_physical_test": false,
+    "branch_published": false
+  },
+  "verification": {
+    "focused_android_unit_test": "PASS: ExternalPatchPreviewTest.",
+    "schema_test": "PASS: Draft 2020-12 schema and four valid/negative contract tests.",
+    "queue_test_after_delivery_update": "PASS: 3 tests.",
+    "gate_command": "python tools/run_task_checks.py --base a0a762b17a1fb308da79916c144e5d571c6bc37a",
+    "gate": "PASS 12/12 checks, full scope, dirty=false, on 18bd797c3baaa34a39a8573ec55cac144194b89f.",
+    "gate_python": "554 tests, 2 skipped.",
+    "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug and :app:assembleDebugAndroidTest.",
+    "compose_runtime": "NOT RUN; no emulator or device test was requested or performed.",
+    "ci": "NOT RUN.",
+    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\opencode\\pc1x-checks-0q4pvafe",
+    "independent_review": "NOT AVAILABLE; self-review only."
+  },
+  "limits": [
+    "Raw bytes are observations at catalog candidate coordinates, not semantic parameter values.",
+    "Model, OS, Program identity, interpretation, units, domain, compatibility and write capability remain UNKNOWN.",
+    "No real Program/dump or device was used; Compose runtime and PC1X behavior were not verified.",
+    "The feature does not create a serializer, installable Program, MIDI/SysEx output or editing capability."
+  ],
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-179-explicit-readonly-observation-snapshot.md",
+      "storage": "git",
+      "bytes": 2762,
+      "sha256": "0aa836760847115cea8374e57eb93fefac69ef8cccf83723575126bae8916090"
+    },
+    {
+      "path": "coordination/results/PC1X-179/REPORT.md",
+      "storage": "git",
+      "bytes": 2095,
+      "sha256": "b534a45b86148afafc7bea82db13ff9f125353d5d93f198e19ceffaf729df35b"
+    },
+    {
+      "path": "coordination/reviews/PC1X-179.md",
+      "storage": "git",
+      "bytes": 1064,
+      "sha256": "6f58d4fc30736440ed3ce432a9ef5b14c6554e2f071a4d5390b0a46cede95b21"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 207554,
+      "sha256": "f5b837e40d8623532b8b8ac62715bf1e1ab0cef802a59cb5248876b1e582984c"
+    },
+    {
+      "path": "schemas/pc1x-readonly-observation-snapshot-v1.schema.json",
+      "storage": "git",
+      "bytes": 4038,
+      "sha256": "93534d4679cc83bd7746ba0d3742a9425816d46b3ff10dc19c0e64010b51daa0"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreview.kt",
+      "storage": "git",
+      "bytes": 11582,
+      "sha256": "7883108a484a8b9e070a02f10440fdad9fad06e7f77bf52c818d598da60d6704"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "storage": "git",
+      "bytes": 23667,
+      "sha256": "91688a3c8edbdeb0c20c6e2224cff728638f24a73cf913a3ac6f5519bf5c100a"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExternalPatchPreviewTest.kt",
+      "storage": "git",
+      "bytes": 14897,
+      "sha256": "c73416fe4e73f19c32603e5382b4dc130911d70d8bc8de39044c9f4d93148a2d"
+    },
+    {
+      "path": "tests/test_pc1x_readonly_observation_snapshot_schema.py",
+      "storage": "git",
+      "bytes": 3450,
+      "sha256": "61760e8db03dbbf9792053bef18681e82a1a3c8c2a3da05316a23145478adbc3"
+    }
+  ]
+}
