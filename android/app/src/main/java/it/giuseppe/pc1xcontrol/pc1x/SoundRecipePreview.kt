@@ -5,11 +5,23 @@ import org.json.JSONObject
 
 /** Validates an untrusted research recipe and reports only a blocked, read-only plan. */
 internal object SoundRecipePreview {
+    enum class FrameBindingStatus {
+        UNBOUND_RECIPE_V01,
+        NO_LOCAL_SNAPSHOT,
+        FRAME_HASH_MISMATCH,
+        LAYER_COUNT_MISMATCH,
+        MATCHED_FRAME_BYTES_ONLY,
+    }
+
     enum class RawReferenceStatus {
         NO_LOCAL_SNAPSHOT,
         UNKNOWN_RECIPE_ID,
         NO_CANDIDATE_OBSERVATION,
         UNBOUND_CANDIDATE_ID_ONLY,
+        FRAME_HASH_MISMATCH,
+        LAYER_COUNT_MISMATCH,
+        RECIPE_LAYER_NOT_PRESENT,
+        BOUND_CANDIDATE_RAW_LAYER,
     }
 
     data class Parameter(
@@ -18,6 +30,7 @@ internal object SoundRecipePreview {
         val evidenceStatusClaim: String,
         val catalogStatus: String,
         val proofNeeded: String?,
+        val layerIndex: Int?,
         val rawReferenceStatus: RawReferenceStatus,
         val localRawReferences: List<ExternalPatchPreview.Snapshot.CandidateRawReference>,
     )
@@ -30,6 +43,10 @@ internal object SoundRecipePreview {
         val parameters: List<Parameter>,
         val referenceFrameSha256: String? = null,
         val referenceFrameLayers: Int? = null,
+        val schemaVersion: String? = null,
+        val sourceProgramSha256: String? = null,
+        val sourceProgramLayers: Int? = null,
+        val frameBindingStatus: FrameBindingStatus? = null,
     ) {
         val canPreview: Boolean get() = errors.isEmpty()
         val canApply: Boolean get() = false
@@ -50,6 +67,7 @@ internal object SoundRecipePreview {
 
     private fun fail(message: String): Nothing = throw InvalidRecipe(message)
     private fun fields(value: JSONObject): Set<String> = value.keys().asSequence().toSet()
+    private data class SourceProgram(val sha256: String, val layers: Int)
 
     private fun checkFields(
         value: JSONObject,
@@ -113,15 +131,30 @@ internal object SoundRecipePreview {
         }
     }
 
+    private fun parseSourceProgram(value: JSONObject): SourceProgram {
+        checkFields(value, setOf("sha256", "layer_count"), setOf("sha256", "layer_count"), "source_program")
+        val hash = string(value, "sha256", "source_program", 64)
+        if (!hash.matches(Regex("[a-f0-9]{64}"))) fail("Invalid source_program.sha256")
+        val count = finiteNumber(value.opt("layer_count"), "source_program.layer_count").toDouble()
+        if (count % 1.0 != 0.0 || count !in 1.0..4.0) fail("Invalid source_program.layer_count")
+        return SourceProgram(hash, count.toInt())
+    }
+
     private fun parseParameter(
         value: JSONObject,
         catalogById: Map<String, ParameterCandidate>,
         referenceSnapshot: ExternalPatchPreview.Snapshot?,
+        schemaVersion: String,
+        sourceProgram: SourceProgram?,
+        frameBindingStatus: FrameBindingStatus,
     ): Parameter {
+        val allowedFields = parameterFields + if (schemaVersion == "0.2") setOf("layer_index") else emptySet()
+        val requiredFields = setOf("id", "value", "evidence_status") +
+            if (schemaVersion == "0.2") setOf("layer_index") else emptySet()
         checkFields(
             value,
-            parameterFields,
-            setOf("id", "value", "evidence_status"),
+            allowedFields,
+            requiredFields,
             "parameter",
         )
         val id = string(value, "id", "parameter", 256, nonBlank = true)
@@ -147,17 +180,46 @@ internal object SoundRecipePreview {
         if (minimum != null && maximum != null && minimum.toDouble() > maximum.toDouble()) {
             fail("parameter.minimum exceeds parameter.maximum")
         }
-        val candidate = catalogById[id]
-        val rawReferences = if (candidate != null && referenceSnapshot != null) {
-            referenceSnapshot.candidateRawReferences(id)
+        val layerIndex = if (schemaVersion == "0.2") {
+            val rawLayerIndex = finiteNumber(value.opt("layer_index"), "parameter.layer_index").toDouble()
+            if (rawLayerIndex % 1.0 != 0.0 || rawLayerIndex !in 0.0..3.0) {
+                fail("Invalid parameter.layer_index")
+            }
+            rawLayerIndex.toInt()
         } else {
-            emptyList()
+            null
         }
-        val rawReferenceStatus = when {
-            candidate == null -> RawReferenceStatus.UNKNOWN_RECIPE_ID
-            referenceSnapshot == null -> RawReferenceStatus.NO_LOCAL_SNAPSHOT
-            rawReferences.isEmpty() -> RawReferenceStatus.NO_CANDIDATE_OBSERVATION
-            else -> RawReferenceStatus.UNBOUND_CANDIDATE_ID_ONLY
+        val candidate = catalogById[id]
+        val (rawReferenceStatus, rawReferences) = when {
+            candidate == null -> RawReferenceStatus.UNKNOWN_RECIPE_ID to emptyList()
+            schemaVersion == "0.1" && referenceSnapshot == null ->
+                RawReferenceStatus.NO_LOCAL_SNAPSHOT to emptyList()
+            schemaVersion == "0.1" -> {
+                val references = requireNotNull(referenceSnapshot).candidateRawReferences(id)
+                if (references.isEmpty()) {
+                    RawReferenceStatus.NO_CANDIDATE_OBSERVATION to emptyList()
+                } else {
+                    RawReferenceStatus.UNBOUND_CANDIDATE_ID_ONLY to references
+                }
+            }
+            layerIndex!! >= requireNotNull(sourceProgram).layers ->
+                RawReferenceStatus.RECIPE_LAYER_NOT_PRESENT to emptyList()
+            referenceSnapshot == null ->
+                RawReferenceStatus.NO_LOCAL_SNAPSHOT to emptyList()
+            frameBindingStatus == FrameBindingStatus.FRAME_HASH_MISMATCH ->
+                RawReferenceStatus.FRAME_HASH_MISMATCH to emptyList()
+            frameBindingStatus == FrameBindingStatus.LAYER_COUNT_MISMATCH ->
+                RawReferenceStatus.LAYER_COUNT_MISMATCH to emptyList()
+            else -> {
+                val layerNumber = layerIndex + 1
+                val reference = referenceSnapshot.candidateRawReferences(id)
+                    .firstOrNull { it.layerNumber == layerNumber }
+                if (reference == null) {
+                    RawReferenceStatus.NO_CANDIDATE_OBSERVATION to emptyList()
+                } else {
+                    RawReferenceStatus.BOUND_CANDIDATE_RAW_LAYER to listOf(reference)
+                }
+            }
         }
         return Parameter(
             id = id,
@@ -169,6 +231,7 @@ internal object SoundRecipePreview {
                 "Unknown ID · unmapped and read-only"
             },
             proofNeeded = candidate?.missingProof,
+            layerIndex = layerIndex,
             rawReferenceStatus = rawReferenceStatus,
             localRawReferences = rawReferences,
         )
@@ -188,13 +251,19 @@ internal object SoundRecipePreview {
             return Report(listOf("Invalid JSON recipe"), null, null, null, emptyList())
         }
         return try {
+            val schemaVersion = root.opt("schema_version") as? String
+                ?: fail("Unsupported recipe schema version")
+            if (schemaVersion !in setOf("0.1", "0.2")) fail("Unsupported recipe schema version")
+            val allowedRootFields = rootFields + if (schemaVersion == "0.2") setOf("source_program") else emptySet()
+            val requiredRootFields = setOf(
+                "schema_version", "target", "name", "installability", "parameters", "evidence",
+            ) + if (schemaVersion == "0.2") setOf("source_program") else emptySet()
             checkFields(
                 root,
-                rootFields,
-                setOf("schema_version", "target", "name", "installability", "parameters", "evidence"),
+                allowedRootFields,
+                requiredRootFields,
                 "recipe",
             )
-            if (root.opt("schema_version") != "0.1") fail("Unsupported recipe schema version")
             val target = root.optJSONObject("target") ?: fail("Invalid recipe.target")
             checkFields(target, setOf("model", "os_version"), setOf("model", "os_version"), "target")
             if (string(target, "model", "target", 128) != "Kurzweil PC1X") {
@@ -217,6 +286,19 @@ internal object SoundRecipePreview {
                 val metadata = root.optJSONObject("sysex_metadata") ?: fail("Invalid recipe.sysex_metadata")
                 parseMetadata(metadata)
             }
+            val sourceProgram = if (schemaVersion == "0.2") {
+                val source = root.optJSONObject("source_program") ?: fail("Invalid recipe.source_program")
+                parseSourceProgram(source)
+            } else {
+                null
+            }
+            val frameBindingStatus = when {
+                schemaVersion == "0.1" -> FrameBindingStatus.UNBOUND_RECIPE_V01
+                referenceSnapshot == null -> FrameBindingStatus.NO_LOCAL_SNAPSHOT
+                sourceProgram?.sha256 != referenceSnapshot.sha256 -> FrameBindingStatus.FRAME_HASH_MISMATCH
+                sourceProgram.layers != referenceSnapshot.layers -> FrameBindingStatus.LAYER_COUNT_MISMATCH
+                else -> FrameBindingStatus.MATCHED_FRAME_BYTES_ONLY
+            }
             val parametersArray = root.optJSONArray("parameters") ?: fail("Invalid recipe.parameters")
             if (parametersArray.length() > MAX_PARAMETERS) fail("Too many recipe parameters")
             val catalogById = catalog.candidates.associateBy { it.id }
@@ -224,7 +306,9 @@ internal object SoundRecipePreview {
             val seenIds = mutableSetOf<String>()
             for (index in 0 until parametersArray.length()) {
                 val row = parametersArray.optJSONObject(index) ?: fail("Invalid parameter entry")
-                val parsed = parseParameter(row, catalogById, referenceSnapshot)
+                val parsed = parseParameter(
+                    row, catalogById, referenceSnapshot, schemaVersion, sourceProgram, frameBindingStatus,
+                )
                 if (!seenIds.add(parsed.id)) fail("Duplicate parameter ID")
                 parameters += parsed
             }
@@ -236,6 +320,10 @@ internal object SoundRecipePreview {
                 parameters = parameters,
                 referenceFrameSha256 = referenceSnapshot?.sha256,
                 referenceFrameLayers = referenceSnapshot?.layers,
+                schemaVersion = schemaVersion,
+                sourceProgramSha256 = sourceProgram?.sha256,
+                sourceProgramLayers = sourceProgram?.layers,
+                frameBindingStatus = frameBindingStatus,
             )
         } catch (error: InvalidRecipe) {
             Report(listOf(error.userMessage), null, null, null, emptyList())

@@ -472,11 +472,40 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                 Text("Recipe: ${report.name} · claimed OS ${report.osVersionClaim} (unverified)")
                 report.description?.takeIf { it.isNotBlank() }?.let { Text(it) }
                 Text("OS, values, evidence, and metadata are unverified recipe claims; this preview establishes structure only.")
-                if (report.referenceFrameSha256 == null) {
-                    Text("No local raw-reference snapshot selected; no current-value comparison or diff.")
+                if (report.schemaVersion == "0.1") {
+                    if (report.referenceFrameSha256 == null) {
+                        Text("No local raw-reference snapshot selected; no current-value comparison or diff.")
+                    } else {
+                        Text("Separate local raw-reference frame · ${report.referenceFrameLayers} layer(s) · SHA-256 ${report.referenceFrameSha256}")
+                        Text("This frame is not bound to the recipe source. The recipe has no per-parameter layer scope; no semantic or raw comparison/diff is performed.")
+                    }
                 } else {
-                    Text("Separate local raw-reference frame · ${report.referenceFrameLayers} layer(s) · SHA-256 ${report.referenceFrameSha256}")
-                    Text("This frame is not bound to the recipe source. The recipe has no per-parameter layer scope; no semantic or raw comparison/diff is performed.")
+                    Text(
+                        "Recipe source frame claim · SHA-256 ${report.sourceProgramSha256} · " +
+                            "${report.sourceProgramLayers} layer(s)",
+                    )
+                    Text(
+                        if (report.referenceFrameSha256 == null) {
+                            "Local snapshot SHA-256 · none selected"
+                        } else {
+                            "Local snapshot · ${report.referenceFrameLayers} layer(s) · SHA-256 ${report.referenceFrameSha256}"
+                        },
+                    )
+                    Text(
+                        when (report.frameBindingStatus) {
+                            SoundRecipePreview.FrameBindingStatus.NO_LOCAL_SNAPSHOT ->
+                                "Frame binding unavailable · no local snapshot; no raw bytes attributed."
+                            SoundRecipePreview.FrameBindingStatus.FRAME_HASH_MISMATCH ->
+                                "Frame binding rejected · SHA-256 mismatch; no raw bytes attributed."
+                            SoundRecipePreview.FrameBindingStatus.LAYER_COUNT_MISMATCH ->
+                                "Frame binding rejected · layer-count mismatch; no raw bytes attributed."
+                            SoundRecipePreview.FrameBindingStatus.MATCHED_FRAME_BYTES_ONLY ->
+                                "Frame SHA-256 and layer count match · byte identity only; Program identity, OS, semantics and editability remain UNKNOWN."
+                            SoundRecipePreview.FrameBindingStatus.UNBOUND_RECIPE_V01, null ->
+                                "Frame binding unavailable."
+                        },
+                    )
+                    Text("No recipe-value comparison, semantic/raw diff, or staging is performed.")
                 }
                 if (report.parameters.isEmpty()) Text("No parameter entries in this recipe.")
                 report.parameters.forEach { parameter ->
@@ -496,6 +525,20 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                                     "Unbound local candidate raw reference · layer ${reference.layerNumber} · " +
                                         "body offsets ${reference.bodyOffsets.joinToString()} · ${reference.bytesHex} · " +
                                         "not a recipe source value; no comparison",
+                                )
+                            }
+                        SoundRecipePreview.RawReferenceStatus.FRAME_HASH_MISMATCH ->
+                            Text("Candidate raw not attributed · recipe source SHA-256 does not match the selected frame")
+                        SoundRecipePreview.RawReferenceStatus.LAYER_COUNT_MISMATCH ->
+                            Text("Candidate raw not attributed · recipe and selected-frame layer counts differ")
+                        SoundRecipePreview.RawReferenceStatus.RECIPE_LAYER_NOT_PRESENT ->
+                            Text("Candidate raw unavailable · recipe-declared layer index ${parameter.layerIndex} is outside its declared source layer count")
+                        SoundRecipePreview.RawReferenceStatus.BOUND_CANDIDATE_RAW_LAYER ->
+                            parameter.localRawReferences.forEach { reference ->
+                                Text(
+                                    "Candidate raw · recipe layer index ${parameter.layerIndex} · " +
+                                        "frame layer ${reference.layerNumber} · body offsets ${reference.bodyOffsets.joinToString()} · " +
+                                        "${reference.bytesHex} · SHA-256 binding proves byte identity only; not a semantic value",
                                 )
                             }
                     }

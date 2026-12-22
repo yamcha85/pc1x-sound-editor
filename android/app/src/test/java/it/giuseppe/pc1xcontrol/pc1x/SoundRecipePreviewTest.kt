@@ -26,6 +26,25 @@ class SoundRecipePreviewTest {
         .put("parameters", parameters)
         .put("evidence", JSONArray().put("synthetic-test-fixture"))
 
+    private fun recipeV02(
+        sourceHash: String,
+        layerCount: Int,
+        parameters: JSONArray = JSONArray().put(
+            JSONObject()
+                .put("id", catalog.candidates.first().id)
+                .put("value", 42)
+                .put("evidence_status", "hypothesis")
+                .put("layer_index", 0),
+        ),
+    ) = JSONObject()
+        .put("schema_version", "0.2")
+        .put("target", JSONObject().put("model", "Kurzweil PC1X").put("os_version", "1.01"))
+        .put("name", "Local research recipe v0.2")
+        .put("installability", "research_only")
+        .put("source_program", JSONObject().put("sha256", sourceHash).put("layer_count", layerCount))
+        .put("parameters", parameters)
+        .put("evidence", JSONArray().put("synthetic-test-fixture"))
+
     @Test
     fun validResearchRecipeProducesOnlyBlockedReadOnlyPlan() {
         val unknownId = "not-in-the-catalog"
@@ -110,6 +129,159 @@ class SoundRecipePreviewTest {
         assertEquals(SoundRecipePreview.RawReferenceStatus.UNBOUND_CANDIDATE_ID_ONLY, report.parameters.single().rawReferenceStatus)
         assertEquals(listOf(1), report.parameters.single().localRawReferences.map { it.layerNumber })
         assertFalse(report.canApply)
+    }
+
+    @Test
+    fun v02ExactFrameBindingShowsOnlyTheDeclaredZeroBasedLayer() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame4\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val original = frame.copyOf()
+        val candidate = catalog.candidates.first()
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val session = OfflineEditSession.open(frame)
+        val parameter = JSONObject()
+            .put("id", candidate.id)
+            .put("value", 42)
+            .put("evidence_status", "hypothesis")
+            .put("layer_index", 2)
+
+        val report = SoundRecipePreview.inspect(
+            recipeV02(snapshot.sha256, 4, JSONArray().put(parameter)).toString(),
+            catalog,
+            snapshot,
+        )
+
+        assertTrue(report.errors.toString(), report.canPreview)
+        assertFalse(report.canApply)
+        assertEquals(SoundRecipePreview.FrameBindingStatus.MATCHED_FRAME_BYTES_ONLY, report.frameBindingStatus)
+        assertEquals(snapshot.sha256, report.sourceProgramSha256)
+        assertEquals(4, report.sourceProgramLayers)
+        val row = report.parameters.single()
+        assertEquals(2, row.layerIndex)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.BOUND_CANDIDATE_RAW_LAYER, row.rawReferenceStatus)
+        assertEquals(listOf(3), row.localRawReferences.map { it.layerNumber })
+        val expected = requireNotNull(session.candidateRawBytes(candidate, 3))
+        assertEquals(expected.bodyOffsets, row.localRawReferences.single().bodyOffsets)
+        assertEquals(expected.bytes.joinToString(" ") { "%02X".format(it) }, row.localRawReferences.single().bytesHex)
+        assertArrayEquals(original, frame)
+        assertTrue(session.compare().differences.isEmpty())
+        assertFalse(session.undo())
+    }
+
+    @Test
+    fun v02HashAndLayerCountMismatchNeverAttributeRawBytes() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame4\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val mismatchHash = if (snapshot.sha256 == "0".repeat(64)) "1".repeat(64) else "0".repeat(64)
+
+        val hashMismatch = SoundRecipePreview.inspect(
+            recipeV02(mismatchHash, 4).toString(), catalog, snapshot,
+        )
+        assertTrue(hashMismatch.errors.toString(), hashMismatch.canPreview)
+        assertEquals(SoundRecipePreview.FrameBindingStatus.FRAME_HASH_MISMATCH, hashMismatch.frameBindingStatus)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.FRAME_HASH_MISMATCH, hashMismatch.parameters.single().rawReferenceStatus)
+        assertTrue(hashMismatch.parameters.single().localRawReferences.isEmpty())
+        assertFalse(hashMismatch.canApply)
+
+        val countMismatch = SoundRecipePreview.inspect(
+            recipeV02(snapshot.sha256, 1).toString(), catalog, snapshot,
+        )
+        assertTrue(countMismatch.errors.toString(), countMismatch.canPreview)
+        assertEquals(SoundRecipePreview.FrameBindingStatus.LAYER_COUNT_MISMATCH, countMismatch.frameBindingStatus)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.LAYER_COUNT_MISMATCH, countMismatch.parameters.single().rawReferenceStatus)
+        assertTrue(countMismatch.parameters.single().localRawReferences.isEmpty())
+        assertFalse(countMismatch.canApply)
+
+        val noSnapshot = SoundRecipePreview.inspect(
+            recipeV02("a".repeat(64), 4).toString(), catalog,
+        )
+        assertTrue(noSnapshot.errors.toString(), noSnapshot.canPreview)
+        assertEquals(SoundRecipePreview.FrameBindingStatus.NO_LOCAL_SNAPSHOT, noSnapshot.frameBindingStatus)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.NO_LOCAL_SNAPSHOT, noSnapshot.parameters.single().rawReferenceStatus)
+        assertTrue(noSnapshot.parameters.single().localRawReferences.isEmpty())
+    }
+
+    @Test
+    fun v02AbsentDeclaredLayerAndUnknownIdHaveNoRawAttribution() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame1\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val absentLayer = JSONObject()
+            .put("id", catalog.candidates.first().id)
+            .put("value", 42)
+            .put("evidence_status", "hypothesis")
+            .put("layer_index", 1)
+        val unknownId = JSONObject()
+            .put("id", "not-in-the-catalog")
+            .put("value", 42)
+            .put("evidence_status", "hypothesis")
+            .put("layer_index", 0)
+
+        val report = SoundRecipePreview.inspect(
+            recipeV02(
+                snapshot.sha256,
+                1,
+                JSONArray().put(absentLayer).put(unknownId),
+            ).toString(),
+            catalog,
+            snapshot,
+        )
+
+        assertTrue(report.errors.toString(), report.canPreview)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.RECIPE_LAYER_NOT_PRESENT, report.parameters[0].rawReferenceStatus)
+        assertTrue(report.parameters[0].localRawReferences.isEmpty())
+        assertEquals(SoundRecipePreview.RawReferenceStatus.UNKNOWN_RECIPE_ID, report.parameters[1].rawReferenceStatus)
+        assertTrue(report.parameters[1].localRawReferences.isEmpty())
+        assertFalse(report.canApply)
+    }
+
+    @Test
+    fun v02RequiresDedicatedSourceHashAndStrictLayerFields() {
+        val valid = recipeV02("a".repeat(64), 1)
+        assertFalse(SoundRecipePreview.inspect(valid.put("schema_version", "0.3").toString(), catalog).canPreview)
+
+        val noSourceHash = recipeV02("a".repeat(64), 1)
+            .put("source_program", JSONObject().put("layer_count", 1))
+            .put("sysex_metadata", JSONObject().put("sha256", "a".repeat(64)))
+        assertFalse(SoundRecipePreview.inspect(noSourceHash.toString(), catalog).canPreview)
+
+        val uppercaseHash = recipeV02("A".repeat(64), 1)
+        assertFalse(SoundRecipePreview.inspect(uppercaseHash.toString(), catalog).canPreview)
+
+        val invalidLayerCount = recipeV02("a".repeat(64), 5)
+        assertFalse(SoundRecipePreview.inspect(invalidLayerCount.toString(), catalog).canPreview)
+
+        val missingLayerIndex = recipeV02(
+            "a".repeat(64), 1,
+            JSONArray().put(JSONObject()
+                .put("id", catalog.candidates.first().id)
+                .put("value", 42)
+                .put("evidence_status", "hypothesis")),
+        )
+        assertFalse(SoundRecipePreview.inspect(missingLayerIndex.toString(), catalog).canPreview)
+
+        val badLayerIndex = recipeV02(
+            "a".repeat(64), 1,
+            JSONArray().put(JSONObject()
+                .put("id", catalog.candidates.first().id)
+                .put("value", 42)
+                .put("evidence_status", "hypothesis")
+                .put("layer_index", 4)),
+        )
+        assertFalse(SoundRecipePreview.inspect(badLayerIndex.toString(), catalog).canPreview)
+
+        val extraSourceProperty = recipeV02("a".repeat(64), 1)
+            .getJSONObject("source_program")
+            .put("program_identity", "claimed-name")
+        val unexpected = recipeV02("a".repeat(64), 1).put("source_program", extraSourceProperty)
+        assertFalse(SoundRecipePreview.inspect(unexpected.toString(), catalog).canPreview)
     }
 
     @Test
