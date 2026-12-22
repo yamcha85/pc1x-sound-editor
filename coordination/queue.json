@@ -4126,7 +4126,7 @@
       "id": "PC1X-187",
       "title": "Ricetta v0.2: parametri ripetuti su layer distinti",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-185",
         "PC1X-186"
@@ -4137,11 +4137,15 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-22T17:27:05Z",
       "claimed_at_utc": "2026-12-22T17:27:05Z",
-      "updated_at_utc": "2026-12-22T17:27:05Z",
-      "submitted_at_utc": null,
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-22T17:30:20Z",
+      "submitted_at_utc": "2026-12-22T17:30:20Z",
+      "completed_at_utc": "2026-12-22T17:30:20Z",
       "result_branch": "codex/pc1x-187-multilayer-recipe",
-      "task_start_commit": "11dedceb652c5dfe5801006da74b3e880028293d"
+      "task_start_commit": "11dedceb652c5dfe5801006da74b3e880028293d",
+      "claim_commit": "3cbb04f",
+      "result_commit": "68f7164967d970b7925060f31ebbf057fd24c0a2",
+      "review_file": "coordination/reviews/PC1X-187.md",
+      "review_note": "Accepted in self-review, non-independent. v0.2 accepts same ID on distinct layers, rejects repeated ID/layer; v0.1 unchanged. Full gate PASS 12/12 on 68f7164; Python 564, 2 skips; Android build and unit tests PASS. Synthetic only, no runtime, hardware or write."
     }
   ]
 }
