@@ -1483,6 +1483,26 @@
       "blocking_reason": null,
       "result_commit": "b6545884d5082def98bd8b80e734e6ded6f48b6d",
       "evidence": "NO-GO per criterio: una scansione OS 1.01 produce 35 decode candidate +60, nessuno confermato come codice o ancorato; root/tracing 0, FX-B 18 non verificato. Input hash invariato; gate metadata-only PASS 3/3 (full suite/Android NOT RUN). Self-review, nessuna review indipendente; zero promozioni/replay/hardware."
+    },
+    {
+      "id": "C-PC1X-094",
+      "title": "Origine OS 1.01 del selettore candidato verso la lookup famiglia 133",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["PC1X-106", "PC1X-108", "PC1X-153"],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-094-keymap-source-os101.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-094",
+      "created_at_utc": "2026-12-22T12:36:36Z",
+      "claimed_at_utc": "2026-12-22T12:36:36Z",
+      "updated_at_utc": "2026-12-22T12:36:36Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": "codex/c-pc1x-094-keymap-source-os101",
+      "task_start_commit": "b7e48e598af9bf2b26bebd6c98e3d7808ea23e43",
+      "preregistration_commit": null,
+      "result_commit": null,
+      "evidence": null
     }
   ]
 }
