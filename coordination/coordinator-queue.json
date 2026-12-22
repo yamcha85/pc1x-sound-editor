@@ -1508,7 +1508,7 @@
       "id": "C-PC1X-095",
       "title": "Audit storico readback FX e restore",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-152",
         "PC1X-159"
@@ -1518,11 +1518,13 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-095",
       "created_at_utc": "2026-12-22T19:00:37Z",
       "claimed_at_utc": "2026-12-22T19:00:37Z",
-      "updated_at_utc": "2026-12-22T19:00:37Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-22T19:01:29Z",
+      "completed_at_utc": "2026-12-22T19:01:29Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-095-historical-fx-audit",
-      "task_start_commit": "0a42ea6360acf7d9d4e36ea08aa4c794f099bdde"
+      "task_start_commit": "0a42ea6360acf7d9d4e36ea08aa4c794f099bdde",
+      "result_commit": "0476bd9",
+      "evidence": "Self-review non indipendente: tre frame originali con pin verificati, readback storico diverso a frame 94/1417, restore identico; audit PC1X-152 conferma unico byte body+60 0E→10. Valore display non letto; nessuna promozione o nuova operazione hardware."
     }
   ]
 }

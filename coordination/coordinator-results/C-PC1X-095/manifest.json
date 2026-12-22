@@ -1,0 +1,37 @@
+{
+  "task": "C-PC1X-095",
+  "task_start_commit": "0a42ea6360acf7d9d4e36ea08aa4c794f099bdde",
+  "claim_commit": "0476bd9",
+  "results": {
+    "status": "GO_SCOPED_HISTORICAL_READBACK",
+    "display_value": "UNKNOWN",
+    "independent_review": false,
+    "allowlist_promotions": 0,
+    "new_hardware_actions": false
+  },
+  "verification": {
+    "pinned_frames": "3/3 match before and after read, 1419 bytes",
+    "frame_differences": [
+      94,
+      1417
+    ],
+    "restore": "byte-identical",
+    "body_change": "PC1X-152 audit: only body+60 0E to 10",
+    "limitations": "No display value, audio, domain or general write capability established"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-095-historical-fx-audit.md",
+      "storage": "git",
+      "bytes": 1165,
+      "sha256": "4e556fad053a578340ce271a2ea5a9354abbb43facf43d271852cf19bb39e3f7"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-095/REPORT.md",
+      "storage": "git",
+      "bytes": 1802,
+      "sha256": "c5faf99796adf9898cdb0cb3a89deae8e84e595bad5ec77b771ff204c4c66c6a"
+    }
+  ]
+}
