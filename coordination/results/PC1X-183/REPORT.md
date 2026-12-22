@@ -8,9 +8,11 @@ La patch `dry_run` conserva un’azione UI distinta. Non sono stati modificati c
 
 ## Verifica
 
-L'ultimo incremento mostra anche il `missing_proof` già presente nel catalogo per gli ID riconosciuti. È stato aggiunto dopo il gate sul commit `71faeb68f570047b06a809f798a0f6b2adf055c5`; il gate completo sul codice aggiornato è in corso e il suo risultato va registrato prima dell'accettazione.
+- `python tools/run_task_checks.py --base c0c38396303472b1df82d66bfb5154bfb966cd89`: **PASS 12/12**, full scope, sul gate HEAD `7053a49efe2c57447813b1b69ec763354de1b762`, working tree pulito.
+- Suite Python: `tests=554`, `skipped=2`; compilazione e controlli catalogo/dipendenze: PASS.
+- Android: `testDebugUnitTest`, `assembleDebug` e `assembleDebugAndroidTest`: PASS. APK strumentale compilato; nessun emulatore o tablet eseguito. I test JVM includono i casi positivi/negativi di `SoundRecipePreviewTest`.
 
-Nessuna recipe reale è stata importata. Nessun Program è stato modificato o confrontato; nessun diff semantico/raw, export installabile, MIDI/SysEx, installazione o prova hardware. La review finale e lo stato di accettazione restano in attesa del gate aggiornato; branch locale non pubblicato e stato PR non verificato.
+Self-review accettata, non indipendente. Nessuna recipe reale è stata importata. Nessun Program è stato modificato o confrontato; nessun diff semantico/raw, export installabile, MIDI/SysEx, installazione o prova hardware. Branch locale non pubblicato e stato PR non verificato.
 
 ## Ostacolo residuo
 
