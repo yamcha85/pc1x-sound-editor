@@ -4060,7 +4060,7 @@
       "id": "PC1X-184",
       "title": "Riferimento raw locale nella preview recipe research_only",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": ["PC1X-176", "PC1X-179", "PC1X-183"],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-184-recipe-source-raw-preflight.md",
@@ -4068,15 +4068,15 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-22T12:14:26Z",
       "claimed_at_utc": "2026-12-22T12:14:26Z",
-      "updated_at_utc": "2026-12-22T12:22:22Z",
-      "submitted_at_utc": null,
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-22T12:24:47Z",
+      "submitted_at_utc": "2026-12-22T12:24:47Z",
+      "completed_at_utc": "2026-12-22T12:24:47Z",
       "result_branch": "codex/pc1x-184-recipe-source-raw-preflight",
       "task_start_commit": "21a05a2a3aa0d799e09a62f563a0287feeef6ad2",
       "claim_commit": "fa4880696a32a31b4b501e9186c7375092d05a7e",
-      "result_commit": null,
-      "review_file": null,
-      "review_note": null
+      "result_commit": "dc9389c8278201883e1343561f3c288eb48ef317",
+      "review_file": "coordination/reviews/PC1X-184.md",
+      "review_note": "Accepted in self-review, non-independent. Recipe preview shows exact candidate raw observations by layer only as unbound local snapshot references; no source binding, comparison, diff or apply. Synthetic JVM tests 23/23; full gate PASS 12/12 on dc9389c (Python tests=554, skipped=2; Android PASS). Gate dirty only due untracked result docs at test time. No emulator/runtime, real Program, CI, write, MIDI/SysEx or install."
     }
   ]
 }
