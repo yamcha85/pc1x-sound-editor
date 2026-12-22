@@ -13,7 +13,7 @@ Stato noto: il catalogo Android ha candidati non semantici/read-only; l’allowl
 1. Aggiungere un validator Kotlin locale per ricette JSON v0.1, riusando `StrictProposalJson` e rispettando dimensione/nidificazione limitate, chiavi ammesse, tipi e campi richiesti dello schema.
 2. Accettare per questa preview solo `installability: research_only`; rifiutare gli altri livelli senza degradarli o convertirli in uno stato meno restrittivo. Tutti i campi `evidence_status`, range, OS, identità, valori e metadati restano dichiarazioni non verificate della ricetta.
 3. Collegare un’azione UI esplicita “Preview research recipe” al JSON incollato/importato localmente. Separarla dalla preview patch `dry_run`, preservandone il comportamento.
-4. Produrre solo un piano diagnostico: elencare ogni ID e valore dichiarato come input non attendibile, indicare se l’ID corrisponde a un candidato catalogato (sempre `candidate_read_only`) o è sconosciuto, e spiegare che semantica/dominio/capability non sono verificati. Non usare il valore per una scrittura o un diff.
+4. Produrre solo un piano diagnostico: elencare ogni ID e valore dichiarato come input non attendibile, indicare se l’ID corrisponde a un candidato catalogato (sempre `candidate_read_only`) o è sconosciuto, mostrare l’eventuale nota `missing_proof` già presente nel catalogo e spiegare che semantica/dominio/capability non sono verificati. Non dedurre prove mancanti per gli ID sconosciuti; non usare il valore per una scrittura o un diff.
 5. Test JVM positivi e negativi per schema, tipo/chiavi/duplicati, stato di installabilità non supportato, ID noti/sconosciuti e conservazione fail-closed. Testare che la preview patch esistente non cambi.
 
 ## Limiti di sicurezza e criteri di arresto
