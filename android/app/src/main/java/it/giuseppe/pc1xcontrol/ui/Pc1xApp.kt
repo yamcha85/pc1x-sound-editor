@@ -406,6 +406,7 @@ internal fun Pc1xApp(controller: Pc1xController, inspection: SoundInspectionView
                     }
                     ParameterCatalogPanel(
                         importedSession = (importedProgram as? ResearchProgramImport.Result.Success)?.session,
+                        inspectionReport = inspection.state.report,
                     )
                 }
                 if (showSoundInspection) {

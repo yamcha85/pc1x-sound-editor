@@ -3966,6 +3966,23 @@
       "result_commit": "18bd797c3baaa34a39a8573ec55cac144194b89f",
       "review_file": "coordination/reviews/PC1X-179.md",
       "review_note": "Accepted in self-review, non-independent. Explicit local raw-observation JSON only; synthetic tests and full gate PASS 12/12. No semantic promotion or device proof."
+    },
+    {
+      "id": "PC1X-180",
+      "title": "Proiezione read-only di rapporti PC1X nel catalogo parametri Android",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["PC1X-164", "PC1X-165", "PC1X-177"],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-180-os101-report-catalog-projection.md",
+      "result_dir": "coordination/results/PC1X-180",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-22T08:03:45Z",
+      "claimed_at_utc": "2026-12-22T08:03:45Z",
+      "updated_at_utc": "2026-12-22T08:03:45Z",
+      "result_branch": "codex/pc1x-180-os101-catalog-report-bridge",
+      "task_start_commit": "102638a83b2abf28d1b4d9c28e8a613dc4e318d8",
+      "user_context_decision": "Use the existing PC1X-164 pinned OS 1.01 factory reports as firmware-derived UI reference only; not device readback."
     }
   ]
 }

@@ -35,12 +35,18 @@ import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.ParameterCatalog
 import it.giuseppe.pc1xcontrol.pc1x.ExternalPatchPreview
 import it.giuseppe.pc1xcontrol.pc1x.OfflineEditSession
+import it.giuseppe.pc1xcontrol.pc1x.CatalogReportObservationStatus
+import it.giuseppe.pc1xcontrol.pc1x.ParameterCatalogReportAdapter
+import it.giuseppe.pc1xcontrol.pc1x.SoundInspectionReport
 import java.io.ByteArrayOutputStream
 import java.io.InputStreamReader
 import java.nio.charset.CodingErrorAction
 
 @Composable
-internal fun ParameterCatalogPanel(importedSession: OfflineEditSession? = null) {
+internal fun ParameterCatalogPanel(
+    importedSession: OfflineEditSession? = null,
+    inspectionReport: SoundInspectionReport? = null,
+) {
     val context = LocalContext.current
     val result = remember {
         runCatching { context.assets.open("parameter_catalog.json").bufferedReader(Charsets.UTF_8).use { ParameterCatalog.parse(it.readText()) } }
@@ -69,7 +75,15 @@ internal fun ParameterCatalogPanel(importedSession: OfflineEditSession? = null) 
     val pages = maxOf(1, (filtered.size + 5) / 6)
     val currentPage = page.coerceIn(0, pages - 1)
     val detail = catalog.candidates.firstOrNull { it.id == selected }
-    val layerCount = importedSession?.program?.layers?.size ?: 4
+    val reportLayerCount = inspectionReport?.let {
+        maxOf(it.program.layers.size, it.other?.layers?.size ?: 0)
+    } ?: 0
+    val importedLayerCount = importedSession?.program?.layers?.size ?: 0
+    val layerCount = maxOf(
+        importedLayerCount,
+        reportLayerCount,
+        if (importedLayerCount == 0 && reportLayerCount == 0) 4 else 0,
+    )
     val visibleLayer = layer.coerceIn(1, layerCount)
     Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("PROGRAM PARAMETERS", style = MaterialTheme.typography.headlineSmall)
@@ -87,6 +101,20 @@ internal fun ParameterCatalogPanel(importedSession: OfflineEditSession? = null) 
                     Text("Program identity, model, OS and PC1X applicability remain UNKNOWN.", style = MaterialTheme.typography.bodySmall)
                 }
                 Text("PC2 observations are research evidence, not verified PC1X behavior. OS 1.01 offsets remain candidates; OS 2.02 is unknown.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        inspectionReport?.let { report ->
+            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), shape = RoundedCornerShape(14.dp)) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("IMPORTED INSPECTION REPORT · REFERENCE ONLY", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                    Text("${report.program.name} · ${report.program.model} · OS ${report.program.os} · ${report.program.format}")
+                    Text("Source SHA-256: ${report.program.inputSha256}", style = MaterialTheme.typography.bodySmall)
+                    report.program.provenance.forEach { Text("Provenance: $it", style = MaterialTheme.typography.bodySmall) }
+                    Text("Report context is not a live Program readback or proof of the OS installed on the instrument.", style = MaterialTheme.typography.bodySmall)
+                    if (report.other != null) {
+                        Text("A comparison Program is also present; candidate details keep A and B separate.", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
             }
         }
         Text("LAYER", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -149,11 +177,11 @@ internal fun ParameterCatalogPanel(importedSession: OfflineEditSession? = null) 
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (sideBySide) {
                         CandidateResults(resultItems, selected, onSelect = { selected = it }, modifier = Modifier.weight(0.9f))
-                        detail?.let { CandidateDetail(it, visibleLayer, importedSession, modifier = Modifier.weight(1.1f)) }
+                        detail?.let { CandidateDetail(it, visibleLayer, importedSession, inspectionReport, modifier = Modifier.weight(1.1f)) }
                     } else if (detail == null) {
                         CandidateResults(resultItems, selected, onSelect = { selected = it }, modifier = Modifier.weight(1f))
                     } else {
-                        CandidateDetail(detail, visibleLayer, importedSession, modifier = Modifier.weight(1f))
+                        CandidateDetail(detail, visibleLayer, importedSession, inspectionReport, modifier = Modifier.weight(1f))
                     }
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -220,6 +248,7 @@ private fun CandidateDetail(
     candidate: it.giuseppe.pc1xcontrol.pc1x.ParameterCandidate,
     layer: Int,
     importedSession: OfflineEditSession?,
+    inspectionReport: SoundInspectionReport?,
     modifier: Modifier = Modifier,
 ) {
     Card(modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
@@ -248,6 +277,52 @@ private fun CandidateDetail(
             Text("Ambiguity: ${candidate.ambiguity}")
             Text("Context: ${candidate.context}")
             Text("PC2 samples: ${candidate.samples}")
+            CatalogReportObservations(candidate, layer, inspectionReport)
+        }
+    }
+}
+
+@Composable
+private fun CatalogReportObservations(
+    candidate: it.giuseppe.pc1xcontrol.pc1x.ParameterCandidate,
+    layer: Int,
+    report: SoundInspectionReport?,
+) {
+    if (report == null) return
+    val observations = remember(candidate.id, candidate.width, layer, report) {
+        ParameterCatalogReportAdapter.project(candidate, layer, report)
+    }
+    Text("REPORT VALUES · RAW REFERENCE ONLY", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    if (observations.isEmpty()) {
+        Text("No inspection report selected.")
+        return
+    }
+    observations.forEach { observation ->
+        Column(
+            Modifier.fillMaxWidth().testTag("catalog-report-${candidate.id}-layer-$layer-${observation.role}"),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            Text("${observation.role} · ${observation.programName} · ${observation.model} · OS ${observation.os}")
+            Text("Report layer ${observation.layerNumber} · ${observation.format} · Source SHA-256 ${observation.inputSha256}",
+                style = MaterialTheme.typography.bodySmall)
+            observation.provenance.forEach { Text("Report provenance: $it", style = MaterialTheme.typography.bodySmall) }
+            when (observation.status) {
+                CatalogReportObservationStatus.RAW_OBSERVED -> {
+                    val hex = observation.rawValue!!.toString(16).uppercase().padStart(candidate.width * 2, '0')
+                    Text("Reported raw: 0x$hex · interpretation UNKNOWN")
+                }
+                else -> Text("${observation.status.name.replace('_', ' ')} · ${observation.reason ?: "UNKNOWN"}")
+            }
+            Text("Interpretation: ${observation.interpretationReason}", style = MaterialTheme.typography.bodySmall)
+            Text("Edit domain: ${observation.editingDomainReason}", style = MaterialTheme.typography.bodySmall)
+            Text("Evidence needed: ${observation.evidenceNeeded}", style = MaterialTheme.typography.bodySmall)
+            observation.rawEvidence.forEach { Text("Raw evidence: $it", style = MaterialTheme.typography.bodySmall) }
+            observation.references.forEach { reference ->
+                Text("Report reference (${reference.type.wire}): ${reference.source} · ${reference.scope}",
+                    style = MaterialTheme.typography.bodySmall)
+            }
+            Text("This value comes from the imported report, not the local frame or a live device readback.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

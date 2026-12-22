@@ -413,6 +413,7 @@ class SoundInspectionDecoderTest {
         assertEquals(InspectionVersion.V2, report.version)
         assertEquals("1.01", report.program.os)
         assertEquals(os101Format, report.program.format)
+        assertEquals(os101Hash, report.program.inputSha256)
         assertEquals(2, report.program.layers.size)
         for (layer in report.program.layers) {
             assertEquals(18, layer.fields.size)

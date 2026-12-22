@@ -17,7 +17,16 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import it.giuseppe.pc1xcontrol.pc1x.InspectionFieldDetails
+import it.giuseppe.pc1xcontrol.pc1x.InspectionFunSelectors
+import it.giuseppe.pc1xcontrol.pc1x.InspectionLfoWords
+import it.giuseppe.pc1xcontrol.pc1x.InspectionLayer
+import it.giuseppe.pc1xcontrol.pc1x.InspectionProgram
+import it.giuseppe.pc1xcontrol.pc1x.InspectionValue
+import it.giuseppe.pc1xcontrol.pc1x.InspectionVersion
 import it.giuseppe.pc1xcontrol.pc1x.ResearchProgramImport
+import it.giuseppe.pc1xcontrol.pc1x.SoundInspectionField
+import it.giuseppe.pc1xcontrol.pc1x.SoundInspectionReport
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -53,6 +62,36 @@ class ParameterCatalogPanelTabletTest {
         val checksum = (payload.sumOf { it.toInt() and 0x7f } and 0x7f).toByte()
         val frame = prefix + payload + byteArrayOf(checksum, 0xF7.toByte())
         return (ResearchProgramImport.parse(frame) as ResearchProgramImport.Result.Success).session
+    }
+
+    private fun syntheticInspectionReport(): SoundInspectionReport {
+        val field = SoundInspectionField.LFO_PHASE
+        val reportLayer = InspectionLayer(
+            number = 1,
+            fields = mapOf(field to InspectionValue(42, null, listOf("synthetic raw fixture evidence"))),
+            lfo = InspectionValue<InspectionLfoWords>(null, "synthetic prediction unknown"),
+            funSelectors = InspectionValue<InspectionFunSelectors>(null, "synthetic prediction unknown"),
+            instruction = InspectionValue(null, "synthetic instruction unknown"),
+            details = mapOf(
+                field to InspectionFieldDetails(
+                    origin = "Synthetic test-only report",
+                    interpretationReason = "Synthetic; semantic interpretation UNKNOWN.",
+                    editingDomainReason = "Synthetic; editing domain UNKNOWN.",
+                    evidenceNeeded = "No device or writing test in this UI fixture.",
+                    references = emptyList(),
+                ),
+            ),
+        )
+        val program = InspectionProgram(
+            name = "Synthetic reference",
+            model = "UNKNOWN",
+            os = "UNKNOWN",
+            format = "observed_form1_expanded_290_232",
+            inputSha256 = "d".repeat(64),
+            provenance = listOf("Synthetic test fixture only"),
+            layers = listOf(reportLayer),
+        )
+        return SoundInspectionReport(InspectionVersion.V2, program, null, emptyList())
     }
 
     @Test fun catalogAndInvalidProposalAreReadOnly() {
@@ -111,6 +150,27 @@ class ParameterCatalogPanelTabletTest {
         compose.onNodeWithText("Observed raw bytes: A5 5C", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Body offsets: 452, 453", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE", substring = true).assertExists()
+    }
+
+    @Test fun importedReportProjectsExactRawIdInSeparateReadOnlyContext() {
+        compose.setContent {
+            MaterialTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    ParameterCatalogPanel(inspectionReport = syntheticInspectionReport())
+                }
+            }
+        }
+        compose.onNodeWithText("IMPORTED INSPECTION REPORT · REFERENCE ONLY").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Report context is not a live Program readback", substring = true)
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Search ID, name or category").performScrollTo().performTextInput("lfo1_phase_candidate")
+        compose.onAllNodesWithText("lfo1_phase_candidate", substring = true).get(1).performScrollTo().performClick()
+        compose.onNodeWithText("REPORT VALUES · RAW REFERENCE ONLY").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Reported raw: 0x2A · interpretation UNKNOWN").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("This value comes from the imported report, not the local frame or a live device readback.")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE").assertExists()
+        compose.onNodeWithText("Editing unavailable:", substring = true).performScrollTo().assertIsDisplayed()
     }
 
     @Test fun evidenceOsAndAccessFiltersKeepEveryFieldReadOnly() {

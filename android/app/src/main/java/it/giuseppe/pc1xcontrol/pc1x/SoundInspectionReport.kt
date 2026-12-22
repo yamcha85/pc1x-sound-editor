@@ -137,6 +137,7 @@ internal data class InspectionProgram(
     val model: String,
     val os: String,
     val format: String,
+    val inputSha256: String,
     val provenance: List<String>,
     val layers: List<InspectionLayer>,
 ) {
@@ -207,6 +208,9 @@ internal object SoundInspectionDecoder {
         InspectionVersion.V3 -> SoundInspectionField.entries
     }.associateBy { it.id }
 
+    internal fun supportsField(version: InspectionVersion, field: SoundInspectionField): Boolean =
+        field.id in fieldCatalog(version)
+
     fun readBounded(stream: InputStream): ByteArray {
         val limit = InspectionVersion.V3.maxBytes
         val result = ByteArrayOutputStream()
@@ -276,7 +280,9 @@ internal object SoundInspectionDecoder {
             layer(layers.getJSONObject(index), name, context, version, fields)
         }.sortedBy { it.number }
         require(decoded.map { it.number } == (1..decoded.size).toList())
-        return InspectionProgram(name, context.model, context.os, context.format, obj.getJSONArray("provenance").texts(), decoded)
+        return InspectionProgram(
+            name, context.model, context.os, context.format, inputSha256, obj.getJSONArray("provenance").texts(), decoded,
+        )
     }
 
     private fun layer(
