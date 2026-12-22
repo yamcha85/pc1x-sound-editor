@@ -3992,7 +3992,7 @@
       "id": "PC1X-181",
       "title": "Audit statico del compilatore LFO1 in PC1X OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": ["PC1X-128", "PC1X-153", "PC1X-169"],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-181-os101-lfo-compiler-static.md",
@@ -4000,9 +4000,15 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-22T08:17:12Z",
       "claimed_at_utc": "2026-12-22T08:17:12Z",
-      "updated_at_utc": "2026-12-22T08:17:12Z",
+      "updated_at_utc": "2026-12-22T08:27:27Z",
+      "submitted_at_utc": "2026-12-22T08:27:27Z",
+      "completed_at_utc": "2026-12-22T08:27:27Z",
       "result_branch": "codex/pc1x-181-os101-lfo-compiler-static",
       "task_start_commit": "52066e78403ade1c340223d01c143a38b05c535f",
+      "claim_commit": "886c22bb6d7dea2634cf12449063f3904b1e967c",
+      "result_commit": "d6fa7c2",
+      "review_file": "coordination/reviews/PC1X-181.md",
+      "review_note": "Accepted in self-review, non-independent. Static structural correspondence only: handler 44 instructions and Shape 20 candidate routine 5 instructions per firmware; 28/28 local assertions. OS1.01 runtime selector binding, sound semantics and editability remain UNKNOWN; PC1X-054 remains blocked.",
       "user_context_decision": "Offline static analysis only; reuse pinned official OS 1.01 firmware and approved PC1X-164 report context. No runtime, hardware, write or install."
     }
   ]

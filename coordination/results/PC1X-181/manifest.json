@@ -1,0 +1,97 @@
+{
+  "task": "PC1X-181",
+  "title": "Audit statico del compilatore LFO1 in PC1X OS 1.01",
+  "task_start_commit": "52066e78403ade1c340223d01c143a38b05c535f",
+  "claim_commit": "886c22bb6d7dea2634cf12449063f3904b1e967c",
+  "result_commit": "d6fa7c2d2a0818a5974fa4574f41693ed4349398",
+  "implementation_commits": [],
+  "tested_source_commit": "d6fa7c2d2a0818a5974fa4574f41693ed4349398",
+  "branch": "codex/pc1x-181-os101-lfo-compiler-static",
+  "pull_request_status": "Local branch not published; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review_static_structural_correspondence",
+    "independent_review": false,
+    "official_os101_image_hash_verified": true,
+    "official_os202_image_hash_verified": true,
+    "prior_anchor_deltas_agree": 3,
+    "handler_instructions_per_firmware": 44,
+    "shape20_candidate_instructions_per_firmware": 5,
+    "decoded_instructions_per_firmware": 49,
+    "static_graph_correspondence": true,
+    "candidate_record_and_displacement_correspondence": true,
+    "negative_controls": {
+      "wrong_handler_root_rejected": true,
+      "two_byte_anchor_shift_rejected": true,
+      "adjacent_table_entries_rejected": true,
+      "byte_swapped_displacement_rejected": true
+    },
+    "local_static_assertions": "PASS 28/28",
+    "os101_runtime_selector_binding": "UNKNOWN",
+    "sound_semantics_or_editability_promoted": false,
+    "hardware_write_midi_sysex_or_install_used": false,
+    "branch_published": false
+  },
+  "verification": {
+    "static_audit": "PASS 28/28 bounded assertions; 49 decoded instructions per firmware across two roots.",
+    "initial_focused_gate": {
+      "command": "python tools/run_task_checks.py --base 52066e78403ade1c340223d01c143a38b05c535f",
+      "result": "PASS 3/3 metadata checks; metadata-only scope; full-suite NOT RUN; Android NOT RUN.",
+      "head": "886c22bb6d7dea2634cf12449063f3904b1e967c",
+      "working_tree": "dirty=true; staged document/task diff."
+    },
+    "delivery_metadata_gate": "To be run after result manifest and queue update are committed.",
+    "full_suite": "NOT RUN: focused metadata/documentation path.",
+    "android": "NOT RUN: no application changes.",
+    "runtime_firmware_emulation_device": "NOT USED.",
+    "hardware_midi_audio": "NOT USED.",
+    "private_gate_logs": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-c9r6mptr"
+  },
+  "limits": [
+    "The association of the Shape 20 selector with the corresponding record is archived runtime evidence for OS 2.02; OS 1.01 was checked statically only.",
+    "No proof that OS 1.01 initializes or follows the same runtime selector binding, and no proof of the OS installed on any device.",
+    "Sound meaning, units, legal domain, device compatibility, write capability and editing capability remain UNKNOWN.",
+    "No allowlist, catalog, Android UI, codec, writer or serializer was changed.",
+    "No new replay, firmware execution, emulator, installable payload, MIDI/SysEx, write or physical test was performed.",
+    "PC1X-054 remains blocked; PC1X-098/099 and PC1X-070 remain suspended by owner preference."
+  ],
+  "next_step": "Keep Phase/Shape candidates read-only. Revisit PC1X-054 only when its separate semantic-contract, navigation, runtime and independent-review criteria can be met; otherwise prioritize the next independently supported path toward offline Program editing.",
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines) for repository files.",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-181-os101-lfo-compiler-static.md",
+      "storage": "git",
+      "bytes": 3747,
+      "sha256": "3606aab2d1f9ee14954842d90341caf7455d713ae238abf9e7e7a1c690e14baf"
+    },
+    {
+      "path": "coordination/results/PC1X-181/REPORT.md",
+      "storage": "git",
+      "bytes": 2655,
+      "sha256": "551e3617986f0c3a5da67fb1d3a204a1f64ea7fccce7a68b36029871419dd405"
+    },
+    {
+      "path": "coordination/reviews/PC1X-181.md",
+      "storage": "git",
+      "bytes": 1287,
+      "sha256": "e48cb09c9ebc73ec438aa54560af51518567ad3136afb79cbc9c6460ea6ae024"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 210314,
+      "sha256": "211a58ebfb8a69479505a0d12e14d296d41f9a6c15ad0e63b337daa30827d822"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-181/audit-v3.py",
+      "storage": "local_only",
+      "bytes": 10135,
+      "sha256": "8646d517b68ca950e265bbcb7ea49f2bd198fd780073be21a6aa799492ee7300"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-181/static-summary-v3.json",
+      "storage": "local_only",
+      "bytes": 2680,
+      "sha256": "bac18c2fd5545a0c790ad8b3060fde8739d998027f9ace75949c94bdd75e07c1"
+    }
+  ]
+}
