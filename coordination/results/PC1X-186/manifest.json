@@ -1,0 +1,119 @@
+{
+  "task": "PC1X-186",
+  "title": "Esportazione JSON machine-readable dell’esito di preflight ricetta",
+  "task_start_commit": "b906db811e1d134e01143e7a3647185c11887e06",
+  "claim_commit": "55885d2a68ee6eabc4a7777afc57c99a116b0852",
+  "implementation_commits": [
+    "1608b8798fec7b77db2ec081d44acebaafa6e627",
+    "75afacc57eeeeb045113d003560f16af351de912"
+  ],
+  "result_commit": "75afacc57eeeeb045113d003560f16af351de912",
+  "tested_source_commit": "75afacc57eeeeb045113d003560f16af351de912",
+  "repository_gate_commit": "75afacc57eeeeb045113d003560f16af351de912",
+  "branch": "codex/pc1x-186-recipe-preflight-report",
+  "pull_request_status": "Not published; PR status unverified (gh CLI unavailable).",
+  "source_refs": [
+    "coordination/tasks/PC1X-186-machine-readable-recipe-preflight.md",
+    "coordination/results/PC1X-183/REPORT.md",
+    "coordination/results/PC1X-184/REPORT.md",
+    "coordination/results/PC1X-185/REPORT.md",
+    "schemas/sound-recipe-schema-v0.2.json"
+  ],
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "recipe_versions_supported": ["0.1", "0.2"],
+    "preflight_report_schema": "schemas/sound-recipe-preflight-report-v0.1.json",
+    "invalid_input_status": "invalid_input",
+    "valid_recipe_status": "research_only_blocked",
+    "output_decision": "blocked_read_only",
+    "can_apply": false,
+    "diff_status": "not_performed",
+    "raw_bytes_included": false,
+    "exact_recipe_values_hashes_offsets_or_raw_bytes_exported": false,
+    "user_action_required_to_save": true,
+    "output_byte_limit": 262144,
+    "frame_hash_match_scope": "byte identity only; not Program identity, OS, semantics or capability",
+    "catalog_allowlist_codec_writer_changed": false,
+    "editing_authorized": false,
+    "real_recipe_or_program_used": false,
+    "hardware_write_midi_sysex_install_used": false
+  },
+  "verification": {
+    "schema_test_command": "python -m unittest tests.test_sound_recipe_preflight_schema_v01 -v",
+    "schema_tests": "PASS 5/5; Draft 2020-12 positive and negative synthetic instances.",
+    "focused_android_command": "PowerShell: set ANDROID_HOME for process; :app:testDebugUnitTest --tests it.giuseppe.pc1xcontrol.pc1x.SoundRecipePreviewTest --offline --no-daemon --console=plain",
+    "focused_android_tests": "PASS 17/17; no failures or skips.",
+    "gate_command": "python tools/run_task_checks.py --base b906db811e1d134e01143e7a3647185c11887e06",
+    "gate": "PASS 12/12, full scope; dirty=false.",
+    "python_tests": "tests=564; skipped=2.",
+    "android_gate": "PASS: testDebugUnitTest, assembleDebug, assembleDebugAndroidTest.",
+    "android_sdk_environment": "ANDROID_HOME set only for gate/test processes; no local.properties added.",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-enxzehp5",
+    "ci_emulator_device_hardware_midi": "NOT RUN",
+    "self_review": true,
+    "independent_review": false
+  },
+  "limits": [
+    "This output is a diagnostic report, not a change plan, semantic/raw diff, serializer, staging action or edit capability.",
+    "Recipe and evidence_status fields remain user claims; frame binding does not establish Program identity or installed OS.",
+    "No real recipe, Program, device, emulator, install, MIDI/SysEx or physical test was used."
+  ],
+  "artifact_hashing": "Git artifact sizes and SHA-256 use blob content normalized to LF.",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-186-machine-readable-recipe-preflight.md",
+      "storage": "git",
+      "bytes": 3856,
+      "sha256": "5bb7aeeb411db4471aee2fc5a84afa576568963343956a23c6120c666e14ae68"
+    },
+    {
+      "path": "schemas/sound-recipe-preflight-report-v0.1.json",
+      "storage": "git",
+      "bytes": 5172,
+      "sha256": "8ee0f525db2409a7e5b2136aea10655d94a67d6bd6bc5fc8ff3bf61de4b6a716"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreview.kt",
+      "storage": "git",
+      "bytes": 18644,
+      "sha256": "7ae3e3cd055c1c33ed12d9cd9052aae3ccc9c2e650b577198e66164d7082ac79"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "storage": "git",
+      "bytes": 37019,
+      "sha256": "9be9b505be13c140c210adf578c524ca75a7e74fcd9637a0025603ea1c3d841b"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreviewTest.kt",
+      "storage": "git",
+      "bytes": 28697,
+      "sha256": "80b1f5f292716031895fa0667bd28f7f08fb41536d3eff30604f9fe67bc8bec3"
+    },
+    {
+      "path": "tests/test_sound_recipe_preflight_schema_v01.py",
+      "storage": "git",
+      "bytes": 4605,
+      "sha256": "5876526bb729582c762897505b3dfc3d0ea30b106b4ff5dc5e7c1f19d17706b1"
+    },
+    {
+      "path": "coordination/results/PC1X-186/REPORT.md",
+      "storage": "git",
+      "bytes": 1862,
+      "sha256": "2f4bb8b60c55215b79fe7fd09288c130d61dd74c22e416ddaa77a40cc3ad6bd9"
+    },
+    {
+      "path": "coordination/reviews/PC1X-186.md",
+      "storage": "git",
+      "bytes": 981,
+      "sha256": "718f1346ccd08826a5422e9d3001224dad8c1e45cf9144b39be5438d12a7ce46"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 217636,
+      "sha256": "9f4f6bcb83480bee439ec5b734c4da6bd281a2eb1cb9d640d138ab1cf97043eb"
+    }
+  ]
+}

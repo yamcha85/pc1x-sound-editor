@@ -4104,7 +4104,7 @@
       "id": "PC1X-186",
       "title": "Esportazione JSON machine-readable dell’esito di preflight ricetta",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": ["PC1X-183", "PC1X-184", "PC1X-185"],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-186-machine-readable-recipe-preflight.md",
@@ -4112,13 +4112,15 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-22T12:44:54Z",
       "claimed_at_utc": "2026-12-22T12:44:54Z",
-      "updated_at_utc": "2026-12-22T12:45:32Z",
+      "updated_at_utc": "2026-12-22T12:55:20Z",
+      "submitted_at_utc": "2026-12-22T12:55:20Z",
+      "completed_at_utc": "2026-12-22T12:55:20Z",
       "result_branch": "codex/pc1x-186-recipe-preflight-report",
       "task_start_commit": "b906db811e1d134e01143e7a3647185c11887e06",
       "claim_commit": "55885d2a68ee6eabc4a7777afc57c99a116b0852",
-      "result_commit": null,
-      "review_file": null,
-      "review_note": null
+      "result_commit": "75afacc57eeeeb045113d003560f16af351de912",
+      "review_file": "coordination/reviews/PC1X-186.md",
+      "review_note": "Accepted in self-review, not independent. Added explicit local save of strict preflight JSON for recipe v0.1/v0.2; output includes only IDs/statuses/proof-needed, no values/hash/offset/raw bytes. can_apply=false and no diff. Schema 5/5, SoundRecipePreviewTest 17/17; full gate PASS 12/12 on 75afacc (Python 564, 2 skips; Android test/build PASS). No real recipe, CI, runtime, device, MIDI/SysEx, install or hardware."
     }
   ]
 }
