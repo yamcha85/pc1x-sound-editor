@@ -113,6 +113,29 @@ class SoundRecipePreviewTest {
     }
 
     @Test
+    fun replacingOrClearingSnapshotInvalidatesBothPreviewReports() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame1\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val firstSnapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val secondSnapshot = ExternalPatchPreview.Snapshot.fromFrame(frame.copyOf(), catalog)
+        val recipeReport = SoundRecipePreview.inspect(recipe().toString(), catalog, firstSnapshot)
+        val patchReport = ExternalPatchPreview.Report(emptyList(), emptyList())
+        val initial = ExternalProposalState(firstSnapshot, patchReport, recipeReport)
+
+        val replaced = initial.withSnapshot(secondSnapshot)
+        assertSame(secondSnapshot, replaced.snapshot)
+        assertNull(replaced.patchReport)
+        assertNull(replaced.recipeReport)
+
+        val cleared = replaced.withSnapshot(null)
+        assertNull(cleared.snapshot)
+        assertNull(cleared.patchReport)
+        assertNull(cleared.recipeReport)
+    }
+
+    @Test
     fun onlyResearchOnlyInstallabilityIsAccepted() {
         for (status in listOf("candidate_unverified", "validated_program_sysex", "device_verified")) {
             val report = SoundRecipePreview.inspect(recipe(installability = status).toString(), catalog)

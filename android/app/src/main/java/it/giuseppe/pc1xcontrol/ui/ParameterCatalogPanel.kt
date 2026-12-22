@@ -34,6 +34,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.unit.dp
 import it.giuseppe.pc1xcontrol.pc1x.ParameterCatalog
 import it.giuseppe.pc1xcontrol.pc1x.ExternalPatchPreview
+import it.giuseppe.pc1xcontrol.pc1x.ExternalProposalState
 import it.giuseppe.pc1xcontrol.pc1x.SoundRecipePreview
 import it.giuseppe.pc1xcontrol.pc1x.OfflineEditSession
 import it.giuseppe.pc1xcontrol.pc1x.CatalogReportObservationStatus
@@ -332,9 +333,10 @@ private fun CatalogReportObservations(
 private fun ExternalPatchPanel(catalog: ParameterCatalog) {
     var open by remember { mutableStateOf(false) }
     var proposal by remember { mutableStateOf("") }
-    var result by remember { mutableStateOf<ExternalPatchPreview.Report?>(null) }
-    var recipeResult by remember { mutableStateOf<SoundRecipePreview.Report?>(null) }
-    var snapshot by remember { mutableStateOf<ExternalPatchPreview.Snapshot?>(null) }
+    var previewState by remember { mutableStateOf(ExternalProposalState()) }
+    val result = previewState.patchReport
+    val recipeResult = previewState.recipeReport
+    val snapshot = previewState.snapshot
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
     var fileStatus by remember { mutableStateOf("") }
@@ -349,14 +351,10 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                 ExternalPatchPreview.Snapshot.fromFrame(bytes, catalog)
             }
             loaded.onSuccess {
-                snapshot = it
-                result = null
-                recipeResult = null
+                previewState = previewState.withSnapshot(it)
                 fileStatus = "Local snapshot loaded; OS and Program identity unverified"
             }.onFailure {
-                snapshot = null
-                result = null
-                recipeResult = null
+                previewState = previewState.withSnapshot(null)
                 fileStatus = "Invalid or unsupported local snapshot"
             }
         }
@@ -376,8 +374,8 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                     text.toString()
                 } ?: error("File unavailable")
             }
-            imported.onSuccess { proposal = it; result = null; recipeResult = null; fileStatus = "File loaded locally" }
-                .onFailure { proposal = ""; result = null; recipeResult = null; fileStatus = "Unable to load file or file too large" }
+            imported.onSuccess { proposal = it; previewState = previewState.clearPreviews(); fileStatus = "File loaded locally" }
+                .onFailure { proposal = ""; previewState = previewState.clearPreviews(); fileStatus = "Unable to load file or file too large" }
         }
     }
     val saveFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -410,7 +408,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
         Text(if (snapshot == null) "Local snapshot: none" else "Local snapshot: checksum verified · ${snapshot!!.layers} layers · OS and identity UNKNOWN")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { openSnapshot.launch(arrayOf("application/octet-stream", "*/*")) }) { Text("Open local snapshot") }
-            OutlinedButton(onClick = { snapshot = null; result = null; recipeResult = null }) { Text("Clear snapshot") }
+            OutlinedButton(onClick = { previewState = previewState.withSnapshot(null) }) { Text("Clear snapshot") }
         }
         OutlinedButton(onClick = { clipboard.setText(AnnotatedString(ExternalPatchPreview.registryText(catalog, snapshot))) }) {
             Text("Copy read-only registry metadata")
@@ -439,19 +437,23 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
         }
         if (fileStatus.isNotEmpty()) Text(fileStatus)
         OutlinedTextField(value = proposal, onValueChange = {
-            if (it.length <= 65536) { proposal = it; result = null; recipeResult = null }
+            if (it.length <= 65536) { proposal = it; previewState = previewState.clearPreviews() }
         },
             label = { Text("Paste patch or research recipe JSON") }, modifier = Modifier.fillMaxWidth(), maxLines = 6)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = {
-                recipeResult = null
-                result = ExternalPatchPreview.inspect(proposal, catalog, snapshot)
+                previewState = previewState.copy(
+                    patchReport = ExternalPatchPreview.inspect(proposal, catalog, previewState.snapshot),
+                    recipeReport = null,
+                )
             }) { Text("Preview dry-run patch") }
             OutlinedButton(onClick = {
-                result = null
-                recipeResult = SoundRecipePreview.inspect(proposal, catalog, snapshot)
+                previewState = previewState.copy(
+                    patchReport = null,
+                    recipeReport = SoundRecipePreview.inspect(proposal, catalog, previewState.snapshot),
+                )
             }) { Text("Preview research recipe") }
-            OutlinedButton(onClick = { proposal = ""; result = null; recipeResult = null }) { Text("Clear") }
+            OutlinedButton(onClick = { proposal = ""; previewState = previewState.clearPreviews() }) { Text("Clear") }
         }
         result?.let { report ->
             Text("NOT APPLICABLE · no changes sent or staged", color = MaterialTheme.colorScheme.error)
