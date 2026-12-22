@@ -432,7 +432,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
         OutlinedTextField(value = proposal, onValueChange = {
             if (it.length <= 65536) { proposal = it; result = null; recipeResult = null }
         },
-            label = { Text("Paste proposal JSON") }, modifier = Modifier.fillMaxWidth(), maxLines = 6)
+            label = { Text("Paste patch or research recipe JSON") }, modifier = Modifier.fillMaxWidth(), maxLines = 6)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = {
                 recipeResult = null
@@ -460,7 +460,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                 Text("RESEARCH ONLY · NOT APPLICABLE · no changes staged", color = MaterialTheme.colorScheme.error)
                 Text("Recipe: ${report.name} · claimed OS ${report.osVersionClaim} (unverified)")
                 report.description?.takeIf { it.isNotBlank() }?.let { Text(it) }
-                Text("Parameter values and evidence statuses are user-supplied claims, not verified PC1X values.")
+                Text("OS, values, evidence, and metadata are unverified recipe claims; this preview establishes structure only.")
                 Text("No current Program comparison; semantic and raw diffs are unavailable.")
                 if (report.parameters.isEmpty()) Text("No parameter entries in this recipe.")
                 report.parameters.forEach { parameter ->
