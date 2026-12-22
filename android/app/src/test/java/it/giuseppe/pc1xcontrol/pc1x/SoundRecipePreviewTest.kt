@@ -42,8 +42,10 @@ class SoundRecipePreviewTest {
         assertEquals(2, report.parameters.size)
         assertTrue(report.parameters[0].catalogStatus.contains("candidate read-only"))
         assertTrue(report.parameters[0].catalogStatus.contains("semantics and capability UNKNOWN"))
+        assertEquals(catalog.candidates.first().missingProof, report.parameters[0].proofNeeded)
         assertEquals(unknownId, report.parameters[1].id)
         assertTrue(report.parameters[1].catalogStatus.contains("Unknown ID"))
+        assertNull(report.parameters[1].proofNeeded)
         assertEquals("\"bright\"", report.parameters[1].suppliedValue)
     }
 

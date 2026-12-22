@@ -466,6 +466,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                 report.parameters.forEach { parameter ->
                     Text("${parameter.id} · supplied value ${parameter.suppliedValue}")
                     Text("evidence_status claim: ${parameter.evidenceStatusClaim} · ${parameter.catalogStatus}")
+                    parameter.proofNeeded?.let { Text("Catalog evidence still required: $it") }
                 }
             }
         }

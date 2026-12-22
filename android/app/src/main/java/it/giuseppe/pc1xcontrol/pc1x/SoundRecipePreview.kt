@@ -10,6 +10,7 @@ internal object SoundRecipePreview {
         val suppliedValue: String,
         val evidenceStatusClaim: String,
         val catalogStatus: String,
+        val proofNeeded: String?,
     )
 
     data class Report(
@@ -103,7 +104,7 @@ internal object SoundRecipePreview {
 
     private fun parseParameter(
         value: JSONObject,
-        catalogIds: Set<String>,
+        catalogById: Map<String, ParameterCandidate>,
     ): Parameter {
         checkFields(
             value,
@@ -134,15 +135,17 @@ internal object SoundRecipePreview {
         if (minimum != null && maximum != null && minimum.toDouble() > maximum.toDouble()) {
             fail("parameter.minimum exceeds parameter.maximum")
         }
+        val candidate = catalogById[id]
         return Parameter(
             id = id,
             suppliedValue = shownValue,
             evidenceStatusClaim = status,
-            catalogStatus = if (id in catalogIds) {
+            catalogStatus = if (candidate != null) {
                 "Catalog ID match only · candidate read-only · semantics and capability UNKNOWN"
             } else {
                 "Unknown ID · unmapped and read-only"
             },
+            proofNeeded = candidate?.missingProof,
         )
     }
 
@@ -187,12 +190,12 @@ internal object SoundRecipePreview {
             }
             val parametersArray = root.optJSONArray("parameters") ?: fail("Invalid recipe.parameters")
             if (parametersArray.length() > MAX_PARAMETERS) fail("Too many recipe parameters")
-            val catalogIds = catalog.candidates.map { it.id }.toSet()
+            val catalogById = catalog.candidates.associateBy { it.id }
             val parameters = mutableListOf<Parameter>()
             val seenIds = mutableSetOf<String>()
             for (index in 0 until parametersArray.length()) {
                 val row = parametersArray.optJSONObject(index) ?: fail("Invalid parameter entry")
-                val parsed = parseParameter(row, catalogIds)
+                val parsed = parseParameter(row, catalogById)
                 if (!seenIds.add(parsed.id)) fail("Duplicate parameter ID")
                 parameters += parsed
             }
