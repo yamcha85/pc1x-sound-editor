@@ -13,4 +13,4 @@ Dettagli del probe e dati proprietari restano `local_only` in `%LOCALAPPDATA%/Pc
 
 ## Gate e review
 
-Comando previsto: `python tools/run_task_checks.py --base b7e48e598af9bf2b26bebd6c98e3d7808ea23e43`. Il risultato verrà registrato nel manifest dopo l’esecuzione. Esito in self-review; nessuna review indipendente.
+Gate su `533e0c1bd78ba627f180b1d7facb02db6bc49801`: **PASS 3/3**, metadata-only — JSON e code 3/3, coordinator-queue 4/4. Full suite e Android **NOT RUN** per il diff metadata-only; log locale `%LOCALAPPDATA%/Temp/pc1x-checks-des2rome`. Esito in self-review; nessuna review indipendente.
