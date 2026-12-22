@@ -3987,6 +3987,23 @@
       "result_commit": "434a3b8e856321b00906ce5b407851f4ada5d05f",
       "review_file": "coordination/reviews/PC1X-180.md",
       "review_note": "Accepted in self-review, non-independent. Exact ID/version/width-only raw report projection; three local-only PC1X-164 firmware-derived OS 1.01 profiles, 11 layers and 55 LFO/FUN raw observations checked. Full gate PASS 12/12; Android runtime not run. No semantic promotion, hardware, write, MIDI/SysEx or private report committed. PC1X-054 remains blocked."
+    },
+    {
+      "id": "PC1X-181",
+      "title": "Audit statico del compilatore LFO1 in PC1X OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["PC1X-128", "PC1X-153", "PC1X-169"],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-181-os101-lfo-compiler-static.md",
+      "result_dir": "coordination/results/PC1X-181",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-22T08:17:12Z",
+      "claimed_at_utc": "2026-12-22T08:17:12Z",
+      "updated_at_utc": "2026-12-22T08:17:12Z",
+      "result_branch": "codex/pc1x-181-os101-lfo-compiler-static",
+      "task_start_commit": "52066e78403ade1c340223d01c143a38b05c535f",
+      "user_context_decision": "Offline static analysis only; reuse pinned official OS 1.01 firmware and approved PC1X-164 report context. No runtime, hardware, write or install."
     }
   ]
 }
