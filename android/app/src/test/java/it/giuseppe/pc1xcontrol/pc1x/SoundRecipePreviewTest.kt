@@ -132,6 +132,36 @@ class SoundRecipePreviewTest {
     }
 
     @Test
+    fun v02SameIdOnDistinctLayersRetainsIndependentReferencesAndRejectsDuplicatePair() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame4\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        fun row(layer: Int) = JSONObject().put("id", catalog.candidates.first().id)
+            .put("value", 12345).put("evidence_status", "hypothesis").put("layer_index", layer)
+        val rows = JSONArray().put(row(0)).put(row(2))
+        val report = SoundRecipePreview.inspect(recipeV02(snapshot.sha256, 4, rows).toString(), catalog, snapshot)
+        assertTrue(report.errors.toString(), report.canPreview)
+        assertFalse(report.canApply)
+        assertEquals(listOf(0, 2), report.parameters.map { it.layerIndex })
+        assertEquals(listOf(listOf(1), listOf(3)), report.parameters.map { it.localRawReferences.map { ref -> ref.layerNumber } })
+        val exported = JSONObject(SoundRecipePreview.preflightReportText(report))
+        val exportedRows = exported.getJSONArray("parameters")
+        assertEquals(2, exportedRows.length())
+        assertEquals(0, exportedRows.getJSONObject(0).getInt("layer_index_claim"))
+        assertEquals(2, exportedRows.getJSONObject(1).getInt("layer_index_claim"))
+        assertFalse(exported.toString().contains("12345"))
+        assertFalse(exported.toString().contains(snapshot.sha256))
+        val mismatch = SoundRecipePreview.inspect(recipeV02("0".repeat(64), 4, rows).toString(), catalog, snapshot)
+        assertTrue(mismatch.canPreview)
+        assertTrue(mismatch.parameters.all { it.localRawReferences.isEmpty() })
+        val duplicate = SoundRecipePreview.inspect(recipeV02(snapshot.sha256, 4, JSONArray().put(row(0)).put(row(0))).toString(), catalog, snapshot)
+        assertFalse(duplicate.canPreview)
+        assertTrue(duplicate.errors.any { it.contains("Duplicate parameter ID") })
+    }
+
+    @Test
     fun v02ExactFrameBindingShowsOnlyTheDeclaredZeroBasedLayer() {
         val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
             lines.first { it.startsWith("frame4\t") }.split('\t').last()

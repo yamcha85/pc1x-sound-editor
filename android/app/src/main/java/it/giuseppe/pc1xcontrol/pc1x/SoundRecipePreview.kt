@@ -306,13 +306,13 @@ internal object SoundRecipePreview {
             if (parametersArray.length() > MAX_PARAMETERS) fail("Too many recipe parameters")
             val catalogById = catalog.candidates.associateBy { it.id }
             val parameters = mutableListOf<Parameter>()
-            val seenIds = mutableSetOf<String>()
+            val seenParameters = mutableSetOf<Pair<String, Int?>>()
             for (index in 0 until parametersArray.length()) {
                 val row = parametersArray.optJSONObject(index) ?: fail("Invalid parameter entry")
                 val parsed = parseParameter(
                     row, catalogById, referenceSnapshot, schemaVersion, sourceProgram, frameBindingStatus,
                 )
-                if (!seenIds.add(parsed.id)) fail("Duplicate parameter ID")
+                if (!seenParameters.add(parsed.id to parsed.layerIndex)) fail("Duplicate parameter ID")
                 parameters += parsed
             }
             Report(
