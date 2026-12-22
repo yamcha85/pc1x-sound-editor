@@ -423,6 +423,14 @@ class SoundRecipePreviewTest {
         assertFalse(report.canApply)
         val output = SoundRecipePreview.preflightReportText(report)
         val json = JSONObject(output)
+        assertEquals(
+            setOf(
+                "schema_version", "report_kind", "status", "input_schema_version", "decision",
+                "can_apply", "diff_status", "raw_bytes_included", "notice", "errors",
+                "frame_binding", "parameters",
+            ),
+            json.keys().asSequence().toSet(),
+        )
         assertEquals("research_only_blocked", json.getString("status"))
         assertEquals("0.2", json.getString("input_schema_version"))
         assertEquals(false, json.getBoolean("can_apply"))
@@ -430,8 +438,20 @@ class SoundRecipePreviewTest {
         assertEquals(false, json.getBoolean("raw_bytes_included"))
         assertEquals("MATCHED_FRAME_BYTES_ONLY", json.getJSONObject("frame_binding").getString("status"))
         assertEquals("byte_identity_only", json.getJSONObject("frame_binding").getString("scope"))
+        assertEquals(
+            setOf("status", "source_layer_count_claim", "local_snapshot_layer_count", "scope"),
+            json.getJSONObject("frame_binding").keys().asSequence().toSet(),
+        )
         val rows = json.getJSONArray("parameters")
         val knownRow = rows.getJSONObject(0)
+        assertEquals(
+            setOf(
+                "id", "layer_index_claim", "catalog_mapping", "evidence_status_claim",
+                "raw_reference_status", "raw_reference_layers", "proof_needed", "decision",
+                "blocking_reasons",
+            ),
+            knownRow.keys().asSequence().toSet(),
+        )
         assertEquals(candidate.id, knownRow.getString("id"))
         assertEquals("candidate_read_only", knownRow.getString("catalog_mapping"))
         assertEquals("observed_on_device", knownRow.getString("evidence_status_claim"))
@@ -486,6 +506,14 @@ class SoundRecipePreviewTest {
     fun preflightExportRepresentsInvalidAndMismatchedInputsAsBlocked() {
         val invalid = SoundRecipePreview.inspect("{", catalog)
         val invalidJson = JSONObject(SoundRecipePreview.preflightReportText(invalid))
+        assertEquals(
+            setOf(
+                "schema_version", "report_kind", "status", "input_schema_version", "decision",
+                "can_apply", "diff_status", "raw_bytes_included", "notice", "errors",
+                "frame_binding", "parameters",
+            ),
+            invalidJson.keys().asSequence().toSet(),
+        )
         assertEquals("invalid_input", invalidJson.getString("status"))
         assertEquals("NOT_EVALUATED", invalidJson.getJSONObject("frame_binding").getString("status"))
         assertEquals(0, invalidJson.getJSONArray("parameters").length())
