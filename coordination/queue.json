@@ -4099,6 +4099,26 @@
       "result_commit": "baac3fd91954714d376aea0237e35206450c440a",
       "review_file": "coordination/reviews/PC1X-185.md",
       "review_note": "Accepted in self-review, non-independent. Added separate research_only recipe v0.2 with exact source frame SHA-256/layer-count binding and zero-based parameter layer; v0.1 unchanged. Raw candidate bytes shown only for exact hash/count and selected layer; identity is byte-only, not Program/OS/semantic proof. Schema tests 5/5, JVM 14/14; full gate PASS 12/12 (Python tests=559, skipped=2; Android test/build tasks PASS) on baac3fd, clean tree. No real recipe, runtime, CI, device, write, MIDI/SysEx or install."
+    },
+    {
+      "id": "PC1X-186",
+      "title": "Esportazione JSON machine-readable dell’esito di preflight ricetta",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": ["PC1X-183", "PC1X-184", "PC1X-185"],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-186-machine-readable-recipe-preflight.md",
+      "result_dir": "coordination/results/PC1X-186",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-22T12:44:54Z",
+      "claimed_at_utc": "2026-12-22T12:44:54Z",
+      "updated_at_utc": "2026-12-22T12:44:54Z",
+      "result_branch": "codex/pc1x-186-recipe-preflight-report",
+      "task_start_commit": "b906db811e1d134e01143e7a3647185c11887e06",
+      "claim_commit": null,
+      "result_commit": null,
+      "review_file": null,
+      "review_note": null
     }
   ]
 }
