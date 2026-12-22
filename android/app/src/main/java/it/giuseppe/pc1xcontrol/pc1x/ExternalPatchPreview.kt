@@ -27,6 +27,28 @@ internal object ExternalPatchPreview {
         private val candidateFields: List<CandidateField>,
         private val rawObservations: List<RawObservation>,
     ) {
+        data class CandidateRawReference(
+            val layerNumber: Int,
+            val bodyOffsets: List<Int>,
+            val bytesHex: String,
+        )
+
+        /** Raw bytes are returned only as an unbound reference for an exact catalog ID. */
+        internal fun candidateRawReferences(parameterId: String): List<CandidateRawReference> {
+            if (candidateFields.none { it.id == parameterId }) return emptyList()
+            return rawObservations.asSequence()
+                .filter { it.parameterId == parameterId }
+                .sortedBy { it.layerNumber }
+                .map { observation ->
+                    CandidateRawReference(
+                        layerNumber = observation.layerNumber,
+                        bodyOffsets = observation.bodyOffsets.toList(),
+                        bytesHex = observation.bytesHex,
+                    )
+                }
+                .toList()
+        }
+
         companion object {
             fun fromFrame(bytes: ByteArray, catalog: ParameterCatalog): Snapshot {
                 val session = OfflineEditSession.open(bytes)

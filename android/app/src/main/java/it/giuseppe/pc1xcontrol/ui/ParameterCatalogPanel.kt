@@ -348,8 +348,17 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                 } ?: error("File unavailable")
                 ExternalPatchPreview.Snapshot.fromFrame(bytes, catalog)
             }
-            loaded.onSuccess { snapshot = it; result = null; fileStatus = "Local snapshot loaded; OS and Program identity unverified" }
-                .onFailure { snapshot = null; result = null; fileStatus = "Invalid or unsupported local snapshot" }
+            loaded.onSuccess {
+                snapshot = it
+                result = null
+                recipeResult = null
+                fileStatus = "Local snapshot loaded; OS and Program identity unverified"
+            }.onFailure {
+                snapshot = null
+                result = null
+                recipeResult = null
+                fileStatus = "Invalid or unsupported local snapshot"
+            }
         }
     }
     val openFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -401,7 +410,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
         Text(if (snapshot == null) "Local snapshot: none" else "Local snapshot: checksum verified · ${snapshot!!.layers} layers · OS and identity UNKNOWN")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { openSnapshot.launch(arrayOf("application/octet-stream", "*/*")) }) { Text("Open local snapshot") }
-            OutlinedButton(onClick = { snapshot = null; result = null }) { Text("Clear snapshot") }
+            OutlinedButton(onClick = { snapshot = null; result = null; recipeResult = null }) { Text("Clear snapshot") }
         }
         OutlinedButton(onClick = { clipboard.setText(AnnotatedString(ExternalPatchPreview.registryText(catalog, snapshot))) }) {
             Text("Copy read-only registry metadata")
@@ -440,7 +449,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
             }) { Text("Preview dry-run patch") }
             OutlinedButton(onClick = {
                 result = null
-                recipeResult = SoundRecipePreview.inspect(proposal, catalog)
+                recipeResult = SoundRecipePreview.inspect(proposal, catalog, snapshot)
             }) { Text("Preview research recipe") }
             OutlinedButton(onClick = { proposal = ""; result = null; recipeResult = null }) { Text("Clear") }
         }
@@ -461,12 +470,33 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                 Text("Recipe: ${report.name} · claimed OS ${report.osVersionClaim} (unverified)")
                 report.description?.takeIf { it.isNotBlank() }?.let { Text(it) }
                 Text("OS, values, evidence, and metadata are unverified recipe claims; this preview establishes structure only.")
-                Text("No current Program comparison; semantic and raw diffs are unavailable.")
+                if (report.referenceFrameSha256 == null) {
+                    Text("No local raw-reference snapshot selected; no current-value comparison or diff.")
+                } else {
+                    Text("Separate local raw-reference frame · ${report.referenceFrameLayers} layer(s) · SHA-256 ${report.referenceFrameSha256}")
+                    Text("This frame is not bound to the recipe source. The recipe has no per-parameter layer scope; no semantic or raw comparison/diff is performed.")
+                }
                 if (report.parameters.isEmpty()) Text("No parameter entries in this recipe.")
                 report.parameters.forEach { parameter ->
                     Text("${parameter.id} · supplied value ${parameter.suppliedValue}")
                     Text("evidence_status claim: ${parameter.evidenceStatusClaim} · ${parameter.catalogStatus}")
                     parameter.proofNeeded?.let { Text("Catalog evidence still required: $it") }
+                    when (parameter.rawReferenceStatus) {
+                        SoundRecipePreview.RawReferenceStatus.NO_LOCAL_SNAPSHOT ->
+                            Text("Raw reference: none selected · value and source relation UNKNOWN")
+                        SoundRecipePreview.RawReferenceStatus.UNKNOWN_RECIPE_ID ->
+                            Text("Raw reference: unavailable · unknown recipe ID remains unmapped")
+                        SoundRecipePreview.RawReferenceStatus.NO_CANDIDATE_OBSERVATION ->
+                            Text("Raw reference: no candidate observation for this ID in the selected frame")
+                        SoundRecipePreview.RawReferenceStatus.UNBOUND_CANDIDATE_ID_ONLY ->
+                            parameter.localRawReferences.forEach { reference ->
+                                Text(
+                                    "Unbound local candidate raw reference · layer ${reference.layerNumber} · " +
+                                        "body offsets ${reference.bodyOffsets.joinToString()} · ${reference.bytesHex} · " +
+                                        "not a recipe source value; no comparison",
+                                )
+                            }
+                    }
                 }
             }
         }

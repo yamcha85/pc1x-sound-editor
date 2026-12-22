@@ -43,10 +43,73 @@ class SoundRecipePreviewTest {
         assertTrue(report.parameters[0].catalogStatus.contains("candidate read-only"))
         assertTrue(report.parameters[0].catalogStatus.contains("semantics and capability UNKNOWN"))
         assertEquals(catalog.candidates.first().missingProof, report.parameters[0].proofNeeded)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.NO_LOCAL_SNAPSHOT, report.parameters[0].rawReferenceStatus)
+        assertTrue(report.parameters[0].localRawReferences.isEmpty())
         assertEquals(unknownId, report.parameters[1].id)
         assertTrue(report.parameters[1].catalogStatus.contains("Unknown ID"))
         assertNull(report.parameters[1].proofNeeded)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.UNKNOWN_RECIPE_ID, report.parameters[1].rawReferenceStatus)
+        assertTrue(report.parameters[1].localRawReferences.isEmpty())
         assertEquals("\"bright\"", report.parameters[1].suppliedValue)
+    }
+
+    @Test
+    fun selectedSnapshotAddsUnboundRawReferencesByCandidateIdAndLayerOnly() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame4\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val original = frame.copyOf()
+        val candidate = catalog.candidates.first()
+        val unknownId = "not-in-the-catalog"
+        val input = recipe(
+            parameters = JSONArray()
+                .put(JSONObject().put("id", candidate.id).put("value", 999).put("evidence_status", "hypothesis"))
+                .put(JSONObject().put("id", unknownId).put("value", "bright").put("evidence_status", "documented")),
+        ).also {
+            // The recipe's OS claim does not bind or filter the independently selected frame.
+            it.getJSONObject("target").put("os_version", "2.02")
+        }
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val session = OfflineEditSession.open(frame)
+
+        val report = SoundRecipePreview.inspect(input.toString(), catalog, snapshot)
+
+        assertTrue(report.errors.toString(), report.canPreview)
+        assertFalse(report.canApply)
+        assertEquals("2.02", report.osVersionClaim)
+        assertEquals(snapshot.sha256, report.referenceFrameSha256)
+        assertEquals(4, report.referenceFrameLayers)
+        val known = report.parameters[0]
+        assertEquals(SoundRecipePreview.RawReferenceStatus.UNBOUND_CANDIDATE_ID_ONLY, known.rawReferenceStatus)
+        assertEquals(4, known.localRawReferences.size)
+        known.localRawReferences.forEach { reference ->
+            val expected = requireNotNull(session.candidateRawBytes(candidate, reference.layerNumber))
+            assertEquals(expected.bodyOffsets, reference.bodyOffsets)
+            assertEquals(expected.bytes.joinToString(" ") { "%02X".format(it) }, reference.bytesHex)
+        }
+        assertEquals(unknownId, report.parameters[1].id)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.UNKNOWN_RECIPE_ID, report.parameters[1].rawReferenceStatus)
+        assertTrue(report.parameters[1].localRawReferences.isEmpty())
+        assertArrayEquals(original, frame)
+        assertTrue(session.compare().differences.isEmpty())
+        assertFalse(session.undo())
+    }
+
+    @Test
+    fun oneLayerSnapshotProvidesOnlyItsUnboundReference() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame1\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val report = SoundRecipePreview.inspect(recipe().toString(), catalog, snapshot)
+
+        assertTrue(report.errors.toString(), report.canPreview)
+        assertEquals(1, report.referenceFrameLayers)
+        assertEquals(SoundRecipePreview.RawReferenceStatus.UNBOUND_CANDIDATE_ID_ONLY, report.parameters.single().rawReferenceStatus)
+        assertEquals(listOf(1), report.parameters.single().localRawReferences.map { it.layerNumber })
+        assertFalse(report.canApply)
     }
 
     @Test

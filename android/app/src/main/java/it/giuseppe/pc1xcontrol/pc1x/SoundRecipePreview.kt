@@ -5,12 +5,21 @@ import org.json.JSONObject
 
 /** Validates an untrusted research recipe and reports only a blocked, read-only plan. */
 internal object SoundRecipePreview {
+    enum class RawReferenceStatus {
+        NO_LOCAL_SNAPSHOT,
+        UNKNOWN_RECIPE_ID,
+        NO_CANDIDATE_OBSERVATION,
+        UNBOUND_CANDIDATE_ID_ONLY,
+    }
+
     data class Parameter(
         val id: String,
         val suppliedValue: String,
         val evidenceStatusClaim: String,
         val catalogStatus: String,
         val proofNeeded: String?,
+        val rawReferenceStatus: RawReferenceStatus,
+        val localRawReferences: List<ExternalPatchPreview.Snapshot.CandidateRawReference>,
     )
 
     data class Report(
@@ -19,6 +28,8 @@ internal object SoundRecipePreview {
         val description: String?,
         val osVersionClaim: String?,
         val parameters: List<Parameter>,
+        val referenceFrameSha256: String? = null,
+        val referenceFrameLayers: Int? = null,
     ) {
         val canPreview: Boolean get() = errors.isEmpty()
         val canApply: Boolean get() = false
@@ -105,6 +116,7 @@ internal object SoundRecipePreview {
     private fun parseParameter(
         value: JSONObject,
         catalogById: Map<String, ParameterCandidate>,
+        referenceSnapshot: ExternalPatchPreview.Snapshot?,
     ): Parameter {
         checkFields(
             value,
@@ -136,6 +148,17 @@ internal object SoundRecipePreview {
             fail("parameter.minimum exceeds parameter.maximum")
         }
         val candidate = catalogById[id]
+        val rawReferences = if (candidate != null && referenceSnapshot != null) {
+            referenceSnapshot.candidateRawReferences(id)
+        } else {
+            emptyList()
+        }
+        val rawReferenceStatus = when {
+            candidate == null -> RawReferenceStatus.UNKNOWN_RECIPE_ID
+            referenceSnapshot == null -> RawReferenceStatus.NO_LOCAL_SNAPSHOT
+            rawReferences.isEmpty() -> RawReferenceStatus.NO_CANDIDATE_OBSERVATION
+            else -> RawReferenceStatus.UNBOUND_CANDIDATE_ID_ONLY
+        }
         return Parameter(
             id = id,
             suppliedValue = shownValue,
@@ -146,10 +169,16 @@ internal object SoundRecipePreview {
                 "Unknown ID · unmapped and read-only"
             },
             proofNeeded = candidate?.missingProof,
+            rawReferenceStatus = rawReferenceStatus,
+            localRawReferences = rawReferences,
         )
     }
 
-    fun inspect(input: String, catalog: ParameterCatalog): Report {
+    fun inspect(
+        input: String,
+        catalog: ParameterCatalog,
+        referenceSnapshot: ExternalPatchPreview.Snapshot? = null,
+    ): Report {
         if (input.length > MAX_JSON_CHARS) {
             return Report(listOf("Recipe exceeds the 64 KiB limit"), null, null, null, emptyList())
         }
@@ -195,11 +224,19 @@ internal object SoundRecipePreview {
             val seenIds = mutableSetOf<String>()
             for (index in 0 until parametersArray.length()) {
                 val row = parametersArray.optJSONObject(index) ?: fail("Invalid parameter entry")
-                val parsed = parseParameter(row, catalogById)
+                val parsed = parseParameter(row, catalogById, referenceSnapshot)
                 if (!seenIds.add(parsed.id)) fail("Duplicate parameter ID")
                 parameters += parsed
             }
-            Report(emptyList(), name, description, osVersion, parameters)
+            Report(
+                errors = emptyList(),
+                name = name,
+                description = description,
+                osVersionClaim = osVersion,
+                parameters = parameters,
+                referenceFrameSha256 = referenceSnapshot?.sha256,
+                referenceFrameLayers = referenceSnapshot?.layers,
+            )
         } catch (error: InvalidRecipe) {
             Report(listOf(error.userMessage), null, null, null, emptyList())
         } catch (_: Exception) {
