@@ -6,6 +6,7 @@
   "result_commit": "d6fa7c2d2a0818a5974fa4574f41693ed4349398",
   "implementation_commits": [],
   "tested_source_commit": "d6fa7c2d2a0818a5974fa4574f41693ed4349398",
+  "repository_gate_commit": "138d33931dafd0d0153ebf93ee09c5727609db9e",
   "branch": "codex/pc1x-181-os101-lfo-compiler-static",
   "pull_request_status": "Local branch not published; PR status UNVERIFIED.",
   "results": {
@@ -39,7 +40,13 @@
       "head": "886c22bb6d7dea2634cf12449063f3904b1e967c",
       "working_tree": "dirty=true; staged document/task diff."
     },
-    "delivery_metadata_gate": "To be run after result manifest and queue update are committed.",
+    "delivery_metadata_gate": {
+      "command": "python tools/run_task_checks.py --base 52066e78403ade1c340223d01c143a38b05c535f",
+      "result": "PASS 3/3; metadata-only; full-suite NOT RUN; Android NOT RUN.",
+      "head": "138d33931dafd0d0153ebf93ee09c5727609db9e",
+      "working_tree": "dirty=false",
+      "logs": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-thk9xxl9"
+    },
     "full_suite": "NOT RUN: focused metadata/documentation path.",
     "android": "NOT RUN: no application changes.",
     "runtime_firmware_emulation_device": "NOT USED.",
