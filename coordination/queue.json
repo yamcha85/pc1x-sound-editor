@@ -4121,6 +4121,27 @@
       "result_commit": "75afacc57eeeeb045113d003560f16af351de912",
       "review_file": "coordination/reviews/PC1X-186.md",
       "review_note": "Accepted in self-review, not independent. Added explicit local save of strict preflight JSON for recipe v0.1/v0.2; output includes only IDs/statuses/proof-needed, no values/hash/offset/raw bytes. can_apply=false and no diff. Schema 5/5, SoundRecipePreviewTest 17/17; full gate PASS 12/12 on 75afacc (Python 564, 2 skips; Android test/build PASS). No real recipe, CI, runtime, device, MIDI/SysEx, install or hardware."
+    },
+    {
+      "id": "PC1X-187",
+      "title": "Ricetta v0.2: parametri ripetuti su layer distinti",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-185",
+        "PC1X-186"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-187-multilayer-recipe.md",
+      "result_dir": "coordination/results/PC1X-187",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-22T17:27:05Z",
+      "claimed_at_utc": "2026-12-22T17:27:05Z",
+      "updated_at_utc": "2026-12-22T17:27:05Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "result_branch": "codex/pc1x-187-multilayer-recipe",
+      "task_start_commit": "11dedceb652c5dfe5801006da74b3e880028293d"
     }
   ]
 }
