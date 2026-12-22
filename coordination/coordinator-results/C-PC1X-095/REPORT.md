@@ -7,3 +7,5 @@ L'audit precedente PC1X-152 già esistente classifica i frame come Program verif
 La ricerca testuale nelle note Markdown degli archivi storici ha trovato riferimenti a Mix Chorus e Reverb Time nelle serie 9–11 novembre già censite; questo non esclude altri nomi o fonti non testuali. Input e confronto dettagliato restano local_only; nessun hardware, MIDI, invio, installazione o modifica Program nella presente verifica. Nessun campo promosso.
 
 **Self-review, non indipendente.** Il prossimo dato discriminante è il valore sul display associato a un codice intermedio in una nuova serie controllata, con provenienza e ripristino; qualsiasi prova fisica richiede una sessione esplicitamente richiesta e consensi specifici.
+
+Gate metadata-only su `f7f495cb2f80ad8d1f73ebcdc5ad6640eff7d1c6`: PASS 3/3; full suite e Android NOT RUN. Log `%LOCALAPPDATA%/Temp/pc1x-checks-vmek8f9v`.

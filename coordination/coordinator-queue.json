@@ -1523,7 +1523,7 @@
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-095-historical-fx-audit",
       "task_start_commit": "0a42ea6360acf7d9d4e36ea08aa4c794f099bdde",
-      "result_commit": "0476bd9",
+      "result_commit": "f7f495cb2f80ad8d1f73ebcdc5ad6640eff7d1c6",
       "evidence": "Self-review non indipendente: tre frame originali con pin verificati, readback storico diverso a frame 94/1417, restore identico; audit PC1X-152 conferma unico byte body+60 0E→10. Valore display non letto; nessuna promozione o nuova operazione hardware."
     }
   ]

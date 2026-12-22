@@ -17,7 +17,9 @@
     ],
     "restore": "byte-identical",
     "body_change": "PC1X-152 audit: only body+60 0E to 10",
-    "limitations": "No display value, audio, domain or general write capability established"
+    "limitations": "No display value, audio, domain or general write capability established",
+    "gate": "PASS 3/3 metadata-only; full suite and Android NOT RUN",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-vmek8f9v"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -30,8 +32,9 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-095/REPORT.md",
       "storage": "git",
-      "bytes": 1802,
-      "sha256": "c5faf99796adf9898cdb0cb3a89deae8e84e595bad5ec77b771ff204c4c66c6a"
+      "bytes": 1957,
+      "sha256": "f4a4ca95d08a4de224ea188b415750ec746dad0236f0e9f8c95a07d25edd9601"
     }
-  ]
+  ],
+  "tested_source_commit": "f7f495cb2f80ad8d1f73ebcdc5ad6640eff7d1c6"
 }
