@@ -18,3 +18,7 @@
 - Log gate locale: `C:\Users\Giuseppe\AppData\Local\Temp\opencode\pc1x-checks-0q4pvafe`.
 
 Questo export rende machine-readable byte già osservabili, ma non aggiunge semantica, dominio, compatibilità, scrivibilità o editing. I 56 candidati restano read-only; nessun input proprietario è stato usato.
+
+## Prossimo ostacolo
+
+Lo snapshot non sblocca un controllo editabile. La coda non ha task pronti: PC1X-054 resta bloccato in attesa di contesti reali supportati e della chiusura dell’integrazione review; PC1X-098/099 e PC1X-070 restano sospesi per preferenza esplicita. Riprendere il percorso editor solo con nuova evidenza contestuale verificabile o decisione esplicita del proprietario, senza riaprire questi task sospesi automaticamente.
