@@ -17,4 +17,8 @@ PC1X-159 resta una serie riferita per Solar Lead/User 001, FX-B 18; i quattro pu
 
 Immagine e hash invariati; nessun download. Dati di scansione dettagliati e disassembly sono rimasti `local_only` in `%LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/`. Nessun replay/esecuzione firmware, modifica Program, payload, MIDI/SysEx, installazione, emulator, dispositivo o prova fisica. PC1X-054 resta blocked e PC1X-098/099/070 sospesi.
 
-Gate locale: da registrare dopo l’esecuzione sul commit risultato; full suite, Android, CI ed esecuzioni su hardware non sono dichiarati.
+## Gate e review
+
+Gate locale su `c39a8cac1c1320ab7e305fb87b09673e0f339bfb`: **PASS 3/3** — metadata JSON, coordination queue (3 test) e coordinator queue (4 test). È un gate metadata-only: full suite e Android **NOT RUN**; CI non controllata. Log locale: `%LOCALAPPDATA%/Temp/pc1x-checks-6jcbzsd3`.
+
+Esito in self-review; nessuna review indipendente. Nessun dispositivo, emulator, installazione, MIDI o prova fisica.

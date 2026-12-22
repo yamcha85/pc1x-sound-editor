@@ -2,7 +2,7 @@
   "task": "C-PC1X-093",
   "base": "dbd71c3c3590390d248c2291c43afa82482013a9",
   "preregistration_commit": "188eee5ca9bb3b67e35f79a96491e14f6ef0e8b8",
-  "tested_source_commit": null,
+  "tested_source_commit": "c39a8cac1c1320ab7e305fb87b09673e0f339bfb",
   "source_refs": [
     "coordination/coordinator-tasks/C-PC1X-093-os101-fxb-reverb-time-consumer.md",
     "coordination/results/PC1X-153/REPORT.md",
@@ -21,12 +21,16 @@
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/bounded_fx60_triage.py",
       "storage": "local_only",
-      "role": "single bounded scan script"
+      "role": "single bounded scan script",
+      "bytes": 4254,
+      "sha256": "1402b1600cb7cf5c4c2f3ff9180c8d4efaa207bfe4922ff310a724b05c64dc3a"
     },
     {
       "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/triage-local-only.json",
       "storage": "local_only",
-      "role": "candidate offsets and disassembly; not published"
+      "role": "candidate offsets and disassembly; not published",
+      "bytes": 44764,
+      "sha256": "51340c0b7c2fc223d65b8b413a849dcb700990c8a30d980005c08cbe11bc942c"
     }
   ],
   "results": {
@@ -62,10 +66,14 @@
     "scan_command": "PC1X-062 research venv Python %LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/bounded_fx60_triage.py",
     "scan_result": "PASS input pin and unchanged; one aligned scan; local aggregate counts recorded",
     "gate_command": "python tools/run_task_checks.py --base dbd71c3c3590390d248c2291c43afa82482013a9",
-    "gate": "PENDING",
-    "full_suite": "NOT RUN",
-    "android": "NOT RUN",
+    "gate": "PASS 3/3 on c39a8cac1c1320ab7e305fb87b09673e0f339bfb; metadata-only",
+    "metadata_json": "PASS",
+    "coordination_queue": "PASS 3/3",
+    "coordinator_queue": "PASS 4/4",
+    "full_suite": "NOT RUN (metadata-only diff)",
+    "android": "NOT RUN (metadata-only diff)",
     "ci_emulator_hardware_midi": "NOT RUN",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-6jcbzsd3",
     "self_review": true,
     "independent_review": false
   },
@@ -73,11 +81,21 @@
   "artifacts": [
     {
       "path": "coordination/coordinator-tasks/C-PC1X-093-os101-fxb-reverb-time-consumer.md",
-      "storage": "git"
+      "storage": "git",
+      "bytes": 4815,
+      "sha256": "88712e9582f35ba27876e5503c428f0a7553f4d119f7cd0ed06e8d367113d642"
+    },
+    {
+      "path": "coordination/coordinator-queue.json",
+      "storage": "git",
+      "bytes": 69231,
+      "sha256": "1e4514eaa126fb1c94183c03423257ea439da64d665ce35987947e215d065051"
     },
     {
       "path": "coordination/coordinator-results/C-PC1X-093/REPORT.md",
-      "storage": "git"
+      "storage": "git",
+      "bytes": 2826,
+      "sha256": "8e9ae97e29fe4317a311a52cd5401fa1fefae6580e1ead97788fadd9cacad4fd"
     }
   ]
 }

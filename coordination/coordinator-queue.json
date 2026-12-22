@@ -1471,18 +1471,18 @@
       "id": "C-PC1X-093",
       "title": "Consumer statico OS 1.01 del candidato Reverb Time body+60",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": ["PC1X-153", "PC1X-159", "C-PC1X-091"],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-093-os101-fxb-reverb-time-consumer.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-093",
       "created_at_utc": "2026-12-22T12:06:12Z",
       "claimed_at_utc": "2026-12-22T12:06:12Z",
-      "updated_at_utc": "2026-12-22T12:06:12Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-22T12:09:54Z",
+      "completed_at_utc": "2026-12-22T12:09:54Z",
       "blocking_reason": null,
-      "result_commit": null,
-      "evidence": "Bounded read-only OS 1.01 trace of the PC1X-159 FX-B 18 Reverb Time body+60 candidate. Image hash and local Capstone availability verified; static search not yet run."
+      "result_commit": "c39a8cac1c1320ab7e305fb87b09673e0f339bfb",
+      "evidence": "NO-GO per criterio: una scansione OS 1.01 produce 35 decode candidate +60, nessuno confermato come codice o ancorato; root/tracing 0, FX-B 18 non verificato. Input hash invariato; gate metadata-only PASS 3/3 (full suite/Android NOT RUN). Self-review, nessuna review indipendente; zero promozioni/replay/hardware."
     }
   ]
 }
