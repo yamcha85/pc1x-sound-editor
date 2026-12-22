@@ -50,6 +50,11 @@
     "android_gate": "PASS: testDebugUnitTest, assembleDebug, assembleDebugAndroidTest.",
     "android_sdk_environment": "ANDROID_HOME set only for gate/test processes; no local.properties added.",
     "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-enxzehp5",
+    "delivery_metadata_gate_commit": "35a1f175a260cf2940f049fa2363a96836868f68",
+    "delivery_metadata_gate": "PASS 3/3; metadata-only.",
+    "delivery_metadata_checks": "metadata-json PASS; coordination queue 3/3; coordinator queue 4/4.",
+    "delivery_metadata_full_suite_android": "NOT RUN (metadata-only diff).",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-8zbrifth",
     "ci_emulator_device_hardware_midi": "NOT RUN",
     "self_review": true,
     "independent_review": false
@@ -100,8 +105,8 @@
     {
       "path": "coordination/results/PC1X-186/REPORT.md",
       "storage": "git",
-      "bytes": 1862,
-      "sha256": "2f4bb8b60c55215b79fe7fd09288c130d61dd74c22e416ddaa77a40cc3ad6bd9"
+      "bytes": 2147,
+      "sha256": "eddfa8d71123409f761559ee023d4dd943b19feb4e5c913667ccc44708846b71"
     },
     {
       "path": "coordination/reviews/PC1X-186.md",
