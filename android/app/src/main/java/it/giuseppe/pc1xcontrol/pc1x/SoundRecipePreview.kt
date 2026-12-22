@@ -29,6 +29,7 @@ internal object SoundRecipePreview {
         val suppliedValue: String,
         val evidenceStatusClaim: String,
         val catalogStatus: String,
+        val catalogIdKnown: Boolean,
         val proofNeeded: String?,
         val layerIndex: Int?,
         val rawReferenceStatus: RawReferenceStatus,
@@ -64,6 +65,7 @@ internal object SoundRecipePreview {
     private val evidenceStatuses = setOf("hypothesis", "documented", "observed_on_device")
     private const val MAX_JSON_CHARS = 65536
     private const val MAX_PARAMETERS = 256
+    private const val MAX_PREFLIGHT_REPORT_BYTES = 262144
 
     private fun fail(message: String): Nothing = throw InvalidRecipe(message)
     private fun fields(value: JSONObject): Set<String> = value.keys().asSequence().toSet()
@@ -230,6 +232,7 @@ internal object SoundRecipePreview {
             } else {
                 "Unknown ID · unmapped and read-only"
             },
+            catalogIdKnown = candidate != null,
             proofNeeded = candidate?.missingProof,
             layerIndex = layerIndex,
             rawReferenceStatus = rawReferenceStatus,
@@ -329,6 +332,67 @@ internal object SoundRecipePreview {
             Report(listOf(error.userMessage), null, null, null, emptyList())
         } catch (_: Exception) {
             Report(listOf("Invalid or unsupported research recipe"), null, null, null, emptyList())
+        }
+    }
+
+    /** Exports diagnostic states only; never recipe values, raw bytes, offsets, or edit plans. */
+    fun preflightReportText(report: Report): String = JSONObject().apply {
+        put("schema_version", "0.1")
+        put("report_kind", "sound_recipe_preflight")
+        put("status", if (report.canPreview) "research_only_blocked" else "invalid_input")
+        put("input_schema_version", report.schemaVersion ?: JSONObject.NULL)
+        put("decision", "blocked_read_only")
+        put("can_apply", false)
+        put("diff_status", "not_performed")
+        put("raw_bytes_included", false)
+        put(
+            "notice",
+            "Diagnostic preflight only. No recipe values, raw bytes, offsets, semantic diff, or apply plan are included. Claims and frame binding do not prove Program identity, OS, semantics, domain, or editability.",
+        )
+        put("errors", JSONArray().apply { report.errors.take(16).forEach { put(it.take(256)) } })
+        put("frame_binding", JSONObject().apply {
+            put("status", report.frameBindingStatus?.name ?: "NOT_EVALUATED")
+            put("source_layer_count_claim", report.sourceProgramLayers ?: JSONObject.NULL)
+            put("local_snapshot_layer_count", report.referenceFrameLayers ?: JSONObject.NULL)
+            put(
+                "scope",
+                if (report.frameBindingStatus == FrameBindingStatus.MATCHED_FRAME_BYTES_ONLY) {
+                    "byte_identity_only"
+                } else {
+                    "unverified_or_not_bound"
+                },
+            )
+        })
+        put("parameters", JSONArray().apply {
+            report.parameters.forEach { parameter ->
+                val blockers = mutableListOf(
+                    "PARAMETER_SEMANTICS_UNKNOWN",
+                    "CURRENT_SEMANTIC_VALUE_UNKNOWN",
+                    "EDIT_DOMAIN_UNKNOWN",
+                    "WRITE_CAPABILITY_UNVERIFIED",
+                    "RAW_REFERENCE_NOT_SEMANTIC_VALUE",
+                )
+                if (!parameter.catalogIdKnown) blockers += "ID_NOT_IN_CATALOG"
+                put(
+                    JSONObject()
+                        .put("id", parameter.id)
+                        .put("layer_index_claim", parameter.layerIndex ?: JSONObject.NULL)
+                        .put(
+                            "catalog_mapping",
+                            if (parameter.catalogIdKnown) "candidate_read_only" else "unknown_id_unmapped",
+                        )
+                        .put("evidence_status_claim", parameter.evidenceStatusClaim)
+                        .put("raw_reference_status", parameter.rawReferenceStatus.name)
+                        .put("raw_reference_layers", JSONArray(parameter.localRawReferences.map { it.layerNumber }))
+                        .put("proof_needed", parameter.proofNeeded?.take(512) ?: JSONObject.NULL)
+                        .put("decision", "blocked_read_only")
+                        .put("blocking_reasons", JSONArray(blockers)),
+                )
+            }
+        })
+    }.toString(2).also {
+        require(it.toByteArray(Charsets.UTF_8).size <= MAX_PREFLIGHT_REPORT_BYTES) {
+            "preflight report exceeds the 256 KiB limit"
         }
     }
 }

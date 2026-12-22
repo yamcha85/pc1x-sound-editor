@@ -388,4 +388,160 @@ class SoundRecipePreviewTest {
         val nested = """{"schema_version":"0.1","x":${"[".repeat(40)}0${"]".repeat(40)}}"""
         assertFalse(SoundRecipePreview.inspect(nested, catalog).canPreview)
     }
+
+    @Test
+    fun preflightExportReportsBindingAndBlockersWithoutRecipeValuesOrRawData() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame4\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val original = frame.copyOf()
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val candidate = catalog.candidates.first()
+        val secretValue = "PRIVATE_RECIPE_VALUE_938174"
+        val known = JSONObject()
+            .put("id", candidate.id)
+            .put("value", secretValue)
+            .put("evidence_status", "observed_on_device")
+            .put("layer_index", 2)
+        val unknown = JSONObject()
+            .put("id", "unmapped-private-id")
+            .put("value", 938174)
+            .put("evidence_status", "hypothesis")
+            .put("layer_index", 0)
+        val report = SoundRecipePreview.inspect(
+            recipeV02(
+                snapshot.sha256,
+                4,
+                JSONArray().put(known).put(unknown),
+            ).toString(),
+            catalog,
+            snapshot,
+        )
+
+        assertTrue(report.errors.toString(), report.canPreview)
+        assertFalse(report.canApply)
+        val output = SoundRecipePreview.preflightReportText(report)
+        val json = JSONObject(output)
+        assertEquals("research_only_blocked", json.getString("status"))
+        assertEquals("0.2", json.getString("input_schema_version"))
+        assertEquals(false, json.getBoolean("can_apply"))
+        assertEquals("not_performed", json.getString("diff_status"))
+        assertEquals(false, json.getBoolean("raw_bytes_included"))
+        assertEquals("MATCHED_FRAME_BYTES_ONLY", json.getJSONObject("frame_binding").getString("status"))
+        assertEquals("byte_identity_only", json.getJSONObject("frame_binding").getString("scope"))
+        val rows = json.getJSONArray("parameters")
+        val knownRow = rows.getJSONObject(0)
+        assertEquals(candidate.id, knownRow.getString("id"))
+        assertEquals("candidate_read_only", knownRow.getString("catalog_mapping"))
+        assertEquals("observed_on_device", knownRow.getString("evidence_status_claim"))
+        assertEquals("BOUND_CANDIDATE_RAW_LAYER", knownRow.getString("raw_reference_status"))
+        assertEquals(3, knownRow.getJSONArray("raw_reference_layers").getInt(0))
+        assertEquals("blocked_read_only", knownRow.getString("decision"))
+        assertTrue(knownRow.getJSONArray("blocking_reasons").length() > 0)
+        val unknownRow = rows.getJSONObject(1)
+        assertEquals("unknown_id_unmapped", unknownRow.getString("catalog_mapping"))
+        assertTrue(
+            (0 until unknownRow.getJSONArray("blocking_reasons").length())
+                .any { unknownRow.getJSONArray("blocking_reasons").getString(it) == "ID_NOT_IN_CATALOG" },
+        )
+        assertFalse(output.contains(secretValue))
+        assertFalse(output.contains("938174"))
+        assertFalse(output.contains(snapshot.sha256))
+        assertFalse(output.contains("bytes_hex"))
+        assertFalse(output.contains("body_offsets"))
+        assertFalse(output.contains("candidate_body_offsets"))
+        assertArrayEquals(original, frame)
+    }
+
+    @Test
+    fun preflightExportKeepsV01RawReferencesUnboundAndOmitsValues() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame1\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val recipe = recipe(parameters = JSONArray().put(
+            JSONObject()
+                .put("id", catalog.candidates.first().id)
+                .put("value", "PRIVATE_V01_VALUE")
+                .put("evidence_status", "hypothesis"),
+        ))
+        val report = SoundRecipePreview.inspect(recipe.toString(), catalog, snapshot)
+        val json = JSONObject(SoundRecipePreview.preflightReportText(report))
+
+        assertTrue(report.errors.toString(), report.canPreview)
+        assertEquals("0.1", json.getString("input_schema_version"))
+        assertEquals("UNBOUND_RECIPE_V01", json.getJSONObject("frame_binding").getString("status"))
+        assertEquals(
+            "UNBOUND_CANDIDATE_ID_ONLY",
+            json.getJSONArray("parameters").getJSONObject(0).getString("raw_reference_status"),
+        )
+        assertFalse(json.toString().contains("PRIVATE_V01_VALUE"))
+        assertFalse(json.toString().contains(snapshot.sha256))
+        assertEquals(false, json.getBoolean("can_apply"))
+    }
+
+    @Test
+    fun preflightExportRepresentsInvalidAndMismatchedInputsAsBlocked() {
+        val invalid = SoundRecipePreview.inspect("{", catalog)
+        val invalidJson = JSONObject(SoundRecipePreview.preflightReportText(invalid))
+        assertEquals("invalid_input", invalidJson.getString("status"))
+        assertEquals("NOT_EVALUATED", invalidJson.getJSONObject("frame_binding").getString("status"))
+        assertEquals(0, invalidJson.getJSONArray("parameters").length())
+        assertTrue(invalidJson.getJSONArray("errors").length() > 0)
+        assertEquals(false, invalidJson.getBoolean("can_apply"))
+
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame1\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val hashMismatch = SoundRecipePreview.inspect(
+            recipeV02("a".repeat(64), 1).toString(),
+            catalog,
+            snapshot,
+        )
+        val hashJson = JSONObject(SoundRecipePreview.preflightReportText(hashMismatch))
+        assertEquals("FRAME_HASH_MISMATCH", hashJson.getJSONObject("frame_binding").getString("status"))
+        assertEquals(
+            "FRAME_HASH_MISMATCH",
+            hashJson.getJSONArray("parameters").getJSONObject(0).getString("raw_reference_status"),
+        )
+        assertEquals(false, hashJson.getBoolean("can_apply"))
+
+        val countMismatch = SoundRecipePreview.inspect(
+            recipeV02(snapshot.sha256, 2).toString(),
+            catalog,
+            snapshot,
+        )
+        val countJson = JSONObject(SoundRecipePreview.preflightReportText(countMismatch))
+        assertEquals("LAYER_COUNT_MISMATCH", countJson.getJSONObject("frame_binding").getString("status"))
+        assertEquals(
+            "LAYER_COUNT_MISMATCH",
+            countJson.getJSONArray("parameters").getJSONObject(0).getString("raw_reference_status"),
+        )
+        assertEquals(0, countJson.getJSONArray("parameters").getJSONObject(0).getJSONArray("raw_reference_layers").length())
+
+        val noSnapshot = JSONObject(
+            SoundRecipePreview.preflightReportText(SoundRecipePreview.inspect(recipeV02("a".repeat(64), 1).toString(), catalog)),
+        )
+        assertEquals("NO_LOCAL_SNAPSHOT", noSnapshot.getJSONObject("frame_binding").getString("status"))
+
+        val absentLayer = JSONObject()
+            .put("id", catalog.candidates.first().id)
+            .put("value", 42)
+            .put("evidence_status", "hypothesis")
+            .put("layer_index", 1)
+        val absentLayerReport = SoundRecipePreview.inspect(
+            recipeV02(snapshot.sha256, 1, JSONArray().put(absentLayer)).toString(),
+            catalog,
+            snapshot,
+        )
+        val absentLayerJson = JSONObject(SoundRecipePreview.preflightReportText(absentLayerReport))
+        assertEquals(
+            "RECIPE_LAYER_NOT_PRESENT",
+            absentLayerJson.getJSONArray("parameters").getJSONObject(0).getString("raw_reference_status"),
+        )
+    }
 }

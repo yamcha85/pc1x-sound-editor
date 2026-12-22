@@ -401,6 +401,20 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
             }.getOrElse { "Unable to save raw observations" }
         }
     }
+    var pendingPreflightReport by remember { mutableStateOf<String?>(null) }
+    val savePreflightReportFile =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            val content = pendingPreflightReport
+            pendingPreflightReport = null
+            if (uri != null && content != null) {
+                fileStatus = runCatching {
+                    context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use {
+                        it.write(content)
+                    } ?: error("File unavailable")
+                    "Blocked recipe preflight report saved to the chosen destination"
+                }.getOrElse { "Unable to save recipe preflight report" }
+            }
+        }
     OutlinedButton(onClick = { open = !open }) { Text(if (open) "Close external proposal" else "External JSON proposal") }
     if (open) {
         Text("Offline preview only. No changes can be applied. Share exported metadata only if you choose.")
@@ -464,6 +478,21 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
             }
         }
         recipeResult?.let { report ->
+            OutlinedButton(
+                onClick = {
+                    runCatching { SoundRecipePreview.preflightReportText(report) }
+                        .onSuccess {
+                            pendingPreflightReport = it
+                            savePreflightReportFile.launch("pc1x-sound-recipe-preflight.json")
+                        }
+                        .onFailure { fileStatus = "Unable to create recipe preflight report" }
+                },
+                modifier = Modifier.testTag("save-recipe-preflight-report"),
+            ) { Text("Save blocked preflight JSON") }
+            Text(
+                "The chosen report includes parameter IDs, statuses and proof needs only; it omits recipe values and raw bytes.",
+                style = MaterialTheme.typography.bodySmall,
+            )
             if (!report.canPreview) {
                 Text("INVALID / UNSUPPORTED RESEARCH RECIPE · no plan created", color = MaterialTheme.colorScheme.error)
                 report.errors.forEach { Text(it) }
