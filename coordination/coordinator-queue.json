@@ -1481,7 +1481,7 @@
       "updated_at_utc": "2026-12-22T12:09:54Z",
       "completed_at_utc": "2026-12-22T12:09:54Z",
       "blocking_reason": null,
-      "result_commit": "c39a8cac1c1320ab7e305fb87b09673e0f339bfb",
+      "result_commit": "b6545884d5082def98bd8b80e734e6ded6f48b6d",
       "evidence": "NO-GO per criterio: una scansione OS 1.01 produce 35 decode candidate +60, nessuno confermato come codice o ancorato; root/tracing 0, FX-B 18 non verificato. Input hash invariato; gate metadata-only PASS 3/3 (full suite/Android NOT RUN). Self-review, nessuna review indipendente; zero promozioni/replay/hardware."
     }
   ]
