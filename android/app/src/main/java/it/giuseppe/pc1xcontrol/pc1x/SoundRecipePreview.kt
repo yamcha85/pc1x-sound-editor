@@ -1,0 +1,206 @@
+package it.giuseppe.pc1xcontrol.pc1x
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Validates an untrusted research recipe and reports only a blocked, read-only plan. */
+internal object SoundRecipePreview {
+    data class Parameter(
+        val id: String,
+        val suppliedValue: String,
+        val evidenceStatusClaim: String,
+        val catalogStatus: String,
+    )
+
+    data class Report(
+        val errors: List<String>,
+        val name: String?,
+        val description: String?,
+        val osVersionClaim: String?,
+        val parameters: List<Parameter>,
+    ) {
+        val canPreview: Boolean get() = errors.isEmpty()
+        val canApply: Boolean get() = false
+    }
+
+    private class InvalidRecipe(val userMessage: String) : RuntimeException(userMessage)
+
+    private val rootFields = setOf(
+        "schema_version", "target", "name", "description", "installability",
+        "resource_dependencies", "parameters", "evidence", "sysex_metadata",
+    )
+    private val parameterFields = setOf(
+        "id", "value", "units", "minimum", "maximum", "evidence_status", "evidence_ref",
+    )
+    private val evidenceStatuses = setOf("hypothesis", "documented", "observed_on_device")
+    private const val MAX_JSON_CHARS = 65536
+    private const val MAX_PARAMETERS = 256
+
+    private fun fail(message: String): Nothing = throw InvalidRecipe(message)
+    private fun fields(value: JSONObject): Set<String> = value.keys().asSequence().toSet()
+
+    private fun checkFields(
+        value: JSONObject,
+        allowed: Set<String>,
+        required: Set<String>,
+        label: String,
+    ) {
+        val keys = fields(value)
+        val extra = keys - allowed
+        val missing = required - keys
+        if (extra.isNotEmpty() || missing.isNotEmpty()) {
+            fail("$label has unexpected or missing fields")
+        }
+    }
+
+    private fun string(
+        value: JSONObject,
+        key: String,
+        label: String,
+        maxLength: Int,
+        nonBlank: Boolean = false,
+    ): String {
+        val raw = value.opt(key)
+        if (raw !is String || raw.length > maxLength || (nonBlank && raw.isBlank())) {
+            fail("Invalid $label.$key")
+        }
+        return raw
+    }
+
+    private fun strings(value: JSONArray, label: String, maxItems: Int = 256): List<String> {
+        if (value.length() > maxItems) fail("Too many entries in $label")
+        return (0 until value.length()).map { index ->
+            val item = value.opt(index)
+            if (item !is String || item.length > 1000) fail("Invalid $label entry")
+            item
+        }
+    }
+
+    private fun finiteNumber(value: Any?, label: String): Number {
+        if (value !is Number || !value.toDouble().isFinite()) fail("Invalid numeric $label")
+        return value
+    }
+
+    private fun parseMetadata(value: JSONObject) {
+        val allowed = setOf(
+            "sha256", "object_type", "object_id", "checksum_verified",
+            "roundtrip_verified", "device_import_verified",
+        )
+        checkFields(value, allowed, emptySet(), "sysex_metadata")
+        if (value.has("sha256")) {
+            val hash = string(value, "sha256", "sysex_metadata", 64)
+            if (!hash.matches(Regex("[a-f0-9]{64}"))) fail("Invalid sysex_metadata.sha256")
+        }
+        if (value.has("object_type")) string(value, "object_type", "sysex_metadata", 256)
+        if (value.has("object_id")) {
+            val id = finiteNumber(value.opt("object_id"), "sysex_metadata.object_id")
+            if (id.toDouble() % 1.0 != 0.0) fail("Invalid sysex_metadata.object_id")
+        }
+        for (key in listOf("checksum_verified", "roundtrip_verified", "device_import_verified")) {
+            if (value.has(key) && value.opt(key) !is Boolean) fail("Invalid sysex_metadata.$key")
+        }
+    }
+
+    private fun parseParameter(
+        value: JSONObject,
+        catalogIds: Set<String>,
+    ): Parameter {
+        checkFields(
+            value,
+            parameterFields,
+            setOf("id", "value", "evidence_status"),
+            "parameter",
+        )
+        val id = string(value, "id", "parameter", 256, nonBlank = true)
+        val rawValue = value.opt("value")
+        val shownValue = when (rawValue) {
+            is String -> {
+                if (rawValue.length > 512) fail("Parameter value is too long")
+                "\"${rawValue.take(200)}\""
+            }
+            is Boolean -> rawValue.toString()
+            is Number -> {
+                finiteNumber(rawValue, "parameter.value")
+                rawValue.toString()
+            }
+            else -> fail("Invalid parameter.value")
+        }
+        val status = string(value, "evidence_status", "parameter", 64)
+        if (status !in evidenceStatuses) fail("Invalid parameter.evidence_status")
+        if (value.has("units")) string(value, "units", "parameter", 256)
+        if (value.has("evidence_ref")) string(value, "evidence_ref", "parameter", 1000)
+        val minimum = if (value.has("minimum")) finiteNumber(value.opt("minimum"), "parameter.minimum") else null
+        val maximum = if (value.has("maximum")) finiteNumber(value.opt("maximum"), "parameter.maximum") else null
+        if (minimum != null && maximum != null && minimum.toDouble() > maximum.toDouble()) {
+            fail("parameter.minimum exceeds parameter.maximum")
+        }
+        return Parameter(
+            id = id,
+            suppliedValue = shownValue,
+            evidenceStatusClaim = status,
+            catalogStatus = if (id in catalogIds) {
+                "Catalog ID match only · candidate read-only · semantics and capability UNKNOWN"
+            } else {
+                "Unknown ID · unmapped and read-only"
+            },
+        )
+    }
+
+    fun inspect(input: String, catalog: ParameterCatalog): Report {
+        if (input.length > MAX_JSON_CHARS) {
+            return Report(listOf("Recipe exceeds the 64 KiB limit"), null, null, null, emptyList())
+        }
+        val root = try {
+            StrictProposalJson.parse(input, MAX_JSON_CHARS)
+        } catch (_: Exception) {
+            return Report(listOf("Invalid JSON recipe"), null, null, null, emptyList())
+        }
+        return try {
+            checkFields(
+                root,
+                rootFields,
+                setOf("schema_version", "target", "name", "installability", "parameters", "evidence"),
+                "recipe",
+            )
+            if (root.opt("schema_version") != "0.1") fail("Unsupported recipe schema version")
+            val target = root.optJSONObject("target") ?: fail("Invalid recipe.target")
+            checkFields(target, setOf("model", "os_version"), setOf("model", "os_version"), "target")
+            if (string(target, "model", "target", 128) != "Kurzweil PC1X") {
+                fail("Recipe target is not Kurzweil PC1X")
+            }
+            val osVersion = string(target, "os_version", "target", 128, nonBlank = true)
+            val name = string(root, "name", "recipe", 200, nonBlank = true)
+            val description = if (root.has("description")) string(root, "description", "recipe", 2000) else null
+            if (root.opt("installability") != "research_only") {
+                fail("Only installability=research_only is supported; other claims are not previewed")
+            }
+            if (root.has("resource_dependencies")) {
+                val dependencies = root.optJSONArray("resource_dependencies")
+                    ?: fail("Invalid recipe.resource_dependencies")
+                strings(dependencies, "resource_dependencies")
+            }
+            val evidence = root.optJSONArray("evidence") ?: fail("Invalid recipe.evidence")
+            strings(evidence, "evidence")
+            if (root.has("sysex_metadata")) {
+                val metadata = root.optJSONObject("sysex_metadata") ?: fail("Invalid recipe.sysex_metadata")
+                parseMetadata(metadata)
+            }
+            val parametersArray = root.optJSONArray("parameters") ?: fail("Invalid recipe.parameters")
+            if (parametersArray.length() > MAX_PARAMETERS) fail("Too many recipe parameters")
+            val catalogIds = catalog.candidates.map { it.id }.toSet()
+            val parameters = mutableListOf<Parameter>()
+            val seenIds = mutableSetOf<String>()
+            for (index in 0 until parametersArray.length()) {
+                val row = parametersArray.optJSONObject(index) ?: fail("Invalid parameter entry")
+                val parsed = parseParameter(row, catalogIds)
+                if (!seenIds.add(parsed.id)) fail("Duplicate parameter ID")
+                parameters += parsed
+            }
+            Report(emptyList(), name, description, osVersion, parameters)
+        } catch (error: InvalidRecipe) {
+            Report(listOf(error.userMessage), null, null, null, emptyList())
+        } catch (_: Exception) {
+            Report(listOf("Invalid or unsupported research recipe"), null, null, null, emptyList())
+        }
+    }
+}
