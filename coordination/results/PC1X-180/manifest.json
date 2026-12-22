@@ -1,0 +1,126 @@
+{
+  "task": "PC1X-180",
+  "title": "Proiezione read-only di rapporti PC1X nel catalogo parametri Android",
+  "task_start_commit": "102638a83b2abf28d1b4d9c28e8a613dc4e318d8",
+  "implementation_commits": [
+    "434a3b8e856321b00906ce5b407851f4ada5d05f"
+  ],
+  "tested_source_commit": "434a3b8e856321b00906ce5b407851f4ada5d05f",
+  "branch": "codex/pc1x-180-os101-catalog-report-bridge",
+  "pull_request_status": "Local branch not published; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review_os101_raw_report_catalog_projection",
+    "independent_review": false,
+    "firmware_derived_os101_reports_checked": 3,
+    "programs": [
+      "Solar Lead",
+      "Piano & Strings",
+      "Warm Grand"
+    ],
+    "layers_checked": 11,
+    "lfo_fun_candidate_ids_checked_per_layer": 5,
+    "raw_candidate_observations_checked": 55,
+    "exact_id_required": true,
+    "report_version_support_required": true,
+    "width_match_required": true,
+    "missing_unknown_or_mismatch_produces_raw_value": false,
+    "comparison_programs_kept_separate": true,
+    "source_hash_and_provenance_preserved": true,
+    "semantic_values_or_edit_permissions_added": false,
+    "private_reports_committed": false,
+    "device_install_midi_sysex_or_physical_test": false,
+    "branch_published": false
+  },
+  "verification": {
+    "focused_adapter_jvm": "PASS 4/4, including local-only pinned-report test.",
+    "focused_decoder_jvm": "PASS 23/23.",
+    "local_pc1x164_reports": "PASS: exact report hashes, expected profile identity, 11 layers and 55 LFO/FUN raw projections; files read from PC1X_LOCAL_REPORT_DIR and not committed.",
+    "gate_command": "python tools/run_task_checks.py --base 102638a83b2abf28d1b4d9c28e8a613dc4e318d8",
+    "gate": "PASS 12/12, full scope, dirty=false, on 434a3b8e856321b00906ce5b407851f4ada5d05f.",
+    "gate_python": "554 tests, 2 skipped.",
+    "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug and :app:assembleDebugAndroidTest.",
+    "delivery_metadata_gate": "PASS 3/3 after result and queue updates; metadata-only scope (JSON and both queue tests); full suite and Android not rerun.",
+    "compose_runtime": "NOT RUN; AndroidTest compilation is not execution.",
+    "ci": "NOT RUN.",
+    "hardware_midi_audio": "NOT USED.",
+    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-ly4jiyx9",
+    "independent_review": "NOT AVAILABLE; self-review only."
+  },
+  "limits": [
+    "OS 1.01 and Program names are context asserted by firmware-derived reports, not device readback.",
+    "Raw observations do not establish sound meaning, units, legal editing domain, compatibility or write capability.",
+    "No editing, serializer, installable Program, MIDI/SysEx output or device behavior was implemented or tested.",
+    "Android UI runtime and Compose navigation remain unverified.",
+    "PC1X-054 remains blocked pending its separate semantic-contract, real-navigation and runtime-review requirements."
+  ],
+  "next_step": "Keep PC1X-054 blocked until its remaining review criteria have independently supported real contexts and UI/runtime verification. PC1X-098/099 and PC1X-070 remain suspended by owner preference.",
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-180-os101-report-catalog-projection.md",
+      "storage": "git",
+      "bytes": 2964,
+      "sha256": "b9ffcc5df06cdc43e046e25c91a54481cb350fef0840d381d126785e82e7cc75"
+    },
+    {
+      "path": "coordination/results/PC1X-180/REPORT.md",
+      "storage": "git",
+      "bytes": 2968,
+      "sha256": "a88bf11ac887dfaa4d13510ddf8d765510df5a2457f994d72fa00460d3121848"
+    },
+    {
+      "path": "coordination/reviews/PC1X-180.md",
+      "storage": "git",
+      "bytes": 1234,
+      "sha256": "0271a0cc520bd596a8592e41e4a3639be7ba7bf381dfe13104db9c1811dd7aee"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 208871,
+      "sha256": "dff286d8b23cb1c8970a66a89eae314734f0562581d32ca8ecb66b1f33b0732e"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ParameterCatalogReportAdapter.kt",
+      "storage": "git",
+      "bytes": 6002,
+      "sha256": "75a21ceb36ad6c4d4afedc5ded406c7643c2d1b21c227945704268dc4e582a69"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionReport.kt",
+      "storage": "git",
+      "bytes": 29360,
+      "sha256": "dd459afd503c7b06507c7b5ee3444ad48f4ec7eba55f40e08008091536268e27"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "storage": "git",
+      "bytes": 28301,
+      "sha256": "ad315106533b44b24dd0837138444bff2f7735c7ae86f73215fb5ce77fae1378"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "storage": "git",
+      "bytes": 128256,
+      "sha256": "8ce684c374bfc856d29ef375202ca5f4ad42cdc6426dd763749a2aae54e0d43a"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ParameterCatalogReportAdapterTest.kt",
+      "storage": "git",
+      "bytes": 10078,
+      "sha256": "8e0b09f31d35e3608abc1b905929d641de55b58ecda93d7f1d479e0d9e25c10b"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundInspectionDecoderTest.kt",
+      "storage": "git",
+      "bytes": 30733,
+      "sha256": "c12d3fab054606572aeb75a5832abfe76cf045b7cce02ecc035c3fda4893e9fb"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanelTabletTest.kt",
+      "storage": "git",
+      "bytes": 13667,
+      "sha256": "9ceb2a11a35c867d2cf1f45beb871262e044738cac25b821e8bf2ef58253f7d9"
+    }
+  ]
+}
