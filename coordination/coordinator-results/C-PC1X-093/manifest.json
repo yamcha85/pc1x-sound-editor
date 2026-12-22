@@ -1,0 +1,83 @@
+{
+  "task": "C-PC1X-093",
+  "base": "dbd71c3c3590390d248c2291c43afa82482013a9",
+  "preregistration_commit": "188eee5ca9bb3b67e35f79a96491e14f6ef0e8b8",
+  "tested_source_commit": null,
+  "source_refs": [
+    "coordination/coordinator-tasks/C-PC1X-093-os101-fxb-reverb-time-consumer.md",
+    "coordination/results/PC1X-153/REPORT.md",
+    "coordination/results/PC1X-159/REPORT.md",
+    "evidence/pc1x-program-common-fx-observed.json",
+    "coordination/coordinator-results/C-PC1X-091/REPORT.md"
+  ],
+  "local_inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "storage": "local_only",
+      "bytes": 1769472,
+      "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "verification": "hash and size PASS before and after the single scan"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/bounded_fx60_triage.py",
+      "storage": "local_only",
+      "role": "single bounded scan script"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/triage-local-only.json",
+      "storage": "local_only",
+      "role": "candidate offsets and disassembly; not published"
+    }
+  ],
+  "results": {
+    "status": "NO_GO_NO_INDEPENDENT_OS101_FXB_REVERB_ROOT",
+    "capstone_version": "5.0.7",
+    "single_scan": true,
+    "full_image_disassembly": false,
+    "cfg_trace": false,
+    "independent_roots": 0,
+    "rooted_instructions_traced": 0,
+    "fxb18_context_check": "NOT_RUN_NO_INDEPENDENT_ROOT",
+    "raw_aligned_word_occurrences_by_signed_displacement": {
+      "58": 1160,
+      "59": 113,
+      "60": 395,
+      "61": 309
+    },
+    "direct_address_register_displacement_decode_candidates": {
+      "58": 62,
+      "59": 4,
+      "60": 35,
+      "61": 9
+    },
+    "candidate_decodes_confirmed_as_code": 0,
+    "consumer_or_conversion_verified": false,
+    "runtime_semantics_units_writability": "UNKNOWN",
+    "allowlist_promotions": 0,
+    "editing_authorized": false,
+    "firmware_execution_or_replay": 0,
+    "physical_operations": 0
+  },
+  "verification": {
+    "scan_command": "PC1X-062 research venv Python %LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/bounded_fx60_triage.py",
+    "scan_result": "PASS input pin and unchanged; one aligned scan; local aggregate counts recorded",
+    "gate_command": "python tools/run_task_checks.py --base dbd71c3c3590390d248c2291c43afa82482013a9",
+    "gate": "PENDING",
+    "full_suite": "NOT RUN",
+    "android": "NOT RUN",
+    "ci_emulator_hardware_midi": "NOT RUN",
+    "self_review": true,
+    "independent_review": false
+  },
+  "artifact_hashing": "Git artifact sizes and SHA-256 are calculated after CRLF-to-LF normalization",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-093-os101-fxb-reverb-time-consumer.md",
+      "storage": "git"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-093/REPORT.md",
+      "storage": "git"
+    }
+  ]
+}
