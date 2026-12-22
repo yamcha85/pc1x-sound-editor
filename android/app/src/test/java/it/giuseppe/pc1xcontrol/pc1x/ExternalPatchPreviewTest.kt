@@ -92,7 +92,7 @@ class ExternalPatchPreviewTest {
     @Test fun syntheticSnapshotChecksHashAndLayerWithoutClaimingValuesOrOs() {
         val line = File("src/test/resources/research-codec-vectors.tsv").readLines().first { it.startsWith("frame1\t") }
         val hex = line.split('\t').last(); val bytes = hex.chunked(2).map { it.toInt(16).toByte() }.toByteArray()
-        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(bytes)
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(bytes, catalog)
         val p = patch(); p.getJSONObject("source_program").put("sha256", snapshot.sha256)
         var result = ExternalPatchPreview.inspect(p.toString(), catalog, snapshot)
         assertTrue(result.findings.any { it.contains("hash matches") }); assertFalse(result.canApply)
@@ -104,7 +104,7 @@ class ExternalPatchPreviewTest {
         assertTrue(result.findings.any { it.contains("differs") })
         assertTrue(result.changes.single().findings.any { it.contains("absent") })
         bytes[bytes.lastIndex - 1] = (bytes[bytes.lastIndex - 1].toInt() xor 1).toByte()
-        try { ExternalPatchPreview.Snapshot.fromFrame(bytes); fail("corrupt checksum accepted") } catch (_: IllegalArgumentException) { }
+        try { ExternalPatchPreview.Snapshot.fromFrame(bytes, catalog); fail("corrupt checksum accepted") } catch (_: IllegalArgumentException) { }
     }
 
     @Test fun filterCoarseNoGoBlocksPlausibleValuesAndPreservesLocalProgram() {
@@ -114,7 +114,7 @@ class ExternalPatchPreviewTest {
         }
         val original = frame.copyOf()
         val session = OfflineEditSession.open(frame)
-        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame)
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
         val id = "filter_coarse_candidate_unverified"
         assertTrue(catalog.candidates.any { it.id == id })
 
@@ -137,6 +137,106 @@ class ExternalPatchPreviewTest {
             assertArrayEquals(session.originalDigest(), session.draftDigest())
             assertTrue(session.compare().differences.isEmpty())
             assertFalse(session.undo())
+        }
+    }
+
+    @Test fun explicitRawSnapshotContainsOnlyCandidateObservationsAndDoesNotMutateFrame() {
+        val frame = File("src/test/resources/research-codec-vectors.tsv").useLines { lines ->
+            lines.first { it.startsWith("frame4\t") }.split('\t').last()
+                .chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        }
+        val before = frame.copyOf()
+        val body = ResearchProgramCodec.parseObservedFrame(frame).decodedBody
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, catalog)
+        val output = snapshot.rawObservationText()
+        val root = JSONObject(output)
+
+        assertArrayEquals(before, frame)
+        assertTrue(output.toByteArray(Charsets.UTF_8).size <= 65536)
+        assertEquals("1.0", root.getString("schema_version"))
+        assertEquals("candidate_raw_observations", root.getString("snapshot_kind"))
+        assertEquals(4, root.getJSONObject("source_frame").getInt("layer_count"))
+        assertEquals("UNKNOWN", root.getJSONObject("source_frame").getString("model"))
+        assertEquals("UNKNOWN", root.getJSONObject("source_frame").getString("os"))
+        assertEquals("UNKNOWN", root.getJSONObject("source_frame").getString("program_identity"))
+        assertEquals(56, root.getJSONArray("candidate_fields").length())
+        assertEquals(224, root.getJSONArray("raw_observations").length())
+        assertFalse(root.has("current_value"))
+        assertFalse(root.has("proposed_value"))
+        assertFalse(root.has("raw_frame"))
+
+        val exportedFields = root.getJSONArray("candidate_fields")
+        for (i in 0 until exportedFields.length()) {
+            val field = exportedFields.getJSONObject(i)
+            assertEquals("candidate_read_only", field.getString("access"))
+            assertEquals("candidate", field.getString("location_status"))
+            assertEquals("UNKNOWN", field.getString("interpretation"))
+            assertEquals("UNKNOWN", field.getString("units"))
+            assertEquals("UNKNOWN", field.getString("domain"))
+            assertFalse(field.has("current_value"))
+            assertFalse(field.has("proposed_value"))
+        }
+
+        for (candidate in catalog.candidates) {
+            val observation = (0 until root.getJSONArray("raw_observations").length())
+                .map { root.getJSONArray("raw_observations").getJSONObject(it) }
+                .single { it.getString("parameter_id") == candidate.id && it.getInt("layer_number") == 1 }
+            val expectedOffsets = (0 until candidate.width).map {
+                290 + candidate.relativeOffset + it
+            }
+            assertEquals(expectedOffsets, observation.getJSONArray("candidate_body_offsets").let { offsets ->
+                (0 until offsets.length()).map { offsets.getInt(it) }
+            })
+            assertEquals(
+                expectedOffsets.joinToString(" ") { "%02X".format(body[it].toInt() and 0xff) },
+                observation.getString("observed_raw_bytes_hex"),
+            )
+            assertEquals("candidate_raw_bytes", observation.getString("observation_kind"))
+        }
+
+        val metadataOnly = JSONObject(ExternalPatchPreview.registryText(catalog, snapshot))
+        assertFalse(metadataOnly.has("raw_observations"))
+        assertFalse(metadataOnly.getString("notice").contains("observed raw bytes"))
+        frame[frame.lastIndex - 1] = (frame[frame.lastIndex - 1].toInt() xor 1).toByte()
+        assertEquals(output, snapshot.rawObservationText())
+    }
+
+    @Test fun rawSnapshotOmitsAbsentLayersAndRejectsInconsistentCandidateCoordinates() {
+        val line = File("src/test/resources/research-codec-vectors.tsv").readLines().first { it.startsWith("frame1\t") }
+        val frame = line.split('\t').last().chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        val root = JSONObject(ExternalPatchPreview.Snapshot.fromFrame(frame, catalog).rawObservationText())
+        assertEquals(1, root.getJSONObject("source_frame").getInt("layer_count"))
+        assertEquals(56, root.getJSONArray("raw_observations").length())
+        assertTrue((0 until root.getJSONArray("raw_observations").length()).all {
+            root.getJSONArray("raw_observations").getJSONObject(it).getInt("layer_number") == 1
+        })
+
+        val candidate = catalog.candidates.first()
+        val inconsistent = catalog.copy(candidates = catalog.candidates.map {
+            if (it.id == candidate.id) {
+                it.copy(offsets = it.offsets.mapIndexed { index, offsets ->
+                    if (index == 0) offsets.map { offset -> offset + 1 } else offsets
+                })
+            } else it
+        })
+        try {
+            ExternalPatchPreview.Snapshot.fromFrame(frame, inconsistent)
+            fail("inconsistent candidate geometry accepted")
+        } catch (_: IllegalStateException) {
+        }
+    }
+
+    @Test fun rawSnapshotSerializationEnforcesThe64KiBLimit() {
+        val line = File("src/test/resources/research-codec-vectors.tsv").readLines().first { it.startsWith("frame1\t") }
+        val frame = line.split('\t').last().chunked(2).map { it.toInt(16).toByte() }.toByteArray()
+        val oversizedCatalog = catalog.copy(candidates = catalog.candidates.map {
+            it.copy(category = "x".repeat(1500))
+        })
+        val snapshot = ExternalPatchPreview.Snapshot.fromFrame(frame, oversizedCatalog)
+        try {
+            snapshot.rawObservationText()
+            fail("oversized raw snapshot was serialized")
+        } catch (_: IllegalArgumentException) {
         }
     }
 }

@@ -269,7 +269,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                     while (true) { val n = input.read(buffer); if (n < 0) break; require(out.size() + n <= 1500); out.write(buffer, 0, n) }
                     out.toByteArray()
                 } ?: error("File unavailable")
-                ExternalPatchPreview.Snapshot.fromFrame(bytes)
+                ExternalPatchPreview.Snapshot.fromFrame(bytes, catalog)
             }
             loaded.onSuccess { snapshot = it; result = null; fileStatus = "Local snapshot loaded; OS and Program identity unverified" }
                 .onFailure { snapshot = null; result = null; fileStatus = "Invalid or unsupported local snapshot" }
@@ -304,9 +304,23 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
             }.getOrElse { "Unable to save registry metadata" }
         }
     }
+    var pendingRawSnapshot by remember { mutableStateOf<String?>(null) }
+    val saveRawSnapshotFile = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val content = pendingRawSnapshot
+        pendingRawSnapshot = null
+        if (uri != null && content != null) {
+            fileStatus = runCatching {
+                context.contentResolver.openOutputStream(uri)?.bufferedWriter(Charsets.UTF_8)?.use {
+                    it.write(content)
+                } ?: error("File unavailable")
+                "Read-only raw observations saved to the chosen destination"
+            }.getOrElse { "Unable to save raw observations" }
+        }
+    }
     OutlinedButton(onClick = { open = !open }) { Text(if (open) "Close external proposal" else "External JSON proposal") }
     if (open) {
         Text("Offline preview only. No changes can be applied. Share exported metadata only if you choose.")
+        Text("The separate raw snapshot export contains bytes at unverified candidate offsets. Clipboard contents or chosen file destinations may sync; share only intentionally.")
         Text(if (snapshot == null) "Local snapshot: none" else "Local snapshot: checksum verified · ${snapshot!!.layers} layers · OS and identity UNKNOWN")
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { openSnapshot.launch(arrayOf("application/octet-stream", "*/*")) }) { Text("Open local snapshot") }
@@ -314,6 +328,24 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
         }
         OutlinedButton(onClick = { clipboard.setText(AnnotatedString(ExternalPatchPreview.registryText(catalog, snapshot))) }) {
             Text("Copy read-only registry metadata")
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(
+                enabled = snapshot != null,
+                onClick = {
+                    runCatching { snapshot?.rawObservationText() ?: error("No local snapshot") }
+                        .onSuccess { clipboard.setText(AnnotatedString(it)); fileStatus = "Raw snapshot copied by request" }
+                        .onFailure { fileStatus = "Unable to create raw snapshot" }
+                },
+            ) { Text("Copy candidate raw snapshot") }
+            OutlinedButton(
+                enabled = snapshot != null,
+                onClick = {
+                    runCatching { snapshot?.rawObservationText() ?: error("No local snapshot") }
+                        .onSuccess { pendingRawSnapshot = it; saveRawSnapshotFile.launch("pc1x-read-only-observations.json") }
+                        .onFailure { fileStatus = "Unable to create raw snapshot" }
+                },
+            ) { Text("Save candidate raw snapshot") }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = { openFile.launch(arrayOf("application/json", "text/plain")) }) { Text("Open JSON") }

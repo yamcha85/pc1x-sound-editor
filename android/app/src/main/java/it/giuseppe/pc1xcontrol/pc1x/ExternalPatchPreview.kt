@@ -8,15 +8,109 @@ import java.security.MessageDigest
 internal object ExternalPatchPreview {
     data class Change(val id: String, val layer: Int, val expected: String, val proposed: String, val findings: List<String>)
     data class Report(val findings: List<String>, val changes: List<Change>) { val canApply: Boolean get() = false }
-    class Snapshot private constructor(val sha256: String, val displayedName: String?, val layers: Int) {
+    private data class CandidateField(
+        val id: String,
+        val category: String,
+        val relativeOffset: Int,
+        val width: Int,
+    )
+    private data class RawObservation(
+        val parameterId: String,
+        val layerNumber: Int,
+        val bodyOffsets: List<Int>,
+        val bytesHex: String,
+    )
+    class Snapshot private constructor(
+        val sha256: String,
+        val displayedName: String?,
+        val layers: Int,
+        private val candidateFields: List<CandidateField>,
+        private val rawObservations: List<RawObservation>,
+    ) {
         companion object {
-            fun fromFrame(bytes: ByteArray): Snapshot {
+            fun fromFrame(bytes: ByteArray, catalog: ParameterCatalog): Snapshot {
                 val session = OfflineEditSession.open(bytes)
+                require(session.program.checksumValidated) { "frame checksum is not validated" }
+                require(catalog.candidates.size in 1..56) { "unsupported candidate count" }
+                require(session.program.layers.size in 1..4) { "unsupported layer count" }
+                val fields = catalog.candidates.map { candidate ->
+                    require(candidate.relativeOffset in 0..231 && candidate.width in 1..2) {
+                        "invalid candidate geometry"
+                    }
+                    CandidateField(candidate.id, candidate.category, candidate.relativeOffset, candidate.width)
+                }
+                val observations = session.program.layers.flatMap { layer ->
+                    catalog.candidates.map { candidate ->
+                        val raw = session.candidateRawBytes(candidate, layer.number)
+                            ?: error("candidate coordinates unavailable or inconsistent")
+                        require(raw.bytes.size == candidate.width && raw.bodyOffsets.size == candidate.width)
+                        RawObservation(
+                            parameterId = candidate.id,
+                            layerNumber = layer.number,
+                            bodyOffsets = raw.bodyOffsets.toList(),
+                            bytesHex = raw.bytes.joinToString(" ") { "%02X".format(it) },
+                        )
+                    }
+                }
+                require(observations.size <= 224) { "too many candidate observations" }
                 val hash = MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
-                return Snapshot(hash, session.program.name, session.program.layers.size)
+                return Snapshot(hash, session.program.name, session.program.layers.size, fields.toList(), observations.toList())
+            }
+        }
+
+        internal fun rawObservationText(): String = JSONObject().apply {
+            put("schema_version", "1.0")
+            put("snapshot_kind", "candidate_raw_observations")
+            put("instrument", "Kurzweil PC1X internal sound engine")
+            put(
+                "notice",
+                "Read-only raw bytes at unverified candidate coordinates; not semantic parameter values, not an installable Program. Model, OS, Program identity, interpretation, units and domain are UNKNOWN. Export is user-requested; do not share unless intended.",
+            )
+            put(
+                "source_frame",
+                JSONObject()
+                    .put("sha256", sha256)
+                    .put("checksum_status", "validated")
+                    .put("layer_count", layers)
+                    .put("model", "UNKNOWN")
+                    .put("os", "UNKNOWN")
+                    .put("program_identity", "UNKNOWN"),
+            )
+            put("candidate_fields", JSONArray().apply {
+                candidateFields.forEach { field ->
+                    put(
+                        JSONObject()
+                            .put("id", field.id)
+                            .put("category", field.category)
+                            .put("candidate_relative_offset", field.relativeOffset)
+                            .put("width_bytes_candidate", field.width)
+                            .put("location_status", "candidate")
+                            .put("interpretation", "UNKNOWN")
+                            .put("units", "UNKNOWN")
+                            .put("domain", "UNKNOWN")
+                            .put("access", "candidate_read_only"),
+                    )
+                }
+            })
+            put("raw_observations", JSONArray().apply {
+                rawObservations.forEach { observation ->
+                    put(
+                        JSONObject()
+                            .put("parameter_id", observation.parameterId)
+                            .put("layer_number", observation.layerNumber)
+                            .put("candidate_body_offsets", JSONArray(observation.bodyOffsets))
+                            .put("observed_raw_bytes_hex", observation.bytesHex)
+                            .put("observation_kind", "candidate_raw_bytes"),
+                    )
+                }
+            })
+        }.toString().also {
+            require(it.toByteArray(Charsets.UTF_8).size <= MAX_RAW_SNAPSHOT_BYTES) {
+                "raw observation snapshot exceeds the 64 KiB limit"
             }
         }
     }
+    private const val MAX_RAW_SNAPSHOT_BYTES = 65536
     private val rootKeys = setOf("schema_version", "instrument", "mode", "source_program", "changes", "author", "notes")
     private val sourceKeys = setOf("os_version", "program_identity", "sha256")
     private val changeKeys = setOf("parameter_id", "layer_index", "expected_current_value", "proposed_value", "reason")
