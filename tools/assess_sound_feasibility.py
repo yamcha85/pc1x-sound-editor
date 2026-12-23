@@ -14,6 +14,7 @@ from tools.pc1x_discovery.engine import strict_load
 from tools.pc1x_discovery.frq_firmware_anchor import PC1_SHA
 from tools.plan_sound_recipe import BriefError, plan
 from tools.inspect_sound import FACTORY, FACTORY_101, FACTORY_101_SHA256
+from tools.dsp_observed_domain import summarize_layer
 
 SCHEMAS = ROOT / "schemas"
 FACTORY_IDENTITIES = {
@@ -110,7 +111,9 @@ def assess(brief, documents, atlas, profile_validator):
                                "observed_raw": raw.get("value")})
         observations.append({"program": profile["program"], "family": REFERENCES[profile["program"]],
                              "model": profile["model"], "os": profile["os"], "format": profile["format"],
-                             "input_sha256": profile["input_sha256"], "values": values})
+                             "input_sha256": profile["input_sha256"], "values": values,
+                             "dsp_advisory": [{"layer": layer["layer"], **summarize_layer(profile, layer)}
+                                              for layer in profile["layers"]]})
     return {
         "schema_version": "pc1x-original-sound-feasibility/1", "installability": validated["installability"],
         "status": "NO_AUTHORIZED_OPERATIONS", "editing_authorized": False,
