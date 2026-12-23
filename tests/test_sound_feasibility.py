@@ -52,6 +52,8 @@ class SoundFeasibilityTest(unittest.TestCase):
         self.assertIn("PC2-only", by_id[ATTACK]["evidence"])
         self.assertEqual(by_id[ATTACK]["feasibility"]["semantics"], "unproven")
         self.assertIn("grants no editing permission", out["identity_scope"])
+        self.assertTrue(all(row["status"] == "unknown" and not row["editing_authorized"]
+                            for donor in out["donor_observations"] for row in donor["dsp_advisory"]))
 
     def test_unknown_os_is_blocked(self):
         self.brief["constraints"]["os_version"] = "UNKNOWN"
