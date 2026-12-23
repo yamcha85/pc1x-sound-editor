@@ -20,7 +20,8 @@
     "limitations": "No display value, audio, domain or general write capability established",
     "gate": "PASS 3/3 metadata-only; full suite and Android NOT RUN",
     "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-vmek8f9v",
-    "followup_2026_12_23": "Keyword search of local research text and five operationNote fields; no display reading found, limited scope; no images in capture directory."
+    "followup_2026_12_23": "Keyword search of local research text and five operationNote fields; no display reading found, limited scope; no images in capture directory.",
+    "followup_gate": "PASS 3/3 metadata-only on ea03c121f15883fb590b077af7170b6c334c122d; full suite and Android NOT RUN; logs %LOCALAPPDATA%/Temp/pc1x-checks-axy8xn_e"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -33,8 +34,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-095/REPORT.md",
       "storage": "git",
-      "bytes": 2717,
-      "sha256": "8d327b6ebc0a306d629c06de8c7c9f0221afe577c84e86e229be692f26d3c54d"
+      "bytes": 2886,
+      "sha256": "f42d442cea966ff859de6774c6673fc437aa43128af8eb66735d931f2dc380e3"
     }
   ],
   "tested_source_commit": "f7f495cb2f80ad8d1f73ebcdc5ad6640eff7d1c6"

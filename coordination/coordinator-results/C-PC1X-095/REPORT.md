@@ -13,3 +13,5 @@ Gate metadata-only su `f7f495cb2f80ad8d1f73ebcdc5ad6640eff7d1c6`: PASS 3/3; full
 ## Controllo supplementare, 23 dicembre 2026
 
 La ricerca case-insensitive, includendo i file ignorati da Git, di `reverb time`, `rvrb time` e del prefisso del digest readback nei file Markdown, testo e JSON sotto `Kurz/research` ha individuato cinque README delle catture, già attinenti alle serie del 9–11 novembre. Nella directory della prova del valore `10` ci sono cinque `.syx`, cinque `.properties` e un README, senza immagini. I cinque campi `operationNote` sono presenti ma non menzionano `second`, `rvrb`, `reverb` o `time`; non è quindi emersa una lettura del display tramite questi controlli. La ricerca è limitata a tali termini, percorsi e tipi di file; non dimostra l'assenza di prove altrove. Nessuna nuova operazione fisica o promozione.
+
+Gate supplementare su `ea03c121f15883fb590b077af7170b6c334c122d`: metadata-only PASS 3/3; full suite e Android NOT RUN. Log `%LOCALAPPDATA%/Temp/pc1x-checks-axy8xn_e`.
