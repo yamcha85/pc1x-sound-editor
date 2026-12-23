@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 from tools.assess_sound_feasibility import ATTACK, KEYMAP, SCHEMAS, assess
+from tools.dsp_observed_domain import FIELDS as DSP_FIELDS
 from tools.inspect_sound import FACTORY, FACTORY_101, FACTORY_101_SHA256, catalog_fields, extend_layer, layer_profile
 from tools.pc1x_discovery.engine import strict_load
 from tools.pc1x_discovery.frq_firmware_anchor import PC1_SHA
@@ -54,6 +55,27 @@ class SoundFeasibilityTest(unittest.TestCase):
         self.assertIn("grants no editing permission", out["identity_scope"])
         self.assertTrue(all(row["status"] == "unknown" and not row["editing_authorized"]
                             for donor in out["donor_observations"] for row in donor["dsp_advisory"]))
+
+    def test_os101_dsp_advisory_in_donor_preview_never_authorizes_edits(self):
+        self.brief["constraints"]["os_version"] = "1.01"
+        for doc in self.profiles:
+            program = doc["program"]
+            program.update(format=FACTORY_101, os="1.01", input_sha256=FACTORY_101_SHA256)
+            for layer in program["layers"]:
+                for field in layer["fields"].values():
+                    field["context"].update(format=FACTORY_101, os="1.01")
+                for field_id, raw_value in zip(DSP_FIELDS, (1, 2, 60)):
+                    layer["fields"][field_id]["evidence_class"] = "raw"
+                    layer["fields"][field_id]["raw"] = {
+                        "status": "known", "value": raw_value, "evidence": ["synthetic fixture"]
+                    }
+        out = self.assessment()
+        for donor in out["donor_observations"]:
+            advice = donor["dsp_advisory"][0]
+            self.assertEqual(advice["status"], "observed")
+            self.assertEqual(advice["joint_support_bounds"], [25, 99])
+            self.assertFalse(advice["editing_authorized"])
+        self.assertTrue(all(not row["authorized"] for row in out["proposal"]))
 
     def test_unknown_os_is_blocked(self):
         self.brief["constraints"]["os_version"] = "UNKNOWN"
