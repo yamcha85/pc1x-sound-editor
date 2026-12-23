@@ -19,7 +19,8 @@
     "body_change": "PC1X-152 audit: only body+60 0E to 10",
     "limitations": "No display value, audio, domain or general write capability established",
     "gate": "PASS 3/3 metadata-only; full suite and Android NOT RUN",
-    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-vmek8f9v"
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-vmek8f9v",
+    "followup_2026_12_23": "Keyword search of local research text and five operationNote fields; no display reading found, limited scope; no images in capture directory."
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -32,8 +33,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-095/REPORT.md",
       "storage": "git",
-      "bytes": 1957,
-      "sha256": "f4a4ca95d08a4de224ea188b415750ec746dad0236f0e9f8c95a07d25edd9601"
+      "bytes": 2717,
+      "sha256": "8d327b6ebc0a306d629c06de8c7c9f0221afe577c84e86e229be692f26d3c54d"
     }
   ],
   "tested_source_commit": "f7f495cb2f80ad8d1f73ebcdc5ad6640eff7d1c6"
