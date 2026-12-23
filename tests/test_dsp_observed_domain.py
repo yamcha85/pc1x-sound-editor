@@ -1,11 +1,17 @@
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 import unittest
 from unittest.mock import patch
 
-from tools.dsp_observed_domain import DOMAINS, FIELDS, MODEL, _checked_counts, summarize, summarize_layer
+from tools.dsp_observed_domain import DOMAINS, FIELDS, MODEL, _checked_counts, summarize, summarize_layer, verified_replay
+
+RESEARCH = (Path(os.environ["LOCALAPPDATA"]) / "Pc1xResearch"
+            if os.environ.get("LOCALAPPDATA") else None)
+IMAGE = RESEARCH / "PC1X-153/firmware.bin" if RESEARCH else None
+PROVENANCE = RESEARCH / "PC1X-064/object-provenance-final.json" if RESEARCH else None
 
 
 class DSPObservedDomainTest(unittest.TestCase):
@@ -86,6 +92,24 @@ class DSPObservedDomainTest(unittest.TestCase):
                 _checked_counts([rows[0], rows[0], rows[2]])
             with self.assertRaisesRegex(ValueError, "incomplete"):
                 _checked_counts([{}])
+
+    @unittest.skipUnless(IMAGE and PROVENANCE and IMAGE.is_file() and PROVENANCE.is_file(),
+                         "pinned private OS1.01 corpus and provenance required")
+    def test_pinned_factory_replay_resolves_every_pair_and_respects_bounds(self):
+        counts = verified_replay(IMAGE, PROVENANCE)
+        self.assertEqual(sum(counts.values()), 416)
+        for alg, (_, left, right) in DOMAINS.items():
+            for a in left:
+                for b in right:
+                    marginal = summarize(MODEL, "1.01", alg, a, b)
+                    exact = summarize(MODEL, "1.01", alg, a, b, replay=counts)
+                    n = counts.get((alg, a, b), 0)
+                    lo, hi = marginal["joint_support_bounds"]
+                    self.assertLessEqual(lo, n)
+                    self.assertLessEqual(n, hi)
+                    self.assertEqual(exact["joint_support_bounds"], [n, n])
+                    self.assertEqual(exact["status"], "observed" if n else "not_observed")
+                    self.assertFalse(exact["editing_authorized"])
 
     def test_cli_json_and_no_export(self):
         path = Path(__file__).resolve().parents[1] / "tools/dsp_observed_domain.py"
