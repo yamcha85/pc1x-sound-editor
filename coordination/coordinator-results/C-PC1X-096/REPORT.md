@@ -12,3 +12,5 @@ La collisione PC1X-168 conserva il report/manifest attivi locali e copia quelli 
 - Gate completo `python tools/run_task_checks.py --base 71c38227c3c38597b198ce0780e43f384ae73991`: **PASS 12/12** su `d149adb2f08e338cadda92af6a78fcffeab0bf6f`, albero pulito; Python **581 test, 2 skip**; Android `testDebugUnitTest`, `assembleDebug`, `assembleDebugAndroidTest` **PASS**. Log `%LOCALAPPDATA%/Temp/pc1x-checks-g4h942q3`.
 
 L'integrazione non promuove capability né dimostra compatibilità o scrivibilità PC1X. Nessun dispositivo, MIDI/SysEx, installazione, audio o emulatore usato. Stato PR e CI vanno ricontrollati sul commit pubblicato; non equiparare questa self-review a revisione indipendente.
+
+Gate metadata su `4f4eefe71b9cc1aae305efd384135a27bc59fe11`: PASS 3/3; full suite e Android NOT RUN nel gate focused. Log `%LOCALAPPDATA%/Temp/pc1x-checks-eyn7ij75`.
