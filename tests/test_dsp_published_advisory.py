@@ -28,7 +28,14 @@ class PublishedDspAdvisoryTests(unittest.TestCase):
         corpus=load_local_dsp_corpus()
         checked=0
         for algorithm,(total,left,right) in PUBLISHED_DSP_MARGINALS.items():
-            self.assertEqual(total,corpus['algorithms'][algorithm]['layers'])
+            row=corpus['algorithms'][algorithm]
+            self.assertEqual(total,row['layers'])
+            self.assertEqual(set(left),set(row['dsp1_code_support']))
+            self.assertEqual(set(right),set(row['dsp2_code_support']))
+            for domain,field in ((left,'dsp1_code_support'),(right,'dsp2_code_support')):
+                for code,support in domain.items():
+                    if support is not None:
+                        self.assertEqual(support,row[field][code])
             for dsp1 in left:
                 for dsp2 in right:
                     out=published_dsp_advisory('Kurzweil PC1X','1.01',algorithm,dsp1,dsp2)
