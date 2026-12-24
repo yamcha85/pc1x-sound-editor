@@ -4151,7 +4151,7 @@
       "id": "PC1X-188",
       "title": "Ricetta di ricerca con scope Program-common per FX osservati",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-174",
         "PC1X-185",
@@ -4164,11 +4164,15 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-24T15:02:07Z",
       "claimed_at_utc": "2026-12-24T15:02:07Z",
-      "updated_at_utc": "2026-12-24T15:02:07Z",
-      "submitted_at_utc": null,
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-24T15:11:09Z",
+      "submitted_at_utc": "2026-12-24T15:11:09Z",
+      "completed_at_utc": "2026-12-24T15:11:09Z",
       "result_branch": "codex/pc1x-188-fx-recipe-scope",
-      "task_start_commit": "7ea619665b4ff00fff8e66176ece63ed181d8242"
+      "task_start_commit": "7ea619665b4ff00fff8e66176ece63ed181d8242",
+      "claim_commit": "112f59b",
+      "result_commit": "fb52b39215eeb4db53ff8016be467e90768896a2",
+      "review_file": "coordination/reviews/PC1X-188.md",
+      "review_note": "Accepted in self-review, non-independent. Recipe v0.3 explicitly separates layer and program-common, recognizes three observed FX with evidence context and no raw attribution; report v0.2 remains blocked. Full gate PASS 12/12 on fb52b39, Python 566 tests 2 skips, Android builds/tests PASS; synthetic only, no hardware or new edit capability."
     }
   ]
 }
