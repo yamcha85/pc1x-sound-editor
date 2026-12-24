@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X Sound Recipe Preflight Report v0.2",
+  "description": "Diagnostic result only. It is not a patch, edit plan, semantic diff, or device capability.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_kind",
+    "status",
+    "input_schema_version",
+    "decision",
+    "can_apply",
+    "diff_status",
+    "raw_bytes_included",
+    "notice",
+    "errors",
+    "frame_binding",
+    "parameters"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.2"
+    },
+    "report_kind": {
+      "const": "sound_recipe_preflight"
+    },
+    "status": {
+      "enum": [
+        "invalid_input",
+        "research_only_blocked"
+      ]
+    },
+    "input_schema_version": {
+      "enum": [
+        "0.3",
+        null
+      ]
+    },
+    "decision": {
+      "const": "blocked_read_only"
+    },
+    "can_apply": {
+      "const": false
+    },
+    "diff_status": {
+      "const": "not_performed"
+    },
+    "raw_bytes_included": {
+      "const": false
+    },
+    "notice": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "errors": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      }
+    },
+    "frame_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "source_layer_count_claim",
+        "local_snapshot_layer_count",
+        "scope"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "NOT_EVALUATED",
+            "UNBOUND_RECIPE_V01",
+            "NO_LOCAL_SNAPSHOT",
+            "FRAME_HASH_MISMATCH",
+            "LAYER_COUNT_MISMATCH",
+            "MATCHED_FRAME_BYTES_ONLY"
+          ]
+        },
+        "source_layer_count_claim": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "local_snapshot_layer_count": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "enum": [
+            "byte_identity_only",
+            "unverified_or_not_bound"
+          ]
+        }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "layer_index_claim",
+          "catalog_mapping",
+          "evidence_status_claim",
+          "raw_reference_status",
+          "raw_reference_layers",
+          "proof_needed",
+          "decision",
+          "blocking_reasons"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "layer_index_claim": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "catalog_mapping": {
+            "enum": [
+              "candidate_read_only",
+              "unknown_id_unmapped",
+              "program_common_observed_read_only"
+            ]
+          },
+          "evidence_status_claim": {
+            "enum": [
+              "hypothesis",
+              "documented",
+              "observed_on_device"
+            ]
+          },
+          "raw_reference_status": {
+            "enum": [
+              "NO_LOCAL_SNAPSHOT",
+              "UNKNOWN_RECIPE_ID",
+              "NO_CANDIDATE_OBSERVATION",
+              "UNBOUND_CANDIDATE_ID_ONLY",
+              "FRAME_HASH_MISMATCH",
+              "LAYER_COUNT_MISMATCH",
+              "RECIPE_LAYER_NOT_PRESENT",
+              "BOUND_CANDIDATE_RAW_LAYER",
+              "PROGRAM_COMMON_RESEARCH_ONLY"
+            ]
+          },
+          "raw_reference_layers": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4
+            }
+          },
+          "proof_needed": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decision": {
+            "const": "blocked_read_only"
+          },
+          "blocking_reasons": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "PARAMETER_SEMANTICS_UNKNOWN",
+                "CURRENT_SEMANTIC_VALUE_UNKNOWN",
+                "EDIT_DOMAIN_UNKNOWN",
+                "WRITE_CAPABILITY_UNVERIFIED",
+                "RAW_REFERENCE_NOT_SEMANTIC_VALUE",
+                "ID_NOT_IN_CATALOG",
+                "PROGRAM_CONTEXT_UNVERIFIED"
+              ]
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "catalog_mapping": {
+                  "const": "program_common_observed_read_only"
+                }
+              },
+              "required": [
+                "catalog_mapping"
+              ]
+            },
+            "then": {
+              "properties": {
+                "layer_index_claim": {
+                  "type": "null"
+                },
+                "raw_reference_status": {
+                  "const": "PROGRAM_COMMON_RESEARCH_ONLY"
+                },
+                "raw_reference_layers": {
+                  "maxItems": 0
+                },
+                "blocking_reasons": {
+                  "contains": {
+                    "const": "PROGRAM_CONTEXT_UNVERIFIED"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "invalid_input"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "input_schema_version": {
+            "type": "null"
+          },
+          "errors": {
+            "minItems": 1
+          },
+          "parameters": {
+            "maxItems": 0
+          },
+          "frame_binding": {
+            "properties": {
+              "status": {
+                "const": "NOT_EVALUATED"
+              },
+              "source_layer_count_claim": {
+                "type": "null"
+              },
+              "local_snapshot_layer_count": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "research_only_blocked"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "input_schema_version": {
+            "enum": [
+              "0.3"
+            ]
+          },
+          "errors": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

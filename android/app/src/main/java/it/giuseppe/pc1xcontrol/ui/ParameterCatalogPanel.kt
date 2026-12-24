@@ -50,6 +50,9 @@ internal fun ParameterCatalogPanel(
     inspectionReport: SoundInspectionReport? = null,
 ) {
     val context = LocalContext.current
+    val fxCatalogJson = remember(context) {
+        runCatching { context.assets.open("pc1x-program-common-fx-observed.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }.getOrNull()
+    }
     val result = remember {
         runCatching { context.assets.open("parameter_catalog.json").bufferedReader(Charsets.UTF_8).use { ParameterCatalog.parse(it.readText()) } }
     }
@@ -464,7 +467,7 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
             OutlinedButton(onClick = {
                 previewState = previewState.copy(
                     patchReport = null,
-                    recipeReport = SoundRecipePreview.inspect(proposal, catalog, previewState.snapshot),
+                    recipeReport = SoundRecipePreview.inspect(proposal, catalog, previewState.snapshot, fxCatalogJson),
                 )
             }) { Text("Preview research recipe") }
             OutlinedButton(onClick = { proposal = ""; previewState = previewState.clearPreviews() }) { Text("Clear") }
@@ -546,6 +549,8 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
                             Text("Raw reference: none selected · value and source relation UNKNOWN")
                         SoundRecipePreview.RawReferenceStatus.UNKNOWN_RECIPE_ID ->
                             Text("Raw reference: unavailable · unknown recipe ID remains unmapped")
+                        SoundRecipePreview.RawReferenceStatus.PROGRAM_COMMON_RESEARCH_ONLY ->
+                            Text("Program-common observation only · no raw or value attribution; context and editability unverified")
                         SoundRecipePreview.RawReferenceStatus.NO_CANDIDATE_OBSERVATION ->
                             Text("Raw reference: no candidate observation for this ID in the selected frame")
                         SoundRecipePreview.RawReferenceStatus.UNBOUND_CANDIDATE_ID_ONLY ->

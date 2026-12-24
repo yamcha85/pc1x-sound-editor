@@ -8,6 +8,34 @@ import org.junit.Test
 
 class SoundRecipePreviewTest {
     private val catalog = ParameterCatalog.parse(File("src/main/assets/parameter_catalog.json").readText())
+    private val fxCatalog = File("src/main/assets/pc1x-program-common-fx-observed.json").readText()
+
+    @Test
+    fun v03RecognizesProgramCommonWithoutAssigningLayerOrEnablingApply() {
+        val ids = listOf(ExperimentalFxInspector.FXA_SELECTOR_ID, ExperimentalFxInspector.FXA_CHORUS_ID, ExperimentalFxInspector.FXB_REVERB_TIME_ID)
+        val rows = JSONArray()
+        ids.forEach { id -> rows.put(JSONObject().put("id", id).put("value", 12345).put("evidence_status", "hypothesis").put("scope", "program_common")) }
+        rows.put(JSONObject().put("id", catalog.candidates.first().id).put("value", 2).put("evidence_status", "hypothesis").put("scope", "layer").put("layer_index", 0))
+        rows.put(JSONObject().put("id", "unknown-fx").put("value", 2).put("evidence_status", "hypothesis").put("scope", "program_common"))
+        val recipe = recipeV02("a".repeat(64), 1, rows).put("schema_version", "0.3")
+        val report = SoundRecipePreview.inspect(recipe.toString(), catalog, fxCatalogJson = fxCatalog)
+        assertTrue(report.errors.toString(), report.canPreview)
+        assertFalse(report.canApply)
+        assertTrue(report.parameters.take(3).all { it.programCommonKnown && it.layerIndex == null && it.localRawReferences.isEmpty() })
+        assertTrue(report.parameters.take(3).all { it.catalogStatus.contains("context unverified") && it.proofNeeded != null })
+        assertFalse(report.parameters.last().programCommonKnown)
+        val json = JSONObject(SoundRecipePreview.preflightReportText(report))
+        assertEquals("0.2", json.getString("schema_version"))
+        assertEquals("program_common_observed_read_only", json.getJSONArray("parameters").getJSONObject(0).getString("catalog_mapping"))
+        assertFalse(json.toString().contains("12345"))
+        assertFalse(json.toString().contains("a".repeat(64)))
+        assertFalse(SoundRecipePreview.inspect(recipe.toString(), catalog).canPreview)
+        assertFalse(SoundRecipePreview.inspect(recipe.toString(), catalog, fxCatalogJson = "{}").canPreview)
+        val wrongScope = recipeV02("a".repeat(64), 1, JSONArray().put(JSONObject().put("id", ids[0]).put("value", 2).put("evidence_status", "hypothesis").put("scope", "layer").put("layer_index", 0))).put("schema_version", "0.3")
+        assertFalse(SoundRecipePreview.inspect(wrongScope.toString(), catalog, fxCatalogJson = fxCatalog).canPreview)
+        val wrongLayer = recipeV02("a".repeat(64), 1, JSONArray().put(JSONObject().put("id", ids[0]).put("value", 2).put("evidence_status", "hypothesis").put("scope", "program_common").put("layer_index", 0))).put("schema_version", "0.3")
+        assertFalse(SoundRecipePreview.inspect(wrongLayer.toString(), catalog, fxCatalogJson = fxCatalog).canPreview)
+    }
 
     private fun recipe(
         installability: String = "research_only",

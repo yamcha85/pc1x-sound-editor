@@ -34,6 +34,17 @@ object ExperimentalFxInspector {
     )
     private val rawOnlyOffsets = listOf(49, 55, 58, 61, 62, 63)
 
+    internal data class RecipeReference(val context: String, val provenance: String, val dependency: String?)
+
+    internal fun recipeReferences(json: String): Map<String, RecipeReference>? =
+        parseCatalog(json)?.associate { row ->
+            row.id to RecipeReference(
+                listOf(row.program, row.slot, row.effect, "OS reported ${row.osReported}").joinToString(" · "),
+                row.provenance,
+                row.dependency,
+            )
+        }
+
     /**
      * Compares raw coordinates only with the declared evidence points in the supplied catalog.
      * Returns null for unsupported frames or a malformed/unexpected catalog.

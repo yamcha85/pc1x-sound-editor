@@ -22,6 +22,7 @@ internal object SoundRecipePreview {
         LAYER_COUNT_MISMATCH,
         RECIPE_LAYER_NOT_PRESENT,
         BOUND_CANDIDATE_RAW_LAYER,
+        PROGRAM_COMMON_RESEARCH_ONLY,
     }
 
     data class Parameter(
@@ -34,6 +35,7 @@ internal object SoundRecipePreview {
         val layerIndex: Int?,
         val rawReferenceStatus: RawReferenceStatus,
         val localRawReferences: List<ExternalPatchPreview.Snapshot.CandidateRawReference>,
+        val programCommonKnown: Boolean = false,
     )
 
     data class Report(
@@ -149,10 +151,15 @@ internal object SoundRecipePreview {
         schemaVersion: String,
         sourceProgram: SourceProgram?,
         frameBindingStatus: FrameBindingStatus,
+        fxReferences: Map<String, ExperimentalFxInspector.RecipeReference>?,
     ): Parameter {
-        val allowedFields = parameterFields + if (schemaVersion == "0.2") setOf("layer_index") else emptySet()
+        val allowedFields = parameterFields + when (schemaVersion) {
+            "0.2" -> setOf("layer_index")
+            "0.3" -> setOf("scope", "layer_index")
+            else -> emptySet()
+        }
         val requiredFields = setOf("id", "value", "evidence_status") +
-            if (schemaVersion == "0.2") setOf("layer_index") else emptySet()
+            when (schemaVersion) { "0.2" -> setOf("layer_index"); "0.3" -> setOf("scope"); else -> emptySet() }
         checkFields(
             value,
             allowedFields,
@@ -182,7 +189,10 @@ internal object SoundRecipePreview {
         if (minimum != null && maximum != null && minimum.toDouble() > maximum.toDouble()) {
             fail("parameter.minimum exceeds parameter.maximum")
         }
-        val layerIndex = if (schemaVersion == "0.2") {
+        val scope = if (schemaVersion == "0.3") string(value, "scope", "parameter", 32) else "layer"
+        if (scope !in setOf("layer", "program_common")) fail("Invalid parameter.scope")
+        if (schemaVersion == "0.3" && scope == "program_common" && value.has("layer_index")) fail("Program-common parameter must not declare layer_index")
+        val layerIndex = if (schemaVersion == "0.2" || (schemaVersion == "0.3" && scope == "layer")) {
             val rawLayerIndex = finiteNumber(value.opt("layer_index"), "parameter.layer_index").toDouble()
             if (rawLayerIndex % 1.0 != 0.0 || rawLayerIndex !in 0.0..3.0) {
                 fail("Invalid parameter.layer_index")
@@ -192,7 +202,12 @@ internal object SoundRecipePreview {
             null
         }
         val candidate = catalogById[id]
+        val fx = if (scope == "program_common") fxReferences?.get(id) else null
+        if (schemaVersion == "0.3" && scope == "program_common" && candidate != null) fail("Layer parameter requires layer scope")
+        if (schemaVersion == "0.3" && scope == "layer" && fxReferences?.containsKey(id) == true) fail("Program-common parameter requires program_common scope")
         val (rawReferenceStatus, rawReferences) = when {
+            fx != null -> RawReferenceStatus.PROGRAM_COMMON_RESEARCH_ONLY to emptyList()
+            scope == "program_common" -> RawReferenceStatus.UNKNOWN_RECIPE_ID to emptyList()
             candidate == null -> RawReferenceStatus.UNKNOWN_RECIPE_ID to emptyList()
             schemaVersion == "0.1" && referenceSnapshot == null ->
                 RawReferenceStatus.NO_LOCAL_SNAPSHOT to emptyList()
@@ -227,16 +242,19 @@ internal object SoundRecipePreview {
             id = id,
             suppliedValue = shownValue,
             evidenceStatusClaim = status,
-            catalogStatus = if (candidate != null) {
+            catalogStatus = if (fx != null) {
+                "Program-common observation · read-only · ${fx.context} · ${fx.provenance}; context unverified"
+            } else if (candidate != null) {
                 "Catalog ID match only · candidate read-only · semantics and capability UNKNOWN"
             } else {
                 "Unknown ID · unmapped and read-only"
             },
             catalogIdKnown = candidate != null,
-            proofNeeded = candidate?.missingProof,
+            proofNeeded = fx?.dependency ?: candidate?.missingProof,
             layerIndex = layerIndex,
             rawReferenceStatus = rawReferenceStatus,
             localRawReferences = rawReferences,
+            programCommonKnown = fx != null,
         )
     }
 
@@ -244,6 +262,7 @@ internal object SoundRecipePreview {
         input: String,
         catalog: ParameterCatalog,
         referenceSnapshot: ExternalPatchPreview.Snapshot? = null,
+        fxCatalogJson: String? = null,
     ): Report {
         if (input.length > MAX_JSON_CHARS) {
             return Report(listOf("Recipe exceeds the 64 KiB limit"), null, null, null, emptyList())
@@ -256,11 +275,13 @@ internal object SoundRecipePreview {
         return try {
             val schemaVersion = root.opt("schema_version") as? String
                 ?: fail("Unsupported recipe schema version")
-            if (schemaVersion !in setOf("0.1", "0.2")) fail("Unsupported recipe schema version")
-            val allowedRootFields = rootFields + if (schemaVersion == "0.2") setOf("source_program") else emptySet()
+            if (schemaVersion !in setOf("0.1", "0.2", "0.3")) fail("Unsupported recipe schema version")
+            val fxReferences = fxCatalogJson?.let(ExperimentalFxInspector::recipeReferences)
+            if (schemaVersion == "0.3" && fxReferences == null) fail("FX evidence catalog unavailable or invalid")
+            val allowedRootFields = rootFields + if (schemaVersion != "0.1") setOf("source_program") else emptySet()
             val requiredRootFields = setOf(
                 "schema_version", "target", "name", "installability", "parameters", "evidence",
-            ) + if (schemaVersion == "0.2") setOf("source_program") else emptySet()
+            ) + if (schemaVersion != "0.1") setOf("source_program") else emptySet()
             checkFields(
                 root,
                 allowedRootFields,
@@ -289,7 +310,7 @@ internal object SoundRecipePreview {
                 val metadata = root.optJSONObject("sysex_metadata") ?: fail("Invalid recipe.sysex_metadata")
                 parseMetadata(metadata)
             }
-            val sourceProgram = if (schemaVersion == "0.2") {
+            val sourceProgram = if (schemaVersion != "0.1") {
                 val source = root.optJSONObject("source_program") ?: fail("Invalid recipe.source_program")
                 parseSourceProgram(source)
             } else {
@@ -310,7 +331,7 @@ internal object SoundRecipePreview {
             for (index in 0 until parametersArray.length()) {
                 val row = parametersArray.optJSONObject(index) ?: fail("Invalid parameter entry")
                 val parsed = parseParameter(
-                    row, catalogById, referenceSnapshot, schemaVersion, sourceProgram, frameBindingStatus,
+                    row, catalogById, referenceSnapshot, schemaVersion, sourceProgram, frameBindingStatus, fxReferences,
                 )
                 if (!seenParameters.add(parsed.id to parsed.layerIndex)) fail("Duplicate parameter ID")
                 parameters += parsed
@@ -337,7 +358,7 @@ internal object SoundRecipePreview {
 
     /** Exports diagnostic states only; never recipe values, raw bytes, offsets, or edit plans. */
     fun preflightReportText(report: Report): String = JSONObject().apply {
-        put("schema_version", "0.1")
+        put("schema_version", if (report.schemaVersion == "0.3") "0.2" else "0.1")
         put("report_kind", "sound_recipe_preflight")
         put("status", if (report.canPreview) "research_only_blocked" else "invalid_input")
         put("input_schema_version", report.schemaVersion ?: JSONObject.NULL)
@@ -372,14 +393,15 @@ internal object SoundRecipePreview {
                     "WRITE_CAPABILITY_UNVERIFIED",
                     "RAW_REFERENCE_NOT_SEMANTIC_VALUE",
                 )
-                if (!parameter.catalogIdKnown) blockers += "ID_NOT_IN_CATALOG"
+                if (!parameter.catalogIdKnown && !parameter.programCommonKnown) blockers += "ID_NOT_IN_CATALOG"
+                if (parameter.programCommonKnown) blockers += "PROGRAM_CONTEXT_UNVERIFIED"
                 put(
                     JSONObject()
                         .put("id", parameter.id)
                         .put("layer_index_claim", parameter.layerIndex ?: JSONObject.NULL)
                         .put(
                             "catalog_mapping",
-                            if (parameter.catalogIdKnown) "candidate_read_only" else "unknown_id_unmapped",
+                            if (parameter.programCommonKnown) "program_common_observed_read_only" else if (parameter.catalogIdKnown) "candidate_read_only" else "unknown_id_unmapped",
                         )
                         .put("evidence_status_claim", parameter.evidenceStatusClaim)
                         .put("raw_reference_status", parameter.rawReferenceStatus.name)
