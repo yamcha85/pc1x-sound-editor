@@ -1,0 +1,52 @@
+{
+  "task": "PC1X-168",
+  "base_main": "3b7975cfcf26ff1257ef78844287fa892bd12179",
+  "tested_source_commit": "e6a1c92f2a5a20848711f1cd99408e8919282f15",
+  "results": {
+    "status": "PARTIAL_DRAFT_LOCAL_FOCUSED_PASS",
+    "editing_authorized": false,
+    "guaranteed_observed_pairs": 2,
+    "unknown_pairs_inside_marginals": 201,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused_python": "17 passed, 2 skipped: pinned private data unavailable",
+    "gate": "NOT RUN: incomplete checkout",
+    "android": "NOT RUN",
+    "real_corpus_replay": "NOT RUN",
+    "ci": "not yet verified",
+    "review": "self-review only"
+  },
+  "artifacts": [
+    {
+      "path": "tools/dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 6821,
+      "sha256": "27f3f1c51b99ba7cda46bdedbabbd75ba2fe27ca1e8385f1b52d68f8603910c1"
+    },
+    {
+      "path": "tests/test_dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 6319,
+      "sha256": "154a4b013eb01860741831dd185da8c5a3c6f59878e3878a94ecf40b8ee75a1c"
+    },
+    {
+      "path": "tools/assess_sound_feasibility.py",
+      "storage": "git",
+      "bytes": 7867,
+      "sha256": "834d93e1df244a049b6bfdba1713658242cc4927040ac50a90bfecd88fa131a9"
+    },
+    {
+      "path": "tests/test_sound_feasibility.py",
+      "storage": "git",
+      "bytes": 8252,
+      "sha256": "93f0d64319f030628f35665424812f0ca6f6300ed9602d9774ab211ff0994453"
+    },
+    {
+      "path": "coordination/results/PC1X-168/REPORT.md",
+      "storage": "git",
+      "bytes": 2318,
+      "sha256": "5538cac0fcfe2fa1e5c93c6227a92140eb6253569a00e14a37bdf7be09a2274c"
+    }
+  ]
+}

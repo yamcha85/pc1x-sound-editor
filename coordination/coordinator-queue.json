@@ -1525,6 +1525,27 @@
       "task_start_commit": "0a42ea6360acf7d9d4e36ea08aa4c794f099bdde",
       "result_commit": "f7f495cb2f80ad8d1f73ebcdc5ad6640eff7d1c6",
       "evidence": "Self-review non indipendente: tre frame originali con pin verificati, readback storico diverso a frame 94/1417, restore identico; audit PC1X-152 conferma unico byte body+60 0E→10. Valore display non letto; nessuna promozione o nuova operazione hardware."
+    },
+    {
+      "id": "C-PC1X-096",
+      "title": "Consolidamento Git e riconciliazione PR 90",
+      "priority": 0,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-168",
+        "PC1X-189",
+        "PC1X-190"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-096-git-integration.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-096",
+      "created_at_utc": "2026-12-24T23:08:57Z",
+      "claimed_at_utc": "2026-12-24T23:08:57Z",
+      "updated_at_utc": "2026-12-24T23:08:57Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": "codex/pc1x-git-integration-20261225",
+      "task_start_commit": "71c38227c3c38597b198ce0780e43f384ae73991"
     }
   ]
 }

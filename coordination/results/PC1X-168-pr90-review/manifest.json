@@ -1,0 +1,42 @@
+{
+  "task": "PC1X-168",
+  "review": "PR 90 provenance and collision",
+  "source_pr_head": "4053781c83969541544245413b48e13a26cf41f0",
+  "tested_fix_commit": "a4a47f75458a2cbf7e096e70c0406e1b959ad492",
+  "branch": "codex/pr90-replay-provenance-fix",
+  "status": "fix_self_reviewed_not_integrated",
+  "independent_review": false,
+  "verification": {
+    "pr_focused": "19 passed, includes pinned private corpus",
+    "pr_gate": "PASS 12/12 on 4053781; Python 525, 2 skips; Android PASS",
+    "pr_gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-wo_zs8ac",
+    "pr_ci": "3 workflow runs completed success",
+    "fix_focused": "20 passed, includes pinned private corpus and invalid hash",
+    "fix_gate": "PASS 12/12 on a4a47f7; Python 526, 2 skips; Android PASS",
+    "fix_gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-c8jwrtbs",
+    "hardware": "NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on 32770f0e578b2fb79ff9a01a144bddecbae564c0; full suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ovwv1wv6"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "tools/dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 7590,
+      "sha256": "eb209530a9b6d781f200b6e9af9d826f46188f402201ad9e34fb290a1d105846"
+    },
+    {
+      "path": "tests/test_dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 7518,
+      "sha256": "11db0e95a2ffdeebc9e5749fc52ede9e96115ea6449d6705d47592ea3b930cec"
+    },
+    {
+      "path": "coordination/reviews/PC1X-168-pr90-provenance.md",
+      "storage": "git",
+      "bytes": 2916,
+      "sha256": "442f2e5c4a227ad55bc2f3c241608b93b282c3bd4c10a34a1ed8a3f85212929b"
+    }
+  ]
+}
