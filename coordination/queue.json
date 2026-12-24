@@ -4173,6 +4173,26 @@
       "result_commit": "fb52b39215eeb4db53ff8016be467e90768896a2",
       "review_file": "coordination/reviews/PC1X-188.md",
       "review_note": "Accepted in self-review, non-independent. Recipe v0.3 explicitly separates layer and program-common, recognizes three observed FX with evidence context and no raw attribution; report v0.2 remains blocked. Full gate PASS 12/12 on fb52b39, Python 566 tests 2 skips, Android builds/tests PASS; synthetic only, no hardware or new edit capability."
+    },
+    {
+      "id": "PC1X-189",
+      "title": "Provenienza corretta nel classificatore DSP consultivo",
+      "priority": 0,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-168"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-189-dsp-provenance.md",
+      "result_dir": "coordination/results/PC1X-189",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-24T20:59:03Z",
+      "claimed_at_utc": "2026-12-24T20:59:03Z",
+      "updated_at_utc": "2026-12-24T20:59:03Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "result_branch": "codex/pc1x-189-dsp-provenance",
+      "task_start_commit": "908c722f2dee68cfd3407972de49b24a4919661b"
     }
   ]
 }
