@@ -2,15 +2,15 @@
   "task": "C-PC1X-096",
   "task_start_commit": "71c38227c3c38597b198ce0780e43f384ae73991",
   "claim_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
-  "tested_source_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
-  "result_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
+  "tested_source_commit": "b0198d33a04248efe4f3b69ad62d19fb21540cf5",
+  "result_commit": "b0198d33a04248efe4f3b69ad62d19fb21540cf5",
   "branch": "codex/pc1x-git-integration-20261225",
   "merge_parents": [
     "71c38227c3c38597b198ce0780e43f384ae73991",
     "e2296d1bb76618946d2c16c62150005acc800151"
   ],
   "results": {
-    "status": "done_self_review",
+    "status": "blocked_pending_emulator_consent_and_verification",
     "independent_review": false,
     "allowlist_promotions": 0,
     "device_write": false,
@@ -21,13 +21,15 @@
     "manifest_sources": "101/101 non-coordination Git artifacts match tested commit; 53/53 HEAD-drift references match historical blobs",
     "focused": "31/31 PASS includes 203 pairs, pinned corpus and provenance negatives",
     "gate_command": "python tools/run_task_checks.py --base 71c38227c3c38597b198ce0780e43f384ae73991",
-    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate": "PASS 12/12 on b0198d33a04248efe4f3b69ad62d19fb21540cf5; full scope; dirty=false",
     "python": "581 tests, 2 skipped",
     "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
-    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-g4h942q3",
-    "ci_runtime_hardware": "CI pending; emulator/runtime and hardware NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ort14tsb",
+    "ci_runtime_hardware": "CI auto installed APK on GitHub emulators without specific consent; MIDI fake PASS; tablet push FAIL 2 tests; PR tablet cancelled; corrected instrumentation NOT RUN; physical hardware NOT RUN",
     "delivery_metadata_gate": "PASS 3/3 on 4f4eefe71b9cc1aae305efd384135a27bc59fe11; full suite and Android NOT RUN",
-    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-eyn7ij75"
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-eyn7ij75",
+    "fix_instrumentation": "Two failing tests corrected locally; AndroidTest APK compiled, emulator execution NOT RUN pending specific consent",
+    "initial_integration_gate": "PASS 12/12 on d149adb2f08e338cadda92af6a78fcffeab0bf6f; logs %LOCALAPPDATA%/Temp/pc1x-checks-g4h942q3"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -70,14 +72,27 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-096/REPORT.md",
       "storage": "git",
-      "bytes": 2827,
-      "sha256": "b2aab32cca5e20e281c7830176e3eed4cbc81d87a4f787183bd95fd665122fbb"
+      "bytes": 4256,
+      "sha256": "bce428af2208e16cb3ae23f61383e17471f359b080cd992ba31446cf6262acab"
     },
     {
       "path": "coordination/reviews/C-PC1X-096.md",
       "storage": "git",
-      "bytes": 508,
-      "sha256": "13ab92f273b30051c55d02663cd97d13b08e4867d5a3eb41b9f8047ec3e73442"
+      "bytes": 998,
+      "sha256": "d967e95bb80c8a7539b1790194005a7c76a96cfcf9287e95987e44f96d269c03"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ResearchLayerViewTest.kt",
+      "storage": "git",
+      "bytes": 9695,
+      "sha256": "d9022f52dd87f0178691ae2a31c8918975db8d1582104226c8a6c271b0c91a5f"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanelTest.kt",
+      "storage": "git",
+      "bytes": 15023,
+      "sha256": "d83e54804f75904d06fb6a95bd1085f5b65273051f4b21695a6464c1cc2a38f9"
     }
-  ]
+  ],
+  "integration_merge_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f"
 }
