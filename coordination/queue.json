@@ -4202,7 +4202,7 @@
       "id": "PC1X-190",
       "title": "Avviso DSP consultivo nel planner con limiti aggregati",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-168",
         "PC1X-189"
@@ -4213,11 +4213,15 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-24T21:03:14Z",
       "claimed_at_utc": "2026-12-24T21:03:14Z",
-      "updated_at_utc": "2026-12-24T21:03:14Z",
-      "submitted_at_utc": null,
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-24T21:09:42Z",
+      "submitted_at_utc": "2026-12-24T21:09:42Z",
+      "completed_at_utc": "2026-12-24T21:09:42Z",
       "result_branch": "codex/pc1x-190-planner-dsp-advisory",
-      "task_start_commit": "89e7e9b0fae01ea41353fe51e41a0598f7a2eb35"
+      "task_start_commit": "89e7e9b0fae01ea41353fe51e41a0598f7a2eb35",
+      "claim_commit": "7666f83",
+      "result_commit": "bc7a76fbcf26dbf626ec382ddf7466c36a3ede2b",
+      "review_file": "coordination/reviews/PC1X-190.md",
+      "review_note": "Accepted in self-review, non-independent. Added published marginal-bounds DSP advisory to donor planner; sources C-PC1X-086/087 and PR #90. All 203 pairs checked against pinned local corpus, focused 19/19; full gate PASS 12/12 on bc7a76f, Python 569/2 skips, Android PASS. No capability promotion or hardware; PR and local histories remain separate."
     }
   ]
 }
