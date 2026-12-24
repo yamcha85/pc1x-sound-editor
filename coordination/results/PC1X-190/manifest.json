@@ -24,7 +24,9 @@
     "python": "569 tests, 2 skipped",
     "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
     "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-_5gctliw",
-    "ci_runtime_hardware": "NOT RUN"
+    "ci_runtime_hardware": "NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on bf2a95c60d9bf8e6b8d3ef6ef8a2f404245d0e01; full suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-n60ft_6f"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -61,8 +63,8 @@
     {
       "path": "coordination/results/PC1X-190/REPORT.md",
       "storage": "git",
-      "bytes": 2052,
-      "sha256": "2a7c500a827c73bfd7de38b1947dc65b60f4e0c92fad459cb743a19d9520110c"
+      "bytes": 2219,
+      "sha256": "352b076b0425dbf76101b085db63591c21470c0512b64107478db3d20de61b0f"
     },
     {
       "path": "coordination/reviews/PC1X-190.md",
