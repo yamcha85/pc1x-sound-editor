@@ -6,7 +6,7 @@ import sys
 import unittest
 from unittest.mock import patch
 
-from tools.dsp_observed_domain import DOMAINS, FIELDS, MODEL, _checked_counts, summarize, summarize_layer, verified_replay
+from tools.dsp_observed_domain import DOMAINS, FIELDS, MODEL, _checked_counts, _summarize, summarize, summarize_from_files, summarize_layer, verified_replay
 
 RESEARCH = (Path(os.environ["LOCALAPPDATA"]) / "Pc1xResearch"
             if os.environ.get("LOCALAPPDATA") else None)
@@ -67,6 +67,14 @@ class DSPObservedDomainTest(unittest.TestCase):
                     self.assertLessEqual(lo, hi)
                     self.assertLessEqual(hi, total)
 
+    def test_arbitrary_counts_cannot_claim_pinned_replay(self):
+        with self.assertRaises(TypeError):
+            summarize(MODEL, "1.01", 1, 2, 60, replay={})
+        out = _summarize(MODEL, "1.01", 1, 2, 60, replay={})
+        self.assertEqual(out["method"], "supplied_counts_unverified")
+        with self.assertRaises((OSError, ValueError)):
+            summarize_from_files(MODEL, "1.01", 1, 2, 60, Path("missing.bin"), Path("missing.json"))
+
     def test_inspector_adapter(self):
         profile = {"model": MODEL, "os": "1.01"}
         layer = {"fields": {key: {"raw": {"status": "known", "value": val}}
@@ -80,11 +88,11 @@ class DSPObservedDomainTest(unittest.TestCase):
         with patch("tools.dsp_observed_domain.DOMAINS", {1: (3, {2: 2, 3: 1}, {4: 2, 5: 1})}):
             rows = [dict(zip(FIELDS, triple)) for triple in [(1, 2, 4), (1, 2, 5), (1, 3, 4)]]
             counts = _checked_counts(rows)
-            out = summarize(MODEL, "1.01", 1, 3, 5, replay=counts)
+            out = _summarize(MODEL, "1.01", 1, 3, 5, replay=counts)
             self.assertEqual(out["status"], "not_observed")
             self.assertEqual(out["joint_support_bounds"], [0, 0])
-            self.assertEqual(out["method"], "pinned_corpus_replay")
-            out = summarize(MODEL, "1.01", 1, 2, 4, replay=counts)
+            self.assertEqual(out["method"], "supplied_counts_unverified")
+            out = _summarize(MODEL, "1.01", 1, 2, 4, replay=counts)
             self.assertEqual(out["joint_support_bounds"], [1, 1])
             with self.assertRaisesRegex(ValueError, "layer count"):
                 _checked_counts(rows[:-1])
@@ -98,11 +106,14 @@ class DSPObservedDomainTest(unittest.TestCase):
     def test_pinned_factory_replay_resolves_every_pair_and_respects_bounds(self):
         counts = verified_replay(IMAGE, PROVENANCE)
         self.assertEqual(sum(counts.values()), 416)
+        verified = summarize_from_files(MODEL, "1.01", 1, 2, 60, IMAGE, PROVENANCE)
+        self.assertEqual(verified["method"], "pinned_corpus_replay")
+        self.assertEqual(verified["joint_support_bounds"], [counts.get((1, 2, 60), 0)] * 2)
         for alg, (_, left, right) in DOMAINS.items():
             for a in left:
                 for b in right:
                     marginal = summarize(MODEL, "1.01", alg, a, b)
-                    exact = summarize(MODEL, "1.01", alg, a, b, replay=counts)
+                    exact = _summarize(MODEL, "1.01", alg, a, b, replay=counts)
                     n = counts.get((alg, a, b), 0)
                     lo, hi = marginal["joint_support_bounds"]
                     self.assertLessEqual(lo, n)

@@ -43,8 +43,8 @@ def count_bounds(domain, code, total):
     return [1, remaining]
 
 
-def summarize(model, os_version, algorithm, dsp1, dsp2, *, replay=None):
-    """Classify a proposed raw triple, not a legal value or a permission."""
+def _summarize(model, os_version, algorithm, dsp1, dsp2, *, replay=None, replay_method="supplied_counts_unverified"):
+    """Internal classification; only the file-backed entry point attests replay."""
     result = {"scope": "factory_primary_os101", "sources": list(SOURCES),
               "status": "unknown", "editing_authorized": False,
               "compatibility": "unknown", "algorithm_layers": None,
@@ -63,11 +63,10 @@ def summarize(model, os_version, algorithm, dsp1, dsp2, *, replay=None):
     joint = [max(0, a[0] + b[0] - total), min(a[1], b[1])]
     method = "published_marginal_bounds"
     if replay is not None:
-        # Counts must be from verified_replay() rather than arbitrary JSON.
         a = [sum(n for (alg, x, _), n in replay.items() if alg == algorithm and x == dsp1)] * 2
         b = [sum(n for (alg, _, y), n in replay.items() if alg == algorithm and y == dsp2)] * 2
         joint = [replay.get((algorithm, dsp1, dsp2), 0)] * 2
-        method = "pinned_corpus_replay"
+        method = replay_method
     status = "observed" if joint[0] > 0 else "not_observed" if joint[1] == 0 else "unknown"
     reason = {"observed": "at least one factory layer contains this combination",
               "not_observed": "combination absent in the corpus; legality unknown",
@@ -76,6 +75,18 @@ def summarize(model, os_version, algorithm, dsp1, dsp2, *, replay=None):
                   dsp2_support_bounds=b, joint_support_bounds=joint, method=method,
                   low_algorithm_support=total < 5, reason=reason)
     return result
+
+
+def summarize(model, os_version, algorithm, dsp1, dsp2):
+    """Classify published bounds without accepting caller-supplied replay data."""
+    return _summarize(model, os_version, algorithm, dsp1, dsp2)
+
+
+def summarize_from_files(model, os_version, algorithm, dsp1, dsp2, image_path, provenance_path):
+    """Classify an exact replay only after loading and checking the pinned inputs."""
+    counts = verified_replay(image_path, provenance_path)
+    return _summarize(model, os_version, algorithm, dsp1, dsp2,
+                      replay=counts, replay_method="pinned_corpus_replay")
 
 
 def summarize_layer(profile, layer):
@@ -138,8 +149,9 @@ def main(argv=None):
     if (args.image is None) != (args.provenance is None):
         parser.error("--image and --provenance must be supplied together")
     try:
-        replay = verified_replay(args.image, args.provenance) if args.image else None
-        result = summarize(args.model, args.os, args.algorithm, args.dsp1, args.dsp2, replay=replay)
+        result = (summarize_from_files(args.model, args.os, args.algorithm, args.dsp1, args.dsp2,
+                                       args.image, args.provenance)
+                  if args.image else summarize(args.model, args.os, args.algorithm, args.dsp1, args.dsp2))
     except (OSError, ValueError, ImportError) as error:
         parser.error(str(error))
     print(json.dumps(result, indent=2))
