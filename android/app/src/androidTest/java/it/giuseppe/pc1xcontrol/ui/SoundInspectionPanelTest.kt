@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -22,6 +23,7 @@ import it.giuseppe.pc1xcontrol.pc1x.SoundInspectionState
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -183,8 +185,9 @@ class SoundInspectionPanelTest {
         compose.onNodeWithText("Env Control Release Adjust candidato · 0x0D").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Semantica PC1X · UNKNOWN").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("inspection-field-details").performScrollTo().performClick()
-        compose.onNodeWithText("Dominio di modifica · legal PC1X values for editing are not established")
-            .performScrollTo().assertIsDisplayed()
+        val domainNodes = compose.onAllNodesWithText("Dominio di modifica · legal PC1X values for editing are not established")
+        assertEquals(SoundInspectionField.entries.count { it.isEnvelope }, domainNodes.fetchSemanticsNodes().size)
+        domainNodes.get(0).performScrollTo().assertIsDisplayed()
     }
 
     @Test fun factoryOs101ShowsDistinctHeaderEighteenRawFieldsAndUnknownEvidence() {

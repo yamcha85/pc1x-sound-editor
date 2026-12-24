@@ -96,7 +96,7 @@ class ResearchLayerViewTest {
         File(dir, "research-layer-ui-test.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    @Test fun importedProgramShowsFxReferencesOnlyForSupportedOriginalFrame() {
+    @Test fun importedProgramShowsFxReferencesForSupportedOriginalFrame() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val catalog = context.assets.open("pc1x-program-common-fx-observed.json")
             .bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -119,7 +119,9 @@ class ResearchLayerViewTest {
         compose.onNodeWithText("Catalog point match · reference only: 50%").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Program, User 001 slot, installed OS, restore state and provenance are not authenticated", substring = true)
             .performScrollTo().assertIsDisplayed()
+    }
 
+    @Test fun unsupportedImportedProgramDoesNotShowFxReferences() {
         val unsupported = ResearchProgramImport.parse(syntheticImportedFrame(ByteArray(522), "Synthetic"))
             as ResearchProgramImport.Result.Success
         val unsupportedFrameMessage =
