@@ -1530,7 +1530,7 @@
       "id": "C-PC1X-096",
       "title": "Consolidamento Git e riconciliazione PR 90",
       "priority": 0,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-168",
         "PC1X-189",
@@ -1541,11 +1541,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-096",
       "created_at_utc": "2026-12-24T23:08:57Z",
       "claimed_at_utc": "2026-12-24T23:08:57Z",
-      "updated_at_utc": "2026-12-24T23:08:57Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-24T23:13:04Z",
+      "completed_at_utc": "2026-12-24T23:13:04Z",
       "blocking_reason": null,
       "result_branch": "codex/pc1x-git-integration-20261225",
-      "task_start_commit": "71c38227c3c38597b198ce0780e43f384ae73991"
+      "task_start_commit": "71c38227c3c38597b198ce0780e43f384ae73991",
+      "claim_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
+      "result_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
+      "evidence": "Self-review non indipendente: merge preserva entrambe le storie e archivia report PR90 con provenienza; margini condivisi e algoritmo non coperto unknown. Test mirati 31/31 e gate full 12/12 su d149adb; Python 581/2 skip, Android PASS. Nessuna capability promossa; HEAD/CI da verificare prima del merge remoto."
     }
   ]
 }

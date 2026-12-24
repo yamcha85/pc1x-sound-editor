@@ -1,0 +1,81 @@
+{
+  "task": "C-PC1X-096",
+  "task_start_commit": "71c38227c3c38597b198ce0780e43f384ae73991",
+  "claim_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
+  "tested_source_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
+  "result_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
+  "branch": "codex/pc1x-git-integration-20261225",
+  "merge_parents": [
+    "71c38227c3c38597b198ce0780e43f384ae73991",
+    "e2296d1bb76618946d2c16c62150005acc800151"
+  ],
+  "results": {
+    "status": "done_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0,
+    "device_write": false,
+    "local_history_remote_branch": "codex/pc1x-190-planner-dsp-advisory"
+  },
+  "verification": {
+    "history_screen": "351 historical blobs screened; no findings in stated heuristic checks",
+    "manifest_sources": "101/101 non-coordination Git artifacts match tested commit; 53/53 HEAD-drift references match historical blobs",
+    "focused": "31/31 PASS includes 203 pairs, pinned corpus and provenance negatives",
+    "gate_command": "python tools/run_task_checks.py --base 71c38227c3c38597b198ce0780e43f384ae73991",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "python": "581 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-g4h942q3",
+    "ci_runtime_hardware": "CI pending; emulator/runtime and hardware NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-096-git-integration.md",
+      "storage": "git",
+      "bytes": 1573,
+      "sha256": "72ca23073f191b412fcd9410b7b29a695ec381c0d428af6c8c12b0a216d0cf8b"
+    },
+    {
+      "path": "coordination/results/PC1X-168-pr90-original/README.md",
+      "storage": "git",
+      "bytes": 806,
+      "sha256": "3ee1a9ad2fc37192107407809b707b857422929dc44ccf49144cb6721b770808"
+    },
+    {
+      "path": "coordination/results/PC1X-168-pr90-original/REPORT-at-4053781.md",
+      "storage": "git",
+      "bytes": 2318,
+      "sha256": "5538cac0fcfe2fa1e5c93c6227a92140eb6253569a00e14a37bdf7be09a2274c"
+    },
+    {
+      "path": "coordination/results/PC1X-168-pr90-original/manifest-at-4053781.json",
+      "storage": "git",
+      "bytes": 1620,
+      "sha256": "e95067edae89663314451fd7f598d7eb905891b0650fe511406dc537a9caa006"
+    },
+    {
+      "path": "tools/dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 7408,
+      "sha256": "48c316a0f1b9cb6df1104aca5553a5c387aee3694cf48d9b7fb3d634289c71de"
+    },
+    {
+      "path": "tests/test_dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 8023,
+      "sha256": "c5a6ab4f8528858617dc76dcbaa89c7539df018bf1c1af9814db0b81a0104a69"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-096/REPORT.md",
+      "storage": "git",
+      "bytes": 2660,
+      "sha256": "0f89602fd6c1b7792e2f84e589e66f5606b5653b9260cb24c6dc44da291baed1"
+    },
+    {
+      "path": "coordination/reviews/C-PC1X-096.md",
+      "storage": "git",
+      "bytes": 508,
+      "sha256": "13ab92f273b30051c55d02663cd97d13b08e4867d5a3eb41b9f8047ec3e73442"
+    }
+  ]
+}
