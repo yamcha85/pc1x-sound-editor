@@ -4197,6 +4197,27 @@
       "result_commit": "101db166db2e31aa303aafb5c301633f5413eb92",
       "review_file": "coordination/reviews/PC1X-189.md",
       "review_note": "Accepted in self-review, non-independent. DSP classifier no longer claims a supplied synthetic summary is a pinned corpus. Focused 9/9 including local corpus; full gate PASS 12/12 on 101db16, Python 566/2 skips, Android PASS. No capability promotion or hardware."
+    },
+    {
+      "id": "PC1X-190",
+      "title": "Avviso DSP consultivo nel planner con limiti aggregati",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-168",
+        "PC1X-189"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-190-planner-dsp-advisory.md",
+      "result_dir": "coordination/results/PC1X-190",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-24T21:03:14Z",
+      "claimed_at_utc": "2026-12-24T21:03:14Z",
+      "updated_at_utc": "2026-12-24T21:03:14Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "result_branch": "codex/pc1x-190-planner-dsp-advisory",
+      "task_start_commit": "89e7e9b0fae01ea41353fe51e41a0598f7a2eb35"
     }
   ]
 }
