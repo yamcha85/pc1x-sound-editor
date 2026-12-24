@@ -14,6 +14,8 @@ from tools.pc1x_discovery.engine import strict_load
 from tools.pc1x_discovery.frq_firmware_anchor import PC1_SHA
 from tools.plan_sound_recipe import BriefError, plan
 from tools.inspect_sound import FACTORY, FACTORY_101, FACTORY_101_SHA256
+from tools.inspect_dsp_context_v013 import published_dsp_advisory
+from tools.sound_inspection_extended import ALGORITHM, DSP1, DSP2
 
 SCHEMAS = ROOT / "schemas"
 FACTORY_IDENTITIES = {
@@ -103,14 +105,22 @@ def assess(brief, documents, atlas, profile_validator):
     observations = []
     for profile in profiles:
         values = []
+        dsp_advisories = []
         for layer in profile["layers"]:
             for field in (KEYMAP, FILTER):
                 raw = layer["fields"][field]["raw"]
                 values.append({"layer": layer["layer"], "id": field, "raw_status": raw["status"],
                                "observed_raw": raw.get("value")})
+            dsp_raw = []
+            for field in (ALGORITHM, DSP1, DSP2):
+                raw = layer.get("fields", {}).get(field, {}).get("raw", {})
+                dsp_raw.append(raw.get("value") if raw.get("status") == "known" else None)
+            dsp_advisories.append({"layer": layer["layer"],
+                                   **published_dsp_advisory(profile["model"], profile["os"], *dsp_raw)})
         observations.append({"program": profile["program"], "family": REFERENCES[profile["program"]],
                              "model": profile["model"], "os": profile["os"], "format": profile["format"],
-                             "input_sha256": profile["input_sha256"], "values": values})
+                             "input_sha256": profile["input_sha256"], "values": values,
+                             "dsp_advisory": dsp_advisories})
     return {
         "schema_version": "pc1x-original-sound-feasibility/1", "installability": validated["installability"],
         "status": "NO_AUTHORIZED_OPERATIONS", "editing_authorized": False,

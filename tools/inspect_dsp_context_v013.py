@@ -26,6 +26,52 @@ DSP1_CODES={0x02:"2POLE LOWPASS",0x03:"BANDPASS FILT",0x04:"NOTCH FILTER",0x33:"
 DSP2_ALG2_SAMPLES={0x13:"SHAPER",0x14:"DIST"}
 LOWPASS_SOLAR_SAMPLES={0x01:"Medium",0x02:"None",0x05:"Medium",0x06:"None"}
 
+# C-PC1X-086/087 published marginal supports; None means the exact count was
+# not published. Derived from PR #90; this is not a map of valid values.
+PUBLISHED_DSP_MARGINALS={
+    1:(219,{2:99,3:23,4:21,5:27,7:6,9:None,11:13,51:22,61:5},
+       {15:37,16:None,19:7,22:None,30:None,34:None,42:19,45:None,60:145}),
+    2:(194,{15:56,16:6,19:None,20:None,22:38,23:None,27:None,34:10,41:5,45:25,60:39},
+       {15:57,16:7,19:12,20:None,22:22,23:6,27:None,34:10,41:None,45:14,60:61}),
+    4:(3,{23:3},{42:3}),
+}
+
+
+def _published_count_bounds(domain, code, total):
+    if code not in domain:
+        return [0,0]
+    count=domain[code]
+    if count is not None:
+        return [count,count]
+    # Each other listed code occurs at least once within this algorithm.
+    return [1,total-sum(n if n is not None else 1 for other,n in domain.items() if other!=code)]
+
+
+def published_dsp_advisory(model, os_version, algorithm, dsp1, dsp2):
+    """Bound joint occurrences in published OS 1.01 factory marginals only."""
+    result={"status":"unknown","scope":"factory_primary_os101_published_marginals",
+            "sources":["C-PC1X-086","C-PC1X-087"],"method":"published_marginal_bounds",
+            "compatibility":"unknown","editing_authorized":False,
+            "algorithm_layers":None,"dsp1_support_bounds":None,"dsp2_support_bounds":None,
+            "joint_support_bounds":None,"low_algorithm_support":None,
+            "reason":"requires declared PC1X OS 1.01 and three valid raw byte codes"}
+    if (model!="Kurzweil PC1X" or os_version!="1.01"
+            or any(type(v) is not int or not 0<=v<=255 for v in (algorithm,dsp1,dsp2))):
+        return result
+    if algorithm not in PUBLISHED_DSP_MARGINALS:
+        return {**result,"reason":"algorithm absent from the published factory marginals; validity unknown"}
+    total,left,right=PUBLISHED_DSP_MARGINALS[algorithm]
+    a=_published_count_bounds(left,dsp1,total)
+    b=_published_count_bounds(right,dsp2,total)
+    joint=[max(0,a[0]+b[0]-total),min(a[1],b[1])]
+    status="observed" if joint[0]>0 else "not_observed" if joint[1]==0 else "unknown"
+    reason={"observed":"joint occurrence is guaranteed by published marginal bounds",
+            "not_observed":"combination absent from the factory corpus; compatibility remains unknown",
+            "unknown":"marginals do not establish joint occurrence"}[status]
+    return {**result,"status":status,"algorithm_layers":total,"dsp1_support_bounds":a,
+            "dsp2_support_bounds":b,"joint_support_bounds":joint,
+            "low_algorithm_support":total<=3,"reason":reason}
+
 
 class DspDomainError(ValueError):
     """Raised when pinned local evidence cannot support a consultive query."""
