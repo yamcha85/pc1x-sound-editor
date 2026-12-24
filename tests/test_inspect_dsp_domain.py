@@ -92,6 +92,9 @@ class InspectDspDomainTests(unittest.TestCase):
         self.assertEqual(3,result["support"]["combination_layers"])
         self.assertEqual("low_sample",result["support"]["sample_support"])
         self.assertFalse(result["editing_authorized"])
+        self.assertIn("supplied corpus summary",result["reason"])
+        self.assertIn("not authenticated",result["reason"])
+        self.assertNotIn("pinned corpus",result["reason"])
 
     def test_absence_is_not_incompatibility_even_when_both_codes_are_seen(self):
         result=classify_dsp_combination(synthetic_summary(),1,3,16,"1.01")
@@ -101,6 +104,7 @@ class InspectDspDomainTests(unittest.TestCase):
         self.assertEqual(1,result["support"]["dsp2_code_layers"])
         self.assertEqual(0,result["support"]["combination_layers"])
         self.assertTrue(result["absence_is_not_incompatibility"])
+        self.assertIn("supplied corpus summary",result["reason"])
         self.assertIn("not evidence of incompatibility",result["reason"])
 
     def test_unknown_algorithm_os_mismatch_and_invalid_raw_values(self):

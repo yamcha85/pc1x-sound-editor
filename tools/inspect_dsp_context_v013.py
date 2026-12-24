@@ -244,7 +244,7 @@ def load_local_dsp_corpus(local_app_data=None):
 
 
 def classify_dsp_combination(summary, algorithm, dsp1, dsp2, os_version):
-    """Pure advisory classifier. Corpus absence is never interpreted as incompatibility."""
+    """Classify the supplied summary without attesting its source or authenticity."""
     context=summary.get("corpus_context",{})
     base={
         "schema":"pc1x-dsp-domain-observation/1",
@@ -292,9 +292,9 @@ def classify_dsp_combination(summary, algorithm, dsp1, dsp2, os_version):
         **base,
         "classification":"observed_in_corpus" if joint_count else "not_observed_in_corpus",
         "reason":(
-            "exact tuple occurs in the pinned corpus"
+            "exact tuple occurs in the supplied corpus summary; source is not authenticated by this classifier"
             if joint_count
-            else "exact tuple does not occur in this finite corpus; this is not evidence of incompatibility"
+            else "exact tuple does not occur in the supplied corpus summary; this is not evidence of incompatibility"
         ),
         "support":{
             "algorithm_layers":algorithm_layers,
