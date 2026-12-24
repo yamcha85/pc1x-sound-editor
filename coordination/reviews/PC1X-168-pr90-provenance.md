@@ -15,3 +15,5 @@ La proposta locale su `codex/pr90-replay-provenance-fix` separa la funzione pubb
 - La PR originale rimane invariata; il suo manifest descrive il suo commit e non la correzione proposta. La verifica della correzione è una **self-review**, non indipendente. Nessun dispositivo, MIDI, installazione, export operativo o nuova capacità di scrittura.
 
 Prima di accettare: riportare la correzione sulla PR solo dopo verifica dell'head corrente; aggiornare manifest e risultati per il commit integrato; riconciliare la collisione PC1X-168 con il branch locale senza perdere nessuna consegna e ripetere i controlli quando il codice risultante cambia.
+
+Gate metadata su `32770f0e578b2fb79ff9a01a144bddecbae564c0`: PASS 3/3; full suite e Android NOT RUN nel gate focused. Log `%LOCALAPPDATA%/Temp/pc1x-checks-ovwv1wv6`.

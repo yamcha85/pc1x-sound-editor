@@ -14,7 +14,9 @@
     "fix_focused": "20 passed, includes pinned private corpus and invalid hash",
     "fix_gate": "PASS 12/12 on a4a47f7; Python 526, 2 skips; Android PASS",
     "fix_gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-c8jwrtbs",
-    "hardware": "NOT RUN"
+    "hardware": "NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on 32770f0e578b2fb79ff9a01a144bddecbae564c0; full suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ovwv1wv6"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -33,8 +35,8 @@
     {
       "path": "coordination/reviews/PC1X-168-pr90-provenance.md",
       "storage": "git",
-      "bytes": 2749,
-      "sha256": "6b7a542f448c4fede3d6f2de183166751c9ce6138a7f1159a787530965d78352"
+      "bytes": 2916,
+      "sha256": "442f2e5c4a227ad55bc2f3c241608b93b282c3bd4c10a34a1ed8a3f85212929b"
     }
   ]
 }
