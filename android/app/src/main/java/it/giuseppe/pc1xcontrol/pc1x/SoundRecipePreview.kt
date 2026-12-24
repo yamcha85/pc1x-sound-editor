@@ -36,6 +36,8 @@ internal object SoundRecipePreview {
         val rawReferenceStatus: RawReferenceStatus,
         val localRawReferences: List<ExternalPatchPreview.Snapshot.CandidateRawReference>,
         val programCommonKnown: Boolean = false,
+        val programCommonContext: String? = null,
+        val programCommonProvenance: String? = null,
     )
 
     data class Report(
@@ -255,6 +257,8 @@ internal object SoundRecipePreview {
             rawReferenceStatus = rawReferenceStatus,
             localRawReferences = rawReferences,
             programCommonKnown = fx != null,
+            programCommonContext = fx?.context,
+            programCommonProvenance = fx?.provenance,
         )
     }
 
@@ -395,8 +399,7 @@ internal object SoundRecipePreview {
                 )
                 if (!parameter.catalogIdKnown && !parameter.programCommonKnown) blockers += "ID_NOT_IN_CATALOG"
                 if (parameter.programCommonKnown) blockers += "PROGRAM_CONTEXT_UNVERIFIED"
-                put(
-                    JSONObject()
+                val row = JSONObject()
                         .put("id", parameter.id)
                         .put("layer_index_claim", parameter.layerIndex ?: JSONObject.NULL)
                         .put(
@@ -408,8 +411,12 @@ internal object SoundRecipePreview {
                         .put("raw_reference_layers", JSONArray(parameter.localRawReferences.map { it.layerNumber }))
                         .put("proof_needed", parameter.proofNeeded?.take(512) ?: JSONObject.NULL)
                         .put("decision", "blocked_read_only")
-                        .put("blocking_reasons", JSONArray(blockers)),
-                )
+                        .put("blocking_reasons", JSONArray(blockers))
+                if (report.schemaVersion == "0.3") {
+                    row.put("observation_context", parameter.programCommonContext?.take(512) ?: JSONObject.NULL)
+                    row.put("observation_provenance", parameter.programCommonProvenance?.take(512) ?: JSONObject.NULL)
+                }
+                put(row)
             }
         })
     }.toString(2).also {

@@ -128,7 +128,9 @@
           "raw_reference_layers",
           "proof_needed",
           "decision",
-          "blocking_reasons"
+          "blocking_reasons",
+          "observation_context",
+          "observation_provenance"
         ],
         "properties": {
           "id": {
@@ -214,6 +216,30 @@
                 "PROGRAM_CONTEXT_UNVERIFIED"
               ]
             }
+          },
+          "observation_context": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "observation_provenance": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "allOf": [
@@ -243,6 +269,16 @@
                   "contains": {
                     "const": "PROGRAM_CONTEXT_UNVERIFIED"
                   }
+                },
+                "observation_context": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "observation_provenance": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
                 }
               }
             }

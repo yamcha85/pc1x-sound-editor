@@ -40,6 +40,7 @@ class SoundRecipeSchemaV03Tests(unittest.TestCase):
                'catalog_mapping': 'program_common_observed_read_only', 'evidence_status_claim': 'hypothesis',
                'raw_reference_status': 'PROGRAM_COMMON_RESEARCH_ONLY', 'raw_reference_layers': [],
                'proof_needed': 'Context unverified', 'decision': 'blocked_read_only',
+               'observation_context': 'Synthetic FX context', 'observation_provenance': 'Synthetic evidence',
                'blocking_reasons': ['PROGRAM_CONTEXT_UNVERIFIED']}
         report = {'schema_version': '0.2', 'report_kind': 'sound_recipe_preflight',
                   'status': 'research_only_blocked', 'input_schema_version': '0.3',
@@ -52,4 +53,6 @@ class SoundRecipeSchemaV03Tests(unittest.TestCase):
         wrong = copy.deepcopy(report); wrong['parameters'][0]['layer_index_claim'] = 0
         self.assertFalse(validator.is_valid(wrong))
         wrong = copy.deepcopy(report); wrong['parameters'][0]['raw_reference_layers'] = [1]
+        self.assertFalse(validator.is_valid(wrong))
+        wrong = copy.deepcopy(report); wrong['parameters'][0]['observation_provenance'] = None
         self.assertFalse(validator.is_valid(wrong))

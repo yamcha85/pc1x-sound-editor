@@ -50,9 +50,6 @@ internal fun ParameterCatalogPanel(
     inspectionReport: SoundInspectionReport? = null,
 ) {
     val context = LocalContext.current
-    val fxCatalogJson = remember(context) {
-        runCatching { context.assets.open("pc1x-program-common-fx-observed.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }.getOrNull()
-    }
     val result = remember {
         runCatching { context.assets.open("parameter_catalog.json").bufferedReader(Charsets.UTF_8).use { ParameterCatalog.parse(it.readText()) } }
     }
@@ -342,6 +339,9 @@ private fun ExternalPatchPanel(catalog: ParameterCatalog) {
     val snapshot = previewState.snapshot
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
+    val fxCatalogJson = remember(context) {
+        runCatching { context.assets.open("pc1x-program-common-fx-observed.json").bufferedReader(Charsets.UTF_8).use { it.readText() } }.getOrNull()
+    }
     var fileStatus by remember { mutableStateOf("") }
     val openSnapshot = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {

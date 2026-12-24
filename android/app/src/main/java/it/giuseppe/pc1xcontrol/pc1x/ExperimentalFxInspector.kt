@@ -36,14 +36,16 @@ object ExperimentalFxInspector {
 
     internal data class RecipeReference(val context: String, val provenance: String, val dependency: String?)
 
-    internal fun recipeReferences(json: String): Map<String, RecipeReference>? =
-        parseCatalog(json)?.associate { row ->
+    internal fun recipeReferences(json: String): Map<String, RecipeReference>? = runCatching {
+        requireNotNull(parseCatalog(json)).associate { row ->
+            require(listOf(row.program, row.slot, row.effect, row.osReported, row.provenance, row.dependency ?: "").all { it.isNotBlank() })
             row.id to RecipeReference(
                 listOf(row.program, row.slot, row.effect, "OS reported ${row.osReported}").joinToString(" · "),
                 row.provenance,
                 row.dependency,
             )
         }
+    }.getOrNull()
 
     /**
      * Compares raw coordinates only with the declared evidence points in the supplied catalog.
