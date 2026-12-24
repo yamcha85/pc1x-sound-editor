@@ -21,7 +21,9 @@
     "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
     "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-t8aj0vxt",
     "previous_failure": "f8a17e2 Android compilation failure, fixed in fb52b39",
-    "ci_runtime_hardware": "NOT RUN"
+    "ci_runtime_hardware": "NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on 483be6dbdb9bf09fa0043045799ef2f1bcc34317; full suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-_80rjues"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -76,8 +78,8 @@
     {
       "path": "coordination/results/PC1X-188/REPORT.md",
       "storage": "git",
-      "bytes": 1841,
-      "sha256": "bde923600963e67ca02bcde6e38ebc03c9cf61552a9fb7200fc1930b09d82939"
+      "bytes": 2012,
+      "sha256": "7dd2f3dc7c44fb6a8541725ad69344062a67e5fb2239de5efde3deba3cf7fcb8"
     },
     {
       "path": "coordination/reviews/PC1X-188.md",
