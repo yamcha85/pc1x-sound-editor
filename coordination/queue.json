@@ -4146,6 +4146,29 @@
       "result_commit": "68f7164967d970b7925060f31ebbf057fd24c0a2",
       "review_file": "coordination/reviews/PC1X-187.md",
       "review_note": "Accepted in self-review, non-independent. v0.2 accepts same ID on distinct layers, rejects repeated ID/layer; v0.1 unchanged. Full gate PASS 12/12 on 68f7164; Python 564, 2 skips; Android build and unit tests PASS. Synthetic only, no runtime, hardware or write."
+    },
+    {
+      "id": "PC1X-188",
+      "title": "Ricetta di ricerca con scope Program-common per FX osservati",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-174",
+        "PC1X-185",
+        "PC1X-186",
+        "PC1X-187"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-188-recipe-fx-scope.md",
+      "result_dir": "coordination/results/PC1X-188",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-24T15:02:07Z",
+      "claimed_at_utc": "2026-12-24T15:02:07Z",
+      "updated_at_utc": "2026-12-24T15:02:07Z",
+      "submitted_at_utc": null,
+      "completed_at_utc": null,
+      "result_branch": "codex/pc1x-188-fx-recipe-scope",
+      "task_start_commit": "7ea619665b4ff00fff8e66176ece63ed181d8242"
     }
   ]
 }
