@@ -131,8 +131,11 @@ def verified_replay(image_path, provenance_path):
     import runpy
     root = Path(__file__).resolve().parents[1]
     audit = runpy.run_path(str(root / "coordination/coordinator-results/C-PC1X-087/domain_support_audit.py"))
-    rows = audit["layers"](audit["load"](image_path, audit["IMAGE_SHA256"]),
-                           audit["load"](provenance_path, audit["PROVENANCE_SHA256"]))
+    try:
+        rows = audit["layers"](audit["load"](image_path, audit["IMAGE_SHA256"]),
+                               audit["load"](provenance_path, audit["PROVENANCE_SHA256"]))
+    except SystemExit as error:
+        raise ValueError("pinned corpus input verification failed") from error
     return _checked_counts(rows)
 
 

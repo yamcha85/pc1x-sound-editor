@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -74,6 +75,13 @@ class DSPObservedDomainTest(unittest.TestCase):
         self.assertEqual(out["method"], "supplied_counts_unverified")
         with self.assertRaises((OSError, ValueError)):
             summarize_from_files(MODEL, "1.01", 1, 2, 60, Path("missing.bin"), Path("missing.json"))
+        with tempfile.TemporaryDirectory() as directory:
+            image = Path(directory) / "image.bin"
+            provenance = Path(directory) / "provenance.json"
+            image.write_bytes(b"not a pinned image")
+            provenance.write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "input verification failed"):
+                summarize_from_files(MODEL, "1.01", 1, 2, 60, image, provenance)
 
     def test_inspector_adapter(self):
         profile = {"model": MODEL, "os": "1.01"}
