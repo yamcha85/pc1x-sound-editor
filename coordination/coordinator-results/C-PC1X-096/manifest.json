@@ -10,7 +10,7 @@
     "e2296d1bb76618946d2c16c62150005acc800151"
   ],
   "results": {
-    "status": "blocked_pending_emulator_consent_and_verification",
+    "status": "blocked_pending_ci_after_emulator_consent",
     "independent_review": false,
     "allowlist_promotions": 0,
     "device_write": false,
@@ -31,7 +31,8 @@
     "fix_instrumentation": "Two failing tests corrected locally; AndroidTest APK compiled, emulator execution NOT RUN pending specific consent",
     "initial_integration_gate": "PASS 12/12 on d149adb2f08e338cadda92af6a78fcffeab0bf6f; logs %LOCALAPPDATA%/Temp/pc1x-checks-g4h942q3",
     "blocked_metadata_gate": "PASS 3/3 on b2e36bc41a7ab1f50455604c663ec4f436acee82; full suite and Android NOT RUN",
-    "blocked_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ygaq8m1l"
+    "blocked_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ygaq8m1l",
+    "emulator_consent": "Owner explicitly authorized installation on ephemeral GitHub Actions emulators for this integration; no physical devices or hardware MIDI."
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -74,8 +75,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-096/REPORT.md",
       "storage": "git",
-      "bytes": 4438,
-      "sha256": "a244b664c5a6eda32da43e4168414be9fbf20d3c8ec3e0b5c211b4db7d4e82d6"
+      "bytes": 4858,
+      "sha256": "026a079ab0334138d5c448bb0a5fff96fc2f7b752a5833b343df0269eef9d89e"
     },
     {
       "path": "coordination/reviews/C-PC1X-096.md",

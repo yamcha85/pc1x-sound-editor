@@ -1541,14 +1541,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-096",
       "created_at_utc": "2026-12-24T23:08:57Z",
       "claimed_at_utc": "2026-12-24T23:08:57Z",
-      "updated_at_utc": "2026-12-24T23:30:26Z",
+      "updated_at_utc": "2026-12-25T18:29:33Z",
       "completed_at_utc": null,
-      "blocking_reason": "CI tablet ha rilevato due test Compose falliti; correzione locale compilata ma non rieseguita. Consenso specifico necessario prima di installare APK sugli emulatori GitHub e riprendere la CI.",
+      "blocking_reason": "Correzioni ai due test Compose compilate; consenso specifico per emulatori GitHub ricevuto, attesa pubblicazione e verifica CI prima del merge.",
       "result_branch": "codex/pc1x-git-integration-20261225",
       "task_start_commit": "71c38227c3c38597b198ce0780e43f384ae73991",
       "claim_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
       "result_commit": "b0198d33a04248efe4f3b69ad62d19fb21540cf5",
-      "evidence": "Merge d149adb e gate full 12/12; PR #91 draft. Workflow automatici hanno installato APK su emulatori senza consenso specifico; tablet push FAIL su due test, tablet PR cancellato. Fix locale b0198d3 e gate full 12/12, 581 test Python/2 skip, Android build PASS; esecuzione strumentale del fix NOT RUN. Self-review non indipendente; nessuna capability promossa."
+      "evidence": "Merge d149adb e gate full 12/12; PR #91 draft. Workflow automatici hanno installato APK su emulatori senza consenso specifico; tablet push FAIL su due test, tablet PR cancellato. Fix locale b0198d3 e gate full 12/12, 581 test Python/2 skip, Android build PASS; esecuzione strumentale del fix NOT RUN. Self-review non indipendente; nessuna capability promossa. Consenso esplicito ricevuto per installazione APK su emulatori temporanei GitHub Actions; CI del fix ancora da eseguire."
     }
   ]
 }
