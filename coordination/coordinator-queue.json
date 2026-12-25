@@ -1579,7 +1579,7 @@
       "id": "C-PC1X-098",
       "title": "Ricerca delimitata di valori FX nelle note delle catture",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-152",
         "PC1X-157",
@@ -1591,11 +1591,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-098",
       "created_at_utc": "2026-12-25T22:15:38Z",
       "claimed_at_utc": "2026-12-25T22:15:38Z",
-      "updated_at_utc": "2026-12-25T22:15:38Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-25T22:16:33Z",
+      "completed_at_utc": "2026-12-25T22:16:33Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-098-fx-capture-notes",
-      "task_start_commit": "3d6bc67fe1767f2ae338acd043318a1e922e6422"
+      "task_start_commit": "3d6bc67fe1767f2ae338acd043318a1e922e6422",
+      "claim_commit": "6422202",
+      "result_commit": "6422202",
+      "evidence": "Self-review non indipendente: passata su operationNote di 142 metadati in 13 cartelle, 0 match letterali chorus/reverb/rvrb/riverber, 142 note non vuote e hash invariati; nessuna catena nuova, nessuna promozione o hardware. Il controllo non esclude altre parole o fonti."
     }
   ]
 }

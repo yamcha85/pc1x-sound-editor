@@ -1,0 +1,36 @@
+{
+  "task": "C-PC1X-098",
+  "task_start_commit": "3d6bc67fe1767f2ae338acd043318a1e922e6422",
+  "claim_commit": "6422202",
+  "branch": "coordinator/c-pc1x-098-fx-capture-notes",
+  "results": {
+    "status": "NO_GO_BOUNDED_SELF_REVIEW",
+    "independent_review": false,
+    "metadata_files": 142,
+    "folders": 13,
+    "notes_nonempty": 142,
+    "literal_matches": 0,
+    "hashes_unchanged": true,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "method": "One pass over operationNote; exact case-insensitive terms chorus/reverb/rvrb/riverber; hashes before/after",
+    "hardware": "NOT RUN",
+    "limitations": "No nonliteral synonyms, alternate encodings, other metadata fields or outside sources searched"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-098-fx-capture-notes.md",
+      "storage": "git",
+      "bytes": 1496,
+      "sha256": "157327857dca5820ae59236da00701b714a01b78ba7cb07082d2e89caa60df07"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-098/REPORT.md",
+      "storage": "git",
+      "bytes": 1098,
+      "sha256": "077d98c70d31957760fd4738cda22f8ad5dd3867192160c33deaef5503e60b7f"
+    }
+  ]
+}
