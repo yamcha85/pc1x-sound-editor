@@ -1,6 +1,6 @@
 # C-PC1X-096 — Consolidamento Git e riconciliazione PR 90
 
-**Esito: integrazione bloccata in attesa di verifica strumentale; self-review non indipendente.** Il merge `d149adb2f08e338cadda92af6a78fcffeab0bf6f` conserva entrambi i genitori: la storia locale `71c38227c3c38597b198ce0780e43f384ae73991` e la correzione della PR #90 `e2296d1bb76618946d2c16c62150005acc800151`. La storia locale è stata pubblicata preventivamente sul branch `codex/pc1x-190-planner-dsp-advisory`, senza force-push.
+**Esito: integrazione completata; self-review non indipendente.** Il merge `d149adb2f08e338cadda92af6a78fcffeab0bf6f` conserva entrambi i genitori: la storia locale `71c38227c3c38597b198ce0780e43f384ae73991` e la correzione della PR #90 `e2296d1bb76618946d2c16c62150005acc800151`. La storia locale è stata pubblicata preventivamente sul branch `codex/pc1x-190-planner-dsp-advisory`, senza force-push.
 
 La collisione PC1X-168 conserva il report/manifest attivi locali e copia quelli originali PR sotto `coordination/results/PC1X-168-pr90-original/`, con indicazione esplicita che il manifest storico si riferisce ai percorsi e allo SHA originale. La review PR e il suo manifest sono conservati. Il planner PC1X-190 resta quello locale; lo strumento CLI della PR mantiene il replay verificato e la correzione per input non validi. Entrambi gli strumenti condividono una sola tabella dei margini e la funzione di limite; un algoritmo non coperto torna unknown. I dati interni non verificati non vengono attribuiti al corpus factory.
 
@@ -28,3 +28,9 @@ Gate metadata di sospensione su `b2e36bc41a7ab1f50455604c663ec4f436acee82`: PASS
 Il 25 dicembre il proprietario ha autorizzato specificamente l’installazione dell’APK sugli emulatori temporanei di GitHub Actions per pubblicare le correzioni, rieseguire la CI e completare l’integrazione se i controlli passano. Il consenso non riguarda tablet fisici, la PC1X o trasmissioni MIDI verso hardware. La verifica strumentale del fix resta in attesa fino al risultato della CI.
 
 Gate metadata sul consenso, SHA `e3221aae374647371949b3e85f74809d0ec2d0db` e base completa `42cdaa7d081b54b4b1d38f227ccce2f2bc2e4c46`: PASS 3/3; full suite e Android NOT RUN nel gate focused. Log `%LOCALAPPDATA%/Temp/pc1x-checks-m0nyudnr`. Un tentativo precedente con base abbreviata ha selezionato il percorso completo ed è stato interrotto: nessun esito attribuito, log `%LOCALAPPDATA%/Temp/pc1x-checks-m14wvltf`.
+
+## Esito finale dell’integrazione
+
+Dopo il consenso esplicito, le correzioni sono state pubblicate e la CI della PR #91 sul commit `f070c0bd50f7fb2738d29e17338699278ac5c7ca` ha completato **6/6 workflow PASS**, inclusi build Android, MIDI con trasporto simulato e prova tablet su emulatore temporaneo GitHub. I test su emulatore verificano l'ambiente simulato, non un tablet fisico o la PC1X. I due test Compose corretti sono compresi nel workflow tablet passato.
+
+La PR #91 è stata integrata in `main` con merge `d56242591ba65e4df6ffd31f25f3b8001eb95298`; GitHub ha riconosciuto integrata anche la PR #90. Entrambe le storie e gli originali dei report sono conservati. Nessun dispositivo fisico, installazione sul tablet dell’utente, invio MIDI alla PC1X o promozione di capability. L'integrazione e la correzione sono in self-review, non in revisione indipendente.

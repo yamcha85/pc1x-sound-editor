@@ -10,11 +10,16 @@
     "e2296d1bb76618946d2c16c62150005acc800151"
   ],
   "results": {
-    "status": "blocked_pending_ci_after_emulator_consent",
+    "status": "done_self_review",
     "independent_review": false,
     "allowlist_promotions": 0,
     "device_write": false,
-    "local_history_remote_branch": "codex/pc1x-190-planner-dsp-advisory"
+    "local_history_remote_branch": "codex/pc1x-190-planner-dsp-advisory",
+    "merge_commit": "d56242591ba65e4df6ffd31f25f3b8001eb95298",
+    "pull_requests": {
+      "91": "merged",
+      "90": "merged"
+    }
   },
   "verification": {
     "history_screen": "351 historical blobs screened; no findings in stated heuristic checks",
@@ -25,17 +30,25 @@
     "python": "581 tests, 2 skipped",
     "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
     "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ort14tsb",
-    "ci_runtime_hardware": "CI auto installed APK on GitHub emulators without specific consent; MIDI fake PASS; tablet push FAIL 2 tests; PR tablet cancelled; corrected instrumentation NOT RUN; physical hardware NOT RUN",
+    "ci_runtime_hardware": "PR CI 6/6 PASS on f070c0b, including user-authorized ephemeral emulator tests; earlier automatic emulator installations occurred before specific consent; physical hardware NOT RUN",
     "delivery_metadata_gate": "PASS 3/3 on 4f4eefe71b9cc1aae305efd384135a27bc59fe11; full suite and Android NOT RUN",
     "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-eyn7ij75",
-    "fix_instrumentation": "Two failing tests corrected locally; AndroidTest APK compiled, emulator execution NOT RUN pending specific consent",
+    "fix_instrumentation": "PASS in authorized Android tablet offline UX QA on f070c0b, run 51829584321",
     "initial_integration_gate": "PASS 12/12 on d149adb2f08e338cadda92af6a78fcffeab0bf6f; logs %LOCALAPPDATA%/Temp/pc1x-checks-g4h942q3",
     "blocked_metadata_gate": "PASS 3/3 on b2e36bc41a7ab1f50455604c663ec4f436acee82; full suite and Android NOT RUN",
     "blocked_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ygaq8m1l",
     "emulator_consent": "Owner explicitly authorized installation on ephemeral GitHub Actions emulators for this integration; no physical devices or hardware MIDI.",
     "consent_metadata_gate": "PASS 3/3 on e3221aae374647371949b3e85f74809d0ec2d0db; full suite and Android NOT RUN",
     "consent_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-m0nyudnr",
-    "short_sha_attempt": "Abbreviated base selected full scope; interrupted without an outcome; logs %LOCALAPPDATA%/Temp/pc1x-checks-m14wvltf"
+    "short_sha_attempt": "Abbreviated base selected full scope; interrupted without an outcome; logs %LOCALAPPDATA%/Temp/pc1x-checks-m14wvltf",
+    "ci_run_ids": [
+      51829584259,
+      51829584342,
+      51829584267,
+      51829584389,
+      51829584293,
+      51829584321
+    ]
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -78,14 +91,14 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-096/REPORT.md",
       "storage": "git",
-      "bytes": 5276,
-      "sha256": "faa98b60b45a7645aa7c54b9013a6d83b955f2c333f6ed33e0387aececdfe8ba"
+      "bytes": 6117,
+      "sha256": "9308a7cd3dbac7cb74a9a5fc98ecfefe4654df14e1bcc656c019dfd70f031a50"
     },
     {
       "path": "coordination/reviews/C-PC1X-096.md",
       "storage": "git",
-      "bytes": 998,
-      "sha256": "d967e95bb80c8a7539b1790194005a7c76a96cfcf9287e95987e44f96d269c03"
+      "bytes": 1333,
+      "sha256": "da9c8fd2d28cc3d291081657fa48a28567a6f290d271bab52088f8fa722cb7d6"
     },
     {
       "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ResearchLayerViewTest.kt",
