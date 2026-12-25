@@ -26,3 +26,5 @@ Gate metadata di sospensione su `b2e36bc41a7ab1f50455604c663ec4f436acee82`: PASS
 ## Consenso e ripresa
 
 Il 25 dicembre il proprietario ha autorizzato specificamente l’installazione dell’APK sugli emulatori temporanei di GitHub Actions per pubblicare le correzioni, rieseguire la CI e completare l’integrazione se i controlli passano. Il consenso non riguarda tablet fisici, la PC1X o trasmissioni MIDI verso hardware. La verifica strumentale del fix resta in attesa fino al risultato della CI.
+
+Gate metadata sul consenso, SHA `e3221aae374647371949b3e85f74809d0ec2d0db` e base completa `42cdaa7d081b54b4b1d38f227ccce2f2bc2e4c46`: PASS 3/3; full suite e Android NOT RUN nel gate focused. Log `%LOCALAPPDATA%/Temp/pc1x-checks-m0nyudnr`. Un tentativo precedente con base abbreviata ha selezionato il percorso completo ed è stato interrotto: nessun esito attribuito, log `%LOCALAPPDATA%/Temp/pc1x-checks-m14wvltf`.

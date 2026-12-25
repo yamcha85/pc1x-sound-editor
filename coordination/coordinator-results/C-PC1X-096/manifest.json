@@ -32,7 +32,10 @@
     "initial_integration_gate": "PASS 12/12 on d149adb2f08e338cadda92af6a78fcffeab0bf6f; logs %LOCALAPPDATA%/Temp/pc1x-checks-g4h942q3",
     "blocked_metadata_gate": "PASS 3/3 on b2e36bc41a7ab1f50455604c663ec4f436acee82; full suite and Android NOT RUN",
     "blocked_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ygaq8m1l",
-    "emulator_consent": "Owner explicitly authorized installation on ephemeral GitHub Actions emulators for this integration; no physical devices or hardware MIDI."
+    "emulator_consent": "Owner explicitly authorized installation on ephemeral GitHub Actions emulators for this integration; no physical devices or hardware MIDI.",
+    "consent_metadata_gate": "PASS 3/3 on e3221aae374647371949b3e85f74809d0ec2d0db; full suite and Android NOT RUN",
+    "consent_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-m0nyudnr",
+    "short_sha_attempt": "Abbreviated base selected full scope; interrupted without an outcome; logs %LOCALAPPDATA%/Temp/pc1x-checks-m14wvltf"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -75,8 +78,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-096/REPORT.md",
       "storage": "git",
-      "bytes": 4858,
-      "sha256": "026a079ab0334138d5c448bb0a5fff96fc2f7b752a5833b343df0269eef9d89e"
+      "bytes": 5276,
+      "sha256": "faa98b60b45a7645aa7c54b9013a6d83b955f2c333f6ed33e0387aececdfe8ba"
     },
     {
       "path": "coordination/reviews/C-PC1X-096.md",
