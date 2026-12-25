@@ -47,6 +47,16 @@ def _published_count_bounds(domain, code, total):
     return [1,total-sum(n if n is not None else 1 for other,n in domain.items() if other!=code)]
 
 
+def _joint_support_bounds(left, right, total):
+    """Return conservative joint support bounds for two marginal intervals."""
+    return [max(0,left[0]+right[0]-total),min(left[1],right[1])]
+
+
+def _joint_support_status(bounds):
+    """Classify support without interpreting corpus absence as incompatibility."""
+    return "observed" if bounds[0]>0 else "not_observed" if bounds[1]==0 else "unknown"
+
+
 def published_dsp_advisory(model, os_version, algorithm, dsp1, dsp2):
     """Bound joint occurrences in published OS 1.01 factory marginals only."""
     result={"status":"unknown","scope":"factory_primary_os101_published_marginals",
@@ -63,8 +73,8 @@ def published_dsp_advisory(model, os_version, algorithm, dsp1, dsp2):
     total,left,right=PUBLISHED_DSP_MARGINALS[algorithm]
     a=_published_count_bounds(left,dsp1,total)
     b=_published_count_bounds(right,dsp2,total)
-    joint=[max(0,a[0]+b[0]-total),min(a[1],b[1])]
-    status="observed" if joint[0]>0 else "not_observed" if joint[1]==0 else "unknown"
+    joint=_joint_support_bounds(a,b,total)
+    status=_joint_support_status(joint)
     reason={"observed":"joint occurrence is guaranteed by published marginal bounds",
             "not_observed":"combination absent from the factory corpus; compatibility remains unknown",
             "unknown":"marginals do not establish joint occurrence"}[status]

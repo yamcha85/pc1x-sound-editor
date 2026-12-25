@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
 
 from tools.inspect_dsp_context_v013 import PUBLISHED_DSP_MARGINALS as DOMAINS
 from tools.inspect_dsp_context_v013 import _published_count_bounds
+from tools.inspect_dsp_context_v013 import _joint_support_bounds, _joint_support_status
 
 MODEL = "Kurzweil PC1X"
 OS = "1.01"
@@ -48,14 +49,14 @@ def _summarize(model, os_version, algorithm, dsp1, dsp2, *, replay=None, replay_
         return result
     total, left, right = DOMAINS[algorithm]
     a, b = count_bounds(left, dsp1, total), count_bounds(right, dsp2, total)
-    joint = [max(0, a[0] + b[0] - total), min(a[1], b[1])]
+    joint = _joint_support_bounds(a, b, total)
     method = "published_marginal_bounds"
     if replay is not None:
         a = [sum(n for (alg, x, _), n in replay.items() if alg == algorithm and x == dsp1)] * 2
         b = [sum(n for (alg, _, y), n in replay.items() if alg == algorithm and y == dsp2)] * 2
         joint = [replay.get((algorithm, dsp1, dsp2), 0)] * 2
         method = replay_method
-    status = "observed" if joint[0] > 0 else "not_observed" if joint[1] == 0 else "unknown"
+    status = _joint_support_status(joint)
     reason = {"observed": "at least one factory layer contains this combination",
               "not_observed": "combination absent in the corpus; legality unknown",
               "unknown": "marginals do not establish joint occurrence; replay needed"}[status]
