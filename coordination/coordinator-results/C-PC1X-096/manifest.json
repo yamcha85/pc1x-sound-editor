@@ -48,7 +48,9 @@
       51829584389,
       51829584293,
       51829584321
-    ]
+    ],
+    "closure_metadata_gate": "PASS 3/3 on 9d98c3d3cbaf4ad35061e4efc0332450f3b14d7f; full suite and Android NOT RUN",
+    "closure_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-g7w2a9ji"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -91,8 +93,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-096/REPORT.md",
       "storage": "git",
-      "bytes": 6117,
-      "sha256": "9308a7cd3dbac7cb74a9a5fc98ecfefe4654df14e1bcc656c019dfd70f031a50"
+      "bytes": 6296,
+      "sha256": "c7981915f19b7db19122043514bf16bf007737d0eefcc147f5de3e697331397c"
     },
     {
       "path": "coordination/reviews/C-PC1X-096.md",

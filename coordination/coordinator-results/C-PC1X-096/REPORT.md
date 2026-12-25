@@ -34,3 +34,5 @@ Gate metadata sul consenso, SHA `e3221aae374647371949b3e85f74809d0ec2d0db` e bas
 Dopo il consenso esplicito, le correzioni sono state pubblicate e la CI della PR #91 sul commit `f070c0bd50f7fb2738d29e17338699278ac5c7ca` ha completato **6/6 workflow PASS**, inclusi build Android, MIDI con trasporto simulato e prova tablet su emulatore temporaneo GitHub. I test su emulatore verificano l'ambiente simulato, non un tablet fisico o la PC1X. I due test Compose corretti sono compresi nel workflow tablet passato.
 
 La PR #91 è stata integrata in `main` con merge `d56242591ba65e4df6ffd31f25f3b8001eb95298`; GitHub ha riconosciuto integrata anche la PR #90. Entrambe le storie e gli originali dei report sono conservati. Nessun dispositivo fisico, installazione sul tablet dell’utente, invio MIDI alla PC1X o promozione di capability. L'integrazione e la correzione sono in self-review, non in revisione indipendente.
+
+Gate metadata di chiusura su `9d98c3d3cbaf4ad35061e4efc0332450f3b14d7f`: PASS 3/3; full suite e Android NOT RUN nel gate focused. Log `%LOCALAPPDATA%/Temp/pc1x-checks-g7w2a9ji`.
