@@ -16,7 +16,9 @@
   "verification": {
     "method": "One pass over operationNote; exact case-insensitive terms chorus/reverb/rvrb/riverber; hashes before/after",
     "hardware": "NOT RUN",
-    "limitations": "No nonliteral synonyms, alternate encodings, other metadata fields or outside sources searched"
+    "limitations": "No nonliteral synonyms, alternate encodings, other metadata fields or outside sources searched",
+    "gate": "PASS 3/3 metadata-only; full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-7aimifwg"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -29,8 +31,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-098/REPORT.md",
       "storage": "git",
-      "bytes": 1098,
-      "sha256": "077d98c70d31957760fd4738cda22f8ad5dd3867192160c33deaef5503e60b7f"
+      "bytes": 1261,
+      "sha256": "cf39d465829ba4c5b519ec4819fe4eee22f81811dd1c889181cc18e477a45a70"
     }
-  ]
+  ],
+  "tested_source_commit": "d0d9bb4c8da6525e4df9378d878dc3c31524956a",
+  "result_commit": "d0d9bb4c8da6525e4df9378d878dc3c31524956a"
 }

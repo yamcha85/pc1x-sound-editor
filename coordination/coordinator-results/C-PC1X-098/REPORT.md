@@ -5,3 +5,5 @@
 Questo controllo è diverso dalla ricerca nei README del C-PC1X-095, ma non è una nuova prova sulla PC1X. La ricerca si limita al campo e alle stringhe letterali indicate: non copre sinonimi, valori registrati altrove, codifiche alternative o altre fonti. I dati e le note restano locali; nessuna cattura, trasmissione, installazione, modifica a Program o allowlist.
 
 Il prossimo ostacolo resta una corrispondenza indipendente valore/codice nel contesto corretto; una eventuale prova fisica richiede richiesta esplicita e consenso per ogni operazione. Nessun campo diventa modificabile grazie a questo audit.
+
+Gate metadata-only su `d0d9bb4c8da6525e4df9378d878dc3c31524956a`: **PASS 3/3**; suite completa e Android NOT RUN. Log `%LOCALAPPDATA%/Temp/pc1x-checks-7aimifwg`.
