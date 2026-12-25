@@ -1,0 +1,5 @@
+# C-PC1X-097 — Pulizia priorità e prove correnti
+
+Owner ChatGPT coordinator, P1; base `d578c217c75ab523549780e93955bd67cde0faea`. Dipendenze C-PC1X-095/096 done e PC1X-188/190 accepted. Obiettivo: aggiornare il riferimento operativo esistente che descrive come non provata una UI oggi verificata su emulatore e omette le ultime capacità JSON e l'advisory DSP; rendere immediato identificare il prossimo ostacolo verso un parametro modificabile.
+
+Aggiornare solo `coordination/PRODUCT-FOCUS-RECOMMENDATIONS.md`, senza duplicare report, cancellare prove o modificare codice, allowlist e schede sospese. Citare fonti, distinguere localizzazione strutturale, punti osservati, dominio, modifica offline e scrittura reale; separare emulatore da tablet fisico e review indipendente da self-review. Una revisione documentale, nessuna nuova ricerca o hardware; stop se fonte decisiva non verificabile. Gate `python tools/run_task_checks.py --base d578c217c75ab523549780e93955bd67cde0faea`, report/manifest e self-review esplicita nella coda coordinatore.
