@@ -1,0 +1,41 @@
+{
+  "task": "C-PC1X-099",
+  "task_start_commit": "cb057a5871b411764a3b662b9d347cadb42fe352",
+  "claim_commit": "a4639e4",
+  "branch": "coordinator/c-pc1x-099-reverb-affine-check",
+  "results": {
+    "status": "AFFINE_REJECTED_CONDITIONAL_SELF_REVIEW",
+    "independent_review": false,
+    "display_tolerance_seconds": "1/20",
+    "first_slope": [
+      "4/45",
+      "1/9"
+    ],
+    "second_slope": [
+      "1/6",
+      "1/5"
+    ],
+    "synthetic_linear_control": "not rejected",
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "method": "exact rational interval check; source file hash unchanged",
+    "limitations": "single historical series, context and labels reported, tolerance assumed; no physical semantics, curve, domain or write capability established",
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-099-reverb-affine-check.md",
+      "storage": "git",
+      "bytes": 1460,
+      "sha256": "c4e9af7e4cfe953b74b291bab93f5c601babcf51793484f9bcc21963c13d0993"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-099/REPORT.md",
+      "storage": "git",
+      "bytes": 2103,
+      "sha256": "9f9612a6daa10ff3f355a225008ff93752124834ae20c9235e55aad1da1646ee"
+    }
+  ]
+}
