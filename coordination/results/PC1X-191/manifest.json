@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-191",
+  "task_start_commit": "cc11a5f5ffa0ac4803df31ed78bd5b4e912a0f47",
+  "claim_commit": "b179c4d",
+  "tested_source_commit": "708ba45f8b927c17faa8f9928c53a9a7b88057d2",
+  "result_commit": "708ba45f8b927c17faa8f9928c53a9a7b88057d2",
+  "branch": "codex/pc1x-191-dsp-cleanup",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "31/31 PASS including pinned corpus",
+    "equivalence": "203 domain pairs plus unverified replay and 5 negative contexts, complete output identical",
+    "gate_command": "python tools/run_task_checks.py --base cc11a5f5ffa0ac4803df31ed78bd5b4e912a0f47",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "python": "581 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-am8gulh6",
+    "ci_runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-191-dsp-cleanup.md",
+      "storage": "git",
+      "bytes": 847,
+      "sha256": "a045cdc08bf6e7fbd12acb862fda159448802caf14d9bad8b01df2243a98f254"
+    },
+    {
+      "path": "tools/inspect_dsp_context_v013.py",
+      "storage": "git",
+      "bytes": 20382,
+      "sha256": "431a717a4f5af1cb2e813940d9510342e6bdf25979e3982c241189334fd52a8d"
+    },
+    {
+      "path": "tools/dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 7434,
+      "sha256": "acad2945b52b7ba8ea757b6fe30d8ef36d7616f2639c8b9e1f489e78954aea61"
+    },
+    {
+      "path": "coordination/results/PC1X-191/REPORT.md",
+      "storage": "git",
+      "bytes": 1028,
+      "sha256": "c57c4e636958e22a23eff6e7d71fede2a5c90d15e9bf211ac8dc12ad6b7a37cd"
+    },
+    {
+      "path": "coordination/reviews/PC1X-191.md",
+      "storage": "git",
+      "bytes": 315,
+      "sha256": "ec3d9c382810c4e14917e872ce956cfe404daa8efd547a424ccbad4459ca4e44"
+    }
+  ]
+}

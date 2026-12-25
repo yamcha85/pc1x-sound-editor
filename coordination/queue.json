@@ -4227,7 +4227,7 @@
       "id": "PC1X-191",
       "title": "Unificare il calcolo consultivo DSP senza cambiare il contratto",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-190",
         "C-PC1X-096"
@@ -4238,11 +4238,15 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-25T22:06:41Z",
       "claimed_at_utc": "2026-12-25T22:06:41Z",
-      "updated_at_utc": "2026-12-25T22:06:41Z",
-      "submitted_at_utc": null,
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-25T22:10:22Z",
+      "submitted_at_utc": "2026-12-25T22:10:22Z",
+      "completed_at_utc": "2026-12-25T22:10:22Z",
       "result_branch": "codex/pc1x-191-dsp-cleanup",
-      "task_start_commit": "cc11a5f5ffa0ac4803df31ed78bd5b4e912a0f47"
+      "task_start_commit": "cc11a5f5ffa0ac4803df31ed78bd5b4e912a0f47",
+      "claim_commit": "b179c4d",
+      "result_commit": "708ba45f8b927c17faa8f9928c53a9a7b88057d2",
+      "review_file": "coordination/reviews/PC1X-191.md",
+      "review_note": "Accepted in self-review, non-independent. Shared DSP joint-support calculation; exact previous outputs retained for 203 pairs, unverified replay and negative contexts. Focused 31/31; full gate PASS 12/12 on 708ba45, Python 581/2 skips, Android build/tests PASS. No capability promotion or hardware."
     }
   ]
 }
