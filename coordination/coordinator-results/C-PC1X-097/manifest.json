@@ -1,0 +1,39 @@
+{
+  "task": "C-PC1X-097",
+  "task_start_commit": "d578c217c75ab523549780e93955bd67cde0faea",
+  "claim_commit": "19415ab",
+  "tested_source_commit": "590efabc13ce83cb5ce2b9711ea7c47b42090095",
+  "result_commit": "590efabc13ce83cb5ce2b9711ea7c47b42090095",
+  "branch": "coordinator/c-pc1x-097-focus-cleanup",
+  "results": {
+    "status": "done_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "gate": "PASS 3/3 metadata-only; full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-278fuxvc",
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-097-focus-cleanup.md",
+      "storage": "git",
+      "bytes": 1050,
+      "sha256": "92f1fc4785f4295dff10e1caa5d984d553dc1c77593d1b56691af27bbbbfca61"
+    },
+    {
+      "path": "coordination/PRODUCT-FOCUS-RECOMMENDATIONS.md",
+      "storage": "git",
+      "bytes": 4526,
+      "sha256": "65b10b9c89b262bbeb667fed3f462ab606f858d062a558a0c78a86dda6f8f332"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-097/REPORT.md",
+      "storage": "git",
+      "bytes": 825,
+      "sha256": "56334ef1273fdf5d565bc55e158574c14bc12304a791e86b46ca1929dd8bbd30"
+    }
+  ]
+}

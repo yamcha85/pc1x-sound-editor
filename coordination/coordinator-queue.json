@@ -1554,7 +1554,7 @@
       "id": "C-PC1X-097",
       "title": "Pulizia delle priorità e prove correnti per il primo parametro",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-095",
         "C-PC1X-096",
@@ -1566,11 +1566,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-097",
       "created_at_utc": "2026-12-25T21:18:21Z",
       "claimed_at_utc": "2026-12-25T21:18:21Z",
-      "updated_at_utc": "2026-12-25T21:18:21Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-25T21:19:19Z",
+      "completed_at_utc": "2026-12-25T21:19:19Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-097-focus-cleanup",
-      "task_start_commit": "d578c217c75ab523549780e93955bd67cde0faea"
+      "task_start_commit": "d578c217c75ab523549780e93955bd67cde0faea",
+      "claim_commit": "19415ab",
+      "result_commit": "590efabc13ce83cb5ce2b9711ea7c47b42090095",
+      "evidence": "Self-review non indipendente: riferimento priorità aggiornato con CI emulatore, ricette, DSP e distinzione localizzazione/osservazione/scrivibilità; nessun codice o capability modificato. Gate metadata PASS 3/3 su 590efab; full suite e Android NOT RUN."
     }
   ]
 }
