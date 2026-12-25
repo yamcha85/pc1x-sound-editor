@@ -1,0 +1,7 @@
+# C-PC1X-099 — Controllo minimo della scala affine Reverb Time
+
+Owner ChatGPT coordinator, P1. Base `cb057a5871b411764a3b662b9d347cadb42fe352`; dipendenze PC1X-159 accepted e C-PC1X-095 done. Testare una sola ipotesi utile al futuro codec: una medesima relazione affine tra codice raw e tempo rappresentato può spiegare tre punti già catalogati, assumendo una tolleranza di ±0,05 s per ogni etichetta mostrata al decimo?
+
+Fissare prima del calcolo i tre punti PC1X-159: codice 5 → 1,0 s, 14 → 1,9 s, 20 → 3,0 s, tutti nella stessa serie e nel medesimo contesto riferito. Con frazioni esatte, calcolare gli intervalli necessari per la pendenza dai confronti 5→14 e 14→20. Se disgiunti, una singola relazione affine entro la tolleranza è esclusa condizionatamente all'attendibilità dei punti; se si sovrappongono, il controllo non dimostra l'esistenza della relazione. Controllo negativo: tre punti sintetici esattamente lineari non devono essere respinti.
+
+Budget: due intervalli, un controllo sintetico; nessuna ricerca di altre curve, regressione, nuovo dominio, estrapolazione, hardware, dati privati o modifica allowlist. Il risultato non prova durata acustica, comportamento runtime, OS installato o editabilità e non riapre Solar Lead. Usare solo i tre punti già pubblici. Consegnare calcolo riproducibile, report/manifest, self-review esplicita e gate `python tools/run_task_checks.py --base cb057a5871b411764a3b662b9d347cadb42fe352`.
