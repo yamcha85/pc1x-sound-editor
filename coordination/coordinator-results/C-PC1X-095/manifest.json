@@ -1,0 +1,42 @@
+{
+  "task": "C-PC1X-095",
+  "task_start_commit": "0a42ea6360acf7d9d4e36ea08aa4c794f099bdde",
+  "claim_commit": "0476bd9",
+  "results": {
+    "status": "GO_SCOPED_HISTORICAL_READBACK",
+    "display_value": "UNKNOWN",
+    "independent_review": false,
+    "allowlist_promotions": 0,
+    "new_hardware_actions": false
+  },
+  "verification": {
+    "pinned_frames": "3/3 match before and after read, 1419 bytes",
+    "frame_differences": [
+      94,
+      1417
+    ],
+    "restore": "byte-identical",
+    "body_change": "PC1X-152 audit: only body+60 0E to 10",
+    "limitations": "No display value, audio, domain or general write capability established",
+    "gate": "PASS 3/3 metadata-only; full suite and Android NOT RUN",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-vmek8f9v",
+    "followup_2026_12_23": "Keyword search of local research text and five operationNote fields; no display reading found, limited scope; no images in capture directory.",
+    "followup_gate": "PASS 3/3 metadata-only on ea03c121f15883fb590b077af7170b6c334c122d; full suite and Android NOT RUN; logs %LOCALAPPDATA%/Temp/pc1x-checks-axy8xn_e"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-095-historical-fx-audit.md",
+      "storage": "git",
+      "bytes": 1165,
+      "sha256": "4e556fad053a578340ce271a2ea5a9354abbb43facf43d271852cf19bb39e3f7"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-095/REPORT.md",
+      "storage": "git",
+      "bytes": 2886,
+      "sha256": "f42d442cea966ff859de6774c6673fc437aa43128af8eb66735d931f2dc380e3"
+    }
+  ],
+  "tested_source_commit": "f7f495cb2f80ad8d1f73ebcdc5ad6640eff7d1c6"
+}

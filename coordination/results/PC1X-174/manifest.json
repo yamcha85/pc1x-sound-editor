@@ -1,0 +1,136 @@
+{
+  "task": "PC1X-174",
+  "title": "Mostrare i riferimenti FX nella vista Program importato",
+  "base_main": "2bf01e066dec9e7d3e1a9717b1b9937bc0c78bad",
+  "task_start_commit": "1122941b77a55c8b273ab489282246a99a768b1a",
+  "claim_commit": "9971613bacc7428d24bacbced06a00922d4fd7d9",
+  "preregistration_commit": "f356acb51d8847d60c84e44c36bc97a66a806519",
+  "implementation_commits": [
+    "9d2d162f43f23931b47958e55bfc1343df1e40bf",
+    "207db6b012f1cc23e203486480d6a1d7186f0110"
+  ],
+  "tested_source_commit": "207db6b012f1cc23e203486480d6a1d7186f0110",
+  "branch": "codex/pc1x-174-imported-fx-panel",
+  "pull_request_status": "Local branch not published to origin; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "areas": [
+      "Imported Program view reuses the PC1X-173 read-only FX panel and catalog",
+      "FX catalog comparison consumes a defensive copy of the imported original frame",
+      "Unsupported frames/catalogs show an explicit no-label UNKNOWN fallback",
+      "Declared Program-name context gates all reference points; raw name is not authenticated"
+    ],
+    "catalog_source": "evidence/pc1x-program-common-fx-observed.json",
+    "android_catalog_asset": "android/app/src/main/assets/pc1x-program-common-fx-observed.json",
+    "catalog_android_asset_parity": "PASS: canonical and Android asset are byte-identical; Git blob content is 1732 bytes with SHA-256 9aa1d82f187394668fe294897917481eda20c874ae19bb2c5f4a4ca54daa5d11.",
+    "editing_authorized": false,
+    "serializer_export_or_transmit_added": false,
+    "branch_published": false
+  },
+  "verification": {
+    "android_fx_jvm_focused": "PASS 8/8: ExperimentalFxInspectorTest, including imported-original, unsupported-frame and different-Program-name cases.",
+    "android_jvm_full": "PASS: 166 tests, 0 failures, 29 skipped.",
+    "gate_command": "python tools/run_task_checks.py --base 1122941",
+    "gate": "PASS 12/12 checks, full scope, dirty=false, on 207db6b012f1cc23e203486480d6a1d7186f0110.",
+    "gate_python": "544 tests, 2 skipped.",
+    "android": "PASS: Debug APK and AndroidTest APK assembled; ResearchLayerViewTest compiled.",
+    "compose_runtime": "NOT RUN: adb devices -l returned no emulator/device.",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-0ntdwz4x",
+    "ci": "NOT RUN",
+    "midi_audio_installation_or_physical_tests": "NOT RUN"
+  },
+  "limits": [
+    "The imported frame's Program, slot, installed OS, restore state and provenance are not authenticated.",
+    "A catalog match is a reference comparison; it does not prove sound meaning, a general domain, writability or transmit capability.",
+    "Compose UI runtime/tablet behavior was not verified.",
+    "No independent review, CI, installation, MIDI, audio or physical test was performed."
+  ],
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-174-imported-program-fx-evidence.md",
+      "storage": "git",
+      "bytes": 2324,
+      "sha256": "79b7b6077c5d975c748de5342023ff780fa4b6449f2c481c095e4cee34e88ed3"
+    },
+    {
+      "path": "coordination/results/PC1X-174/preregistration.md",
+      "storage": "git",
+      "bytes": 1755,
+      "sha256": "21323c84906c3c60e310fae5de191da72584f300774c62efdeb585ef4db0366e"
+    },
+    {
+      "path": "coordination/results/PC1X-174/REPORT.md",
+      "storage": "git",
+      "bytes": 2359,
+      "sha256": "fe49e97194cc42683f2dff8545740b616ec5bf3c2a6ef6cab48f40b96ac8d569"
+    },
+    {
+      "path": "coordination/reviews/PC1X-174.md",
+      "storage": "git",
+      "bytes": 1154,
+      "sha256": "e472e5cec488bfa01cb8fad4537bda09988ff8e8fe32b20624fda343d02a130f"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 201006,
+      "sha256": "eed81db877869b5c8eedda5e53a1b1e071487bf60ae02bc4398b2cf79414845b"
+    },
+    {
+      "path": "evidence/pc1x-program-common-fx-observed.json",
+      "storage": "git",
+      "bytes": 1732,
+      "sha256": "9aa1d82f187394668fe294897917481eda20c874ae19bb2c5f4a4ca54daa5d11"
+    },
+    {
+      "path": "android/app/src/main/assets/pc1x-program-common-fx-observed.json",
+      "storage": "git",
+      "bytes": 1732,
+      "sha256": "9aa1d82f187394668fe294897917481eda20c874ae19bb2c5f4a4ca54daa5d11"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspector.kt",
+      "storage": "git",
+      "bytes": 7526,
+      "sha256": "4f36b49c2a08ae1ae7fdc50715291a3bd922f80a71575b00b06bce679db25475"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalProgramInspector.kt",
+      "storage": "git",
+      "bytes": 2722,
+      "sha256": "c224de0afb576afa75ec9a0713757ab22941d64cf14cb45c1dc63bab1fa096c9"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/FxEvidencePanel.kt",
+      "storage": "git",
+      "bytes": 3592,
+      "sha256": "f7467a220d4791e4314424812862de697a5ad553a79e6fa756987eb631be77b8"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "storage": "git",
+      "bytes": 128056,
+      "sha256": "6c75e70e33b95a821905839954360f4242265efa88023f0b78244689beced1b6"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ResearchLayerView.kt",
+      "storage": "git",
+      "bytes": 3334,
+      "sha256": "8ab940fa3f2ea5068e2ff003decd3c2c94f96b37608d92eb3465b9c9b6f5e1dc"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspectorTest.kt",
+      "storage": "git",
+      "bytes": 9737,
+      "sha256": "a264101a1241be1f3a501744b39ee38feea982e04307653b2d1471a06d37d315"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ResearchLayerViewTest.kt",
+      "storage": "git",
+      "bytes": 9625,
+      "sha256": "1446d9ee193a3e7fbc14f42417e352c0ada0bb490bfd3066c75503fc7fa82798"
+    }
+  ]
+}

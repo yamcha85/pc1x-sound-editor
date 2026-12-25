@@ -1,0 +1,76 @@
+{
+  "task": "PC1X-190",
+  "task_start_commit": "89e7e9b0fae01ea41353fe51e41a0598f7a2eb35",
+  "claim_commit": "7666f83",
+  "tested_source_commit": "bc7a76fbcf26dbf626ec382ddf7466c36a3ede2b",
+  "result_commit": "bc7a76fbcf26dbf626ec382ddf7466c36a3ede2b",
+  "branch": "codex/pc1x-190-planner-dsp-advisory",
+  "sources": [
+    "C-PC1X-086",
+    "C-PC1X-087",
+    "PR #90 4053781c83969541544245413b48e13a26cf41f0"
+  ],
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "published_domain_pairs_checked": 203,
+    "allowlist_promotions": 0,
+    "device_write": false
+  },
+  "verification": {
+    "focused": "19/19 PASS includes 203 pairs and pinned local corpus",
+    "gate_command": "python tools/run_task_checks.py --base 89e7e9b0fae01ea41353fe51e41a0598f7a2eb35",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "python": "569 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-_5gctliw",
+    "ci_runtime_hardware": "NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on bf2a95c60d9bf8e6b8d3ef6ef8a2f404245d0e01; full suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-n60ft_6f"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-190-planner-dsp-advisory.md",
+      "storage": "git",
+      "bytes": 2227,
+      "sha256": "2669cf7478754944e13492f733f953bfe427004a3affa380979d6dc842c8fcb7"
+    },
+    {
+      "path": "tools/inspect_dsp_context_v013.py",
+      "storage": "git",
+      "bytes": 20034,
+      "sha256": "c03c326af7c32fa0a5a7a369e4233ed1da57dfb6b7dc9dbc9dea2af7101acb01"
+    },
+    {
+      "path": "tools/assess_sound_feasibility.py",
+      "storage": "git",
+      "bytes": 8255,
+      "sha256": "fd7210e742488fc07f365687af93f113eabd01f2c1dbacd5b0d2b0750c937656"
+    },
+    {
+      "path": "tests/test_dsp_published_advisory.py",
+      "storage": "git",
+      "bytes": 2745,
+      "sha256": "cc87f28eccac4aa5e276e3f9759ce8dd57f902a116363bf6b6e7e2caa763c0b7"
+    },
+    {
+      "path": "tests/test_sound_feasibility.py",
+      "storage": "git",
+      "bytes": 8412,
+      "sha256": "6d5b219353533a5a05710cc857a2207c512fdc0f0eec24ba920770bbf0e27684"
+    },
+    {
+      "path": "coordination/results/PC1X-190/REPORT.md",
+      "storage": "git",
+      "bytes": 2219,
+      "sha256": "352b076b0425dbf76101b085db63591c21470c0512b64107478db3d20de61b0f"
+    },
+    {
+      "path": "coordination/reviews/PC1X-190.md",
+      "storage": "git",
+      "bytes": 480,
+      "sha256": "777f2973ba5097e38d2a9ccb8665c91248527b080edd7744b436618476c03775"
+    }
+  ]
+}

@@ -76,6 +76,7 @@ import it.giuseppe.pc1xcontrol.pc1x.SysExVaultState
 import it.giuseppe.pc1xcontrol.pc1x.SysExFrameInspector
 import it.giuseppe.pc1xcontrol.pc1x.ExperimentalProgramInspector
 import it.giuseppe.pc1xcontrol.pc1x.ExperimentalFxInspector
+import it.giuseppe.pc1xcontrol.pc1x.ExperimentalFxReport
 import it.giuseppe.pc1xcontrol.pc1x.ExperimentalKeymapInspector
 import it.giuseppe.pc1xcontrol.pc1x.ObservedSolarLeadFrames
 import it.giuseppe.pc1xcontrol.pc1x.ExperimentalDspInspector
@@ -150,6 +151,12 @@ internal fun Pc1xApp(controller: Pc1xController, inspection: SoundInspectionView
     var importLoading by remember { mutableStateOf(false) }
     var importGeneration by remember { mutableIntStateOf(0) }
     val context = LocalContext.current
+    val fxCatalogJson = remember(context) {
+        runCatching {
+            context.assets.open("pc1x-program-common-fx-observed.json")
+                .bufferedReader(Charsets.UTF_8).use { it.readText() }
+        }.getOrNull()
+    }
     val importScope = rememberCoroutineScope()
     val diffModel = remember { ResearchDiffModel() }
     var diffState by remember { mutableStateOf(diffModel.state) }
@@ -397,7 +404,10 @@ internal fun Pc1xApp(controller: Pc1xController, inspection: SoundInspectionView
                     OutlinedButton(onClick = { advancedTab = "SOUND INSPECTOR" }, modifier = Modifier.fillMaxWidth()) {
                         Text("ISPEZIONE TIMBRO")
                     }
-                    ParameterCatalogPanel()
+                    ParameterCatalogPanel(
+                        importedSession = (importedProgram as? ResearchProgramImport.Result.Success)?.session,
+                        inspectionReport = inspection.state.report,
+                    )
                 }
                 if (showSoundInspection) {
                     SoundInspectionPanel(
@@ -443,10 +453,11 @@ internal fun Pc1xApp(controller: Pc1xController, inspection: SoundInspectionView
                     onResearchResonanceProbe = controller::sendResearchResonanceProbe,
                     onResearchMultiFieldProbe = controller::sendResearchAudibleBatchProbe,
                     exportFeedback = exportFeedback,
+                    fxCatalogJson = fxCatalogJson,
                     onStartCapture = controller.sysExVault::startCapture,
                     onStopCapture = controller.sysExVault::stopCapture,
                     onCompare = { first, second -> compareSysEx(controller.sysExVault.payload(first), controller.sysExVault.payload(second)) },
-                    onInspect = { record -> inspectSysEx(controller.sysExVault.payload(record)) },
+                    onInspect = { record -> inspectSysEx(controller.sysExVault.payload(record), fxCatalogJson) },
                     onDecodeResearch = { record -> runCatching { ResearchProgramCodec.frame(controller.sysExVault.payload(record)) }.getOrNull() },
                     importedProgram = importedProgram,
                     importLoading = importLoading,
@@ -575,10 +586,11 @@ private fun SysExVaultCard(
     onResearchResonanceProbe: ((Result<Unit>) -> Unit) -> Unit,
     onResearchMultiFieldProbe: ((Result<Unit>) -> Unit) -> Unit,
     exportFeedback: String?,
+    fxCatalogJson: String?,
     onStartCapture: (String) -> Unit,
     onStopCapture: () -> Unit,
     onCompare: (SysExCaptureRecord, SysExCaptureRecord) -> String,
-    onInspect: (SysExCaptureRecord) -> String,
+    onInspect: (SysExCaptureRecord) -> SysExInspectionView,
     onDecodeResearch: (SysExCaptureRecord) -> ResearchProgramCodec.Decoded?,
     importedProgram: ResearchProgramImport.Result?,
     importLoading: Boolean,
@@ -594,7 +606,7 @@ private fun SysExVaultCard(
     var firstId by remember { mutableStateOf<String?>(null) }
     var secondId by remember { mutableStateOf<String?>(null) }
     var comparison by remember { mutableStateOf<String?>(null) }
-    var inspection by remember { mutableStateOf<String?>(null) }
+    var inspection by remember { mutableStateOf<SysExInspectionView?>(null) }
     var researchDecoded by remember { mutableStateOf<ResearchProgramCodec.Decoded?>(null) }
     var researchDialog by remember { mutableStateOf(false) }
     var researchSend3s by remember { mutableStateOf(false) }
@@ -672,7 +684,26 @@ private fun SysExVaultCard(
             when (val imported = importedProgram) {
                 is ResearchProgramImport.Result.Success -> {
                     OfflineEditPreview(imported.session)
-                    ResearchLayerView(imported.program)
+                    val importedFxEvidence = remember(imported.session, fxCatalogJson) {
+                        fxCatalogJson?.let { catalog ->
+                            ExperimentalFxInspector.inspect(
+                                imported.session.originalBytesForLocalBackup(),
+                                catalog,
+                            )
+                        }
+                    }
+                    val importedFxUnavailable = when {
+                        importedFxEvidence != null -> null
+                        fxCatalogJson == null ->
+                            "FX reference catalog unavailable; no labels are applied and the FX fields remain UNKNOWN."
+                        else ->
+                            "FX reference comparison unavailable for this imported frame; no labels are applied and the FX fields remain UNKNOWN."
+                    }
+                    ResearchLayerView(
+                        decoded = imported.program,
+                        fxEvidence = importedFxEvidence,
+                        fxEvidenceUnavailable = importedFxUnavailable,
+                    )
                     Text("Backup saves only the validated original frame to the SAF location you choose. It is not a modified Program and cannot be sent from this feature.", style = MaterialTheme.typography.bodySmall)
                 }
                 is ResearchProgramImport.Result.Error -> Text(imported.message, color = MaterialTheme.colorScheme.error)
@@ -752,7 +783,14 @@ private fun SysExVaultCard(
                 }
                 comparison?.let { Surface(shape = RoundedCornerShape(8.dp), color = Color(0xFF202A36)) { Text(it, Modifier.fillMaxWidth().padding(10.dp), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace) } }
             }
-            inspection?.let { Surface(shape = RoundedCornerShape(8.dp), color = Color(0xFF202A36)) { Text("DUMP INSPECTOR\n$it", Modifier.fillMaxWidth().padding(10.dp), style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace) } }
+            inspection?.let { result ->
+                Surface(shape = RoundedCornerShape(8.dp), color = Color(0xFF202A36)) {
+                    Column(Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("DUMP INSPECTOR\n${result.summary}", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                        result.fx?.let { FxEvidencePanel(it) }
+                    }
+                }
+            }
             researchDecoded?.let { ResearchLayerView(it) }
             if (state.records.isEmpty()) {
                 Text("No dumps captured yet. Captures are stored privately on this tablet; export a .syx file and its .properties metadata when ready.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -796,10 +834,15 @@ private fun compareSysEx(first: ByteArray, second: ByteArray): String {
     return "DIFFERENT · $lengthText · $firstText" + if (preview.isNotEmpty()) " · $preview" else ""
 }
 
-private fun inspectSysEx(bytes: ByteArray): String {
+private data class SysExInspectionView(
+    val summary: String,
+    val fx: ExperimentalFxReport?,
+)
+
+private fun inspectSysEx(bytes: ByteArray, catalogJson: String?): SysExInspectionView {
     val report = SysExFrameInspector.inspect(bytes)
     val experimental = ExperimentalProgramInspector.inspect(bytes)
-    val fx = ExperimentalFxInspector.inspect(bytes)
+    val fx = catalogJson?.let { ExperimentalFxInspector.inspect(bytes, it) }
     val keymaps = ExperimentalKeymapInspector.inspect(bytes)
     val dsp = ExperimentalDspInspector.inspect(bytes)
     val interpretation = if (experimental == null) {
@@ -829,17 +872,13 @@ private fun inspectSysEx(bytes: ByteArray): String {
                 lines += "L${layer.layer} Alg ${layer.algorithmId}: $functions"
             }
         }
-        if (fx != null) {
-            lines += "FX-A candidate: ${fx.fxAId} ${fx.fxAName ?: "(unmapped)"}"
-            lines += "FX-B candidate: ${fx.fxBId} ${fx.fxBName ?: "(unmapped)"}"
-            lines += "Routing candidate: ${fx.routing ?: "unmapped"}"
-            lines.addAll(fx.knownParameters)
-        }
+        if (catalogJson == null) lines += "FX reference catalog unavailable; no FX labels applied."
+        else if (fx == null) lines += "FX reference comparison unavailable; no FX labels applied."
         lines += "Candidate sum: ${if (experimental.candidateSumMatches) "matches" else "does not match"} (experimental, not a validated checksum)"
         lines += "Read-only hypothesis · original bytes unchanged"
         lines.joinToString("\n")
     }
-    return (listOf(interpretation, "") + listOf(
+    val summary = (listOf(interpretation, "") + listOf(
         "framing=${if (report.validFraming) "valid" else "invalid"}",
         "7-bit data=${if (report.validSevenBitData) "valid" else "CORRUPTED"}",
         "first invalid offset=${report.firstInvalidDataOffset?.let { "0x%04X".format(it) } ?: "none"}",
@@ -849,6 +888,7 @@ private fun inspectSysEx(bytes: ByteArray): String {
         "payloadBytes=${report.payloadLength}",
         "preview=${report.hexPreview}",
     )).joinToString("\n")
+    return SysExInspectionView(summary, fx)
 }
 
 @Composable

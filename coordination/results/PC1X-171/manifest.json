@@ -1,0 +1,160 @@
+{
+  "task": "PC1X-171",
+  "title": "Mappa hardware verificabile e correlazione con il firmware",
+  "base_main": "2bf01e066dec9e7d3e1a9717b1b9937bc0c78bad",
+  "task_start_commit": "95739be7dada502c58faeee2308b265de31f9a7f",
+  "claim_commit": "ad0a493",
+  "preregistration_commit": "e3694ee",
+  "implementation_commit": "0f3c3f417bb088697be9d822e117cbf6b49140f2",
+  "tested_source_commit": "b13770efe9d8a05c5b9fae5ede5e0f3ce13d605f",
+  "branch": "codex/pc1x-171-hardware-map-main",
+  "pull_request_status": "Local branch not published to origin; PR status UNVERIFIED.",
+  "id_collision_resolution": {
+    "conflicting_remote_branch": "origin/codex/pc1x-166",
+    "conflicting_remote_head": "77a840af3f92b84c1c01bc40f730aca560529412",
+    "difference": "Distinct accepted Android Envelope inspection using PC1X-166 result paths.",
+    "resolution": "Hardware-map task renumbered to PC1X-171 before implementation; the Envelope branch was not modified."
+  },
+  "sources": [
+    "coordination/results/PC1X-065/REPORT.md",
+    "coordination/results/PC1X-123/REPORT.md",
+    "coordination/results/PC1X-135/REPORT.md",
+    "coordination/results/PC1X-141/REPORT.md",
+    "coordination/results/PC1X-163/REPORT.md",
+    "coordination/results/PC1X-171/sources.json",
+    "Local PC1X-065 memory-edges-v2.json aggregate; raw inputs remain local."
+  ],
+  "results": {
+    "status": "accepted_self_review_scoped_static_classification",
+    "board_revision_scope": "Young Chang PC1 Engine Board Rev A Ver. 1",
+    "os_scope": "Pinned PC1X OS 2.02 only",
+    "derived_cpu_chip_select_windows": 6,
+    "reproduced_local_windows": "6/6",
+    "pinned_local_inputs_verified": "7/7",
+    "cpu_address_classifier": "Read-only; half-open intervals; gaps return null; invalid or ambiguous maps fail closed.",
+    "ca15_ca16_child_subranges": "UNKNOWN",
+    "installed_board_and_j2": "UNKNOWN",
+    "os_1_01_address_map": "UNKNOWN",
+    "parameter_transfer_or_runtime_scheduling": "NOT PROVEN",
+    "editing_authorized": false,
+    "allowlist_promotions": 0,
+    "self_review": true,
+    "independent_review": false,
+    "branch_published": false
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 95739be",
+    "gate": "PASS 12/12 on b13770efe9d8a05c5b9fae5ede5e0f3ce13d605f; full scope; dirty=false",
+    "gate_python": "541 tests reported; 2 skipped",
+    "gate_android": "PASS using the local SDK selected through process-only ANDROID_HOME and ANDROID_SDK_ROOT.",
+    "focused_tests": "PASS tests.test_pc1x_hardware_map 6/6",
+    "local_input_hashes": "PASS: seven pinned local artifacts checked against byte count and SHA-256; no content emitted.",
+    "local_window_reproduction": "PASS: all six rooted PC1X-065 windows match the map.",
+    "json": "PASS: hardware-map.json and sources.json parse.",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-c8v7xi92",
+    "emulator_device_hardware": "NOT RUN",
+    "midi_audio": "NOT RUN",
+    "ci": "NOT RUN"
+  },
+  "inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/pc1x_engine.pdf",
+      "storage": "local_only",
+      "bytes": 151208,
+      "sha256": "4c7ae6eb07fb30fed29196b9ff62361020318c7266fb4f2648830bcec7e6abb5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/pc1_block.pdf",
+      "storage": "local_only",
+      "bytes": 51391,
+      "sha256": "d2a5b9df9b6ec97c7140d6b4a590b94eab229c14dd93ee05e293424418db8853"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/MC68331UM.pdf",
+      "storage": "local_only",
+      "bytes": 2780887,
+      "sha256": "d5d71f87309b4d8d5a5af76b9bff79ed82b3a58dd697f513ebeedca9f1ec17eb"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/MC68331TS.pdf",
+      "storage": "local_only",
+      "bytes": 1002852,
+      "sha256": "e840bc8f8941b7efa897298e8456cce3b786cee81f325224c9f200f758027a71"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/memory-edges-v2.json",
+      "storage": "local_only",
+      "bytes": 3841,
+      "sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f"
+    }
+  ],
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-171-hardware-address-map.md",
+      "storage": "git",
+      "bytes": 2778,
+      "sha256": "1b69bf74abbc7152120c54cf3c5ff788645f6e6ab2681f9a9f0258cd9894f1b9"
+    },
+    {
+      "path": "coordination/results/PC1X-171/preregistration.md",
+      "storage": "git",
+      "bytes": 2130,
+      "sha256": "cac15cd1551522679cf497e1b2e730dc1a775361ad4cc98275861b9a3b67e1d0"
+    },
+    {
+      "path": "coordination/results/PC1X-171/REPORT.md",
+      "storage": "git",
+      "bytes": 5480,
+      "sha256": "a7a6c750395ee1c62ba7352d27ed9a3c9d45c9d38e28a2e3dd0c3ad712125444"
+    },
+    {
+      "path": "coordination/results/PC1X-171/hardware-map.json",
+      "storage": "git",
+      "bytes": 9111,
+      "sha256": "054a5d8803d275329e7f3c457ffd3b65ecaa6a29cfcb4f9710a905004afcd373"
+    },
+    {
+      "path": "coordination/results/PC1X-171/sources.json",
+      "storage": "git",
+      "bytes": 6150,
+      "sha256": "1e87b7969122b1fe453d279ba178e56002a03e61437e12d91a449793a4a7e853"
+    },
+    {
+      "path": "coordination/reviews/PC1X-171.md",
+      "storage": "git",
+      "bytes": 1032,
+      "sha256": "609b3e60aabeb1826e4648b48ea40009873dcde374986f8c85a05e5e03a98d34"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_hardware_map.py",
+      "storage": "git",
+      "bytes": 2241,
+      "sha256": "e11d47f8f739e0c9546399d695487818e3643246d6f5efcb27508d88d8cdb95c"
+    },
+    {
+      "path": "tests/test_pc1x_hardware_map.py",
+      "storage": "git",
+      "bytes": 3407,
+      "sha256": "5c91a462ea5420fbc5638cac8a7e0c66d6008296ff478fe9f62a698b9370acf9"
+    }
+  ],
+  "limits": [
+    "This is a static model for one schematic revision and one pinned OS image; installed firmware, physical board and jumper state are not attested.",
+    "CS1/CS2 physical targets are conditional; CA15/CA16 truth table, child subranges, MABEL/LISA registers, protocols and semantics remain UNKNOWN.",
+    "Bounded absolute-operand observations do not cover indirect accesses or runtime traffic.",
+    "No parameter semantics, audio change, write capability, allowlist promotion or hardware authorization is inferred."
+  ]
+}

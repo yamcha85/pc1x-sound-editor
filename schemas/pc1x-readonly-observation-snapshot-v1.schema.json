@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X read-only candidate observation snapshot v1",
+  "description": "User-requested JSON projection of raw bytes at unverified candidate coordinates. It is not a semantic parameter snapshot or an installable Program.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "snapshot_kind",
+    "instrument",
+    "notice",
+    "source_frame",
+    "candidate_fields",
+    "raw_observations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "snapshot_kind": {
+      "const": "candidate_raw_observations"
+    },
+    "instrument": {
+      "const": "Kurzweil PC1X internal sound engine"
+    },
+    "notice": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "source_frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "checksum_status",
+        "layer_count",
+        "model",
+        "os",
+        "program_identity"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checksum_status": {
+          "const": "validated"
+        },
+        "layer_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "model": {
+          "const": "UNKNOWN"
+        },
+        "os": {
+          "const": "UNKNOWN"
+        },
+        "program_identity": {
+          "const": "UNKNOWN"
+        }
+      }
+    },
+    "candidate_fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 56,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "candidate_relative_offset",
+          "width_bytes_candidate",
+          "location_status",
+          "interpretation",
+          "units",
+          "domain",
+          "access"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "candidate_relative_offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 231
+          },
+          "width_bytes_candidate": {
+            "enum": [1, 2]
+          },
+          "location_status": {
+            "const": "candidate"
+          },
+          "interpretation": {
+            "const": "UNKNOWN"
+          },
+          "units": {
+            "const": "UNKNOWN"
+          },
+          "domain": {
+            "const": "UNKNOWN"
+          },
+          "access": {
+            "const": "candidate_read_only"
+          }
+        }
+      }
+    },
+    "raw_observations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 224,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "parameter_id",
+          "layer_number",
+          "candidate_body_offsets",
+          "observed_raw_bytes_hex",
+          "observation_kind"
+        ],
+        "properties": {
+          "parameter_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"
+          },
+          "layer_number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "candidate_body_offsets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 290,
+              "maximum": 1217
+            }
+          },
+          "observed_raw_bytes_hex": {
+            "type": "string",
+            "pattern": "^[0-9A-F]{2}( [0-9A-F]{2})?$"
+          },
+          "observation_kind": {
+            "const": "candidate_raw_bytes"
+          }
+        }
+      }
+    }
+  }
+}

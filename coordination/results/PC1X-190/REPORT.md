@@ -1,0 +1,11 @@
+# PC1X-190 — Advisory DSP nel planner
+
+**Accettato in self-review, non indipendente.** Il planner JSON ora aggiunge un advisory consultivo per ciascun layer dei profili donatori usando i margini pubblicati C-PC1X-086/087. L'implementazione estende il classificatore locale esistente e riprende il contributo di limiti marginali e integrazione planner della PR #90 (`4053781`), senza duplicare il decoder o il replay. Non legge firmware o dati privati durante l'uso del planner.
+
+Per dati raw noti e contesto dichiarato PC1X OS1.01, un limite inferiore positivo indica presenza garantita nel corpus factory; un limite superiore zero indica assenza dal corpus, non incompatibilità; gli altri casi restano unknown. Per esempio `(1,2,60)` ha supporto congiunto compreso tra 25 e 99, non un conteggio esatto. Modello/OS non coperti, raw mancanti o invalidi e algoritmo non presente restano unknown. Algoritmo 4 è marcato a basso supporto. Input del planner immutati; ogni advisory dichiara compatibilità ignota ed editing disabilitato.
+
+Test mirati `python -m unittest tests.test_dsp_published_advisory tests.test_sound_feasibility tests.test_inspect_dsp_domain -v`: **19/19 PASS**, inclusi domini e conteggi pubblicati confrontati con corpus locale hash-pinned e limiti verificati su **203/203** combinazioni. Gate completo su `bc7a76fbcf26dbf626ec382ddf7466c36a3ede2b`, base `89e7e9b0fae01ea41353fe51e41a0598f7a2eb35`: **PASS 12/12**, Python **569 test, 2 skip**, Android test/build **PASS**; log `%LOCALAPPDATA%/Temp/pc1x-checks-_5gctliw`. Il gate precedente su `529ea3a` era PASS 12/12; il test di completezza è stato aggiunto e il gate ripetuto.
+
+Nessun Program modificato, hardware, MIDI, installazione, emulatore o prova acustica. Non si dimostrano semantica, dominio valido, compatibilità, scrivibilità o OS installato; 0 promozioni. La PR #90 rimane draft e separata; l'integrazione funzionale locale non risolve la riconciliazione delle storie e dei report PC1X-168. Branch locale non pubblicato, con storia locale a monte da consolidare.
+
+Gate metadata su `bf2a95c60d9bf8e6b8d3ef6ef8a2f404245d0e01`: PASS 3/3; full suite e Android NOT RUN nel gate focused. Log `%LOCALAPPDATA%/Temp/pc1x-checks-n60ft_6f`.

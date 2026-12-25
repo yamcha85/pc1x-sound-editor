@@ -1,4 +1,6 @@
-# PC1X-166 — Mappa hardware verificabile e correlazione con il firmware
+# PC1X-171 — Mappa hardware verificabile e correlazione con il firmware
+
+ID aggiornato prima dell'avvio: `codex/pc1x-166` contiene una consegna distinta sull'ispezione Envelope e usa lo stesso percorso risultati. Questo task hardware non modifica né riusa quella consegna.
 
 Owner PC1X Next. Priorità P1. Dipendenze PC1X-135, PC1X-123, PC1X-141, PC1X-163. Fissare HEAD iniziale. Obiettivo: superare la sola ricerca bibliografica già conclusa in PC1X-135, ricavando un modello statico riutilizzabile per distinguere accessi CPU, RAM/ROM e periferiche audio, e selezionare un prossimo esperimento offline che sblocchi l'editor.
 
@@ -7,4 +9,4 @@ Owner PC1X Next. Priorità P1. Dipendenze PC1X-135, PC1X-123, PC1X-141, PC1X-163
 3. Correlare la mappa con accessi statici già documentati (LISA, PIT, percorsi voice) e verificare almeno un caso positivo e un negativo per ogni regola derivata; includere alias, larghezze e sovrapposizioni se applicabili. Non inferire protocollo DSP da nomi dei segnali. Se possibile produrre un classificatore offline di indirizzi con test sintetici, senza accesso a dispositivi.
 4. Individuare al massimo due ipotesi falsificabili su trasferimento parametri o scheduling del motore sonoro, indicando quale funzione editor sbloccherebbero, evidenza mancante e test offline successivo. GO solo per una nuova relazione verificabile schema/firmware o classificazione utile; altrimenti NO-GO documentato. Budget iniziale 12 fonti pertinenti e 120 siti statici nuovi; stop se nessun nuovo ancoraggio, niente scansioni indefinite.
 
-Consegna: preregistration.md, REPORT.md, hardware-map.json, sources.json, manifest.json, diagramma e test se implementati in coordination/results/PC1X-166. Fonti con URL/pagina/revisione, nessuna riproduzione integrale di schemi proprietari. Gate python tools/run_task_checks.py --base <SHA-inizio-task>; distinguere self-review e review indipendente. Nessun accesso fisico, apertura strumento, MIDI outbound, flash, installazione, modifica firmware/dump, promozione allowlist o pubblicazione di dati proprietari. Mantenere priorità alle funzionalità editor P0.
+Consegna: preregistration.md, REPORT.md, hardware-map.json, sources.json, manifest.json, diagramma e test se implementati in coordination/results/PC1X-171. Fonti con URL/pagina/revisione, nessuna riproduzione integrale di schemi proprietari. Gate python tools/run_task_checks.py --base <SHA-inizio-task>; distinguere self-review e review indipendente. Nessun accesso fisico, apertura strumento, MIDI outbound, flash, installazione, modifica firmware/dump, promozione allowlist o pubblicazione di dati proprietari. Mantenere priorità alle funzionalità editor P0.

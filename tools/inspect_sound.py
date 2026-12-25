@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
 from tools.inspect_pc1x_program_layers import COMMON, STRIDE
 from tools.pc1x_discovery import engine, preset_alignment
 from tools import sound_inspection_extended as extension
+from tools.modulation_reference import evaluate_lfo, observe_fun_operation
 
 ATLAS = ROOT / "schemas/pc1x-layer-field-atlas-v0.14.json"
 OS101_EVIDENCE = ROOT / "evidence/pc1x-next-os101-solar-lead.json"
@@ -127,28 +128,33 @@ def compiler_values(name, number, raw, input_format):
         return lfo, fun, operation
 
     phase, shape = raw.get(PHASE), raw.get(SHAPE)
-    supported = (
-        name == "Solar Lead" and phase in range(4) and shape in (20, 21)
-        or name == "Piano & Strings" and (phase, shape) == (1, 20)
-    )
-    if supported:
+    context = {
+        "instrument": PC1X,
+        "os_version": "2.02",
+        "program": name,
+        "program_format": input_format,
+        "layer": number,
+    }
+    if type(phase) is int and phase in range(4) and type(shape) is int:
         phase_word = phase << 14
-        signed_phase = phase_word if phase_word < 0x8000 else phase_word - 0x10000
-        doubled = 2 * signed_phase
-        word = doubled & 0xFFFF
-        if not -32768 <= doubled <= 32767:
-            word ^= 0xFFFF
-        if shape == 21:
-            signed_word = word if word < 0x8000 else word - 0x10000
-            word = ((signed_word >> 1) + 16384) >> 2
-        lfo = known({"phase_word": phase_word, "initial_word": word}, ["PC1X-128", "C-PC1X-071"])
+        prediction = evaluate_lfo(context, phase_word, shape)
+        if prediction["compilation"]["status"] == "observed_context_match":
+            lfo = known(
+                {"phase_word": phase_word,
+                 "initial_word": prediction["compilation"]["initial_word"]},
+                ["PC1X-128", "C-PC1X-071"],
+            )
     if name in ("Solar Lead", "Classic E Piano", "Piano & Strings") and all(
         field in raw for field in (FUNCTION, INPUT_A, INPUT_B)
     ):
         fun = known({"directory_selector": raw[FUNCTION], "input_a_word": raw[INPUT_A] << 3,
                      "input_b_word": raw[INPUT_B] << 3}, ["PC1X-133", "C-PC1X-073"])
-    if name == "Solar Lead" and raw.get(FUNCTION) in (1, 2):
-        operation = known({1: "ADD.W", 2: "SUB.W"}[raw[FUNCTION]], ["PC1X-139: static instruction forms"])
+    fun_operation = observe_fun_operation(context, raw.get(FUNCTION))
+    if fun_operation["status"] == "observed_structural_operation":
+        operation = known(
+            fun_operation["operation"],
+            ["PC1X-139: static instruction forms"],
+        )
     return lfo, fun, operation
 
 
@@ -181,14 +187,16 @@ def layer_profile(name, number, values, input_format):
     }
 
 
-def extend_layer(layer, values, catalog, model, os_version, input_format):
+def extend_layer(layer, values, catalog, model, os_version, input_format, *, include_envelopes=False):
     factory = input_format in (FACTORY, FACTORY_101)
+    field_definitions = extension.FIELDS if include_envelopes else extension.V2_FIELDS
+    envelope_field_ids = extension.ENVELOPE_FIELD_IDS if include_envelopes else frozenset()
     origins = {
         field: (f"bounded compact tag 0x{tag:02X} +{offset}, 1 byte" if factory else
                 f"observed Form 1 layer +{catalog[field]['relative_offset']}, 1 byte")
         for tag, (_, fields) in NATIVE_FIELDS.items() for field, offset in fields.items()
     }
-    for field_id, field in extension.FIELDS.items():
+    for field_id, field in field_definitions.items():
         coordinate = extension.origin(field, factory)
         origins[field_id] = coordinate
         layer["fields"][field_id] = {
@@ -202,14 +210,27 @@ def extend_layer(layer, values, catalog, model, os_version, input_format):
         present = row["raw"]["status"] == "known"
         references = extension.field_references(field_id, factory, present)
         if input_format == FACTORY_101:
-            references = [{"class": "raw", "source": "PC1X-160",
-                           "scope": "OS 1.01 factory structural extraction; runtime interpretation unverified."}]
+            if field_id in envelope_field_ids:
+                field = field_definitions[field_id]
+                if field.tag == 0x20:
+                    references = [{
+                        "class": "raw", "source": "PC1X-140 / PC1X-163 / PC1X-166",
+                        "scope": "Raw tag 0x20 coordinate transferred through byte-identical pinned Primary records; OS 1.01 tag-0x20 dispatch, ENVCTRL semantics and coefficient meaning remain unverified.",
+                    }]
+                else:
+                    references = [{
+                        "class": "raw", "source": "PC1X-115 / PC1X-153 / PC1X-163 / PC1X-166",
+                        "scope": "Raw tag 0x21 coordinate structurally anchored and transferred through byte-identical pinned Primary records; OS 1.01 timing meaning, runtime behavior and writability remain unverified.",
+                    }]
+            else:
+                references = [{"class": "raw", "source": "PC1X-160",
+                               "scope": "OS 1.01 factory structural extraction; runtime interpretation unverified."}]
         row.update(
             origin=origins[field_id], context=context,
             evidence_class="raw" if present else "unproven",
             references=references,
             editing_domain=unknown("legal PC1X values for editing are not established"),
-            evidence_needed=(extension.editing_evidence(field_id) if field_id in extension.FIELDS else
+            evidence_needed=(extension.editing_evidence(field_id) if field_id in field_definitions else
                              evidence_needed(field_id)),
         )
 
@@ -252,7 +273,7 @@ def profile(path, factory_name, provenance, catalog, *, extended=False):
     for number, values in enumerate(decoded, 1):
         layer = layer_profile(name, number, values, input_format)
         if extended:
-            extend_layer(layer, values, catalog, model, os_version, input_format)
+            extend_layer(layer, values, catalog, model, os_version, input_format, include_envelopes=True)
         layers.append(layer)
     return {
         "program": name, "model": model, "os": os_version, "format": input_format,
@@ -312,7 +333,8 @@ def main(argv=None):
     parser.add_argument("--compare", type=Path, help="Optional second local input")
     parser.add_argument("--compare-factory", metavar="NAME", help="Select a named Primary Program for the second input")
     parser.add_argument("--json", action="store_true", help="Print the versioned machine-readable profile and diff")
-    parser.add_argument("--extended", action="store_true", help="Inspect keymap, DSP and filter raw fields (report v2)")
+    parser.add_argument("--extended", action="store_true",
+                        help="Inspect extended raw fields including envelope candidates (report v3)")
     args = parser.parse_args(argv)
     if args.compare_factory is not None and args.compare is None:
         parser.error("--compare-factory requires --compare")
@@ -334,7 +356,7 @@ def main(argv=None):
     else:
         print("Read-only inspection. Editing is not authorized.")
         if args.extended:
-            print("Extended report v2. PC1X sound meaning is UNKNOWN. --json includes provenance and modeled references.")
+            print("Extended report v3. PC1X sound meaning is UNKNOWN. --json includes provenance and raw references.")
         print_profile(left)
         if right is not None:
             print_profile(right)

@@ -1,0 +1,125 @@
+{
+  "task": "PC1X-167",
+  "title": "Indice incrementale delle evidenze e metriche di avanzamento",
+  "base_main": "2bf01e066dec9e7d3e1a9717b1b9937bc0c78bad",
+  "task_start_commit": "2bf01e066dec9e7d3e1a9717b1b9937bc0c78bad",
+  "claim_commit": "22f3757",
+  "implementation_commits": [
+    "a105dac",
+    "c2de1a7"
+  ],
+  "tested_source_commit": "c2de1a7b6aa6caed700a318b684ef25a1718ab17",
+  "branch": "codex/pc1x-167-evidence-index-main",
+  "pull_request_status": "UNVERIFIED; GitHub CLI unavailable and the unauthenticated API request could not be fetched",
+  "results": {
+    "status": "accepted_self_review",
+    "index_schema": "pc1x-evidence-index/2",
+    "candidate_fields": 56,
+    "candidate_positions": 56,
+    "aggregate_compact_mappings": 39,
+    "aggregate_compact_mapping_unknown": 17,
+    "pc2_observed_value_sets": 52,
+    "pc1x_os101_catalog_ids_with_summary": 17,
+    "pc1x_os101_inspector_fields": 18,
+    "pc1x_os202_domains": "UNKNOWN",
+    "general_android_writable": 0,
+    "query_filters": [
+      "parameter ID",
+      "coordinate format and OS context",
+      "position",
+      "observed domain value with source selector",
+      "evidence tier",
+      "blocker"
+    ],
+    "verified_local_only_summaries": [
+      "C-PC1X-084",
+      "C-PC1X-086",
+      "C-PC1X-087",
+      "C-PC1X-089"
+    ],
+    "self_review": true,
+    "independent_review": false,
+    "remote_branch_published": false
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 2bf01e0",
+    "gate": "PASS 12/12 on c2de1a7b6aa6caed700a318b684ef25a1718ab17 (scope full, dirty=false)",
+    "gate_python": "PASS; 518 tests reported, 2 skipped",
+    "gate_android": "PASS; local SDK selected with process-only ANDROID_HOME and ANDROID_SDK_ROOT",
+    "focused_tests": "PASS 5/5: provenance query, full/cache equivalence, canonical and local hash invalidation, conflicts, missing source and no promotion",
+    "cli_query": {
+      "match_count": 1,
+      "id": "dsp1_function_selector_candidate",
+      "filters": {
+        "format": "decoded_body_bytes",
+        "position": 473,
+        "os": "1.01",
+        "domain_value": "0x02",
+        "domain_source": "pc2",
+        "evidence": "STAT_PC2",
+        "blocker": "rollback"
+      }
+    },
+    "profile_same_checkout": {
+      "cache_path": "%LOCALAPPDATA%/Temp/opencode/pc1x167-main-evidence-cache.json",
+      "source_commit": "c2de1a7b6aa6caed700a318b684ef25a1718ab17",
+      "cold": {
+        "cache_hit": false,
+        "source_bytes_read": 830558,
+        "cache_bytes_read": 0,
+        "cache_bytes_written": 161180,
+        "documents_parsed": 12,
+        "index_bytes": 160955,
+        "elapsed_ms": 74.105
+      },
+      "incremental": {
+        "cache_hit": true,
+        "source_bytes_read": 830558,
+        "cache_bytes_read": 161180,
+        "cache_bytes_written": 0,
+        "documents_parsed": 4,
+        "index_bytes": 160955,
+        "elapsed_ms": 75.446
+      },
+      "interpretation": "All sources are reread and hashed for invalidation. The cache reduces JSON parsing; this single sample shows no speed-up and is not a performance guarantee."
+    },
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-14hcee71",
+    "emulator_or_device": "NOT RUN",
+    "midi_audio_hardware": "NOT RUN",
+    "ci": "NOT RUN"
+  },
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-167/REPORT.md",
+      "storage": "git",
+      "bytes": 3868,
+      "sha256": "a39d629e8d875f64dc32a506ce235127cd482229eef087cbbce4a98c6417dc39"
+    },
+    {
+      "path": "coordination/reviews/PC1X-167.md",
+      "storage": "git",
+      "bytes": 1041,
+      "sha256": "8049d51b191b8b9abc2285f462acc67de7337b549a326480be612ff896ab7b10"
+    },
+    {
+      "path": "tools/pc1x_evidence_index.py",
+      "storage": "git",
+      "bytes": 31873,
+      "sha256": "ffcff00a797ddc344e28adc3658fa100be81361fd091f3bd42a7cf89a05a6c36"
+    },
+    {
+      "path": "tests/test_pc1x_evidence_index.py",
+      "storage": "git",
+      "bytes": 16873,
+      "sha256": "ba0a2ea1fed2f1190ecd9e8bf6f70a1faabd77a02fe5bbc6df3fd653686def81"
+    }
+  ],
+  "limits": [
+    "The cache and query-derived local summary values remain outside Git; no proprietary dump, firmware, audio or raw capture was included.",
+    "Observed PC2/OS 1.01 data are not promoted to PC1X semantics, valid write ranges or authorization.",
+    "Per-ID aggregate coverage may remain UNKNOWN; OS 2.02 domains are UNKNOWN and the general write allowlist remains empty.",
+    "The Android gate is not an emulator/device test; CI was not run.",
+    "No independent review or remote publication; result accepted only in self-review."
+  ]
+}

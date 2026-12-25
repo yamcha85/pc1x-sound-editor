@@ -1,0 +1,229 @@
+{
+  "task": "PC1X-178",
+  "title": "Continuazione delimitata del consumer Release1 dopo PC1X-121",
+  "task_start_commit": "f935bab850d2d69e459b7bdbd4b19458e2962d33",
+  "claim_commit": "c06528b980a00f717322595b7c8d5c7e68d73005",
+  "result_commit": "98118f83f59166758bb7a8ca15cd1d0868c36fa3",
+  "implementation_commits": [],
+  "repository_gate_commit": "c06528b980a00f717322595b7c8d5c7e68d73005",
+  "analysis_script_sha256": "39f5f7210adb8f9700921e7998d70c5e884b5ac943095a882fa8b4b5635e8489",
+  "branch": "codex/pc1x-178-release1-consumer-continuation",
+  "pull_request_status": "Local branch not published to origin; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review_bounded_no_consumer",
+    "independent_review": false,
+    "context": "Archived PC1 OS 2.02 CPU replay, existing anchored Note On path only.",
+    "witnesses_per_pass": 3,
+    "conditions_per_witness": 4,
+    "passes": 2,
+    "passes_identical": true,
+    "previous_40_step_prefix_matches": "12/12 per pass",
+    "maximum_steps_from_copy": 56,
+    "steps_distribution_per_pass": {
+      "51": 8,
+      "56": 4
+    },
+    "additional_steps_beyond_previous_frontier": "11 or 16, depending on replay",
+    "distinct_release1_voice_accesses": "0/24",
+    "existing_anchored_stop_reached": "24/24",
+    "same_value_writer_control_detected": "3/3 per pass",
+    "release1_source_writer_preserved": true,
+    "sound_semantics_units_or_audio_verified": false,
+    "allowlist_or_application_code_changed": false,
+    "private_inputs_published": false,
+    "branch_published": false
+  },
+  "verification": {
+    "input_hash_preflight": "PASS 18/18 unique local files (manifest artifacts plus fixed archive/provenance/map/witness inputs) match expected size and SHA-256.",
+    "offline_replay": "PASS: two identical passes; 3 witnesses x 4 conditions each; first 40 steps matched before extension; no distinct Release1 cell access; existing Note On anchor stopped the runs at 51 or 56 total steps.",
+    "local_verifier": "PASS: 12/12 prefix checks per pass, 0 first accesses, writer-control checks and canonical pass equality.",
+    "gate_command": "python tools/run_task_checks.py --base f935bab850d2d69e459b7bdbd4b19458e2962d33",
+    "gate": "PASS 3/3 metadata-only, dirty=false, on c06528b980a00f717322595b7c8d5c7e68d73005.",
+    "gate_checks": "metadata-json PASS; coordination-queue PASS 3 tests; coordinator-queue PASS 4 tests.",
+    "full_suite": "NOT RUN (metadata-only diff).",
+    "android": "NOT RUN (metadata-only diff).",
+    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-2kfsgh2x",
+    "private_inputs": "NOT PUBLISHED; reused only from local-only artifacts listed below.",
+    "hardware_midi_sysex_audio_or_installation": "NOT RUN"
+  },
+  "local_inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/memory-edges-v2.json",
+      "storage": "local_only",
+      "bytes": 3841,
+      "sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-068/strict-final-local.json",
+      "storage": "local_only",
+      "bytes": 3010763,
+      "sha256": "79e7ce7aadb51df37a0df0fd47425ec81e1257f8c2df75cf8b501ea0b1f1bcd8"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/variants.py",
+      "storage": "local_only",
+      "bytes": 3028,
+      "sha256": "6c71f1d4208abe9a6444306abe421c34a475776e3a2dc4d7acfc329716b21517"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/variants.json",
+      "storage": "local_only",
+      "bytes": 141568,
+      "sha256": "3d53802eb37d9d64bcd1c792f18a8028249d267fc8061a925abdaa30e524df81"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-115/verify-variants.py",
+      "storage": "local_only",
+      "bytes": 1636,
+      "sha256": "ee010cc6e37891b87bd9ffa83cd5771c95e4e7f15a55876869484ad8f2ab437e"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-118/consumer.py",
+      "storage": "local_only",
+      "bytes": 4604,
+      "sha256": "dfc924a9d9887cf3bc2e6a903efa58cfeab342893f260974be835ef97c0a7e5c"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-118/consumer-private.json",
+      "storage": "local_only",
+      "bytes": 64425,
+      "sha256": "a34da6b1c066f697719318f36713e9cabc6564dcb12282bef3856196ed26c726"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-118/consumer-repeat.json",
+      "storage": "local_only",
+      "bytes": 64425,
+      "sha256": "a34da6b1c066f697719318f36713e9cabc6564dcb12282bef3856196ed26c726"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-120/note.py",
+      "storage": "local_only",
+      "bytes": 4791,
+      "sha256": "0fb6afbad451afb962316ea270d56a2918cf89d4cc475317374a92e99bb5ea47"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-120/note-verified.json",
+      "storage": "local_only",
+      "bytes": 1498346,
+      "sha256": "a8bc024cdcabe9e86884dc9bf9ad9055939cb953db1264fe472d2be444b0a03b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-120/note-repeat.json",
+      "storage": "local_only",
+      "bytes": 1498346,
+      "sha256": "a8bc024cdcabe9e86884dc9bf9ad9055939cb953db1264fe472d2be444b0a03b"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-121/trace.py",
+      "storage": "local_only",
+      "bytes": 6568,
+      "sha256": "dde921fe34706df47da30e461e7779ea882e5ba7caf39a71feb0bc37352c7434"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-121/trace-final.json",
+      "storage": "local_only",
+      "bytes": 180690,
+      "sha256": "9c21ea4977d6bcaebb2cbaa88b581b748a7fdc4ad6bd9bc4afbe585f561e6dbe"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-121/trace-final-repeat.json",
+      "storage": "local_only",
+      "bytes": 180690,
+      "sha256": "9c21ea4977d6bcaebb2cbaa88b581b748a7fdc4ad6bd9bc4afbe585f561e6dbe"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-121/verify.py",
+      "storage": "local_only",
+      "bytes": 1368,
+      "sha256": "3a15231ffa9f01873870327bf627dd4e39a00515714296c432e27e35d7c4e93c"
+    }
+  ],
+  "local_outputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-178/trace.py",
+      "storage": "local_only",
+      "bytes": 7630,
+      "sha256": "39f5f7210adb8f9700921e7998d70c5e884b5ac943095a882fa8b4b5635e8489"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-178/trace-private.json",
+      "storage": "local_only",
+      "bytes": 488379,
+      "sha256": "bcd411b8b89790a9a85faccd440505e94ae6854c0ea81dcf78e97ec33199dc01"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-178/verify.py",
+      "storage": "local_only",
+      "bytes": 1120,
+      "sha256": "919fe88016934cf9aa7e2d010e17ba666faa219b3b435056791e9b8f93dfb1a5"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-178/trace.log",
+      "storage": "local_only",
+      "bytes": 2306,
+      "sha256": "7a95c73e893da845ad14c5c5fc7a595bb730cc2601626df7a6537d4ea7cba16e"
+    }
+  ],
+  "limitations": [
+    "No consumer was observed only in this anchored Note On path and the 11/16 additional instructions before its existing stop.",
+    "No claim is made about consumers on another root, later runtime path, Note Off, audio behavior or other OS versions.",
+    "No parameter semantics, time units, editability or PC1X write capability were established."
+  ],
+  "newline_hash_convention": "Git artifact SHA-256 and byte count use Git blob content (LF newlines); local_only hashes use exact local file bytes.",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-178-release1-consumer-continuation.md",
+      "storage": "git",
+      "bytes": 3504,
+      "sha256": "ef01dc9298fc1f8dddf442d7f3e12a75444f4cb55897a4933cd3b5a726b6dbf2"
+    },
+    {
+      "path": "coordination/results/PC1X-178/preregistration.md",
+      "storage": "git",
+      "bytes": 1809,
+      "sha256": "03c3148af4b5e1774681d4e8d30aa578b72022302f92b00ae6a5703cb638498e"
+    },
+    {
+      "path": "coordination/results/PC1X-178/REPORT.md",
+      "storage": "git",
+      "bytes": 2604,
+      "sha256": "5dc6d2d80020abcd9ecb5d9e021520683a2a7b6f2cf49abb30c44268128bb007"
+    },
+    {
+      "path": "coordination/reviews/PC1X-178.md",
+      "storage": "git",
+      "bytes": 1467,
+      "sha256": "2c35bf344624d03bec0031193f873329b3fa4ef3968602afb9216bc47f19b041"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 206447,
+      "sha256": "ea41f5529d97d627363937bd6c62e07c61ee21ccf4ce2ce6cd04e60d0f8388d0"
+    },
+    {
+      "path": "coordination/PRODUCT-FOCUS-RECOMMENDATIONS.md",
+      "storage": "git",
+      "bytes": 3284,
+      "sha256": "41b037bf6606862f1d042a18892ec619ec3ad64ec266e1658276a3af85f25d56"
+    }
+  ]
+}

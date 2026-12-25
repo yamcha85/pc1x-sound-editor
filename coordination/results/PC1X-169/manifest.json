@@ -1,0 +1,109 @@
+{
+  "task": "PC1X-169",
+  "title": "Modello numerico offline delimitato LFO e FUN",
+  "base_main": "2bf01e066dec9e7d3e1a9717b1b9937bc0c78bad",
+  "task_start_commit": "5abeb4ff0c4e62857e0af2e4f7bdbb861316d290",
+  "claim_commit": "f6b924e",
+  "implementation_commit": "6f35819",
+  "tested_source_commit": "6f35819328c2fadfef3994396fcf4f8d5ab651fe",
+  "branch": "codex/pc1x-169-modulation-reference-main",
+  "pull_request_status": "UNVERIFIED; GitHub CLI unavailable and the unauthenticated API request could not be fetched",
+  "reference_sources": [
+    "coordination/results/PC1X-128/summary.md",
+    "coordination/coordinator-results/C-PC1X-071/REPORT.md",
+    "coordination/results/PC1X-139/REPORT.md",
+    "tools/inspect_sound.py::compiler_values"
+  ],
+  "results": {
+    "status": "accepted_self_review",
+    "schema": "pc1x-modulation-reference/1",
+    "lfo_shape_codes": [
+      20,
+      21
+    ],
+    "lfo_math_domain_words": 65536,
+    "shape20_distinct_outputs": 65536,
+    "shape21_distinct_outputs": 8192,
+    "shape21_output_range": [
+      0,
+      8191
+    ],
+    "shape21_multiplicity_per_output": 8,
+    "observed_lfo_compile_contexts": [
+      "PC1X OS 2.02 factory Solar Lead layer 1: phase words 0x0000, 0x4000, 0x8000, 0xC000; shapes 20/21",
+      "PC1X OS 2.02 factory Piano & Strings layer 1: phase words 0x0000/0x4000; shape 20"
+    ],
+    "fun_structural_operations": {
+      "1": "ADD.W",
+      "2": "SUB.W"
+    },
+    "fun_overflow_limits": {
+      "negative": "0x8001",
+      "positive": "0x7FFF"
+    },
+    "fun_compilation_runtime": "UNKNOWN",
+    "editing_authorized": false,
+    "allowlist_promotions": 0,
+    "self_review": true,
+    "independent_review": false,
+    "remote_branch_published": false
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 5abeb4f",
+    "gate": "PASS 12/12 on 6f35819328c2fadfef3994396fcf4f8d5ab651fe (scope full, dirty=false)",
+    "gate_python": "535 tests reported; 2 skipped",
+    "gate_android": "PASS with pre-existing local SDK selected through process-only ANDROID_HOME and ANDROID_SDK_ROOT",
+    "focused_tests": "PASS: test_modulation_reference 7/7; test_inspect_sound 12/12",
+    "cli_lfo": "PASS: Solar Lead phase word 0x4000, Shape 20 -> mathematical 0x7FFF; compile context observed; runtime UNKNOWN",
+    "cli_fun": "PASS: Solar Lead ADD, words 0x7FFF and 0x0001 -> bounded static result 0x7FFF with saturation; compilation/runtime UNKNOWN",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-3in09wjz",
+    "emulator_or_device": "NOT RUN",
+    "midi_audio_hardware": "NOT RUN",
+    "ci": "NOT RUN"
+  },
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-169/REPORT.md",
+      "storage": "git",
+      "bytes": 2784,
+      "sha256": "71c57f427d25af46c135edd9ef692698e30f399d7e4bb11893c4043ce6dbf82f"
+    },
+    {
+      "path": "coordination/reviews/PC1X-169.md",
+      "storage": "git",
+      "bytes": 838,
+      "sha256": "c112b23e57840d15b223d6ee1c2cf175d6a88043d5098e4c3e7b15c42dfdc09a"
+    },
+    {
+      "path": "tools/modulation_reference.py",
+      "storage": "git",
+      "bytes": 10996,
+      "sha256": "8de983dea2602533a6e15fd2eaf5774f096429bb63afa9f4f1f39344e9b83132"
+    },
+    {
+      "path": "tools/inspect_sound.py",
+      "storage": "git",
+      "bytes": 17415,
+      "sha256": "a5086c6ce9eb07173648f59f2badebc7321162c27ce53f93e78c428525b12baa"
+    },
+    {
+      "path": "tests/test_modulation_reference.py",
+      "storage": "git",
+      "bytes": 7581,
+      "sha256": "6e00b650f31bb55331917b5f4c9f870d30c6bd056b16185d03ab1324b829b143"
+    },
+    {
+      "path": "tests/test_inspect_sound.py",
+      "storage": "git",
+      "bytes": 11939,
+      "sha256": "a53f38fb91b3f5af2ce6d7b2e6b159f0002ccbb9ee50bd89a212d6a3de918ea2"
+    }
+  ],
+  "limits": [
+    "The exhaustive LFO domain describes the mathematical function, not PC1X input reachability or runtime behavior.",
+    "FUN arithmetic is a bounded static mathematical model over caller-supplied signed words; actual source values, scaling and same-instance runtime are UNKNOWN.",
+    "No frequency, audio fidelity, runtime LFO reader, allowlist promotion or editing capability is inferred.",
+    "No CI, emulator, device, hardware, audio, MIDI/SysEx or physical test."
+  ]
+}

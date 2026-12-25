@@ -1,0 +1,116 @@
+{
+  "task": "PC1X-168",
+  "title": "Validatore consultivo DSP riutilizzabile nell'editor",
+  "base_main": "2bf01e066dec9e7d3e1a9717b1b9937bc0c78bad",
+  "task_start_commit": "350a0982ff23fbde0e54f73e427fe9bfc7bb17de",
+  "claim_commit": "bc08b86",
+  "implementation_commit": "2f193ce",
+  "tested_source_commit": "2f193ced16517b19070a76a28d42cbe9f5123543",
+  "branch": "codex/pc1x-168-dsp-domain-validator-main",
+  "pull_request_status": "UNVERIFIED; GitHub CLI unavailable and the unauthenticated API request could not be fetched",
+  "results": {
+    "status": "accepted_self_review",
+    "classifier_schema": "pc1x-dsp-domain-observation/1",
+    "classification_values": [
+      "observed_in_corpus",
+      "not_observed_in_corpus",
+      "unknown"
+    ],
+    "corpus_context": "PC1X OS 1.01 factory Program layers; local hash-pinned inputs",
+    "layers": 416,
+    "layers_by_algorithm": {
+      "1": 219,
+      "2": 194,
+      "4": 3
+    },
+    "algorithm_4_sample_support": "low_sample",
+    "absence_is_not_incompatibility": true,
+    "catalog_candidates": 56,
+    "catalog_writable": 0,
+    "allowlist_promotions": 0,
+    "editing_authorized": false,
+    "self_review": true,
+    "independent_review": false,
+    "remote_branch_published": false
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 350a098",
+    "gate": "PASS 12/12 on 2f193ced16517b19070a76a28d42cbe9f5123543 (scope full, dirty=false)",
+    "gate_python": "527 tests reported; 2 skipped",
+    "gate_android": "PASS with pre-existing local SDK selected through process-only ANDROID_HOME and ANDROID_SDK_ROOT",
+    "focused_tests": "PASS 9/9: observed/not-observed/unknown, algorithm 4 low sample, OS mismatch, aggregate agreement, local corpus, CLI JSON and path guard",
+    "legacy_regression": "PASS 3/3: tests.test_handoff_v013",
+    "cli_observed": {
+      "query": {
+        "algorithm": 4,
+        "dsp1": 23,
+        "dsp2": 42,
+        "os": "1.01"
+      },
+      "classification": "observed_in_corpus",
+      "algorithm_layers": 3,
+      "combination_layers": 3,
+      "sample_support": "low_sample",
+      "editing_authorized": false
+    },
+    "cli_not_observed": {
+      "query": {
+        "algorithm": 1,
+        "dsp1": 2,
+        "dsp2": 22,
+        "os": "1.01"
+      },
+      "classification": "not_observed_in_corpus",
+      "combination_layers": 0,
+      "reason": "Not evidence of incompatibility"
+    },
+    "cli_os_mismatch": {
+      "query": {
+        "algorithm": 4,
+        "dsp1": 23,
+        "dsp2": 42,
+        "os": "2.02"
+      },
+      "classification": "unknown",
+      "editing_authorized": false
+    },
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-5ocslvsk",
+    "emulator_or_device": "NOT RUN",
+    "midi_audio_hardware": "NOT RUN",
+    "ci": "NOT RUN"
+  },
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/results/PC1X-168/REPORT.md",
+      "storage": "git",
+      "bytes": 2724,
+      "sha256": "5f9aeeacfc7a28a708dfdbcc6388d616ecaf7dd5f78769cce7f37c474a5ec302"
+    },
+    {
+      "path": "coordination/reviews/PC1X-168.md",
+      "storage": "git",
+      "bytes": 932,
+      "sha256": "4039cd2b8a3834da96699960a2ed947c42b129cffe5050b77772c79d03b44c21"
+    },
+    {
+      "path": "tools/inspect_dsp_context_v013.py",
+      "storage": "git",
+      "bytes": 17390,
+      "sha256": "e365d02ef4d4d92703ea3094f1d82a9e626c5b08b87ebc7778e867d42b78cbeb"
+    },
+    {
+      "path": "tests/test_inspect_dsp_domain.py",
+      "storage": "git",
+      "bytes": 8375,
+      "sha256": "5becc97a1316b92b1f20b9051dfc1f46e78f650a9bb75b6bfea0f37adbff8b51"
+    }
+  ],
+  "limits": [
+    "The 416-layer OS 1.01 population is finite; exact tuple counts are observations, not compatibility rules or semantics.",
+    "Algorithm 4 has only 3 layers; support is low-sample and not generalizable.",
+    "OS 2.02 compatibility, hardware behavior, audio and writing capability remain UNKNOWN or unverified.",
+    "No firmware, raw Program or local-only summary was committed.",
+    "No independent review, CI, emulator, device, MIDI/SysEx, audio or physical test."
+  ]
+}

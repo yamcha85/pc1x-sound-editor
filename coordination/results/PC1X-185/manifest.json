@@ -1,0 +1,108 @@
+{
+  "task": "PC1X-185",
+  "title": "Ricetta v0.2 con binding del frame sorgente per raw preflight",
+  "task_start_commit": "6142bf960070476b0999cb676424a6d33f919421",
+  "claim_commit": "42311c0eab74aa4e11731a877f5c057548dbcf0b",
+  "implementation_commits": [
+    "baac3fd91954714d376aea0237e35206450c440a"
+  ],
+  "result_commit": "baac3fd91954714d376aea0237e35206450c440a",
+  "tested_source_commit": "baac3fd91954714d376aea0237e35206450c440a",
+  "repository_gate_commit": "baac3fd91954714d376aea0237e35206450c440a",
+  "branch": "codex/pc1x-185-recipe-frame-bound-raw-preflight",
+  "pull_request_status": "Not published; PR status unverified.",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "schema_v01_modified": false,
+    "schema_v02": "Draft 2020-12; closed objects; research_only only.",
+    "source_binding": "Exact equality of declared source_program.sha256 and local frame SHA-256 plus layer_count.",
+    "hash_claim_scope": "Frame-byte identity only; does not establish Program identity, model, installed OS, parameter semantics, units, domain or editability.",
+    "parameter_layer_scope": "Required zero-based layer_index; only corresponding candidate raw observation is returned after frame binding succeeds.",
+    "sysex_metadata_hash_used_as_source_fallback": false,
+    "v01_behavior": "Retained unbound candidate raw references across snapshot layers.",
+    "mismatch_missing_or_unknown_cases": "No candidate bytes attributed; explicit status or fail-closed recipe validation.",
+    "can_apply": false,
+    "semantic_or_raw_diff": "NOT IMPLEMENTED",
+    "staging_serializer_allowlist_or_joined_export": "NOT IMPLEMENTED",
+    "real_recipe_or_program_used": false,
+    "hardware_write_midi_sysex_install_used": false
+  },
+  "verification": {
+    "schema_test_command": "python -m unittest tests.test_sound_recipe_schema_v02 -v",
+    "schema_tests": "PASS 5/5; Draft 2020-12 schema and synthetic positive/negative instances.",
+    "focused_android_command": "PowerShell: $env:ANDROID_HOME=(Join-Path $env:LOCALAPPDATA 'Android\\Sdk'); .\\gradlew.bat :app:testDebugUnitTest --tests it.giuseppe.pc1xcontrol.pc1x.SoundRecipePreviewTest",
+    "focused_android_tests": "PASS 14/14; SoundRecipePreviewTest.",
+    "gate_command": "python tools/run_task_checks.py --base 6142bf960070476b0999cb676424a6d33f919421",
+    "gate": "PASS 12/12, full scope; dirty=false.",
+    "python_tests": "tests=559; skipped=2.",
+    "android_gate": "PASS: testDebugUnitTest, assembleDebug, assembleDebugAndroidTest.",
+    "android_sdk_environment": "ANDROID_HOME set only for test/gate process; no local.properties added.",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-6t7ws86x",
+    "ci_emulator_device_hardware": "NOT RUN",
+    "self_review": true,
+    "independent_review": false
+  },
+  "limits": [
+    "Recipe and snapshot are local untrusted claims/bytes; a matching digest does not authenticate musical Program identity or semantic source.",
+    "No codec, parameter semantics, current semantic value, range, OS compatibility or write capability is established.",
+    "Tests use only synthetic fixtures; no real recipe or Program was imported."
+  ],
+  "newline_hash_convention": "Repository artifact sizes and SHA-256 use Git blob content with LF newlines.",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-185-recipe-frame-bound-raw-preflight.md",
+      "storage": "git",
+      "bytes": 4273,
+      "sha256": "0cbee9aa0d10c8a2828722be0409c65a34521782ed0cc4587972c4f621be3231"
+    },
+    {
+      "path": "schemas/sound-recipe-schema-v0.2.json",
+      "storage": "git",
+      "bytes": 3156,
+      "sha256": "71e0dec093dd0b6761e7c84ac2bfbb4b0f009397e54038e6373a5b968a77260c"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreview.kt",
+      "storage": "git",
+      "bytes": 15289,
+      "sha256": "e239405854e1c18f7b69ca6c579544cf2fe945f78d9443afed791fc048a11df5"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "storage": "git",
+      "bytes": 35412,
+      "sha256": "aea44f5cfcf74490a5c7d98aa4f74cd39b1355f8ed2bb073ded580cdfecf8a63"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreviewTest.kt",
+      "storage": "git",
+      "bytes": 19562,
+      "sha256": "7c8e2f3a54bc5ea298f593fb8327e5de613e06ea293a94366e868a9447dd5b0a"
+    },
+    {
+      "path": "tests/test_sound_recipe_schema_v02.py",
+      "storage": "git",
+      "bytes": 3665,
+      "sha256": "c21abc6c8d5c9c9dabf16bad57d47f5216b84104a54556e1dd90c80fba88bfec"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 216196,
+      "sha256": "fc59fead63fdb180b2e55b1482a2e09386af5160d04c8074bb8a2184ba761a5a"
+    },
+    {
+      "path": "coordination/reviews/PC1X-185.md",
+      "storage": "git",
+      "bytes": 1373,
+      "sha256": "c7223fa77bf0287ac370ae53b2dc22310bb9002ac376abdb33bc7958fcde7036"
+    },
+    {
+      "path": "coordination/results/PC1X-185/REPORT.md",
+      "storage": "git",
+      "bytes": 2370,
+      "sha256": "2a94f289640a77f5b16d3451e367f72a7d6414537fb7a74b558e2f9692a07480"
+    }
+  ]
+}

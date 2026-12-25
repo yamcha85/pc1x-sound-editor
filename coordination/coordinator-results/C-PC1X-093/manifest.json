@@ -1,0 +1,101 @@
+{
+  "task": "C-PC1X-093",
+  "base": "dbd71c3c3590390d248c2291c43afa82482013a9",
+  "preregistration_commit": "188eee5ca9bb3b67e35f79a96491e14f6ef0e8b8",
+  "tested_source_commit": "c39a8cac1c1320ab7e305fb87b09673e0f339bfb",
+  "source_refs": [
+    "coordination/coordinator-tasks/C-PC1X-093-os101-fxb-reverb-time-consumer.md",
+    "coordination/results/PC1X-153/REPORT.md",
+    "coordination/results/PC1X-159/REPORT.md",
+    "evidence/pc1x-program-common-fx-observed.json",
+    "coordination/coordinator-results/C-PC1X-091/REPORT.md"
+  ],
+  "local_inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "storage": "local_only",
+      "bytes": 1769472,
+      "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "verification": "hash and size PASS before and after the single scan"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/bounded_fx60_triage.py",
+      "storage": "local_only",
+      "role": "single bounded scan script",
+      "bytes": 4254,
+      "sha256": "1402b1600cb7cf5c4c2f3ff9180c8d4efaa207bfe4922ff310a724b05c64dc3a"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/triage-local-only.json",
+      "storage": "local_only",
+      "role": "candidate offsets and disassembly; not published",
+      "bytes": 44764,
+      "sha256": "51340c0b7c2fc223d65b8b413a849dcb700990c8a30d980005c08cbe11bc942c"
+    }
+  ],
+  "results": {
+    "status": "NO_GO_NO_INDEPENDENT_OS101_FXB_REVERB_ROOT",
+    "capstone_version": "5.0.7",
+    "single_scan": true,
+    "full_image_disassembly": false,
+    "cfg_trace": false,
+    "independent_roots": 0,
+    "rooted_instructions_traced": 0,
+    "fxb18_context_check": "NOT_RUN_NO_INDEPENDENT_ROOT",
+    "raw_aligned_word_occurrences_by_signed_displacement": {
+      "58": 1160,
+      "59": 113,
+      "60": 395,
+      "61": 309
+    },
+    "direct_address_register_displacement_decode_candidates": {
+      "58": 62,
+      "59": 4,
+      "60": 35,
+      "61": 9
+    },
+    "candidate_decodes_confirmed_as_code": 0,
+    "consumer_or_conversion_verified": false,
+    "runtime_semantics_units_writability": "UNKNOWN",
+    "allowlist_promotions": 0,
+    "editing_authorized": false,
+    "firmware_execution_or_replay": 0,
+    "physical_operations": 0
+  },
+  "verification": {
+    "scan_command": "PC1X-062 research venv Python %LOCALAPPDATA%/Pc1xResearch/C-PC1X-093/bounded_fx60_triage.py",
+    "scan_result": "PASS input pin and unchanged; one aligned scan; local aggregate counts recorded",
+    "gate_command": "python tools/run_task_checks.py --base dbd71c3c3590390d248c2291c43afa82482013a9",
+    "gate": "PASS 3/3 on c39a8cac1c1320ab7e305fb87b09673e0f339bfb; metadata-only",
+    "metadata_json": "PASS",
+    "coordination_queue": "PASS 3/3",
+    "coordinator_queue": "PASS 4/4",
+    "full_suite": "NOT RUN (metadata-only diff)",
+    "android": "NOT RUN (metadata-only diff)",
+    "ci_emulator_hardware_midi": "NOT RUN",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-6jcbzsd3",
+    "self_review": true,
+    "independent_review": false
+  },
+  "artifact_hashing": "Git artifact sizes and SHA-256 are calculated after CRLF-to-LF normalization",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-093-os101-fxb-reverb-time-consumer.md",
+      "storage": "git",
+      "bytes": 4815,
+      "sha256": "88712e9582f35ba27876e5503c428f0a7553f4d119f7cd0ed06e8d367113d642"
+    },
+    {
+      "path": "coordination/coordinator-queue.json",
+      "storage": "git",
+      "bytes": 69231,
+      "sha256": "0e58dda3bf7ca2f1cb1b75fa818d8a75c5f4aef6fa3afafc484f79cd56904b07"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-093/REPORT.md",
+      "storage": "git",
+      "bytes": 2826,
+      "sha256": "8e9ae97e29fe4317a311a52cd5401fa1fefae6580e1ead97788fadd9cacad4fd"
+    }
+  ]
+}

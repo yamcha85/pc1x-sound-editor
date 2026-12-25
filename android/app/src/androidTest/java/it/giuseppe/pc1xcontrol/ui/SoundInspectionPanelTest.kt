@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -22,6 +23,7 @@ import it.giuseppe.pc1xcontrol.pc1x.SoundInspectionState
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,6 +31,48 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class SoundInspectionPanelTest {
     @get:Rule val compose = createComposeRule()
+
+    private fun v3Report(): SoundInspectionReport {
+        val bytes = InstrumentationRegistry.getInstrumentation().context.assets
+            .open("sound-inspection-v2-synthetic.json").use(SoundInspectionDecoder::readBounded)
+        val json = JSONObject(bytes.decodeToString()).put("schema_version", "pc1x-sound-inspection/3")
+            .put("comparison", JSONObject.NULL)
+        val program = json.getJSONObject("program")
+        val layers = program.getJSONArray("layers")
+        val envelopeFields = SoundInspectionField.entries.filter { it.isEnvelope }
+        for (index in 0 until layers.length()) {
+            val layer = layers.getJSONObject(index)
+            val layerNumber = layer.getInt("layer")
+            val fields = layer.getJSONObject("fields")
+            val context = fields.getJSONObject(SoundInspectionField.LFO_PHASE.id).getJSONObject("context")
+            for (field in envelopeFields) {
+                val tag = field.envelopeTag!!
+                val offset = field.envelopeOffset!!
+                val origin = "bounded compact tag 0x${tag.toString(16).uppercase().padStart(2, '0')} +$offset, 1 byte(s), big-endian"
+                val reference = if (tag == 0x20) {
+                    "PC1X-140" to "Tag 0x20 is a bounded 16-byte raw block aligned to the expanded geometry in 11/11 examined layers; OS 1.01 dispatch, ENVCTRL semantics and coefficient meaning are not established."
+                } else {
+                    "PC1X-115" to "Tag 0x21 is a bounded 16-byte raw block aligned to expanded and historical layers 8/8; timing meaning, Natural-branch behavior and writability are not established."
+                }
+                fields.put(field.id, JSONObject()
+                    .put("label", field.label)
+                    .put("raw", JSONObject().put("status", "known").put("value", offset + layerNumber)
+                        .put("evidence", JSONArray().put("Synthetic raw candidate")))
+                    .put("interpretation", JSONObject().put("status", "unknown")
+                        .put("reason", "PC1X consumer, musical meaning and units are unverified"))
+                    .put("origin", origin)
+                    .put("context", JSONObject(context.toString()).put("layer", layerNumber))
+                    .put("evidence_class", "raw")
+                    .put("references", JSONArray().put(JSONObject().put("class", "raw")
+                        .put("source", reference.first).put("scope", reference.second)))
+                    .put("editing_domain", JSONObject().put("status", "unknown")
+                        .put("reason", "legal PC1X values for editing are not established"))
+                    .put("evidence_needed",
+                        "Verify this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect, then a scoped write/readback and byte-identical rollback."))
+            }
+        }
+        return SoundInspectionDecoder.decode(json.toString().encodeToByteArray())
+    }
 
     private fun os101Report(): SoundInspectionReport {
         val bytes = InstrumentationRegistry.getInstrumentation().context.assets
@@ -125,6 +169,27 @@ class SoundInspectionPanelTest {
         compose.onNodeWithTag("inspection-diff-stereo_keymap_selector_b_candidate").assertDoesNotExist()
     }
 
+    @Test fun v3ReportShowsEnvelopeAndEnvControlCandidatesAsRawOnly() {
+        val report = v3Report()
+        compose.setContent {
+            MaterialTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    SoundInspectionPanel(SoundInspectionState(report), false, {}, {})
+                }
+            }
+        }
+        compose.onNodeWithText("Rapporto v3 · 35 campi per layer").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("AmpEnv / Env Control").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("inspection-field-ampenv_natural_flag_candidate").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Env Control Attack Adjust candidato · 0x04").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Env Control Release Adjust candidato · 0x0D").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Semantica PC1X · UNKNOWN").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("inspection-field-details").performScrollTo().performClick()
+        val domainNodes = compose.onAllNodesWithText("Dominio di modifica · legal PC1X values for editing are not established")
+        assertEquals(SoundInspectionField.entries.count { it.isEnvelope }, domainNodes.fetchSemanticsNodes().size)
+        domainNodes.get(0).performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun factoryOs101ShowsDistinctHeaderEighteenRawFieldsAndUnknownEvidence() {
         val report = os101Report()
         compose.setContent {
@@ -139,7 +204,7 @@ class SoundInspectionPanelTest {
         compose.onNodeWithText("Formato dichiarato: Primary compatto OS 1.01").assertIsDisplayed()
         compose.onNodeWithText("Fonte dichiarata: Synthetic v2 fixture").assertIsDisplayed()
         compose.onNodeWithText("Rapporto v2 · 18 campi per layer").performScrollTo().assertIsDisplayed()
-        for (field in SoundInspectionField.entries) {
+        for (field in SoundInspectionField.entries.filterNot { it.isEnvelope }) {
             compose.onNodeWithTag("inspection-field-${field.id}").performScrollTo().assertIsDisplayed()
         }
         compose.onNodeWithText("Riferimenti sui dati raw").performScrollTo().assertIsDisplayed()

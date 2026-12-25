@@ -1,0 +1,57 @@
+{
+  "task": "PC1X-187",
+  "task_start_commit": "11dedceb652c5dfe5801006da74b3e880028293d",
+  "claim_commit": "3cbb04f",
+  "tested_source_commit": "68f7164967d970b7925060f31ebbf057fd24c0a2",
+  "result_commit": "68f7164967d970b7925060f31ebbf057fd24c0a2",
+  "branch": "codex/pc1x-187-multilayer-recipe",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "can_apply": false,
+    "device_write": false
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 11dedceb652c5dfe5801006da74b3e880028293d",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "python": "564 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ljhg8o1z",
+    "ci_runtime_hardware": "NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on 2ebaa97ca65fd494881d7f5188647c429af78d4c; full-suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-uy98jwrl"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-187-multilayer-recipe.md",
+      "storage": "git",
+      "bytes": 1524,
+      "sha256": "e818daa2b255c8f3d51ec6c1678e9a49250da365fe07ba0f34b6064c57be4f4f"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreview.kt",
+      "storage": "git",
+      "bytes": 18691,
+      "sha256": "dc39ab5f600f9713aa6d4b7f5719010fc9eb6b5b68098c33e2f31348f9ad0fdc"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreviewTest.kt",
+      "storage": "git",
+      "bytes": 30783,
+      "sha256": "b36316daa4e31f2f51f1da9ab9a631eb9e5677bf42a41e31e52f252623b873d7"
+    },
+    {
+      "path": "coordination/results/PC1X-187/REPORT.md",
+      "storage": "git",
+      "bytes": 1524,
+      "sha256": "35eeaf8511d4131ad98c8ae4e0e5601d0c703444978b89b3653eacceb55da397"
+    },
+    {
+      "path": "coordination/reviews/PC1X-187.md",
+      "storage": "git",
+      "bytes": 333,
+      "sha256": "d6e3dec03ea28a73e4e867811777553a501a9d39f8eefc2a7d5f47e517432467"
+    }
+  ]
+}

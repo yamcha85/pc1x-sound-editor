@@ -1,9 +1,9 @@
-"""Bounded structural fields and evidence metadata for inspection reports v2."""
+"""Bounded structural fields and evidence metadata for inspection reports v3."""
 
 from dataclasses import dataclass
 
 
-VERSION = "pc1x-sound-inspection/2"
+VERSION = "pc1x-sound-inspection/3"
 KEYMAP = "keymap_id_candidate"
 SECONDARY = "stereo_keymap_selector_b_candidate"
 ALGORITHM = "structure.dsp_algorithm_selector"
@@ -12,6 +12,8 @@ DSP2 = "dsp2_function_selector_candidate"
 FILTER = "filter_coarse_candidate_unverified"
 
 BLOCKS = {0x40: (150, 32), 0x50: (182, 16), 0x51: (198, 16), 0x52: (214, 16)}
+ENVELOPE_BLOCKS = {0x20: (70, 16), 0x21: (102, 16)}
+ALL_BLOCKS = {**BLOCKS, **ENVELOPE_BLOCKS}
 
 
 @dataclass(frozen=True)
@@ -22,7 +24,7 @@ class Field:
     width: int = 1
 
 
-FIELDS = {
+V2_FIELDS = {
     KEYMAP: Field("Main keymap candidate", 0x40, 12, 2),
     SECONDARY: Field("Secondary BE16 candidate", 0x40, 8, 2),
     ALGORITHM: Field("DSP algorithm selector (structural)", 0x40, 30),
@@ -37,6 +39,27 @@ FIELDS = {
     "filter_source2_candidate": Field("Filter Source 2 candidate", 0x50, 11),
     "dsp1_clipping_related_byte_candidate": Field("DSP byte +227 candidate", 0x52, 13),
 }
+ENVELOPE_FIELDS = {
+    "ampenv_natural_flag_candidate": Field("AmpEnv Natural candidate", 0x20, 2),
+    "env_control_attack_adjust_candidate": Field("Env Control Attack Adjust candidate", 0x20, 3),
+    "env_control_release_adjust_candidate": Field("Env Control Release Adjust candidate", 0x20, 12),
+    "ampenv_loop_selector_and_count_candidate": Field("AmpEnv Loop/Count candidate", 0x21, 1),
+    "ampenv_attack1_level_candidate": Field("AmpEnv Attack 1 level candidate", 0x21, 2),
+    "ampenv_attack1_segment_time_candidate": Field("AmpEnv Attack 1 time candidate", 0x21, 3),
+    "ampenv_attack2_level_candidate": Field("AmpEnv Attack 2 level candidate", 0x21, 4),
+    "ampenv_attack2_segment_time_candidate": Field("AmpEnv Attack 2 time candidate", 0x21, 5),
+    "ampenv_attack3_level_candidate": Field("AmpEnv Attack 3 level candidate", 0x21, 6),
+    "ampenv_attack3_segment_time_candidate": Field("AmpEnv Attack 3 time candidate", 0x21, 7),
+    "ampenv_decay3_level_candidate": Field("AmpEnv Decay 3 level candidate", 0x21, 8),
+    "ampenv_decay3_segment_time_candidate": Field("AmpEnv Decay 3 time candidate", 0x21, 9),
+    "ampenv_release1_level_candidate": Field("AmpEnv Release 1 level candidate", 0x21, 10),
+    "ampenv_release1_segment_time_candidate": Field("AmpEnv Release 1 time candidate", 0x21, 11),
+    "ampenv_release2_level_candidate": Field("AmpEnv Release 2 level candidate", 0x21, 12),
+    "ampenv_release2_segment_time_candidate": Field("AmpEnv Release 2 time candidate", 0x21, 13),
+    "ampenv_release3_segment_time_candidate": Field("AmpEnv Release 3 time candidate", 0x21, 15),
+}
+FIELDS = {**V2_FIELDS, **ENVELOPE_FIELDS}
+ENVELOPE_FIELD_IDS = frozenset(ENVELOPE_FIELDS)
 
 
 def catalog_check(atlas):
@@ -46,7 +69,7 @@ def catalog_check(atlas):
                 raise ValueError("DSP selector has an atlas entry; review its structural ID")
             continue
         row = atlas.get(field_id)
-        coordinate = BLOCKS[field.tag][0] + field.offset
+        coordinate = ALL_BLOCKS[field.tag][0] + field.offset
         if row is None or (row["relative_offset"], row["width_bytes"]) != (coordinate, field.width):
             raise ValueError(f"extended field disagrees with the v0.14 atlas: {field_id}")
         if field.width == 2 and row.get("endian") != "big":
@@ -56,12 +79,12 @@ def catalog_check(atlas):
 def expanded_blocks(layer):
     blocks = {
         tag: layer[start:start + size]
-        for tag, (start, size) in BLOCKS.items()
+        for tag, (start, size) in ALL_BLOCKS.items()
         if start + size <= len(layer) and layer[start] == tag
     }
     # Form 1 has fixed layer widths, with the three adjacent DSP tags as a joint layout check.
     if not {0x50, 0x51, 0x52} <= blocks.keys():
-        return {}
+        return {tag: blocks[tag] for tag in ENVELOPE_BLOCKS if tag in blocks}
     return blocks
 
 
@@ -70,10 +93,10 @@ def compact_blocks(record, end, tags, sizes):
     ambiguous = set()
     positions = {}
     for position, tag in tags:
-        if tag not in BLOCKS:
+        if tag not in ALL_BLOCKS:
             continue
-        _, width = BLOCKS[tag]
-        if tag in positions or sizes[tag] != width or position + width > end:
+        _, width = ALL_BLOCKS[tag]
+        if tag in positions or sizes.get(tag) != width or position + width > end:
             ambiguous.add(tag)
         positions[tag] = position
     for tag, position in positions.items():
@@ -94,12 +117,14 @@ def raw_fields(blocks):
 def origin(field, factory):
     if factory:
         return f"bounded compact tag 0x{field.tag:02X} +{field.offset}, {field.width} byte(s), big-endian"
-    coordinate = BLOCKS[field.tag][0] + field.offset
+    coordinate = ALL_BLOCKS[field.tag][0] + field.offset
     return f"observed Form 1 layer +{coordinate}, {field.width} byte(s), big-endian"
 
 
 def editing_evidence(field_id):
-    if field_id == KEYMAP:
+    if field_id in ENVELOPE_FIELD_IDS:
+        subject = "this OS/layer's envelope or ENVCTRL consumer, exact field meaning, legal domain and control effect"
+    elif field_id == KEYMAP:
         subject = "this OS and layer's resource consumer, allowed IDs and controlled audible effect"
     elif field_id == SECONDARY:
         subject = "secondary-field activation, same-layout consumer and allowed resource IDs"
@@ -114,7 +139,19 @@ def editing_evidence(field_id):
 
 def field_references(field_id, factory, present):
     references = []
-    if field_id == KEYMAP:
+    if field_id in ENVELOPE_FIELD_IDS:
+        field = FIELDS[field_id]
+        if field.tag == 0x20:
+            references.append({
+                "class": "raw", "source": "PC1X-140 / PC1X-163",
+                "scope": "Tag 0x20 is a bounded 16-byte raw block aligned to the expanded geometry in 11/11 examined layers; OS 1.01 dispatch, ENVCTRL semantics and coefficient meaning are not established.",
+            })
+        else:
+            references.append({
+                "class": "raw", "source": "PC1X-115 / PC1X-153",
+                "scope": "Tag 0x21 is a bounded 16-byte raw block aligned to expanded and historical layers 8/8; timing meaning, Natural-branch behavior and writability are not established.",
+            })
+    elif field_id == KEYMAP:
         if factory and present:
             references.append({"class": "modeled_lookup", "source": "PC1X-108",
                                "scope": "Three modeled PC1 OS 2.02 witnesses reached a family 133 record. "

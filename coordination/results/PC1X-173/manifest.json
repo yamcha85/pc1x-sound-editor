@@ -1,0 +1,126 @@
+{
+  "task": "PC1X-173",
+  "title": "Mostrare i punti FX osservati con contesto e limiti",
+  "base_main": "2bf01e066dec9e7d3e1a9717b1b9937bc0c78bad",
+  "task_start_commit": "e3d8d813fb3cfde27e752282365074fc0c3027ae",
+  "claim_commit": "7a11e16841335b46d7018b26b7cbab0e30890bd9",
+  "preregistration_commit": "f16649991fb3fa0e06a2b8e9484cfd823dfe9842",
+  "implementation_commits": [
+    "b0329299dbdb616afb375c396725c593117cd2e9",
+    "5a257a678ea705c690acdce4c8604354634ad6bc"
+  ],
+  "tested_source_commit": "5a257a678ea705c690acdce4c8604354634ad6bc",
+  "branch": "codex/pc1x-173-fx-evidence-ui",
+  "pull_request_status": "Local branch not published to origin; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "areas": [
+      "FX-A selector word candidate, observed reference points 102/200/335",
+      "FX-A Mix Chorus raw point comparison in the declared FX-A 200 context",
+      "FX-B Reverb Time raw point comparison in the declared FX-B 18 context"
+    ],
+    "catalog_source": "evidence/pc1x-program-common-fx-observed.json",
+    "android_catalog_asset": "android/app/src/main/assets/pc1x-program-common-fx-observed.json",
+    "catalog_android_asset_parity": "PASS: canonical and Android asset are byte-identical; Git blob content is 1732 bytes with SHA-256 9aa1d82f187394668fe294897917481eda20c874ae19bb2c5f4a4ca54daa5d11.",
+    "non_catalogued_values": "Raw/UNKNOWN; previous unmapped FX names, routing labels, Mix Delay, HF Damping, Size Scale and Density labels removed.",
+    "reverb_context_caveat": "body+49 is displayed as raw/UNKNOWN and used only as a raw context candidate; its meaning is not verified by this view.",
+    "editing_authorized": false,
+    "serializer_export_allowlist_or_transmit_added": false,
+    "branch_published": false
+  },
+  "verification": {
+    "python_focused": "PASS 5/5: tests.test_decode_pc1x_fx_observed, including exact asset parity.",
+    "android_fx_jvm_focused": "PASS 5/5: ExperimentalFxInspectorTest with generated synthetic SysEx frames.",
+    "android_jvm_full": "PASS: 163 tests, 0 failures, 29 skipped.",
+    "gate_command": "python tools/run_task_checks.py --base e3d8d81",
+    "gate": "PASS 12/12 checks, full scope, dirty=false, on 5a257a678ea705c690acdce4c8604354634ad6bc.",
+    "gate_python": "544 tests, 2 skipped.",
+    "android_artifacts": "PASS: Debug APK assembled; AndroidTest APK assembled; FxEvidencePanelTest compiled.",
+    "compose_runtime": "NOT RUN; no emulator/device installation or launch.",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-95hg7qsy",
+    "ci": "NOT RUN",
+    "midi_audio_hardware_or_physical_tests": "NOT RUN"
+  },
+  "limits": [
+    "A catalog match is a reference comparison, not verification of the currently inspected frame's Program, slot, installed OS, restore state or provenance.",
+    "No acoustic meaning, intermediate-value rule, general domain, writability or transmit capability is established.",
+    "The Compose UI test was compiled but not run; visual runtime behavior on a tablet remains unverified.",
+    "No CI, installation, MIDI, audio, or physical test was performed."
+  ],
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines).",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-173-observed-fx-ui-context.md",
+      "storage": "git",
+      "bytes": 2906,
+      "sha256": "ebbadc08d265fa267f439e9710ea49741209fd72578d0b853e0eb7ba04d68802"
+    },
+    {
+      "path": "coordination/results/PC1X-173/preregistration.md",
+      "storage": "git",
+      "bytes": 1849,
+      "sha256": "4c2de4db279ee557dc702de12ca02e6bc34e2e8fb0225287a84cc4b554b23d45"
+    },
+    {
+      "path": "coordination/results/PC1X-173/REPORT.md",
+      "storage": "git",
+      "bytes": 2802,
+      "sha256": "0246b3a37298ad94695cbffb9b167d96bbc9dd6233ba55a4aac98a0c7874616e"
+    },
+    {
+      "path": "coordination/reviews/PC1X-173.md",
+      "storage": "git",
+      "bytes": 1024,
+      "sha256": "5094738792b4d6e127f9b5edea68db4c9b906fede28c9678bb95ce936ccdacaa"
+    },
+    {
+      "path": "evidence/pc1x-program-common-fx-observed.json",
+      "storage": "git",
+      "bytes": 1732,
+      "sha256": "9aa1d82f187394668fe294897917481eda20c874ae19bb2c5f4a4ca54daa5d11"
+    },
+    {
+      "path": "android/app/src/main/assets/pc1x-program-common-fx-observed.json",
+      "storage": "git",
+      "bytes": 1732,
+      "sha256": "9aa1d82f187394668fe294897917481eda20c874ae19bb2c5f4a4ca54daa5d11"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspector.kt",
+      "storage": "git",
+      "bytes": 7086,
+      "sha256": "33294c6cb1fc052ea9cc2ce4d1182f9552e910f41355a519f1733432c4bd2a95"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/FxEvidencePanel.kt",
+      "storage": "git",
+      "bytes": 3592,
+      "sha256": "f7467a220d4791e4314424812862de697a5ad553a79e6fa756987eb631be77b8"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/Pc1xApp.kt",
+      "storage": "git",
+      "bytes": 126903,
+      "sha256": "8468c02a724807c5cabd02e4d3c15cf7de99ceb916cf8cb5a89df9adb8d864ab"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspectorTest.kt",
+      "storage": "git",
+      "bytes": 8044,
+      "sha256": "a427e633409e35b39d3313298b8ef6df98a18c53d23552925dd80a175de02552"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/FxEvidencePanelTest.kt",
+      "storage": "git",
+      "bytes": 4873,
+      "sha256": "30aa193f4fc5ea56c81982bd9c7721dfa855a11bad8960159f7820ddbb4d27cd"
+    },
+    {
+      "path": "tests/test_decode_pc1x_fx_observed.py",
+      "storage": "git",
+      "bytes": 2819,
+      "sha256": "a9985a6f92b9a9c7e923bc6415677c31525fea6eb50ec3e0f12ee325e4aa034a"
+    }
+  ]
+}

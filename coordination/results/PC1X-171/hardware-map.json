@@ -1,0 +1,272 @@
+{
+  "schema": "pc1x-hardware-map/1",
+  "instrument": "Kurzweil PC1X",
+  "scope": {
+    "board": "Young Chang PC1 Engine Board",
+    "board_revision": "Rev A Ver. 1, 2003-06-30",
+    "os_version": "2.02",
+    "firmware_image_sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+    "installed_firmware": "UNKNOWN",
+    "physical_board_revision": "UNKNOWN",
+    "physical_jumper_j2": "UNKNOWN",
+    "os_1_01_address_map": "UNKNOWN"
+  },
+  "cpu_bus": {
+    "device": "Motorola MC68331",
+    "external_address_width_bits": 24,
+    "external_data_width_bits": 16,
+    "access_width_bits": 16,
+    "interpretation": "Intervals below are chip-select windows decoded from the pinned OS 2.02 initialization and board wiring. Per-region read/write booleans describe MC68331 chip-select cycle settings only; they do not prove physical device response, runtime operations, flash programming, parameter editing, or the installed unit's jumper.",
+    "internal_control_registers": [
+      {
+        "name": "SIMCR",
+        "address": "0xFFFA00",
+        "role": "System integration module configuration"
+      },
+      {
+        "name": "CSPAR0",
+        "address": "0xFFFA44",
+        "role": "Chip-select pin assignment"
+      },
+      {
+        "name": "CSPAR1",
+        "address": "0xFFFA46",
+        "role": "Chip-select pin assignment"
+      },
+      {
+        "name": "CSBARBT",
+        "address": "0xFFFA48",
+        "role": "Chip-select base and option registers"
+      }
+    ]
+  },
+  "regions": [
+    {
+      "id": "flash-csboot",
+      "select": "CSBOOT",
+      "address_range": {
+        "start": 0,
+        "end_exclusive": 1048576
+      },
+      "cpu_access": {
+        "read": true,
+        "write": false,
+        "width_bits": 16
+      },
+      "target": {
+        "device": "AM29F160 Flash U4",
+        "status": "conditional",
+        "condition": "J2 must route U4 to CSBOOT/CS0; physical jumper position is UNKNOWN."
+      },
+      "evidence": [
+        "PC1X-065: rooted OS 2.02 chip-select configuration decodes a readable, non-writable 1 MiB CSBOOT window.",
+        "PC1X-065 and PC1X-135: board schematic routes U4 through J2 to either CSBOOT/CS0 or CS1/CS2."
+      ],
+      "confidence": "high for decoded OS 2.02 window; conditional for physical U4 route"
+    },
+    {
+      "id": "flash-cs0",
+      "select": "CS0",
+      "address_range": {
+        "start": 1048576,
+        "end_exclusive": 2097152
+      },
+      "cpu_access": {
+        "read": true,
+        "write": false,
+        "width_bits": 16
+      },
+      "target": {
+        "device": "AM29F160 Flash U4",
+        "status": "conditional",
+        "condition": "J2 must route U4 to CSBOOT/CS0; physical jumper position is UNKNOWN."
+      },
+      "evidence": [
+        "PC1X-065: rooted OS 2.02 chip-select configuration decodes a readable, non-writable 1 MiB CS0 window.",
+        "PC1X-065: all 1,760 pinned factory objects, including 521 Programs, fit in the two CSBOOT/CS0 Flash windows."
+      ],
+      "confidence": "high for decoded OS 2.02 window; conditional for physical U4 route"
+    },
+    {
+      "id": "alternate-flash-cs1",
+      "select": "CS1",
+      "address_range": {
+        "start": 2097152,
+        "end_exclusive": 3145728
+      },
+      "cpu_access": {
+        "read": true,
+        "write": false,
+        "width_bits": 16
+      },
+      "target": {
+        "device": "UNKNOWN",
+        "possible_device": "AM29F160 Flash U4",
+        "condition": "Only if J2 is in the alternate position routing U4 to CS1/CS2; physical jumper position is UNKNOWN."
+      },
+      "evidence": [
+        "PC1X-065: OS 2.02 configures a readable, non-writable 1 MiB CS1 window.",
+        "PC1X-065 and PC1X-135: the board schematic shows the alternate J2 routing to CS1/CS2; that route excludes the pinned original object addresses."
+      ],
+      "confidence": "high for decoded OS 2.02 window; target conditional and physical state UNKNOWN"
+    },
+    {
+      "id": "alternate-flash-cs2",
+      "select": "CS2",
+      "address_range": {
+        "start": 3145728,
+        "end_exclusive": 4194304
+      },
+      "cpu_access": {
+        "read": true,
+        "write": false,
+        "width_bits": 16
+      },
+      "target": {
+        "device": "UNKNOWN",
+        "possible_device": "AM29F160 Flash U4",
+        "condition": "Only if J2 is in the alternate position routing U4 to CS1/CS2; physical jumper position is UNKNOWN."
+      },
+      "evidence": [
+        "PC1X-065: OS 2.02 configures a readable, non-writable 1 MiB CS2 window.",
+        "PC1X-065 and PC1X-135: the board schematic shows the alternate J2 routing to CS1/CS2; that route excludes the pinned original object addresses."
+      ],
+      "confidence": "high for decoded OS 2.02 window; target conditional and physical state UNKNOWN"
+    },
+    {
+      "id": "sram-cs3",
+      "select": "CS3",
+      "address_range": {
+        "start": 4194304,
+        "end_exclusive": 4718592
+      },
+      "cpu_access": {
+        "read": true,
+        "write": true,
+        "width_bits": 16
+      },
+      "target": {
+        "device": "256K x 16 SRAM U3",
+        "capacity_bytes": 524288,
+        "status": "schematic-wired"
+      },
+      "evidence": [
+        "PC1X-065: rooted OS 2.02 config decodes a readable/writable 512 KiB CS3 window; vectors, dispatch table and directory root are conditionally located in this SRAM window.",
+        "PC1X-065 and PC1X-135: board schematic connects U3 to CS3."
+      ],
+      "confidence": "high static for the pinned OS 2.02 model; installed hardware not verified"
+    },
+    {
+      "id": "asic-cs8",
+      "select": "CS8",
+      "address_range": {
+        "start": 6291456,
+        "end_exclusive": 6422528
+      },
+      "cpu_access": {
+        "read": true,
+        "write": true,
+        "width_bits": 16
+      },
+      "target": {
+        "device": "U9A 74VHC139 decoder",
+        "status": "schematic-wired"
+      },
+      "decode_inputs": [
+        "CA15",
+        "CA16"
+      ],
+      "decoder_outputs": [
+        {
+          "output": "Y0",
+          "destination": "U8 MABEL master",
+          "input_combination": "UNKNOWN"
+        },
+        {
+          "output": "Y1",
+          "destination": "U7 MABEL slave",
+          "input_combination": "UNKNOWN"
+        },
+        {
+          "output": "Y2",
+          "destination": "U13 LISA",
+          "input_combination": "UNKNOWN"
+        },
+        {
+          "output": "Y3",
+          "destination": "unconnected",
+          "input_combination": "UNKNOWN"
+        }
+      ],
+      "evidence": [
+        "PC1X-065: rooted OS 2.02 config decodes a readable/writable 128 KiB CS8 window and identifies it as the ASIC window.",
+        "PC1X-135: PC1 schematic routes CS8 /ASICS to U9A; CA15/CA16 to decoder inputs; Y0/Y1/Y2 to U8/U7/U13 respectively; Y3 has no connection."
+      ],
+      "confidence": "high for the CS8 interval and schematic pin connectivity; child subranges/input combinations UNKNOWN"
+    }
+  ],
+  "audio_paths_without_cpu_address_claims": [
+    {
+      "source": "U8 MABEL master",
+      "destination": "U28 AK4382 DAC",
+      "signals": [
+        "DACDATA",
+        "DACL_R",
+        "DACBCLK"
+      ],
+      "wire_direction": "U8 to DAC inputs",
+      "cpu_address_range": "UNKNOWN",
+      "audio_format_and_runtime": "UNKNOWN",
+      "evidence": [
+        "PC1X-135: schematic pin connectivity and AK4382 pin functions."
+      ]
+    },
+    {
+      "source": "U7/U8 MABEL",
+      "destination": "PC2ROM U21/U22/U24/U25 and option connector J7",
+      "signals": [
+        "SMA",
+        "SMD[15:0]",
+        "/SMOE"
+      ],
+      "wire_direction": "schematic shows address/enable toward ROM and data toward MABEL during ROM reads",
+      "cpu_address_range": "UNKNOWN",
+      "evidence": [
+        "PC1X-135: PC1 schematic wiring; no direct CPU address map for these ROMs is claimed."
+      ]
+    },
+    {
+      "source": "U8 MABEL master",
+      "destination": "U13 LISA",
+      "signals": [
+        "KISI",
+        "KISO",
+        "/TOPO"
+      ],
+      "wire_direction_and_protocol": "UNKNOWN",
+      "cpu_address_range": "UNKNOWN",
+      "evidence": [
+        "PC1X-135: shared nets are visible in the PC1 schematic; logical direction and protocol are unresolved."
+      ]
+    }
+  ],
+  "runtime_observations": {
+    "absolute_lisa_word_reads": 1,
+    "absolute_lisa_writes": 0,
+    "recognized_absolute_mabel_accesses": 0,
+    "interpretation": "These are bounded static-operand results from PC1X-065/122, not a census of indirect accesses or runtime traffic."
+  },
+  "unknowns": [
+    "Physical J2 position and installed board revision",
+    "Whether the pinned OS 2.02 image is installed on the user's instrument",
+    "OS 1.01 chip-select windows",
+    "CA15/CA16 truth-table codes and exact child subranges",
+    "MABEL/LISA register maps, protocols, parameter meaning and runtime traffic",
+    "Any PC1X write or sound change resulting from these static mappings"
+  ],
+  "write_authority": {
+    "device_write_tested": false,
+    "allowlist_promotions": 0,
+    "authorized_outbound_operations": []
+  }
+}

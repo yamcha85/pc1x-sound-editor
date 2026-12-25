@@ -1,0 +1,104 @@
+{
+  "task": "C-PC1X-096",
+  "task_start_commit": "71c38227c3c38597b198ce0780e43f384ae73991",
+  "claim_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f",
+  "tested_source_commit": "b0198d33a04248efe4f3b69ad62d19fb21540cf5",
+  "result_commit": "b0198d33a04248efe4f3b69ad62d19fb21540cf5",
+  "branch": "codex/pc1x-git-integration-20261225",
+  "merge_parents": [
+    "71c38227c3c38597b198ce0780e43f384ae73991",
+    "e2296d1bb76618946d2c16c62150005acc800151"
+  ],
+  "results": {
+    "status": "blocked_pending_ci_after_emulator_consent",
+    "independent_review": false,
+    "allowlist_promotions": 0,
+    "device_write": false,
+    "local_history_remote_branch": "codex/pc1x-190-planner-dsp-advisory"
+  },
+  "verification": {
+    "history_screen": "351 historical blobs screened; no findings in stated heuristic checks",
+    "manifest_sources": "101/101 non-coordination Git artifacts match tested commit; 53/53 HEAD-drift references match historical blobs",
+    "focused": "31/31 PASS includes 203 pairs, pinned corpus and provenance negatives",
+    "gate_command": "python tools/run_task_checks.py --base 71c38227c3c38597b198ce0780e43f384ae73991",
+    "gate": "PASS 12/12 on b0198d33a04248efe4f3b69ad62d19fb21540cf5; full scope; dirty=false",
+    "python": "581 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ort14tsb",
+    "ci_runtime_hardware": "CI auto installed APK on GitHub emulators without specific consent; MIDI fake PASS; tablet push FAIL 2 tests; PR tablet cancelled; corrected instrumentation NOT RUN; physical hardware NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on 4f4eefe71b9cc1aae305efd384135a27bc59fe11; full suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-eyn7ij75",
+    "fix_instrumentation": "Two failing tests corrected locally; AndroidTest APK compiled, emulator execution NOT RUN pending specific consent",
+    "initial_integration_gate": "PASS 12/12 on d149adb2f08e338cadda92af6a78fcffeab0bf6f; logs %LOCALAPPDATA%/Temp/pc1x-checks-g4h942q3",
+    "blocked_metadata_gate": "PASS 3/3 on b2e36bc41a7ab1f50455604c663ec4f436acee82; full suite and Android NOT RUN",
+    "blocked_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ygaq8m1l",
+    "emulator_consent": "Owner explicitly authorized installation on ephemeral GitHub Actions emulators for this integration; no physical devices or hardware MIDI.",
+    "consent_metadata_gate": "PASS 3/3 on e3221aae374647371949b3e85f74809d0ec2d0db; full suite and Android NOT RUN",
+    "consent_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-m0nyudnr",
+    "short_sha_attempt": "Abbreviated base selected full scope; interrupted without an outcome; logs %LOCALAPPDATA%/Temp/pc1x-checks-m14wvltf"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-096-git-integration.md",
+      "storage": "git",
+      "bytes": 1573,
+      "sha256": "72ca23073f191b412fcd9410b7b29a695ec381c0d428af6c8c12b0a216d0cf8b"
+    },
+    {
+      "path": "coordination/results/PC1X-168-pr90-original/README.md",
+      "storage": "git",
+      "bytes": 806,
+      "sha256": "3ee1a9ad2fc37192107407809b707b857422929dc44ccf49144cb6721b770808"
+    },
+    {
+      "path": "coordination/results/PC1X-168-pr90-original/REPORT-at-4053781.md",
+      "storage": "git",
+      "bytes": 2318,
+      "sha256": "5538cac0fcfe2fa1e5c93c6227a92140eb6253569a00e14a37bdf7be09a2274c"
+    },
+    {
+      "path": "coordination/results/PC1X-168-pr90-original/manifest-at-4053781.json",
+      "storage": "git",
+      "bytes": 1620,
+      "sha256": "e95067edae89663314451fd7f598d7eb905891b0650fe511406dc537a9caa006"
+    },
+    {
+      "path": "tools/dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 7408,
+      "sha256": "48c316a0f1b9cb6df1104aca5553a5c387aee3694cf48d9b7fb3d634289c71de"
+    },
+    {
+      "path": "tests/test_dsp_observed_domain.py",
+      "storage": "git",
+      "bytes": 8023,
+      "sha256": "c5a6ab4f8528858617dc76dcbaa89c7539df018bf1c1af9814db0b81a0104a69"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-096/REPORT.md",
+      "storage": "git",
+      "bytes": 5276,
+      "sha256": "faa98b60b45a7645aa7c54b9013a6d83b955f2c333f6ed33e0387aececdfe8ba"
+    },
+    {
+      "path": "coordination/reviews/C-PC1X-096.md",
+      "storage": "git",
+      "bytes": 998,
+      "sha256": "d967e95bb80c8a7539b1790194005a7c76a96cfcf9287e95987e44f96d269c03"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/ResearchLayerViewTest.kt",
+      "storage": "git",
+      "bytes": 9695,
+      "sha256": "d9022f52dd87f0178691ae2a31c8918975db8d1582104226c8a6c271b0c91a5f"
+    },
+    {
+      "path": "android/app/src/androidTest/java/it/giuseppe/pc1xcontrol/ui/SoundInspectionPanelTest.kt",
+      "storage": "git",
+      "bytes": 15023,
+      "sha256": "d83e54804f75904d06fb6a95bd1085f5b65273051f4b21695a6464c1cc2a38f9"
+    }
+  ],
+  "integration_merge_commit": "d149adb2f08e338cadda92af6a78fcffeab0bf6f"
+}

@@ -1,0 +1,124 @@
+{
+  "task": "C-PC1X-094",
+  "base": "b7e48e598af9bf2b26bebd6c98e3d7808ea23e43",
+  "preregistration_commit": "5a9b82378e12b388a9364711a34bd9216abb0a10",
+  "tested_source_commit": "533e0c1bd78ba627f180b1d7facb02db6bc49801",
+  "source_refs": [
+    "coordination/coordinator-tasks/C-PC1X-094-keymap-source-os101.md",
+    "coordination/coordinator-results/C-PC1X-094/preregistration.md",
+    "coordination/results/PC1X-108/REPORT.md",
+    "coordination/results/PC1X-108/manifest.json",
+    "coordination/results/PC1X-153/REPORT.md",
+    "coordination/results/PC1X-153/manifest.json",
+    "coordination/results/PC1X-106/REPORT.md"
+  ],
+  "local_inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "storage": "local_only",
+      "bytes": 1769472,
+      "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630",
+      "verification": "pin matched before and after the bounded probe"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/anchor-detail.json",
+      "storage": "local_only",
+      "bytes": 7709,
+      "sha256": "bebff216b018a3929e5f5d581fce92aae6a8f3f8d62645ac09441d5941574659",
+      "verification": "pin matched before and after; existing family-133 reader anchor"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-108/replay-chain.json",
+      "storage": "local_only",
+      "sha256": "7143688e80def59497cf097ae6d1b835701d2e5d12175a15e293534f81df2e6d",
+      "verification": "pin matched; not replayed or used to infer an OS 1.01 caller"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-108/details.json",
+      "storage": "local_only",
+      "sha256": "613dd99db9c1e9a3d70b53d484ee2399769f891eeadfabd8e98a226d2a161045",
+      "verification": "pin matched; three prior witnesses retained as context, not evaluated without a root"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725",
+      "verification": "pin matched before and after; context only, no OS 2.02 scan"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-094/xref-probe.py",
+      "storage": "local_only",
+      "role": "bounded anchor reproduction and local reference probe",
+      "bytes": 2927,
+      "sha256": "617aecc0c72c81620db10b4f24546686a7fdd3a014064348cd971e6e1320ddbf"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-094/xref-probe.json",
+      "storage": "local_only",
+      "role": "aggregate probe output; no addresses or disassembly published",
+      "bytes": 376,
+      "sha256": "9a4b77df2ca79e9f4d32e46258d59e0f846ffc91abe54baea9d556679ee89104"
+    }
+  ],
+  "results": {
+    "status": "NO_GO_NO_UNIQUE_CALLER_WITHIN_PREREGISTERED_BOUND",
+    "reader_anchor_reproduced": true,
+    "reader_instruction_count_redecoded": 15,
+    "bounded_reference_window_bytes": 256,
+    "recognized_absolute_jsr_references": 0,
+    "recognized_short_or_word_bsr_references": 0,
+    "xref_forms_exhaustive": false,
+    "unique_caller_or_root_identified": false,
+    "new_root_instructions_traced": 0,
+    "candidate_program_field_to_lookup": "NOT_VERIFIED",
+    "three_witnesses_and_semantic_negative_controls": "NOT_RUN_NO_ROOT",
+    "family_133_means_keymap": false,
+    "editing_authorized": false,
+    "firmware_execution_or_replay": 0,
+    "physical_operations": 0
+  },
+  "verification": {
+    "input_pins": "PASS before and after bounded probe",
+    "probe": "PASS for reproducing the existing reader anchor; NO-GO for identifying a unique caller within the fixed scope",
+    "gate_command": "python tools/run_task_checks.py --base b7e48e598af9bf2b26bebd6c98e3d7808ea23e43",
+    "gate_commit_tested": "533e0c1bd78ba627f180b1d7facb02db6bc49801",
+    "gate": "PASS 3/3; metadata-only",
+    "metadata_json": "PASS",
+    "coordination_queue": "PASS 3/3",
+    "coordinator_queue": "PASS 4/4",
+    "full_suite": "NOT RUN (metadata-only diff)",
+    "android": "NOT RUN (metadata-only diff)",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-des2rome",
+    "self_review": true,
+    "independent_review": false,
+    "ci_emulator_hardware_midi": "NOT RUN"
+  },
+  "artifact_hashing": "Git artifact sizes and SHA-256 are calculated after CRLF-to-LF normalization",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-094-keymap-source-os101.md",
+      "storage": "git",
+      "bytes": 4165,
+      "sha256": "c2582dd1780658bf437ab8a660f3d56f747d2269ed4c3fab4bcb7610f7783c77"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-094/preregistration.md",
+      "storage": "git",
+      "bytes": 2388,
+      "sha256": "ceaa6b2601431dcf74dfc4a201cfc8346b5cb6a5eafd19c09544d9c921e2fa03"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-094/REPORT.md",
+      "storage": "git",
+      "bytes": 1835,
+      "sha256": "47718607b431a3e330474d3bfa5e0bf238cace40e41c2d9e5a6d662427937b4e"
+    },
+    {
+      "path": "coordination/coordinator-queue.json",
+      "storage": "git",
+      "bytes": 70619,
+      "sha256": "3f832e2abdb16ac71e189a6f52176b45f7dc0dee0f73038e9955fadd586c7fc0"
+    }
+  ]
+}

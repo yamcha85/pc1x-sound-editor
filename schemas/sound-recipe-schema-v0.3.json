@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC1X Sound Recipe - research handoff v0.3",
+  "description": "Research-only recipe with explicit layer or program-common scope; no editing capability is implied.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target",
+    "name",
+    "installability",
+    "source_program",
+    "parameters",
+    "evidence"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "os_version"
+      ],
+      "properties": {
+        "model": {
+          "const": "Kurzweil PC1X"
+        },
+        "os_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "\\S"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "installability": {
+      "const": "research_only"
+    },
+    "source_program": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "layer_count"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 of the complete source frame bytes; establishes byte identity only."
+        },
+        "layer_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        }
+      }
+    },
+    "resource_dependencies": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "description": "Sound ROM, expansion ROM, base program or other dependencies, if verified."
+    },
+    "parameters": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "value",
+          "evidence_status",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "pattern": "\\S"
+          },
+          "value": {
+            "type": [
+              "integer",
+              "number",
+              "string",
+              "boolean"
+            ]
+          },
+          "units": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "minimum": {
+            "type": "number"
+          },
+          "maximum": {
+            "type": "number"
+          },
+          "evidence_status": {
+            "enum": [
+              "hypothesis",
+              "documented",
+              "observed_on_device"
+            ]
+          },
+          "evidence_ref": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "layer_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Recipe-declared zero-based layer index; not a verified semantic mapping."
+          },
+          "scope": {
+            "enum": [
+              "layer",
+              "program_common"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "scope": {
+                  "const": "layer"
+                }
+              },
+              "required": [
+                "scope"
+              ]
+            },
+            "then": {
+              "required": [
+                "layer_index"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "scope": {
+                  "const": "program_common"
+                }
+              },
+              "required": [
+                "scope"
+              ]
+            },
+            "then": {
+              "not": {
+                "required": [
+                  "layer_index"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "sysex_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "object_type": {
+          "type": "string"
+        },
+        "object_id": {
+          "type": "integer"
+        },
+        "checksum_verified": {
+          "type": "boolean"
+        },
+        "roundtrip_verified": {
+          "type": "boolean"
+        },
+        "device_import_verified": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

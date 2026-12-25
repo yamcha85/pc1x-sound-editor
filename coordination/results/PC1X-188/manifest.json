@@ -1,0 +1,91 @@
+{
+  "task": "PC1X-188",
+  "task_start_commit": "7ea619665b4ff00fff8e66176ece63ed181d8242",
+  "claim_commit": "112f59b",
+  "tested_source_commit": "fb52b39215eeb4db53ff8016be467e90768896a2",
+  "result_commit": "fb52b39215eeb4db53ff8016be467e90768896a2",
+  "branch": "codex/pc1x-188-fx-recipe-scope",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "recipe_version": "0.3",
+    "report_version": "0.2",
+    "can_apply": false,
+    "device_write": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base 7ea619665b4ff00fff8e66176ece63ed181d8242",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "python": "566 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-t8aj0vxt",
+    "previous_failure": "f8a17e2 Android compilation failure, fixed in fb52b39",
+    "ci_runtime_hardware": "NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on 483be6dbdb9bf09fa0043045799ef2f1bcc34317; full suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-_80rjues"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-188-recipe-fx-scope.md",
+      "storage": "git",
+      "bytes": 1571,
+      "sha256": "919e2cc952d315e27e0d6707d32d74e8829a7f97472088b5ce9c32bbf3a2aa7e"
+    },
+    {
+      "path": "schemas/sound-recipe-schema-v0.3.json",
+      "storage": "git",
+      "bytes": 4907,
+      "sha256": "590fbe59aa2082914b1ba9ecd8d9660db96e77517bf457bca6a74557d122b8b2"
+    },
+    {
+      "path": "schemas/sound-recipe-preflight-report-v0.2.json",
+      "storage": "git",
+      "bytes": 8381,
+      "sha256": "b64281e281f6aec708ac5963a6dcea831410de34b51320c04715c9c2fe2e9f7a"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspector.kt",
+      "storage": "git",
+      "bytes": 8194,
+      "sha256": "87690fdf0feadecf3eda77bb2fc2aa48263fbc773be45b271ee68a4072b33c92"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreview.kt",
+      "storage": "git",
+      "bytes": 21154,
+      "sha256": "1328077dcc705b123371530ae42f74bdab0d39e8b9ef637df946eb8812cb86a2"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "storage": "git",
+      "bytes": 37462,
+      "sha256": "334e87f94ca431b69776a4887199b1242771d192a5bf18e5fd5f791b2c735585"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreviewTest.kt",
+      "storage": "git",
+      "bytes": 33957,
+      "sha256": "caec22047419d90ecf711db004f0838bad40f5f77c3c8c2623cd275177c679d8"
+    },
+    {
+      "path": "tests/test_sound_recipe_schema_v03.py",
+      "storage": "git",
+      "bytes": 3706,
+      "sha256": "96794ebac0ae4971d1fd93d40591277f759d22ffa176be70f3cc004ab753e699"
+    },
+    {
+      "path": "coordination/results/PC1X-188/REPORT.md",
+      "storage": "git",
+      "bytes": 2012,
+      "sha256": "7dd2f3dc7c44fb6a8541725ad69344062a67e5fb2239de5efde3deba3cf7fcb8"
+    },
+    {
+      "path": "coordination/reviews/PC1X-188.md",
+      "storage": "git",
+      "bytes": 491,
+      "sha256": "d1cab70a2e22c992d488df619eb5280aa8184d5650b01167f65f40450402daa4"
+    }
+  ]
+}

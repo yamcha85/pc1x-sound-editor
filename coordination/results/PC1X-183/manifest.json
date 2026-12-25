@@ -1,0 +1,95 @@
+{
+  "task": "PC1X-183",
+  "title": "Preview locale e bloccata di ricette research_only",
+  "base_main": "3b7975cfcf26ff1257ef78844287fa892bd12179",
+  "task_start_commit": "c0c38396303472b1df82d66bfb5154bfb966cd89",
+  "claim_commit": "ee63bfdf21200f51f69edb59b8a7178f35b045e1",
+  "implementation_commits": [
+    "a351266dea4fa0a1a5e8fc35f5b462102f065413",
+    "71faeb68f570047b06a809f798a0f6b2adf055c5",
+    "ce2d39d904b3d90ab385ef775abd37cebedd35c9"
+  ],
+  "result_commit": "ce2d39d904b3d90ab385ef775abd37cebedd35c9",
+  "tested_source_commit": "ce2d39d904b3d90ab385ef775abd37cebedd35c9",
+  "repository_gate_commit": "7053a49efe2c57447813b1b69ec763354de1b762",
+  "branch": "codex/pc1x-183-research-recipe-preview",
+  "pull_request_status": "Not published; PR status unverified because gh CLI was unavailable.",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "schema": "sound-recipe-schema.json v0.1",
+    "accepted_installability": "research_only only",
+    "recipe_fixture": "Synthetic test data; no real recipe was imported.",
+    "known_catalog_ids": "Candidate match only; remain candidate_read_only with existing missing_proof note.",
+    "unknown_ids": "Retained and marked unmapped; no proof requirement inferred.",
+    "can_apply": false,
+    "semantic_or_raw_diff": "NOT IMPLEMENTED; current values and codec/semantics are unverified.",
+    "allowlist_or_offline_codec_modified": false,
+    "hardware_write_midi_sysex_install_used": false,
+    "branch_published": false
+  },
+  "verification": {
+    "gate_command": "python tools/run_task_checks.py --base c0c38396303472b1df82d66bfb5154bfb966cd89",
+    "gate": "PASS 12/12, full scope.",
+    "gate_head": "7053a49efe2c57447813b1b69ec763354de1b762",
+    "gate_working_tree": "dirty=false",
+    "python_tests": "PASS; tests=554; skipped=2.",
+    "android": "PASS :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest. No emulator or device run.",
+    "logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-t8w9na7g",
+    "android_sdk_environment": "ANDROID_HOME set for the gate process only; no local.properties committed."
+  },
+  "limits": [
+    "The repository has a PC1X-149 brief, not a recipe JSON; tests use synthetic fixtures conforming to the recipe schema.",
+    "Recipe OS, value, evidence, range and SysEx metadata are untrusted claims, not device readback or proof.",
+    "Catalog ID matches do not establish parameter semantics, domain or editability; unknown IDs remain unmapped.",
+    "No current Program comparison, semantic/raw diff, staged edit, serializer, exportable Program or TX is provided.",
+    "No emulator, tablet, hardware, MIDI/SysEx, install or write test was performed.",
+    "PC1X-054 remains blocked; PC1X-098/099 and PC1X-070 remain suspended by owner preference."
+  ],
+  "next_step": "A semantic/raw diff or edit requires independently established current values, codec, parameter meaning/domain and write capability for the exact Program, algorithm and OS context.",
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines) for repository files.",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-183-research-recipe-preview.md",
+      "storage": "git",
+      "bytes": 3999,
+      "sha256": "e17f5233269907b098da80752fb88f19e503daabea5d5652927357b159d91399"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreview.kt",
+      "storage": "git",
+      "bytes": 9144,
+      "sha256": "ab3611f7f18a5d93d5a08d6a9304d4dab7c96bec70036bc8aaf91a89f3e74af0"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/ParameterCatalogPanel.kt",
+      "storage": "git",
+      "bytes": 30122,
+      "sha256": "3403778f805d1bb3b2b5bd05771608d0eacbc8e2bdb35a2407f49709ee406d97"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/SoundRecipePreviewTest.kt",
+      "storage": "git",
+      "bytes": 6246,
+      "sha256": "68f8ade5a32818369816a300ff449d84b239104e90de8577460cc2f5525698d6"
+    },
+    {
+      "path": "coordination/results/PC1X-183/REPORT.md",
+      "storage": "git",
+      "bytes": 2174,
+      "sha256": "ed2e00fa91a71dfaa1d72e27e07ad08cfc0ba4a55e605198e5d3decbc02a6b99"
+    },
+    {
+      "path": "coordination/reviews/PC1X-183.md",
+      "storage": "git",
+      "bytes": 1444,
+      "sha256": "634164aa4159896a5f961c55aae61b1e6916d017e6b2cf6ab3abb8a26122889b"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 213231,
+      "sha256": "899184f465cbcc21911e4767836410c89a2d5d08ec56f4bd4c85076af0a0a14e"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ from tools.assess_sound_feasibility import ATTACK, KEYMAP, SCHEMAS, assess
 from tools.inspect_sound import FACTORY, FACTORY_101, FACTORY_101_SHA256, catalog_fields, extend_layer, layer_profile
 from tools.pc1x_discovery.engine import strict_load
 from tools.pc1x_discovery.frq_firmware_anchor import PC1_SHA
+from tools.sound_inspection_extended import ALGORITHM, DSP1, DSP2
 from tools.plan_sound_recipe import BriefError
 
 LOCAL_SOLAR = (Path(os.environ["LOCALAPPDATA"]) / "Pc1xResearch/PC1X-161/Solar-Lead.json"
@@ -52,6 +53,32 @@ class SoundFeasibilityTest(unittest.TestCase):
         self.assertIn("PC2-only", by_id[ATTACK]["evidence"])
         self.assertEqual(by_id[ATTACK]["feasibility"]["semantics"], "unproven")
         self.assertIn("grants no editing permission", out["identity_scope"])
+        self.assertTrue(all(row["status"] == "unknown" and not row["editing_authorized"]
+                            for donor in out["donor_observations"] for row in donor["dsp_advisory"]))
+
+    def test_published_dsp_advisory_in_donor_preview_is_consultive(self):
+        self.brief["constraints"]["os_version"] = "1.01"
+        for doc in self.profiles:
+            program = doc["program"]
+            program.update(format=FACTORY_101, os="1.01", input_sha256=FACTORY_101_SHA256)
+            for layer in program["layers"]:
+                for field in layer["fields"].values():
+                    field["context"].update(format=FACTORY_101, os="1.01")
+                for field_id, value in zip((ALGORITHM,DSP1,DSP2),(1,2,60)):
+                    layer["fields"][field_id]["evidence_class"] = "raw"
+                    layer["fields"][field_id]["raw"] = {
+                        "status": "known", "value": value, "evidence": ["synthetic fixture"]
+                    }
+        before=copy.deepcopy(self.profiles)
+        out=self.assessment()
+        self.assertEqual(before,self.profiles)
+        self.assertTrue(all(not row["authorized"] for row in out["proposal"]))
+        for donor in out["donor_observations"]:
+            advisory=donor["dsp_advisory"][0]
+            self.assertEqual("observed",advisory["status"])
+            self.assertEqual([25,99],advisory["joint_support_bounds"])
+            self.assertEqual("unknown",advisory["compatibility"])
+            self.assertFalse(advisory["editing_authorized"])
 
     def test_unknown_os_is_blocked(self):
         self.brief["constraints"]["os_version"] = "UNKNOWN"

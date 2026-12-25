@@ -1,0 +1,132 @@
+{
+  "task": "PC1X-171",
+  "scope": "Static PC1 Engine Board Rev A Ver. 1 wiring and pinned PC1X OS 2.02 chip-select configuration; no installed-unit or runtime claim.",
+  "reused_results": [
+    {
+      "id": "PC1X-065",
+      "path": "coordination/results/PC1X-065/REPORT.md",
+      "tested_source_commit": "d98d9c5d0c2226ab023d1c32bb69587e1fa476ed",
+      "claim_used": "Rooted OS 2.02 CSBOOT/CS0 Flash, CS3 SRAM and CS8 ASIC windows; bounded limitations retained."
+    },
+    {
+      "id": "PC1X-123",
+      "path": "coordination/results/PC1X-123/REPORT.md",
+      "tested_source_commit": "c9480096044a24ae01a1fe2b53273f4f6ad11de4",
+      "claim_used": "LISA caller guard and runtime context remain UNKNOWN."
+    },
+    {
+      "id": "PC1X-135",
+      "path": "coordination/results/PC1X-135/REPORT.md",
+      "tested_source_commit": "ba3001c792f03bed0daf1d8bf117e34b883da279",
+      "claim_used": "PC1 schematic signal connectivity; PC2 remains comparison only."
+    },
+    {
+      "id": "PC1X-141",
+      "path": "coordination/results/PC1X-141/REPORT.md",
+      "tested_source_commit": "0300fd581f749f02a41fe055920e1ee214bb4371",
+      "claim_used": "PIT callback/voice descriptor identity and scheduling remain unresolved."
+    },
+    {
+      "id": "PC1X-163",
+      "path": "coordination/results/PC1X-163/REPORT.md",
+      "tested_source_commit": "83743ebb9773601ac61ce5a393a9f2b88e51dda1",
+      "claim_used": "OS 1.01/2.02 Program records are compared; this does not establish OS 1.01 hardware map."
+    }
+  ],
+  "sources": [
+    {
+      "id": "pc1-engine-board",
+      "title": "Young Chang PC1 Engine Board",
+      "url": "https://www.kevinchant.com/uploads/7/1/0/8/7108231/pc1x_engine.pdf",
+      "version": "Rev A Ver. 1, 2003-06-30",
+      "reference": "Sheets 1-5; particularly sheets 1-2 for CPU, chip selects, decoder and SRAM",
+      "access": "Original schematic independently checked from local PC1X-065 archive; URL availability was previously reported as inaccessible.",
+      "storage": "local_only",
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/pc1x_engine.pdf",
+      "bytes": 151208,
+      "sha256": "4c7ae6eb07fb30fed29196b9ff62361020318c7266fb4f2648830bcec7e6abb5",
+      "role": "Primary board wiring evidence; does not establish the user's physical revision or jumper setting."
+    },
+    {
+      "id": "pc1x-block-diagram",
+      "title": "PC1X Block Diagram and Cable Connection",
+      "url": "https://www.kevinchant.com/uploads/7/1/0/8/7108231/pc1_block_diagram_and_cable_connection.pdf",
+      "version": "PC1X diagram, page 1",
+      "reference": "Page 1",
+      "storage": "local_only",
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/pc1_block.pdf",
+      "bytes": 51391,
+      "sha256": "d2a5b9df9b6ec97c7140d6b4a590b94eab229c14dd93ee05e293424418db8853",
+      "role": "Board identity/context only."
+    },
+    {
+      "id": "mc68331-technical-summary",
+      "title": "Motorola MC68331 Technical Summary",
+      "url": "https://www.nxp.com/docs/en/data-sheet/MC68331TS.pdf#page=29",
+      "version": "MC68331TS/D Rev. 2",
+      "reference": "§3.5.2-3.5.4, chip selects and external bus",
+      "storage": "local_only",
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/MC68331TS.pdf",
+      "bytes": 1002852,
+      "sha256": "e840bc8f8941b7efa897298e8456cce3b786cee81f325224c9f200f758027a71",
+      "role": "CPU bus and chip-select interpretation; board routing comes from the PC1 schematic."
+    },
+    {
+      "id": "mc68331-user-manual",
+      "title": "Motorola MC68331 User's Manual",
+      "url": "https://www.nxp.com/docs/en/data-sheet/MC68331UM.pdf#page=93",
+      "version": "©1996",
+      "reference": "§§4.2.1 and 4.8.1; see PC1X-065 source audit",
+      "storage": "local_only",
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/MC68331UM.pdf",
+      "bytes": 2780887,
+      "sha256": "d5d71f87309b4d8d5a5af76b9bff79ed82b3a58dd697f513ebeedca9f1ec17eb",
+      "role": "CPU internal chip-select configuration context."
+    },
+    {
+      "id": "pc1x-os-202-archive",
+      "title": "Official PC1X OS 2.02 archive",
+      "url": "https://kurzweil.com/wp-content/uploads/2019/10/PC1X_COMB202.zip",
+      "version": "OS 2.02",
+      "reference": "Pinned image used by PC1X-065; firmware and ROM data are not included in this repository.",
+      "storage": "local_only",
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd",
+      "role": "Static code evidence for one OS 2.02 chip-select configuration only."
+    },
+    {
+      "id": "ak4382-datasheet",
+      "title": "AKM AK4382 112dB 192kHz 24Bit 2ch DAC",
+      "url": "https://www.alldatasheet.com/html-pdf/54941/AKM/AK4382/145/3/AK4382.html",
+      "version": "MS0034-E-00, July 2000",
+      "reference": "Pages 3 and 10; pin/function and audio interface",
+      "additional_urls": [
+        "https://www.alldatasheet.net/html-pdf/54941/AKM/AK4382/495/10/AK4382.html"
+      ],
+      "role": "Pin direction corroboration reused from PC1X-135; does not establish PC1X runtime format."
+    },
+    {
+      "id": "pc2-service-manual-negative-control",
+      "title": "Kurzweil PC2 Series Service Manual",
+      "url": "https://civade.com/AudioPro/Kurzweil/Kurzweil_PC2_Series_Service_Manual.pdf",
+      "version": "©2004; schema 021197 Rev D V4, 2000-09-19",
+      "reference": "p. 2-4 (PDF 22), sheets 7-4 and 7-5 (PDF 106-107)",
+      "role": "PC2-only negative comparison; not evidence for PC1X mappings."
+    }
+  ],
+  "local_evidence_artifact": {
+    "id": "pc1x-065-memory-edges",
+    "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-065/memory-edges-v2.json",
+    "storage": "local_only",
+    "bytes": 3841,
+    "sha256": "b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f",
+    "use": "Pinned aggregate windows only; raw data stays local."
+  },
+  "nonclaims": [
+    "No physical board or J2 setting inspected",
+    "No PC1X device or runtime access attempted",
+    "No PC2 behavior transferred to PC1X",
+    "No register semantics, audio effect, scheduling or write permission inferred"
+  ]
+}

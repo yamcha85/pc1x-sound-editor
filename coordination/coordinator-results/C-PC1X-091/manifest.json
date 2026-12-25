@@ -1,0 +1,133 @@
+{
+  "task": "C-PC1X-091",
+  "base": "7fbbb5e62b50e8cdb9c5a2b42cdf579edbcf6e20",
+  "preregistration_commit": "37eb169cda314cd5adb6cafe1379927bdbee93e0",
+  "tested_source_commit": "37eb169cda314cd5adb6cafe1379927bdbee93e0",
+  "source_refs": {
+    "PC1X-140": "coordination/results/PC1X-140/REPORT.md",
+    "PC1X-153": "coordination/results/PC1X-153/REPORT.md",
+    "PC1X-154": "coordination/results/PC1X-154/REPORT.md",
+    "PC1X-158": "coordination/results/PC1X-158/REPORT.md",
+    "PC1X-064": "coordination/results/PC1X-064/REPORT.md"
+  },
+  "local_inputs": [
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/firmware.bin",
+      "storage": "local_only",
+      "bytes": 1769472,
+      "sha256": "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-063/firmware.bin",
+      "storage": "local_only",
+      "bytes": 2031616,
+      "sha256": "36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-061/PC1X_COMB202.zip",
+      "storage": "local_only",
+      "bytes": 1082834,
+      "sha256": "648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-064/object-provenance-final.json",
+      "storage": "local_only",
+      "bytes": 327080,
+      "sha256": "58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_native.json",
+      "storage": "local_only",
+      "bytes": 5653,
+      "sha256": "ba4b023bf5faf886671efe06e0b52179e58605e065ac1df07093678e8b80d5a4"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-140/env_reader.py",
+      "storage": "local_only",
+      "bytes": 6594,
+      "sha256": "8ab07968d788ba63ec50761ed10540cb9d1bbed01a5430921a64e27adcecd8c6"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-153/verify-anchors.py",
+      "storage": "local_only",
+      "bytes": 4536,
+      "sha256": "7e9e03f6193fcbcbbb65982fa5bf09c5ae835e103ee14ea1aa5fe1b0b8adf1f3"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/C-PC1X-091/anchor-selection.json",
+      "storage": "local_only",
+      "state": "present; fingerprint content not committed"
+    }
+  ],
+  "results": {
+    "status": "NO_GO_OS101_ROOTED_TRACE_LIMIT",
+    "os202_reconstruction_matches_pinned_image": true,
+    "source_tag20_registration_to_handler_matches": 1,
+    "selected_source_anchors": 3,
+    "source_anchors_unique": 3,
+    "os101_anchor_matches_unique": 3,
+    "common_relocation_between_images": true,
+    "negative_controls_passed": 6,
+    "os101_rooted_trace_instruction_limit": 80,
+    "os101_trace_limit_reached_with_pending_path": true,
+    "os101_cursor_to_tag_offsets_plus3_plus12_closed": false,
+    "runtime_link_verified": false,
+    "semantics_units_compatibility_writability": "UNKNOWN",
+    "allowlist_promotions": 0,
+    "editing_authorized": false,
+    "replays": 0,
+    "physical_operations": 0
+  },
+  "verification": {
+    "selection_command": "PC1X-062 research venv Python coordination/coordinator-results/C-PC1X-091/audit_envctrl_os101.py --mode freeze-selection",
+    "selection_result": "READY; 6 source inputs verified; 3 source anchors unique in OS 2.02",
+    "audit_command": "PC1X-062 research venv Python coordination/coordinator-results/C-PC1X-091/audit_envctrl_os101.py --mode audit",
+    "audit_result": "NO_GO, reason OS101_TRACE_LIMIT_REACHED; aggregate output only",
+    "synthetic_test_command": "PC1X-062 research venv Python -m unittest discover -s tests -p test_c_pc1x_091_envctrl_audit.py -v",
+    "synthetic_test_result": "PASS 6/6",
+    "gate_command": "python tools/run_task_checks.py --base 7fbbb5e62b50e8cdb9c5a2b42cdf579edbcf6e20",
+    "gate_initial_attempt": "FAIL 11/12 because ANDROID_HOME was unset; no local.properties",
+    "gate_remedy": "Reran with transient ANDROID_HOME pointing to the existing local Android SDK; checkout unchanged",
+    "gate_final": "PASS 12/12 on tested_source_commit",
+    "python_tests": "550 passed, 2 skipped",
+    "android": "PASS: testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "gate_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-bg79mso6",
+    "ci": "NOT CHECKED",
+    "hardware_midi_installation_emulator_audio": "NOT RUN",
+    "self_review": true,
+    "independent_review": false
+  },
+  "artifact_hashing": "Git artifact sizes and SHA-256 are calculated after CRLF-to-LF normalization",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-091-os101-envctrl-registration.md",
+      "storage": "git",
+      "bytes": 4788,
+      "sha256": "6bd695a9426f8c2af73a65e1341682de9a7b0ecd8b061b92b6d6fb48a00af8d0"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-091/preregistration.md",
+      "storage": "git",
+      "bytes": 2654,
+      "sha256": "b15189661816cc0a06a990967bf36c85572fcdb3b028eb6e24fe877d31786760"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-091/audit_envctrl_os101.py",
+      "storage": "git",
+      "bytes": 18299,
+      "sha256": "2b2fc32f67eddffc888a9d6ad7ec0dc7e8777c4848f575d7012ab310eb51841d"
+    },
+    {
+      "path": "tests/test_c_pc1x_091_envctrl_audit.py",
+      "storage": "git",
+      "bytes": 3049,
+      "sha256": "1fb4a0f5213def91413df6fef77a6b87ce04e0542cf3b569cf508bc22d5580ab"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-091/REPORT.md",
+      "storage": "git",
+      "bytes": 2230,
+      "sha256": "c883e0697ddf23926525c171c599e2b824823371d8040078d657a6aa0a6f6a3d"
+    }
+  ]
+}

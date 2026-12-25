@@ -1,0 +1,116 @@
+{
+  "task": "PC1X-182",
+  "title": "Collegamento statico della tabella LFO1 in PC1X OS 1.01",
+  "task_start_commit": "fedd9ee0fa83b1d5f81a8b797e10b6e6e82fd448",
+  "claim_commit": "f4cd46dfe3c75a33f64754716812c36f6f37a4b3",
+  "result_commit": "c4806c5989ddc597e2b61a7f7e9c630905e44923",
+  "implementation_commits": [],
+  "tested_source_commit": "c4806c5989ddc597e2b61a7f7e9c630905e44923",
+  "repository_gate_commit": "c4806c5989ddc597e2b61a7f7e9c630905e44923",
+  "branch": "codex/pc1x-182-os101-lfo-table-binding",
+  "pull_request_status": "Local branch not published; PR status UNVERIFIED.",
+  "results": {
+    "status": "accepted_self_review_bounded_no_go",
+    "independent_review": false,
+    "input_hashes_verified_before_and_after": true,
+    "targeted_search": {
+      "candidate_table_pointer_occurrences_os101": 3,
+      "candidate_table_pointer_occurrences_os202": 0,
+      "adjacent_pointer_minus_two_occurrences_os101": 0,
+      "adjacent_pointer_plus_two_occurrences_os101": 0,
+      "byte_reversed_pointer_occurrences_os101": 3,
+      "word_swapped_pointer_occurrences_os101": 3,
+      "a5_slot_instruction_form_candidates_per_firmware": 6,
+      "adjacent_a5_field_minus_two_candidates_os101": 0,
+      "adjacent_a5_field_plus_two_candidates_os101": 1
+    },
+    "candidate_contexts_examined": 2,
+    "instructions_per_context": 6,
+    "distinct_instruction_sites_per_firmware": 12,
+    "registration_contexts_match_between_images": true,
+    "indirect_call_target_resolved": false,
+    "static_link_to_candidate_table_unique": false,
+    "no_go_reason": "Pointer byte patterns are non-unique; both examined contexts obtain the stored value from an unresolved indirect call.",
+    "runtime_firmware_emulation_device": "NOT USED",
+    "sound_semantics_or_editability_promoted": false,
+    "hardware_write_midi_sysex_or_install_used": false,
+    "branch_published": false
+  },
+  "verification": {
+    "bounded_local_xref_and_context_audit": "Input hashes unchanged; two contexts, 12 instruction sites per firmware, within 80-instruction budget; no whole-image disassembly.",
+    "gate_command": "python tools/run_task_checks.py --base fedd9ee0fa83b1d5f81a8b797e10b6e6e82fd448",
+    "gate": "PASS 3/3 metadata checks; metadata-only; full-suite NOT RUN; Android NOT RUN.",
+    "gate_head": "c4806c5989ddc597e2b61a7f7e9c630905e44923",
+    "gate_working_tree": "dirty=false",
+    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-ncw31dfi",
+    "delivery_metadata_gate": {
+      "command": "python tools/run_task_checks.py --base fedd9ee0fa83b1d5f81a8b797e10b6e6e82fd448",
+      "result": "PASS 3/3; metadata-only; full-suite NOT RUN; Android NOT RUN.",
+      "head": "b797321dbbad3d1e3c84bcf8afd8c4a5ac96df2f",
+      "working_tree": "dirty=false",
+      "logs": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-rhwh7hv9"
+    },
+    "full_suite": "NOT RUN: focused metadata/documentation path.",
+    "android": "NOT RUN: no application changes."
+  },
+  "limits": [
+    "A bounded NO-GO means the static link was not established within this task; it does not prove that no runtime link exists.",
+    "The indirect A4 call and D0 provenance remain unresolved; no additional root was examined.",
+    "The result does not prove Shape 20 runtime selection in OS 1.01, installed OS, sound meaning, domain, compatibility or write capability.",
+    "No allowlist, catalog, Android UI, codec, writer or serializer was changed.",
+    "No firmware execution, replay, emulator/device, installable payload, MIDI/SysEx, write or physical test was performed.",
+    "PC1X-054 remains blocked; PC1X-098/099 and PC1X-070 remain suspended by owner preference."
+  ],
+  "next_step": "Do not extend this unresolved root without a new independent anchor and a separately bounded task. Keep LFO candidates read-only and prioritize a distinct offline-editor gap.",
+  "newline_hash_convention": "SHA-256 and byte count use Git blob content (LF newlines) for repository files.",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-182-os101-lfo-table-binding.md",
+      "storage": "git",
+      "bytes": 3219,
+      "sha256": "e68d6bf8c1dfa610010e09d14159c0d49e36b487e1f06325f0e2de6d1e76f0f2"
+    },
+    {
+      "path": "coordination/results/PC1X-182/REPORT.md",
+      "storage": "git",
+      "bytes": 2513,
+      "sha256": "826c6ce99f6fafd82b96333340e7b7d7237d9a284572be5b98a5dd445c14c52b"
+    },
+    {
+      "path": "coordination/reviews/PC1X-182.md",
+      "storage": "git",
+      "bytes": 978,
+      "sha256": "eb04fb78011b43f66a6fbe8d20b3b6f331b0727117993ca53388d44bfc2025bd"
+    },
+    {
+      "path": "coordination/queue.json",
+      "storage": "git",
+      "bytes": 211864,
+      "sha256": "b3f7a006b2ef1dec21657b087a24f368b23f148c9b1f626aee91975ddbd6ffe6"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-182/xref-controls.py",
+      "storage": "local_only",
+      "bytes": 4215,
+      "sha256": "c2c33adc6f58fcbc19238ef043f38319a8ebc15b347286c95eece3d85a4c6b93"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-182/xref-controls-summary.json",
+      "storage": "local_only",
+      "bytes": 4450,
+      "sha256": "1519b698cdbad8d337688b5f206df7f3e41119a636fc867670cdc7c223d93757"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-182/context.py",
+      "storage": "local_only",
+      "bytes": 3053,
+      "sha256": "f746720220adf92c06bbfbb538f3db72021653bfae16866629ad5791b8e4edd1"
+    },
+    {
+      "path": "%LOCALAPPDATA%/Pc1xResearch/PC1X-182/context-summary.json",
+      "storage": "local_only",
+      "bytes": 5230,
+      "sha256": "69c980b948fc5d79e86f0b08c68bd496d4935d85ed54c02bda89d49b68ffcf52"
+    }
+  ]
+}

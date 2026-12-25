@@ -1,0 +1,58 @@
+{
+  "task": "PC1X-189",
+  "task_start_commit": "908c722f2dee68cfd3407972de49b24a4919661b",
+  "claim_commit": "cd6c521",
+  "tested_source_commit": "101db166db2e31aa303aafb5c301633f5413eb92",
+  "result_commit": "101db166db2e31aa303aafb5c301633f5413eb92",
+  "branch": "codex/pc1x-189-dsp-provenance",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0,
+    "device_write": false
+  },
+  "verification": {
+    "focused": "9/9 PASS includes pinned local corpus",
+    "gate_command": "python tools/run_task_checks.py --base 908c722f2dee68cfd3407972de49b24a4919661b",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "python": "566 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-zg1c2nw9",
+    "ci_runtime_hardware": "NOT RUN",
+    "delivery_metadata_gate": "PASS 3/3 on 1abe3d89539708f442ccf6202119d22322c8bb1f; full suite and Android NOT RUN",
+    "delivery_metadata_logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-s1sv1ky6"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-189-dsp-provenance.md",
+      "storage": "git",
+      "bytes": 1267,
+      "sha256": "f07af8dd0cce118015fe2a09c00dd2672fb6bab76b3e10eaee23b1a413b33b0a"
+    },
+    {
+      "path": "tools/inspect_dsp_context_v013.py",
+      "storage": "git",
+      "bytes": 17451,
+      "sha256": "c01d336f13e74b979a261d7c6c34714f2acb99dbbf922413531b26c5203f61ec"
+    },
+    {
+      "path": "tests/test_inspect_dsp_domain.py",
+      "storage": "git",
+      "bytes": 8626,
+      "sha256": "83e12be5c400c8ad23b6b6e12288f39c4dec512634c7c907332fa40cfd7a86ab"
+    },
+    {
+      "path": "coordination/results/PC1X-189/REPORT.md",
+      "storage": "git",
+      "bytes": 1461,
+      "sha256": "0ca6f5a9e38fdcd37b470f9332ebdd38ebb38ccf8c50e57a9cbb3e50569892c9"
+    },
+    {
+      "path": "coordination/reviews/PC1X-189.md",
+      "storage": "git",
+      "bytes": 402,
+      "sha256": "f3fe9f8b6fe8827d779fa871c93d0c7a938a55e7b7a15c3ebd11a8cdaefc9178"
+    }
+  ]
+}

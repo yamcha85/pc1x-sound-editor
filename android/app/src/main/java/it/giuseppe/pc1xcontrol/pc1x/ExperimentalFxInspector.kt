@@ -1,41 +1,182 @@
 package it.giuseppe.pc1xcontrol.pc1x
 
-/** Read-only values from the observed 1218-byte PC1X Program body. */
+import org.json.JSONObject
+
+data class ExperimentalFxField(
+    val id: String,
+    val title: String,
+    val offset: Int,
+    val width: Int,
+    val raw: Int,
+    val referenceLabel: String?,
+    val referenceContext: String,
+    val provenance: String,
+    val dependency: String?,
+    val contextNote: String?,
+)
+
+data class ExperimentalFxRawByte(val offset: Int, val raw: Int)
+
 data class ExperimentalFxReport(
-    val fxAId: Int,
-    val fxAName: String?,
-    val fxBId: Int,
-    val fxBName: String?,
-    val routing: String?,
-    val knownParameters: List<String>,
+    val fields: List<ExperimentalFxField>,
+    val additionalRawBytes: List<ExperimentalFxRawByte>,
 )
 
 object ExperimentalFxInspector {
-    /** Returns null for unverified shapes, a candidate sum mismatch, or invalid bit packing. */
-    fun inspect(bytes: ByteArray): ExperimentalFxReport? {
-        val decoded = ExperimentalProgramBodyDecoder.decode(bytes) ?: return null
-        fun raw(offset: Int) = decoded[offset].toInt() and 0xFF
-        fun observed(value: Int, labels: Map<Int, String>) = labels[value] ?: "raw $value (unmapped)"
-        val fxA = (raw(44) shl 8) or raw(45)
-        val fxB = raw(49)
-        val parameters = mutableListOf<String>()
-        if (fxA == 200) {
-            parameters += "FX-A Mix Chorus: ${observed(raw(56), mapOf(0 to "0%", 50 to "50%", 100 to "100%"))}"
-            parameters += "FX-A Mix Delay: ${observed(raw(58), mapOf(30 to "30%", 38 to "38%"))}"
+    const val FXA_SELECTOR_ID = "fxa_selection_candidate"
+    const val FXA_CHORUS_ID = "fxa_basic_chorus_delay_mix_chorus"
+    const val FXB_REVERB_TIME_ID = "fxb_sax_chamber_reverb_time"
+
+    private val titles = mapOf(
+        FXA_SELECTOR_ID to "FX-A selector raw word candidate",
+        FXA_CHORUS_ID to "FX-A Mix Chorus raw byte candidate",
+        FXB_REVERB_TIME_ID to "FX-B Reverb Time raw byte candidate",
+    )
+    private val rawOnlyOffsets = listOf(49, 55, 58, 61, 62, 63)
+
+    internal data class RecipeReference(val context: String, val provenance: String, val dependency: String?)
+
+    internal fun recipeReferences(json: String): Map<String, RecipeReference>? = runCatching {
+        requireNotNull(parseCatalog(json)).associate { row ->
+            require(listOf(row.program, row.slot, row.effect, row.osReported, row.provenance, row.dependency ?: "").all { it.isNotBlank() })
+            row.id to RecipeReference(
+                listOf(row.program, row.slot, row.effect, "OS reported ${row.osReported}").joinToString(" · "),
+                row.provenance,
+                row.dependency,
+            )
         }
-        if (fxB == 18) {
-            parameters += "FX-B Rvrb Time: ${observed(raw(60), mapOf(5 to "1.0s", 14 to "1.9s", 20 to "3.0s", 27 to "5.0s"))}"
-            parameters += "FX-B HF Damping: ${observed(raw(61), mapOf(57 to "440Hz", 69 to "880Hz", 71 to "988Hz", 99 to "4978Hz", 119 to "15804Hz"))}"
-            parameters += "FX-B Size Scale: ${observed(raw(62), mapOf(10 to "0.50x", 20 to "1.00x", 30 to "1.50x"))}"
-            parameters += "FX-B Density: ${observed(raw(63), mapOf(10 to "0.50x", 20 to "1.00x", 30 to "1.50x"))}"
+    }.getOrNull()
+
+    /**
+     * Compares raw coordinates only with the declared evidence points in the supplied catalog.
+     * Returns null for unsupported frames or a malformed/unexpected catalog.
+     */
+    fun inspect(bytes: ByteArray, catalogJson: String): ExperimentalFxReport? {
+        val program = ExperimentalProgramInspector.inspect(bytes) ?: return null
+        val body = ExperimentalProgramBodyDecoder.decode(bytes) ?: return null
+        val observations = parseCatalog(catalogJson) ?: return null
+        val byId = observations.associateBy { it.id }
+        if (byId.keys != titles.keys) return null
+
+        fun raw(offset: Int, width: Int, endian: String): Int {
+            require(offset >= 0 && width in 1..2 && offset + width <= body.size)
+            return when {
+                width == 1 -> body[offset].toInt() and 0xFF
+                endian == "big" -> ((body[offset].toInt() and 0xFF) shl 8) or
+                    (body[offset + 1].toInt() and 0xFF)
+                endian == "little" -> (body[offset].toInt() and 0xFF) or
+                    ((body[offset + 1].toInt() and 0xFF) shl 8)
+                else -> throw IllegalArgumentException("Unsupported catalog endianness")
+            }
         }
+
+        val selector = byId.getValue(FXA_SELECTOR_ID)
+        val selectorRaw = raw(selector.offset, selector.width, selector.endian)
+        val fxBSelectorRaw = body[49].toInt() and 0xFF
+
+        val fields = observations.map { observation ->
+            val value = raw(observation.offset, observation.width, observation.endian)
+            val requiredSelector = observation.effectSelector
+            val selectorContextMatches = when (observation.id) {
+                FXA_CHORUS_ID -> requiredSelector == selectorRaw
+                FXB_REVERB_TIME_ID -> requiredSelector == fxBSelectorRaw
+                else -> true
+            }
+            val programContextMatches = observation.program == program.name
+            val contextMatches = programContextMatches && selectorContextMatches
+            val contextNote = when {
+                contextMatches -> null
+                !programContextMatches ->
+                    "UNKNOWN — declared context requires Program ${observation.program}; this frame's raw Program name candidate is ${program.name}."
+                observation.id == FXA_CHORUS_ID ->
+                    "UNKNOWN — declared context requires raw FX-A selector $requiredSelector; this frame's raw candidate word is $selectorRaw."
+                observation.id == FXB_REVERB_TIME_ID ->
+                    "UNKNOWN — declared context is ${observation.effect}; the associated context does not match this frame."
+                else -> null
+            }
+            ExperimentalFxField(
+                id = observation.id,
+                title = titles.getValue(observation.id),
+                offset = observation.offset,
+                width = observation.width,
+                raw = value,
+                referenceLabel = if (contextMatches) observation.points[value.toString()] else null,
+                referenceContext = listOf(
+                    observation.program,
+                    observation.slot,
+                    observation.effect,
+                    "OS reported ${observation.osReported}",
+                ).joinToString(" · "),
+                provenance = observation.provenance,
+                dependency = observation.dependency,
+                contextNote = contextNote,
+            )
+        }
+
         return ExperimentalFxReport(
-            fxAId = fxA,
-            fxAName = mapOf(102 to "4-Tap Delay", 200 to "Basic Chorus Delay", 335 to "Synth Distortion")[fxA],
-            fxBId = fxB,
-            fxBName = mapOf(17 to "Brass Chamber", 18 to "Sax Chamber", 21 to "Grandiose Hall")[fxB],
-            routing = mapOf(1 to "FX-A", 2 to "FX-B", 3 to "Both")[raw(55)],
-            knownParameters = parameters,
+            fields = fields,
+            additionalRawBytes = rawOnlyOffsets.map { offset ->
+                ExperimentalFxRawByte(offset, body[offset].toInt() and 0xFF)
+            },
         )
     }
+
+    private data class CatalogObservation(
+        val id: String,
+        val offset: Int,
+        val width: Int,
+        val endian: String,
+        val program: String,
+        val slot: String,
+        val effect: String,
+        val osReported: String,
+        val provenance: String,
+        val dependency: String?,
+        val points: Map<String, String>,
+    ) {
+        val effectSelector: Int?
+            get() = Regex("""^FX-[AB] (\d+) """).find(effect)?.groupValues?.get(1)?.toIntOrNull()
+    }
+
+    private fun parseCatalog(json: String): List<CatalogObservation>? = runCatching {
+        val root = JSONObject(json)
+        require(root.getString("schema_version") == "pc1x-program-common-observed/1")
+        require(root.getString("scope") == "research_only")
+        require(!root.getBoolean("editing_authorized"))
+        val rows = root.getJSONArray("observations")
+        require(rows.length() == titles.size)
+        (0 until rows.length()).map { index ->
+            val row = rows.getJSONObject(index)
+            val id = row.getString("id")
+            require(id in titles)
+            val offset = row.getInt("offset")
+            val width = row.optInt("width", 1)
+            val endian = row.optString("endian", "big")
+            require(offset >= 0 && width in 1..2 && offset + width <= 1218 && endian in setOf("big", "little"))
+            val pointsJson = row.getJSONObject("points")
+            val points = pointsJson.keys().asSequence().associateWith(pointsJson::getString)
+            require(points.isNotEmpty())
+            CatalogObservation(
+                id = id,
+                offset = offset,
+                width = width,
+                endian = endian,
+                program = row.getString("program"),
+                slot = row.getString("slot"),
+                effect = row.getString("effect"),
+                osReported = row.getString("os_reported"),
+                provenance = row.getString("provenance"),
+                dependency = row.optString("dependency").takeIf(String::isNotBlank),
+                points = points,
+            )
+        }.also { parsed ->
+            require(parsed.map { it.id }.toSet() == titles.keys)
+            val selector = parsed.single { it.id == FXA_SELECTOR_ID }
+            val chorus = parsed.single { it.id == FXA_CHORUS_ID }
+            val reverb = parsed.single { it.id == FXB_REVERB_TIME_ID }
+            require(selector.width == 2 && selector.endian == "big" && selector.offset == 44)
+            require(chorus.width == 1 && chorus.offset == 56 && chorus.effectSelector == 200)
+            require(reverb.width == 1 && reverb.offset == 60 && reverb.effectSelector == 18)
+        }
+    }.getOrNull()
 }
