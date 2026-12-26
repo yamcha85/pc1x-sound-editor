@@ -1831,7 +1831,9 @@
       "updated_at_utc": "2026-12-26T19:15:25Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-108-display-path",
-      "task_start_commit": "bf54901813c095fb328a4823972dc75e01683ddf"
+      "task_start_commit": "bf54901813c095fb328a4823972dc75e01683ddf",
+      "claim_commit": "3b382d5",
+      "evidence": "Self-review. Individuata la routine indicizzata in decimi con tre riferimenti per versione. Verifica del descrittore separata."
     }
   ]
 }
