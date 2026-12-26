@@ -2131,7 +2131,9 @@
       "claimed_at_utc": "2026-12-26T19:54:14Z",
       "updated_at_utc": "2026-12-26T19:54:14Z",
       "result_branch": "coordinator/c-pc1x-121-lfo2",
-      "task_start_commit": "ccf8849813bd57777fd1e78b9464f3a87104207f"
+      "task_start_commit": "ccf8849813bd57777fd1e78b9464f3a87104207f",
+      "claim_commit": "b8e876e",
+      "evidence": "Self-review. Ramo condizionale condiviso con LFO1. 208 tag 0x15, 133 adiacenti, 15 forme e tre valori fase."
     }
   ]
 }
