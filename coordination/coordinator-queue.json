@@ -1877,7 +1877,9 @@
       "claimed_at_utc": "2026-12-26T19:31:18Z",
       "updated_at_utc": "2026-12-26T19:31:18Z",
       "result_branch": "coordinator/c-pc1x-110-fx-source",
-      "task_start_commit": "331075467889624d46078f660f6795df2079c01a"
+      "task_start_commit": "331075467889624d46078f660f6795df2079c01a",
+      "claim_commit": "46dc818",
+      "evidence": "Self-review. Indici FX-B 4–7 e posizioni relative verificate, 23/24 byte factory. Collegamento al buffer attivo aperto."
     }
   ]
 }
