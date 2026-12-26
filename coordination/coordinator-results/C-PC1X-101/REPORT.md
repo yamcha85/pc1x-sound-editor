@@ -28,3 +28,5 @@ assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 ## Decisione
 
 Una prova mirata può discriminare la fattibilità. La nota locale del 9 novembre associa a Sax Chamber i quattro controlli Rvrb Time, HF Damping, Size Scale e Density. Cercare una struttura che li colleghi e confrontarla con gli effetti 17 e 21 della stessa sessione. Se resta ambigua, fermarsi. Se emerge un riferimento univoco, seguire il codice fino alla conversione o alla prima lettura hardware ignota. Solo una routine isolabile e coerente con i quattro punti PC1X-159 giustificherebbe una previsione per 16. Per il singolo valore, la lettura fisica concordata rimane la via più breve. Nessuna esecuzione firmware o prova hardware in questa analisi.
+
+Gate documentale 3/3 PASS su dcf77e333ebb632e995b7889d2c0fe7547e82ae0. Suite completa e Android NOT RUN. Log locale pc1x-checks-y_e7f0wq.
