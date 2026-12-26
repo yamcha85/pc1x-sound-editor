@@ -21,7 +21,9 @@
   "verification": {
     "method": "exact rational interval check; source file hash unchanged",
     "limitations": "single historical series, context and labels reported, tolerance assumed; no physical semantics, curve, domain or write capability established",
-    "hardware": "NOT RUN"
+    "hardware": "NOT RUN",
+    "gate": "PASS 3/3 metadata-only; full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-f8hc7l5q"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -34,8 +36,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-099/REPORT.md",
       "storage": "git",
-      "bytes": 2103,
-      "sha256": "9f9612a6daa10ff3f355a225008ff93752124834ae20c9235e55aad1da1646ee"
+      "bytes": 2266,
+      "sha256": "c9ec71012d2ba4c3ed5870475d8b0259bab4ea12f34497c12769c15edd48db0b"
     }
-  ]
+  ],
+  "tested_source_commit": "a4e21ddc027b0c9dd934ad3916430b2049b4a1b6",
+  "result_commit": "a4e21ddc027b0c9dd934ad3916430b2049b4a1b6"
 }

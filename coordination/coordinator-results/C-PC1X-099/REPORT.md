@@ -30,3 +30,5 @@ print(a, b, c, e)
 ```
 
 La tolleranza è un'ipotesi di controllo, non una verifica del comportamento del display. Non identifica la curva corretta né autorizza interpolazione, valori intermedi o scrittura. Il valore per il codice 16 e l'effetto sul suono restano ignoti. Catalogo e allowlist invariati; nessun dispositivo, MIDI, installazione, modifica Program o nuovo dato proprietario.
+
+Gate metadata-only su `a4e21ddc027b0c9dd934ad3916430b2049b4a1b6`: **PASS 3/3**; suite completa e Android NOT RUN. Log `%LOCALAPPDATA%/Temp/pc1x-checks-f8hc7l5q`.

@@ -1620,7 +1620,7 @@
       "result_branch": "coordinator/c-pc1x-099-reverb-affine-check",
       "task_start_commit": "cb057a5871b411764a3b662b9d347cadb42fe352",
       "claim_commit": "a4639e4",
-      "result_commit": "a4639e4",
+      "result_commit": "a4e21ddc027b0c9dd934ad3916430b2049b4a1b6",
       "evidence": "Self-review non indipendente: i punti PC1X-159 5/1.0, 14/1.9, 20/3.0 richiedono pendenze disgiunte [4/45,1/9] e [1/6,1/5] s/raw anche con ±0.05 s; controllo lineare sintetico non respinto. Esclusione solo condizionata alle etichette riferite, nessuna curva nuova o capability."
     }
   ]
