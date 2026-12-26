@@ -2112,6 +2112,26 @@
       "evidence": "Self-review. La coppia di puntatori delimita esattamente 187 word. Nessun riscontro nativo Hz.",
       "completed_at_utc": "2026-12-26T19:53:59Z",
       "result_commit": "b6d94c0b1bb5673487666a634346bb336fcc9aed"
+    },
+    {
+      "id": "C-PC1X-121",
+      "title": "Verifica dei cinque campi LFO2",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-089",
+        "C-PC1X-118",
+        "C-PC1X-120"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-121-lfo2.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-121",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-26T19:54:14Z",
+      "claimed_at_utc": "2026-12-26T19:54:14Z",
+      "updated_at_utc": "2026-12-26T19:54:14Z",
+      "result_branch": "coordinator/c-pc1x-121-lfo2",
+      "task_start_commit": "ccf8849813bd57777fd1e78b9464f3a87104207f"
     }
   ]
 }
