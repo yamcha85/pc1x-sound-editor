@@ -1971,7 +1971,9 @@
       "claimed_at_utc": "2026-12-26T19:37:29Z",
       "updated_at_utc": "2026-12-26T19:37:29Z",
       "result_branch": "coordinator/c-pc1x-114-fx-a-controls",
-      "task_start_commit": "fd9de8848859f9aa10501e1a255e04f674a548d8"
+      "task_start_commit": "fd9de8848859f9aa10501e1a255e04f674a548d8",
+      "claim_commit": "d8211d1",
+      "evidence": "Self-review. Verificate 465 conversioni di pannello su 703 descrittori FX-A. Restano 23 selettori."
     }
   ]
 }
