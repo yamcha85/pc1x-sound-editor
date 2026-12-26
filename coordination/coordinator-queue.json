@@ -1723,6 +1723,26 @@
       "result_commit": "6ce8d21e5396cd6b3d974c5f26172f8e8cd31fdf",
       "result_commit": "1c8f6a7605470f53eb2e42ad098990ecfea68201",
       "evidence": "Self-review. Famiglie 151 e 152, ID 17–21 in entrambe, 10/10 sequenze. Due candidati BE32 per 152/18, nessun consumer dimostrato."
+    },
+    {
+      "id": "C-PC1X-104",
+      "title": "Tabella diretta di Reverb Time in OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-103",
+        "PC1X-159"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-104-reverb-table.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-104",
+      "created_at_utc": "2026-12-26T12:39:52Z",
+      "claimed_at_utc": "2026-12-26T12:39:52Z",
+      "updated_at_utc": "2026-12-26T12:39:52Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-104-reverb-table",
+      "task_start_commit": "f39d06ce321e92e0e41c20d5f94fd2cfeb5f67c9"
     }
   ]
 }
