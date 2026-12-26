@@ -1728,7 +1728,7 @@
       "id": "C-PC1X-104",
       "title": "Tabella diretta di Reverb Time in OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-103",
         "PC1X-159"
@@ -1738,11 +1738,13 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-104",
       "created_at_utc": "2026-12-26T12:39:52Z",
       "claimed_at_utc": "2026-12-26T12:39:52Z",
-      "updated_at_utc": "2026-12-26T12:39:52Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-26T12:40:19Z",
+      "completed_at_utc": "2026-12-26T12:40:19Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-104-reverb-table",
-      "task_start_commit": "f39d06ce321e92e0e41c20d5f94fd2cfeb5f67c9"
+      "task_start_commit": "f39d06ce321e92e0e41c20d5f94fd2cfeb5f67c9",
+      "claim_commit": "93a184f",
+      "evidence": "Self-review. Nessuna tabella diretta nei 10 record per 7 rappresentazioni. Controllo sintetico positivo."
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "task": "C-PC1X-104",
+  "task_start_commit": "f39d06ce321e92e0e41c20d5f94fd2cfeb5f67c9",
+  "claim_commit": "0268b2a",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "records": 10,
+    "models": 7,
+    "matches": 0,
+    "synthetic_control": true
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-104-reverb-table.md",
+      "storage": "git",
+      "bytes": 792,
+      "sha256": "1fda591ec5998a24458713cbf68d5a6d3c1aa3e463da243ac6494cad4ffdaf8d"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-104/REPORT.md",
+      "storage": "git",
+      "bytes": 2366,
+      "sha256": "5152e93eccd4a9d32c3995080406f23fdd75c01ec3134a374b8931c1fa41922e"
+    }
+  ]
+}
