@@ -2117,7 +2117,7 @@
       "id": "C-PC1X-121",
       "title": "Verifica dei cinque campi LFO2",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-089",
         "C-PC1X-118",
@@ -2129,11 +2129,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-26T19:54:14Z",
       "claimed_at_utc": "2026-12-26T19:54:14Z",
-      "updated_at_utc": "2026-12-26T19:54:14Z",
+      "updated_at_utc": "2026-12-26T19:55:37Z",
       "result_branch": "coordinator/c-pc1x-121-lfo2",
       "task_start_commit": "ccf8849813bd57777fd1e78b9464f3a87104207f",
       "claim_commit": "b8e876e",
-      "evidence": "Self-review. Ramo condizionale condiviso con LFO1. 208 tag 0x15, 133 adiacenti, 15 forme e tre valori fase."
+      "evidence": "Self-review. Ramo condizionale condiviso con LFO1. 208 tag 0x15, 133 adiacenti, 15 forme e tre valori fase.",
+      "completed_at_utc": "2026-12-26T19:55:37Z",
+      "result_commit": "86c7367d35225249e8e4602e5e8272d1029fdf59"
     }
   ]
 }

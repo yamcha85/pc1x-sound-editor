@@ -78,3 +78,5 @@ a=check('PC1X-153','be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b
 b=check('PC1X-063','36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725',-delta)
 assert a==b
 ```
+
+Gate documentale 3/3 PASS su 86c7367d35225249e8e4602e5e8272d1029fdf59. Suite completa e Android NOT RUN. Log locale pc1x-checks-g1oq4txr.
