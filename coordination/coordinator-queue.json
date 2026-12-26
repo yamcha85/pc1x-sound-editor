@@ -1622,6 +1622,28 @@
       "claim_commit": "a4639e4",
       "result_commit": "a4e21ddc027b0c9dd934ad3916430b2049b4a1b6",
       "evidence": "Self-review non indipendente: i punti PC1X-159 5/1.0, 14/1.9, 20/3.0 richiedono pendenze disgiunte [4/45,1/9] e [1/6,1/5] s/raw anche con ±0.05 s; controllo lineare sintetico non respinto. Esclusione solo condizionata alle etichette riferite, nessuna curva nuova o capability."
+    },
+    {
+      "id": "C-PC1X-100",
+      "title": "Preflight offline per Reverb Time codice 16",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-152",
+        "PC1X-159",
+        "C-PC1X-095",
+        "C-PC1X-099"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-100-reverb-preflight.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-100",
+      "created_at_utc": "2026-12-26T11:22:24Z",
+      "claimed_at_utc": "2026-12-26T11:22:24Z",
+      "updated_at_utc": "2026-12-26T11:22:24Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-100-reverb-preflight",
+      "task_start_commit": "1e88d402eabf6a8efbea368ebabc51245666b6ab"
     }
   ]
 }
