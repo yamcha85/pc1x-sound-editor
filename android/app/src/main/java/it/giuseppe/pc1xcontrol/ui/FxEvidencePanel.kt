@@ -65,6 +65,7 @@ private fun FxEvidenceFieldView(field: ExperimentalFxField) {
         Text("Raw: ${formatRaw(field.raw, field.width)}", style = MaterialTheme.typography.bodySmall)
         val comparison = field.contextNote
             ?: field.referenceLabel?.let { "Catalog point match · reference only: $it" }
+            ?: field.firmwareReference?.let { "Firmware OS 1.01 · reference only: $it (C-PC1X-109)" }
             ?: "UNKNOWN — no declared point matches this raw value."
         Text(
             comparison,

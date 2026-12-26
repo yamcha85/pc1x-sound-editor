@@ -72,6 +72,33 @@ class ExperimentalFxInspectorTest {
         }
     }
 
+    @Test fun firmwareReverbReferenceRequiresCode16AndTheDeclaredSaxChamberContext() {
+        fun inspect(frame: ByteArray, evidence: String = catalog()): ExperimentalFxField {
+            val report = requireNotNull(ExperimentalFxInspector.inspect(frame, evidence))
+            return report.fields.single { it.id == ExperimentalFxInspector.FXB_REVERB_TIME_ID }
+        }
+
+        val frame = syntheticFrame(reverbTime = 16)
+        val original = frame.copyOf()
+        val reverb = inspect(frame)
+        assertEquals(16, reverb.raw)
+        assertEquals("2.2 s", reverb.firmwareReference)
+        assertNull(reverb.referenceLabel)
+        assertNull(reverb.contextNote)
+        assertArrayEquals(original, frame)
+
+        for (code in listOf(14, 15, 17, 20)) {
+            assertNull(inspect(syntheticFrame(reverbTime = code)).firmwareReference)
+        }
+        assertNull(inspect(syntheticFrame(fxB = 17, reverbTime = 16)).firmwareReference)
+        assertNull(inspect(syntheticFrame(name = "Piano & Strings", reverbTime = 16)).firmwareReference)
+        for ((key, replacement) in mapOf("1.01" to "2.02", "User 001" to "User 002", "Sax Chamber" to "Other")) {
+            assertNull(inspect(frame, catalog().replace(key, replacement)).firmwareReference)
+        }
+        frame[100] = (frame[100].toInt() xor 1).toByte()
+        assertNull(ExperimentalFxInspector.inspect(frame, catalog()))
+    }
+
     @Test fun mismatchedSelectorContextsAndUnobservedValuesStayUnknown() {
         val mismatched = requireNotNull(ExperimentalFxInspector.inspect(
             syntheticFrame(fxA = 102, mixChorus = 50, fxB = 17, reverbTime = 14),

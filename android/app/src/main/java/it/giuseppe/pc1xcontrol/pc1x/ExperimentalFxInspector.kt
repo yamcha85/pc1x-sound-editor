@@ -13,6 +13,7 @@ data class ExperimentalFxField(
     val provenance: String,
     val dependency: String?,
     val contextNote: String?,
+    val firmwareReference: String? = null,
 )
 
 data class ExperimentalFxRawByte(val offset: Int, val raw: Int)
@@ -48,7 +49,7 @@ object ExperimentalFxInspector {
     }.getOrNull()
 
     /**
-     * Compares raw coordinates only with the declared evidence points in the supplied catalog.
+     * Keeps the firmware conversion separate from the observed catalog points.
      * Returns null for unsupported frames or a malformed/unexpected catalog.
      */
     fun inspect(bytes: ByteArray, catalogJson: String): ExperimentalFxReport? {
@@ -110,6 +111,7 @@ object ExperimentalFxInspector {
                 provenance = observation.provenance,
                 dependency = observation.dependency,
                 contextNote = contextNote,
+                firmwareReference = if (contextMatches) observation.firmwareReference(value) else null,
             )
         }
 
@@ -136,6 +138,14 @@ object ExperimentalFxInspector {
     ) {
         val effectSelector: Int?
             get() = Regex("""^FX-[AB] (\d+) """).find(effect)?.groupValues?.get(1)?.toIntOrNull()
+
+        // C-PC1X-109: Sax Chamber formatter 61 maps code 16 to 22 tenths of a second.
+        fun firmwareReference(raw: Int): String? {
+            if (id != FXB_REVERB_TIME_ID || raw != 16) return null
+            if (program != "Solar Lead" || slot != "User 001") return null
+            if (effect != "FX-B 18 Sax Chamber" || osReported != "1.01") return null
+            return "2.2 s"
+        }
     }
 
     private fun parseCatalog(json: String): List<CatalogObservation>? = runCatching {
