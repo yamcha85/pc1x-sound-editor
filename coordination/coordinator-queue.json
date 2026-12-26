@@ -1746,6 +1746,25 @@
       "claim_commit": "93a184f",
       "result_commit": "d447fb06c454021150efb578a67b5035a71dd3df",
       "evidence": "Self-review. Nessuna tabella diretta nei 10 record per 7 rappresentazioni. Controllo sintetico positivo."
+    },
+    {
+      "id": "C-PC1X-105",
+      "title": "Origine dei riferimenti a Sax Chamber e conversione condivisa",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-103",
+        "C-PC1X-104"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-105-fx-references.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-105",
+      "created_at_utc": "2026-12-26T19:05:40Z",
+      "claimed_at_utc": "2026-12-26T19:05:40Z",
+      "updated_at_utc": "2026-12-26T19:05:40Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-105-fx-references",
+      "task_start_commit": "cb8d235cfcac5f3c5d646b003129b554753f6cca"
     }
   ]
 }
