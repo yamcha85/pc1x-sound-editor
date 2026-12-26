@@ -1,0 +1,62 @@
+{
+  "task": "PC1X-192",
+  "task_start_commit": "509442803c90be97dc356d1c9e9e925eb9f84b28",
+  "claim_commit": "61f43d932a32f9c2489b48ceea6158d3d966b125",
+  "tested_source_commit": "2827e3ad8bfab82a8d15829c4ce4b5a317c1f974",
+  "result_commit": "2827e3ad8bfab82a8d15829c4ce4b5a317c1f974",
+  "branch": "codex/pc1x-192-reverb-inspector",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "ExperimentalFxInspectorTest 10/10 PASS",
+    "historical": "C-PC1X-095 baseline/readback/restore 14/16/14 → 1.9/2.2/1.9 s, hashes checked",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base 509442803c90be97dc356d1c9e9e925eb9f84b28",
+    "python": "581 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-br0p1dhx",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-192-reverb-inspector.md",
+      "storage": "git",
+      "bytes": 683,
+      "sha256": "98684971ec9ccfeb84ea809fb0f82ef2a3a4c67e06c685c1911bdb8907ea0da9"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspector.kt",
+      "storage": "git",
+      "bytes": 8728,
+      "sha256": "75108adde631155b3efcf629517bce853a56493f1a86e8226f5fad0b3e99edd0"
+    },
+    {
+      "path": "android/app/src/main/java/it/giuseppe/pc1xcontrol/ui/FxEvidencePanel.kt",
+      "storage": "git",
+      "bytes": 3695,
+      "sha256": "c1cc762ed4e7b1cca0898d60e390806c61ffe44bbdfe3e87f7cf85eb6ff4018c"
+    },
+    {
+      "path": "android/app/src/test/java/it/giuseppe/pc1xcontrol/pc1x/ExperimentalFxInspectorTest.kt",
+      "storage": "git",
+      "bytes": 14235,
+      "sha256": "ed14f4180284c9f7af2a1b20d512278343eff86607baa24a1b3479a6b85f72f0"
+    },
+    {
+      "path": "coordination/results/PC1X-192/REPORT.md",
+      "storage": "git",
+      "bytes": 1090,
+      "sha256": "4d9a212b44882c58e39a993369c325ec55d687bb91f86083519fba2dbaa05cea"
+    },
+    {
+      "path": "coordination/reviews/PC1X-192.md",
+      "storage": "git",
+      "bytes": 288,
+      "sha256": "7add822c5b9d29721512b55556685756a78fc40e3f246bf5c6428683bc0cf6c2"
+    }
+  ]
+}

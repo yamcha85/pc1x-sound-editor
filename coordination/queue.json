@@ -4252,7 +4252,7 @@
       "id": "PC1X-192",
       "title": "Mostrare Reverb Time 16 da firmware nell’ispettore Android",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-173",
         "C-PC1X-109"
@@ -4262,9 +4262,15 @@
       "result_dir": "coordination/results/PC1X-192",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-26T19:22:58Z",
-      "updated_at_utc": "2026-12-26T19:22:58Z",
+      "updated_at_utc": "2026-12-26T19:26:57Z",
       "result_branch": "codex/pc1x-192-reverb-inspector",
-      "task_start_commit": "509442803c90be97dc356d1c9e9e925eb9f84b28"
+      "task_start_commit": "509442803c90be97dc356d1c9e9e925eb9f84b28",
+      "completed_at_utc": "2026-12-26T19:26:57Z",
+      "submitted_at_utc": "2026-12-26T19:26:57Z",
+      "claim_commit": "61f43d932a32f9c2489b48ceea6158d3d966b125",
+      "result_commit": "2827e3ad8bfab82a8d15829c4ce4b5a317c1f974",
+      "review_file": "coordination/reviews/PC1X-192.md",
+      "review_note": "Accepted in self-review, non-independent. Android FX inspector firmware reference, 10/10 focused, 3 historical frames, full gate 12/12 on 2827e3a. No editing or hardware."
     }
   ]
 }
