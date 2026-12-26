@@ -1791,6 +1791,24 @@
       "evidence": "Self-review. Due serie coincidono per 28/28, la terza per 23/28. 2,2 s candidato per 16. Collegamento a Program+60 aperto.",
       "completed_at_utc": "2026-12-26T19:09:13Z",
       "result_commit": "84e16df19c39ec3c153e71fb7b5418b4e6d95869"
+    },
+    {
+      "id": "C-PC1X-107",
+      "title": "Verifica CPU della conversione Reverb Time 16",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-106"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-107-cpu-fx.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-107",
+      "created_at_utc": "2026-12-26T19:11:47Z",
+      "claimed_at_utc": "2026-12-26T19:11:47Z",
+      "updated_at_utc": "2026-12-26T19:11:47Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-107-cpu-fx",
+      "task_start_commit": "8b399141f1d019cbb619601eebdd71864269463a"
     }
   ]
 }
