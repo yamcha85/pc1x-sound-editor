@@ -1836,6 +1836,25 @@
       "evidence": "Self-review. Individuata la routine indicizzata in decimi con tre riferimenti per versione. Verifica del descrittore separata.",
       "completed_at_utc": "2026-12-26T19:17:59Z",
       "result_commit": "b98d6123718f874608de287c1197a24e8f4cca99"
+    },
+    {
+      "id": "C-PC1X-109",
+      "title": "Verifica statica di Sax Chamber e Reverb Time 16",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-108",
+        "PC1X-159"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-109-reverb-proof.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-109",
+      "created_at_utc": "2026-12-26T19:18:20Z",
+      "claimed_at_utc": "2026-12-26T19:18:20Z",
+      "updated_at_utc": "2026-12-26T19:18:20Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-109-reverb-proof",
+      "task_start_commit": "398e18eb1db192ca28ef7110bb8b10b0c67cf325"
     }
   ]
 }
