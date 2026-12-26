@@ -1,5 +1,5 @@
 # C-PC1X-103 — Identità dei record FX-B OS 1.01
 
 ChatGPT coordinator P1. Base e4eab3c. Dipendenze C-PC1X-102, PC1X-153/162. Verificare se i sei gruppi sono in record con nome a +6, intestazione secondo pc1x_rom_loader e ID attesi 17, 18, 21. Controllare confini e concatenazione esatta dei cinque record per serie, nomi e posizioni dei due intermedi come controllo riservato. Confrontare con intestazione spostata di due byte. Se due famiglie coincidono per ID, cercare riferimenti diretti BE32 a inizio record e primo controllo, con negativo +1. Se si risolve una famiglia verificare la ricorrenza della struttura entro quei cinque record e la presenza di un rimando alla conversione, fermandosi senza origine verificabile. Nessuna esecuzione o pubblicazione di dati proprietari. Un passaggio su immagine PC1X-153 fissata, report e manifest, self-review e gate python tools/run_task_checks.py --base e4eab3c461432ad8fc66c7cc582630cf16132a20.
- 
+
 Rettifica dopo la prima prova. Il commit 40a1e11 conteneva il testo di C-PC1X-102 per errore. Questa scheda documenta la procedura per la replica, successiva ai risultati iniziali. Verificare anche la decodifica locale dei due riferimenti, nei tre scarti 2, 4 e 6.
