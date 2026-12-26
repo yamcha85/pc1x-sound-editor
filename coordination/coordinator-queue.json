@@ -1744,6 +1744,7 @@
       "result_branch": "coordinator/c-pc1x-104-reverb-table",
       "task_start_commit": "f39d06ce321e92e0e41c20d5f94fd2cfeb5f67c9",
       "claim_commit": "93a184f",
+      "result_commit": "d447fb06c454021150efb578a67b5035a71dd3df",
       "evidence": "Self-review. Nessuna tabella diretta nei 10 record per 7 rappresentazioni. Controllo sintetico positivo."
     }
   ]

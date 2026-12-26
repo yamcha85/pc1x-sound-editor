@@ -42,3 +42,5 @@ matches=[m for record in records for m in search(record)]
 print('records',len(records),'matches',len(matches),'holdout',sum(m[0] for m in matches),'shifted',sum(m[1] for m in matches))
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 ```
+
+Gate documentale 3/3 PASS su d447fb06c454021150efb578a67b5035a71dd3df. Suite completa e Android NOT RUN. Log locale pc1x-checks-czgqks7_.
