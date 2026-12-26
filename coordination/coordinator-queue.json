@@ -1647,6 +1647,28 @@
       "claim_commit": "833153f",
       "result_commit": "709cad0f674553545fb3afcea73b3e48bdc2afae",
       "evidence": "Self-review. 30 frame distinti verificati, zero alternative al contesto storico. Controllo strutturale 095 PASS, scambio variante/ritorno respinto. Lettura display 16 ancora necessaria."
+    },
+    {
+      "id": "C-PC1X-101",
+      "title": "Fattibilità emulazione del display FX OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-153",
+        "PC1X-171",
+        "C-PC1X-093",
+        "C-PC1X-100"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-101-display-feasibility.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-101",
+      "created_at_utc": "2026-12-26T11:27:54Z",
+      "claimed_at_utc": "2026-12-26T11:27:54Z",
+      "updated_at_utc": "2026-12-26T11:27:54Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-101-display-feasibility",
+      "task_start_commit": "9802667280cc095c317113808fe200840bae987b"
     }
   ]
 }
