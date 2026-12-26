@@ -1697,6 +1697,28 @@
       "claim_commit": "0268b2a",
       "result_commit": "f4df43631cf3d4480d920cc9dffebd4d8a22dd7e",
       "evidence": "Self-review. Due gruppi per effetto, sequenze coerenti 6/6. Nessuna tabella identificata."
+    },
+    {
+      "id": "C-PC1X-103",
+      "title": "Identità dei record FX-B in OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-153",
+        "C-PC1X-102",
+        "PC1X-162",
+        "PC1X-160"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-103-fx-records.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-103",
+      "created_at_utc": "2026-12-26T12:37:41Z",
+      "claimed_at_utc": "2026-12-26T12:37:41Z",
+      "updated_at_utc": "2026-12-26T12:37:41Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-103-fx-layout",
+      "task_start_commit": "e4eab3c461432ad8fc66c7cc582630cf16132a20"
     }
   ]
 }
