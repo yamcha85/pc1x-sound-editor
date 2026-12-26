@@ -1,0 +1,3 @@
+# C-PC1X-114 — Decodifica dei controlli FX-A OS 1.01
+
+ChatGPT coordinator P1. Base fd9de88. Percorrere la famiglia 151 con la regola di C-PC1X-113, validare chiavi, limiti signed e valori iniziali. Verificare le conversioni dei controlli condivisi con FX-B e dei selettori di Basic Chorus Delay, 4-Tap Delay e Synth Distortion mediante il formatter e i punti PC1X-157/162. Controlli negativi per chiavi e valore traslati. Una passata per selettore, massimo 96 istruzioni per routine, stop per percorsi irrisolti. Report, manifest, self-review e gate sulla base iniziale. Nessun dispositivo o scrittura.
