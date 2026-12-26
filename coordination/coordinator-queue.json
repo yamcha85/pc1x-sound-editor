@@ -1774,7 +1774,7 @@
       "id": "C-PC1X-106",
       "title": "Verifica dei candidati Reverb Time 16",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-105"
       ],
@@ -1783,12 +1783,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-106",
       "created_at_utc": "2026-12-26T19:08:21Z",
       "claimed_at_utc": "2026-12-26T19:08:21Z",
-      "updated_at_utc": "2026-12-26T19:08:21Z",
+      "updated_at_utc": "2026-12-26T19:09:13Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-106-time-trace",
       "task_start_commit": "1d50afa33e23f656cc933fce21095c59e233aa25",
       "claim_commit": "3384095",
-      "evidence": "Self-review. Due serie coincidono per 28/28, la terza per 23/28. 2,2 s candidato per 16. Collegamento a Program+60 aperto."
+      "evidence": "Self-review. Due serie coincidono per 28/28, la terza per 23/28. 2,2 s candidato per 16. Collegamento a Program+60 aperto.",
+      "completed_at_utc": "2026-12-26T19:09:13Z",
+      "result_commit": "84e16df19c39ec3c153e71fb7b5418b4e6d95869"
     }
   ]
 }
