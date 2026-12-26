@@ -1,0 +1,31 @@
+{
+  "task": "C-PC1X-101",
+  "task_start_commit": "9802667280cc095c317113808fe200840bae987b",
+  "claim_commit": "e09f056",
+  "results": {
+    "status": "ambiguous_labels_self_review",
+    "independent_review": false,
+    "rvrb_time": 96,
+    "reverb_time": 0,
+    "sax_chamber": 2,
+    "editing_authorized": false
+  },
+  "verification": {
+    "controls": "1/1/0, BE32 0/0 for each unique control, image SHA unchanged",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-101-display-feasibility.md",
+      "storage": "git",
+      "bytes": 893,
+      "sha256": "7710d4c345286d84b12a1bd481ccd3f6e7f363c2cb210dbcbef7226e6a4b567a"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-101/REPORT.md",
+      "storage": "git",
+      "bytes": 2814,
+      "sha256": "f4e042225cf45a5356c2f9da4de0bed5bda92f7ff9cec43afa2dbbb397aa86da"
+    }
+  ]
+}

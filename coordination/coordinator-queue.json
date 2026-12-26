@@ -1652,7 +1652,7 @@
       "id": "C-PC1X-101",
       "title": "Fattibilità emulazione del display FX OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-153",
         "PC1X-171",
@@ -1664,11 +1664,13 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-101",
       "created_at_utc": "2026-12-26T11:27:54Z",
       "claimed_at_utc": "2026-12-26T11:27:54Z",
-      "updated_at_utc": "2026-12-26T11:27:54Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-26T11:28:42Z",
+      "completed_at_utc": "2026-12-26T11:28:42Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-101-display-feasibility",
-      "task_start_commit": "9802667280cc095c317113808fe200840bae987b"
+      "task_start_commit": "9802667280cc095c317113808fe200840bae987b",
+      "claim_commit": "e09f056",
+      "evidence": "Self-review. OS 1.01: 96 Rvrb Time, 2 Sax Chamber. Nessuna ancora univoca. Prossimo discriminante: gruppo dei quattro controlli e confronto FX-B 17/21. Nessuna promozione."
     }
   ]
 }
