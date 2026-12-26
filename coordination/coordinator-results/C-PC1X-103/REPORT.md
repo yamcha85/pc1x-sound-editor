@@ -7,3 +7,5 @@ Ricerca di offset BE32 allineati a due byte. Due match solo per l'inizio di 152/
 Gate documentale 3/3 PASS su 6ce8d21e5396cd6b3d974c5f26172f8e8cd31fdf. Suite completa e Android NOT RUN. Log locale pc1x-checks-dna7wcol.
 
 Rettifica. Il testo della scheda iniziale era duplicato dal task precedente. Dopo la correzione eee16d4 ho ripetuto i controlli con estrazione dell'ID dai 10 bit bassi della word. Confermati 10/10 record, 40 controlli di riferimento e i due negativi sulle intestazioni. La prima analisi resta esplorativa.
+
+Gate documentale 3/3 PASS su 1c8f6a7605470f53eb2e42ad098990ecfea68201. Suite completa e Android NOT RUN. Log locale pc1x-checks-z9ss11dp.
