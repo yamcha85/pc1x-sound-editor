@@ -1751,7 +1751,7 @@
       "id": "C-PC1X-105",
       "title": "Origine dei riferimenti a Sax Chamber e conversione condivisa",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-103",
         "C-PC1X-104"
@@ -1761,12 +1761,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-105",
       "created_at_utc": "2026-12-26T19:05:40Z",
       "claimed_at_utc": "2026-12-26T19:05:40Z",
-      "updated_at_utc": "2026-12-26T19:05:40Z",
+      "updated_at_utc": "2026-12-26T19:08:02Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-105-fx-references",
       "task_start_commit": "cb8d235cfcac5f3c5d646b003129b554753f6cca",
       "claim_commit": "dbd9d10",
-      "evidence": "Self-review. Due match interni ad altri preset. Tre tabelle concordano su 2,2 s per 16, utilizzo da verificare."
+      "evidence": "Self-review. Due match interni ad altri preset. Tre tabelle concordano su 2,2 s per 16, utilizzo da verificare.",
+      "completed_at_utc": "2026-12-26T19:08:02Z",
+      "result_commit": "5bb8b8ba038c92fc02818d12416e64914dfcf63e"
     }
   ]
 }
