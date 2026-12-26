@@ -1808,7 +1808,9 @@
       "updated_at_utc": "2026-12-26T19:11:47Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-107-cpu-fx",
-      "task_start_commit": "8b399141f1d019cbb619601eebdd71864269463a"
+      "task_start_commit": "8b399141f1d019cbb619601eebdd71864269463a",
+      "claim_commit": "b9255d9",
+      "evidence": "Self-review. Base CPU verificata. Nessun accesso alle tabelle dimostrato. Per 16 resta candidata la previsione 2,2 s."
     }
   ]
 }
