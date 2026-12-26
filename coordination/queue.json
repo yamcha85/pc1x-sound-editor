@@ -4301,7 +4301,7 @@
       "id": "PC1X-194",
       "title": "Decodificatore locale LFO nei Primary OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-118",
         "C-PC1X-120",
@@ -4312,9 +4312,15 @@
       "result_dir": "coordination/results/PC1X-194",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-26T19:56:01Z",
-      "updated_at_utc": "2026-12-26T19:56:01Z",
+      "updated_at_utc": "2026-12-26T20:03:19Z",
       "result_branch": "codex/pc1x-194-lfo-decoder",
-      "task_start_commit": "79173de231cd1b27c037d2845a27698ad2046c5f"
+      "task_start_commit": "79173de231cd1b27c037d2845a27698ad2046c5f",
+      "completed_at_utc": "2026-12-26T20:03:19Z",
+      "submitted_at_utc": "2026-12-26T20:03:19Z",
+      "claim_commit": "66eea32ffe7f42fe9544bedf437c124276622d57",
+      "result_commit": "2925a56b054bc7d4559b5a0b78cbeee013e666bd",
+      "review_file": "coordination/reviews/PC1X-194.md",
+      "review_note": "Accepted in self-review, non-independent. LFO decoder. 416 layers and corrected tag counts. Full gate 12/12 on 2925a56. No editing or hardware."
     }
   ]
 }

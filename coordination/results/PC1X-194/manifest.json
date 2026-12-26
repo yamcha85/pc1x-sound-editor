@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-194",
+  "task_start_commit": "79173de231cd1b27c037d2845a27698ad2046c5f",
+  "claim_commit": "66eea32ffe7f42fe9544bedf437c124276622d57",
+  "tested_source_commit": "2925a56b054bc7d4559b5a0b78cbeee013e666bd",
+  "result_commit": "2925a56b054bc7d4559b5a0b78cbeee013e666bd",
+  "branch": "codex/pc1x-194-lfo-decoder",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "416 layers, 400 LFO1, 133 LFO2, 3 tests",
+    "historical": "Corrected C-PC1X-121 prefix count on both versions",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base 79173de231cd1b27c037d2845a27698ad2046c5f",
+    "python": "587 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-up1_e1_w",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-194-lfo-decoder.md",
+      "storage": "git",
+      "bytes": 645,
+      "sha256": "ab660fa9ecbc4a22fafdfd28a5c7a15a5c085771012ae710972c3ca75d1fa247"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 1556,
+      "sha256": "8eaf258391445d89bb4ff45d4149f5d318a29b8f67b9bcf85b059a4897759dbd"
+    },
+    {
+      "path": "tools/decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 4701,
+      "sha256": "dd1c1bc29da8f954a0d3d107582db8105d093da494789c853264fa46c59e4cce"
+    },
+    {
+      "path": "coordination/results/PC1X-194/REPORT.md",
+      "storage": "git",
+      "bytes": 2080,
+      "sha256": "1e4ab35fc917a95f77c07e5c0bb33e82d629523a8ef8226bbb0ecd00b46aa59d"
+    },
+    {
+      "path": "coordination/reviews/PC1X-194.md",
+      "storage": "git",
+      "bytes": 233,
+      "sha256": "c65eaaeafced83afb6e78ee6488e3f9cf086e72056132af92ef0058e5b628273"
+    }
+  ]
+}
