@@ -4276,7 +4276,7 @@
       "id": "PC1X-193",
       "title": "Decodificatore locale FX OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-113",
         "C-PC1X-114",
@@ -4287,9 +4287,15 @@
       "result_dir": "coordination/results/PC1X-193",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-26T19:42:23Z",
-      "updated_at_utc": "2026-12-26T19:42:23Z",
+      "updated_at_utc": "2026-12-26T19:46:38Z",
       "result_branch": "codex/pc1x-193-fx-decoder",
-      "task_start_commit": "f2800bae222d315e00fe30c7f7142b53cfe990e8"
+      "task_start_commit": "f2800bae222d315e00fe30c7f7142b53cfe990e8",
+      "completed_at_utc": "2026-12-26T19:46:38Z",
+      "submitted_at_utc": "2026-12-26T19:46:38Z",
+      "claim_commit": "e8920c1743da26531e79d58708d3edfcc66eecbc",
+      "result_commit": "1322b115fb1644ce193ccf30b489066fff6c867c",
+      "review_file": "coordination/reviews/PC1X-193.md",
+      "review_note": "Accepted in self-review, non-independent. FX panel decoder. 121715 cases, 1646 negatives, six ambiguous descriptors. Full gate 12/12 on 1322b11. No editing or hardware."
     }
   ]
 }

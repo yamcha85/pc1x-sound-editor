@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-193",
+  "task_start_commit": "f2800bae222d315e00fe30c7f7142b53cfe990e8",
+  "claim_commit": "e8920c1743da26531e79d58708d3edfcc66eecbc",
+  "tested_source_commit": "1322b115fb1644ce193ccf30b489066fff6c867c",
+  "result_commit": "1322b115fb1644ce193ccf30b489066fff6c867c",
+  "branch": "codex/pc1x-193-fx-decoder",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "121715 decoded, 1646 rejected, six ambiguous descriptors",
+    "historical": "FX-A and FX-B observed points matched",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base f2800bae222d315e00fe30c7f7142b53cfe990e8",
+    "python": "584 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-i_jj1ad9",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-193-fx-decoder.md",
+      "storage": "git",
+      "bytes": 653,
+      "sha256": "2fd49023614bad27530a1c6cd65a47659ad798bcf671ea335aac577325eda058"
+    },
+    {
+      "path": "tests/test_decode_pc1x_fx_firmware.py",
+      "storage": "git",
+      "bytes": 1394,
+      "sha256": "796c25db8b32940b841d86a124ac2525b0db9da65a273e0349262b5c4819faf1"
+    },
+    {
+      "path": "tools/decode_pc1x_fx_firmware.py",
+      "storage": "git",
+      "bytes": 7310,
+      "sha256": "2068230b0050a5f471f1084a1f4639d5cd5fdb4869ed88403fab48111b9ef892"
+    },
+    {
+      "path": "coordination/results/PC1X-193/REPORT.md",
+      "storage": "git",
+      "bytes": 2390,
+      "sha256": "5eb927cc1af68df164307e4e668fc375deeec13e432277a4c8f9b67681707d7c"
+    },
+    {
+      "path": "coordination/reviews/PC1X-193.md",
+      "storage": "git",
+      "bytes": 240,
+      "sha256": "464d3483379c26f7e6d6aa8157657dc577ea17e2a16125cee9646cb5b8270bb9"
+    }
+  ]
+}
