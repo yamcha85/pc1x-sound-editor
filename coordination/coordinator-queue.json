@@ -1929,6 +1929,25 @@
       "evidence": "Self-review. 18 ripristini esatti, 12 varianti isolate e 2 selezioni coerenti con i descrittori. Ponte serializzazione aperto.",
       "completed_at_utc": "2026-12-26T19:36:32Z",
       "result_commit": "5cb9f487eab55bde5e65f7706bbb8cccb9611bbf"
+    },
+    {
+      "id": "C-PC1X-113",
+      "title": "Decodifica dei controlli FX-B OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-111",
+        "C-PC1X-112"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-113-fx-b-coverage.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-113",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-26T19:36:43Z",
+      "claimed_at_utc": "2026-12-26T19:36:43Z",
+      "updated_at_utc": "2026-12-26T19:36:43Z",
+      "result_branch": "coordinator/c-pc1x-113-fx-b-coverage",
+      "task_start_commit": "b49f10280a0275fed99351778c7ee9d1332c5e03"
     }
   ]
 }

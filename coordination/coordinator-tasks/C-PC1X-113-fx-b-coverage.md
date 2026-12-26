@@ -1,0 +1,3 @@
+# C-PC1X-113 — Decodifica dei controlli FX-B OS 1.01
+
+ChatGPT coordinator P1. Base b49f102. Applicare il parser di C-PC1X-109/111 ai 30 effetti della famiglia 152. Verificare chiavi, limiti, iniziali e selettori. Riutilizzare le conversioni 61, 2 e 12 soltanto per identità di selettore e dominio compatibile. Per altri selettori verificare funzione di formattazione e lookup entro 96 istruzioni per routine, con controllo su valori iniziali e limiti. Una passata per selettore, stop su percorsi non provati. Produrre tabella di copertura aggregata e replica locale, nessun dato proprietario, esecuzione o scrittura. Report, manifest, self-review e gate sulla base iniziale.
