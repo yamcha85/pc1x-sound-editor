@@ -107,3 +107,5 @@ print('variants',len(seen),sorted(seen))
 assert all(read(r)==frames[r['path']] for r in rows)
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 ```
+
+Gate documentale 3/3 PASS su 5cb9f487eab55bde5e65f7706bbb8cccb9611bbf. Suite completa e Android NOT RUN. Log locale pc1x-checks-co05dh8a.
