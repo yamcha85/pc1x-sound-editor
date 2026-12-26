@@ -1,0 +1,3 @@
+# C-PC1X-111 — Limiti e unità dei quattro controlli Sax Chamber
+
+ChatGPT coordinator P1. Base 0455539. Verificare il dominio di pannello di Rvrb Time, HF Damping, Size Scale e Density in OS 1.01 tramite i lettori del descrittore, il percorso di incremento/decremento e le funzioni di formattazione. Confrontare i dieci record, usare le osservazioni storiche Rvrb Time e HF Damping come prova e gli indici traslati come negativo. Una passata, massimo 96 istruzioni per funzione e due livelli di chiamata dai lettori o dal formatter. Stop in assenza di prova di limite o unità. Nessuna esecuzione firmware o scrittura. Report, manifest, self-review e gate sulla base iniziale.

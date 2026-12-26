@@ -1882,6 +1882,25 @@
       "evidence": "Self-review. Indici FX-B 4–7 e posizioni relative verificate, 23/24 byte factory. Collegamento al buffer attivo aperto.",
       "completed_at_utc": "2026-12-26T19:33:32Z",
       "result_commit": "e65f4ef20528056b450a6e1f786cfdebb164706b"
+    },
+    {
+      "id": "C-PC1X-111",
+      "title": "Limiti e unità dei quattro controlli Sax Chamber",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-110",
+        "C-PC1X-109"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-111-fx-limits.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-111",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-26T19:33:45Z",
+      "claimed_at_utc": "2026-12-26T19:33:45Z",
+      "updated_at_utc": "2026-12-26T19:33:45Z",
+      "result_branch": "coordinator/c-pc1x-111-fx-limits",
+      "task_start_commit": "04555391709ce3203204c38f9d639325d58c021e"
     }
   ]
 }
