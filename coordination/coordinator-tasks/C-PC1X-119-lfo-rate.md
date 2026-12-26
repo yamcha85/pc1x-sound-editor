@@ -1,0 +1,3 @@
+# C-PC1X-119 — Limiti strutturali del rate LFO1 OS 1.01
+
+ChatGPT coordinator P1. Base e8b9e15. Verificare il lookup di Min/Max Rate nell’handler LFO1 OS 1.01 di C-PC1X-118, uguaglianza della tabella fra versioni, codici usati dai Primary e scritture derivate della coppia. Cercare un riscontro nativo della unità tramite riferimenti diretti alla tabella o conversioni in formato Hz, controllando +1 e inversione. Usare PC1X-110 come controllo di trasformazione, contesto PC2 solo come ipotesi. Una passata per corpus, massimo 96 istruzioni per routine, stop senza conversione nativa. Nessuna esecuzione firmware o scrittura. Report, manifest e self-review, gate sulla base iniziale.

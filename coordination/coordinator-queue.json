@@ -2067,6 +2067,25 @@
       "evidence": "Self-review. 400/400 forme risolte, 16 layer senza tag, 18 forme osservate e quattro codici fase.",
       "completed_at_utc": "2026-12-26T19:51:39Z",
       "result_commit": "4ac9e2f38671d291a14294a2d21f0c71a42f91f5"
+    },
+    {
+      "id": "C-PC1X-119",
+      "title": "Limiti strutturali del rate LFO1 OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-118",
+        "PC1X-110"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-119-lfo-rate.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-119",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-26T19:52:03Z",
+      "claimed_at_utc": "2026-12-26T19:52:03Z",
+      "updated_at_utc": "2026-12-26T19:52:03Z",
+      "result_branch": "coordinator/c-pc1x-119-lfo-rate",
+      "task_start_commit": "e8b9e15092264c3576ab766a1d0402eec69d4d46"
     }
   ]
 }
