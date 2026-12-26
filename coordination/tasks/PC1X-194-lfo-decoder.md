@@ -1,0 +1,3 @@
+# PC1X-194 — Decodificatore locale LFO nei Primary OS 1.01
+
+PC1X Next P1. Base 79173de. Dipendenze C-PC1X-118, 120 e 121. Esporre i due tag LFO per numero di Program e layer nel corpus PC1X-153 tramite lettore locale con hash verificati. Riutilizzare parser Primary e grammatica esistenti, distinguere assenza, forma, fase, rate, ramo condizionale e non verificato. Verificare tutte le occorrenze, controlli negativi e valori di riferimento, mantenere invariati gli schemi Android, nessun dato riservato in Git. Un incremento, massimo due correzioni, gate completo --base 79173de. Nessuna scrittura o hardware. Report, manifest e self-review.

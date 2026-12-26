@@ -4296,6 +4296,25 @@
       "result_commit": "1322b115fb1644ce193ccf30b489066fff6c867c",
       "review_file": "coordination/reviews/PC1X-193.md",
       "review_note": "Accepted in self-review, non-independent. FX panel decoder. 121715 cases, 1646 negatives, six ambiguous descriptors. Full gate 12/12 on 1322b11. No editing or hardware."
+    },
+    {
+      "id": "PC1X-194",
+      "title": "Decodificatore locale LFO nei Primary OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-118",
+        "C-PC1X-120",
+        "C-PC1X-121"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-194-lfo-decoder.md",
+      "result_dir": "coordination/results/PC1X-194",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-26T19:56:01Z",
+      "updated_at_utc": "2026-12-26T19:56:01Z",
+      "result_branch": "codex/pc1x-194-lfo-decoder",
+      "task_start_commit": "79173de231cd1b27c037d2845a27698ad2046c5f"
     }
   ]
 }
