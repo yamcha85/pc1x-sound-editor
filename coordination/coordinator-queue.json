@@ -2136,6 +2136,26 @@
       "evidence": "Self-review. Ramo condizionale condiviso con LFO1. Rettifica PC1X-194. 133 tag di layer, 75 esclusi perché precedono il primo layer. 11 forme e fase zero.",
       "completed_at_utc": "2026-12-26T19:55:37Z",
       "result_commit": "86c7367d35225249e8e4602e5e8272d1029fdf59"
+    },
+    {
+      "id": "C-PC1X-122",
+      "title": "Decodifica delle funzioni di modulazione FUN1",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-133",
+        "PC1X-139",
+        "C-PC1X-117"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-122-fun1.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-122",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-26T20:03:48Z",
+      "claimed_at_utc": "2026-12-26T20:03:48Z",
+      "updated_at_utc": "2026-12-26T20:03:48Z",
+      "result_branch": "coordinator/c-pc1x-122-fun1",
+      "task_start_commit": "a7558fe8065c63ab89de3b3ce30d2cbbc9c77d69"
     }
   ]
 }
