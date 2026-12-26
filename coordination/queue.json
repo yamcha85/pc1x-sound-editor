@@ -4247,6 +4247,24 @@
       "result_commit": "708ba45f8b927c17faa8f9928c53a9a7b88057d2",
       "review_file": "coordination/reviews/PC1X-191.md",
       "review_note": "Accepted in self-review, non-independent. Shared DSP joint-support calculation; exact previous outputs retained for 203 pairs, unverified replay and negative contexts. Focused 31/31; full gate PASS 12/12 on 708ba45, Python 581/2 skips, Android build/tests PASS. No capability promotion or hardware."
+    },
+    {
+      "id": "PC1X-192",
+      "title": "Mostrare Reverb Time 16 da firmware nell’ispettore Android",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-173",
+        "C-PC1X-109"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-192-reverb-inspector.md",
+      "result_dir": "coordination/results/PC1X-192",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-26T19:22:58Z",
+      "updated_at_utc": "2026-12-26T19:22:58Z",
+      "result_branch": "codex/pc1x-192-reverb-inspector",
+      "task_start_commit": "509442803c90be97dc356d1c9e9e925eb9f84b28"
     }
   ]
 }

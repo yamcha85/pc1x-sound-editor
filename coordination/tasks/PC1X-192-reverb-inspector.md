@@ -1,0 +1,3 @@
+# PC1X-192 — Reverb Time 16 nell’ispettore Android
+
+PC1X Next P1. Base 5094428. Dipendenze PC1X-173 accepted e C-PC1X-109 done. Mostrare 2,2 s come conversione firmware OS 1.01 nella vista FX read-only per Solar Lead, User 001 dichiarato, FX-B 18 Sax Chamber, corpo +49 uguale a 18 e +60 uguale a 16. Distinguere il risultato dal catalogo delle osservazioni. Verificare raw, provenienza, punti esistenti, contesti discordanti, codici adiacenti, input alterati e integrità del frame. Nessuna modifica al catalogo, scritture, installazione o prova hardware. Un incremento, massimo due correzioni, stop su regressione. Gate completo --base 5094428, report, manifest e self-review.
