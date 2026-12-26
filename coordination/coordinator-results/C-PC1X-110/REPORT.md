@@ -77,3 +77,5 @@ assert list(frames())==[a,b,c]
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 print('OK', [40+offset(i) for i in range(4,8)])
 ```
+
+Gate documentale 3/3 PASS su e65f4ef20528056b450a6e1f786cfdebb164706b. Suite completa e Android NOT RUN. Log locale pc1x-checks-kcld53cw.

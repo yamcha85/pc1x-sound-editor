@@ -1864,7 +1864,7 @@
       "id": "C-PC1X-110",
       "title": "Origine dei controlli FX-B nel Program",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-109",
         "C-PC1X-095"
@@ -1875,11 +1875,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-26T19:31:18Z",
       "claimed_at_utc": "2026-12-26T19:31:18Z",
-      "updated_at_utc": "2026-12-26T19:31:18Z",
+      "updated_at_utc": "2026-12-26T19:33:32Z",
       "result_branch": "coordinator/c-pc1x-110-fx-source",
       "task_start_commit": "331075467889624d46078f660f6795df2079c01a",
       "claim_commit": "46dc818",
-      "evidence": "Self-review. Indici FX-B 4–7 e posizioni relative verificate, 23/24 byte factory. Collegamento al buffer attivo aperto."
+      "evidence": "Self-review. Indici FX-B 4–7 e posizioni relative verificate, 23/24 byte factory. Collegamento al buffer attivo aperto.",
+      "completed_at_utc": "2026-12-26T19:33:32Z",
+      "result_commit": "e65f4ef20528056b450a6e1f786cfdebb164706b"
     }
   ]
 }
