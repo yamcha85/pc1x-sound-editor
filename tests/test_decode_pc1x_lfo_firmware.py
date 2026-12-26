@@ -7,7 +7,7 @@ class LfoDecoderTest(unittest.TestCase):
     def test_program_prefix_cannot_be_counted_as_a_layer(self):
         prefix = bytes([21]) + bytes(7)
         layer = bytes([9]) + bytes(15)
-        record = bytes(6) + prefix + layer + prefix + layer + bytes(1)
+        record = bytes(5) + bytes([2]) + prefix + layer + prefix + layer + bytes(1)
         self.assertEqual([{21: prefix}, {}], _layers(record, {9: 16, 21: 8}))
 
     def test_conditional_and_static_results(self):
