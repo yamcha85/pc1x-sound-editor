@@ -1,0 +1,32 @@
+{
+  "task": "C-PC1X-117",
+  "task_start_commit": "e4f09563b0a6b4091be71dfac1a0ef6726b1289d",
+  "claim_commit": "88a9952",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "registration_roots": 2,
+    "resource_family": 114,
+    "records_per_version": 45,
+    "verified_shape": 20,
+    "hardware": false
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-117-lfo-source.md",
+      "storage": "git",
+      "bytes": 595,
+      "sha256": "60f1b6b3954481fbacb0a51432ea1f0d607088574a989777dd4fd66940bf6b2e"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-117/REPORT.md",
+      "storage": "git",
+      "bytes": 3906,
+      "sha256": "1bb5b4a7cf6d6364f4f060f16abaec00a68ba7a1a2ef1a4a98b2b132989c37be"
+    }
+  ]
+}
