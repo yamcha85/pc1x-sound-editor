@@ -1,0 +1,3 @@
+# PC1X-193 — Decodificatore locale FX OS 1.01
+
+PC1X Next P1. Base f2800ba. Dipendenze C-PC1X-113, 114, 115. Unificare in un lettore locale verificabile i 192 descrittori di effetto e le 823 voci, esponendo parametro, codice, dominio, default e rappresentazione per un singolo effetto richiesto. Solo immagine locale PC1X-153 con hash fissato. Non esportare tabelle o dati proprietari. Verificare tutti i codici ammessi, limiti, sei ambiguità di pitch, controlli negativi e punti storici. Nessuna modifica dell’allowlist, scrittura o prova fisica. Un incremento, massimo due correzioni, gate completo --base f2800ba, report, manifest e self-review.

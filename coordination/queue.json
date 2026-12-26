@@ -4271,6 +4271,25 @@
       "result_commit": "2827e3ad8bfab82a8d15829c4ce4b5a317c1f974",
       "review_file": "coordination/reviews/PC1X-192.md",
       "review_note": "Accepted in self-review, non-independent. Android FX inspector firmware reference, 10/10 focused, 3 historical frames, full gate 12/12 on 2827e3a. No editing or hardware."
+    },
+    {
+      "id": "PC1X-193",
+      "title": "Decodificatore locale FX OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-113",
+        "C-PC1X-114",
+        "C-PC1X-115"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-193-fx-decoder.md",
+      "result_dir": "coordination/results/PC1X-193",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-26T19:42:23Z",
+      "updated_at_utc": "2026-12-26T19:42:23Z",
+      "result_branch": "codex/pc1x-193-fx-decoder",
+      "task_start_commit": "f2800bae222d315e00fe30c7f7142b53cfe990e8"
     }
   ]
 }
