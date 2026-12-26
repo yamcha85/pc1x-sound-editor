@@ -1,0 +1,33 @@
+{
+  "task": "C-PC1X-112",
+  "task_start_commit": "f29ad966177fa3b64ce208a038887678c82d0344",
+  "claim_commit": "b8cc3f7",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "verified_frames": 30,
+    "chains": 18,
+    "isolated_variants": 12,
+    "selection_variants": 2,
+    "exact_restores": 18,
+    "confirmed_runtime_copy": false
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-112-fx-b-bridge.md",
+      "storage": "git",
+      "bytes": 660,
+      "sha256": "a3023f150c0696cbc0d8d4844e29e2d8cd0111a87555186294722275a4a56eaf"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-112/REPORT.md",
+      "storage": "git",
+      "bytes": 5024,
+      "sha256": "acd92383145e0d2dcb8ba3b7b45fb6ab89bf3418f2186e92f07f5a32b45ad1e3"
+    }
+  ]
+}

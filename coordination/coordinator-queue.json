@@ -1924,7 +1924,9 @@
       "claimed_at_utc": "2026-12-26T19:35:19Z",
       "updated_at_utc": "2026-12-26T19:35:19Z",
       "result_branch": "coordinator/c-pc1x-112-fx-b-bridge",
-      "task_start_commit": "f29ad966177fa3b64ce208a038887678c82d0344"
+      "task_start_commit": "f29ad966177fa3b64ce208a038887678c82d0344",
+      "claim_commit": "b8cc3f7",
+      "evidence": "Self-review. 18 ripristini esatti, 12 varianti isolate e 2 selezioni coerenti con i descrittori. Ponte serializzazione aperto."
     }
   ]
 }
