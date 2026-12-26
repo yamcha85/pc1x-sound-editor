@@ -1993,7 +1993,9 @@
       "claimed_at_utc": "2026-12-26T19:39:04Z",
       "updated_at_utc": "2026-12-26T19:39:04Z",
       "result_branch": "coordinator/c-pc1x-115-fx-a-formatters",
-      "task_start_commit": "2d5ce83460ac275292f2d12e3e40b649b10ea4cf"
+      "task_start_commit": "2d5ce83460ac275292f2d12e3e40b649b10ea4cf",
+      "claim_commit": "b6fc0ff",
+      "evidence": "Self-review. Verificati 23 selettori residui. 703 descrittori FX-A con percorso di conversione, sei ambiguità pitch."
     }
   ]
 }

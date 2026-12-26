@@ -1,0 +1,32 @@
+{
+  "task": "C-PC1X-115",
+  "task_start_commit": "2d5ce83460ac275292f2d12e3e40b649b10ea4cf",
+  "claim_commit": "b6fc0ff",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "verified_selectors": 23,
+    "descriptors": 238,
+    "cumulative": 703,
+    "ambiguous": 6,
+    "hardware": false
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-115-fx-a-formatters.md",
+      "storage": "git",
+      "bytes": 606,
+      "sha256": "588001e8cbb2cba8e9a18ca58e2d58ceb3d3edf0922973ed276b16e2a4bcc631"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-115/REPORT.md",
+      "storage": "git",
+      "bytes": 7663,
+      "sha256": "9035b757eacd3f1bb40c89d3d635401cbedad9fb335ee844fa14fcbcb253fcd0"
+    }
+  ]
+}
