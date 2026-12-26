@@ -113,3 +113,5 @@ assert all(limit(r)[:2]==(-100,100) for r in fields(200) if r[0]==0)
 print(len(rows),sum(counts[s] for s in (0,1,2,12,49,53,61)))
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 ```
+
+Gate documentale 3/3 PASS su 3275e474814a2a9f990cca0a36f4a4d5a136d755. Suite completa e Android NOT RUN. Log locale pc1x-checks-dpgd__5e.

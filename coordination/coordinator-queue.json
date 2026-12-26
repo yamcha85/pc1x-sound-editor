@@ -1957,7 +1957,7 @@
       "id": "C-PC1X-114",
       "title": "Decodifica dei controlli FX-A OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-113",
         "PC1X-157",
@@ -1969,11 +1969,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-26T19:37:29Z",
       "claimed_at_utc": "2026-12-26T19:37:29Z",
-      "updated_at_utc": "2026-12-26T19:37:29Z",
+      "updated_at_utc": "2026-12-26T19:38:51Z",
       "result_branch": "coordinator/c-pc1x-114-fx-a-controls",
       "task_start_commit": "fd9de8848859f9aa10501e1a255e04f674a548d8",
       "claim_commit": "d8211d1",
-      "evidence": "Self-review. Verificate 465 conversioni di pannello su 703 descrittori FX-A. Restano 23 selettori."
+      "evidence": "Self-review. Verificate 465 conversioni di pannello su 703 descrittori FX-A. Restano 23 selettori.",
+      "completed_at_utc": "2026-12-26T19:38:51Z",
+      "result_commit": "3275e474814a2a9f990cca0a36f4a4d5a136d755"
     }
   ]
 }
