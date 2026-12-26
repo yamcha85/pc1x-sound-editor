@@ -2003,7 +2003,7 @@
       "id": "C-PC1X-116",
       "title": "Ancoraggio del display relativo al filtro del layer",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-109",
         "PC1X-155"
@@ -2014,11 +2014,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-26T19:47:07Z",
       "claimed_at_utc": "2026-12-26T19:47:07Z",
-      "updated_at_utc": "2026-12-26T19:47:07Z",
+      "updated_at_utc": "2026-12-26T19:47:57Z",
       "result_branch": "coordinator/c-pc1x-116-filter-display",
       "task_start_commit": "15b0f8ab6f9a282f6887129d8481612aa71a39ab",
       "claim_commit": "142b590",
-      "evidence": "Self-review. I riferimenti del filtro risolti appartengono agli effetti. Nessun nuovo accesso verificato al payload del layer."
+      "evidence": "Self-review. I riferimenti del filtro risolti appartengono agli effetti. Nessun nuovo accesso verificato al payload del layer.",
+      "completed_at_utc": "2026-12-26T19:47:57Z",
+      "result_commit": "b5a5354ed69bdfab21f551d1a63127f928bf5344"
     }
   ]
 }
