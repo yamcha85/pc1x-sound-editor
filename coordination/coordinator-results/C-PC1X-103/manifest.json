@@ -21,7 +21,8 @@
     "image": "PC1X-153 OS 1.01, SHA verified before and after",
     "hardware": "NOT RUN",
     "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
-    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-dna7wcol"
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-dna7wcol",
+    "replication": "10 records, 40 reference checks, two shifted headers rejected after eee16d4"
   },
   "artifacts": [
     {
@@ -33,8 +34,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-103/REPORT.md",
       "storage": "git",
-      "bytes": 1345,
-      "sha256": "e93f91798f4de915c4a3e56b62eec14435f84141560a19f711c52b2fc44e361f"
+      "bytes": 1652,
+      "sha256": "6296b6268d453fb382723d129fdc6fcb1963bae1f708268592574736ace75874"
     }
   ],
   "result_commit": "6ce8d21e5396cd6b3d974c5f26172f8e8cd31fdf",

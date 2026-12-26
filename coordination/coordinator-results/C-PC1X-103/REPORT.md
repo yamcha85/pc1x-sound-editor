@@ -5,3 +5,5 @@ Self-review. A partire da Brass Chamber, la regola di intestazione di pc1x_rom_l
 Ricerca di offset BE32 allineati a due byte. Due match solo per l'inizio di 152/18, zero per 151/18, gli altri otto record, le etichette del tempo e tutti i controlli +1. I due match sono esterni ai record esaminati. Il controllo locale di decodifica a 2, 4 e 6 byte prima dei match non ha restituito un riferimento verificato. Una possibile istruzione logica con operando immediato non costituisce accesso al record. I due match rimangono dati candidati. Nessun collegamento dimostrato al byte Program+60 o alla conversione. Tempo per 16 ignoto. Nessuna esecuzione o nuova prova hardware.
 
 Gate documentale 3/3 PASS su 6ce8d21e5396cd6b3d974c5f26172f8e8cd31fdf. Suite completa e Android NOT RUN. Log locale pc1x-checks-dna7wcol.
+
+Rettifica. Il testo della scheda iniziale era duplicato dal task precedente. Dopo la correzione eee16d4 ho ripetuto i controlli con estrazione dell'ID dai 10 bit bassi della word. Confermati 10/10 record, 40 controlli di riferimento e i due negativi sulle intestazioni. La prima analisi resta esplorativa.
