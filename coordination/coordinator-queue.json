@@ -2016,7 +2016,9 @@
       "claimed_at_utc": "2026-12-26T19:47:07Z",
       "updated_at_utc": "2026-12-26T19:47:07Z",
       "result_branch": "coordinator/c-pc1x-116-filter-display",
-      "task_start_commit": "15b0f8ab6f9a282f6887129d8481612aa71a39ab"
+      "task_start_commit": "15b0f8ab6f9a282f6887129d8481612aa71a39ab",
+      "claim_commit": "142b590",
+      "evidence": "Self-review. I riferimenti del filtro risolti appartengono agli effetti. Nessun nuovo accesso verificato al payload del layer."
     }
   ]
 }
