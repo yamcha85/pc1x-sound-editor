@@ -2107,7 +2107,9 @@
       "claimed_at_utc": "2026-12-26T19:53:02Z",
       "updated_at_utc": "2026-12-26T19:53:02Z",
       "result_branch": "coordinator/c-pc1x-120-rate-table",
-      "task_start_commit": "dec6efe4f25586563955c344e1c575cad16f1b08"
+      "task_start_commit": "dec6efe4f25586563955c344e1c575cad16f1b08",
+      "claim_commit": "c98b1e1",
+      "evidence": "Self-review. La coppia di puntatori delimita esattamente 187 word. Nessun riscontro nativo Hz."
     }
   ]
 }

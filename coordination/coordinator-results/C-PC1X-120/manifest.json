@@ -1,0 +1,31 @@
+{
+  "task": "C-PC1X-120",
+  "task_start_commit": "dec6efe4f25586563955c344e1c575cad16f1b08",
+  "claim_commit": "c98b1e1",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "verified_entries": 187,
+    "word_bytes": 2,
+    "consumers_per_image": 2,
+    "verified_hz": false
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-120-rate-table.md",
+      "storage": "git",
+      "bytes": 565,
+      "sha256": "35883772eab556551d5693057030c8aba3485dc5f13032a3ff21424c6759551d"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-120/REPORT.md",
+      "storage": "git",
+      "bytes": 3588,
+      "sha256": "d1344e5f14dbe4115d2824d34c6aa6b166faeb1467c0bd12e49cb7160a6bd00d"
+    }
+  ]
+}
