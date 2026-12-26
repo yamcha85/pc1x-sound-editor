@@ -1720,6 +1720,7 @@
       "result_branch": "coordinator/c-pc1x-103-fx-layout",
       "task_start_commit": "e4eab3c461432ad8fc66c7cc582630cf16132a20",
       "claim_commit": "40a1e11",
+      "result_commit": "6ce8d21e5396cd6b3d974c5f26172f8e8cd31fdf",
       "evidence": "Self-review. Famiglie 151 e 152, ID 17–21 in entrambe, 10/10 sequenze. Due candidati BE32 per 152/18, nessun consumer dimostrato."
     }
   ]
