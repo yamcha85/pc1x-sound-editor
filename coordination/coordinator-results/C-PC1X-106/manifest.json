@@ -1,0 +1,35 @@
+{
+  "task": "C-PC1X-106",
+  "task_start_commit": "1d50afa33e23f656cc933fce21095c59e233aa25",
+  "claim_commit": "3384095",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "matching_entries": [
+      23,
+      28,
+      28
+    ],
+    "prediction_seconds": 2.2,
+    "nearby_references": 1,
+    "confirmed_consumers": 0
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-106-time-trace.md",
+      "storage": "git",
+      "bytes": 793,
+      "sha256": "7a41883cc6f9b5d4d19265346dda6305e2bfe609a4901b853ff01936e9fa9045"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-106/REPORT.md",
+      "storage": "git",
+      "bytes": 1390,
+      "sha256": "67bb27720b7d0d61135e6e6e75275b7e1838c29ea9024efd1061cd18a8be77ac"
+    }
+  ]
+}
