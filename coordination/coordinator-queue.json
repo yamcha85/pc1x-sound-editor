@@ -1677,7 +1677,7 @@
       "id": "C-PC1X-102",
       "title": "Struttura dei controlli FX-B 18 in OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-153",
         "PC1X-159",
@@ -1689,11 +1689,13 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-102",
       "created_at_utc": "2026-12-26T12:35:20Z",
       "claimed_at_utc": "2026-12-26T12:35:20Z",
-      "updated_at_utc": "2026-12-26T12:35:20Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-26T12:37:02Z",
+      "completed_at_utc": "2026-12-26T12:37:02Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-102-fx-layout",
-      "task_start_commit": "de04a978621650ff4ef327d527967570f8c0d919"
+      "task_start_commit": "de04a978621650ff4ef327d527967570f8c0d919",
+      "claim_commit": "0268b2a",
+      "evidence": "Self-review. Due gruppi per effetto, sequenze coerenti 6/6. Nessuna tabella identificata."
     }
   ]
 }
