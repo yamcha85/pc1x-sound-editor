@@ -136,3 +136,5 @@ assert seconds(16)=='2.2'
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 print(len(records),selector,seconds(16))
 ```
+
+Gate documentale 3/3 PASS su b04b95bf9412fbb1cfc45eab3481309241766c09. Suite completa e Android NOT RUN. Log locale pc1x-checks-m161lawi.
