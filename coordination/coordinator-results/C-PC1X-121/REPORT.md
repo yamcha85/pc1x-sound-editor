@@ -2,9 +2,9 @@
 
 Self-review. Le registrazioni native dei tag 0x14 e 0x15 risolvono due ingressi distinti, con identico scarto fra immagini. Il secondo testa un byte di stato. Quando è zero, il salto raggiunge direttamente il primo handler, condividendo lettura della velocità, due lookup, fase e selezione della forma. Quando è diverso da zero, il ramo scrive una costante e avanza di sette byte senza leggere i cinque valori. Lo stato effettivo non è dimostrato.
 
-Rettifica rispetto a C-PC1X-089. I 133 casi coincidono con i soli tag adiacenti. La scansione completa dei 416 layer rileva 208 tag 0x15, dei quali 204 nello stesso layer di 0x14. Altri 71 stanno nello stesso layer senza adiacenza e 4 non hanno il primo tag. Le due versioni concordano. Tutti i 208 codici forma risolvono la famiglia 114, con 15 forme osservate. Entrambi i codici di velocità sono entro 0…186. La fase è zero nei 133 casi adiacenti, mentre nel corpus completo ricorrono 0, 1 e 2. La corrispondenza va applicata al tag effettivamente presente, senza dedurre la presenza dall’adiacenza. Nessuna prova fisica o esecuzione firmware.
+**Rettifica dopo il controllo PC1X-194.** La prima passata includeva erroneamente 75 tag 0x15 nella sezione comune che precede il primo layer di ciascun Program. Il conteggio di 208 non misura la presenza nei layer. Ho ripetuto la scansione su entrambe le immagini separando la sezione comune. I 133 layer con tag 0x15 hanno tutti il tag adiacente a 0x14, come in C-PC1X-089. I 133 codici forma risolvono la famiglia 114, con 11 forme osservate. Entrambi i codici di velocità sono entro 0…186. La fase è zero nei 133 casi. Il ramo condizionale dell’handler resta confermato. Nessuna prova fisica o esecuzione firmware.
 
-## Replica locale
+## Replica locale corretta
 
 ```python
 from pathlib import Path
@@ -48,32 +48,30 @@ def check(folder,pin,shift):
     _,records=scan_region(image,65536+524710+shift,len(data)-524710-shift,header_size=0)
     family={r.ident:r for r in records if r.family==114}
     values=[]
-    isolated=[]
-    seen=False
-    both=0
+    prefix=[]
     total=0
     for rec in primary_records(data).values():
         tags,_=walk_program_tags(rec,4+int.from_bytes(rec[4:6],'big'),sizes)
+        seen=False
         for k,(i,t) in enumerate(tags):
             if t==9:
-                seen=False
+                seen=True
                 total+=1
-            if t==20:seen=True
             if t==21:
-                both+=int(seen)
-                if tags[k-1]!=(i-8,20):
-                    isolated.append(tuple(rec[i+2:i+7]))
+                if not seen:
+                    prefix.append(tuple(rec[i+2:i+7]))
                     continue
+                assert tags[k-1]==(i-8,20)
                 values.append(tuple(rec[i+2:i+7]))
-    assert len(values)==133 and both==204 and total==416
-    print('isolated',len(isolated),sum(v[-1] in family and v[1]<=186 and v[2]<=186 for v in isolated))
+    assert len(values)==133 and total==416
+    assert len(prefix)==75
     assert all(v[-1] in family and v[1]<=186 and v[2]<=186 for v in values)
     print([len(set(x)) for x in zip(*values)],set(v[3] for v in values))
-    assert all(v[-1] in family and v[1]<=186 and v[2]<=186 for v in isolated)
-    assert len(isolated)==75 and len(set(v[4] for v in values+isolated))==15
-    print('all',len(values+isolated),len(set(v[4] for v in values+isolated)),set(v[3] for v in values+isolated))
+
+
+
     assert hashlib.sha256(path.read_bytes()).hexdigest()==pin
-    return values,isolated
+    return values,prefix
 a=check('PC1X-153','be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630',0)
 b=check('PC1X-063','36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725',-delta)
 assert a==b

@@ -6,17 +6,19 @@
     "independent_review": false,
     "editing_authorized": false,
     "layers": 416,
-    "tag_present": 208,
+    "tag_present": 133,
     "adjacent": 133,
-    "same_layer": 204,
-    "shapes": 15,
-    "hardware": false
+    "same_layer": 133,
+    "shapes": 11,
+    "hardware": false,
+    "program_prefix_tags": 75
   },
   "verification": {
     "image": "PC1X-153 OS 1.01, SHA verified before and after",
     "hardware": "NOT RUN",
     "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
-    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-g1oq4txr"
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-g1oq4txr",
+    "correction": "PC1X-194 confirmed 133 layer descriptors, 75 Program prefix tags excluded. Repeated on both images."
   },
   "artifacts": [
     {
@@ -28,8 +30,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-121/REPORT.md",
       "storage": "git",
-      "bytes": 5186,
-      "sha256": "16924c8ba4e66657462b7ab97c0c72a7dee19dfe569e998b78ed7f143c95e72e"
+      "bytes": 4768,
+      "sha256": "0a3ae859e9015abd787cde325a7477274c6fa4da852558f98964b0df9cfe1d60"
     }
   ],
   "result_commit": "86c7367d35225249e8e4602e5e8272d1029fdf59",
