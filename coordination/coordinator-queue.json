@@ -1672,6 +1672,28 @@
       "claim_commit": "e09f056",
       "result_commit": "dcf77e333ebb632e995b7889d2c0fe7547e82ae0",
       "evidence": "Self-review. OS 1.01: 96 Rvrb Time, 2 Sax Chamber. Nessuna ancora univoca. Prossimo discriminante: gruppo dei quattro controlli e confronto FX-B 17/21. Nessuna promozione."
+    },
+    {
+      "id": "C-PC1X-102",
+      "title": "Struttura dei controlli FX-B 18 in OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-153",
+        "PC1X-159",
+        "PC1X-162",
+        "C-PC1X-101"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-102-fx-layout.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-102",
+      "created_at_utc": "2026-12-26T12:35:20Z",
+      "claimed_at_utc": "2026-12-26T12:35:20Z",
+      "updated_at_utc": "2026-12-26T12:35:20Z",
+      "completed_at_utc": null,
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-102-fx-layout",
+      "task_start_commit": "de04a978621650ff4ef327d527967570f8c0d919"
     }
   ]
 }
