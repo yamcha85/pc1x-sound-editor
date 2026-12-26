@@ -89,3 +89,5 @@ for table,limit,points in [(time,44,{5:10,14:19,16:22,20:30,27:50}),
     print(limit,values[0],values[-1])
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 ```
+
+Gate documentale 3/3 PASS su 53ddebce9f48ec9d1d124934277502ffbd126c20. Suite completa e Android NOT RUN. Log locale pc1x-checks-6tlaicel.
