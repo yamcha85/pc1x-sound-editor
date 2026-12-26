@@ -1,0 +1,3 @@
+# C-PC1X-110 — Origine dei controlli FX-B nel Program
+
+ChatGPT coordinator P1. Base 3310754. Seguire a ritroso C-PC1X-109 entro il ramo normale dell’editor OS 1.01. Verificare selettore, indice 4–7, tipo di lettura, offset e base dei quattro parametri FX-B e confronto FX-A. Controllare i dati dei Program factory e la terna C-PC1X-095 per ancorare la base al corpo, con controllo traslato e confronto delle famiglie. Una passata su PC1X-153, massimo 96 istruzioni per routine, stop alla prima origine non ancorabile. Nessun dispositivo, scrittura o esecuzione firmware. Report riproducibile, manifest, self-review e gate --base 3310754.
