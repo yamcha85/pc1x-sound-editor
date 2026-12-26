@@ -1,0 +1,55 @@
+{
+  "task": "C-PC1X-111",
+  "task_start_commit": "04555391709ce3203204c38f9d639325d58c021e",
+  "claim_commit": "8af8755",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "verified_descriptors": 10,
+    "limits": [
+      [
+        0,
+        44
+      ],
+      [
+        0,
+        127
+      ],
+      [
+        0,
+        80
+      ],
+      [
+        0,
+        80
+      ]
+    ],
+    "defaults": [
+      14,
+      119,
+      20,
+      20
+    ],
+    "finite_times": 44,
+    "frequencies": 128,
+    "physical_test": false
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-111-fx-limits.md",
+      "storage": "git",
+      "bytes": 682,
+      "sha256": "da3af2736d2fe1e28c3259bbed60e6c560cafa7a17541b10a5e3e656b9a9b68f"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-111/REPORT.md",
+      "storage": "git",
+      "bytes": 4580,
+      "sha256": "150940f7d1fb6a7ba7eb5b59ecc7ac47fa7483d9a5be779b9f031a446b23f31e"
+    }
+  ]
+}
