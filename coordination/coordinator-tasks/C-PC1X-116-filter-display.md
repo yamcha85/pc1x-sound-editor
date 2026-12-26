@@ -1,0 +1,3 @@
+# C-PC1X-116 — Ancoraggio del display relativo al filtro del layer
+
+ChatGPT coordinator P1. Base 15b0f8a. Cercare nell’immagine PC1X-153 le etichette Coarse, FRQ, Cutoff, Lowpass e Resonance e confrontare con Rvrb Time. Verificare eventuali descrittori con lunghezza, nome e selettore secondo C-PC1X-109. Verificare riferimenti diretti e PC-relative ad ancore univoche e controlli traslati. Se emerge un percorso, confrontare con la posizione tag 0x50 +2 di Solar Lead e i contrasti PC1X-155. Una passata per metodo, al massimo 96 istruzioni per routine, stop senza nuovo ancoraggio. Nessuna esecuzione firmware o scrittura. Report, manifest, self-review e gate sulla base iniziale.

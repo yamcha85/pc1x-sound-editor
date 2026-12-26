@@ -1998,6 +1998,25 @@
       "evidence": "Self-review. Verificati 23 selettori residui. 703 descrittori FX-A con percorso di conversione, sei ambiguità pitch.",
       "completed_at_utc": "2026-12-26T19:41:45Z",
       "result_commit": "4db8df17e54b8db0f0401ab4cd616afbd5b6a0ed"
+    },
+    {
+      "id": "C-PC1X-116",
+      "title": "Ancoraggio del display relativo al filtro del layer",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-109",
+        "PC1X-155"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-116-filter-display.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-116",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-26T19:47:07Z",
+      "claimed_at_utc": "2026-12-26T19:47:07Z",
+      "updated_at_utc": "2026-12-26T19:47:07Z",
+      "result_branch": "coordinator/c-pc1x-116-filter-display",
+      "task_start_commit": "15b0f8ab6f9a282f6887129d8481612aa71a39ab"
     }
   ]
 }
