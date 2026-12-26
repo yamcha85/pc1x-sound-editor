@@ -2062,7 +2062,9 @@
       "claimed_at_utc": "2026-12-26T19:50:28Z",
       "updated_at_utc": "2026-12-26T19:50:28Z",
       "result_branch": "coordinator/c-pc1x-118-lfo-domains",
-      "task_start_commit": "3bec111dca1e8b7b3a55ee04f04377137594ce99"
+      "task_start_commit": "3bec111dca1e8b7b3a55ee04f04377137594ce99",
+      "claim_commit": "757331f",
+      "evidence": "Self-review. 400/400 forme risolte, 16 layer senza tag, 18 forme osservate e quattro codici fase."
     }
   ]
 }

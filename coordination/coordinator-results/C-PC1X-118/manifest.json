@@ -1,0 +1,34 @@
+{
+  "task": "C-PC1X-118",
+  "task_start_commit": "3bec111dca1e8b7b3a55ee04f04377137594ce99",
+  "claim_commit": "757331f",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "present": 400,
+    "absent": 16,
+    "shapes": 18,
+    "resources": 45,
+    "phase_codes": 4,
+    "hardware": false
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-118-lfo-domains.md",
+      "storage": "git",
+      "bytes": 654,
+      "sha256": "3684e612b538f7585df017c70ccd905448792d837644f0f531170b543750832b"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-118/REPORT.md",
+      "storage": "git",
+      "bytes": 4192,
+      "sha256": "2033c6570bc53878cddb741d73a6af81a2298392cfff3533b202585deadc8a8b"
+    }
+  ]
+}
