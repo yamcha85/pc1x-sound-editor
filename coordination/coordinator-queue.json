@@ -1813,6 +1813,25 @@
       "evidence": "Self-review. Base CPU verificata. Nessun accesso alle tabelle dimostrato. Per 16 resta candidata la previsione 2,2 s.",
       "completed_at_utc": "2026-12-26T19:12:43Z",
       "result_commit": "32889fdaff1ab58175ec3292cc48063bbf96028d"
+    },
+    {
+      "id": "C-PC1X-108",
+      "title": "Verifica del percorso firmware verso il display",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-107",
+        "PC1X-171"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-108-display-path.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-108",
+      "created_at_utc": "2026-12-26T19:15:25Z",
+      "claimed_at_utc": "2026-12-26T19:15:25Z",
+      "updated_at_utc": "2026-12-26T19:15:25Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-108-display-path",
+      "task_start_commit": "bf54901813c095fb328a4823972dc75e01683ddf"
     }
   ]
 }
