@@ -1627,7 +1627,7 @@
       "id": "C-PC1X-100",
       "title": "Preflight offline per Reverb Time codice 16",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-152",
         "PC1X-159",
@@ -1639,11 +1639,13 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-100",
       "created_at_utc": "2026-12-26T11:22:24Z",
       "claimed_at_utc": "2026-12-26T11:22:24Z",
-      "updated_at_utc": "2026-12-26T11:22:24Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-26T11:23:03Z",
+      "completed_at_utc": "2026-12-26T11:23:03Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-100-reverb-preflight",
-      "task_start_commit": "1e88d402eabf6a8efbea368ebabc51245666b6ab"
+      "task_start_commit": "1e88d402eabf6a8efbea368ebabc51245666b6ab",
+      "claim_commit": "833153f",
+      "evidence": "Self-review. 30 frame distinti verificati, zero alternative al contesto storico. Controllo strutturale 095 PASS, scambio variante/ritorno respinto. Lettura display 16 ancora necessaria."
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "task": "C-PC1X-100",
+  "task_start_commit": "1e88d402eabf6a8efbea368ebabc51245666b6ab",
+  "claim_commit": "833153f",
+  "results": {
+    "status": "preflight_self_review",
+    "independent_review": false,
+    "verified_distinct": 30,
+    "alternatives": 0,
+    "display_16": "UNKNOWN",
+    "editing_authorized": false
+  },
+  "verification": {
+    "controls": "C-PC1X-095 PASS, swapped rejected",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-100-reverb-preflight.md",
+      "storage": "git",
+      "bytes": 934,
+      "sha256": "b519785a8476a2e2552217afcb09b7e0f4c18e6e810f1bcdab4d453923a2b89c"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-100/REPORT.md",
+      "storage": "git",
+      "bytes": 1621,
+      "sha256": "13a6511889e92acb30bdfe9a4e0552b8cd457f98a23db0ebe9d2d9ec209d0a4c"
+    }
+  ]
+}
