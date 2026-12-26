@@ -79,3 +79,5 @@ for d in (src.read_bytes(),old):
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 assert hashlib.sha256((src.parent.parent/'PC1X-063/firmware.bin').read_bytes()).hexdigest()==hashlib.sha256(old).hexdigest()
 ```
+
+Gate documentale 3/3 PASS su b6d94c0b1bb5673487666a634346bb336fcc9aed. Suite completa e Android NOT RUN. Log locale pc1x-checks-u7j_ykk4.
