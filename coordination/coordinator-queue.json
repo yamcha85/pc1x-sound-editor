@@ -2085,7 +2085,9 @@
       "claimed_at_utc": "2026-12-26T19:52:03Z",
       "updated_at_utc": "2026-12-26T19:52:03Z",
       "result_branch": "coordinator/c-pc1x-119-lfo-rate",
-      "task_start_commit": "e8b9e15092264c3576ab766a1d0402eec69d4d46"
+      "task_start_commit": "e8b9e15092264c3576ab766a1d0402eec69d4d46",
+      "claim_commit": "cf91206",
+      "evidence": "Self-review. Verificate le due letture e la differenza condizionale del rate. Unità Hz ancora aperta."
     }
   ]
 }

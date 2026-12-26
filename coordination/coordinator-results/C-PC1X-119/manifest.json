@@ -1,0 +1,32 @@
+{
+  "task": "C-PC1X-119",
+  "task_start_commit": "e8b9e15092264c3576ab766a1d0402eec69d4d46",
+  "claim_commit": "cf91206",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 400,
+    "distinct_pairs": 100,
+    "distinct_words": 187,
+    "reversed_pairs": 275,
+    "verified_hz": false
+  },
+  "verification": {
+    "image": "PC1X-153 OS 1.01, SHA verified before and after",
+    "hardware": "NOT RUN"
+  },
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-119-lfo-rate.md",
+      "storage": "git",
+      "bytes": 691,
+      "sha256": "7129fe153e0c69f81121ec80abbee60c32535d53d7b9ef874534eb0365632afa"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-119/REPORT.md",
+      "storage": "git",
+      "bytes": 4350,
+      "sha256": "1335a2acebbe0d0fa18d0b6577bcf745916948460e4229e2015ca5a53e057e9f"
+    }
+  ]
+}
