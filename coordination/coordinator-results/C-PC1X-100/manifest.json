@@ -12,7 +12,9 @@
   },
   "verification": {
     "controls": "C-PC1X-095 PASS, swapped rejected",
-    "hardware": "NOT RUN"
+    "hardware": "NOT RUN",
+    "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-67i0tm7w"
   },
   "artifacts": [
     {
@@ -24,8 +26,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-100/REPORT.md",
       "storage": "git",
-      "bytes": 1621,
-      "sha256": "13a6511889e92acb30bdfe9a4e0552b8cd457f98a23db0ebe9d2d9ec209d0a4c"
+      "bytes": 1760,
+      "sha256": "09f2d580bd2721f1d2e32f53ab537d3d6e8b036652e272397dfcd1f5305a06fc"
     }
-  ]
+  ],
+  "result_commit": "709cad0f674553545fb3afcea73b3e48bdc2afae",
+  "tested_source_commit": "709cad0f674553545fb3afcea73b3e48bdc2afae"
 }

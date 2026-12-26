@@ -1645,6 +1645,7 @@
       "result_branch": "coordinator/c-pc1x-100-reverb-preflight",
       "task_start_commit": "1e88d402eabf6a8efbea368ebabc51245666b6ab",
       "claim_commit": "833153f",
+      "result_commit": "709cad0f674553545fb3afcea73b3e48bdc2afae",
       "evidence": "Self-review. 30 frame distinti verificati, zero alternative al contesto storico. Controllo strutturale 095 PASS, scambio variante/ritorno respinto. Lettura display 16 ancora necessaria."
     }
   ]
