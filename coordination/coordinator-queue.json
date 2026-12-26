@@ -1769,6 +1769,24 @@
       "evidence": "Self-review. Due match interni ad altri preset. Tre tabelle concordano su 2,2 s per 16, utilizzo da verificare.",
       "completed_at_utc": "2026-12-26T19:08:02Z",
       "result_commit": "5bb8b8ba038c92fc02818d12416e64914dfcf63e"
+    },
+    {
+      "id": "C-PC1X-106",
+      "title": "Verifica dei candidati Reverb Time 16",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-105"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-106-time-trace.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-106",
+      "created_at_utc": "2026-12-26T19:08:21Z",
+      "claimed_at_utc": "2026-12-26T19:08:21Z",
+      "updated_at_utc": "2026-12-26T19:08:21Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-106-time-trace",
+      "task_start_commit": "1d50afa33e23f656cc933fce21095c59e233aa25"
     }
   ]
 }
