@@ -2026,7 +2026,7 @@
       "id": "C-PC1X-117",
       "title": "Origine della tabella LFO1 OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-182",
         "PC1X-181"
@@ -2037,11 +2037,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-26T19:48:40Z",
       "claimed_at_utc": "2026-12-26T19:48:40Z",
-      "updated_at_utc": "2026-12-26T19:48:40Z",
+      "updated_at_utc": "2026-12-26T19:50:17Z",
       "result_branch": "coordinator/c-pc1x-117-lfo-source",
       "task_start_commit": "e4f09563b0a6b4091be71dfac1a0ef6726b1289d",
       "claim_commit": "88a9952",
-      "evidence": "Self-review. A4 risolto nei due siti, famiglia 114, Shape 20 Triangle nelle due immagini."
+      "evidence": "Self-review. A4 risolto nei due siti, famiglia 114, Shape 20 Triangle nelle due immagini.",
+      "completed_at_utc": "2026-12-26T19:50:17Z",
+      "result_commit": "5be3a8847c59bb6ced7595ccca432f41562d41bc"
     }
   ]
 }
