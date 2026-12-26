@@ -90,3 +90,5 @@ for i,r in enumerate(sample):
 print('groups',len(set(codes)))
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 ```
+
+Gate documentale 3/3 PASS su 84fab13dc582e487bbd13f805a1fb38f7fa7f3a6. Suite completa e Android NOT RUN. Log locale pc1x-checks-c9n31msn.
