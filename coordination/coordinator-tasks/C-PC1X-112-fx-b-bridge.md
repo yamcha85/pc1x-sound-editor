@@ -1,0 +1,3 @@
+# C-PC1X-112 — Verifica incrociata della struttura Program FX
+
+ChatGPT coordinator P1. Base f29ad96. Confrontare la struttura di C-PC1X-110 con i Program Primary OS 1.01 e i contrasti PC1X-152. Verificare l’origine dei valori tramite gli inizializzatori e il percorso di copia del blocco FX. Usare l’allineamento +16 sul payload factory e +40 nel corpo storico, controlli −1/+1 e ramo +40 factory. Per i casi con selettore 18 verificare i quattro limiti di C-PC1X-111. Una passata, massimo 96 istruzioni per routine, stop alla prima origine non verificabile. Nessun dispositivo o scrittura. Report, manifest, self-review e gate sulla base iniziale.

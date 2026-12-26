@@ -1905,6 +1905,26 @@
       "evidence": "Self-review. Quattro intervalli del pannello e conversioni verificati, inclusi 44 tempi finiti più Inf e 128 frequenze.",
       "completed_at_utc": "2026-12-26T19:35:07Z",
       "result_commit": "53ddebce9f48ec9d1d124934277502ffbd126c20"
+    },
+    {
+      "id": "C-PC1X-112",
+      "title": "Verifica incrociata della struttura Program FX",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-110",
+        "C-PC1X-111",
+        "PC1X-152"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-112-fx-b-bridge.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-112",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-26T19:35:19Z",
+      "claimed_at_utc": "2026-12-26T19:35:19Z",
+      "updated_at_utc": "2026-12-26T19:35:19Z",
+      "result_branch": "coordinator/c-pc1x-112-fx-b-bridge",
+      "task_start_commit": "f29ad966177fa3b64ce208a038887678c82d0344"
     }
   ]
 }
