@@ -1702,7 +1702,7 @@
       "id": "C-PC1X-103",
       "title": "Identità dei record FX-B in OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-153",
         "C-PC1X-102",
@@ -1714,11 +1714,13 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-103",
       "created_at_utc": "2026-12-26T12:37:41Z",
       "claimed_at_utc": "2026-12-26T12:37:41Z",
-      "updated_at_utc": "2026-12-26T12:37:41Z",
-      "completed_at_utc": null,
+      "updated_at_utc": "2026-12-26T12:38:33Z",
+      "completed_at_utc": "2026-12-26T12:38:33Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-103-fx-layout",
-      "task_start_commit": "e4eab3c461432ad8fc66c7cc582630cf16132a20"
+      "task_start_commit": "e4eab3c461432ad8fc66c7cc582630cf16132a20",
+      "claim_commit": "40a1e11",
+      "evidence": "Self-review. Famiglie 151 e 152, ID 17–21 in entrambe, 10/10 sequenze. Due candidati BE32 per 152/18, nessun consumer dimostrato."
     }
   ]
 }
