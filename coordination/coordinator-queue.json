@@ -1947,7 +1947,9 @@
       "claimed_at_utc": "2026-12-26T19:36:43Z",
       "updated_at_utc": "2026-12-26T19:36:43Z",
       "result_branch": "coordinator/c-pc1x-113-fx-b-coverage",
-      "task_start_commit": "b49f10280a0275fed99351778c7ee9d1332c5e03"
+      "task_start_commit": "b49f10280a0275fed99351778c7ee9d1332c5e03",
+      "claim_commit": "b6345bd",
+      "evidence": "Self-review. Tutti i 30 effetti FX-B, 120 descrittori, tre conversioni in comune. Nessuna estensione di scrittura."
     }
   ]
 }
