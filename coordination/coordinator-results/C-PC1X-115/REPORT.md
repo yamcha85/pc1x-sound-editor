@@ -166,3 +166,5 @@ assert [tempo(i) for i in (0,24,120,168,228,254)]==[0,24,120,216,456,768]
 print(len(sel),sum(counts[s] for s in sel),counts[43])
 assert hashlib.sha256(src.read_bytes()).hexdigest()==pin
 ```
+
+Gate documentale 3/3 PASS su 4db8df17e54b8db0f0401ab4cd616afbd5b6a0ed. Suite completa e Android NOT RUN. Log locale pc1x-checks-sld0htpk.
