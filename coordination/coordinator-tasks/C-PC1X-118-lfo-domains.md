@@ -1,0 +1,3 @@
+# C-PC1X-118 — Decodifica delle forme e fasi LFO1 nei layer factory
+
+ChatGPT coordinator P1. Base 3bec111. Usare C-PC1X-117 per verificare i codici Shape e Phase LFO1 nei 416 layer Primary OS 1.01, confrontando i due firmware. Controllare nomi e destinazioni della famiglia 114, maschera fase e formule statiche, con negativo su byte adiacenti e confronto con PC1X-128. Risolvere gli eventuali codici privi di risorsa solo se dimostrabile il ramo di fallback. Una passata per corpus, massimo 96 istruzioni per routine, stop per percorsi non provati. Nessuna esecuzione firmware o scrittura. Report, manifest, self-review e gate sulla base iniziale.
