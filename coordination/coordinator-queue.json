@@ -2627,6 +2627,25 @@
       "evidence": "Self-review. I due rami scrivono altre celle. Cinque chiamanti diretti verificati per immagine. Percorso locale aperto.",
       "completed_at_utc": "2026-12-27T09:15:47Z",
       "result_commit": "646dbfeee0d84906a9adbb1aeae3e8b85fc87587"
+    },
+    {
+      "id": "C-PC1X-143",
+      "title": "Modulazione del filtro f2plp",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-142",
+        "PC1X-200"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-143-filter-modulation.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-143",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-27T09:16:16Z",
+      "claimed_at_utc": "2026-12-27T09:16:16Z",
+      "updated_at_utc": "2026-12-27T09:16:16Z",
+      "result_branch": "coordinator/c-pc1x-143-filter-modulation",
+      "task_start_commit": "b1111271b180c68a02eb8dbad585bf44b1855540"
     }
   ]
 }
