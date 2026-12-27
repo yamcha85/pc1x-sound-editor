@@ -2258,7 +2258,7 @@
       "id": "C-PC1X-127",
       "title": "Codifica delle regolazioni del blocco 0x40",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-126",
         "C-PC1X-120"
@@ -2268,12 +2268,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-127",
       "created_at_utc": "2026-12-27T03:14:29Z",
       "claimed_at_utc": "2026-12-27T03:14:29Z",
-      "updated_at_utc": "2026-12-27T03:14:29Z",
+      "updated_at_utc": "2026-12-27T03:15:47Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-127-pitch",
       "task_start_commit": "6b71d8e72f3a017655aafdcd29bec8704d2d63bc",
       "claim_commit": "74ffe0879a19cc0528fdcd486078ee61476e93f5",
-      "evidence": "Self-review. Sei trasformazioni dei campi pitch, due coppie signed e tre lookup verificati."
+      "evidence": "Self-review. Sei trasformazioni dei campi pitch, due coppie signed e tre lookup verificati.",
+      "completed_at_utc": "2026-12-27T03:15:47Z",
+      "result_commit": "20dd6b38eda51a046a05126174478e1804dd5ce6"
     }
   ]
 }
