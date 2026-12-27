@@ -4326,7 +4326,7 @@
       "id": "PC1X-195",
       "title": "Lettura delle quattro funzioni FUN",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-194",
         "C-PC1X-122"
@@ -4336,9 +4336,15 @@
       "result_dir": "coordination/results/PC1X-195",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T02:50:15Z",
-      "updated_at_utc": "2026-12-27T02:50:15Z",
+      "updated_at_utc": "2026-12-27T02:53:35Z",
       "result_branch": "codex/pc1x-195-fun-decoder",
-      "task_start_commit": "b6a5116e3729edfd56cefc0534d01d76186e4d90"
+      "task_start_commit": "b6a5116e3729edfd56cefc0534d01d76186e4d90",
+      "completed_at_utc": "2026-12-27T02:53:35Z",
+      "submitted_at_utc": "2026-12-27T02:53:35Z",
+      "claim_commit": "b6d1e7618185f2c21fcf78b7230b2ba9dfbc79e4",
+      "result_commit": "63eb432cf3ed92fa0b1308caebe73e48356be153",
+      "review_file": "coordination/reviews/PC1X-195.md",
+      "review_note": "Accepted in self-review, non-independent. 1029 FUN blocks and 416 matching LFO reports, full gate 12/12 on 63eb432. No editing or hardware."
     }
   ]
 }
