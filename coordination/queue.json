@@ -4345,6 +4345,28 @@
       "result_commit": "63eb432cf3ed92fa0b1308caebe73e48356be153",
       "review_file": "coordination/reviews/PC1X-195.md",
       "review_note": "Accepted in self-review, non-independent. 1029 FUN blocks and 416 matching LFO reports, full gate 12/12 on 63eb432. No editing or hardware."
+    },
+    {
+      "id": "PC1X-196",
+      "title": "Lettura del layer Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-195",
+        "C-PC1X-125",
+        "C-PC1X-127",
+        "C-PC1X-130",
+        "C-PC1X-131",
+        "C-PC1X-132"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-196-layer-decoder.md",
+      "result_dir": "coordination/results/PC1X-196",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T03:23:14Z",
+      "updated_at_utc": "2026-12-27T03:23:14Z",
+      "result_branch": "codex/pc1x-196-layer-decoder",
+      "task_start_commit": "99f354020a8a416413425ed54b5c0bd7b7536b72"
     }
   ]
 }
