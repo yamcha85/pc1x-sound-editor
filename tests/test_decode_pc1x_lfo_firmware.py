@@ -1,11 +1,20 @@
 import unittest
 
 from tools.decode_pc1x_layer_firmware import _envelope, _keymap_selection, _pitch, _ranges
-from tools.decode_pc1x_layer_firmware import _filter_word
+from tools.decode_pc1x_layer_firmware import _filter_coefficient, _filter_word
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_filter_interpolation_rounds_signed_halves_and_clamps(self):
+        table = list(range(256))
+        self.assertEqual(17, _filter_coefficient(-3121, table, 7370))
+        self.assertEqual(-17, _filter_coefficient(-3121, [-x for x in table], 7370))
+        for limit in (7370, 7846):
+            for edge, outside in ((-3137, -9000), (limit, 9000)):
+                self.assertEqual(_filter_coefficient(edge, table, limit),
+                                 _filter_coefficient(outside, table, limit))
+
     def test_filter_word_requires_matching_context_and_signed_bytes(self):
         block = bytes([80, 2, 244, 255])
         self.assertEqual(-1201, _filter_word(1, block))

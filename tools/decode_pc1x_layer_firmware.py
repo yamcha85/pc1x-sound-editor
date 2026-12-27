@@ -117,6 +117,15 @@ def _filter_word(algorithm, block):
     return 100 * coarse + fine
 
 
+def _filter_coefficient(value, table, upper):
+    # C-PC1X-137. CPU32 TBLS.W interpolates signed words with an 8-bit fraction.
+    bounded = max(-3137, min(upper, value))
+    index, fraction = divmod((bounded + 4177) * 4, 256)
+    delta = (table[index + 1] - table[index]) * fraction
+    rounded = (abs(delta) + 128) // 256
+    return table[index] + (-rounded if delta < 0 else rounded)
+
+
 class PrimaryLayerDecoder(LfoDecoder):
     """Static resources and compiler inputs, scoped to the pinned Primary bank."""
 
@@ -138,6 +147,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         }
         self.levels = self._words(data, 0x284bc)
         self.times = self._words(data, 0x282bc)
+        self.filter_tables = (self._words(data, 0x1e98e), self._words(data, 0x10588))
 
     @staticmethod
     def _words(data, address):
@@ -166,10 +176,18 @@ class PrimaryLayerDecoder(LfoDecoder):
             result["keymaps"][role] = {"id": code, "resource_name": self.resources.get(code)}
         result["keymap_selection"] = _keymap_selection(tags[9], result["keymaps"])
         codes = [tags[t][1] for t in (80, 81, 82)]
+        base = _filter_word(algorithm, tags[80])
+        coefficients = None
+        if base is not None:
+            coefficients = [
+                _filter_coefficient(base, table, limit)
+                for table, limit in zip(self.filter_tables, (7370, 7846))
+            ]
         result["dsp_candidates"] = {
             "function_codes": codes,
             "native_modules": [self.dsp_modules.get(code) for code in codes],
-            "filter_base_word": _filter_word(algorithm, tags[80]),
+            "filter_base_word": base,
+            "filter_coefficients_zero_modulation": coefficients,
             "filter_coarse_raw": tags[80][2],
             "filter_coarse_unit": None,
         }
