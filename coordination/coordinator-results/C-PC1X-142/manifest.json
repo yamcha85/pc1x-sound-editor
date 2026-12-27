@@ -1,0 +1,29 @@
+{
+  "task": "C-PC1X-142",
+  "task_start_commit": "381b6da1a6f9a4cb8f25c3f34091d1a711b7b1a8",
+  "claim_commit": "e1fc496fd4647d1a00a6d953d22ef01199b59848",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "callers": 5,
+    "conditional_handlers": 2
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-142-controller-path.md",
+      "storage": "git",
+      "bytes": 335,
+      "sha256": "56f2b48f0d5361d38169ca188af922c94a6432225d2559cb4cdd65e6d462dd2a"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-142/REPORT.md",
+      "storage": "git",
+      "bytes": 3191,
+      "sha256": "16143b528038d69bf8837f113b6aed22a2f9fc08db86c1c43cfc7f4d08cb0f56"
+    }
+  ]
+}
