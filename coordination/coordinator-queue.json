@@ -2348,6 +2348,26 @@
       "evidence": "Self-review. Codice 0 costante zero in entrambe le tabelle e tre corrispondenze condizionali con LFO2, FUN2 e FUN4.",
       "completed_at_utc": "2026-12-27T03:20:01Z",
       "result_commit": "00ccc6d67316dc289ea436da2113254ea8403c59"
+    },
+    {
+      "id": "C-PC1X-131",
+      "title": "Selezione principale, secondaria e stereo",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-126",
+        "PC1X-108",
+        "PC1X-160"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-131-keymap.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-131",
+      "created_at_utc": "2026-12-27T03:20:21Z",
+      "claimed_at_utc": "2026-12-27T03:20:21Z",
+      "updated_at_utc": "2026-12-27T03:20:21Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-131-keymap",
+      "task_start_commit": "7254baeeafcbe7fe4abaa1cede450276b1eecbae"
     }
   ]
 }

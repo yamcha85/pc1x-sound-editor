@@ -1,0 +1,3 @@
+# C-PC1X-131 — Selezione principale, secondaria e stereo
+
+ChatGPT coordinator P1. Base 7254bae. Verificare il percorso delle due word del blocco 0x40 nel gestore e nel callback, la relazione con la famiglia 133 e i controlli di selezione del layer. Verificare la maschera candidata a +7 del tag 0x09 e la corrispondenza con i codici secondari validi nel corpus. Controlli su byte adiacenti, inversione, identità 1.01/2.02 e 416 layer. Una passata per corpus, massimo 96 istruzioni per routine, due rinvii. Stop senza origine verificabile. Nessuna esecuzione firmware o scrittura. Report, manifest, self-review e gate --base 7254bae.
