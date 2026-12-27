@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-203",
+  "task_start_commit": "f79a31a5e88c084c4132f060e9cf804532936285",
+  "claim_commit": "d1173235eaa442fc7254f608c96556216ecf5bc2",
+  "tested_source_commit": "e649ee4aca211205a34f997f64abcc389d610c5d",
+  "result_commit": "e649ee4aca211205a34f997f64abcc389d610c5d",
+  "branch": "codex/pc1x-203-filter-simulation",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "495 cases on 99 layers and 317 exclusions",
+    "equivalence": "416/416 prior layer reports unchanged",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base f79a31a5e88c084c4132f060e9cf804532936285",
+    "python": "598 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-gnr701vk",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-203-filter-simulation.md",
+      "storage": "git",
+      "bytes": 408,
+      "sha256": "97e280c63a28dead297febbe7c8aabe6436916bbc787a7dadc51fa745a4fbc94"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 7647,
+      "sha256": "c668ee9839e2ce783158f066f3795f48e067ced9a483e9e285541e051b42ca32"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 12280,
+      "sha256": "1ad85438619fca6534b8906722cc0d70d9fd2793a7af31ec0c1afcb3cd6e85a4"
+    },
+    {
+      "path": "coordination/results/PC1X-203/REPORT.md",
+      "storage": "git",
+      "bytes": 5438,
+      "sha256": "3443b49ca661537acd3a7721cdea38c09c963d8683d7a64c4d729bdcdf13cc51"
+    },
+    {
+      "path": "coordination/reviews/PC1X-203.md",
+      "storage": "git",
+      "bytes": 189,
+      "sha256": "9f0e11a162be7bf6e00da45f657c31fe84139ceecddb35324e104074f4e41661"
+    }
+  ]
+}
