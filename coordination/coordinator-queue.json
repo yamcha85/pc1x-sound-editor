@@ -2281,7 +2281,7 @@
       "id": "C-PC1X-128",
       "title": "Origine dei selettori di modulazione",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-127",
         "C-PC1X-122",
@@ -2292,12 +2292,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-128",
       "created_at_utc": "2026-12-27T03:16:00Z",
       "claimed_at_utc": "2026-12-27T03:16:00Z",
-      "updated_at_utc": "2026-12-27T03:16:00Z",
+      "updated_at_utc": "2026-12-27T03:17:19Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-128-modulation-source",
       "task_start_commit": "17c34189e2a870619d80292e504e769e627c73a0",
       "claim_commit": "e382b652143e0400715b019e5f1db0183b2f4dfd",
-      "evidence": "Self-review. Pitch, FUN e LFO condividono la base del risolutore. Origine e nomi dei segnali aperti."
+      "evidence": "Self-review. Pitch, FUN e LFO condividono la base del risolutore. Origine e nomi dei segnali aperti.",
+      "completed_at_utc": "2026-12-27T03:17:19Z",
+      "result_commit": "33c9b7614c860e8d6fab4d2dcda602060ace3ad4"
     }
   ]
 }
