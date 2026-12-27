@@ -1,9 +1,21 @@
 import unittest
 
 from tools.decode_pc1x_fx_firmware import FxDecoder, _display, _fraction, _parameter
+from tools.decode_pc1x_fx_firmware import _read_program_fx, decode_program_fx
 
 
 class FirmwareFxTest(unittest.TestCase):
+    def test_program_rejects_bad_frame_layout_and_inconsistent_routing(self):
+        with self.assertRaises(ValueError):
+            decode_program_fx(None, bytes(1218))
+        body = bytearray(1218)
+        body[0], body[40], body[55] = 8, 65, 2
+        with self.assertRaisesRegex(ValueError, "Inconsistent"):
+            _read_program_fx(None, body)
+        body[55] = 0
+        with self.assertRaisesRegex(ValueError, "routing"):
+            _read_program_fx(None, body)
+
     def test_rejects_unpinned_input(self):
         with self.assertRaises(ValueError):
             FxDecoder(bytes(128))

@@ -10,7 +10,10 @@ import json
 from pathlib import Path
 
 from tools.pc1x_discovery.cpu32_trace import Image
+from tools.pc1x_discovery.engine import decode_observed_program
+from tools.pc1x_discovery.preset_alignment import PIANO_SHA256
 from tools.pc1x_discovery.pc1x_rom_loader import scan_region
+from tools.verify_program_identity import CONTEXT, verify
 
 SHA256 = "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
 BASE = 65536
@@ -171,18 +174,61 @@ class FxDecoder:
         }
 
 
+def _read_program_fx(decoder, body):
+    # C-PC1X-146 and 147. Only the observed layout and routing states are supported.
+    if len(body) != 1218 or body[0] != 8 or body[40] != 65:
+        raise ValueError("Unsupported expanded Program layout")
+    routing = body[55]
+    if routing not in (1, 2, 3):
+        raise ValueError("Unverified FX routing state")
+    banks = {}
+    for index, bank in enumerate(("A", "B")):
+        pos = 44 + 4 * index
+        enabled = bool(routing & (1 << index))
+        if body[pos+3] != int(not enabled):
+            raise ValueError("Inconsistent FX routing flags")
+        effect = _word(body, pos)
+        parameters = []
+        for key in range(4):
+            raw = body[56 + 4 * index + key]
+            descriptor = decoder.parameters.get((bank, effect, key))
+            if descriptor is None:
+                raise ValueError("Unknown FX parameter")
+            code = raw - 256 if descriptor.minimum < 0 and raw >= 128 else raw
+            parameters.append(decoder.decode(bank, effect, key, code))
+        banks[bank] = {"routed": enabled, "effect": effect, "parameters": parameters}
+    return {"routing_code": routing, "banks": banks, "editing_authorized": False}
+
+
+def decode_program_fx(decoder, frame):
+    digest = hashlib.sha256(frame).hexdigest()
+    if verify(frame, digest, CONTEXT)["status"] != "PASS":
+        raise ValueError("Unverified Program frame")
+    name, body = decode_observed_program(frame, allow_attested_selector=digest == PIANO_SHA256)
+    result = _read_program_fx(decoder, body)
+    result.update(program=name, source="observed_program", descriptor_os="1.01")
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("bank", choices=("A", "B"))
-    parser.add_argument("effect", type=int)
-    parser.add_argument("key", type=int)
-    parser.add_argument("code", type=int)
+    parser.add_argument("bank", choices=("A", "B"), nargs="?")
+    parser.add_argument("effect", type=int, nargs="?")
+    parser.add_argument("key", type=int, nargs="?")
+    parser.add_argument("code", type=int, nargs="?")
+    parser.add_argument("--program-file", type=Path, help="inspect a supported local Program frame")
     parser.add_argument("--image", type=Path, default=Path.home() /
                         "AppData/Local/Pc1xResearch/PC1X-153/firmware.bin")
     args = parser.parse_args()
     try:
         decoder = FxDecoder(args.image.read_bytes())
-        result = decoder.decode(args.bank, args.effect, args.key, args.code)
+        fields = (args.bank, args.effect, args.key, args.code)
+        if args.program_file is not None:
+            if any(field is not None for field in fields):
+                parser.error("Use --program-file alone or supply bank, effect, key and code")
+            result = decode_program_fx(decoder, args.program_file.read_bytes())
+        else:
+            result = decoder.decode(*fields)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))
