@@ -1,0 +1,29 @@
+{
+  "task": "C-PC1X-143",
+  "task_start_commit": "b1111271b180c68a02eb8dbad585bf44b1855540",
+  "claim_commit": "7fec3ed01a950cb542e53d5d923356926500fbad",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 99,
+    "words_per_layer": 9
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-143-filter-modulation.md",
+      "storage": "git",
+      "bytes": 293,
+      "sha256": "8980799b6bf1ee3f87794f1b92646ea8325ed5c0698bdfa6b851683cc710e8c1"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-143/REPORT.md",
+      "storage": "git",
+      "bytes": 4250,
+      "sha256": "1553884beb7ba8e4b4ce41d024dbf76c92968efcb33f48f79e9173a34e9520b3"
+    }
+  ]
+}

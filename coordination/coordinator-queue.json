@@ -2645,7 +2645,9 @@
       "claimed_at_utc": "2026-12-27T09:16:16Z",
       "updated_at_utc": "2026-12-27T09:16:16Z",
       "result_branch": "coordinator/c-pc1x-143-filter-modulation",
-      "task_start_commit": "b1111271b180c68a02eb8dbad585bf44b1855540"
+      "task_start_commit": "b1111271b180c68a02eb8dbad585bf44b1855540",
+      "claim_commit": "7fec3ed01a950cb542e53d5d923356926500fbad",
+      "evidence": "Self-review. Nove word del filtro e calcolo modulato verificati su 99 layer. Sorgenti fisiche aperte."
     }
   ]
 }
