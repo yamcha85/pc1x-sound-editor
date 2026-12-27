@@ -4594,7 +4594,7 @@
       "id": "PC1X-206",
       "title": "Lettura FX da dump Program PC1X",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-205",
         "C-PC1X-147"
@@ -4604,9 +4604,15 @@
       "result_dir": "coordination/results/PC1X-206",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T09:37:49Z",
-      "updated_at_utc": "2026-12-27T09:37:49Z",
+      "updated_at_utc": "2026-12-27T09:40:59Z",
       "result_branch": "codex/pc1x-206-dump-fx",
-      "task_start_commit": "07d31e41d2e9436f0090c0bedef1e3a941e5f6fb"
+      "task_start_commit": "07d31e41d2e9436f0090c0bedef1e3a941e5f6fb",
+      "completed_at_utc": "2026-12-27T09:40:59Z",
+      "submitted_at_utc": "2026-12-27T09:40:59Z",
+      "claim_commit": "f9b328c85216ef9627ee6eefde6d46d9ba5b2480",
+      "result_commit": "a664c5f5c0bc07c6dd36b6856549091e93088647",
+      "review_file": "coordination/reviews/PC1X-206.md",
+      "review_note": "Accepted in self-review, non-independent. 72 verified frames, full gate 12/12 on a664c5f. No editing or hardware."
     }
   ]
 }
