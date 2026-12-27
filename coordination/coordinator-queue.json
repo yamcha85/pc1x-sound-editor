@@ -2760,7 +2760,9 @@
       "claimed_at_utc": "2026-12-27T09:41:24Z",
       "updated_at_utc": "2026-12-27T09:41:24Z",
       "result_branch": "coordinator/c-pc1x-148-layer-dump",
-      "task_start_commit": "6d977cde13c583f0b2d2386d7e8b979f1aec2844"
+      "task_start_commit": "6d977cde13c583f0b2d2386d7e8b979f1aec2844",
+      "claim_commit": "4dd85d073794927ab47a52bdc652f88b0d21ffea",
+      "evidence": "Self-review. 288 layer, 18 blocchi vuoti e otto variazioni. Due Program, nessuna scrittura."
     }
   ]
 }
