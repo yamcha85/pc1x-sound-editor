@@ -15,7 +15,9 @@
     ]
   },
   "verification": {
-    "hardware": "NOT RUN"
+    "hardware": "NOT RUN",
+    "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-olmlpio2"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -28,8 +30,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-125/REPORT.md",
       "storage": "git",
-      "bytes": 3588,
-      "sha256": "ac14cd993cefab3b3056d61435a5c9b3ade38df6ef4c967ebb808cb65d582ecf"
+      "bytes": 3727,
+      "sha256": "95871accb3189f19858a76473446236de084f351d75e50c008bfbe9c2c365bdb"
     }
-  ]
+  ],
+  "result_commit": "085985085279b079b9fdc2c911b1cfc5fe03ef21",
+  "tested_source_commit": "085985085279b079b9fdc2c911b1cfc5fe03ef21"
 }

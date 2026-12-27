@@ -64,3 +64,5 @@ assert a==b
 assert (root/'PC1X-153/firmware.bin').read_bytes()==data
 assert (root/'PC1X-063/firmware.bin').read_bytes()==old
 ```
+
+Gate documentale 3/3 PASS su 085985085279b079b9fdc2c911b1cfc5fe03ef21. Suite completa e Android NOT RUN. Log locale pc1x-checks-olmlpio2.
