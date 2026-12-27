@@ -4445,6 +4445,24 @@
       "result_commit": "b37b31fed4a3756e40efd3921c5c088853c712f8",
       "review_file": "coordination/reviews/PC1X-199.md",
       "review_note": "Accepted in self-review, non-independent. 23 selectors and 99 filter words, full gate 12/12 on b37b31f. No editing or hardware."
+    },
+    {
+      "id": "PC1X-200",
+      "title": "Simulazione dei coefficienti del filtro Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-199",
+        "C-PC1X-137"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-200-filter-coefficients.md",
+      "result_dir": "coordination/results/PC1X-200",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T08:55:24Z",
+      "updated_at_utc": "2026-12-27T08:55:24Z",
+      "result_branch": "codex/pc1x-200-filter-coefficients",
+      "task_start_commit": "29cfc620f53cb7a8847c1f32e219d0d5499f5a1c"
     }
   ]
 }
