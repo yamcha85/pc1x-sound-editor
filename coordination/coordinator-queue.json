@@ -2554,7 +2554,9 @@
       "claimed_at_utc": "2026-12-27T09:01:24Z",
       "updated_at_utc": "2026-12-27T09:01:24Z",
       "result_branch": "coordinator/c-pc1x-139-amp",
-      "task_start_commit": "257e6fe86f2b66bd136ab2264c7ff028f7d7f5ac"
+      "task_start_commit": "257e6fe86f2b66bd136ab2264c7ff028f7d7f5ac",
+      "claim_commit": "4bcad78e5396982135d3e8d5b63876e207c6354f",
+      "evidence": "Self-review. 416 layer, 47 basi, contrasto storico 1200 → 1000. Unità e dominio aperti."
     }
   ]
 }
