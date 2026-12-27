@@ -2305,7 +2305,7 @@
       "id": "C-PC1X-129",
       "title": "Base del risolutore delle modulazioni",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-128",
         "PC1X-066",
@@ -2316,12 +2316,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-129",
       "created_at_utc": "2026-12-27T03:17:39Z",
       "claimed_at_utc": "2026-12-27T03:17:39Z",
-      "updated_at_utc": "2026-12-27T03:17:39Z",
+      "updated_at_utc": "2026-12-27T03:18:55Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-129-resolver",
       "task_start_commit": "4ba7480286013fbc7f14a8fba6b3fb19a108526d",
       "claim_commit": "24d4323b4753c30380adb5bf0eb46980e9946cc1",
-      "evidence": "Self-review. Due basi distinte secondo il chiamante, 23 codici e 19 destinazioni per il primo percorso."
+      "evidence": "Self-review. Due basi distinte secondo il chiamante, 23 codici e 19 destinazioni per il primo percorso.",
+      "completed_at_utc": "2026-12-27T03:18:55Z",
+      "result_commit": "be10752ea5c563c1de23596966b5299df37d5ee3"
     }
   ]
 }
