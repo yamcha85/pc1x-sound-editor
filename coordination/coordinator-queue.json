@@ -2508,7 +2508,9 @@
       "claimed_at_utc": "2026-12-27T08:53:07Z",
       "updated_at_utc": "2026-12-27T08:53:07Z",
       "result_branch": "coordinator/c-pc1x-137-filter-coefficients",
-      "task_start_commit": "8e415a42cac80e63bce0ee6efd5e2318b01b4fcc"
+      "task_start_commit": "8e415a42cac80e63bce0ee6efd5e2318b01b4fcc",
+      "claim_commit": "d13b136532a1d429baf1f566a2155818880c609a",
+      "evidence": "Self-review. 10984 ingressi verificati, 44 coppie su 99 layer a modulazione nulla. Hz e dominio aperti."
     }
   ]
 }

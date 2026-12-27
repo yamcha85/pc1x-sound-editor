@@ -1,0 +1,31 @@
+{
+  "task": "C-PC1X-137",
+  "task_start_commit": "8e415a42cac80e63bce0ee6efd5e2318b01b4fcc",
+  "claim_commit": "d13b136532a1d429baf1f566a2155818880c609a",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "inputs": 10984,
+    "distinct_pairs": 10794,
+    "layers": 99,
+    "base_pairs": 44
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-137-filter-coefficients.md",
+      "storage": "git",
+      "bytes": 384,
+      "sha256": "070818401c58291ef69ebcb517db2eaa876c6f055e3df4479b07875429987b06"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-137/REPORT.md",
+      "storage": "git",
+      "bytes": 3711,
+      "sha256": "04b15c5e18154021c8f54bd453ccab4565c33a5df25198feaa269c0405520dfe"
+    }
+  ]
+}
