@@ -1,14 +1,30 @@
 import unittest
 
+from tools.decode_pc1x_layer_firmware import _pitch, _ranges
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_layer_limits_use_packed_byte_before_flags(self):
+        header = bytes([9, 0, 0, 0, 12, 108, 18, 255])
+        self.assertEqual({"note": [12, 108], "velocity_class": [2, 5]}, _ranges(header))
+        with self.assertRaises(ValueError):
+            _ranges(header[:6] + bytes([63, 0]))
+
+    def test_pitch_uses_signed_indices_and_keeps_source_codes_unsigned(self):
+        block = bytes(18) + bytes([255, 254, 0, 0, 255, 128, 0, 127, 255, 112])
+        result = _pitch(block, {-128: -13, 127: 4, -1: -9})
+        self.assertEqual(-102, result["base_word"])
+        self.assertEqual(-13, result["source1_depth_word"])
+        self.assertEqual(-13, result["depth_difference_word"])
+        self.assertEqual(2040, result["source1"]["compiled_selector"])
+        self.assertEqual("constant_zero", result["depth_source"]["meaning"])
+
     def test_fun_blocks_are_layer_scoped(self):
         block = bytes([24, 1, 2, 255])
         header = bytes([9]) + bytes(15)
         record = bytes(5) + bytes([2]) + block + header + block + header + bytes(1)
-        self.assertEqual([{24: block}, {}], _layers(record, {9: 16, 24: 4}))
+        self.assertEqual([{9: header, 24: block}, {9: header}], _layers(record, {9: 16, 24: 4}))
         with self.assertRaises(ValueError):
             _layers(record[:-1] + block + block + bytes(1), {9: 16, 24: 4})
 
@@ -27,7 +43,7 @@ class LfoDecoderTest(unittest.TestCase):
         prefix = bytes([21]) + bytes(7)
         layer = bytes([9]) + bytes(15)
         record = bytes(5) + bytes([2]) + prefix + layer + prefix + layer + bytes(1)
-        self.assertEqual([{21: prefix}, {}], _layers(record, {9: 16, 21: 8}))
+        self.assertEqual([{9: layer, 21: prefix}, {9: layer}], _layers(record, {9: 16, 21: 8}))
 
     def test_conditional_and_static_results(self):
         for tag, status in [(20, "static"), (21, "conditional")]:

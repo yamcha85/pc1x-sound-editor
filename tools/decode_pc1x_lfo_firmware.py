@@ -26,7 +26,11 @@ def _layers(record, sizes):
     layers = []
     for pos, tag in sections:
         if tag == 9:
-            layers.append({})
+            layers.append({tag: record[pos:pos+sizes[tag]]})
+        elif layers and tag in (0x40, 0x50, 0x51, 0x52):
+            if tag in layers[-1]:
+                raise ValueError("Duplicate layer block")
+            layers[-1][tag] = record[pos:pos+sizes[tag]]
         elif layers and tag in LFO_TAGS + FUN_TAGS:
             width = 8 if tag in LFO_TAGS else 4
             if tag in layers[-1] or sizes[tag] != width:
@@ -89,7 +93,8 @@ class LfoDecoder:
         loader = verify_provenance(provenance)["details"]["native_loader"]
         sizes = {int(tag): width for tag, width in loader["initialized_tag_sizes"].items()}
         self.programs = [_layers(record, sizes) for record in primary_records(data).values()]
-        _, records = scan_region(Image(data, 0), 524710, len(data)-524710, header_size=0)
+        _, records = scan_region(Image(data, 0), 514938, 69130)
+        self.algorithms = {r.ident for r in records if r.family == 102}
         self.shapes = {
             r.ident: data[r.address+6:r.address+r.size].split(b"\0", 1)[0].decode("ascii")
             for r in records if r.family == 114
@@ -97,7 +102,6 @@ class LfoDecoder:
         if len(self.shapes) != 45:
             raise ValueError("Unexpected LFO shape directory")
         # C-PC1X-122: family 115 spans three chunks in the same region.
-        _, records = scan_region(Image(data, 0), 528526, len(data)-528526, header_size=0)
         self.functions = {
             r.ident: data[r.address+6:r.address+r.size].split(b"\0", 1)[0].decode("ascii")
             for r in records if r.family == 115

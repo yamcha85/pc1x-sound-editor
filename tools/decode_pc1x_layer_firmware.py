@@ -1,0 +1,107 @@
+"""Inspect a PC1X OS 1.01 factory layer without writing or sending a Program.
+
+Example: python -m tools.decode_pc1x_layer_firmware 81 1
+"""
+import argparse
+import json
+from pathlib import Path
+
+from tools.decode_pc1x_lfo_firmware import LfoDecoder
+from tools.pc1x_discovery.cpu32_trace import Image
+from tools.pc1x_discovery.pc1x_rom_loader import scan_region
+
+
+def _ranges(header):
+    # C-PC1X-132. The second range is the internal velocity class.
+    low, high, packed = header[4:7]
+    first, last = (packed >> 3) & 7, (~packed) & 7
+    if low > high or first > last:
+        raise ValueError("Inverted layer limits")
+    return {"note": [low, high], "velocity_class": [first, last]}
+
+
+def _pitch(block, depth):
+    # C-PC1X-127. The compiler uses a signed byte index into a word table.
+    def signed(pos):
+        return int.from_bytes(block[pos:pos+1], "big", signed=True)
+
+    def source(pos):
+        code = block[pos]
+        return {
+            "code": code, "compiled_selector": 8 * code,
+            "meaning": "constant_zero" if code == 0 else "unknown",
+        }
+
+    first, last = depth[signed(25)], depth[signed(26)]
+    return {
+        "base_word": 100 * signed(18) + signed(19),
+        "source1": source(22),
+        "source1_depth_word": depth[signed(23)],
+        "depth_source": source(24),
+        "depth_words": [first, last],
+        "depth_difference_word": last - first,
+        "source2": source(27),
+    }
+
+
+class PrimaryLayerDecoder(LfoDecoder):
+    """Static resources and compiler inputs, scoped to the pinned Primary bank."""
+
+    def __init__(self, data, provenance):
+        super().__init__(data, provenance)
+        image = Image(data, 0)
+        _, factory = scan_region(image, 589856, len(data)-589856, header_size=0)
+        self.resources = {
+            r.ident: data[r.address+6:r.address+r.size].split(b"\0", 1)[0].decode("ascii")
+            for r in factory if r.family == 133
+        }
+        if len(self.resources) != 355 or self.algorithms != {1, 2, 3, 4}:
+            raise ValueError("Unexpected resource directory")
+        # Indexed around a signed zero point, with two bytes per entry.
+        self.depth = {
+            i: int.from_bytes(data[92604+2*i:92606+2*i], "big", signed=True)
+            for i in range(-128, 128)
+        }
+
+    def decode(self, program, layer, *, include_fun=True):
+        result = super().decode(program, layer, include_fun=include_fun)
+        tags = self.programs[program-1][layer-1]
+        if not {9, 64, 80, 81, 82} <= tags.keys():
+            raise ValueError("Missing Primary layer blocks")
+        block = tags[64]
+        algorithm = block[30]
+        if algorithm not in self.algorithms:
+            raise ValueError("Unresolved algorithm resource")
+        result["limits"] = _ranges(tags[9])
+        result["algorithm_id"] = algorithm
+        result["pitch"] = _pitch(block, self.depth)
+        result["keymaps"] = {}
+        for role, pos in (("primary", 12), ("secondary", 8)):
+            code = int.from_bytes(block[pos:pos+2], "big")
+            result["keymaps"][role] = {"id": code, "resource_name": self.resources.get(code)}
+        result["dsp_candidates"] = {
+            "function_codes": [tags[t][1] for t in (80, 81, 82)],
+            "filter_coarse_raw": tags[80][2],
+            "filter_coarse_unit": None,
+        }
+        return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("program", type=int)
+    parser.add_argument("layer", type=int)
+    root = Path.home() / "AppData/Local/Pc1xResearch"
+    parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
+    parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
+    args = parser.parse_args()
+    try:
+        reader = PrimaryLayerDecoder(args.image.read_bytes(), args.provenance.read_bytes())
+        result = reader.decode(args.program, args.layer)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
