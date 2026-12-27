@@ -2714,7 +2714,9 @@
       "claimed_at_utc": "2026-12-27T09:32:57Z",
       "updated_at_utc": "2026-12-27T09:32:57Z",
       "result_branch": "coordinator/c-pc1x-146-program-dump",
-      "task_start_commit": "530b9a02815a5c2f5359efbf0dd889c273abda88"
+      "task_start_commit": "530b9a02815a5c2f5359efbf0dd889c273abda88",
+      "claim_commit": "65239d8b4e9bcaf99777791e597d12e0404ccc67",
+      "evidence": "Self-review. 72 frame verificati, 30 digest, due Program. Offset 55 ancora aperto."
     }
   ]
 }

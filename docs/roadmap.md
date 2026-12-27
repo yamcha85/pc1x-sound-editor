@@ -30,7 +30,7 @@ Le fasi possono avanzare in parallelo su controlli diversi. Ogni fase si chiude 
 | LFO | 400 LFO1 e 133 LFO2 nei layer. Forme, fase e calcolo delle velocità disponibili nel lettore locale. | Verificare le sorgenti dinamiche oltre ai codici 10–13, la conversione in Hz e quando il secondo LFO usa il ramo condiviso. |
 | FUN | 1.029 blocchi, 23 funzioni osservate su 52 risorse. Selettori dei due ingressi identificati. | Identificare i segnali A e B e le condizioni di attivazione. |
 | Effetti | 823 voci su 192 effetti con conversioni di pannello. Sei voci di intonazione hanno indicazioni ambigue. | Collegare i controlli alla memoria attiva e al dump nei contesti supportati. Conservare il codice originale nei casi ambigui. Verificare routing e mix. |
-| Controller e Setup | Inventario delle capacità e punti osservati. | Associare destinazioni, modalità, valori e dipendenze alle configurazioni sonore. |
+| Controller e Setup | Sette controlli iniziali per 128 Program. Corrispondenza dei sette valori e delle due sorgenti comuni in 72 frame di due Program. | Verificare il percorso dalla manopola alla sorgente, le sostituzioni esterne e la configurazione Setup. |
 
 [Inventario](pc1x-sound-capability-inventory.md) · [Atlante](../schemas/pc1x-layer-field-atlas-v0.14.json) · [Layer e risorse](../coordination/results/PC1X-160/REPORT.md) · [DSP](../coordination/results/PC1X-168/REPORT.md) · [Inviluppi](../coordination/results/PC1X-115/REPORT.md) · [LFO](../coordination/results/PC1X-194/REPORT.md) · [FUN](../coordination/results/PC1X-195/REPORT.md) · [FX](../coordination/results/PC1X-193/REPORT.md)
 
@@ -43,6 +43,8 @@ Con gli input locali PC1X-153 e PC1X-064, il comando `python -m tools.decode_pc1
 Le sorgenti 10–13 leggono due campi comuni del Program in forma diretta e inversa, con possibilità di sostituzione esterna. Il primo layer del Program 81 usa la sorgente 13 per l’amplificazione. [Amplificazione](../coordination/results/PC1X-201/REPORT.md) · [Sorgenti](../coordination/coordinator-results/C-PC1X-140/REPORT.md)
 
 Le due tabelle di modulazione condividono 122 sorgenti costanti su 256 codici. Nel Program 81, layer 1, il secondo segnale del filtro vale 32767. Il comando `python -m tools.decode_pc1x_layer_firmware 81 1 --filter-inputs 0 0 0 16384 32767` simula un controllo di profondità a metà scala con tracking nullo. Il risultato è 2399 prima dei limiti e coefficienti −6537 e 17567. Resta da collegare il controller fisico al valore interno. [Simulazione](../coordination/results/PC1X-203/REPORT.md) · [Costanti](../coordination/coordinator-results/C-PC1X-144/REPORT.md) · [Controller](../coordination/coordinator-results/C-PC1X-142/REPORT.md)
+
+Il blocco Timbre 0x08 corrisponde all’inizio del corpo del dump nei due Program verificati. Le sorgenti comuni del blocco 0x41 corrispondono ai byte 46 e 50. Il byte 55 varia e il suo significato resta aperto. [Controlli Timbre](../coordination/results/PC1X-205/REPORT.md) · [Confronto con i dump](../coordination/coordinator-results/C-PC1X-146/REPORT.md)
 
 ### Criteri di chiusura
 
