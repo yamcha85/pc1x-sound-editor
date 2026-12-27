@@ -2188,7 +2188,7 @@
       "id": "C-PC1X-124",
       "title": "Origine dei selettori DSP del layer",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-123",
         "C-PC1X-116",
@@ -2199,12 +2199,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-124",
       "created_at_utc": "2026-12-27T03:09:59Z",
       "claimed_at_utc": "2026-12-27T03:09:59Z",
-      "updated_at_utc": "2026-12-27T03:09:59Z",
+      "updated_at_utc": "2026-12-27T03:11:38Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-124-dsp-resources",
       "task_start_commit": "b677a5b3dbf7bac8ac7062c5e0b1497eae0f95af",
       "claim_commit": "8d91d519299ac4e85ad9bc4d04c1de94b5fff337",
-      "evidence": "Self-review. Il lettore di 0x40 +30 usa la famiglia 102. Risorsa assente nelle regioni ricostruite. Nessuna prova per 0x50 +1 o +2."
+      "evidence": "Self-review. Il lettore di 0x40 +30 usa la famiglia 102. Risorsa assente nelle regioni ricostruite. Nessuna prova per 0x50 +1 o +2.",
+      "completed_at_utc": "2026-12-27T03:11:38Z",
+      "result_commit": "0baa20a47368c577ff507b21e1cf6cd4cbbdd616"
     }
   ]
 }
