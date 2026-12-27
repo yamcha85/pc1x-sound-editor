@@ -2495,7 +2495,7 @@
       "id": "C-PC1X-137",
       "title": "Coefficienti del filtro f2plp",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-199",
         "C-PC1X-135"
@@ -2506,11 +2506,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T08:53:07Z",
       "claimed_at_utc": "2026-12-27T08:53:07Z",
-      "updated_at_utc": "2026-12-27T08:53:07Z",
+      "updated_at_utc": "2026-12-27T08:54:54Z",
       "result_branch": "coordinator/c-pc1x-137-filter-coefficients",
       "task_start_commit": "8e415a42cac80e63bce0ee6efd5e2318b01b4fcc",
       "claim_commit": "d13b136532a1d429baf1f566a2155818880c609a",
-      "evidence": "Self-review. 10984 ingressi verificati, 44 coppie su 99 layer a modulazione nulla. Hz e dominio aperti."
+      "evidence": "Self-review. 10984 ingressi verificati, 44 coppie su 99 layer a modulazione nulla. Hz e dominio aperti.",
+      "completed_at_utc": "2026-12-27T08:54:54Z",
+      "result_commit": "9bbb17cd6b7ea6b389f79d1c09c4c3dfbe6e017a"
     }
   ]
 }

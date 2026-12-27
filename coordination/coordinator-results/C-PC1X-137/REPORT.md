@@ -54,3 +54,5 @@ print([pair(data,x) for x in (-3137,7370,7846)])
 assert len(set(pairs))==10794 and len({pair(data,x) for x in values})==44
 assert sum(x<-3137 for x in values)==21 and sum(x>7846 for x in values)==1
 ```
+
+Gate documentale 3/3 PASS su 9bbb17cd6b7ea6b389f79d1c09c4c3dfbe6e017a. Suite completa e Android NOT RUN nel gate documentale. Il primo tentativo con SHA abbreviato ha avviato il gate completo, 11/12 con SDK Android assente dal processo.

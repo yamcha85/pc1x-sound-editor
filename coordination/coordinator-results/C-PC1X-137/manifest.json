@@ -11,7 +11,10 @@
     "base_pairs": 44
   },
   "verification": {
-    "hardware": "NOT RUN"
+    "hardware": "NOT RUN",
+    "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN in focused gate",
+    "initial_failure": "abbreviated base, Android SDK location",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-65s0soof"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -24,8 +27,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-137/REPORT.md",
       "storage": "git",
-      "bytes": 3711,
-      "sha256": "04b15c5e18154021c8f54bd453ccab4565c33a5df25198feaa269c0405520dfe"
+      "bytes": 3949,
+      "sha256": "504732a9534517cbb5d24eb0595ecddf801cddb2bc4762898910a4b660ca7ac7"
     }
-  ]
+  ],
+  "result_commit": "9bbb17cd6b7ea6b389f79d1c09c4c3dfbe6e017a",
+  "tested_source_commit": "9bbb17cd6b7ea6b389f79d1c09c4c3dfbe6e017a"
 }
