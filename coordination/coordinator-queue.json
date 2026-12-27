@@ -2276,6 +2276,26 @@
       "evidence": "Self-review. Sei trasformazioni dei campi pitch, due coppie signed e tre lookup verificati.",
       "completed_at_utc": "2026-12-27T03:15:47Z",
       "result_commit": "20dd6b38eda51a046a05126174478e1804dd5ce6"
+    },
+    {
+      "id": "C-PC1X-128",
+      "title": "Origine dei selettori di modulazione",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-127",
+        "C-PC1X-122",
+        "C-PC1X-118"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-128-modulation-source.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-128",
+      "created_at_utc": "2026-12-27T03:16:00Z",
+      "claimed_at_utc": "2026-12-27T03:16:00Z",
+      "updated_at_utc": "2026-12-27T03:16:00Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-128-modulation-source",
+      "task_start_commit": "17c34189e2a870619d80292e504e769e627c73a0"
     }
   ]
 }
