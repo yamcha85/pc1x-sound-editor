@@ -2391,7 +2391,9 @@
       "updated_at_utc": "2026-12-27T03:21:34Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-132-layer-gates",
-      "task_start_commit": "ef22a1043589c27756d051e0c484a6f7f48e5b8e"
+      "task_start_commit": "ef22a1043589c27756d051e0c484a6f7f48e5b8e",
+      "claim_commit": "f06136100306a59731e14477c1c48b56848964d9",
+      "evidence": "Self-review. Soglie inclusive di nota e dinamica interna, 416/416 layer. Rettifica C-PC1X-131 per il byte +6."
     }
   ]
 }

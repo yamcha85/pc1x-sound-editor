@@ -1,0 +1,31 @@
+{
+  "task": "C-PC1X-132",
+  "task_start_commit": "ef22a1043589c27756d051e0c484a6f7f48e5b8e",
+  "claim_commit": "f06136100306a59731e14477c1c48b56848964d9",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "velocity_pairs": 12,
+    "full_range": 400,
+    "corrected_offset": 6
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-132-layer-gates.md",
+      "storage": "git",
+      "bytes": 526,
+      "sha256": "b5e85880fc4c56dbe38eeb4c558431fd4650327678dbe5f4d5e737d7d94ea065"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-132/REPORT.md",
+      "storage": "git",
+      "bytes": 4264,
+      "sha256": "101b33d3c2852f5a3a2f5d544f7d599cb8df9917b2899a66148956ab977027c8"
+    }
+  ]
+}
