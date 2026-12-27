@@ -4,10 +4,19 @@ from tools.decode_pc1x_layer_firmware import _envelope, _keymap_selection, _pitc
 from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _filter_word
 from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_layer_firmware import _modulated_filter
+from tools.decode_pc1x_layer_firmware import _constant_sources
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_constant_source_requires_matching_note_on_and_update(self):
+        image = bytearray(177350)
+        for base in (173254, 175302):
+            image[base:base+8] = bytes.fromhex("41fa00044e758001")
+            image[base+8:base+16] = bytes.fromhex("41fa00044e757fff")
+        image[175317] = 0
+        self.assertEqual({0: -32767}, _constant_sources(image))
+
     def test_filter_depth_needs_second_signal(self):
         params = {"tracking_words": [0, 5000], "depth_words": [0, 7200],
                   "depth_difference_word": 7200, "source1_depth_word": -1700}

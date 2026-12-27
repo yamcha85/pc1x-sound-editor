@@ -24,6 +24,17 @@ def _signed(block, pos):
     return int.from_bytes(block[pos:pos+1], "big", signed=True)
 
 
+def _constant_sources(data):
+    # C-PC1X-144. Both paths must point to the same literal in their own slot.
+    values = {}
+    for code in range(256):
+        pos = 173254 + 8 * code
+        slot = data[pos:pos+8]
+        if slot[:6] == bytes.fromhex("41fa00044e75") and slot == data[pos+2048:pos+2056]:
+            values[code] = int.from_bytes(slot[6:], "big", signed=True)
+    return values
+
+
 def _source(code):
     return {
         "code": code, "compiled_selector": 8 * code,
@@ -211,6 +222,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         if len(self.program_controls) != len(self.programs):
             raise ValueError("Unexpected Primary Program control count")
         self.source_table = self._words(data, 0x3c748)[:128]
+        self.constant_sources = _constant_sources(data)
 
     @staticmethod
     def _words(data, address):
@@ -258,6 +270,27 @@ class PrimaryLayerDecoder(LfoDecoder):
             "filter_coefficients_zero_modulation": coefficients,
             "filter_coarse_raw": tags[80][2],
             "filter_coarse_unit": None,
+        }
+        sources = [result["pitch"], result["amplifier"]]
+        if modulation is not None:
+            sources.append(modulation)
+        used = set()
+        for group in sources:
+            for name in ("source1", "depth_source", "source2"):
+                source = group[name]
+                code = source["code"]
+                used.add(code)
+                if code in self.constant_sources:
+                    source["constant_word"] = self.constant_sources[code]
+                    source["meaning"] = "constant" if self.constant_sources[code] else "constant_zero"
+        for name in ("lfo1", "lfo2"):
+            if "source_code" in result[name]:
+                used.add(result[name]["source_code"])
+        for name in ("fun1", "fun2", "fun3", "fun4"):
+            used.update(result.get(name, {}).get("input_codes", []))
+        result["constant_source_words"] = {
+            str(code): self.constant_sources[code] for code in sorted(used)
+            if code in self.constant_sources
         }
         if filter_inputs is not None:
             if modulation is None:
