@@ -2531,7 +2531,9 @@
       "claimed_at_utc": "2026-12-27T08:59:47Z",
       "updated_at_utc": "2026-12-27T08:59:47Z",
       "result_branch": "coordinator/c-pc1x-138-dac-clock",
-      "task_start_commit": "8dcf798a19b8fed3f9d7cf41455a8000231782e7"
+      "task_start_commit": "8dcf798a19b8fed3f9d7cf41455a8000231782e7",
+      "claim_commit": "7bffb299dd125baa57b0d299fa6ec887364b1f98",
+      "evidence": "Self-review. Clock MCLK verificato sullo schema. Periodo del filtro e funzione di trasferimento aperti."
     }
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "task": "C-PC1X-138",
+  "task_start_commit": "8dcf798a19b8fed3f9d7cf41455a8000231782e7",
+  "claim_commit": "7bffb299dd125baa57b0d299fa6ec887364b1f98",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "mclk_hz": 24576000,
+    "filter_rate": "unknown",
+    "links": 25
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-138-dac-clock.md",
+      "storage": "git",
+      "bytes": 357,
+      "sha256": "c6fc58bc23de6213e7805dead2901a62f48f41a174f59030cc613d94a7c5c529"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-138/REPORT.md",
+      "storage": "git",
+      "bytes": 2621,
+      "sha256": "df334becd9e5512642cbc22830c9c0f53f71b77a8c941c991a0a4d34e79a8ecf"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "storage": "git",
+      "bytes": 12979,
+      "sha256": "e31c6e7b534ba81a894672931c476f4606f0d4f23407c53099355a07ad3cf80b"
+    }
+  ]
+}
