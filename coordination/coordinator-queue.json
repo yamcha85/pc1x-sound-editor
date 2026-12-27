@@ -2372,6 +2372,26 @@
       "evidence": "Self-review. Entrambe le word confluiscono nel lettore 133 per gli ID ordinari. Nessuna prova per il flag stereo.",
       "completed_at_utc": "2026-12-27T03:21:24Z",
       "result_commit": "e677b9c5c2fedc8ab37f28e9e8b8f051f2c380e1"
+    },
+    {
+      "id": "C-PC1X-132",
+      "title": "Limiti di nota e dinamica del layer",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-131",
+        "PC1X-150",
+        "PC1X-066"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-132-layer-gates.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-132",
+      "created_at_utc": "2026-12-27T03:21:34Z",
+      "claimed_at_utc": "2026-12-27T03:21:34Z",
+      "updated_at_utc": "2026-12-27T03:21:34Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-132-layer-gates",
+      "task_start_commit": "ef22a1043589c27756d051e0c484a6f7f48e5b8e"
     }
   ]
 }
