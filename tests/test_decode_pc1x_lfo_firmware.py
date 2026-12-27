@@ -1,10 +1,17 @@
 import unittest
 
 from tools.decode_pc1x_layer_firmware import _envelope, _keymap_selection, _pitch, _ranges
+from tools.decode_pc1x_layer_firmware import _filter_word
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_filter_word_requires_matching_context_and_signed_bytes(self):
+        block = bytes([80, 2, 244, 255])
+        self.assertEqual(-1201, _filter_word(1, block))
+        self.assertIsNone(_filter_word(2, block))
+        self.assertIsNone(_filter_word(1, bytes([80, 3, 244, 255])))
+
     def test_keymap_selection_uses_header_flag_and_voice_order(self):
         header = bytearray(16)
         header[7] = 32

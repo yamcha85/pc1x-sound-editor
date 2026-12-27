@@ -88,12 +88,42 @@ def _envelope(control, raw, levels, times):
     return {"control_code": control[2], "copies_segments": copied, "segments": segments}
 
 
+def _dsp_modules(image):
+    """Resolve the native registration writes after the shared hob initializer."""
+    _, records = scan_region(image, 514938, 69130)
+    modules = {}
+    for record in records:
+        if record.family != 98:
+            continue
+        start = record.address
+        entry = start + 4 + int.from_bytes(image.read(start+4, 2), "big")
+        name = image.read(start+6, entry-start-6).split(b"\0", 1)[0].decode("ascii")
+        for pos in range(entry, start+record.size-7, 2):
+            instruction = image.read(pos, 8)
+            if instruction[:2] == b"\x4e\x75":
+                break
+            if instruction[:2] != b"\x41\xfa" or instruction[4:6] != b"\x2b\x48":
+                continue
+            slot = int.from_bytes(instruction[6:], "big") - 0xfb28
+            if 0 <= slot < 512 and slot % 4 == 0:
+                modules[slot // 4] = name
+    return modules
+
+
+def _filter_word(algorithm, block):
+    if algorithm != 1 or block[1] != 2:
+        return None
+    coarse, fine = (int.from_bytes(bytes([b]), "big", signed=True) for b in block[2:4])
+    return 100 * coarse + fine
+
+
 class PrimaryLayerDecoder(LfoDecoder):
     """Static resources and compiler inputs, scoped to the pinned Primary bank."""
 
     def __init__(self, data, provenance):
         super().__init__(data, provenance)
         image = Image(data, 0)
+        self.dsp_modules = _dsp_modules(image)
         _, factory = scan_region(image, 589856, len(data)-589856, header_size=0)
         self.resources = {
             r.ident: data[r.address+6:r.address+r.size].split(b"\0", 1)[0].decode("ascii")
@@ -135,8 +165,11 @@ class PrimaryLayerDecoder(LfoDecoder):
             code = int.from_bytes(block[pos:pos+2], "big")
             result["keymaps"][role] = {"id": code, "resource_name": self.resources.get(code)}
         result["keymap_selection"] = _keymap_selection(tags[9], result["keymaps"])
+        codes = [tags[t][1] for t in (80, 81, 82)]
         result["dsp_candidates"] = {
-            "function_codes": [tags[t][1] for t in (80, 81, 82)],
+            "function_codes": codes,
+            "native_modules": [self.dsp_modules.get(code) for code in codes],
+            "filter_base_word": _filter_word(algorithm, tags[80]),
             "filter_coarse_raw": tags[80][2],
             "filter_coarse_unit": None,
         }
