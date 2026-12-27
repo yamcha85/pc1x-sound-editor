@@ -2,7 +2,7 @@
 
 Self-review. Il compilatore produce due blocchi da otto byte a partire dalle word +8 e +12 di 0x40. Le due vie usano lo stesso lettore per gli ID ordinari, con selezione nel callback da due bit del byte di stato della voce. Il lettore ordinario consulta la famiglia 133. Il caso esteso ha una destinazione differente. Tutti i 416 selettori principali sono nel dominio ordinario e risolvono una risorsa, contro zero con endian invertito. Per il secondario risolvono 236; gli altri 180 non risolvono nella directory considerata.
 
-Il byte +7 del tag 0x09 viene suddiviso in due valori di tre bit, il secondo invertito. Nel corpus sono presenti 15 coppie. Nessun singolo bit predice la risoluzione della word secondaria. Il test di selezione nel callback legge un byte di stato distinto. Manca la prova che un bit del tag attivi lo stereo. Non è attribuita una funzione acustica alle risorse.
+Rettifica C-PC1X-132. La prima analisi aveva attribuito la scomposizione al byte +7. Il cursore legge +6, che contiene due valori di tre bit, il secondo invertito. Le 15 coppie a +7 erano un controllo esplorativo. A +6 risultano 12 coppie. Nessun singolo bit predice la risoluzione della word secondaria. Il test di selezione nel callback legge un byte di stato distinto. Manca la prova che un bit del tag attivi lo stereo. Non è attribuita una funzione acustica alle risorse.
 
 ## Replica locale
 
@@ -77,8 +77,8 @@ def check(f,shift):
     assert all(selector(v,12)<1024 and selector(v,8)<1024 for _,v in layers)
     assert sum(selector(v,12,"little") not in family for _,v in layers)>0
     assert all(any(bool(v[9][7]&(1<<i))!=(selector(v,8) in family) for _,v in layers) for i in range(8))
-    groups=[((v[9][7]>>3)&7,(~v[9][7])&7) for _,v in layers]
-    assert len(set(groups))>1
+    groups=[((v[9][6]>>3)&7,(~v[9][6])&7) for _,v in layers]
+    assert len(set(groups))==12
     print(len(groups),len(set(groups)),sum(selector(v,12,"little") in family for _,v in layers))
     return groups
 assert check(data,0)==check(old,446)

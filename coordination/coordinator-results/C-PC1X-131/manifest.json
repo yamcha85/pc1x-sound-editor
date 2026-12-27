@@ -8,13 +8,14 @@
     "layers": 416,
     "primary_resolved": 416,
     "secondary_resolved": 236,
-    "mask_pairs": 15,
-    "stereo_verified": false
+    "stereo_verified": false,
+    "velocity_pairs": 12
   },
   "verification": {
     "hardware": "NOT RUN",
     "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
-    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-x28wfbye"
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-x28wfbye",
+    "correction": "C-PC1X-132 identifies +6 as the source for both limits."
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -27,8 +28,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-131/REPORT.md",
       "storage": "git",
-      "bytes": 4930,
-      "sha256": "80019c36fb6cc6d6b082b775fad42918ab6a02de2c0608d0ad4bc3777fa623ed"
+      "bytes": 5048,
+      "sha256": "397065fc8bde4e57489d3764f9227fdb34ddb1f76dc89f6135c4ef88277cc1de"
     }
   ],
   "result_commit": "e677b9c5c2fedc8ab37f28e9e8b8f051f2c380e1",
