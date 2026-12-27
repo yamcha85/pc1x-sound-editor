@@ -2742,6 +2742,25 @@
       "evidence": "Self-review. Bit 0 FX-A, bit 1 FX-B. Tre stati storici e controlli accoppiati 47 e 51. Valore factory zero aperto.",
       "completed_at_utc": "2026-12-27T09:37:03Z",
       "result_commit": "8b3f5bf8175bb0c55a02c742beec971968e421ce"
+    },
+    {
+      "id": "C-PC1X-148",
+      "title": "Lettura dei layer nei dump PC1X",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-206",
+        "C-PC1X-146"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-148-layer-dump.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-148",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-27T09:41:24Z",
+      "claimed_at_utc": "2026-12-27T09:41:24Z",
+      "updated_at_utc": "2026-12-27T09:41:24Z",
+      "result_branch": "coordinator/c-pc1x-148-layer-dump",
+      "task_start_commit": "6d977cde13c583f0b2d2386d7e8b979f1aec2844"
     }
   ]
 }
