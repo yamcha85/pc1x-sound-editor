@@ -1,7 +1,93 @@
 # Roadmap operativa V3
 
-La [missione ufficiale](SOUND-DESIGN-MISSION.md) prevale. Ordine: catalogo profondo e accessibilità; UI tablet read-only; editing verificato; JSON per AI esterne; hardware previa autorizzazione. MCP solo eventuale dopo il prodotto.
+L’obiettivo è aprire un suono della PC1X sul tablet, modificarlo a mano o con una ricetta JSON, ascoltare il risultato sulla tastiera e poter ripristinare l’originale. La [missione V3](SOUND-DESIGN-MISSION.md) definisce il perimetro del prodotto.
 
-Stati e dipendenze: [coda Codex](../coordination/queue.json), [coda coordinatore](../coordination/coordinator-queue.json). Non avviare generazione artistica, riconoscimento audio o sviluppo firmware come obiettivi paralleli.
+## Stato al 27 dicembre 2026
 
-[Roadmap storica, non operativa](https://github.com/yamcha85/kurzweil-pc1x-research/blob/c088bee132afd1d95c084e91cb2ba7a7535767d9/docs/roadmap.md).
+| Macro-task | Risultato atteso | Stato | Prova che manca |
+|---|---|---|---|
+| 1. Decodifica | Per ogni controllo sappiamo cosa fa, come si legge e quali valori accetta nel suo contesto. | In corso | Collegare i dati dei layer alle funzioni che li usano e verificare le conversioni mancanti. |
+| 2. Editor Android | Il tablet mostra i controlli del suono aperto, con valori, vincoli e motivi dei blocchi. | Parziale | Completare la navigazione sui Program reali e verificare i controlli sul tablet. |
+| 3. Modifica offline | Una modifica produce una bozza controllabile, reversibile e salvabile. | Parziale | Dimostrare l’intero percorso su un parametro ammesso, preservando ogni altro dato. |
+| 4. Ricette JSON | Una ricetta valida produce lo stesso piano di una modifica manuale. | Parziale | Collegare la preview alla bozza e verificare l’equivalenza dei due percorsi. |
+| 5. Verifica sulla PC1X | Il suono modificato persiste, si può ascoltare e ripristinare. | Prove isolate | Verificare un percorso completo dall’editor alla tastiera con consenso specifico. |
+
+Le fasi possono avanzare in parallelo su controlli diversi. Ogni fase si chiude quando tutte le prove richieste sono ripetibili. La data di chiusura si registra insieme al risultato, al commit e ai limiti verificati. Per le fasi aperte la tabella indica la condizione di completamento. Le date dipendono dalle prove ancora mancanti e, per la tastiera, dalla disponibilità del proprietario.
+
+## 1. Decodifica dei parametri
+
+**Risultato atteso.** Per un Program e un layer precisi, l’editor deve poter riconoscere ogni controllo disponibile, leggere il valore e spiegare quali alternative sono ammesse. La prima versione di riferimento è PC1X OS 1.01. Ogni estensione a un altro OS richiede prove proprie.
+
+### Copertura attuale
+
+| Famiglia | Evidenza acquisita | Lavoro residuo |
+|---|---|---|
+| Program e layer | 128 Program Primary, 416 layer. Regole di posizione per 56/56 campi dell’atlante. | Verificare i campi comuni, le differenze tra formato compatto e dump, la presenza per layer e i contesti User e Setup. |
+| Keymap e stereo | Il selettore principale risolve una risorsa in 416/416 layer. | Identificare funzione, selezione secondaria, abilitazione stereo e condizioni di utilizzo. |
+| Algoritmi, DSP, filtro e amplificazione | Combinazioni osservate nel corpus. Due variazioni isolate del candidato Filter Coarse con ripristino esatto. | Collegare algoritmo e funzione al parametro effettivo. Ricavare scala, segno, limiti, dipendenze e significato dei controlli. |
+| Inviluppi | Posizioni di AmpEnv ed Env Control, copie di alcuni valori verificate su OS 2.02. | Stabilire il ruolo di Natural, i segmenti attivi, le unità dei tempi e le curve nel contesto 1.01. |
+| LFO | 400 LFO1 e 133 LFO2 nei layer. Forme, fase e calcolo delle velocità disponibili nel lettore locale. | Identificare le sorgenti, la conversione in Hz e quando il secondo LFO usa il ramo condiviso. |
+| FUN | 1.029 blocchi, 23 funzioni osservate su 52 risorse. Selettori dei due ingressi identificati. | Identificare i segnali A e B e le condizioni di attivazione. |
+| Effetti | 823 voci su 192 effetti con conversioni di pannello. Sei voci di intonazione hanno indicazioni ambigue. | Collegare i controlli alla memoria attiva e al dump nei contesti supportati. Conservare il codice originale nei casi ambigui. Verificare routing e mix. |
+| Controller e Setup | Inventario delle capacità e punti osservati. | Associare destinazioni, modalità, valori e dipendenze alle configurazioni sonore. |
+
+[Inventario](pc1x-sound-capability-inventory.md) · [Atlante](../schemas/pc1x-layer-field-atlas-v0.14.json) · [Layer e risorse](../coordination/results/PC1X-160/REPORT.md) · [DSP](../coordination/results/PC1X-168/REPORT.md) · [Inviluppi](../coordination/results/PC1X-115/REPORT.md) · [LFO](../coordination/results/PC1X-194/REPORT.md) · [FUN](../coordination/results/PC1X-195/REPORT.md) · [FX](../coordination/results/PC1X-193/REPORT.md)
+
+### Criteri di chiusura
+
+- [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.
+- [ ] Per ogni controllo leggibile, dimostrare posizione, larghezza, segno, maschera, unità, conversione, valori ammessi e condizioni di presenza. Indicare il valore iniziale quando è noto. Per i campi discreti verificare anche eccezioni e codici riservati.
+- [ ] Verificare la lettura su casi reali o immagini ufficiali, con un caso di controllo indipendente dalla derivazione. Provare gli estremi, il campo vicino, il layer sbagliato e un algoritmo incompatibile. Per le conversioni ambigue preservare il codice.
+- [ ] Documentare i limiti tecnici dimostrati. Per ogni lacuna aperta indicare la prova mancante. Un campo con significato o dominio ancora ignoti conserva lo stato aperto.
+- [ ] Ripetere i controlli sull’intero perimetro dichiarato e pubblicare un riepilogo per famiglia con i riferimenti alle prove. La chiusura richiede che ogni controllo abbia una lettura verificata o un limite di accessibilità dimostrato.
+
+**Prima verifica in corso.** Nel primo layer di Solar Lead, il candidato Filter Coarse è al byte 474 del corpo espanso, corrispondente a +2 nel blocco DSP 0x50. Seguire il selettore a +1 fino alla funzione che interpreta il parametro. Confrontare i due cambi storici e il byte adiacente. Se manca la lettura, indicare il punto preciso di interruzione e proseguire con le altre famiglie. [Prove storiche](../coordination/results/PC1X-155/REPORT.md) · [Ricerca sul display](../coordination/coordinator-results/C-PC1X-116/REPORT.md)
+
+## 2. Editor Android
+
+**Risultato atteso.** Dal Program aperto puoi scegliere un layer, trovare un parametro e capire subito che cosa controlla, quale valore ha e se puoi cambiarlo.
+
+- [ ] Collegare importazione, selezione Program, layer, sorgente, algoritmo, filtri, inviluppi, modulazione, amplificazione, FX e controller. Conservare il contesto durante ricerca, confronto e ritorno alla schermata precedente.
+- [ ] Mostrare valore, unità, provenienza, condizioni e motivo di ogni blocco. Distinguere campo assente, valore sconosciuto, dato osservato e conversione verificata. Abilitare l’editing solo nei contesti approvati.
+- [ ] Verificare sul tablet un Program multilayer, un cambio di algoritmo, un effetto con valori speciali, un dato ignoto e un file invalido. Controllare anche riapertura, aggiornamento dell’app e regressioni.
+
+**Chiusura.** Tutti i controlli identificati sono raggiungibili e il valore mostrato coincide con il lettore di riferimento. Un controllo bloccato spiega il motivo. La prova sul tablet richiede consenso. [Ispettore Android](../coordination/results/PC1X-192/REPORT.md) · [Revisione del contratto](../coordination/reviews/PC1X-054.md)
+
+## 3. Modifica offline e recupero
+
+**Risultato atteso.** Puoi preparare un cambiamento, vedere cosa cambia, annullarlo, salvare la bozza e riaprirla senza perdere l’originale.
+
+- [ ] Per ogni campo ammesso definire contesto, valori, conversione inversa, dipendenze, formato e condizioni di rifiuto. Collegare la modifica manuale a una sessione locale con originale immutabile.
+- [ ] Mostrare valore precedente e nuovo, differenze nei dati e conseguenze sugli altri controlli. Gestire annullamento, ripetizione, bozze, versioni e ripristino.
+- [ ] Verificare decodifica e ricodifica identiche senza modifiche, conservazione dei byte estranei, integrità, riapertura e ripristino esatto. Rifiutare file alterati, contesti discordanti e valori fuori dominio.
+- [ ] Dimostrare prima un percorso completo per un parametro, poi ripeterlo per tutti i contesti ammessi. Per i campi in ricerca usare esclusivamente simulazioni non installabili.
+
+**Chiusura.** Ogni modifica supportata produce una bozza ripetibile, con differenze previste e recupero verificato. Oggi la matrice generale Android autorizza **0 dei 56 campi dei layer**. Le prove isolate sugli effetti hanno un perimetro separato. [Matrice](../evidence/pc1x-edit-allowlist-matrix-v0.14.json) · [Prova sintetica](../coordination/results/PC1X-175/REPORT.md)
+
+## 4. Ricette JSON
+
+**Risultato atteso.** Una persona o un’AI esterna può descrivere una modifica usando nomi, valori e unità dell’editor. L’app controlla la richiesta e mostra il risultato previsto.
+
+- [ ] Pubblicare il contratto versionato per stato del suono, parametri, contesto, vincoli, capacità e modifiche. Supportare copia e incolla e file locali.
+- [ ] Verificare ID, tipi, unità, layer, algoritmo, dipendenze e valore iniziale. Spiegare gli errori prima di creare una bozza.
+- [ ] Usare lo stesso controllo delle modifiche manuali. Confrontare i piani e le differenze prodotte dai due percorsi. Provare anche ricette obsolete, ambigue, incomplete o incompatibili.
+- [ ] Verificare che un assistente esterno possa leggere il modello, preparare una ricetta e ricevere un esito comprensibile senza conoscere il formato SysEx.
+
+**Chiusura.** A parità di Program e richiesta, i due percorsi producono la stessa bozza e gli stessi rifiuti. La preview attuale distingue parametri di layer e comuni al Program. [Ricette v0.3](../coordination/results/PC1X-188/REPORT.md)
+
+## 5. Verifica sulla PC1X
+
+**Risultato atteso.** Con autorizzazione esplicita, il proprietario può caricare una modifica supportata, ascoltarla e ripristinare il suono precedente.
+
+- [ ] Preparare offline una prova per un contesto preciso. Identificare modello, OS, destinazione, backup e risultato atteso. Concordare il criterio di arresto e il recupero.
+- [ ] Ottenere il consenso specifico prima di ogni operazione fisica o trasmissione. Usare una destinazione autorizzata, rileggere il risultato e verificare la persistenza dopo la riselezione.
+- [ ] Confrontare dati, display e risposta sonora. Provare il ripristino concordato e verificare l’identità del backup. Documentare qualsiasi divergenza.
+- [ ] Ripetere la verifica per i percorsi supportati e bloccare quelli non dimostrati. Verificare l’uso finale sul tablet con modifica manuale e ricetta.
+
+**Chiusura.** Il proprietario può ripetere il flusso con esito verificabile e recuperare l’originale. La prova storica sul riverbero dimostra un singolo ritorno e ripristino. La milestone Solar Lead resta sospesa. [Prova storica](../coordination/coordinator-results/C-PC1X-095/REPORT.md)
+
+## Come aggiornare lo stato
+
+Dopo ogni consegna registrare il cambiamento effettivo, la prova, i limiti e il prossimo ostacolo. Contare separatamente posizioni, conversioni, domini, modifiche offline e prove fisiche. Il numero di schede chiuse misura il lavoro organizzativo. Per la copertura del prodotto usare i controlli verificati nel loro contesto. Un risultato negativo chiude l’esperimento e lascia aperto il requisito che doveva dimostrare.
+
+Le [due code](../coordination/DUAL-QUEUE-RULES.md) conservano le singole attività. La roadmap riassume i cinque risultati di prodotto. L’eventuale MCP è successivo alla verifica dell’editor e del codec.

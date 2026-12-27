@@ -1,0 +1,36 @@
+{
+  "task": "C-PC1X-123",
+  "task_start_commit": "63e2f42fe40e5360af567d1059450775b97b5918",
+  "claim_commit": "bb8186780e1cb243b3e0a6dc8523bc7ee0fc0b2f",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "macro_tasks": 5,
+    "links": 18,
+    "closed": 0
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-123-roadmap.md",
+      "storage": "git",
+      "bytes": 511,
+      "sha256": "41acb496516d8534e7dff514fe8607101a222925be32b6c01224ae9a8ac6e0be"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-123/REPORT.md",
+      "storage": "git",
+      "bytes": 373,
+      "sha256": "310f4a3316066c631365d8d23270adcc1a09dfb19ad61dbd12560acc4c55c9ac"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "storage": "git",
+      "bytes": 11396,
+      "sha256": "c6329795a7923f526582f78e3364fe3d505c2f408db8f7c10f40b1f6454b7d6a"
+    }
+  ]
+}
