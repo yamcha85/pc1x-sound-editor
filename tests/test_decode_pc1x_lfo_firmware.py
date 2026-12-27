@@ -1,11 +1,24 @@
 import unittest
 
 from tools.decode_pc1x_layer_firmware import _envelope, _keymap_selection, _pitch, _ranges
-from tools.decode_pc1x_layer_firmware import _filter_coefficient, _filter_word
+from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _filter_word
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_amplifier_skips_adjacent_byte_and_preserves_signed_depth(self):
+        block = bytearray([82, 1, 254, 0, 255, 5, 13, 251, 0, 2, 255, 112, 0, 0, 0, 0])
+        result = _amplifier(block)
+        self.assertEqual(-400, result["base_word"])
+        self.assertEqual([-4, 1000], result["tracking_words"])
+        self.assertEqual(-600, result["depth_difference_word"])
+        self.assertEqual(104, result["source1"]["compiled_selector"])
+        block[3] = 255
+        self.assertEqual(result, _amplifier(block))
+        block[1] = 2
+        with self.assertRaises(ValueError):
+            _amplifier(block)
+
     def test_filter_interpolation_rounds_signed_halves_and_clamps(self):
         table = list(range(256))
         self.assertEqual(17, _filter_coefficient(-3121, table, 7370))

@@ -20,27 +20,46 @@ def _ranges(header):
     return {"note": [low, high], "velocity_class": [first, last]}
 
 
+def _signed(block, pos):
+    return int.from_bytes(block[pos:pos+1], "big", signed=True)
+
+
+def _source(code):
+    return {
+        "code": code, "compiled_selector": 8 * code,
+        "meaning": "constant_zero" if code == 0 else "unknown",
+    }
+
+
 def _pitch(block, depth):
     # C-PC1X-127. The compiler uses a signed byte index into a word table.
-    def signed(pos):
-        return int.from_bytes(block[pos:pos+1], "big", signed=True)
-
-    def source(pos):
-        code = block[pos]
-        return {
-            "code": code, "compiled_selector": 8 * code,
-            "meaning": "constant_zero" if code == 0 else "unknown",
-        }
-
-    first, last = depth[signed(25)], depth[signed(26)]
+    first, last = depth[_signed(block, 25)], depth[_signed(block, 26)]
     return {
-        "base_word": 100 * signed(18) + signed(19),
-        "source1": source(22),
-        "source1_depth_word": depth[signed(23)],
-        "depth_source": source(24),
+        "base_word": 100 * _signed(block, 18) + _signed(block, 19),
+        "source1": _source(block[22]),
+        "source1_depth_word": depth[_signed(block, 23)],
+        "depth_source": _source(block[24]),
         "depth_words": [first, last],
         "depth_difference_word": last - first,
-        "source2": source(27),
+        "source2": _source(block[27]),
+    }
+
+
+def _amplifier(block):
+    # C-PC1X-139. The moamp compiler skips +3 and stores a signed depth difference.
+    if len(block) != 16 or block[:2] != bytes([82, 1]):
+        raise ValueError("Unexpected Primary amplifier block")
+    first, last = 200 * _signed(block, 9), 200 * _signed(block, 10)
+    return {
+        "base_word": 200 * _signed(block, 2),
+        "tracking_words": [4 * _signed(block, 4), 200 * _signed(block, 5)],
+        "source1": _source(block[6]),
+        "source1_depth_word": 200 * _signed(block, 7),
+        "depth_source": _source(block[8]),
+        "depth_words": [first, last],
+        "depth_difference_word": (last - first + 32768) % 65536 - 32768,
+        "source2": _source(block[11]),
+        "unit": None,
     }
 
 
@@ -113,8 +132,7 @@ def _dsp_modules(image):
 def _filter_word(algorithm, block):
     if algorithm != 1 or block[1] != 2:
         return None
-    coarse, fine = (int.from_bytes(bytes([b]), "big", signed=True) for b in block[2:4])
-    return 100 * coarse + fine
+    return 100 * _signed(block, 2) + _signed(block, 3)
 
 
 def _filter_coefficient(value, table, upper):
@@ -169,6 +187,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         result["limits"] = _ranges(tags[9])
         result["algorithm_id"] = algorithm
         result["pitch"] = _pitch(block, self.depth)
+        result["amplifier"] = _amplifier(tags[82])
         result["envelope"] = _envelope(tags[32], tags[33], self.levels, self.times)
         result["keymaps"] = {}
         for role, pos in (("primary", 12), ("secondary", 8)):
