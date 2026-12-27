@@ -5,10 +5,18 @@ from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _f
 from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
+from tools.decode_pc1x_layer_firmware import _timbre_controls
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_timbre_controls_keep_skipped_codes_and_controller_order(self):
+        block = bytes([8]) + bytes(8) + bytes([127, 128, 9, 12, 29, 1, 2])
+        result = _timbre_controls(block, list(range(128)))
+        self.assertEqual(127, result["6"]["word_if_initialized"])
+        self.assertEqual({"code": 128, "word_if_initialized": None}, result["13"])
+        self.assertEqual(1, result["1"]["word_if_initialized"])
+
     def test_constant_source_requires_matching_note_on_and_update(self):
         image = bytearray(177350)
         for base in (173254, 175302):

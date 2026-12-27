@@ -183,6 +183,16 @@ def _filter_coefficient(value, table, upper):
     return table[index] + (-rounded if delta < 0 else rounded)
 
 
+def _timbre_controls(block, table):
+    # C-PC1X-145. A negative byte skips the conditional initialization call.
+    if len(block) != 16 or block[0] != 8:
+        raise ValueError("Unexpected Primary Timbre block")
+    return {
+        str(controller): {"code": code, "word_if_initialized": table[code] if code < 128 else None}
+        for controller, code in zip((6, 13, 9, 12, 29, 1, 2), block[9:16])
+    }
+
+
 def _program_sources(control, table):
     # C-PC1X-140. External overrides can replace either value at voice startup.
     if len(control) != 32 or control[0] != 0x41 or max(control[6], control[10]) > 127:
@@ -219,9 +229,10 @@ class PrimaryLayerDecoder(LfoDecoder):
         self.times = self._words(data, 0x282bc)
         self.filter_tables = (self._words(data, 0x1e98e), self._words(data, 0x10588))
         self.filter_depth = self._words(data, 0x25cbc)
-        if len(self.program_controls) != len(self.programs):
+        if any(set(blocks) != {8, 0x41} for blocks in self.program_controls):
             raise ValueError("Unexpected Primary Program control count")
         self.source_table = self._words(data, 0x3c748)[:128]
+        self.timbre_table = self._words(data, 65536 + 215648)[:128]
         self.constant_sources = _constant_sources(data)
 
     @staticmethod
@@ -244,7 +255,9 @@ class PrimaryLayerDecoder(LfoDecoder):
         result["limits"] = _ranges(tags[9])
         result["algorithm_id"] = algorithm
         result["pitch"] = _pitch(block, self.depth)
-        result["program_sources"] = _program_sources(self.program_controls[program-1], self.source_table)
+        controls = self.program_controls[program-1]
+        result["program_sources"] = _program_sources(controls[0x41], self.source_table)
+        result["timbre_controls"] = _timbre_controls(controls[8], self.timbre_table)
         result["amplifier"] = _amplifier(tags[82])
         result["envelope"] = _envelope(tags[32], tags[33], self.levels, self.times)
         result["keymaps"] = {}

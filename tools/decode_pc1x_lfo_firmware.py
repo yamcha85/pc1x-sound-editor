@@ -25,8 +25,10 @@ def _layers(record, sizes, program_controls=None):
         raise ValueError("Invalid Primary tag chain")
     layers = []
     for pos, tag in sections:
-        if tag == 0x41 and program_controls is not None:
-            program_controls.append(record[pos:pos+sizes[tag]])
+        if tag in (8, 0x41) and program_controls is not None:
+            if tag in program_controls:
+                raise ValueError("Duplicate Program control block")
+            program_controls[tag] = record[pos:pos+sizes[tag]]
         if tag == 9:
             layers.append({tag: record[pos:pos+sizes[tag]]})
         elif layers and tag in (0x20, 0x21, 0x40, 0x50, 0x51, 0x52):
@@ -94,10 +96,11 @@ class LfoDecoder:
             raise ValueError("Expected PC1X-153 OS 1.01 image")
         loader = verify_provenance(provenance)["details"]["native_loader"]
         sizes = {int(tag): width for tag, width in loader["initialized_tag_sizes"].items()}
-        self.program_controls = []
+        records = primary_records(data)
+        self.program_controls = [{} for _ in records]
         self.programs = [
-            _layers(record, sizes, self.program_controls)
-            for record in primary_records(data).values()
+            _layers(record, sizes, controls)
+            for record, controls in zip(records.values(), self.program_controls)
         ]
         _, records = scan_region(Image(data, 0), 514938, 69130)
         self.algorithms = {r.ident for r in records if r.family == 102}
