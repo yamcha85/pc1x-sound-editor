@@ -82,3 +82,5 @@ assert data[179238:179250]==old[179238:179250]==bytes.fromhex("101b1940010947eb0
 assert sum(n for (name,t,d),n in diffs.items() if t==65 and d==(15,))==46
 print(checked,len(verified))
 ```
+
+Gate documentale 3/3 PASS su 87cf102af910dbbb32592255e0de7a780f83fb5d. Suite completa e Android NOT RUN.

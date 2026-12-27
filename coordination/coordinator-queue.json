@@ -2701,7 +2701,7 @@
       "id": "C-PC1X-146",
       "title": "Controlli comuni dal firmware ai dump PC1X",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-205",
         "PC1X-152"
@@ -2712,11 +2712,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T09:32:57Z",
       "claimed_at_utc": "2026-12-27T09:32:57Z",
-      "updated_at_utc": "2026-12-27T09:32:57Z",
+      "updated_at_utc": "2026-12-27T09:33:55Z",
       "result_branch": "coordinator/c-pc1x-146-program-dump",
       "task_start_commit": "530b9a02815a5c2f5359efbf0dd889c273abda88",
       "claim_commit": "65239d8b4e9bcaf99777791e597d12e0404ccc67",
-      "evidence": "Self-review. 72 frame verificati, 30 digest, due Program. Offset 55 ancora aperto."
+      "evidence": "Self-review. 72 frame verificati, 30 digest, due Program. Offset 55 ancora aperto.",
+      "completed_at_utc": "2026-12-27T09:33:55Z",
+      "result_commit": "87cf102af910dbbb32592255e0de7a780f83fb5d"
     }
   ]
 }
