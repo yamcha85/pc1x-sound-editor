@@ -3,10 +3,20 @@ import unittest
 from tools.decode_pc1x_layer_firmware import _envelope, _keymap_selection, _pitch, _ranges
 from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _filter_word
 from tools.decode_pc1x_layer_firmware import _program_sources
+from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_filter_depth_needs_second_signal(self):
+        params = {"tracking_words": [0, 5000], "depth_words": [0, 7200],
+                  "depth_difference_word": 7200, "source1_depth_word": -1700}
+        self.assertEqual(-1200, _modulated_filter(-1200, params, [0, 0, 0, 16384, 0]))
+        self.assertEqual(600, _modulated_filter(-1200, params, [0, 0, 0, 16384, 16384]))
+        self.assertEqual(-3000, _modulated_filter(-1200, params, [0, 0, 0, 16384, -16384]))
+        with self.assertRaises(ValueError):
+            _modulated_filter(-1200, params, [0, 0, 0, 0, 32768])
+
     def test_program_sources_direct_and_inverse_endpoints(self):
         controls = bytearray(32)
         controls[0], controls[10] = 65, 127

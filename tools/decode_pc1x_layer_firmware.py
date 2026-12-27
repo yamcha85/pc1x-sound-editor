@@ -135,6 +135,34 @@ def _filter_word(algorithm, block):
     return 100 * _signed(block, 2) + _signed(block, 3)
 
 
+def _filter_modulation(block, table):
+    # C-PC1X-143. The zero point is the middle of the signed-index table.
+    def depth(pos):
+        return table[128 + _signed(block, pos)]
+
+    first, last = depth(9), depth(10)
+    return {
+        "tracking_words": [2 * _signed(block, 4), depth(5)],
+        "source1": _source(block[6]),
+        "source1_depth_word": depth(7),
+        "depth_source": _source(block[8]),
+        "depth_words": [first, last],
+        "depth_difference_word": last - first,
+        "source2": _source(block[11]),
+    }
+
+
+def _modulated_filter(base, modulation, inputs):
+    if len(inputs) != 5 or any(type(x) is not int or not -32768 <= x <= 32767 for x in inputs):
+        raise ValueError("Expected five signed 16-bit filter inputs")
+    key, velocity, signal, control, second = inputs
+    tracking, velocity_scale = modulation["tracking_words"]
+    depth = modulation["depth_words"][0] + ((control * modulation["depth_difference_word"]) >> 15)
+    depth = (depth + 32768) % 65536 - 32768
+    return (base + ((key * tracking) >> 8) + ((velocity * velocity_scale) >> 15)
+            + ((signal * modulation["source1_depth_word"]) >> 15) + ((second * depth) >> 15))
+
+
 def _filter_coefficient(value, table, upper):
     # C-PC1X-137. CPU32 TBLS.W interpolates signed words with an 8-bit fraction.
     bounded = max(-3137, min(upper, value))
@@ -179,6 +207,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         self.levels = self._words(data, 0x284bc)
         self.times = self._words(data, 0x282bc)
         self.filter_tables = (self._words(data, 0x1e98e), self._words(data, 0x10588))
+        self.filter_depth = self._words(data, 0x25cbc)
         if len(self.program_controls) != len(self.programs):
             raise ValueError("Unexpected Primary Program control count")
         self.source_table = self._words(data, 0x3c748)[:128]
@@ -191,7 +220,7 @@ class PrimaryLayerDecoder(LfoDecoder):
             for i in range(start, start+512, 2)
         ]
 
-    def decode(self, program, layer, *, include_fun=True):
+    def decode(self, program, layer, *, include_fun=True, filter_inputs=None):
         result = super().decode(program, layer, include_fun=include_fun)
         tags = self.programs[program-1][layer-1]
         if not {9, 32, 33, 64, 80, 81, 82} <= tags.keys():
@@ -214,7 +243,9 @@ class PrimaryLayerDecoder(LfoDecoder):
         codes = [tags[t][1] for t in (80, 81, 82)]
         base = _filter_word(algorithm, tags[80])
         coefficients = None
+        modulation = None
         if base is not None:
+            modulation = _filter_modulation(tags[80], self.filter_depth)
             coefficients = [
                 _filter_coefficient(base, table, limit)
                 for table, limit in zip(self.filter_tables, (7370, 7846))
@@ -223,10 +254,23 @@ class PrimaryLayerDecoder(LfoDecoder):
             "function_codes": codes,
             "native_modules": [self.dsp_modules.get(code) for code in codes],
             "filter_base_word": base,
+            "filter_modulation": modulation,
             "filter_coefficients_zero_modulation": coefficients,
             "filter_coarse_raw": tags[80][2],
             "filter_coarse_unit": None,
         }
+        if filter_inputs is not None:
+            if modulation is None:
+                raise ValueError("Filter simulation requires algorithm 1 and selector 2")
+            value = _modulated_filter(base, modulation, filter_inputs)
+            result["filter_simulation"] = {
+                "inputs": list(filter_inputs),
+                "word_before_clamp": value,
+                "coefficients": [
+                    _filter_coefficient(value, table, limit)
+                    for table, limit in zip(self.filter_tables, (7370, 7846))
+                ],
+            }
         return result
 
 
@@ -234,13 +278,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("program", type=int)
     parser.add_argument("layer", type=int)
+    parser.add_argument("--filter-inputs", type=int, nargs=5,
+                        metavar=("KEY", "VELOCITY", "SOURCE1", "DEPTH", "SOURCE2"),
+                        help="simulate signed internal words for the f2plp callback")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
     parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
     args = parser.parse_args()
     try:
         reader = PrimaryLayerDecoder(args.image.read_bytes(), args.provenance.read_bytes())
-        result = reader.decode(args.program, args.layer)
+        result = reader.decode(args.program, args.layer, filter_inputs=args.filter_inputs)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))
