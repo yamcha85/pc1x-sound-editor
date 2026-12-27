@@ -4493,6 +4493,24 @@
       "result_commit": "bc802b79695b16e7f49c096df4762f2187774f52",
       "review_file": "coordination/reviews/PC1X-201.md",
       "review_note": "Accepted in self-review, non-independent. 416 amplifier blocks, full gate 12/12 on bc802b7. No editing or hardware."
+    },
+    {
+      "id": "PC1X-202",
+      "title": "Sorgenti comuni nel lettore Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-201",
+        "C-PC1X-140"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-202-sources.md",
+      "result_dir": "coordination/results/PC1X-202",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T09:08:42Z",
+      "updated_at_utc": "2026-12-27T09:08:42Z",
+      "result_branch": "codex/pc1x-202-sources",
+      "task_start_commit": "bee6506986aeade0daa2f1aafe200a8b1567a3d1"
     }
   ]
 }
