@@ -4426,7 +4426,7 @@
       "id": "PC1X-199",
       "title": "Funzioni DSP e filtro nel lettore Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-198",
         "C-PC1X-135"
@@ -4436,9 +4436,15 @@
       "result_dir": "coordination/results/PC1X-199",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T08:01:44Z",
-      "updated_at_utc": "2026-12-27T08:01:44Z",
+      "updated_at_utc": "2026-12-27T08:04:52Z",
       "result_branch": "codex/pc1x-199-dsp-dispatch",
-      "task_start_commit": "e083017cf372ee5259698dc473bda5ea2cebcdfe"
+      "task_start_commit": "e083017cf372ee5259698dc473bda5ea2cebcdfe",
+      "completed_at_utc": "2026-12-27T08:04:52Z",
+      "submitted_at_utc": "2026-12-27T08:04:52Z",
+      "claim_commit": "fd7a165b07d1c1e610d39bc3acef7595140c7f92",
+      "result_commit": "b37b31fed4a3756e40efd3921c5c088853c712f8",
+      "review_file": "coordination/reviews/PC1X-199.md",
+      "review_note": "Accepted in self-review, non-independent. 23 selectors and 99 filter words, full gate 12/12 on b37b31f. No editing or hardware."
     }
   ]
 }
