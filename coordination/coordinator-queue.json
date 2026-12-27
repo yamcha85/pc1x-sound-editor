@@ -2673,6 +2673,25 @@
       "evidence": "Self-review. 122 costanti comuni. Program 81, sorgente 127 = 32767. Unità fisiche aperte.",
       "completed_at_utc": "2026-12-27T09:21:59Z",
       "result_commit": "61eb7b135acb3545471f5209e9f3b5952d26854e"
+    },
+    {
+      "id": "C-PC1X-145",
+      "title": "Controlli iniziali Timbre del Program",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-142",
+        "PC1X-204"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-145-timbre-controls.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-145",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-27T09:26:23Z",
+      "claimed_at_utc": "2026-12-27T09:26:23Z",
+      "updated_at_utc": "2026-12-27T09:26:23Z",
+      "result_branch": "coordinator/c-pc1x-145-timbre-controls",
+      "task_start_commit": "f86fbeb5fb3c8d65dc5f6ce0dd2683864073282e"
     }
   ]
 }
