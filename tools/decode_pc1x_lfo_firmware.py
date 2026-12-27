@@ -27,7 +27,7 @@ def _layers(record, sizes):
     for pos, tag in sections:
         if tag == 9:
             layers.append({tag: record[pos:pos+sizes[tag]]})
-        elif layers and tag in (0x40, 0x50, 0x51, 0x52):
+        elif layers and tag in (0x20, 0x21, 0x40, 0x50, 0x51, 0x52):
             if tag in layers[-1]:
                 raise ValueError("Duplicate layer block")
             layers[-1][tag] = record[pos:pos+sizes[tag]]

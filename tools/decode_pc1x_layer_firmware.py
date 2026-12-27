@@ -44,6 +44,38 @@ def _pitch(block, depth):
     }
 
 
+def _envelope(control, raw, levels, times):
+    # C-PC1X-133. The compiler retains the time even when it replaces a level.
+    if len(control) != 16 or len(raw) != 16 or control[2] not in (0, 1) or raw[1] != 0:
+        raise ValueError("Unexpected Primary envelope format")
+    copied = control[2] == 0
+    segments = []
+    for index in range(7):
+        level, time = raw[2+2*index:4+2*index]
+        compiled = level
+        if time == 0:
+            if index in (1, 2, 5):
+                compiled = segments[-1]["compiled_level_code"]
+            elif index == 4:
+                compiled = 100
+        segment = {
+            "level_code": level, "compiled_level_code": compiled, "time_code": time,
+            "level_word": levels[compiled] if copied else None,
+            "time_word": None, "time_seconds": None,
+        }
+        if not copied:
+            segment["time_path"] = "skipped"
+        elif time == 0:
+            segment["time_path"] = "zero"
+        elif times[time] <= 0:
+            segment["time_path"] = "alternate_lookup"
+        else:
+            segment["time_path"] = "table"
+            segment["time_word"] = times[time]
+        segments.append(segment)
+    return {"control_code": control[2], "copies_segments": copied, "segments": segments}
+
+
 class PrimaryLayerDecoder(LfoDecoder):
     """Static resources and compiler inputs, scoped to the pinned Primary bank."""
 
@@ -62,11 +94,21 @@ class PrimaryLayerDecoder(LfoDecoder):
             i: int.from_bytes(data[92604+2*i:92606+2*i], "big", signed=True)
             for i in range(-128, 128)
         }
+        self.levels = self._words(data, 0x284bc)
+        self.times = self._words(data, 0x282bc)
+
+    @staticmethod
+    def _words(data, address):
+        start = address - 65536
+        return [
+            int.from_bytes(data[i:i+2], "big", signed=True)
+            for i in range(start, start+512, 2)
+        ]
 
     def decode(self, program, layer, *, include_fun=True):
         result = super().decode(program, layer, include_fun=include_fun)
         tags = self.programs[program-1][layer-1]
-        if not {9, 64, 80, 81, 82} <= tags.keys():
+        if not {9, 32, 33, 64, 80, 81, 82} <= tags.keys():
             raise ValueError("Missing Primary layer blocks")
         block = tags[64]
         algorithm = block[30]
@@ -75,6 +117,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         result["limits"] = _ranges(tags[9])
         result["algorithm_id"] = algorithm
         result["pitch"] = _pitch(block, self.depth)
+        result["envelope"] = _envelope(tags[32], tags[33], self.levels, self.times)
         result["keymaps"] = {}
         for role, pos in (("primary", 12), ("secondary", 8)):
             code = int.from_bytes(block[pos:pos+2], "big")

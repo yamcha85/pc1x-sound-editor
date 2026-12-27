@@ -1,10 +1,25 @@
 import unittest
 
-from tools.decode_pc1x_layer_firmware import _pitch, _ranges
+from tools.decode_pc1x_layer_firmware import _envelope, _pitch, _ranges
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_envelope_zero_time_replacements_and_skipped_path(self):
+        raw = bytes([33, 0, 10, 4, 20, 0, 30, 0, 40, 5, 50, 0, 60, 0, 0, 1])
+        control = bytearray(16)
+        times = [0] * 5 + [1200]
+        levels = list(range(101))
+        segments = _envelope(control, raw, levels, times)["segments"]
+        self.assertEqual([10, 10, 10, 40, 100, 100, 0],
+                         [s["compiled_level_code"] for s in segments])
+        self.assertEqual("alternate_lookup", segments[0]["time_path"])
+        self.assertIsNone(segments[0]["time_word"])
+        self.assertEqual(1200, segments[3]["time_word"])
+        control[2] = 1
+        skipped = _envelope(control, raw, levels, times)["segments"]
+        self.assertTrue(all(s["level_word"] is None and s["time_word"] is None for s in skipped))
+
     def test_layer_limits_use_packed_byte_before_flags(self):
         header = bytes([9, 0, 0, 0, 12, 108, 18, 255])
         self.assertEqual({"note": [12, 108], "velocity_class": [2, 5]}, _ranges(header))
