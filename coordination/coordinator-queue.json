@@ -2160,6 +2160,25 @@
       "evidence": "Self-review. 1029 selettori FUN risolti su 416 layer in entrambe le immagini. 23 funzioni osservate, 52 risorse. Sorgenti e runtime aperti.",
       "completed_at_utc": "2026-12-27T02:49:38Z",
       "result_commit": "dd33387baea73b1660b8bc0ebbb172a58ea885e7"
+    },
+    {
+      "id": "C-PC1X-123",
+      "title": "Criteri di completamento dei cinque macro-task",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-195",
+        "C-PC1X-122"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-123-roadmap.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-123",
+      "created_at_utc": "2026-12-27T03:08:11Z",
+      "claimed_at_utc": "2026-12-27T03:08:11Z",
+      "updated_at_utc": "2026-12-27T03:08:11Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-123-roadmap",
+      "task_start_commit": "63e2f42fe40e5360af567d1059450775b97b5918"
     }
   ]
 }
