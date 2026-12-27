@@ -117,3 +117,5 @@ notes=(folder/"2026-11-09-fx/README.md").read_bytes()
 assert hashlib.sha256(notes).hexdigest()=="06b1c11285a4d5fe8a5bd21d2317d7ce0c7cda1d14d13a37cfc9b27778c9a071"
 assert all(text in notes for text in [b"1794249546191 | FX routing Both",b"1794249567044 | FX routing FXA",b"1794249583141 | ritorno FX routing FXB"])
 ```
+
+Gate documentale 3/3 PASS su 8b3f5bf8175bb0c55a02c742beec971968e421ce. Suite completa e Android NOT RUN.
