@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-200",
+  "task_start_commit": "29cfc620f53cb7a8847c1f32e219d0d5499f5a1c",
+  "claim_commit": "158e4c84162dfb3a87fcdced50065458cb9ad86b",
+  "tested_source_commit": "4395c32061aaefcd407379e33031d66e359d56c9",
+  "result_commit": "4395c32061aaefcd407379e33031d66e359d56c9",
+  "branch": "codex/pc1x-200-filter-coefficients",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "10984 inputs, 416 layers, 99 coefficient pairs",
+    "equivalence": "416/416 prior layer reports unchanged",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base 29cfc620f53cb7a8847c1f32e219d0d5499f5a1c",
+    "python": "595 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-v45ic74q",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-200-filter-coefficients.md",
+      "storage": "git",
+      "bytes": 417,
+      "sha256": "472842c51081c9fcd11bc05e8809127ea9d0a28dfefa5e03fc7e33c89bf528c3"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 5840,
+      "sha256": "777348f108f215c8a7701ad28c3f6e0073fe83f4fa657bd75f7ebe328bebccc2"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 8474,
+      "sha256": "bb0e493d7f2a69247947354b6455940c27593605df9846865986bef22db9867d"
+    },
+    {
+      "path": "coordination/results/PC1X-200/REPORT.md",
+      "storage": "git",
+      "bytes": 3776,
+      "sha256": "aa17d4e94d5eae2c95d2fe33ff35e7f1d56ff331c8751c9e2ff752a3cb50e95f"
+    },
+    {
+      "path": "coordination/reviews/PC1X-200.md",
+      "storage": "git",
+      "bytes": 180,
+      "sha256": "654940b94512e450cf43ff49bb442fd23fd51c2b8a59b2604148ca84da1db893"
+    }
+  ]
+}

@@ -4450,7 +4450,7 @@
       "id": "PC1X-200",
       "title": "Simulazione dei coefficienti del filtro Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-199",
         "C-PC1X-137"
@@ -4460,9 +4460,15 @@
       "result_dir": "coordination/results/PC1X-200",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T08:55:24Z",
-      "updated_at_utc": "2026-12-27T08:55:24Z",
+      "updated_at_utc": "2026-12-27T08:58:22Z",
       "result_branch": "codex/pc1x-200-filter-coefficients",
-      "task_start_commit": "29cfc620f53cb7a8847c1f32e219d0d5499f5a1c"
+      "task_start_commit": "29cfc620f53cb7a8847c1f32e219d0d5499f5a1c",
+      "completed_at_utc": "2026-12-27T08:58:22Z",
+      "submitted_at_utc": "2026-12-27T08:58:22Z",
+      "claim_commit": "158e4c84162dfb3a87fcdced50065458cb9ad86b",
+      "result_commit": "4395c32061aaefcd407379e33031d66e359d56c9",
+      "review_file": "coordination/reviews/PC1X-200.md",
+      "review_note": "Accepted in self-review, non-independent. 10984 inputs and 416 layers, full gate 12/12 on 4395c32. No editing or hardware."
     }
   ]
 }
