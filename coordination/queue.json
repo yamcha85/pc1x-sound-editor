@@ -4373,6 +4373,24 @@
       "result_commit": "03cfd4537122346b096dc71c84aa9fe7fe53cfa3",
       "review_file": "coordination/reviews/PC1X-196.md",
       "review_note": "Accepted in self-review, non-independent. 416 layers and matching LFO and FUN reports, full gate 12/12 on 03cfd45. No editing or hardware."
+    },
+    {
+      "id": "PC1X-197",
+      "title": "Inviluppi nel lettore Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-196",
+        "C-PC1X-133"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-197-envelope-decoder.md",
+      "result_dir": "coordination/results/PC1X-197",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T03:30:59Z",
+      "updated_at_utc": "2026-12-27T03:30:59Z",
+      "result_branch": "codex/pc1x-197-envelope-decoder",
+      "task_start_commit": "d5610913400029b47027cc380bb00b95ea866859"
     }
   ]
 }
