@@ -1,0 +1,30 @@
+{
+  "task": "C-PC1X-141",
+  "task_start_commit": "ccdf66152140903050964fd7f0a87c2fe2e6d003",
+  "claim_commit": "e3e566046cf28f8f1401e2af4620ee240af06864",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 4,
+    "source6": 2,
+    "controller6_direct_write": false
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-141-knob-c.md",
+      "storage": "git",
+      "bytes": 357,
+      "sha256": "624da1cf35be448fdf9a269b70e63a24cccd6bc99da6a111a1117dec0ade03b8"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-141/REPORT.md",
+      "storage": "git",
+      "bytes": 3998,
+      "sha256": "e2048f70049bef1abcafffaa49bb7fcf6565b51ee00f847cb41ede1b91daa24a"
+    }
+  ]
+}

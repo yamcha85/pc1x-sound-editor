@@ -2600,7 +2600,9 @@
       "claimed_at_utc": "2026-12-27T09:12:59Z",
       "updated_at_utc": "2026-12-27T09:12:59Z",
       "result_branch": "coordinator/c-pc1x-141-knob-c",
-      "task_start_commit": "ccdf66152140903050964fd7f0a87c2fe2e6d003"
+      "task_start_commit": "ccdf66152140903050964fd7f0a87c2fe2e6d003",
+      "claim_commit": "e3e566046cf28f8f1401e2af4620ee240af06864",
+      "evidence": "Self-review. Sorgente 6 in due layer, ramo speciale del controller 6. Collegamento diretto non dimostrato."
     }
   ]
 }
