@@ -44,6 +44,18 @@ def _pitch(block, depth):
     }
 
 
+def _keymap_selection(header, keymaps):
+    # C-PC1X-134. The paired path starts with +8 and uses +12 on the second voice.
+    paired = bool(header[9] & 0x20)
+    roles = ["secondary", "primary"] if paired else ["primary"]
+    if any(keymaps[role]["resource_name"] is None for role in roles):
+        raise ValueError("Unresolved selected keymap")
+    return {
+        "paired": paired,
+        "voice_keymap_ids": [keymaps[role]["id"] for role in roles],
+    }
+
+
 def _envelope(control, raw, levels, times):
     # C-PC1X-133. The compiler retains the time even when it replaces a level.
     if len(control) != 16 or len(raw) != 16 or control[2] not in (0, 1) or raw[1] != 0:
@@ -122,6 +134,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         for role, pos in (("primary", 12), ("secondary", 8)):
             code = int.from_bytes(block[pos:pos+2], "big")
             result["keymaps"][role] = {"id": code, "resource_name": self.resources.get(code)}
+        result["keymap_selection"] = _keymap_selection(tags[9], result["keymaps"])
         result["dsp_candidates"] = {
             "function_codes": [tags[t][1] for t in (80, 81, 82)],
             "filter_coarse_raw": tags[80][2],

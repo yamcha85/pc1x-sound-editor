@@ -1,10 +1,24 @@
 import unittest
 
-from tools.decode_pc1x_layer_firmware import _envelope, _pitch, _ranges
+from tools.decode_pc1x_layer_firmware import _envelope, _keymap_selection, _pitch, _ranges
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_keymap_selection_uses_header_flag_and_voice_order(self):
+        header = bytearray(16)
+        header[7] = 32
+        keymaps = {
+            "primary": {"id": 174, "resource_name": "A"},
+            "secondary": {"id": 399, "resource_name": None},
+        }
+        self.assertEqual([174], _keymap_selection(header, keymaps)["voice_keymap_ids"])
+        header[9] = 32
+        with self.assertRaises(ValueError):
+            _keymap_selection(header, keymaps)
+        keymaps["secondary"]["resource_name"] = "B"
+        self.assertEqual([399, 174], _keymap_selection(header, keymaps)["voice_keymap_ids"])
+
     def test_envelope_zero_time_replacements_and_skipped_path(self):
         raw = bytes([33, 0, 10, 4, 20, 0, 30, 0, 40, 5, 50, 0, 60, 0, 0, 1])
         control = bytearray(16)
