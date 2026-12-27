@@ -75,3 +75,5 @@ assert all(v[0][2]<=5 for v in programs1)
 assert [converted(i) for i in [0,1,22,126,127]]==[0,256,5632,32509,32767]
 print([sum(v[0][i]!=0 for v in programs1) for i in range(9,16)])
 ```
+
+Gate documentale 3/3 PASS su d5b0a945323b8243e787ee57150ce3d2059ebd69. Suite completa e Android NOT RUN.

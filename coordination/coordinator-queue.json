@@ -2678,7 +2678,7 @@
       "id": "C-PC1X-145",
       "title": "Controlli iniziali Timbre del Program",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-142",
         "PC1X-204"
@@ -2689,11 +2689,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T09:26:23Z",
       "claimed_at_utc": "2026-12-27T09:26:23Z",
-      "updated_at_utc": "2026-12-27T09:26:23Z",
+      "updated_at_utc": "2026-12-27T09:28:00Z",
       "result_branch": "coordinator/c-pc1x-145-timbre-controls",
       "task_start_commit": "f86fbeb5fb3c8d65dc5f6ce0dd2683864073282e",
       "claim_commit": "80e6b9dda0a927c0e5daa52dcce6a064fc9ccb1c",
-      "evidence": "Self-review. Sette campi Timbre in 128 Program. Condizioni di attivazione e sorgente 6 aperte."
+      "evidence": "Self-review. Sette campi Timbre in 128 Program. Condizioni di attivazione e sorgente 6 aperte.",
+      "completed_at_utc": "2026-12-27T09:28:00Z",
+      "result_commit": "d5b0a945323b8243e787ee57150ce3d2059ebd69"
     }
   ]
 }
