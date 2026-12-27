@@ -2230,6 +2230,25 @@
       "evidence": "Self-review. Risolti 416/416 selettori di algoritmo nella famiglia 102. Quattro risorse, tre ID osservati.",
       "completed_at_utc": "2026-12-27T03:12:45Z",
       "result_commit": "085985085279b079b9fdc2c911b1cfc5fe03ef21"
+    },
+    {
+      "id": "C-PC1X-126",
+      "title": "Configurazione DSP e consumo dei selettori",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-125",
+        "PC1X-127"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-126-dsp-routing.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-126",
+      "created_at_utc": "2026-12-27T03:12:56Z",
+      "claimed_at_utc": "2026-12-27T03:12:56Z",
+      "updated_at_utc": "2026-12-27T03:12:56Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-126-dsp-routing",
+      "task_start_commit": "b518a80d43484cc2a0db5aa1368a28f52f28493d"
     }
   ]
 }
