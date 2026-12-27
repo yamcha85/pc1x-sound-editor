@@ -4402,7 +4402,7 @@
       "id": "PC1X-198",
       "title": "Selezione delle keymap nel lettore Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-197",
         "C-PC1X-134"
@@ -4412,9 +4412,15 @@
       "result_dir": "coordination/results/PC1X-198",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T03:36:28Z",
-      "updated_at_utc": "2026-12-27T03:36:28Z",
+      "updated_at_utc": "2026-12-27T03:39:30Z",
       "result_branch": "codex/pc1x-198-voice-selection",
-      "task_start_commit": "182012008fe7c3f20f3b683a55242994523779f5"
+      "task_start_commit": "182012008fe7c3f20f3b683a55242994523779f5",
+      "completed_at_utc": "2026-12-27T03:39:30Z",
+      "submitted_at_utc": "2026-12-27T03:39:30Z",
+      "claim_commit": "c9d6913ccc00501330548269673c192eff469911",
+      "result_commit": "01f76c461a9df28432f48c8996a3de46173a4c0a",
+      "review_file": "coordination/reviews/PC1X-198.md",
+      "review_note": "Accepted in self-review, non-independent. 416 voice selections and matching prior reports, full gate 12/12 on 01f76c4. No editing or hardware."
     }
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-198",
+  "task_start_commit": "182012008fe7c3f20f3b683a55242994523779f5",
+  "claim_commit": "c9d6913ccc00501330548269673c192eff469911",
+  "tested_source_commit": "01f76c461a9df28432f48c8996a3de46173a4c0a",
+  "result_commit": "01f76c461a9df28432f48c8996a3de46173a4c0a",
+  "branch": "codex/pc1x-198-voice-selection",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "416 layers, 328 single paths, 88 paired paths, 62 distinct pairs",
+    "equivalence": "416/416 prior layer reports unchanged",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base 182012008fe7c3f20f3b683a55242994523779f5",
+    "python": "593 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-q80c305h",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-198-voice-selection.md",
+      "storage": "git",
+      "bytes": 513,
+      "sha256": "90091f6608978ce2fa1e1e11534bb998d1fef861ee455f02a9378d9c478ee254"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 4955,
+      "sha256": "ab04923c23856d60baa29aef8f0fb057845b5622368a4d1787f851e649912bf3"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 6349,
+      "sha256": "97cdf514e947ea97fc21e2b85e0046ff50ee37952eaa94ccb049350cc9946994"
+    },
+    {
+      "path": "coordination/results/PC1X-198/REPORT.md",
+      "storage": "git",
+      "bytes": 2317,
+      "sha256": "ed957367ab36c62e70a96ec5ea267fe84e1dc9571172425dfd648f48f244f8b9"
+    },
+    {
+      "path": "coordination/reviews/PC1X-198.md",
+      "storage": "git",
+      "bytes": 185,
+      "sha256": "51df2c99b152b5d7aca1ef1d1ae7778dc46d79e24efa68b9aecb7161aa43db81"
+    }
+  ]
+}
