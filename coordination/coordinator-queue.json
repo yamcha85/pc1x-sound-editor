@@ -2737,7 +2737,9 @@
       "claimed_at_utc": "2026-12-27T09:35:02Z",
       "updated_at_utc": "2026-12-27T09:35:02Z",
       "result_branch": "coordinator/c-pc1x-147-fx-flags",
-      "task_start_commit": "b98a393829deb2dd5e753b1c4805e7181ea52b71"
+      "task_start_commit": "b98a393829deb2dd5e753b1c4805e7181ea52b71",
+      "claim_commit": "24974e871aa831212e4a7e84bf928374388a6834",
+      "evidence": "Self-review. Bit 0 FX-A, bit 1 FX-B. Tre stati storici e controlli accoppiati 47 e 51. Valore factory zero aperto."
     }
   ]
 }
