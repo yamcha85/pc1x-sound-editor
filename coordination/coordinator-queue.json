@@ -2396,6 +2396,25 @@
       "evidence": "Self-review. Soglie inclusive di nota e dinamica interna, 416/416 layer. Rettifica C-PC1X-131 per il byte +6.",
       "completed_at_utc": "2026-12-27T03:22:51Z",
       "result_commit": "1df6484648cab4f377d5561efa9651f7e63dbc90"
+    },
+    {
+      "id": "C-PC1X-133",
+      "title": "Inviluppi Primary dal compilatore al calcolo dei segmenti",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-196",
+        "PC1X-118"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-133-envelope-runtime.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-133",
+      "created_at_utc": "2026-12-27T03:28:42Z",
+      "claimed_at_utc": "2026-12-27T03:28:42Z",
+      "updated_at_utc": "2026-12-27T03:28:42Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-133-envelope-runtime",
+      "task_start_commit": "1caf2eb246a3ce4858e8aabb5764dc9a18307c09"
     }
   ]
 }
