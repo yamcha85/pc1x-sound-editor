@@ -4421,6 +4421,24 @@
       "result_commit": "01f76c461a9df28432f48c8996a3de46173a4c0a",
       "review_file": "coordination/reviews/PC1X-198.md",
       "review_note": "Accepted in self-review, non-independent. 416 voice selections and matching prior reports, full gate 12/12 on 01f76c4. No editing or hardware."
+    },
+    {
+      "id": "PC1X-199",
+      "title": "Funzioni DSP e filtro nel lettore Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-198",
+        "C-PC1X-135"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-199-dsp-dispatch.md",
+      "result_dir": "coordination/results/PC1X-199",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T08:01:44Z",
+      "updated_at_utc": "2026-12-27T08:01:44Z",
+      "result_branch": "codex/pc1x-199-dsp-dispatch",
+      "task_start_commit": "e083017cf372ee5259698dc473bda5ea2cebcdfe"
     }
   ]
 }
