@@ -2319,7 +2319,9 @@
       "updated_at_utc": "2026-12-27T03:17:39Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-129-resolver",
-      "task_start_commit": "4ba7480286013fbc7f14a8fba6b3fb19a108526d"
+      "task_start_commit": "4ba7480286013fbc7f14a8fba6b3fb19a108526d",
+      "claim_commit": "24d4323b4753c30380adb5bf0eb46980e9946cc1",
+      "evidence": "Self-review. Due basi distinte secondo il chiamante, 23 codici e 19 destinazioni per il primo percorso."
     }
   ]
 }
