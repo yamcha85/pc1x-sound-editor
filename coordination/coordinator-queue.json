@@ -2141,7 +2141,7 @@
       "id": "C-PC1X-122",
       "title": "Decodifica delle funzioni di modulazione FUN1",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-133",
         "PC1X-139",
@@ -2153,11 +2153,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-26T20:03:48Z",
       "claimed_at_utc": "2026-12-26T20:03:48Z",
-      "updated_at_utc": "2026-12-26T20:03:48Z",
+      "updated_at_utc": "2026-12-27T02:49:38Z",
       "result_branch": "coordinator/c-pc1x-122-fun1",
       "task_start_commit": "a7558fe8065c63ab89de3b3ce30d2cbbc9c77d69",
       "claim_commit": "6844c48",
-      "evidence": "Self-review. 1029 selettori FUN risolti su 416 layer in entrambe le immagini. 23 funzioni osservate, 52 risorse. Sorgenti e runtime aperti."
+      "evidence": "Self-review. 1029 selettori FUN risolti su 416 layer in entrambe le immagini. 23 funzioni osservate, 52 risorse. Sorgenti e runtime aperti.",
+      "completed_at_utc": "2026-12-27T02:49:38Z",
+      "result_commit": "dd33387baea73b1660b8bc0ebbb172a58ea885e7"
     }
   ]
 }
