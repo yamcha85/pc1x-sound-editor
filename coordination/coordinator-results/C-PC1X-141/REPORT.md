@@ -58,3 +58,5 @@ assert 212638+0x48e==213804
 assert data[212596:212600].hex()=="670004b6"
 assert data[212624:212628].hex()=="6700049a"
 ```
+
+Gate documentale 3/3 PASS su 50cd0c2fc06f659b53a005d7ef54c963b650294a. Suite completa e Android NOT RUN.

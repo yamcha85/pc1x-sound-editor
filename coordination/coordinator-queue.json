@@ -2587,7 +2587,7 @@
       "id": "C-PC1X-141",
       "title": "Manopola C e selettore 6 del filtro",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-202",
         "C-PC1X-135"
@@ -2598,11 +2598,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T09:12:59Z",
       "claimed_at_utc": "2026-12-27T09:12:59Z",
-      "updated_at_utc": "2026-12-27T09:12:59Z",
+      "updated_at_utc": "2026-12-27T09:14:12Z",
       "result_branch": "coordinator/c-pc1x-141-knob-c",
       "task_start_commit": "ccdf66152140903050964fd7f0a87c2fe2e6d003",
       "claim_commit": "e3e566046cf28f8f1401e2af4620ee240af06864",
-      "evidence": "Self-review. Sorgente 6 in due layer, ramo speciale del controller 6. Collegamento diretto non dimostrato."
+      "evidence": "Self-review. Sorgente 6 in due layer, ramo speciale del controller 6. Collegamento diretto non dimostrato.",
+      "completed_at_utc": "2026-12-27T09:14:12Z",
+      "result_commit": "50cd0c2fc06f659b53a005d7ef54c963b650294a"
     }
   ]
 }
