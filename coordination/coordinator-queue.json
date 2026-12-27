@@ -2582,6 +2582,25 @@
       "evidence": "Self-review. Verificate quattro sorgenti comuni, 128 Program e 416 layer. Etichette e unità aperte.",
       "completed_at_utc": "2026-12-27T09:08:17Z",
       "result_commit": "543e7782743f4f325821418e16fac2d8326b5965"
+    },
+    {
+      "id": "C-PC1X-141",
+      "title": "Manopola C e selettore 6 del filtro",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-202",
+        "C-PC1X-135"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-141-knob-c.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-141",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-27T09:12:59Z",
+      "claimed_at_utc": "2026-12-27T09:12:59Z",
+      "updated_at_utc": "2026-12-27T09:12:59Z",
+      "result_branch": "coordinator/c-pc1x-141-knob-c",
+      "task_start_commit": "ccdf66152140903050964fd7f0a87c2fe2e6d003"
     }
   ]
 }
