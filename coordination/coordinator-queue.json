@@ -2605,6 +2605,24 @@
       "evidence": "Self-review. Sorgente 6 in due layer, ramo speciale del controller 6. Collegamento diretto non dimostrato.",
       "completed_at_utc": "2026-12-27T09:14:12Z",
       "result_commit": "50cd0c2fc06f659b53a005d7ef54c963b650294a"
+    },
+    {
+      "id": "C-PC1X-142",
+      "title": "Percorsi condizionali del controller 6",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-141"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-142-controller-path.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-142",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-27T09:14:56Z",
+      "claimed_at_utc": "2026-12-27T09:14:56Z",
+      "updated_at_utc": "2026-12-27T09:14:56Z",
+      "result_branch": "coordinator/c-pc1x-142-controller-path",
+      "task_start_commit": "381b6da1a6f9a4cb8f25c3f34091d1a711b7b1a8"
     }
   ]
 }
