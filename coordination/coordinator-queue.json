@@ -2462,7 +2462,9 @@
       "updated_at_utc": "2026-12-27T03:39:41Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-135-dsp-filter-dispatch",
-      "task_start_commit": "9421a70dc950862ab392723c0a49d3bc287af5c6"
+      "task_start_commit": "9421a70dc950862ab392723c0a49d3bc287af5c6",
+      "claim_commit": "ea819ffe1f186c27f142446f609bcd75fa18836c",
+      "evidence": "Self-review. Identificata la registrazione successiva e la trasformazione firmata del candidato filtro in 99 layer. Unità fisica e dominio di editing aperti."
     }
   ]
 }
