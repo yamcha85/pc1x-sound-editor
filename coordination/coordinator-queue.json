@@ -2610,7 +2610,7 @@
       "id": "C-PC1X-142",
       "title": "Percorsi condizionali del controller 6",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-141"
       ],
@@ -2620,11 +2620,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T09:14:56Z",
       "claimed_at_utc": "2026-12-27T09:14:56Z",
-      "updated_at_utc": "2026-12-27T09:14:56Z",
+      "updated_at_utc": "2026-12-27T09:15:47Z",
       "result_branch": "coordinator/c-pc1x-142-controller-path",
       "task_start_commit": "381b6da1a6f9a4cb8f25c3f34091d1a711b7b1a8",
       "claim_commit": "e1fc496fd4647d1a00a6d953d22ef01199b59848",
-      "evidence": "Self-review. I due rami scrivono altre celle. Cinque chiamanti diretti verificati per immagine. Percorso locale aperto."
+      "evidence": "Self-review. I due rami scrivono altre celle. Cinque chiamanti diretti verificati per immagine. Percorso locale aperto.",
+      "completed_at_utc": "2026-12-27T09:15:47Z",
+      "result_commit": "646dbfeee0d84906a9adbb1aeae3e8b85fc87587"
     }
   ]
 }

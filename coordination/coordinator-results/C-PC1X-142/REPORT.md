@@ -41,3 +41,5 @@ assert data[565680:565694]==old[566126:566140]==bytes.fromhex("225b2059302c006eb
 assert [layer[80][8] for layer in reader.programs[80]]==[6,6,100,100]
 print("OK")
 ```
+
+Gate documentale 3/3 PASS su 646dbfeee0d84906a9adbb1aeae3e8b85fc87587. Suite completa e Android NOT RUN.
