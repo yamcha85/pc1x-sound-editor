@@ -4469,6 +4469,24 @@
       "result_commit": "4395c32061aaefcd407379e33031d66e359d56c9",
       "review_file": "coordination/reviews/PC1X-200.md",
       "review_note": "Accepted in self-review, non-independent. 10984 inputs and 416 layers, full gate 12/12 on 4395c32. No editing or hardware."
+    },
+    {
+      "id": "PC1X-201",
+      "title": "Amplificazione nel lettore Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-200",
+        "C-PC1X-139"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-201-amp.md",
+      "result_dir": "coordination/results/PC1X-201",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T09:02:45Z",
+      "updated_at_utc": "2026-12-27T09:02:45Z",
+      "result_branch": "codex/pc1x-201-amp",
+      "task_start_commit": "f80d8382ff45b22d7ae02282dd9f3157f567d3a8"
     }
   ]
 }
