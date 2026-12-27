@@ -2343,7 +2343,9 @@
       "updated_at_utc": "2026-12-27T03:19:06Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-130-source-identity",
-      "task_start_commit": "464511fb1cea22517fa61a8e27b1657f84a60eb2"
+      "task_start_commit": "464511fb1cea22517fa61a8e27b1657f84a60eb2",
+      "claim_commit": "db0e48b5574304e419f643898272767e43226b79",
+      "evidence": "Self-review. Codice 0 costante zero in entrambe le tabelle e tre corrispondenze condizionali con LFO2, FUN2 e FUN4."
     }
   ]
 }
