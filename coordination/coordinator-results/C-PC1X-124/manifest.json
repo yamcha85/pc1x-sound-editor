@@ -1,0 +1,32 @@
+{
+  "task": "C-PC1X-124",
+  "task_start_commit": "b677a5b3dbf7bac8ac7062c5e0b1497eae0f95af",
+  "claim_commit": "8d91d519299ac4e85ad9bc4d04c1de94b5fff337",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "algorithm_family": 102,
+    "resource_present": false,
+    "dsp1_codes": 20,
+    "dsp2_codes": 13
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-124-dsp-resources.md",
+      "storage": "git",
+      "bytes": 650,
+      "sha256": "a55b79b7c58d0c433e1bfbcdb5e8c66ea6e39c4f06038c037d2813c4d48d53f8"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-124/REPORT.md",
+      "storage": "git",
+      "bytes": 4807,
+      "sha256": "ee4bdf469edd2b39016e72c1c05825ceea41f23fd34c654c6e1f03121565d6b4"
+    }
+  ]
+}
