@@ -2485,7 +2485,9 @@
       "claimed_at_utc": "2026-12-27T08:04:57Z",
       "updated_at_utc": "2026-12-27T08:04:57Z",
       "result_branch": "coordinator/c-pc1x-136-roadmap",
-      "task_start_commit": "42340ddd2a35690c2671626fe2713214d39a663e"
+      "task_start_commit": "42340ddd2a35690c2671626fe2713214d39a663e",
+      "claim_commit": "d526e7d4274f4cb9292871f13d15e8bd7f6b2211",
+      "evidence": "Self-review. 23 link verificati e risultati del lettore documentati."
     }
   ]
 }

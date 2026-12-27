@@ -6,7 +6,7 @@ L’obiettivo è aprire un suono della PC1X sul tablet, modificarlo a mano o con
 
 | Macro-task | Risultato atteso | Stato | Prova che manca |
 |---|---|---|---|
-| 1. Decodifica | Per ogni controllo sappiamo cosa fa, come si legge e quali valori accetta nel suo contesto. | In corso | Collegare i dati dei layer alle funzioni che li usano e verificare le conversioni mancanti. |
+| 1. Decodifica | Per ogni controllo sappiamo cosa fa, come si legge e quali valori accetta nel suo contesto. | In corso | Completare unità, domini, condizioni di utilizzo e confronto con i dump per ogni famiglia. |
 | 2. Editor Android | Il tablet mostra i controlli del suono aperto, con valori, vincoli e motivi dei blocchi. | Parziale | Completare la navigazione sui Program reali e verificare i controlli sul tablet. |
 | 3. Modifica offline | Una modifica produce una bozza controllabile, reversibile e salvabile. | Parziale | Dimostrare l’intero percorso su un parametro ammesso, preservando ogni altro dato. |
 | 4. Ricette JSON | Una ricetta valida produce lo stesso piano di una modifica manuale. | Parziale | Collegare la preview alla bozza e verificare l’equivalenza dei due percorsi. |
@@ -23,15 +23,22 @@ Le fasi possono avanzare in parallelo su controlli diversi. Ogni fase si chiude 
 | Famiglia | Evidenza acquisita | Lavoro residuo |
 |---|---|---|
 | Program e layer | 128 Program Primary, 416 layer. Regole di posizione per 56/56 campi dell’atlante. | Verificare i campi comuni, le differenze tra formato compatto e dump, la presenza per layer e i contesti User e Setup. |
-| Keymap e stereo | Il selettore principale risolve una risorsa in 416/416 layer. | Identificare funzione, selezione secondaria, abilitazione stereo e condizioni di utilizzo. |
-| Algoritmi, DSP, filtro e amplificazione | Combinazioni osservate nel corpus. Due variazioni isolate del candidato Filter Coarse con ripristino esatto. | Collegare algoritmo e funzione al parametro effettivo. Ricavare scala, segno, limiti, dipendenze e significato dei controlli. |
-| Inviluppi | Posizioni di AmpEnv ed Env Control, copie di alcuni valori verificate su OS 2.02. | Stabilire il ruolo di Natural, i segmenti attivi, le unità dei tempi e le curve nel contesto 1.01. |
-| LFO | 400 LFO1 e 133 LFO2 nei layer. Forme, fase e calcolo delle velocità disponibili nel lettore locale. | Identificare le sorgenti, la conversione in Hz e quando il secondo LFO usa il ramo condiviso. |
+| Limiti e intonazione | 416 intervalli di nota e dinamica interna verificati. Base pitch, profondità e selettori ricavati dal compilatore. | Collegare le classi interne alla velocity MIDI e verificare le unità della modulazione. |
+| Keymap e stereo | 328 percorsi singoli e 88 doppi. In 62 coppie gli ID sono diversi. Tutte le risorse selezionate si risolvono. | Verificare allocazione delle voci, instradamento audio e corrispondenza col pannello. |
+| Algoritmi, DSP, filtro e amplificazione | 23 selettori associati a moduli nativi. Per algoritmo 1 e selettore 2, 99 valori iniziali del filtro con segno verificato. | Verificare unità, limiti e risposta dopo la modulazione. Completare gli altri moduli e i controlli di amplificazione. |
+| Inviluppi | 2.912 segmenti. Il percorso copia i segmenti in 138 layer e li salta in 278. Fra i 966 segmenti copiati, 464 tempi zero, 464 letture positive e 38 lookup alternativi. | Verificare Natural sul pannello, il percorso alternativo, tempi in secondi e curve. |
+| LFO | 400 LFO1 e 133 LFO2 nei layer. Forme, fase e calcolo delle velocità disponibili nel lettore locale. | Identificare le sorgenti diverse da zero, la conversione in Hz e quando il secondo LFO usa il ramo condiviso. |
 | FUN | 1.029 blocchi, 23 funzioni osservate su 52 risorse. Selettori dei due ingressi identificati. | Identificare i segnali A e B e le condizioni di attivazione. |
 | Effetti | 823 voci su 192 effetti con conversioni di pannello. Sei voci di intonazione hanno indicazioni ambigue. | Collegare i controlli alla memoria attiva e al dump nei contesti supportati. Conservare il codice originale nei casi ambigui. Verificare routing e mix. |
 | Controller e Setup | Inventario delle capacità e punti osservati. | Associare destinazioni, modalità, valori e dipendenze alle configurazioni sonore. |
 
 [Inventario](pc1x-sound-capability-inventory.md) · [Atlante](../schemas/pc1x-layer-field-atlas-v0.14.json) · [Layer e risorse](../coordination/results/PC1X-160/REPORT.md) · [DSP](../coordination/results/PC1X-168/REPORT.md) · [Inviluppi](../coordination/results/PC1X-115/REPORT.md) · [LFO](../coordination/results/PC1X-194/REPORT.md) · [FUN](../coordination/results/PC1X-195/REPORT.md) · [FX](../coordination/results/PC1X-193/REPORT.md)
+
+### Lettura verificabile
+
+Con gli input locali PC1X-153 e PC1X-064, il comando `python -m tools.decode_pc1x_layer_firmware 81 1` mostra il primo layer del Program 81. Il comando con `1 1` mostra la coppia di keymap 6 e 5 in ordine di voce. Il lettore espone sia i codici originali sia le conversioni dimostrate. La verifica copre 128 Program e 416 layer. L’atlante contiene 56 posizioni candidate e la matrice autorizza zero campi per la scrittura generica.
+
+[Lettore](../tools/decode_pc1x_layer_firmware.py) · [Soglie e correzione del byte dinamico](../coordination/coordinator-results/C-PC1X-132/REPORT.md) · [Inviluppi](../coordination/results/PC1X-197/REPORT.md) · [Keymap](../coordination/results/PC1X-198/REPORT.md) · [DSP](../coordination/results/PC1X-199/REPORT.md)
 
 ### Criteri di chiusura
 
@@ -41,7 +48,7 @@ Le fasi possono avanzare in parallelo su controlli diversi. Ogni fase si chiude 
 - [ ] Documentare i limiti tecnici dimostrati. Per ogni lacuna aperta indicare la prova mancante. Un campo con significato o dominio ancora ignoti conserva lo stato aperto.
 - [ ] Ripetere i controlli sull’intero perimetro dichiarato e pubblicare un riepilogo per famiglia con i riferimenti alle prove. La chiusura richiede che ogni controllo abbia una lettura verificata o un limite di accessibilità dimostrato.
 
-**Prima verifica in corso.** Nel primo layer di Solar Lead, il candidato Filter Coarse è al byte 474 del corpo espanso, corrispondente a +2 nel blocco DSP 0x50. Seguire il selettore a +1 fino alla funzione che interpreta il parametro. Confrontare i due cambi storici e il byte adiacente. Se manca la lettura, indicare il punto preciso di interruzione e proseguire con le altre famiglie. [Prove storiche](../coordination/results/PC1X-155/REPORT.md) · [Ricerca sul display](../coordination/coordinator-results/C-PC1X-116/REPORT.md)
+**Filtro del primo layer del Program 81.** Il gestore iniziale salta il blocco DSP. La registrazione successiva collega il selettore 2 a f2plp. La funzione somma cento volte il byte +2 con segno al byte +3 con segno. Per le due variazioni storiche del byte 474 il modello prevede −1200 → −1100 e −1200 → 0. La prossima verifica riguarda i coefficienti dopo la modulazione e la corrispondenza con la frequenza effettiva. Restano aperti il dominio ammesso e la verifica dell’avvio su OS 1.01. [Percorso DSP](../coordination/coordinator-results/C-PC1X-135/REPORT.md) · [Variazioni storiche](../coordination/results/PC1X-155/REPORT.md)
 
 ## 2. Editor Android
 
