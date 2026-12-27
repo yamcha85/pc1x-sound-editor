@@ -2324,6 +2324,26 @@
       "evidence": "Self-review. Due basi distinte secondo il chiamante, 23 codici e 19 destinazioni per il primo percorso.",
       "completed_at_utc": "2026-12-27T03:18:55Z",
       "result_commit": "be10752ea5c563c1de23596966b5299df37d5ee3"
+    },
+    {
+      "id": "C-PC1X-130",
+      "title": "Identità dei segnali di modulazione",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-129",
+        "C-PC1X-122",
+        "C-PC1X-118"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-130-source-identity.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-130",
+      "created_at_utc": "2026-12-27T03:19:06Z",
+      "claimed_at_utc": "2026-12-27T03:19:06Z",
+      "updated_at_utc": "2026-12-27T03:19:06Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-130-source-identity",
+      "task_start_commit": "464511fb1cea22517fa61a8e27b1657f84a60eb2"
     }
   ]
 }
