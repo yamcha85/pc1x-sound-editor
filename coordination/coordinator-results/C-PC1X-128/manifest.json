@@ -1,0 +1,30 @@
+{
+  "task": "C-PC1X-128",
+  "task_start_commit": "17c34189e2a870619d80292e504e769e627c73a0",
+  "claim_commit": "e382b652143e0400715b019e5f1db0183b2f4dfd",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "pitch_sources": 23,
+    "confirmed_source_names": 0
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-128-modulation-source.md",
+      "storage": "git",
+      "bytes": 563,
+      "sha256": "f97884b0027153cdbedaf150cfb25c0e6e81822d3e2c6b2c2a0a7116a1742c5f"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-128/REPORT.md",
+      "storage": "git",
+      "bytes": 3362,
+      "sha256": "e957df81f156f948cb0caf7b12e538a854c6741b3948f3a13adac8302e1875f4"
+    }
+  ]
+}
