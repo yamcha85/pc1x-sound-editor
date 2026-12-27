@@ -1,6 +1,7 @@
-"""Read the static LFO compiler inputs of a pinned PC1X OS 1.01 Primary layer.
+"""Read static modulation inputs of a pinned PC1X OS 1.01 Primary layer.
 
 Example: python -m tools.decode_pc1x_lfo_firmware 81 1
+Add --fun to include all four FUN blocks.
 """
 import argparse
 import hashlib
@@ -14,6 +15,7 @@ from tools.pc1x_discovery.pc1x_rom_loader import scan_region, walk_program_tags
 from tools.pc1x_discovery.preset_alignment import primary_records
 
 LFO_TAGS = (0x14, 0x15)
+FUN_TAGS = (0x18, 0x19, 0x1A, 0x1B)
 
 
 def _layers(record, sizes):
@@ -25,10 +27,11 @@ def _layers(record, sizes):
     for pos, tag in sections:
         if tag == 9:
             layers.append({})
-        elif layers and tag in LFO_TAGS:
-            if tag in layers[-1] or sizes[tag] != 8:
-                raise ValueError("Invalid LFO tag geometry")
-            layers[-1][tag] = record[pos:pos+8]
+        elif layers and tag in LFO_TAGS + FUN_TAGS:
+            width = 8 if tag in LFO_TAGS else 4
+            if tag in layers[-1] or sizes[tag] != width:
+                raise ValueError("Invalid modulation tag geometry")
+            layers[-1][tag] = record[pos:pos+width]
     if not 1 <= len(layers) <= 4:
         raise ValueError("Invalid Primary layer count")
     return layers
@@ -59,6 +62,24 @@ def _decode_tag(raw, shapes, rate_words):
     }
 
 
+def _decode_fun(raw, functions):
+    if raw is None:
+        return {"status": "absent"}
+    if len(raw) != 4 or raw[0] not in FUN_TAGS:
+        raise ValueError("Invalid FUN tag")
+    tag, code, a, b = raw
+    if code not in functions:
+        raise ValueError("Unresolved FUN resource")
+    return {
+        "status": "conditional" if tag in (0x19, 0x1B) else "static",
+        "function_code": code,
+        "function_name": functions[code],
+        "input_codes": [a, b],
+        "compiled_selectors": [a << 3, b << 3],
+        "source_meaning": "unknown",
+    }
+
+
 class LfoDecoder:
     """C-PC1X-117 through 121. LFO2 values describe the shared branch only."""
 
@@ -75,37 +96,50 @@ class LfoDecoder:
         }
         if len(self.shapes) != 45:
             raise ValueError("Unexpected LFO shape directory")
+        # C-PC1X-122: family 115 spans three chunks in the same region.
+        _, records = scan_region(Image(data, 0), 528526, len(data)-528526, header_size=0)
+        self.functions = {
+            r.ident: data[r.address+6:r.address+r.size].split(b"\0", 1)[0].decode("ascii")
+            for r in records if r.family == 115
+        }
+        if len(self.functions) != 52:
+            raise ValueError("Unexpected FUN directory")
         self.rates = tuple(
             int.from_bytes(data[i:i+2], "big", signed=True)
             for i in range(97468, 97468+2*187, 2)
         )
 
-    def decode(self, program, layer):
+    def decode(self, program, layer, *, include_fun=False):
         if type(program) is not int or not 1 <= program <= len(self.programs):
             raise ValueError("Expected a Primary Program number from 1 to 128")
         layers = self.programs[program-1]
         if type(layer) is not int or not 1 <= layer <= len(layers):
             raise ValueError("Layer unavailable in the selected Program")
         tags = layers[layer-1]
-        return {
+        result = {
             "os": "1.01", "program": program, "layer": layer,
             "source": "firmware_static", "editing_authorized": False,
             "lfo1": _decode_tag(tags.get(0x14), self.shapes, self.rates),
             "lfo2": _decode_tag(tags.get(0x15), self.shapes, self.rates),
         }
+        if include_fun:
+            for number, tag in enumerate(FUN_TAGS, 1):
+                result[f"fun{number}"] = _decode_fun(tags.get(tag), self.functions)
+        return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("program", type=int)
     parser.add_argument("layer", type=int)
+    parser.add_argument("--fun", action="store_true", help="Include FUN1 through FUN4")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
     parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
     args = parser.parse_args()
     try:
         decoder = LfoDecoder(args.image.read_bytes(), args.provenance.read_bytes())
-        result = decoder.decode(args.program, args.layer)
+        result = decoder.decode(args.program, args.layer, include_fun=args.fun)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))
