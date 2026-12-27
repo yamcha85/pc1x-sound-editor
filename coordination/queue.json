@@ -4517,6 +4517,24 @@
       "result_commit": "1fb14e3aaa51b60e876bc99ddf0c1a579c1b46ba",
       "review_file": "coordination/reviews/PC1X-202.md",
       "review_note": "Accepted in self-review, non-independent. 128 Programs and 416 layers, full gate 12/12 on 1fb14e3. No editing or hardware."
+    },
+    {
+      "id": "PC1X-203",
+      "title": "Simulazione della modulazione f2plp",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-202",
+        "C-PC1X-143"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-203-filter-simulation.md",
+      "result_dir": "coordination/results/PC1X-203",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T09:17:29Z",
+      "updated_at_utc": "2026-12-27T09:17:29Z",
+      "result_branch": "codex/pc1x-203-filter-simulation",
+      "task_start_commit": "f79a31a5e88c084c4132f060e9cf804532936285"
     }
   ]
 }
