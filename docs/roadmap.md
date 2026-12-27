@@ -25,9 +25,9 @@ Le fasi possono avanzare in parallelo su controlli diversi. Ogni fase si chiude 
 | Program e layer | 128 Program Primary, 416 layer. Regole di posizione per 56/56 campi dell’atlante. | Verificare i campi comuni, le differenze tra formato compatto e dump, la presenza per layer e i contesti User e Setup. |
 | Limiti e intonazione | 416 intervalli di nota e dinamica interna verificati. Base pitch, profondità e selettori ricavati dal compilatore. | Collegare le classi interne alla velocity MIDI e verificare le unità della modulazione. |
 | Keymap e stereo | 328 percorsi singoli e 88 doppi. In 62 coppie gli ID sono diversi. Tutte le risorse selezionate si risolvono. | Verificare allocazione delle voci, instradamento audio e corrispondenza col pannello. |
-| Algoritmi, DSP, filtro e amplificazione | 23 selettori associati a moduli nativi. Per algoritmo 1 e selettore 2, 99 valori iniziali del filtro con segno verificato. | Verificare unità, limiti e risposta dopo la modulazione. Completare gli altri moduli e i controlli di amplificazione. |
+| Algoritmi, DSP, filtro e amplificazione | 23 selettori associati a moduli nativi. Per algoritmo 1 e selettore 2, 99 valori iniziali del filtro con segno verificato. Nove valori interni dell’amplificatore per ciascuno dei 416 layer. | Verificare unità, limiti e risposta dopo la modulazione. Completare gli altri moduli e verificare la scala in dB. |
 | Inviluppi | 2.912 segmenti. Il percorso copia i segmenti in 138 layer e li salta in 278. Fra i 966 segmenti copiati, 464 tempi zero, 464 letture positive e 38 lookup alternativi. | Verificare Natural sul pannello, il percorso alternativo, tempi in secondi e curve. |
-| LFO | 400 LFO1 e 133 LFO2 nei layer. Forme, fase e calcolo delle velocità disponibili nel lettore locale. | Identificare le sorgenti diverse da zero, la conversione in Hz e quando il secondo LFO usa il ramo condiviso. |
+| LFO | 400 LFO1 e 133 LFO2 nei layer. Forme, fase e calcolo delle velocità disponibili nel lettore locale. | Verificare le sorgenti oltre ai codici 0 e 10–13, la conversione in Hz e quando il secondo LFO usa il ramo condiviso. |
 | FUN | 1.029 blocchi, 23 funzioni osservate su 52 risorse. Selettori dei due ingressi identificati. | Identificare i segnali A e B e le condizioni di attivazione. |
 | Effetti | 823 voci su 192 effetti con conversioni di pannello. Sei voci di intonazione hanno indicazioni ambigue. | Collegare i controlli alla memoria attiva e al dump nei contesti supportati. Conservare il codice originale nei casi ambigui. Verificare routing e mix. |
 | Controller e Setup | Inventario delle capacità e punti osservati. | Associare destinazioni, modalità, valori e dipendenze alle configurazioni sonore. |
@@ -39,6 +39,8 @@ Le fasi possono avanzare in parallelo su controlli diversi. Ogni fase si chiude 
 Con gli input locali PC1X-153 e PC1X-064, il comando `python -m tools.decode_pc1x_layer_firmware 81 1` mostra il primo layer del Program 81. Il comando con `1 1` mostra la coppia di keymap 6 e 5 in ordine di voce. Il lettore espone sia i codici originali sia le conversioni dimostrate. La verifica copre 128 Program e 416 layer. L’atlante contiene 56 posizioni candidate e la matrice autorizza zero campi per la scrittura generica.
 
 [Lettore](../tools/decode_pc1x_layer_firmware.py) · [Soglie e correzione del byte dinamico](../coordination/coordinator-results/C-PC1X-132/REPORT.md) · [Inviluppi](../coordination/results/PC1X-197/REPORT.md) · [Keymap](../coordination/results/PC1X-198/REPORT.md) · [DSP](../coordination/results/PC1X-199/REPORT.md)
+
+Le sorgenti 10–13 leggono due campi comuni del Program in forma diretta e inversa, con possibilità di sostituzione esterna. Il primo layer del Program 81 usa la sorgente 13 per l’amplificazione. [Amplificazione](../coordination/results/PC1X-201/REPORT.md) · [Sorgenti](../coordination/coordinator-results/C-PC1X-140/REPORT.md)
 
 ### Criteri di chiusura
 
