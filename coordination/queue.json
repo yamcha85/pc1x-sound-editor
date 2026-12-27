@@ -4321,6 +4321,24 @@
       "result_commit": "2925a56b054bc7d4559b5a0b78cbeee013e666bd",
       "review_file": "coordination/reviews/PC1X-194.md",
       "review_note": "Accepted in self-review, non-independent. LFO decoder. 416 layers and corrected tag counts. Full gate 12/12 on 2925a56. No editing or hardware."
+    },
+    {
+      "id": "PC1X-195",
+      "title": "Lettura delle quattro funzioni FUN",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-194",
+        "C-PC1X-122"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-195-fun-decoder.md",
+      "result_dir": "coordination/results/PC1X-195",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T02:50:15Z",
+      "updated_at_utc": "2026-12-27T02:50:15Z",
+      "result_branch": "codex/pc1x-195-fun-decoder",
+      "task_start_commit": "b6a5116e3729edfd56cefc0534d01d76186e4d90"
     }
   ]
 }
