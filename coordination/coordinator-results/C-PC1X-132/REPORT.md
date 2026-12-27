@@ -75,3 +75,5 @@ assert verify(data,0)==verify(old,446)
 assert (root/'PC1X-153/firmware.bin').read_bytes()==data
 assert (root/'PC1X-063/firmware.bin').read_bytes()==old
 ```
+
+Gate documentale 3/3 PASS su 1df6484648cab4f377d5561efa9651f7e63dbc90. Suite completa e Android NOT RUN. Log locale pc1x-checks-pjs2nvd_.
