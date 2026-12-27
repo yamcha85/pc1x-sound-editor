@@ -1,0 +1,62 @@
+{
+  "task": "PC1X-205",
+  "task_start_commit": "d5f70579492fdcad860aa569c1a8fa85c085ed8d",
+  "claim_commit": "9db231fde17218424604f10940b78719daf1cfd0",
+  "tested_source_commit": "561b9b5530d09c945d17120a8b900f6d05cbc8f0",
+  "result_commit": "561b9b5530d09c945d17120a8b900f6d05cbc8f0",
+  "branch": "codex/pc1x-205-timbre-controls",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "128 Programs and 416 layers, seven initial controls",
+    "equivalence": "416/416 prior layer reports unchanged",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base d5f70579492fdcad860aa569c1a8fa85c085ed8d",
+    "python": "600 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-p2i697x1",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-205-timbre-controls.md",
+      "storage": "git",
+      "bytes": 373,
+      "sha256": "fa84601a3e23936476d9d38c5164979c30438a95532e05a7ea8c4e94e57dab92"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 8569,
+      "sha256": "de3f15daf488bd269bdd3df7afd48218353641d8a7e2d4ccd744f6a15cf6cde1"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 14363,
+      "sha256": "bfa5470087258a7a193a10fd61f23593be8476138b3c50bbf42e94f02180df4f"
+    },
+    {
+      "path": "tools/decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 6791,
+      "sha256": "52f16a8fb25e088ba3ac15a1627c901241502f436876c49849c63099ef644a5c"
+    },
+    {
+      "path": "coordination/results/PC1X-205/REPORT.md",
+      "storage": "git",
+      "bytes": 5191,
+      "sha256": "787dadb9da95c40ed3e15d69e156593fc28edd9394c777857f13600a9ce5e33b"
+    },
+    {
+      "path": "coordination/reviews/PC1X-205.md",
+      "storage": "git",
+      "bytes": 196,
+      "sha256": "c7cb393eb33df3bdd8b2f67b4051820f264b4c9bbe6d9acd965963a691395097"
+    }
+  ]
+}

@@ -4570,7 +4570,7 @@
       "id": "PC1X-205",
       "title": "Controlli Timbre nel lettore Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-204",
         "C-PC1X-145"
@@ -4580,9 +4580,15 @@
       "result_dir": "coordination/results/PC1X-205",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T09:28:25Z",
-      "updated_at_utc": "2026-12-27T09:28:25Z",
+      "updated_at_utc": "2026-12-27T09:31:31Z",
       "result_branch": "codex/pc1x-205-timbre-controls",
-      "task_start_commit": "d5f70579492fdcad860aa569c1a8fa85c085ed8d"
+      "task_start_commit": "d5f70579492fdcad860aa569c1a8fa85c085ed8d",
+      "completed_at_utc": "2026-12-27T09:31:31Z",
+      "submitted_at_utc": "2026-12-27T09:31:31Z",
+      "claim_commit": "9db231fde17218424604f10940b78719daf1cfd0",
+      "result_commit": "561b9b5530d09c945d17120a8b900f6d05cbc8f0",
+      "review_file": "coordination/reviews/PC1X-205.md",
+      "review_note": "Accepted in self-review, non-independent. Seven controls, full gate 12/12 on 561b9b5. No editing or hardware."
     }
   ]
 }
