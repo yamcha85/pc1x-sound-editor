@@ -2353,7 +2353,7 @@
       "id": "C-PC1X-131",
       "title": "Selezione principale, secondaria e stereo",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-126",
         "PC1X-108",
@@ -2364,12 +2364,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-131",
       "created_at_utc": "2026-12-27T03:20:21Z",
       "claimed_at_utc": "2026-12-27T03:20:21Z",
-      "updated_at_utc": "2026-12-27T03:20:21Z",
+      "updated_at_utc": "2026-12-27T03:21:24Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-131-keymap",
       "task_start_commit": "7254baeeafcbe7fe4abaa1cede450276b1eecbae",
       "claim_commit": "c47275b9dc03465eaaf02191f03a75bbebd4fee0",
-      "evidence": "Self-review. Entrambe le word confluiscono nel lettore 133 per gli ID ordinari. Nessuna prova per il flag stereo."
+      "evidence": "Self-review. Entrambe le word confluiscono nel lettore 133 per gli ID ordinari. Nessuna prova per il flag stereo.",
+      "completed_at_utc": "2026-12-27T03:21:24Z",
+      "result_commit": "e677b9c5c2fedc8ab37f28e9e8b8f051f2c380e1"
     }
   ]
 }

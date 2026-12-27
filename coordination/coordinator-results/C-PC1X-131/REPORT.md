@@ -85,3 +85,5 @@ assert check(data,0)==check(old,446)
 assert (root/'PC1X-153/firmware.bin').read_bytes()==data
 assert (root/'PC1X-063/firmware.bin').read_bytes()==old
 ```
+
+Gate documentale 3/3 PASS su e677b9c5c2fedc8ab37f28e9e8b8f051f2c380e1. Suite completa e Android NOT RUN. Log locale pc1x-checks-x28wfbye.
