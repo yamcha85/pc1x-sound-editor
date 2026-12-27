@@ -2513,6 +2513,25 @@
       "evidence": "Self-review. 10984 ingressi verificati, 44 coppie su 99 layer a modulazione nulla. Hz e dominio aperti.",
       "completed_at_utc": "2026-12-27T08:54:54Z",
       "result_commit": "9bbb17cd6b7ea6b389f79d1c09c4c3dfbe6e017a"
+    },
+    {
+      "id": "C-PC1X-138",
+      "title": "Clock audio PC1X e limiti della conversione in Hz",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-200",
+        "C-PC1X-137"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-138-dac-clock.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-138",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-27T08:59:47Z",
+      "claimed_at_utc": "2026-12-27T08:59:47Z",
+      "updated_at_utc": "2026-12-27T08:59:47Z",
+      "result_branch": "coordinator/c-pc1x-138-dac-clock",
+      "task_start_commit": "8dcf798a19b8fed3f9d7cf41455a8000231782e7"
     }
   ]
 }
