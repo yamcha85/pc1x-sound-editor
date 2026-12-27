@@ -144,6 +144,19 @@ def _filter_coefficient(value, table, upper):
     return table[index] + (-rounded if delta < 0 else rounded)
 
 
+def _program_sources(control, table):
+    # C-PC1X-140. External overrides can replace either value at voice startup.
+    if len(control) != 32 or control[0] != 0x41 or max(control[6], control[10]) > 127:
+        raise ValueError("Unexpected Primary Program controls")
+    a, b = control[6], control[10]
+    return {
+        "control_codes": [a, b],
+        "words_without_external_override": {
+            "10": table[127-a], "11": table[a], "12": table[127-b], "13": table[b],
+        },
+    }
+
+
 class PrimaryLayerDecoder(LfoDecoder):
     """Static resources and compiler inputs, scoped to the pinned Primary bank."""
 
@@ -166,6 +179,9 @@ class PrimaryLayerDecoder(LfoDecoder):
         self.levels = self._words(data, 0x284bc)
         self.times = self._words(data, 0x282bc)
         self.filter_tables = (self._words(data, 0x1e98e), self._words(data, 0x10588))
+        if len(self.program_controls) != len(self.programs):
+            raise ValueError("Unexpected Primary Program control count")
+        self.source_table = self._words(data, 0x3c748)[:128]
 
     @staticmethod
     def _words(data, address):
@@ -187,6 +203,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         result["limits"] = _ranges(tags[9])
         result["algorithm_id"] = algorithm
         result["pitch"] = _pitch(block, self.depth)
+        result["program_sources"] = _program_sources(self.program_controls[program-1], self.source_table)
         result["amplifier"] = _amplifier(tags[82])
         result["envelope"] = _envelope(tags[32], tags[33], self.levels, self.times)
         result["keymaps"] = {}

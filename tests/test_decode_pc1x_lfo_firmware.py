@@ -2,10 +2,21 @@ import unittest
 
 from tools.decode_pc1x_layer_firmware import _envelope, _keymap_selection, _pitch, _ranges
 from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _filter_word
+from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_program_sources_direct_and_inverse_endpoints(self):
+        controls = bytearray(32)
+        controls[0], controls[10] = 65, 127
+        result = _program_sources(controls, list(range(128)))
+        self.assertEqual({"10": 127, "11": 0, "12": 0, "13": 127},
+                         result["words_without_external_override"])
+        controls[6] = 128
+        with self.assertRaises(ValueError):
+            _program_sources(controls, list(range(128)))
+
     def test_amplifier_skips_adjacent_byte_and_preserves_signed_depth(self):
         block = bytearray([82, 1, 254, 0, 255, 5, 13, 251, 0, 2, 255, 112, 0, 0, 0, 0])
         result = _amplifier(block)

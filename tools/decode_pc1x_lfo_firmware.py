@@ -18,13 +18,15 @@ LFO_TAGS = (0x14, 0x15)
 FUN_TAGS = (0x18, 0x19, 0x1A, 0x1B)
 
 
-def _layers(record, sizes):
+def _layers(record, sizes, program_controls=None):
     start = 4 + int.from_bytes(record[4:6], "big")
     sections, terminator = walk_program_tags(record, start, sizes)
     if terminator is None or len(record) - terminator not in (1, 2):
         raise ValueError("Invalid Primary tag chain")
     layers = []
     for pos, tag in sections:
+        if tag == 0x41 and program_controls is not None:
+            program_controls.append(record[pos:pos+sizes[tag]])
         if tag == 9:
             layers.append({tag: record[pos:pos+sizes[tag]]})
         elif layers and tag in (0x20, 0x21, 0x40, 0x50, 0x51, 0x52):
@@ -92,7 +94,11 @@ class LfoDecoder:
             raise ValueError("Expected PC1X-153 OS 1.01 image")
         loader = verify_provenance(provenance)["details"]["native_loader"]
         sizes = {int(tag): width for tag, width in loader["initialized_tag_sizes"].items()}
-        self.programs = [_layers(record, sizes) for record in primary_records(data).values()]
+        self.program_controls = []
+        self.programs = [
+            _layers(record, sizes, self.program_controls)
+            for record in primary_records(data).values()
+        ]
         _, records = scan_region(Image(data, 0), 514938, 69130)
         self.algorithms = {r.ident for r in records if r.family == 102}
         self.shapes = {
