@@ -121,3 +121,5 @@ for mode in [0,1]:
     print(mode,[(len(d),sum(d.values()),min(d),max(d)) for d in [Counter({k:v for (m,k),v in counter.items() if m==mode}) for counter in (times,levels)]])
 print("control",Counter((v[32][2],v[33][3]) for _,v in layers).most_common(5))
 ```
+
+Gate documentale 3/3 PASS su 0241d7347adef3b654e63fc7b8ecadabb60f9230. Suite completa e Android NOT RUN. Log locale pc1x-checks-2s88uq2d.

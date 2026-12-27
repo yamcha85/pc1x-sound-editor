@@ -2401,7 +2401,7 @@
       "id": "C-PC1X-133",
       "title": "Inviluppi Primary dal compilatore al calcolo dei segmenti",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-196",
         "PC1X-118"
@@ -2411,12 +2411,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-133",
       "created_at_utc": "2026-12-27T03:28:42Z",
       "claimed_at_utc": "2026-12-27T03:28:42Z",
-      "updated_at_utc": "2026-12-27T03:28:42Z",
+      "updated_at_utc": "2026-12-27T03:30:39Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-133-envelope-runtime",
       "task_start_commit": "1caf2eb246a3ce4858e8aabb5764dc9a18307c09",
       "claim_commit": "b78af52735a81c42fb27bfc7348b5674f07d0f79",
-      "evidence": "Self-review. Rami di selezione e tabelle verificati su entrambe le immagini. 138 layer con percorso a segmenti, 278 con salto. Unità fisiche aperte."
+      "evidence": "Self-review. Rami di selezione e tabelle verificati su entrambe le immagini. 138 layer con percorso a segmenti, 278 con salto. Unità fisiche aperte.",
+      "completed_at_utc": "2026-12-27T03:30:39Z",
+      "result_commit": "0241d7347adef3b654e63fc7b8ecadabb60f9230"
     }
   ]
 }
