@@ -2235,7 +2235,7 @@
       "id": "C-PC1X-126",
       "title": "Configurazione DSP e consumo dei selettori",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-125",
         "PC1X-127"
@@ -2245,12 +2245,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-126",
       "created_at_utc": "2026-12-27T03:12:56Z",
       "claimed_at_utc": "2026-12-27T03:12:56Z",
-      "updated_at_utc": "2026-12-27T03:12:56Z",
+      "updated_at_utc": "2026-12-27T03:14:18Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-126-dsp-routing",
       "task_start_commit": "b518a80d43484cc2a0db5aa1368a28f52f28493d",
       "claim_commit": "3e88d95daf9a8ebd62d301462272664c5045ab5f",
-      "evidence": "Self-review. Configurazioni di algoritmo e avanzamento del cursore verificati. Il percorso non legge 0x50 +2."
+      "evidence": "Self-review. Configurazioni di algoritmo e avanzamento del cursore verificati. Il percorso non legge 0x50 +2.",
+      "completed_at_utc": "2026-12-27T03:14:18Z",
+      "result_commit": "c67266eb2259e440c395e397b80a238ba355bb3e"
     }
   ]
 }
