@@ -4397,6 +4397,24 @@
       "result_commit": "8bf733e4d8caa22bf982c194228bf34727375e97",
       "review_file": "coordination/reviews/PC1X-197.md",
       "review_note": "Accepted in self-review, non-independent. 2912 segments and 416 matching prior reports, full gate 12/12 on 8bf733e. No editing or hardware."
+    },
+    {
+      "id": "PC1X-198",
+      "title": "Selezione delle keymap nel lettore Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-197",
+        "C-PC1X-134"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-198-voice-selection.md",
+      "result_dir": "coordination/results/PC1X-198",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T03:36:28Z",
+      "updated_at_utc": "2026-12-27T03:36:28Z",
+      "result_branch": "codex/pc1x-198-voice-selection",
+      "task_start_commit": "182012008fe7c3f20f3b683a55242994523779f5"
     }
   ]
 }
