@@ -10,7 +10,9 @@
     "negative": 149
   },
   "verification": {
-    "hardware": "NOT RUN"
+    "hardware": "NOT RUN",
+    "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-pamz5_qv"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -23,8 +25,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-139/REPORT.md",
       "storage": "git",
-      "bytes": 3881,
-      "sha256": "027f4c911f0d48acf9a446af60e30bf0d68a515f76e2d01c11659267e598b660"
+      "bytes": 3987,
+      "sha256": "201601d57d30051c5b568bd777e959c581761277edc0041aac4f34f61d573b4b"
     }
-  ]
+  ],
+  "result_commit": "889d8d29a17c2c7cdc673803e5728d65f62e5189",
+  "tested_source_commit": "889d8d29a17c2c7cdc673803e5728d65f62e5189"
 }

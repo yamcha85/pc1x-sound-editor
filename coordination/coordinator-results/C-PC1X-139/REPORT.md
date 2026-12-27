@@ -65,3 +65,5 @@ assert len(set(v[0] for v in values))==47
 assert sum(v[0]<0 for v in values)==149
 assert all(abs(v[6])<=32767 for v in values)
 ```
+
+Gate documentale 3/3 PASS su 889d8d29a17c2c7cdc673803e5728d65f62e5189. Suite completa e Android NOT RUN.
