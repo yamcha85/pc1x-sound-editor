@@ -4350,7 +4350,7 @@
       "id": "PC1X-196",
       "title": "Lettura del layer Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-195",
         "C-PC1X-125",
@@ -4364,9 +4364,15 @@
       "result_dir": "coordination/results/PC1X-196",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T03:23:14Z",
-      "updated_at_utc": "2026-12-27T03:23:14Z",
+      "updated_at_utc": "2026-12-27T03:28:31Z",
       "result_branch": "codex/pc1x-196-layer-decoder",
-      "task_start_commit": "99f354020a8a416413425ed54b5c0bd7b7536b72"
+      "task_start_commit": "99f354020a8a416413425ed54b5c0bd7b7536b72",
+      "completed_at_utc": "2026-12-27T03:28:31Z",
+      "submitted_at_utc": "2026-12-27T03:28:31Z",
+      "claim_commit": "2063ab1cf315360900bb49be7b81e14c21c9dc42",
+      "result_commit": "03cfd4537122346b096dc71c84aa9fe7fe53cfa3",
+      "review_file": "coordination/reviews/PC1X-196.md",
+      "review_note": "Accepted in self-review, non-independent. 416 layers and matching LFO and FUN reports, full gate 12/12 on 03cfd45. No editing or hardware."
     }
   ]
 }
