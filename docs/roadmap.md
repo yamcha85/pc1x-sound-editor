@@ -27,7 +27,7 @@ Le fasi possono avanzare in parallelo su controlli diversi. Ogni fase si chiude 
 | Keymap e stereo | 328 percorsi singoli e 88 doppi. In 62 coppie gli ID sono diversi. Tutte le risorse selezionate si risolvono. | Verificare allocazione delle voci, instradamento audio e corrispondenza col pannello. |
 | Algoritmi, DSP, filtro e amplificazione | 23 selettori associati a moduli nativi. Per algoritmo 1 e selettore 2, 99 valori iniziali del filtro con segno verificato. Nove valori interni dell’amplificatore per ciascuno dei 416 layer. | Verificare unità, limiti e risposta dopo la modulazione. Completare gli altri moduli e verificare la scala in dB. |
 | Inviluppi | 2.912 segmenti. Il percorso copia i segmenti in 138 layer e li salta in 278. Fra i 966 segmenti copiati, 464 tempi zero, 464 letture positive e 38 lookup alternativi. | Verificare Natural sul pannello, il percorso alternativo, tempi in secondi e curve. |
-| LFO | 400 LFO1 e 133 LFO2 nei layer. Forme, fase e calcolo delle velocità disponibili nel lettore locale. | Verificare le sorgenti oltre ai codici 0 e 10–13, la conversione in Hz e quando il secondo LFO usa il ramo condiviso. |
+| LFO | 400 LFO1 e 133 LFO2 nei layer. Forme, fase e calcolo delle velocità disponibili nel lettore locale. | Verificare le sorgenti dinamiche oltre ai codici 10–13, la conversione in Hz e quando il secondo LFO usa il ramo condiviso. |
 | FUN | 1.029 blocchi, 23 funzioni osservate su 52 risorse. Selettori dei due ingressi identificati. | Identificare i segnali A e B e le condizioni di attivazione. |
 | Effetti | 823 voci su 192 effetti con conversioni di pannello. Sei voci di intonazione hanno indicazioni ambigue. | Collegare i controlli alla memoria attiva e al dump nei contesti supportati. Conservare il codice originale nei casi ambigui. Verificare routing e mix. |
 | Controller e Setup | Inventario delle capacità e punti osservati. | Associare destinazioni, modalità, valori e dipendenze alle configurazioni sonore. |
@@ -41,6 +41,8 @@ Con gli input locali PC1X-153 e PC1X-064, il comando `python -m tools.decode_pc1
 [Lettore](../tools/decode_pc1x_layer_firmware.py) · [Soglie e correzione del byte dinamico](../coordination/coordinator-results/C-PC1X-132/REPORT.md) · [Inviluppi](../coordination/results/PC1X-197/REPORT.md) · [Keymap](../coordination/results/PC1X-198/REPORT.md) · [DSP](../coordination/results/PC1X-199/REPORT.md)
 
 Le sorgenti 10–13 leggono due campi comuni del Program in forma diretta e inversa, con possibilità di sostituzione esterna. Il primo layer del Program 81 usa la sorgente 13 per l’amplificazione. [Amplificazione](../coordination/results/PC1X-201/REPORT.md) · [Sorgenti](../coordination/coordinator-results/C-PC1X-140/REPORT.md)
+
+Le due tabelle di modulazione condividono 122 sorgenti costanti su 256 codici. Nel Program 81, layer 1, il secondo segnale del filtro vale 32767. Il comando `python -m tools.decode_pc1x_layer_firmware 81 1 --filter-inputs 0 0 0 16384 32767` simula un controllo di profondità a metà scala con tracking nullo. Il risultato è 2399 prima dei limiti e coefficienti −6537 e 17567. Resta da collegare il controller fisico al valore interno. [Simulazione](../coordination/results/PC1X-203/REPORT.md) · [Costanti](../coordination/coordinator-results/C-PC1X-144/REPORT.md) · [Controller](../coordination/coordinator-results/C-PC1X-142/REPORT.md)
 
 ### Criteri di chiusura
 
