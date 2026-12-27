@@ -120,3 +120,5 @@ assert (root/"PC1X-063/firmware.bin").read_bytes()==old
 print(len(selected), Counter(compiled(b)[0] for b in selected).most_common(3),sum(b[2]>=128 for b in selected))
 print([compiled(b) for b in solar])
 ```
+
+Gate documentale 3/3 PASS su 670a6b06a87b11a475c768243d232ad6df359aca. Suite completa e Android NOT RUN. Log locale pc1x-checks-yp8nt6el.

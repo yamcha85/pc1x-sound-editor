@@ -2448,7 +2448,7 @@
       "id": "C-PC1X-135",
       "title": "Selettore DSP e conversione del filtro",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-126",
         "PC1X-155",
@@ -2459,12 +2459,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-135",
       "created_at_utc": "2026-12-27T03:39:41Z",
       "claimed_at_utc": "2026-12-27T03:39:41Z",
-      "updated_at_utc": "2026-12-27T03:39:41Z",
+      "updated_at_utc": "2026-12-27T03:41:32Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-135-dsp-filter-dispatch",
       "task_start_commit": "9421a70dc950862ab392723c0a49d3bc287af5c6",
       "claim_commit": "ea819ffe1f186c27f142446f609bcd75fa18836c",
-      "evidence": "Self-review. Identificata la registrazione successiva e la trasformazione firmata del candidato filtro in 99 layer. Unità fisica e dominio di editing aperti."
+      "evidence": "Self-review. Identificata la registrazione successiva e la trasformazione firmata del candidato filtro in 99 layer. Unità fisica e dominio di editing aperti.",
+      "completed_at_utc": "2026-12-27T03:41:32Z",
+      "result_commit": "670a6b06a87b11a475c768243d232ad6df359aca"
     }
   ]
 }
