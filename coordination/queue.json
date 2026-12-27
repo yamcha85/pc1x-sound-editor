@@ -4613,6 +4613,24 @@
       "result_commit": "a664c5f5c0bc07c6dd36b6856549091e93088647",
       "review_file": "coordination/reviews/PC1X-206.md",
       "review_note": "Accepted in self-review, non-independent. 72 verified frames, full gate 12/12 on a664c5f. No editing or hardware."
+    },
+    {
+      "id": "PC1X-207",
+      "title": "Lettura di layer dai dump osservati",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-206",
+        "C-PC1X-148"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-207-dump-layers.md",
+      "result_dir": "coordination/results/PC1X-207",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T09:42:27Z",
+      "updated_at_utc": "2026-12-27T09:42:27Z",
+      "result_branch": "codex/pc1x-207-dump-layers",
+      "task_start_commit": "f3be55990a1bfd59346d1eff35b966adee2a05a2"
     }
   ]
 }
