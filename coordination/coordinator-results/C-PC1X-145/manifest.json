@@ -1,0 +1,29 @@
+{
+  "task": "C-PC1X-145",
+  "task_start_commit": "f86fbeb5fb3c8d65dc5f6ce0dd2683864073282e",
+  "claim_commit": "80e6b9dda0a927c0e5daa52dcce6a064fc9ccb1c",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "programs": 128,
+    "controllers": 7
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-145-timbre-controls.md",
+      "storage": "git",
+      "bytes": 311,
+      "sha256": "91953b570207f90fe622b2b2d1574c0fa47065fa238b26f382fdc18356ce7b61"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-145/REPORT.md",
+      "storage": "git",
+      "bytes": 4814,
+      "sha256": "558d9fd89a930ddddd44a3cd5710896fd9fe432a24fdacf52d5f0ab01c517608"
+    }
+  ]
+}
