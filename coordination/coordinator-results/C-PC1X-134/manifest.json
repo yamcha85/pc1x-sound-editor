@@ -1,0 +1,32 @@
+{
+  "task": "C-PC1X-134",
+  "task_start_commit": "30f20892779836f5dc071786ce44e6d1ce14447c",
+  "claim_commit": "4aa94fede003fae70e0ded2665a4222f44d33f41",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "paired": 88,
+    "distinct_pairs": 62,
+    "identical_pairs": 26,
+    "inactive_resolved": 148
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-134-keymap-voice-pair.md",
+      "storage": "git",
+      "bytes": 379,
+      "sha256": "aa57644e82d4c36001c312a8b3a0d5fa2dda9ab572f3f9f69d885a435017ec27"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-134/REPORT.md",
+      "storage": "git",
+      "bytes": 4839,
+      "sha256": "ee1bcbbbc2677d75b327b2c8bf365fd48fa7e124f02b0e41e40c3e6c7bd2fc4e"
+    }
+  ]
+}

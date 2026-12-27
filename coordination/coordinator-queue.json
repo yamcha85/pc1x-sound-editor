@@ -2438,7 +2438,9 @@
       "updated_at_utc": "2026-12-27T03:35:23Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-134-keymap-voice-pair",
-      "task_start_commit": "30f20892779836f5dc071786ce44e6d1ce14447c"
+      "task_start_commit": "30f20892779836f5dc071786ce44e6d1ce14447c",
+      "claim_commit": "4aa94fede003fae70e0ded2665a4222f44d33f41",
+      "evidence": "Self-review. Risolti i selettori di 88 coppie su tre callback. Routing audio e disponibilità delle voci aperti."
     }
   ]
 }
