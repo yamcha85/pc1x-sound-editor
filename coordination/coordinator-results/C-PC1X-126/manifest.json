@@ -1,0 +1,30 @@
+{
+  "task": "C-PC1X-126",
+  "task_start_commit": "b518a80d43484cc2a0db5aa1368a28f52f28493d",
+  "claim_commit": "3e88d95daf9a8ebd62d301462272664c5045ab5f",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "algorithm_records": 4,
+    "filter_consumer": false
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-126-dsp-routing.md",
+      "storage": "git",
+      "bytes": 597,
+      "sha256": "15450b13a9effaab0df24c5051a03b1f0008a364273203e4a3b7b4a4681ec634"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-126/REPORT.md",
+      "storage": "git",
+      "bytes": 4441,
+      "sha256": "86d8d29f0206231e00c3376b17746a5b54b1a55652c8c3edc691a568ac3bf9d0"
+    }
+  ]
+}
