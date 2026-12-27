@@ -50,3 +50,5 @@ for c in [0,16384,32767]:
     print(c,result["word_before_clamp"],result["coefficients"])
     assert result["word_before_clamp"]==-1200+(((c*7200)>>15)*32767>>15)
 ```
+
+Gate documentale 3/3 PASS su 61eb7b135acb3545471f5209e9f3b5952d26854e. Suite completa e Android NOT RUN.
