@@ -4546,7 +4546,7 @@
       "id": "PC1X-204",
       "title": "Sorgenti costanti nel lettore Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-203",
         "C-PC1X-144"
@@ -4556,9 +4556,15 @@
       "result_dir": "coordination/results/PC1X-204",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T09:22:24Z",
-      "updated_at_utc": "2026-12-27T09:22:24Z",
+      "updated_at_utc": "2026-12-27T09:25:19Z",
       "result_branch": "codex/pc1x-204-constant-sources",
-      "task_start_commit": "36a745a9d333ed4c9b00f34587e6e7e36b0e0dfb"
+      "task_start_commit": "36a745a9d333ed4c9b00f34587e6e7e36b0e0dfb",
+      "completed_at_utc": "2026-12-27T09:25:19Z",
+      "submitted_at_utc": "2026-12-27T09:25:19Z",
+      "claim_commit": "9ff94f311f97bb1a8b400e5f97ef03a74166dc46",
+      "result_commit": "4626ddb0c80d75fd03d548ea02f661bf21703a53",
+      "review_file": "coordination/reviews/PC1X-204.md",
+      "review_note": "Accepted in self-review, non-independent. 122 constant sources, full gate 12/12 on 4626ddb. No editing or hardware."
     }
   ]
 }
