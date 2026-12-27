@@ -2424,7 +2424,7 @@
       "id": "C-PC1X-134",
       "title": "Selezione della seconda keymap per voce",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-197",
         "C-PC1X-131",
@@ -2435,12 +2435,14 @@
       "result_dir": "coordination/coordinator-results/C-PC1X-134",
       "created_at_utc": "2026-12-27T03:35:23Z",
       "claimed_at_utc": "2026-12-27T03:35:23Z",
-      "updated_at_utc": "2026-12-27T03:35:23Z",
+      "updated_at_utc": "2026-12-27T03:36:09Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-134-keymap-voice-pair",
       "task_start_commit": "30f20892779836f5dc071786ce44e6d1ce14447c",
       "claim_commit": "4aa94fede003fae70e0ded2665a4222f44d33f41",
-      "evidence": "Self-review. Risolti i selettori di 88 coppie su tre callback. Routing audio e disponibilità delle voci aperti."
+      "evidence": "Self-review. Risolti i selettori di 88 coppie su tre callback. Routing audio e disponibilità delle voci aperti.",
+      "completed_at_utc": "2026-12-27T03:36:09Z",
+      "result_commit": "1ca1a9b8c34074f9b751870d752d6dbb8740244f"
     }
   ]
 }

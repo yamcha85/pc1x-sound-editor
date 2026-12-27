@@ -77,3 +77,5 @@ assert counts=={(True,True):88,(False,True):148,(False,False):180,"same":26,"dif
 assert controls[7,False]==81 and controls[8,True]==0 and controls[10,True]==1
 print(counts,controls)
 ```
+
+Gate documentale 3/3 PASS su 1ca1a9b8c34074f9b751870d752d6dbb8740244f. Suite completa e Android NOT RUN. Log locale pc1x-checks-eclewaln.

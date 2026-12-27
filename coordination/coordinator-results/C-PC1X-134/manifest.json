@@ -12,7 +12,9 @@
     "inactive_resolved": 148
   },
   "verification": {
-    "hardware": "NOT RUN"
+    "hardware": "NOT RUN",
+    "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-eclewaln"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -25,8 +27,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-134/REPORT.md",
       "storage": "git",
-      "bytes": 4839,
-      "sha256": "ee1bcbbbc2677d75b327b2c8bf365fd48fa7e124f02b0e41e40c3e6c7bd2fc4e"
+      "bytes": 4978,
+      "sha256": "357120de43ad00fe3ca7b7e051752a06b52b0fbb5b567e1662558cfe2b15f298"
     }
-  ]
+  ],
+  "result_commit": "1ca1a9b8c34074f9b751870d752d6dbb8740244f",
+  "tested_source_commit": "1ca1a9b8c34074f9b751870d752d6dbb8740244f"
 }
