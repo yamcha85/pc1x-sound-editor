@@ -2155,7 +2155,9 @@
       "claimed_at_utc": "2026-12-26T20:03:48Z",
       "updated_at_utc": "2026-12-26T20:03:48Z",
       "result_branch": "coordinator/c-pc1x-122-fun1",
-      "task_start_commit": "a7558fe8065c63ab89de3b3ce30d2cbbc9c77d69"
+      "task_start_commit": "a7558fe8065c63ab89de3b3ce30d2cbbc9c77d69",
+      "claim_commit": "6844c48",
+      "evidence": "Self-review. 1029 selettori FUN risolti su 416 layer in entrambe le immagini. 23 funzioni osservate, 52 risorse. Sorgenti e runtime aperti."
     }
   ]
 }
