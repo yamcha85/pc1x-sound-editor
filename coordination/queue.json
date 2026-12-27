@@ -4378,7 +4378,7 @@
       "id": "PC1X-197",
       "title": "Inviluppi nel lettore Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-196",
         "C-PC1X-133"
@@ -4388,9 +4388,15 @@
       "result_dir": "coordination/results/PC1X-197",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T03:30:59Z",
-      "updated_at_utc": "2026-12-27T03:30:59Z",
+      "updated_at_utc": "2026-12-27T03:34:19Z",
       "result_branch": "codex/pc1x-197-envelope-decoder",
-      "task_start_commit": "d5610913400029b47027cc380bb00b95ea866859"
+      "task_start_commit": "d5610913400029b47027cc380bb00b95ea866859",
+      "completed_at_utc": "2026-12-27T03:34:19Z",
+      "submitted_at_utc": "2026-12-27T03:34:19Z",
+      "claim_commit": "870ff5b57e04724f6902123c803d54a98d007747",
+      "result_commit": "8bf733e4d8caa22bf982c194228bf34727375e97",
+      "review_file": "coordination/reviews/PC1X-197.md",
+      "review_note": "Accepted in self-review, non-independent. 2912 segments and 416 matching prior reports, full gate 12/12 on 8bf733e. No editing or hardware."
     }
   ]
 }

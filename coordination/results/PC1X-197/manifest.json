@@ -1,0 +1,62 @@
+{
+  "task": "PC1X-197",
+  "task_start_commit": "d5610913400029b47027cc380bb00b95ea866859",
+  "claim_commit": "870ff5b57e04724f6902123c803d54a98d007747",
+  "tested_source_commit": "8bf733e4d8caa22bf982c194228bf34727375e97",
+  "result_commit": "8bf733e4d8caa22bf982c194228bf34727375e97",
+  "branch": "codex/pc1x-197-envelope-decoder",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "416 layers, 2912 segments, 464 positive time words, 38 alternate lookups",
+    "equivalence": "416/416 prior layer reports unchanged",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base d5610913400029b47027cc380bb00b95ea866859",
+    "python": "592 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-mh5egxnu",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-197-envelope-decoder.md",
+      "storage": "git",
+      "bytes": 473,
+      "sha256": "86bf8820165faa2b6ff423c8b8eb5e3231bb96b65b2c86ed858bad84a4edff92"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 4315,
+      "sha256": "1e0d7128d2d43f8cded0a3fe6e4040d1c5ae45885c58f44f4481f5614e2b00ab"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 5802,
+      "sha256": "e5335b2b6f761b6334e6faff848540f58c0a9e8d497c3803e3e91a74eab0b9fd"
+    },
+    {
+      "path": "tools/decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 6373,
+      "sha256": "f203e7feb416726653a040353f46d20d91180f8afabf9dbccfb2b019733826b6"
+    },
+    {
+      "path": "coordination/results/PC1X-197/REPORT.md",
+      "storage": "git",
+      "bytes": 3200,
+      "sha256": "750b8f86abb6502d3b46ebc991fbb2c10fb4a8deba0a07608327f1c4ff681138"
+    },
+    {
+      "path": "coordination/reviews/PC1X-197.md",
+      "storage": "git",
+      "bytes": 231,
+      "sha256": "257d9ef846d6576e66656b68e8569cd36fb1f3044430e8059cc7c1e48fffbbef"
+    }
+  ]
+}
