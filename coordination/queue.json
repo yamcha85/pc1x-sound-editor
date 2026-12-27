@@ -4474,7 +4474,7 @@
       "id": "PC1X-201",
       "title": "Amplificazione nel lettore Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-200",
         "C-PC1X-139"
@@ -4484,9 +4484,15 @@
       "result_dir": "coordination/results/PC1X-201",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T09:02:45Z",
-      "updated_at_utc": "2026-12-27T09:02:45Z",
+      "updated_at_utc": "2026-12-27T09:06:03Z",
       "result_branch": "codex/pc1x-201-amp",
-      "task_start_commit": "f80d8382ff45b22d7ae02282dd9f3157f567d3a8"
+      "task_start_commit": "f80d8382ff45b22d7ae02282dd9f3157f567d3a8",
+      "completed_at_utc": "2026-12-27T09:06:03Z",
+      "submitted_at_utc": "2026-12-27T09:06:03Z",
+      "claim_commit": "52a5131c3df4d89d06da8a2cc3073f332e2fd634",
+      "result_commit": "bc802b79695b16e7f49c096df4762f2187774f52",
+      "review_file": "coordination/reviews/PC1X-201.md",
+      "review_note": "Accepted in self-review, non-independent. 416 amplifier blocks, full gate 12/12 on bc802b7. No editing or hardware."
     }
   ]
 }
