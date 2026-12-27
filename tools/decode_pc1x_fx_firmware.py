@@ -10,10 +10,8 @@ import json
 from pathlib import Path
 
 from tools.pc1x_discovery.cpu32_trace import Image
-from tools.pc1x_discovery.engine import decode_observed_program
-from tools.pc1x_discovery.preset_alignment import PIANO_SHA256
 from tools.pc1x_discovery.pc1x_rom_loader import scan_region
-from tools.verify_program_identity import CONTEXT, verify
+from tools.verify_program_identity import verified_program
 
 SHA256 = "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
 BASE = 65536
@@ -201,10 +199,7 @@ def _read_program_fx(decoder, body):
 
 
 def decode_program_fx(decoder, frame):
-    digest = hashlib.sha256(frame).hexdigest()
-    if verify(frame, digest, CONTEXT)["status"] != "PASS":
-        raise ValueError("Unverified Program frame")
-    name, body = decode_observed_program(frame, allow_attested_selector=digest == PIANO_SHA256)
+    name, body = verified_program(frame)
     result = _read_program_fx(decoder, body)
     result.update(program=name, source="observed_program", descriptor_os="1.01")
     return result

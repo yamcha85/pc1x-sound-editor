@@ -6,10 +6,27 @@ from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
 from tools.decode_pc1x_layer_firmware import _timbre_controls
+from tools.decode_pc1x_layer_firmware import _expanded_blocks
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_expanded_layer_geometry_and_empty_modulation(self):
+        body = bytearray(1218)
+        body[0], body[40] = 8, 65
+        start = 290 + 232
+        body[start+2:start+4] = bytes([12, 108])
+        for pos, tag in zip((38, 42, 46, 54, 62, 66, 70, 102, 150, 182, 198, 214),
+                            (24, 25, 20, 21, 26, 27, 32, 33, 64, 80, 81, 82)):
+            body[start+pos] = tag
+        tags, empty = _expanded_blocks(body, 2)
+        self.assertEqual([12, 108], _ranges(tags[9])["note"])
+        self.assertEqual([24, 25, 20, 21, 26, 27], empty)
+        self.assertNotIn(21, tags)
+        for layer in (0, 1, 5):
+            with self.assertRaises(ValueError):
+                _expanded_blocks(body, layer)
+
     def test_timbre_controls_keep_skipped_codes_and_controller_order(self):
         block = bytes([8]) + bytes(8) + bytes([127, 128, 9, 12, 29, 1, 2])
         result = _timbre_controls(block, list(range(128)))

@@ -97,6 +97,7 @@ class LfoDecoder:
         loader = verify_provenance(provenance)["details"]["native_loader"]
         sizes = {int(tag): width for tag, width in loader["initialized_tag_sizes"].items()}
         records = primary_records(data)
+        self.program_names = tuple(name.decode("ascii") for name in records)
         self.program_controls = [{} for _ in records]
         self.programs = [
             _layers(record, sizes, controls)
@@ -129,6 +130,9 @@ class LfoDecoder:
         if type(layer) is not int or not 1 <= layer <= len(layers):
             raise ValueError("Layer unavailable in the selected Program")
         tags = layers[layer-1]
+        return self._decode_modulation(program, layer, tags, include_fun)
+
+    def _decode_modulation(self, program, layer, tags, include_fun):
         result = {
             "os": "1.01", "program": program, "layer": layer,
             "source": "firmware_static", "editing_authorized": False,

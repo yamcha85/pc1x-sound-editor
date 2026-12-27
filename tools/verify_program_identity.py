@@ -84,6 +84,14 @@ def verify(frame, expected_digest, context):
             "packed_bytes": len(packed), "first_mismatch": mismatch}
 
 
+def verified_program(frame):
+    """Return a local Form 1 Program after the integrity and selector checks."""
+    digest = sha256(frame).hexdigest()
+    if verify(frame, digest, CONTEXT)["status"] != "PASS":
+        raise ValueError("Unverified Program frame")
+    return decode_observed_program(frame, allow_attested_selector=digest == PIANO_SHA256)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("frame", type=Path)

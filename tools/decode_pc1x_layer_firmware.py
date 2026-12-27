@@ -9,6 +9,7 @@ from pathlib import Path
 from tools.decode_pc1x_lfo_firmware import LfoDecoder
 from tools.pc1x_discovery.cpu32_trace import Image
 from tools.pc1x_discovery.pc1x_rom_loader import scan_region
+from tools.verify_program_identity import verified_program
 
 
 def _ranges(header):
@@ -206,6 +207,31 @@ def _program_sources(control, table):
     }
 
 
+def _expanded_blocks(body, layer):
+    # C-PC1X-148. The first two bytes of the compact layer header are absent.
+    if len(body) != 1218 or body[0] != 8 or body[40] != 65:
+        raise ValueError("Unsupported expanded Program layout")
+    if type(layer) is not int or not 1 <= layer <= 4:
+        raise ValueError("Expected layer 1 through 4")
+    start = 290 + (layer-1)*232
+    buf = body[start:start+232]
+    tags = {9: bytes([9, 0]) + buf[:14]}
+    empty = []
+    for tag, pos, size in (
+        (24, 38, 4), (25, 42, 4), (20, 46, 8), (21, 54, 8),
+        (26, 62, 4), (27, 66, 4), (32, 70, 16), (33, 102, 16),
+        (64, 150, 32), (80, 182, 16), (81, 198, 16), (82, 214, 16),
+    ):
+        block = buf[pos:pos+size]
+        if block[0] != tag:
+            raise ValueError("Unexpected expanded layer tag")
+        if tag in (24, 25, 20, 21, 26, 27) and not any(block[1:]):
+            empty.append(tag)
+        else:
+            tags[tag] = block
+    return tags, empty
+
+
 class PrimaryLayerDecoder(LfoDecoder):
     """Static resources and compiler inputs, scoped to the pinned Primary bank."""
 
@@ -246,6 +272,22 @@ class PrimaryLayerDecoder(LfoDecoder):
     def decode(self, program, layer, *, include_fun=True, filter_inputs=None):
         result = super().decode(program, layer, include_fun=include_fun)
         tags = self.programs[program-1][layer-1]
+        return self._decode_layer(result, tags, self.program_controls[program-1], filter_inputs)
+
+    def decode_frame(self, frame, layer, *, filter_inputs=None):
+        name, body = verified_program(frame)
+        if name not in ("Solar Lead", "Piano & Strings"):
+            raise ValueError("Program outside the verified expanded layout")
+        program = self.program_names.index(name) + 1
+        tags, empty = _expanded_blocks(body, layer)
+        result = self._decode_modulation(program, layer, tags, True)
+        result.update(source="observed_program", program_name=name, descriptor_os=result.pop("os"))
+        for tag in empty:
+            item = f"lfo{tag-19}" if tag in (20, 21) else f"fun{tag-23}"
+            result[item] = {"status": "empty_or_absent"}
+        return self._decode_layer(result, tags, {8: body[:16], 65: body[40:72]}, filter_inputs)
+
+    def _decode_layer(self, result, tags, controls, filter_inputs):
         if not {9, 32, 33, 64, 80, 81, 82} <= tags.keys():
             raise ValueError("Missing Primary layer blocks")
         block = tags[64]
@@ -255,7 +297,6 @@ class PrimaryLayerDecoder(LfoDecoder):
         result["limits"] = _ranges(tags[9])
         result["algorithm_id"] = algorithm
         result["pitch"] = _pitch(block, self.depth)
-        controls = self.program_controls[program-1]
         result["program_sources"] = _program_sources(controls[0x41], self.source_table)
         result["timbre_controls"] = _timbre_controls(controls[8], self.timbre_table)
         result["amplifier"] = _amplifier(tags[82])
@@ -322,8 +363,9 @@ class PrimaryLayerDecoder(LfoDecoder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("program", type=int)
+    parser.add_argument("program", type=int, nargs="?")
     parser.add_argument("layer", type=int)
+    parser.add_argument("--program-file", type=Path, help="inspect a supported expanded Program frame")
     parser.add_argument("--filter-inputs", type=int, nargs=5,
                         metavar=("KEY", "VELOCITY", "SOURCE1", "DEPTH", "SOURCE2"),
                         help="simulate signed internal words for the f2plp callback")
@@ -333,7 +375,13 @@ def main():
     args = parser.parse_args()
     try:
         reader = PrimaryLayerDecoder(args.image.read_bytes(), args.provenance.read_bytes())
-        result = reader.decode(args.program, args.layer, filter_inputs=args.filter_inputs)
+        if args.program_file is not None:
+            if args.program is not None:
+                parser.error("Use a Program number or --program-file")
+            result = reader.decode_frame(args.program_file.read_bytes(), args.layer,
+                                         filter_inputs=args.filter_inputs)
+        else:
+            result = reader.decode(args.program, args.layer, filter_inputs=args.filter_inputs)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))
