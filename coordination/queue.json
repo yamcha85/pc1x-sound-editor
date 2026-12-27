@@ -4565,6 +4565,24 @@
       "result_commit": "4626ddb0c80d75fd03d548ea02f661bf21703a53",
       "review_file": "coordination/reviews/PC1X-204.md",
       "review_note": "Accepted in self-review, non-independent. 122 constant sources, full gate 12/12 on 4626ddb. No editing or hardware."
+    },
+    {
+      "id": "PC1X-205",
+      "title": "Controlli Timbre nel lettore Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-204",
+        "C-PC1X-145"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-205-timbre-controls.md",
+      "result_dir": "coordination/results/PC1X-205",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T09:28:25Z",
+      "updated_at_utc": "2026-12-27T09:28:25Z",
+      "result_branch": "codex/pc1x-205-timbre-controls",
+      "task_start_commit": "d5f70579492fdcad860aa569c1a8fa85c085ed8d"
     }
   ]
 }
