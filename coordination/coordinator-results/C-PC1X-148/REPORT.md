@@ -110,3 +110,5 @@ print(checked,len(verified))
 print([(k,v) for k,v in diffs.items() if isinstance(k[0],int)])
 print([(k,v) for k,v in controls.items() if isinstance(k,int)])
 ```
+
+Gate documentale 3/3 PASS su 173dda774fe6df9fc782290d17ee881de996cc99. Suite completa e Android NOT RUN.

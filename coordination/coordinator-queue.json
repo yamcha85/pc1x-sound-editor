@@ -2747,7 +2747,7 @@
       "id": "C-PC1X-148",
       "title": "Lettura dei layer nei dump PC1X",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-206",
         "C-PC1X-146"
@@ -2758,11 +2758,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T09:41:24Z",
       "claimed_at_utc": "2026-12-27T09:41:24Z",
-      "updated_at_utc": "2026-12-27T09:41:24Z",
+      "updated_at_utc": "2026-12-27T09:42:00Z",
       "result_branch": "coordinator/c-pc1x-148-layer-dump",
       "task_start_commit": "6d977cde13c583f0b2d2386d7e8b979f1aec2844",
       "claim_commit": "4dd85d073794927ab47a52bdc652f88b0d21ffea",
-      "evidence": "Self-review. 288 layer, 18 blocchi vuoti e otto variazioni. Due Program, nessuna scrittura."
+      "evidence": "Self-review. 288 layer, 18 blocchi vuoti e otto variazioni. Due Program, nessuna scrittura.",
+      "completed_at_utc": "2026-12-27T09:42:00Z",
+      "result_commit": "173dda774fe6df9fc782290d17ee881de996cc99"
     }
   ]
 }
