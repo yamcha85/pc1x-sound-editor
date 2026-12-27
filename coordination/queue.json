@@ -4498,7 +4498,7 @@
       "id": "PC1X-202",
       "title": "Sorgenti comuni nel lettore Primary",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-201",
         "C-PC1X-140"
@@ -4508,9 +4508,15 @@
       "result_dir": "coordination/results/PC1X-202",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T09:08:42Z",
-      "updated_at_utc": "2026-12-27T09:08:42Z",
+      "updated_at_utc": "2026-12-27T09:11:50Z",
       "result_branch": "codex/pc1x-202-sources",
-      "task_start_commit": "bee6506986aeade0daa2f1aafe200a8b1567a3d1"
+      "task_start_commit": "bee6506986aeade0daa2f1aafe200a8b1567a3d1",
+      "completed_at_utc": "2026-12-27T09:11:50Z",
+      "submitted_at_utc": "2026-12-27T09:11:50Z",
+      "claim_commit": "a318b4807f2df0aeb4c564bc745cedfc0a926a84",
+      "result_commit": "1fb14e3aaa51b60e876bc99ddf0c1a579c1b46ba",
+      "review_file": "coordination/reviews/PC1X-202.md",
+      "review_note": "Accepted in self-review, non-independent. 128 Programs and 416 layers, full gate 12/12 on 1fb14e3. No editing or hardware."
     }
   ]
 }
