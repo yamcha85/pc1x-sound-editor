@@ -1,0 +1,35 @@
+{
+  "task": "C-PC1X-125",
+  "task_start_commit": "7a8ae482c6517cc58ffab5179c49e3a5ec699939",
+  "claim_commit": "310ce60bbc5aa091836f58d79300fbcc42607357",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "algorithm_family": 102,
+    "records": 4,
+    "observed_ids": [
+      1,
+      2,
+      4
+    ]
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-125-algorithm-directory.md",
+      "storage": "git",
+      "bytes": 596,
+      "sha256": "b58ed0ce5316c040d8c599ac40e86ee9dafb269360b2a671f8ea6699f10ac9c3"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-125/REPORT.md",
+      "storage": "git",
+      "bytes": 3588,
+      "sha256": "ac14cd993cefab3b3056d61435a5c9b3ade38df6ef4c967ebb808cb65d582ecf"
+    }
+  ]
+}

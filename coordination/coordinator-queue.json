@@ -2225,7 +2225,9 @@
       "updated_at_utc": "2026-12-27T03:11:50Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-125-algorithm-directory",
-      "task_start_commit": "7a8ae482c6517cc58ffab5179c49e3a5ec699939"
+      "task_start_commit": "7a8ae482c6517cc58ffab5179c49e3a5ec699939",
+      "claim_commit": "310ce60bbc5aa091836f58d79300fbcc42607357",
+      "evidence": "Self-review. Risolti 416/416 selettori di algoritmo nella famiglia 102. Quattro risorse, tre ID osservati."
     }
   ]
 }
