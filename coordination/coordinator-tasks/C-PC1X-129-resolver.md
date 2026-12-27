@@ -1,0 +1,3 @@
+# C-PC1X-129 — Base del risolutore delle modulazioni
+
+ChatGPT coordinator P1. Base 4ba7480. Risolvere l’origine della base locale del risolutore di C-PC1X-128. Usare il percorso Note On di PC1X-066 e la pubblicazione del layer di PC1X-069 per distinguere il frame del compilatore da quello del chiamante. Cercare inizializzazione, dimensioni e prime voci, con controllo su slot vicini e confronto fra immagini. Una passata per radice, 96 istruzioni per routine, due rinvii, stop se la base non è dimostrabile. Nessuna esecuzione firmware o scrittura. Report, manifest, self-review e gate --base 4ba7480.
