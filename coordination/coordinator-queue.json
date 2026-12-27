@@ -2632,7 +2632,7 @@
       "id": "C-PC1X-143",
       "title": "Modulazione del filtro f2plp",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-142",
         "PC1X-200"
@@ -2643,11 +2643,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T09:16:16Z",
       "claimed_at_utc": "2026-12-27T09:16:16Z",
-      "updated_at_utc": "2026-12-27T09:16:16Z",
+      "updated_at_utc": "2026-12-27T09:17:05Z",
       "result_branch": "coordinator/c-pc1x-143-filter-modulation",
       "task_start_commit": "b1111271b180c68a02eb8dbad585bf44b1855540",
       "claim_commit": "7fec3ed01a950cb542e53d5d923356926500fbad",
-      "evidence": "Self-review. Nove word del filtro e calcolo modulato verificati su 99 layer. Sorgenti fisiche aperte."
+      "evidence": "Self-review. Nove word del filtro e calcolo modulato verificati su 99 layer. Sorgenti fisiche aperte.",
+      "completed_at_utc": "2026-12-27T09:17:05Z",
+      "result_commit": "50891b8f4b2f262b2cbab7c0c99c5fd666c87f7d"
     }
   ]
 }

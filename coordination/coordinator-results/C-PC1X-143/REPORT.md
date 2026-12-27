@@ -60,3 +60,5 @@ assert modulate(solar,0,0,0,32767,-32768)==-8399
 print([sum(v[i]==0 for v in values) for i in [3,5,8]])
 print([sum(v[i]!=0 for v in values) for i in [4,6,7]])
 ```
+
+Gate documentale 3/3 PASS su 50891b8f4b2f262b2cbab7c0c99c5fd666c87f7d. Suite completa e Android NOT RUN.
