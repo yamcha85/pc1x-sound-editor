@@ -2467,6 +2467,25 @@
       "evidence": "Self-review. Identificata la registrazione successiva e la trasformazione firmata del candidato filtro in 99 layer. Unità fisica e dominio di editing aperti.",
       "completed_at_utc": "2026-12-27T03:41:32Z",
       "result_commit": "670a6b06a87b11a475c768243d232ad6df359aca"
+    },
+    {
+      "id": "C-PC1X-136",
+      "title": "Stato della decodifica Primary e criteri residui",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-199",
+        "C-PC1X-135"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-136-roadmap.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-136",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-27T08:04:57Z",
+      "claimed_at_utc": "2026-12-27T08:04:57Z",
+      "updated_at_utc": "2026-12-27T08:04:57Z",
+      "result_branch": "coordinator/c-pc1x-136-roadmap",
+      "task_start_commit": "42340ddd2a35690c2671626fe2713214d39a663e"
     }
   ]
 }
