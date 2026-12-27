@@ -1,0 +1,3 @@
+# C-PC1X-124 — Origine dei selettori DSP del layer
+
+ChatGPT coordinator P1. Base b677a5b. Partire da 0x40 +30 e dai selettori 0x50/51/52 +1. Confrontare i 416 layer Primary OS 1.01 con le directory native, cercando una famiglia che risolva i codici DSP e un collegamento verificabile al reader. Confrontare i campi adiacenti, la funzione 2 di Solar Lead e un controllo positivo LFO1. Verificare anche la registrazione di un eventuale reader in entrambe le immagini. Una passata per corpus, massimo 96 istruzioni per routine, stop senza origine univoca. Nessun dispositivo o esecuzione firmware. Report, manifest, self-review e gate --base b677a5b.

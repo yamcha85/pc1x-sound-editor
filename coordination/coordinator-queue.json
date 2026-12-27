@@ -2183,6 +2183,26 @@
       "evidence": "Self-review. Roadmap V3 con criteri di chiusura e stato dei cinque macro-task. 18 collegamenti verificati.",
       "completed_at_utc": "2026-12-27T03:09:39Z",
       "result_commit": "2ea3a28bb991e3684ea46eed6efa8a81d024dccd"
+    },
+    {
+      "id": "C-PC1X-124",
+      "title": "Origine dei selettori DSP del layer",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-123",
+        "C-PC1X-116",
+        "PC1X-168"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-124-dsp-resources.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-124",
+      "created_at_utc": "2026-12-27T03:09:59Z",
+      "claimed_at_utc": "2026-12-27T03:09:59Z",
+      "updated_at_utc": "2026-12-27T03:09:59Z",
+      "blocking_reason": null,
+      "result_branch": "coordinator/c-pc1x-124-dsp-resources",
+      "task_start_commit": "b677a5b3dbf7bac8ac7062c5e0b1497eae0f95af"
     }
   ]
 }
