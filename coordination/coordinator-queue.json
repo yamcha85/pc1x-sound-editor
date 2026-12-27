@@ -2472,7 +2472,7 @@
       "id": "C-PC1X-136",
       "title": "Stato della decodifica Primary e criteri residui",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-199",
         "C-PC1X-135"
@@ -2483,11 +2483,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T08:04:57Z",
       "claimed_at_utc": "2026-12-27T08:04:57Z",
-      "updated_at_utc": "2026-12-27T08:04:57Z",
+      "updated_at_utc": "2026-12-27T08:08:39Z",
       "result_branch": "coordinator/c-pc1x-136-roadmap",
       "task_start_commit": "42340ddd2a35690c2671626fe2713214d39a663e",
       "claim_commit": "d526e7d4274f4cb9292871f13d15e8bd7f6b2211",
-      "evidence": "Self-review. 23 link verificati e risultati del lettore documentati."
+      "evidence": "Self-review. 23 link verificati e risultati del lettore documentati.",
+      "completed_at_utc": "2026-12-27T08:08:39Z",
+      "result_commit": "adfd04a9ed96d384199d6ecd291c96d62189477f"
     }
   ]
 }
