@@ -2414,7 +2414,9 @@
       "updated_at_utc": "2026-12-27T03:28:42Z",
       "blocking_reason": null,
       "result_branch": "coordinator/c-pc1x-133-envelope-runtime",
-      "task_start_commit": "1caf2eb246a3ce4858e8aabb5764dc9a18307c09"
+      "task_start_commit": "1caf2eb246a3ce4858e8aabb5764dc9a18307c09",
+      "claim_commit": "b78af52735a81c42fb27bfc7348b5674f07d0f79",
+      "evidence": "Self-review. Rami di selezione e tabelle verificati su entrambe le immagini. 138 layer con percorso a segmenti, 278 con salto. Unità fisiche aperte."
     }
   ]
 }
