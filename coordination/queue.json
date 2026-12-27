@@ -4541,6 +4541,24 @@
       "result_commit": "e649ee4aca211205a34f997f64abcc389d610c5d",
       "review_file": "coordination/reviews/PC1X-203.md",
       "review_note": "Accepted in self-review, non-independent. 495 filter simulations, full gate 12/12 on e649ee4. No editing or hardware."
+    },
+    {
+      "id": "PC1X-204",
+      "title": "Sorgenti costanti nel lettore Primary",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-203",
+        "C-PC1X-144"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-204-constant-sources.md",
+      "result_dir": "coordination/results/PC1X-204",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T09:22:24Z",
+      "updated_at_utc": "2026-12-27T09:22:24Z",
+      "result_branch": "codex/pc1x-204-constant-sources",
+      "task_start_commit": "36a745a9d333ed4c9b00f34587e6e7e36b0e0dfb"
     }
   ]
 }
