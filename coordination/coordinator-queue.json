@@ -2564,7 +2564,7 @@
       "id": "C-PC1X-140",
       "title": "Sorgenti 10–13 e controlli comuni del Program",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-201",
         "C-PC1X-130"
@@ -2575,11 +2575,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-27T09:07:15Z",
       "claimed_at_utc": "2026-12-27T09:07:15Z",
-      "updated_at_utc": "2026-12-27T09:07:15Z",
+      "updated_at_utc": "2026-12-27T09:08:17Z",
       "result_branch": "coordinator/c-pc1x-140-program-sources",
       "task_start_commit": "39d234b2de67921055bc0f838dca6f57fba945cd",
       "claim_commit": "c4d04bea8c1855a3e5566262fd9adf2f8088dad5",
-      "evidence": "Self-review. Verificate quattro sorgenti comuni, 128 Program e 416 layer. Etichette e unità aperte."
+      "evidence": "Self-review. Verificate quattro sorgenti comuni, 128 Program e 416 layer. Etichette e unità aperte.",
+      "completed_at_utc": "2026-12-27T09:08:17Z",
+      "result_commit": "543e7782743f4f325821418e16fac2d8326b5965"
     }
   ]
 }

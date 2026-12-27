@@ -83,3 +83,5 @@ assert Counter(v[i] for v in blocks for i in (6,8,11) if 10<=v[i]<=13)=={13:27,1
 for i in range(128):
     assert source_values(bytes(10)+bytes([i]))[2:]==[word(127-i),word(i)]
 ```
+
+Gate documentale 3/3 PASS su 543e7782743f4f325821418e16fac2d8326b5965. Suite completa e Android NOT RUN.
