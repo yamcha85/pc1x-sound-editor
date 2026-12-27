@@ -4589,6 +4589,24 @@
       "result_commit": "561b9b5530d09c945d17120a8b900f6d05cbc8f0",
       "review_file": "coordination/reviews/PC1X-205.md",
       "review_note": "Accepted in self-review, non-independent. Seven controls, full gate 12/12 on 561b9b5. No editing or hardware."
+    },
+    {
+      "id": "PC1X-206",
+      "title": "Lettura FX da dump Program PC1X",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-205",
+        "C-PC1X-147"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-206-dump-fx.md",
+      "result_dir": "coordination/results/PC1X-206",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-27T09:37:49Z",
+      "updated_at_utc": "2026-12-27T09:37:49Z",
+      "result_branch": "codex/pc1x-206-dump-fx",
+      "task_start_commit": "07d31e41d2e9436f0090c0bedef1e3a941e5f6fb"
     }
   ]
 }
