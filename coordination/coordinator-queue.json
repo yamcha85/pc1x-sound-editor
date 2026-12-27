@@ -2490,6 +2490,25 @@
       "evidence": "Self-review. 23 link verificati e risultati del lettore documentati.",
       "completed_at_utc": "2026-12-27T08:08:39Z",
       "result_commit": "adfd04a9ed96d384199d6ecd291c96d62189477f"
+    },
+    {
+      "id": "C-PC1X-137",
+      "title": "Coefficienti del filtro f2plp",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-199",
+        "C-PC1X-135"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-137-filter-coefficients.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-137",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-27T08:53:07Z",
+      "claimed_at_utc": "2026-12-27T08:53:07Z",
+      "updated_at_utc": "2026-12-27T08:53:07Z",
+      "result_branch": "coordinator/c-pc1x-137-filter-coefficients",
+      "task_start_commit": "8e415a42cac80e63bce0ee6efd5e2318b01b4fcc"
     }
   ]
 }
