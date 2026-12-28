@@ -1,0 +1,47 @@
+{
+  "task": "C-PC1X-173",
+  "task_start_commit": "a65ac50c38ff0a1a0a41f56904e22593737f0144",
+  "claim_commit": "dc8f4cda495e6bf614a6b932a58fdf197be8a0d8",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "cases": [
+      {
+        "program": 2,
+        "layer": 1,
+        "fun": 1
+      },
+      {
+        "program": 3,
+        "layer": 1,
+        "fun": 3
+      }
+    ],
+    "base_replays": 2,
+    "control_replays": 0,
+    "input_b_offset": 168,
+    "observed_model_word": 0,
+    "origin": "synthetic_or_pretrace",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-173-fun61-input-b.md",
+      "storage": "git",
+      "bytes": 816,
+      "sha256": "eb7e5f8017cc777c3fc310c7724d5812107a2c907edca2a93f83181725423a59"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-173/REPORT.md",
+      "storage": "git",
+      "bytes": 8225,
+      "sha256": "99cc124d4c1bdeffd393add7ebc1929ce16bcaeeeb2f897d008b4317ed2d07a9"
+    }
+  ]
+}

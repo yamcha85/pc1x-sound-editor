@@ -3385,7 +3385,9 @@
       "claimed_at_utc": "2026-12-28T07:55:23Z",
       "updated_at_utc": "2026-12-28T07:55:23Z",
       "result_branch": "coordinator/c-pc1x-173-fun61-input-b",
-      "task_start_commit": "a65ac50c38ff0a1a0a41f56904e22593737f0144"
+      "task_start_commit": "a65ac50c38ff0a1a0a41f56904e22593737f0144",
+      "claim_commit": "dc8f4cda495e6bf614a6b932a58fdf197be8a0d8",
+      "evidence": "Ingresso B raggiunto in due replay, writer sintetico/pre-traccia; gate in attesa."
     }
   ]
 }
