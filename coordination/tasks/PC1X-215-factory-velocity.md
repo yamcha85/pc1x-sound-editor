@@ -1,0 +1,3 @@
+# PC1X-215 — Simulazione con configurazione factory
+
+PC1X Next P1. Base 6bba1fd5e00f37098b252c0e2e8dcf6f7c8299d5. Dipendenze C-PC1X-157 e PC1X-214. Rendere utilizzabile il selettore della curva letto dalla configurazione factory in una simulazione offline esplicita. Estrarre la word dall'oggetto 100/16 solo dall'immagine verificata, rifiutare geometrie o ID non supportati e distinguere sempre la configurazione factory dallo stato ignoto del dispositivo. Coprire valori zero, non zero, ID mancante e oggetto ambiguo; verificare invariata la decodifica dei 416 layer senza simulazione. Un incremento, massimo due correzioni; gate completo, report, manifest e self-review. Nessun dispositivo o payload.

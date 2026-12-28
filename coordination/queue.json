@@ -4841,6 +4841,24 @@
       "result_commit": "3640e80970e307f2a0906e04e7ca1cfdb9193ec2",
       "review_file": "coordination/reviews/PC1X-214.md",
       "review_note": "Accepted in self-review, non-independent. Ten curves, 1280 inputs, 416 layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-215",
+      "title": "Simulazione con configurazione factory",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-157",
+        "PC1X-214"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-215-factory-velocity.md",
+      "result_dir": "coordination/results/PC1X-215",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T05:49:29Z",
+      "updated_at_utc": "2026-12-28T05:49:29Z",
+      "result_branch": "codex/pc1x-215-factory-velocity",
+      "task_start_commit": "6bba1fd5e00f37098b252c0e2e8dcf6f7c8299d5"
     }
   ]
 }
