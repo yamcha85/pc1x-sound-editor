@@ -3501,7 +3501,9 @@
       "claimed_at_utc": "2026-12-28T21:46:19Z",
       "updated_at_utc": "2026-12-28T21:46:19Z",
       "result_branch": "coordinator/c-pc1x-178-global-init",
-      "task_start_commit": "73b18267fd229da66c6988c30b7d4324e952808a"
+      "task_start_commit": "73b18267fd229da66c6988c30b7d4324e952808a",
+      "claim_commit": "8112b3b7912b2c88c09da50b84989ed99806bc35",
+      "evidence": "Writer factory globale conservato; stop successivo a +0x51c, gate in attesa."
     }
   ]
 }
