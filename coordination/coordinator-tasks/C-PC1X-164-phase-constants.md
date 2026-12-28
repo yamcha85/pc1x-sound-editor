@@ -1,0 +1,3 @@
+# C-PC1X-164 — Costanti distinte per fase
+
+ChatGPT coordinator P1. Base 9d7204f2afed0df7ad8b7384525defa7d8ca7383. Dipendenze C-PC1X-129, C-PC1X-144 e PC1X-216. Obiettivo: verificare i selettori costanti nella tabella di aggiornamento ma non riconosciuti come tali nella tabella Note On; non attribuire il valore a entrambe le fasi. Confrontare 256 slot nelle due immagini e contare le occorrenze nei 416 layer già decodificati. Controlli negativi: tabella inversa, slot non letterale e associazioni presenti in entrambe le tabelle. Budget: una scansione completa e un confronto, massimo una correzione; arresto se l'origine delle tabelle non è ricostruibile dalle evidenze precedenti. Report, manifest, self-review e gate. Nessuna prova fisica o scrittura.
