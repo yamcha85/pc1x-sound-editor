@@ -1,0 +1,37 @@
+{
+  "task": "C-PC1X-175",
+  "task_start_commit": "6b0748279bc17ef18f3aabecf2dabafa578e51d4",
+  "claim_commit": "12d0cf0808867c374beab14762edf432055da3b8",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "program": 2,
+    "layer": 1,
+    "fun": 1,
+    "output_voice_offset": 274,
+    "controller67_high_word": 4660,
+    "controller68_high_word": 0,
+    "preserved_field": "explicit_model_assumption",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-175-fun61-output.md",
+      "storage": "git",
+      "bytes": 791,
+      "sha256": "18f7538066b3c22dbe6aa1234a1e47af04132f60034d1bf28f45dba06b3f2292"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-175/REPORT.md",
+      "storage": "git",
+      "bytes": 10107,
+      "sha256": "6a8b95e1cd9b411e465f2f3573580713303002c2a96ea4d9196b1ebb7f0f2f08"
+    }
+  ]
+}

@@ -3432,7 +3432,9 @@
       "claimed_at_utc": "2026-12-28T21:35:02Z",
       "updated_at_utc": "2026-12-28T21:35:02Z",
       "result_branch": "coordinator/c-pc1x-175-fun61-output",
-      "task_start_commit": "6b0748279bc17ef18f3aabecf2dabafa578e51d4"
+      "task_start_commit": "6b0748279bc17ef18f3aabecf2dabafa578e51d4",
+      "claim_commit": "12d0cf0808867c374beab14762edf432055da3b8",
+      "evidence": "Scrittura iniziale FUN 61 e controllo 68 nel modello scratch; gate in attesa."
     }
   ]
 }
