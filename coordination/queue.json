@@ -4756,6 +4756,24 @@
       "result_commit": "8ab6d5e6638ea15de18234ca45c434c9d11d665e",
       "review_file": "coordination/reviews/PC1X-212.md",
       "review_note": "Accepted in self-review, non-independent. 416 layers and controller cells, full gate 12/12 on 8ab6d5e."
+    },
+    {
+      "id": "PC1X-213",
+      "title": "Limiti di dinamica dopo la trasformazione",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-212",
+        "C-PC1X-153"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-213-velocity-mapping.md",
+      "result_dir": "coordination/results/PC1X-213",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T02:12:00Z",
+      "updated_at_utc": "2026-12-28T02:12:00Z",
+      "result_branch": "codex/pc1x-213-velocity-mapping",
+      "task_start_commit": "31d2c880ed112e30986646430c0b2704f61f774d"
     }
   ]
 }
