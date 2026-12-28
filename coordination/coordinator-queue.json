@@ -3295,6 +3295,26 @@
       "evidence": "Self-review. Stato FUN 61 e ostacoli Note On registrati; macro-task ancora aperto.",
       "completed_at_utc": "2026-12-28T07:36:53Z",
       "result_commit": "10ae84ff6c0e83164ae27f1392d5dbd85a7dea6b"
+    },
+    {
+      "id": "C-PC1X-170",
+      "title": "Provenienza della cella Note On 96",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-166",
+        "C-PC1X-167",
+        "PC1X-066"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-170-noteon-provenance.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-170",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T07:38:05Z",
+      "claimed_at_utc": "2026-12-28T07:38:05Z",
+      "updated_at_utc": "2026-12-28T07:38:05Z",
+      "result_branch": "coordinator/c-pc1x-170-noteon-provenance",
+      "task_start_commit": "ad24b035f6d6abcc77506b5e73d8b0491d5db9e2"
     }
   ]
 }
