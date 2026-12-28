@@ -3555,7 +3555,7 @@
       "id": "C-PC1X-181",
       "title": "Inizializzazione nativa del puntatore",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-180",
         "C-PC1X-135"
@@ -3566,11 +3566,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T21:55:37Z",
       "claimed_at_utc": "2026-12-28T21:55:37Z",
-      "updated_at_utc": "2026-12-28T21:55:37Z",
+      "updated_at_utc": "2026-12-28T21:57:26Z",
       "result_branch": "coordinator/c-pc1x-181-native-init",
       "task_start_commit": "fd8d02cf1866d55eb48a37ce23f737b7b963fe00",
       "claim_commit": "d321d2909ba251fba365b5d5f6d30ed467b3ae2f",
-      "evidence": "Inizializzatore hob osservato nel modello; stop successivo a VOICE+0x48, gate in attesa."
+      "evidence": "Self-review. Puntatore hob inizializzato dal firmware nel modello; stop successivo a VOICE+0x48.",
+      "completed_at_utc": "2026-12-28T21:57:26Z",
+      "result_commit": "35caa5cdfd5b05c51b726f4d4a2fa8b4a05f9e76"
     }
   ]
 }
