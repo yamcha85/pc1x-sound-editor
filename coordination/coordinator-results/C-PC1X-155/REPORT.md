@@ -27,3 +27,5 @@ for site,target in [(214504,215624),(214524,210432),(214670,215624),
     assert site+2+int.from_bytes(d[site+2:site+6],'big',signed=True) == target
 print('seven event branches and seven calls verified')
 ```
+
+Gate documentale 3/3 PASS su c9cdc98dc2f011405514e45b09aad04211d1af83. Suite completa e Android NOT RUN.

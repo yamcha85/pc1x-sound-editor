@@ -2946,7 +2946,7 @@
       "id": "C-PC1X-155",
       "title": "Evento nota e dinamica",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-154",
         "PC1X-214"
@@ -2957,11 +2957,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T02:22:43Z",
       "claimed_at_utc": "2026-12-28T02:22:43Z",
-      "updated_at_utc": "2026-12-28T02:22:43Z",
+      "updated_at_utc": "2026-12-28T02:23:57Z",
       "result_branch": "coordinator/c-pc1x-155-note-event",
       "task_start_commit": "6a454699c847663c66774de78dc1c3bdd93e08c3",
       "claim_commit": "8de264400334c8d7e3aeffcb217422fe820f6f17",
-      "evidence": "Rami evento e chiamate confrontati, gate in attesa."
+      "evidence": "Self-review. Rami evento 0x90 e 0x80 e collegamento della dinamica confrontati su due immagini. Origine fisica ignota.",
+      "completed_at_utc": "2026-12-28T02:23:57Z",
+      "result_commit": "c9cdc98dc2f011405514e45b09aad04211d1af83"
     }
   ]
 }
