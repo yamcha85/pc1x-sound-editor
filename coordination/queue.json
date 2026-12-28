@@ -4642,7 +4642,7 @@
       "id": "PC1X-208",
       "title": "Lettura del candidato Resonance",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-207",
         "C-PC1X-149"
@@ -4652,9 +4652,15 @@
       "result_dir": "coordination/results/PC1X-208",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T01:26:32Z",
-      "updated_at_utc": "2026-12-28T01:26:32Z",
+      "updated_at_utc": "2026-12-28T01:29:39Z",
       "result_branch": "codex/pc1x-208-shape-lookup",
-      "task_start_commit": "c511d741acdd627a15ecf8a536a6f0f70c550e08"
+      "task_start_commit": "c511d741acdd627a15ecf8a536a6f0f70c550e08",
+      "completed_at_utc": "2026-12-28T01:29:39Z",
+      "submitted_at_utc": "2026-12-28T01:29:39Z",
+      "claim_commit": "8d007250bf4fc908f5326b3428c2b0a2059591de",
+      "result_commit": "c3267f8df054972477a87de3b4356af7d5751924",
+      "review_file": "coordination/reviews/PC1X-208.md",
+      "review_note": "Accepted in self-review, non-independent. 19 layers and historical contrast, full gate 12/12 on c3267f8."
     }
   ]
 }

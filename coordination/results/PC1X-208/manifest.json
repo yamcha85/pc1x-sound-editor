@@ -1,0 +1,50 @@
+{
+  "task": "PC1X-208",
+  "task_start_commit": "c511d741acdd627a15ecf8a536a6f0f70c550e08",
+  "claim_commit": "8d007250bf4fc908f5326b3428c2b0a2059591de",
+  "tested_source_commit": "c3267f8df054972477a87de3b4356af7d5751924",
+  "result_commit": "c3267f8df054972477a87de3b4356af7d5751924",
+  "branch": "codex/pc1x-208-shape-lookup",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "19 layers and historical 3850, 3900, 3850",
+    "equivalence": "Other selectors return null",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base c511d74b9a2c2d7b6",
+    "python": "602 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-r0myrrhu",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-208-shape-lookup.md",
+      "storage": "git",
+      "bytes": 304,
+      "sha256": "fb74ae48db009d0666e727cdb6f1b44cd32213105090066de36a3ae7aa71da8a"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 16883,
+      "sha256": "21ff694958a9a9e82d5db77c8c54c8b7c617a3ae851bda53387863c91521904b"
+    },
+    {
+      "path": "coordination/results/PC1X-208/REPORT.md",
+      "storage": "git",
+      "bytes": 1848,
+      "sha256": "64f61d10d171ca1fec299d643529d2abcf3b4070edb2a0e724d3e3713d03dbdf"
+    },
+    {
+      "path": "coordination/reviews/PC1X-208.md",
+      "storage": "git",
+      "bytes": 155,
+      "sha256": "0d55a9ea71ba8bdc78d0c5bf61cebf90cd1c8bdf8e8d9fda4b2125cb143bb734"
+    }
+  ]
+}
