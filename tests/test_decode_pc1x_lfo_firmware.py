@@ -9,11 +9,38 @@ from tools.decode_pc1x_layer_firmware import _source
 from tools.decode_pc1x_layer_firmware import _shape_modulation
 from tools.decode_pc1x_layer_firmware import _timbre_controls
 from tools.decode_pc1x_layer_firmware import _expanded_blocks
-from tools.decode_pc1x_layer_firmware import _velocity_curve, PrimaryLayerDecoder
+from tools.decode_pc1x_layer_firmware import _velocity_curve, _factory_velocity_selector, PrimaryLayerDecoder
+from tools.pc1x_discovery.pc1x_rom_loader import Record
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_factory_velocity_selector_checks_context_and_bounds(self):
+        data = bytearray(16)
+        data[4:6] = (4).to_bytes(2, "big")
+        data[12:14] = (1).to_bytes(2, "big")
+        record = Record(0, 16, 100, 16)
+        self.assertEqual(1, _factory_velocity_selector(data, [record], {1}))
+        for records, curves in (([], {1}), ([record, record], {1}), ([record], {2})):
+            with self.assertRaises(ValueError):
+                _factory_velocity_selector(data, records, curves)
+        data[4:6] = (20).to_bytes(2, "big")
+        with self.assertRaises(ValueError):
+            _factory_velocity_selector(data, [record], {1})
+
+    def test_factory_velocity_simulation_does_not_assert_active_state(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        reader.factory_velocity_curve = 1
+        reader.velocity_curves = {1: list(range(128))}
+        limits = {"velocity_class": [2, 5]}
+        zero = reader.simulate_factory_velocity(limits, 0)
+        self.assertIsNone(zero["passes_velocity_class_check"])
+        result = reader.simulate_factory_velocity(limits, 64)
+        self.assertEqual(4, result["velocity_class"])
+        self.assertTrue(result["passes_velocity_class_check"])
+        self.assertEqual("unknown", result["active_on_device"])
+        self.assertEqual("factory_configuration_simulation_only", result["curve_selection"])
+
     def test_velocity_curve_simulation_and_zero_branch(self):
         curve = _velocity_curve([16, 32, 48, 64, 80, 96, 112, 127])
         self.assertEqual([0, 1, 15, 31, 63, 111, 127],

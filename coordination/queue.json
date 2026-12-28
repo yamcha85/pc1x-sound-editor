@@ -4858,7 +4858,9 @@
       "claimed_at_utc": "2026-12-28T05:49:29Z",
       "updated_at_utc": "2026-12-28T05:49:29Z",
       "result_branch": "codex/pc1x-215-factory-velocity",
-      "task_start_commit": "6bba1fd5e00f37098b252c0e2e8dcf6f7c8299d5"
+      "task_start_commit": "6bba1fd5e00f37098b252c0e2e8dcf6f7c8299d5",
+      "claim_commit": "fe2f4c0b1520bb1495f43298611c0453c55eea65",
+      "evidence": "Simulazione factory e confronto su 416 layer, gate in attesa."
     }
   ]
 }

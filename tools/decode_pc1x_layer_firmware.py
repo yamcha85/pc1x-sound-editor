@@ -49,6 +49,24 @@ def _velocity_curve(points):
     return values
 
 
+def _factory_velocity_selector(data, records, curve_ids):
+    # C-PC1X-157: factory object 100/16 supplies this configuration word.
+    matches = [r for r in records if r.family == 100 and r.ident == 16]
+    if len(matches) != 1:
+        raise ValueError("Missing or ambiguous factory velocity configuration")
+    record = matches[0]
+    start, end = record.address, record.address + record.size
+    if start < 0 or end > len(data) or start + 6 > end:
+        raise ValueError("Invalid factory velocity configuration")
+    body = start + 4 + int.from_bytes(data[start+4:start+6], "big")
+    if body < start + 6 or body + 6 > end:
+        raise ValueError("Invalid factory velocity configuration body")
+    curve_id = int.from_bytes(data[body+4:body+6], "big")
+    if curve_id not in curve_ids:
+        raise ValueError("Unsupported factory velocity curve")
+    return curve_id
+
+
 def _signed(block, pos):
     return int.from_bytes(block[pos:pos+1], "big", signed=True)
 
@@ -312,6 +330,8 @@ class PrimaryLayerDecoder(LfoDecoder):
             self.velocity_curves[record.ident] = _velocity_curve(data[start:start+8])
         if set(self.velocity_curves) != set(range(1, 11)):
             raise ValueError("Unexpected velocity curve directory")
+        _, configuration = scan_region(image, 514938, 69130)
+        self.factory_velocity_curve = _factory_velocity_selector(data, configuration, self.velocity_curves)
         self.resources = {
             r.ident: data[r.address+6:r.address+r.size].split(b"\0", 1)[0].decode("ascii")
             for r in factory if r.family == 133
@@ -467,6 +487,12 @@ class PrimaryLayerDecoder(LfoDecoder):
             "other_layer_guards_and_audibility": "unknown",
         }
 
+    def simulate_factory_velocity(self, limits, input_value):
+        result = self.simulate_velocity(limits, self.factory_velocity_curve, input_value)
+        result["curve_selection"] = "factory_configuration_simulation_only"
+        result["active_on_device"] = "unknown"
+        return result
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -476,8 +502,11 @@ def main():
     parser.add_argument("--filter-inputs", type=int, nargs=5,
                         metavar=("KEY", "VELOCITY", "SOURCE1", "DEPTH", "SOURCE2"),
                         help="simulate signed internal words for the f2plp callback")
-    parser.add_argument("--velocity-curve", type=int, nargs=2, metavar=("CURVE_ID", "INPUT"),
-                        help="simulate a selected factory curve and input, without assuming MIDI origin")
+    velocity = parser.add_mutually_exclusive_group()
+    velocity.add_argument("--velocity-curve", type=int, nargs=2, metavar=("CURVE_ID", "INPUT"),
+                          help="simulate a selected factory curve and input, without assuming MIDI origin")
+    velocity.add_argument("--factory-velocity", type=int, metavar="INPUT",
+                          help="simulate the factory configuration, not the current device state")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
     parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
@@ -493,6 +522,8 @@ def main():
             result = reader.decode(args.program, args.layer, filter_inputs=args.filter_inputs)
         if args.velocity_curve is not None:
             result["velocity_simulation"] = reader.simulate_velocity(result["limits"], *args.velocity_curve)
+        elif args.factory_velocity is not None:
+            result["velocity_simulation"] = reader.simulate_factory_velocity(result["limits"], args.factory_velocity)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))
