@@ -61,3 +61,5 @@ for program,rows in enumerate(reader.programs,1):
 assert dict(c) == {'pitch':5,'amplifier':70,'fun':29,'filter':40,'shape':0,'lfo':1}
 print(dict(c))
 ```
+
+Gate documentale 3/3 PASS su 38fb98b6b5908360a758d3e6040671fff0c4bb25. Suite completa e Android NOT RUN.

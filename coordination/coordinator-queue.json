@@ -3041,7 +3041,7 @@
       "id": "C-PC1X-159",
       "title": "Scrittura condizionale della sorgente 6",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-141",
         "PC1X-216"
@@ -3052,11 +3052,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T06:04:47Z",
       "claimed_at_utc": "2026-12-28T06:04:47Z",
-      "updated_at_utc": "2026-12-28T06:04:47Z",
+      "updated_at_utc": "2026-12-28T06:06:48Z",
       "result_branch": "coordinator/c-pc1x-159-controller6",
       "task_start_commit": "990c7f40346f7a12056d6ede6fc8ee094417447e",
       "claim_commit": "9f5d64a402bbc1a1e18976d5a96d75e97dc56840",
-      "evidence": "Scrittura diretta e salti verificati, correzione C-PC1X-141; gate in attesa."
+      "evidence": "Self-review. Correzione C-PC1X-141: controller 6 e 38 scrivono +0x6e per stato diverso da 3 e 12; 145 posizioni.",
+      "completed_at_utc": "2026-12-28T06:06:48Z",
+      "result_commit": "38fb98b6b5908360a758d3e6040671fff0c4bb25"
     }
   ]
 }
