@@ -42,3 +42,5 @@ for program,rows in enumerate(a.programs,1):
 assert n == 416 and count == 78
 print(n,count,len(cases)*count)
 ```
+
+Gate completo 12/12 PASS su cb5ddaaa50fc99f5435d9a215cf707eb088559a4: 615 test Python, 2 skip, test JVM e build Android PASS.
