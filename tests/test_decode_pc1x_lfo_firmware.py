@@ -5,12 +5,25 @@ from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _f
 from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
+from tools.decode_pc1x_layer_firmware import _shape_modulation
 from tools.decode_pc1x_layer_firmware import _timbre_controls
 from tools.decode_pc1x_layer_firmware import _expanded_blocks
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_shape_signed_depth_and_selector_order(self):
+        table = list(range(-128, 128))
+        block = bytearray([81, 19, 236, 0, 255, 254, 13, 253, 0, 128, 127, 112, 0, 0, 0, 255])
+        result = _shape_modulation(block, table)
+        self.assertEqual(-1, result["tracking_word"])
+        self.assertEqual(65280, result["tracking_aux_word"])
+        self.assertEqual(-2, result["velocity_word"])
+        self.assertEqual(-3, result["source1_depth_word"])
+        self.assertEqual([-128, 127], result["depth_words"])
+        self.assertEqual(255, result["depth_difference_word"])
+        self.assertEqual(896, result["source2"]["compiled_selector"])
+
     def test_expanded_layer_geometry_and_empty_modulation(self):
         body = bytearray(1218)
         body[0], body[40] = 8, 65

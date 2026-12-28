@@ -240,6 +240,25 @@ def _shape_coefficient(value, table):
     return table[index] + (-rounded if delta < 0 else rounded)
 
 
+def _shape_modulation(block, table):
+    # PC1X-210. The signed depth table is indexed around its midpoint.
+    def depth(pos):
+        return table[128 + _signed(block, pos)]
+
+    first, last = depth(9), depth(10)
+    return {
+        "tracking_word": _signed(block, 4),
+        "tracking_aux_word": block[15] << 8,
+        "velocity_word": depth(5),
+        "source1": _source(block[6]),
+        "source1_depth_word": depth(7),
+        "depth_source": _source(block[8]),
+        "depth_words": [first, last],
+        "depth_difference_word": (last - first + 32768) % 65536 - 32768,
+        "source2": _source(block[11]),
+    }
+
+
 class PrimaryLayerDecoder(LfoDecoder):
     """Static resources and compiler inputs, scoped to the pinned Primary bank."""
 
@@ -265,6 +284,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         self.filter_depth = self._words(data, 0x25cbc)
         self.shape_values = self._words(data, 0x29586)
         self.shape_coefficients = self._words(data, 0x1e5c6)
+        self.shape_depth = self._words(data, 0x29786)
         if any(set(blocks) != {8, 0x41} for blocks in self.program_controls):
             raise ValueError("Unexpected Primary Program control count")
         self.source_table = self._words(data, 0x3c748)[:128]
@@ -317,6 +337,7 @@ class PrimaryLayerDecoder(LfoDecoder):
             result["keymaps"][role] = {"id": code, "resource_name": self.resources.get(code)}
         result["keymap_selection"] = _keymap_selection(tags[9], result["keymaps"])
         codes = [tags[t][1] for t in (80, 81, 82)]
+        shape_modulation = _shape_modulation(tags[81], self.shape_depth) if codes[1] == 19 else None
         base = _filter_word(algorithm, tags[80])
         coefficients = None
         modulation = None
@@ -330,6 +351,7 @@ class PrimaryLayerDecoder(LfoDecoder):
             "function_codes": codes,
             "native_modules": [self.dsp_modules.get(code) for code in codes],
             "shape_base_word": self.shape_values[tags[81][2]] if codes[1] == 19 else None,
+            "shape_modulation": shape_modulation,
             "shape_coefficient_zero_modulation": (
                 _shape_coefficient(self.shape_values[tags[81][2]], self.shape_coefficients)
                 if codes[1] == 19 else None
@@ -343,6 +365,8 @@ class PrimaryLayerDecoder(LfoDecoder):
         sources = [result["pitch"], result["amplifier"]]
         if modulation is not None:
             sources.append(modulation)
+        if shape_modulation is not None:
+            sources.append(shape_modulation)
         used = set()
         for group in sources:
             for name in ("source1", "depth_source", "source2"):
