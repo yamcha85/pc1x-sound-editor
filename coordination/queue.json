@@ -4918,6 +4918,24 @@
       "result_commit": "a439613ee17f0cad831b5974b51242dc1c62aa88",
       "review_file": "coordination/reviews/PC1X-217.md",
       "review_note": "Accepted in self-review, non-independent. 172 conditional positions, 416 factory and 288 historical layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-218",
+      "title": "Sorgente 6 e dispatcher condizionale",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-159",
+        "PC1X-217"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-218-controller6-source.md",
+      "result_dir": "coordination/results/PC1X-218",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T06:07:12Z",
+      "updated_at_utc": "2026-12-28T06:07:12Z",
+      "result_branch": "codex/pc1x-218-controller6-source",
+      "task_start_commit": "af8f019ff4faeaa36b74543b8ffc495dc850a8e0"
     }
   ]
 }

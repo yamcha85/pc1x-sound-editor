@@ -1,0 +1,3 @@
+# PC1X-218 — Sorgente 6 e dispatcher condizionale
+
+PC1X Next P1. Base af8f019ff4faeaa36b74543b8ffc495dc850a8e0. Dipendenze C-PC1X-159 e PC1X-217. Esporre nei dettagli del selettore 6 la scrittura verso la cella +0x6e per i rami controller 6 e 38 solo quando il byte a4+0x30 non vale 3 o 12. Mantenere il runtime ignoto, distinguere la combinazione con la word precedente nel ramo 38, non dichiarare l'origine fisica né attribuire scrivibilità. Controllare i 145 riferimenti nei 416 layer, esclusione dei casi non dimostrati e parità degli altri valori. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica.
