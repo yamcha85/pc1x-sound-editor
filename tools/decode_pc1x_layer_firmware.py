@@ -255,6 +255,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         self.times = self._words(data, 0x282bc)
         self.filter_tables = (self._words(data, 0x1e98e), self._words(data, 0x10588))
         self.filter_depth = self._words(data, 0x25cbc)
+        self.shape_values = self._words(data, 0x29586)
         if any(set(blocks) != {8, 0x41} for blocks in self.program_controls):
             raise ValueError("Unexpected Primary Program control count")
         self.source_table = self._words(data, 0x3c748)[:128]
@@ -319,6 +320,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         result["dsp_candidates"] = {
             "function_codes": codes,
             "native_modules": [self.dsp_modules.get(code) for code in codes],
+            "shape_base_word": self.shape_values[tags[81][2]] if codes[1] == 19 else None,
             "filter_base_word": base,
             "filter_modulation": modulation,
             "filter_coefficients_zero_modulation": coefficients,
