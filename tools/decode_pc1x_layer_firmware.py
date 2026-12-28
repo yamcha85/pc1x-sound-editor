@@ -232,6 +232,14 @@ def _expanded_blocks(body, layer):
     return tags, empty
 
 
+def _shape_coefficient(value, table):
+    # C-PC1X-150. TBLS.W interpolates after clamping the modulated value.
+    index, fraction = divmod(max(0, min(4000, value)) * 16, 256)
+    delta = (table[index + 1] - table[index]) * fraction
+    rounded = (abs(delta) + 128) // 256
+    return table[index] + (-rounded if delta < 0 else rounded)
+
+
 class PrimaryLayerDecoder(LfoDecoder):
     """Static resources and compiler inputs, scoped to the pinned Primary bank."""
 
@@ -256,6 +264,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         self.filter_tables = (self._words(data, 0x1e98e), self._words(data, 0x10588))
         self.filter_depth = self._words(data, 0x25cbc)
         self.shape_values = self._words(data, 0x29586)
+        self.shape_coefficients = self._words(data, 0x1e5c6)
         if any(set(blocks) != {8, 0x41} for blocks in self.program_controls):
             raise ValueError("Unexpected Primary Program control count")
         self.source_table = self._words(data, 0x3c748)[:128]
@@ -321,6 +330,10 @@ class PrimaryLayerDecoder(LfoDecoder):
             "function_codes": codes,
             "native_modules": [self.dsp_modules.get(code) for code in codes],
             "shape_base_word": self.shape_values[tags[81][2]] if codes[1] == 19 else None,
+            "shape_coefficient_zero_modulation": (
+                _shape_coefficient(self.shape_values[tags[81][2]], self.shape_coefficients)
+                if codes[1] == 19 else None
+            ),
             "filter_base_word": base,
             "filter_modulation": modulation,
             "filter_coefficients_zero_modulation": coefficients,
