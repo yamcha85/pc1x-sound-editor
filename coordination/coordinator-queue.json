@@ -3595,6 +3595,24 @@
       "evidence": "Self-review. Writer puntatore prima voce ancorato alla risorsa 100/1 nel modello; stop a oggetto VOICE+0x0c.",
       "completed_at_utc": "2026-12-28T22:05:28Z",
       "result_commit": "2dcad4484d04b3d88ed978c03e651c7c369464a6"
+    },
+    {
+      "id": "C-PC1X-183",
+      "title": "Origine del flag runtime del Program",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-182"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-183-program-flag-origin.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-183",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T22:06:41Z",
+      "claimed_at_utc": "2026-12-28T22:06:41Z",
+      "updated_at_utc": "2026-12-28T22:06:41Z",
+      "result_branch": "coordinator/c-pc1x-183-program-flag-origin",
+      "task_start_commit": "dbf920099a903086ded4313aab9985da3808f4c7"
     }
   ]
 }
