@@ -1,0 +1,3 @@
+# PC1X-225 — Sorgente 67 e controller interno
+
+PC1X Next P1. Base 9b8ad9dbf51db9beac9ef2524af28fa128745bff. Dipendenze C-PC1X-174 e PC1X-216. Esporre nei dettagli della sorgente 67 il collegamento strutturale al ramo interno controller 67 e alla cella +0xa8. Distinguere l'ipotesi dello stesso canale, la conservazione del valore tra eventi, la fonte fisica e il valore runtime, tutti non dimostrati. Non attribuire scrivibilità o universalità. Verificare le 78 posizioni nei 416 layer, esclusione dei codici vicini e parità degli altri valori. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica o scrittura dispositivo.

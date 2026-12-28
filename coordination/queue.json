@@ -5094,6 +5094,24 @@
       "result_commit": "cb5ddaaa50fc99f5435d9a215cf707eb088559a4",
       "review_file": "coordination/reviews/PC1X-224.md",
       "review_note": "Accepted in self-review, non-independent. 78 FUN blocks, 468 simulations and 416 layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-225",
+      "title": "Sorgente 67 e controller interno",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-174",
+        "PC1X-216"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-225-controller67-source.md",
+      "result_dir": "coordination/results/PC1X-225",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T21:39:16Z",
+      "updated_at_utc": "2026-12-28T21:39:16Z",
+      "result_branch": "codex/pc1x-225-controller67-source",
+      "task_start_commit": "9b8ad9dbf51db9beac9ef2524af28fa128745bff"
     }
   ]
 }
