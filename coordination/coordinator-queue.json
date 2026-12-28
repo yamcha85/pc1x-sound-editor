@@ -3590,7 +3590,9 @@
       "claimed_at_utc": "2026-12-28T22:00:09Z",
       "updated_at_utc": "2026-12-28T22:00:09Z",
       "result_branch": "coordinator/c-pc1x-182-voice-resource",
-      "task_start_commit": "de22c03ebfa67e308db7e5f7c7a830c4d1fd78b7"
+      "task_start_commit": "de22c03ebfa67e308db7e5f7c7a830c4d1fd78b7",
+      "claim_commit": "46cf317fa2b80e987438e5278283820f066b0151",
+      "evidence": "Replay delimitato: origine risorsa voce e writer confermati nel modello; stop a lettura oggetto puntato da VOICE+0x0c."
     }
   ]
 }

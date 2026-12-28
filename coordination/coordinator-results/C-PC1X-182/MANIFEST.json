@@ -1,0 +1,39 @@
+{
+  "task": "C-PC1X-182",
+  "task_start_commit": "de22c03ebfa67e308db7e5f7c7a830c4d1fd78b7",
+  "claim_commit": "46cf317fa2b80e987438e5278283820f066b0151",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "program": 2,
+    "layer": 1,
+    "resource_family": 100,
+    "resource_id": 1,
+    "resource_body_image_offset": 515208,
+    "voice_index": 0,
+    "voice_pointer_writer": 203582,
+    "next_exception_site": 549220,
+    "next_scratch_offset_from_globals": 12332,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-182-voice-resource.md",
+      "storage": "git",
+      "bytes": 628,
+      "sha256": "b2b54a59ec3302169dfc3ff667d1953ff0f211ed2a6489e5b6eb32beabbc8a43"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-182/REPORT.md",
+      "storage": "git",
+      "bytes": 19165,
+      "sha256": "af69ea8da3d9fcc37d30d0ff85fa5ac3bcdb9cfa3a70230f27534241f78afb47"
+    }
+  ]
+}

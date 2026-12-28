@@ -19,7 +19,7 @@
   "verification": {
     "hardware": "NOT RUN",
     "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
-    "logs_local_only": "%LOCALAPPDATA%/Temp/pcx-checks-zekei9a9"
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-zekei9a9"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
