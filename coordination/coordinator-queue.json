@@ -3129,6 +3129,24 @@
       "evidence": "Self-review. Override e gap runtime registrati nella roadmap; macro-task ancora aperto.",
       "completed_at_utc": "2026-12-28T06:58:04Z",
       "result_commit": "e5ac9d8178555c2c36e0fa9458df2adfc60fc63f"
+    },
+    {
+      "id": "C-PC1X-163",
+      "title": "Stato confronto sorgenti",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-220"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-163-override-comparison.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-163",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T07:03:14Z",
+      "claimed_at_utc": "2026-12-28T07:03:14Z",
+      "updated_at_utc": "2026-12-28T07:03:14Z",
+      "result_branch": "coordinator/c-pc1x-163-override-comparison",
+      "task_start_commit": "ba854b2fcd3ddf501ef619c72ffa52129785fbce"
     }
   ]
 }
