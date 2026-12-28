@@ -3568,7 +3568,9 @@
       "claimed_at_utc": "2026-12-28T21:55:37Z",
       "updated_at_utc": "2026-12-28T21:55:37Z",
       "result_branch": "coordinator/c-pc1x-181-native-init",
-      "task_start_commit": "fd8d02cf1866d55eb48a37ce23f737b7b963fe00"
+      "task_start_commit": "fd8d02cf1866d55eb48a37ce23f737b7b963fe00",
+      "claim_commit": "d321d2909ba251fba365b5d5f6d30ed467b3ae2f",
+      "evidence": "Inizializzatore hob osservato nel modello; stop successivo a VOICE+0x48, gate in attesa."
     }
   ]
 }
