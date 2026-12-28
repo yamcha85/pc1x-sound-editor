@@ -3106,6 +3106,25 @@
       "evidence": "Self-review. Override copiati dalla struttura selezionata; flag e conversioni verificati, runtime ignoto.",
       "completed_at_utc": "2026-12-28T06:53:00Z",
       "result_commit": "025394619fc5945990d5ccdf965cbebd1ea18695"
+    },
+    {
+      "id": "C-PC1X-162",
+      "title": "Stato override Program",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-161",
+        "PC1X-219"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-162-override-status.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-162",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T06:57:23Z",
+      "claimed_at_utc": "2026-12-28T06:57:23Z",
+      "updated_at_utc": "2026-12-28T06:57:23Z",
+      "result_branch": "coordinator/c-pc1x-162-override-status",
+      "task_start_commit": "95fd8b576174e7a902801b6e71bbea36bda1bc1c"
     }
   ]
 }
