@@ -4923,7 +4923,7 @@
       "id": "PC1X-218",
       "title": "Sorgente 6 e dispatcher condizionale",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-159",
         "PC1X-217"
@@ -4933,11 +4933,16 @@
       "result_dir": "coordination/results/PC1X-218",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T06:07:12Z",
-      "updated_at_utc": "2026-12-28T06:07:12Z",
+      "updated_at_utc": "2026-12-28T06:11:09Z",
       "result_branch": "codex/pc1x-218-controller6-source",
       "task_start_commit": "af8f019ff4faeaa36b74543b8ffc495dc850a8e0",
       "claim_commit": "8b677d10da0ff5245945bdef363b8546e029da79",
-      "evidence": "Sorgente 6 annotata in 145 posizioni; gate in attesa."
+      "evidence": "Sorgente 6 annotata in 145 posizioni; gate in attesa.",
+      "completed_at_utc": "2026-12-28T06:11:09Z",
+      "submitted_at_utc": "2026-12-28T06:11:09Z",
+      "result_commit": "41716433b44565e764c4b14e5f6bcd6bc27751b1",
+      "review_file": "coordination/reviews/PC1X-218.md",
+      "review_note": "Accepted in self-review, non-independent. Conditional source 6 update across 145 positions; full gate 12/12."
     }
   ]
 }

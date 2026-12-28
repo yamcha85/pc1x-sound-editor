@@ -51,3 +51,5 @@ assert n == 416
 assert dict(counts) == {'pitch':5,'amplifier':70,'fun':29,'filter_modulation':40,'lfo':1}
 print(n,dict(counts),sum(counts.values()))
 ```
+
+Gate completo 12/12 PASS su 41716433b44565e764c4b14e5f6bcd6bc27751b1: 609 test Python, 2 skip, test JVM e build Android PASS.
