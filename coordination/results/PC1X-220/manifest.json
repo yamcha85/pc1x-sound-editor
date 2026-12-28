@@ -1,0 +1,31 @@
+{
+  "task": "PC1X-220",
+  "task_start_commit": "9ec3d0fe5608454d97a0e754b4676fe517cc5813",
+  "claim_commit": "a68ce76be2ad7dd75fd92a4d66e0f2fb8a8dfc93",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "source_positions": 172,
+    "runtime": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-220-override-diff.md",
+      "storage": "git",
+      "bytes": 701,
+      "sha256": "b4f00b62c38fcfe05e82878fd7dcc7ac45d96c6899016aa64af1cb08eae088b2"
+    },
+    {
+      "path": "coordination/results/PC1X-220/REPORT.md",
+      "storage": "git",
+      "bytes": 2241,
+      "sha256": "03fe91cde77a892bc421b360fb18a30913a081f71c32e8399e35f0c9ab01f44e"
+    }
+  ]
+}

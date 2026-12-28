@@ -4986,7 +4986,9 @@
       "claimed_at_utc": "2026-12-28T06:59:00Z",
       "updated_at_utc": "2026-12-28T06:59:00Z",
       "result_branch": "codex/pc1x-220-override-diff",
-      "task_start_commit": "9ec3d0fe5608454d97a0e754b4676fe517cc5813"
+      "task_start_commit": "9ec3d0fe5608454d97a0e754b4676fe517cc5813",
+      "claim_commit": "a68ce76be2ad7dd75fd92a4d66e0f2fb8a8dfc93",
+      "evidence": "Confronto ipotetico in 172 posizioni e 416 layer; gate in attesa."
     }
   ]
 }

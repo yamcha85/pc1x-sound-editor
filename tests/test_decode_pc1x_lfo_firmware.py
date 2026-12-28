@@ -1,4 +1,5 @@
 import unittest
+from copy import deepcopy
 
 from tools.decode_pc1x_layer_firmware import _envelope, _keymap_selection, _pitch, _ranges
 from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _filter_word
@@ -17,6 +18,26 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_program_override_comparison_tracks_only_referenced_sources(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        reader.source_table = list(range(128))
+        group = {"source1": {"code": 10}, "depth_source": {"code": 6}, "source2": {"code": 13}}
+        layer = {
+            "program_sources": {"words_without_external_override": {"10": 1, "11": 2, "12": 3, "13": 4}},
+            "pitch": deepcopy(group), "amplifier": {k: {"code": 0} for k in group},
+            "dsp_candidates": {"filter_modulation": None, "shape_modulation": None},
+            "lfo1": {"source_detail": {"code": 11}}, "lfo2": {"status": "absent"},
+            "fun1": {"input_details": [{"code": 12}, {"code": 1}]},
+        }
+        before = deepcopy(layer)
+        result = reader.compare_program_overrides(layer, 0, 127)
+        references = result["source_references"]
+        self.assertEqual(["pitch.source1", "pitch.source2", "lfo1.source_detail", "fun1.input_details[0]"],
+                         [item["path"] for item in references])
+        self.assertEqual([127, 127, 0, 0], [item["hypothetical_word"] for item in references])
+        self.assertTrue(all(item["branch_activation"] == "unknown" for item in references))
+        self.assertEqual(before, layer)
+
     def test_program_override_simulation_is_explicit_and_bounded(self):
         reader = object.__new__(PrimaryLayerDecoder)
         reader.source_table = list(range(-64, 64))

@@ -549,6 +549,38 @@ class PrimaryLayerDecoder(LfoDecoder):
             },
         }
 
+    def compare_program_overrides(self, layer, input_a, input_b):
+        simulation = self.simulate_program_overrides(input_a, input_b)
+        initial = layer["program_sources"]["words_without_external_override"]
+        sources = []
+        for name in ("pitch", "amplifier"):
+            sources.extend((f"{name}.{key}", layer[name][key])
+                           for key in ("source1", "depth_source", "source2"))
+        for name in ("filter_modulation", "shape_modulation"):
+            group = layer["dsp_candidates"][name]
+            if group is not None:
+                sources.extend((f"dsp_candidates.{name}.{key}", group[key])
+                               for key in ("source1", "depth_source", "source2"))
+        for name in ("lfo1", "lfo2"):
+            if "source_detail" in layer[name]:
+                sources.append((f"{name}.source_detail", layer[name]["source_detail"]))
+        for name in ("fun1", "fun2", "fun3", "fun4"):
+            for index, source in enumerate(layer.get(name, {}).get("input_details", [])):
+                sources.append((f"{name}.input_details[{index}]", source))
+        references = []
+        for path, source in sources:
+            code = str(source["code"])
+            if code not in simulation["source_words"]:
+                continue
+            before, after = initial[code], simulation["source_words"][code]
+            references.append({
+                "path": path, "source_code": source["code"],
+                "initial_word_without_override": before, "hypothetical_word": after,
+                "changed": before != after, "branch_activation": "unknown",
+            })
+        simulation["source_references"] = references
+        return simulation
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -583,7 +615,8 @@ def main():
         elif args.factory_velocity is not None:
             result["velocity_simulation"] = reader.simulate_factory_velocity(result["limits"], args.factory_velocity)
         if args.program_source_override is not None:
-            result["program_source_override_simulation"] = reader.simulate_program_overrides(*args.program_source_override)
+            result["program_source_override_simulation"] = reader.compare_program_overrides(
+                result, *args.program_source_override)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))
