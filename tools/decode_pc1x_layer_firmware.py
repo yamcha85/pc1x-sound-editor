@@ -90,6 +90,17 @@ def _source(code):
     # C-PC1X-152. The dispatcher can write the same controller cell.
     if code in (1, 2, 3, 4, 9) or 12 <= code <= 31:
         result["controller_cell"] = code
+    # C-PC1X-159. The direct write has additional state-dependent branches.
+    if code == 6:
+        result["conditional_controller_update"] = {
+            "scope": "direct_branch_only",
+            "source_cell_offset": 0x6e,
+            "controller_codes": [6, 38],
+            "state_byte_a4_0x30_excluded": [3, 12],
+            "controller_38_uses_previous_cell": True,
+            "other_paths": "unresolved",
+            "runtime_value": "unknown",
+        }
     return result
 
 

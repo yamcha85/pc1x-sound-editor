@@ -1,0 +1,31 @@
+{
+  "task": "PC1X-218",
+  "task_start_commit": "af8f019ff4faeaa36b74543b8ffc495dc850a8e0",
+  "claim_commit": "8b677d10da0ff5245945bdef363b8546e029da79",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "source_positions": 145,
+    "other_paths": "unresolved"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-218-controller6-source.md",
+      "storage": "git",
+      "bytes": 666,
+      "sha256": "b4d8c0b12346010e87cbc88f49ae37eb685eb4f564c8d634b22f46826898402e"
+    },
+    {
+      "path": "coordination/results/PC1X-218/REPORT.md",
+      "storage": "git",
+      "bytes": 2902,
+      "sha256": "12035ea50391f03ad8b671dda40ca8ce4bf5e524864f2a97b13ff2afd049dd76"
+    }
+  ]
+}

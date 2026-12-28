@@ -4935,7 +4935,9 @@
       "claimed_at_utc": "2026-12-28T06:07:12Z",
       "updated_at_utc": "2026-12-28T06:07:12Z",
       "result_branch": "codex/pc1x-218-controller6-source",
-      "task_start_commit": "af8f019ff4faeaa36b74543b8ffc495dc850a8e0"
+      "task_start_commit": "af8f019ff4faeaa36b74543b8ffc495dc850a8e0",
+      "claim_commit": "8b677d10da0ff5245945bdef363b8546e029da79",
+      "evidence": "Sorgente 6 annotata in 145 posizioni; gate in attesa."
     }
   ]
 }

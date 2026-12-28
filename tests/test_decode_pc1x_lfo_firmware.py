@@ -84,6 +84,13 @@ class LfoDecoderTest(unittest.TestCase):
             self.assertEqual(code, _source(code)["controller_cell"])
         for code in (0, 5, 6, 7, 8, 10, 11, 32, 127):
             self.assertNotIn("controller_cell", _source(code))
+        self.assertEqual({"scope": "direct_branch_only", "source_cell_offset": 110, "controller_codes": [6, 38],
+                          "state_byte_a4_0x30_excluded": [3, 12],
+                          "controller_38_uses_previous_cell": True,
+                          "other_paths": "unresolved",
+                          "runtime_value": "unknown"}, _source(6)["conditional_controller_update"])
+        for code in (5, 7, 8, 10, 11):
+            self.assertNotIn("conditional_controller_update", _source(code))
 
     def test_shape_signed_depth_and_selector_order(self):
         table = list(range(-128, 128))
