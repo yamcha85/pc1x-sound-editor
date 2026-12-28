@@ -2783,7 +2783,9 @@
       "claimed_at_utc": "2026-12-28T01:24:59Z",
       "updated_at_utc": "2026-12-28T01:24:59Z",
       "result_branch": "coordinator/c-pc1x-149-shape-lookup",
-      "task_start_commit": "02cea587c54bf70ef1d689e24f68c1c034792763"
+      "task_start_commit": "02cea587c54bf70ef1d689e24f68c1c034792763",
+      "claim_commit": "51a3899d30ed39f5b3327d1e5466a11fbf0899ad",
+      "evidence": "Self-review. Tabella verificata su 19 layer, contrasto 3850 → 3900. Unità e dominio aperti."
     }
   ]
 }
