@@ -1,0 +1,3 @@
+# C-PC1X-189 — Collegamento della prima voce alla tabella
+
+ChatGPT coordinator P1. Base 259081fcc64af5bf2d40345ef052a9b0a0ba19aa. Dipendenza C-PC1X-188. Verificare il writer firmware di VOICE+0x2c e, se ancorato alla prima voce, eseguire il tratto isolato nel modello; proseguire i tre scenari fino a lettore FUN o primo dato ignoto. Flag, contatore e inizializzazioni selezionate sono ipotetici, non prova del dispositivo. Budget: un inizializzatore, tre continuazioni di massimo 2000 istruzioni, massimo due correzioni. Report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

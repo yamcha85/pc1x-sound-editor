@@ -3727,6 +3727,24 @@
       "completed_at_utc": "2026-12-28T22:25:12Z",
       "result_commit": "d530d3e440729a43e61bc98dc0e087aa414900f6",
       "evidence": "Self-review. Contatore sintetico incrementato, prossimo stop VOICE+0x2c e writer candidato individuato."
+    },
+    {
+      "id": "C-PC1X-189",
+      "title": "Collegamento della prima voce alla tabella",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-188"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-189-voice-slot.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-189",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T22:25:39Z",
+      "claimed_at_utc": "2026-12-28T22:25:39Z",
+      "updated_at_utc": "2026-12-28T22:25:39Z",
+      "result_branch": "coordinator/c-pc1x-189-voice-slot",
+      "task_start_commit": "259081fcc64af5bf2d40345ef052a9b0a0ba19aa"
     }
   ]
 }
