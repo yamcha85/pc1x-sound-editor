@@ -1,0 +1,3 @@
+# C-PC1X-166 — Celle Note On per sorgenti distinte per fase
+
+ChatGPT coordinator P1. Base fbca56fb83bb6e66e5966c417df89c38be92988c. Dipendenze C-PC1X-129, C-PC1X-164 e PC1X-221. Ricostruire gli indirizzi relativi restituiti dagli slot Note On per i quattro selettori update-only e l'origine del puntatore nel wrapper; verificare entrambe le immagini e i codici vicini come controlli negativi. Distinguere provenienza dell'indirizzo, valore effettivo e eventuali writer, senza equiparare strutture solo per offset. Budget: un confronto statico e massimo un tentativo di ancorare writer al medesimo oggetto; arresto se l'identità dell'oggetto non è dimostrabile. Report, manifest, self-review e gate. Nessuna prova fisica o scrittura.
