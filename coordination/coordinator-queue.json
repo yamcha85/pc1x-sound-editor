@@ -3744,7 +3744,8 @@
       "claimed_at_utc": "2026-12-28T22:25:39Z",
       "updated_at_utc": "2026-12-28T22:25:39Z",
       "result_branch": "coordinator/c-pc1x-189-voice-slot",
-      "task_start_commit": "259081fcc64af5bf2d40345ef052a9b0a0ba19aa"
+      "task_start_commit": "259081fcc64af5bf2d40345ef052a9b0a0ba19aa",
+      "claim_commit": "10b6e87c700e12c995333f7c964bef3a20be1e8d"
     }
   ]
 }

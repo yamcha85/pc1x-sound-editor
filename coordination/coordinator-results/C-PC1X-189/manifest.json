@@ -1,0 +1,41 @@
+{
+  "task": "C-PC1X-189",
+  "task_start_commit": "259081fcc64af5bf2d40345ef052a9b0a0ba19aa",
+  "claim_commit": "10b6e87c700e12c995333f7c964bef3a20be1e8d",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "synthetic_flags": [
+      0,
+      1,
+      2
+    ],
+    "synthetic_initial_counter": 0,
+    "voice_slot_writer": 203654,
+    "next_uninitialized_site": 522580,
+    "next_voice_offset": 88,
+    "candidate_writer": 171070,
+    "anchored_fun_consumer": "NOT OBSERVED",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-189-voice-slot.md",
+      "storage": "git",
+      "bytes": 622,
+      "sha256": "0ffbd9f4cc80fbd13dd81beda2dccfcbe41b87f01a797ab7563ba9b5f809fe72"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-189/REPORT.md",
+      "storage": "git",
+      "bytes": 21699,
+      "sha256": "1845ede5ce4b67cce8aa17610e1ce45c751c3930592d5f156086b9cc7f296af7"
+    }
+  ]
+}
