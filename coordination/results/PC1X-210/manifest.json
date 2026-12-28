@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-210",
+  "task_start_commit": "0904c82e15738f14134bc1851d2987b016b0d492",
+  "claim_commit": "2f0def6192c3631de98620ccb724ee714ab58f54",
+  "tested_source_commit": "3e1364dec7d75c19b10b052f0de62d41465c15dd",
+  "result_commit": "3e1364dec7d75c19b10b052f0de62d41465c15dd",
+  "branch": "codex/pc1x-210-shape-modulation",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "19 layers, 397 exclusions and 3 historical frames",
+    "equivalence": "Two firmware images match",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base 0904c82e15738f14134bc1851d2987b016b0d492",
+    "python": "603 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-ndkpiul0",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-210-shape-modulation.md",
+      "storage": "git",
+      "bytes": 342,
+      "sha256": "ea98bd4cf909e3d11b0f197c23739a59af2f0fd31c118255e905aec91567384b"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 18407,
+      "sha256": "c9a29c4ca81a09653b33a2eab42a99f32796b7fea25d479bb6150460506e7365"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 10089,
+      "sha256": "4766d09742a1e287eb2fac3d4e5ea26627699a6b1435a17caa2168a05980491c"
+    },
+    {
+      "path": "coordination/results/PC1X-210/REPORT.md",
+      "storage": "git",
+      "bytes": 3190,
+      "sha256": "01a9354dca4adfe3b8a81e5d39e306234a99e08dd5a9112a99a07ff8a77774b7"
+    },
+    {
+      "path": "coordination/reviews/PC1X-210.md",
+      "storage": "git",
+      "bytes": 166,
+      "sha256": "70e28ffaee98f9970370d469ae0cb1c4f840677fedd25f4ad52c9c21cef7bc30"
+    }
+  ]
+}

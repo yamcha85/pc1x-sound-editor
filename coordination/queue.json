@@ -4690,7 +4690,7 @@
       "id": "PC1X-210",
       "title": "Modulazione shape nel lettore",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-209"
       ],
@@ -4699,9 +4699,15 @@
       "result_dir": "coordination/results/PC1X-210",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T01:38:06Z",
-      "updated_at_utc": "2026-12-28T01:38:06Z",
+      "updated_at_utc": "2026-12-28T01:41:25Z",
       "result_branch": "codex/pc1x-210-shape-modulation",
-      "task_start_commit": "0904c82e15738f14134bc1851d2987b016b0d492"
+      "task_start_commit": "0904c82e15738f14134bc1851d2987b016b0d492",
+      "completed_at_utc": "2026-12-28T01:41:25Z",
+      "submitted_at_utc": "2026-12-28T01:41:25Z",
+      "claim_commit": "2f0def6192c3631de98620ccb724ee714ab58f54",
+      "result_commit": "3e1364dec7d75c19b10b052f0de62d41465c15dd",
+      "review_file": "coordination/reviews/PC1X-210.md",
+      "review_note": "Accepted in self-review, non-independent. 416 layers and historic contrast, full gate 12/12 on 3e1364d."
     }
   ]
 }
