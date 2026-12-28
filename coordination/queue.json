@@ -4846,7 +4846,7 @@
       "id": "PC1X-215",
       "title": "Simulazione con configurazione factory",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-157",
         "PC1X-214"
@@ -4856,11 +4856,16 @@
       "result_dir": "coordination/results/PC1X-215",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T05:49:29Z",
-      "updated_at_utc": "2026-12-28T05:49:29Z",
+      "updated_at_utc": "2026-12-28T05:53:33Z",
       "result_branch": "codex/pc1x-215-factory-velocity",
       "task_start_commit": "6bba1fd5e00f37098b252c0e2e8dcf6f7c8299d5",
       "claim_commit": "fe2f4c0b1520bb1495f43298611c0453c55eea65",
-      "evidence": "Simulazione factory e confronto su 416 layer, gate in attesa."
+      "evidence": "Simulazione factory e confronto su 416 layer, gate in attesa.",
+      "completed_at_utc": "2026-12-28T05:53:33Z",
+      "submitted_at_utc": "2026-12-28T05:53:33Z",
+      "result_commit": "8e0453765c19a4f1a74b05c968efdd7b1fee1cf0",
+      "review_file": "coordination/reviews/PC1X-215.md",
+      "review_note": "Accepted in self-review, non-independent. Factory curve, 416 layers and 2080 cases; full gate 12/12."
     }
   ]
 }
