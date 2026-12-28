@@ -1,0 +1,3 @@
+# C-PC1X-168 — Continuazioni della funzione 61
+
+ChatGPT coordinator P1. Base 8a806b2761c08fa6c528f66f4fad96001963a02a. Dipendenza C-PC1X-167. Verificare staticamente le due continuazioni della risorsa FUN 61: selezione dopo l'inizializzazione, soglie signed, transizioni e copia della long. Confrontare la risorsa nelle due immagini e tutti i 65.536 valori signed, incluse uguaglianze e scambio degli ingressi. Distinguere provenienza dei puntatori, metà bassa e attivazione effettiva non dimostrate. Budget: un'unica risorsa, due immagini e replay aritmetico dei rami; stop prima di attribuire valori runtime o sonorità. Report, manifest, self-review e gate. Nessuna prova fisica.
