@@ -5011,7 +5011,9 @@
       "claimed_at_utc": "2026-12-28T07:07:27Z",
       "updated_at_utc": "2026-12-28T07:07:27Z",
       "result_branch": "codex/pc1x-221-phase-constants",
-      "task_start_commit": "b9b16393d72afab5d30670915e3d2c27f6ceec0c"
+      "task_start_commit": "b9b16393d72afab5d30670915e3d2c27f6ceec0c",
+      "claim_commit": "ce54ac75266c2f40c7f74d9747365166d35c0fa7",
+      "evidence": "Quattro selettori, 88 posizioni nei 416 layer; gate in attesa."
     }
   ]
 }

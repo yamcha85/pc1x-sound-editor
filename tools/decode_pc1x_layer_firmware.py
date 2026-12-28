@@ -82,6 +82,27 @@ def _constant_sources(data):
     return values
 
 
+def _update_only_constants(data):
+    # C-PC1X-164. The Note On entry is not recognized as a literal.
+    values = {}
+    for code in range(256):
+        pos = 173254 + 8 * code
+        update, note_on = data[pos:pos+8], data[pos+2048:pos+2056]
+        if update[:6] == bytes.fromhex("41fa00044e75") and note_on[:6] != bytes.fromhex("41fa00044e75"):
+            values[code] = int.from_bytes(update[6:], "big", signed=True)
+    return values
+
+
+def _attach_phase_constant(source, values):
+    code = source["code"]
+    if code in values:
+        source["phase_constant"] = {
+            "update_word": values[code],
+            "note_on_word": None,
+            "note_on_status": "not_resolved_by_literal_check",
+        }
+
+
 def _source(code):
     result = {
         "code": code, "compiled_selector": 8 * code,
@@ -388,6 +409,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         self.source_table = self._words(data, 0x3c748)[:128]
         self.timbre_table = self._words(data, 65536 + 215648)[:128]
         self.constant_sources = _constant_sources(data)
+        self.update_only_constants = _update_only_constants(data)
 
     @staticmethod
     def _words(data, address):
@@ -474,6 +496,7 @@ class PrimaryLayerDecoder(LfoDecoder):
                 code = source["code"]
                 used.add(code)
                 _attach_program_initial(source, initial_words)
+                _attach_phase_constant(source, self.update_only_constants)
                 if code in self.constant_sources:
                     source["constant_word"] = self.constant_sources[code]
                     source["meaning"] = "constant" if self.constant_sources[code] else "constant_zero"
@@ -483,6 +506,7 @@ class PrimaryLayerDecoder(LfoDecoder):
                 used.add(code)
                 result[name]["source_detail"] = _modulation_source(code, self.constant_sources)
                 _attach_program_initial(result[name]["source_detail"], initial_words)
+                _attach_phase_constant(result[name]["source_detail"], self.update_only_constants)
         for name in ("fun1", "fun2", "fun3", "fun4"):
             item = result.get(name, {})
             codes = item.get("input_codes", [])
@@ -491,6 +515,7 @@ class PrimaryLayerDecoder(LfoDecoder):
                 item["input_details"] = [_modulation_source(code, self.constant_sources) for code in codes]
                 for source in item["input_details"]:
                     _attach_program_initial(source, initial_words)
+                    _attach_phase_constant(source, self.update_only_constants)
         result["constant_source_words"] = {
             str(code): self.constant_sources[code] for code in sorted(used)
             if code in self.constant_sources

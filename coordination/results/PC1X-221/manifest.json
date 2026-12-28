@@ -1,0 +1,31 @@
+{
+  "task": "PC1X-221",
+  "task_start_commit": "b9b16393d72afab5d30670915e3d2c27f6ceec0c",
+  "claim_commit": "ce54ac75266c2f40c7f74d9747365166d35c0fa7",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "source_positions": 88,
+    "note_on": "unresolved"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-221-phase-constants.md",
+      "storage": "git",
+      "bytes": 663,
+      "sha256": "d620661d3b835a9df7f554435d11bf4ac762678d0efe8f846ccb239e80a29414"
+    },
+    {
+      "path": "coordination/results/PC1X-221/REPORT.md",
+      "storage": "git",
+      "bytes": 2816,
+      "sha256": "6c00b54c2c8e779fd1ec38eda56676e0f5568e975972260f0dc22d0bcc17a71e"
+    }
+  ]
+}

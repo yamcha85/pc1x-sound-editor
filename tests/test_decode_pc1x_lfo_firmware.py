@@ -6,6 +6,7 @@ from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _f
 from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
+from tools.decode_pc1x_layer_firmware import _update_only_constants, _attach_phase_constant
 from tools.decode_pc1x_layer_firmware import _source
 from tools.decode_pc1x_layer_firmware import _modulation_source
 from tools.decode_pc1x_layer_firmware import _attach_program_initial
@@ -18,6 +19,23 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_update_only_constant_does_not_claim_note_on_value(self):
+        data = bytearray(177350)
+        literal = bytes.fromhex("41fa00044e750000")
+        data[173254+8*96:173254+8*97] = literal
+        data[173254+8:173254+16] = literal
+        data[175302+8:175302+16] = literal
+        values = _update_only_constants(data)
+        self.assertEqual({96: 0}, values)
+        source = _source(96)
+        _attach_phase_constant(source, values)
+        self.assertEqual("unknown", source["meaning"])
+        self.assertEqual({"update_word": 0, "note_on_word": None,
+                          "note_on_status": "not_resolved_by_literal_check"}, source["phase_constant"])
+        source = _source(1)
+        _attach_phase_constant(source, values)
+        self.assertNotIn("phase_constant", source)
+
     def test_program_override_comparison_tracks_only_referenced_sources(self):
         reader = object.__new__(PrimaryLayerDecoder)
         reader.source_table = list(range(128))
