@@ -3064,7 +3064,7 @@
       "id": "C-PC1X-160",
       "title": "Rettifica evidenze sorgente 6",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-141",
         "C-PC1X-159",
@@ -3076,11 +3076,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T06:11:28Z",
       "claimed_at_utc": "2026-12-28T06:11:28Z",
-      "updated_at_utc": "2026-12-28T06:11:28Z",
+      "updated_at_utc": "2026-12-28T06:12:26Z",
       "result_branch": "coordinator/c-pc1x-160-errata",
       "task_start_commit": "5ec6f6a97e7d8919437e887cb72a748b8ab55616",
       "claim_commit": "1a9eaa24eed19d175cea758522c74cdab5bc3c8e",
-      "evidence": "Rettifica nel rapporto, manifest, coda e roadmap; gate in attesa."
+      "evidence": "Self-review. Rettifica C-PC1X-141 visibile in rapporto, manifest, coda e roadmap; traccia originale preservata.",
+      "completed_at_utc": "2026-12-28T06:12:26Z",
+      "result_commit": "10b620776b2f066737e76513f7976c0e266ac253"
     }
   ]
 }
