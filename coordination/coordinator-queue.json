@@ -3241,7 +3241,9 @@
       "claimed_at_utc": "2026-12-28T07:23:45Z",
       "updated_at_utc": "2026-12-28T07:23:45Z",
       "result_branch": "coordinator/c-pc1x-167-fun61-initial",
-      "task_start_commit": "8f9433960c8d6206c06ba152467dbb1ef15e4f64"
+      "task_start_commit": "8f9433960c8d6206c06ba152467dbb1ef15e4f64",
+      "claim_commit": "c97db43575b1b50bd632bcba4874a829924f55b3",
+      "evidence": "Regola iniziale FUN 61 e 65536 confronti signed, gate in attesa."
     }
   ]
 }
