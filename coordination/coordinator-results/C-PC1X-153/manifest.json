@@ -1,0 +1,30 @@
+{
+  "task": "C-PC1X-153",
+  "task_start_commit": "7484163d266d4d4efa42eb6fb41472afb92b6cc8",
+  "claim_commit": "fb1862cf03694605565fe00f07b98a49494cbe57",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "mapped_values_checked": 128,
+    "unmapped_velocity_midi": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-153-velocity-path.md",
+      "storage": "git",
+      "bytes": 450,
+      "sha256": "2fbd0b98f769cfd455ebc0344fb5f16c9b10e87bd0d0925927fd8d68dddfd2f2"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-153/REPORT.md",
+      "storage": "git",
+      "bytes": 2354,
+      "sha256": "6fdd6edaa92e10e5fc667bb9659d5486de6273320e0e89ddaaf8605813a45d68"
+    }
+  ]
+}

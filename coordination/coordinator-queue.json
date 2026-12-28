@@ -1285,7 +1285,9 @@
       "title": "Ridurre letture e duplicazioni nel coordinamento",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-081"],
+      "depends_on": [
+        "C-PC1X-081"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-082-cost-workflow.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-082",
@@ -1302,7 +1304,9 @@
       "title": "Ridurre tempi e scritture del gate",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-082"],
+      "depends_on": [
+        "C-PC1X-082"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-083-gate-costs.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-083",
@@ -1319,7 +1323,9 @@
       "title": "Variabilità dei campi candidati nel corpus factory OS 1.01",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-080"],
+      "depends_on": [
+        "C-PC1X-080"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-084-factory-field-variability.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-084",
@@ -1336,7 +1342,9 @@
       "title": "Co-variazione strutturale fra campi candidati nel corpus factory OS 1.01",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-084"],
+      "depends_on": [
+        "C-PC1X-084"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-085-factory-field-covariation.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-085",
@@ -1353,7 +1361,9 @@
       "title": "Dominio condizionato di DSP1/DSP2 per algoritmo e direzione della dipendenza",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-085"],
+      "depends_on": [
+        "C-PC1X-085"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-086-dsp1-algorithm-conditional-domain.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-086",
@@ -1370,7 +1380,9 @@
       "title": "Supporto per codice e relazione DSP1/DSP2 entro l'algoritmo",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-086"],
+      "depends_on": [
+        "C-PC1X-086"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-087-dsp1-domain-support.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-087",
@@ -1387,7 +1399,9 @@
       "title": "Localizzabilità dei 56 campi dell'atlante nella geometria compatta e variabilità/co-variazione",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-087"],
+      "depends_on": [
+        "C-PC1X-087"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-088-atlas-compact-locatability.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-088",
@@ -1404,7 +1418,9 @@
       "title": "Audit delle mappature compatte residue dell'atlante",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-088"],
+      "depends_on": [
+        "C-PC1X-088"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-089-remaining-atlas-compact-maps.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-089",
@@ -1421,7 +1437,9 @@
       "title": "Riconciliare la mappa compatta AmpEnv/Env Control dopo PC1X-166/172",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-089"],
+      "depends_on": [
+        "C-PC1X-089"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-090-envelope-map-reconciliation.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-090",
@@ -1438,7 +1456,12 @@
       "title": "Ancorare il consumer strutturale del tag 0x20 in OS 1.01",
       "priority": 1,
       "status": "done",
-      "depends_on": ["C-PC1X-090", "PC1X-140", "PC1X-153", "PC1X-154"],
+      "depends_on": [
+        "C-PC1X-090",
+        "PC1X-140",
+        "PC1X-153",
+        "PC1X-154"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-091-os101-envctrl-registration.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-091",
@@ -1455,7 +1478,14 @@
       "title": "Riallineare il focus P0 alle consegne FX",
       "priority": 2,
       "status": "done",
-      "depends_on": ["C-PC1X-091", "PC1X-168", "PC1X-173", "PC1X-174", "PC1X-175", "PC1X-176"],
+      "depends_on": [
+        "C-PC1X-091",
+        "PC1X-168",
+        "PC1X-173",
+        "PC1X-174",
+        "PC1X-175",
+        "PC1X-176"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-092-focus-recommendation-sync.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-092",
@@ -1472,7 +1502,11 @@
       "title": "Consumer statico OS 1.01 del candidato Reverb Time body+60",
       "priority": 1,
       "status": "done",
-      "depends_on": ["PC1X-153", "PC1X-159", "C-PC1X-091"],
+      "depends_on": [
+        "PC1X-153",
+        "PC1X-159",
+        "C-PC1X-091"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-093-os101-fxb-reverb-time-consumer.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-093",
@@ -1489,7 +1523,11 @@
       "title": "Origine OS 1.01 del selettore candidato verso la lookup famiglia 133",
       "priority": 1,
       "status": "done",
-      "depends_on": ["PC1X-106", "PC1X-108", "PC1X-153"],
+      "depends_on": [
+        "PC1X-106",
+        "PC1X-108",
+        "PC1X-153"
+      ],
       "owner": "ChatGPT coordinator",
       "task_file": "coordination/coordinator-tasks/C-PC1X-094-keymap-source-os101.md",
       "result_dir": "coordination/coordinator-results/C-PC1X-094",
@@ -1720,7 +1758,6 @@
       "result_branch": "coordinator/c-pc1x-103-fx-records",
       "task_start_commit": "e4eab3c461432ad8fc66c7cc582630cf16132a20",
       "claim_commit": "40a1e11",
-      "result_commit": "6ce8d21e5396cd6b3d974c5f26172f8e8cd31fdf",
       "result_commit": "1c8f6a7605470f53eb2e42ad098990ecfea68201",
       "evidence": "Self-review. Famiglie 151 e 152, ID 17–21 in entrambe, 10/10 sequenze. Due candidati BE32 per 152/18, nessun consumer dimostrato."
     },
@@ -2877,7 +2914,9 @@
       "claimed_at_utc": "2026-12-28T02:10:09Z",
       "updated_at_utc": "2026-12-28T02:10:09Z",
       "result_branch": "coordinator/c-pc1x-153-velocity-path",
-      "task_start_commit": "7484163d266d4d4efa42eb6fb41472afb92b6cc8"
+      "task_start_commit": "7484163d266d4d4efa42eb6fb41472afb92b6cc8",
+      "claim_commit": "fb1862cf03694605565fe00f07b98a49494cbe57",
+      "evidence": "Ricostruzione statica e verifica esaustiva della tabella, in attesa del gate."
     }
   ]
 }
