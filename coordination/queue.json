@@ -5124,7 +5124,7 @@
       "id": "PC1X-226",
       "title": "Sorgente 66 nel lettore del Program",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-190",
         "PC1X-225"
@@ -5134,10 +5134,16 @@
       "result_dir": "coordination/results/PC1X-226",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T22:48:05Z",
-      "updated_at_utc": "2026-12-28T22:48:05Z",
+      "updated_at_utc": "2026-12-28T22:51:31Z",
       "result_branch": "codex/pc1x-226-source66",
       "task_start_commit": "73a3d12ed150723b810c394b6e055b1acea384c7",
-      "claim_commit": "b25f4b3434863715252746990d09464737e21128"
+      "claim_commit": "b25f4b3434863715252746990d09464737e21128",
+      "completed_at_utc": "2026-12-28T22:51:31Z",
+      "submitted_at_utc": "2026-12-28T22:51:31Z",
+      "result_commit": "a066f7512d0c00f1884ea32675e71b4f52e2fab3",
+      "review_file": "coordination/reviews/PC1X-226.md",
+      "review_note": "Accepted in self-review, non-independent. Four FUN source positions, 416 layers; full gate 12/12.",
+      "evidence": "Sorgente 66 annotata in quattro posizioni, con assunzioni esplicite; gate completo 12/12."
     }
   ]
 }

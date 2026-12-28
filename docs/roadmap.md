@@ -60,6 +60,8 @@ Quattro selettori restituiscono zero nel percorso di aggiornamento ma non sono s
 
 Per questi selettori sono stati individuati gli indirizzi relativi usati a Note On; identità dell'oggetto e writer restano da ancorare. La funzione FUN 61 usa uno di essi come ingresso A in 76 blocchi. Il lettore ne simula la regola iniziale e le due continuazioni con ingressi esplicitamente ipotetici, distinguendo le soglie e conservando ignoti i valori reali e l'attivazione. [Celle Note On](../coordination/coordinator-results/C-PC1X-166/REPORT.md) · [Inizializzazione FUN](../coordination/results/PC1X-223/REPORT.md) · [Continuazioni FUN](../coordination/results/PC1X-224/REPORT.md)
 
+La sorgente FUN 66 è collegata nel modello al ramo interno controller 66 e alla cella `PROGRAM+0xa6`; il lettore mostra il collegamento in quattro posizioni factory. Il valore runtime, la provenienza fisica e la continuità fra eventi restano ignoti. [Prova offline](../coordination/coordinator-results/C-PC1X-190/REPORT.md) · [Lettore](../coordination/results/PC1X-226/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.
