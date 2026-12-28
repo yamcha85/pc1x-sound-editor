@@ -2806,7 +2806,9 @@
       "claimed_at_utc": "2026-12-28T01:31:34Z",
       "updated_at_utc": "2026-12-28T01:31:34Z",
       "result_branch": "coordinator/c-pc1x-150-shape-coefficient",
-      "task_start_commit": "135fc7ee0eafbacde0db46903b4ab0ce2e9d3566"
+      "task_start_commit": "135fc7ee0eafbacde0db46903b4ab0ce2e9d3566",
+      "claim_commit": "81b369ace99fcd9a119f94ca8e9ee994592800a2",
+      "evidence": "Self-review. 4001 ingressi, 14 coefficienti su 19 layer, contrasto 26547 → 26572. Unità fisica aperta."
     }
   ]
 }

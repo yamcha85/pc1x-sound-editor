@@ -1,0 +1,30 @@
+{
+  "task": "C-PC1X-150",
+  "task_start_commit": "135fc7ee0eafbacde0db46903b4ab0ce2e9d3566",
+  "claim_commit": "81b369ace99fcd9a119f94ca8e9ee994592800a2",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "inputs": 4001,
+    "layers": 19,
+    "coefficients": 14
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-150-shape-coefficient.md",
+      "storage": "git",
+      "bytes": 284,
+      "sha256": "064bf9856468ecedf1fd54f9e71304210bddb75c261d1d4ab37ca7d2e1e799d7"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-150/REPORT.md",
+      "storage": "git",
+      "bytes": 2429,
+      "sha256": "09addddea004781175dc09144c0cb5633230c1272c302e4d4c869f4ea86d6d2c"
+    }
+  ]
+}
