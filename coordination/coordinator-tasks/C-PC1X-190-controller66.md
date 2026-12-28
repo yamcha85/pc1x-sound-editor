@@ -1,0 +1,3 @@
+# C-PC1X-190 — Sorgente 66 nel Program factory
+
+ChatGPT coordinator P1. Base 6799551494be0b5f7006a5122af512b57c913eb1. Dipendenza C-PC1X-174. Verificare su PC1X OS1.01 se il selettore FUN 66 del Program 122 layer 2 legge la stessa cella scritta dal dispatcher controller interno 66, con confronto della struttura e controllo negativo. Usare unicamente eventi ipotetici e conservazione scratch esplicita, senza affermare origine fisica, runtime o modificabilità. Budget: un caso reale, un controllo negativo, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
