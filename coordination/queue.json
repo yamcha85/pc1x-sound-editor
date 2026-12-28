@@ -4960,7 +4960,9 @@
       "claimed_at_utc": "2026-12-28T06:53:24Z",
       "updated_at_utc": "2026-12-28T06:53:24Z",
       "result_branch": "codex/pc1x-219-program-override",
-      "task_start_commit": "2c18b34d42d1ec2bd099954129d0dbe17f95b5b7"
+      "task_start_commit": "2c18b34d42d1ec2bd099954129d0dbe17f95b5b7",
+      "claim_commit": "15569ff3f3ca04bf065d2e038b85ca33db16aebd",
+      "evidence": "Simulazione e verifica 16384 coppie; gate in attesa."
     }
   ]
 }

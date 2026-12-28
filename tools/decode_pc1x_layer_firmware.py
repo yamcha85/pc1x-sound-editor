@@ -533,6 +533,22 @@ class PrimaryLayerDecoder(LfoDecoder):
         result["active_on_device"] = "unknown"
         return result
 
+    def simulate_program_overrides(self, input_a, input_b):
+        # C-PC1X-140/161: caller supplies both values under an active override flag.
+        if any(type(value) is not int or not 0 <= value <= 127 for value in (input_a, input_b)):
+            raise ValueError("Program override inputs must be integers in 0..127")
+        t = self.source_table
+        return {
+            "assumption": "override_flag_active_with_explicit_values",
+            "input_origin": "unknown",
+            "runtime_value": "unknown",
+            "input_codes": [input_a, input_b],
+            "source_words": {
+                "10": t[127-input_a], "11": t[input_a],
+                "12": t[127-input_b], "13": t[input_b],
+            },
+        }
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -547,6 +563,8 @@ def main():
                           help="simulate a selected factory curve and input, without assuming MIDI origin")
     velocity.add_argument("--factory-velocity", type=int, metavar="INPUT",
                           help="simulate the factory configuration, not the current device state")
+    parser.add_argument("--program-source-override", type=int, nargs=2, metavar=("A", "B"),
+                        help="simulate explicitly supplied Program override inputs")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
     parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
@@ -564,6 +582,8 @@ def main():
             result["velocity_simulation"] = reader.simulate_velocity(result["limits"], *args.velocity_curve)
         elif args.factory_velocity is not None:
             result["velocity_simulation"] = reader.simulate_factory_velocity(result["limits"], args.factory_velocity)
+        if args.program_source_override is not None:
+            result["program_source_override_simulation"] = reader.simulate_program_overrides(*args.program_source_override)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))

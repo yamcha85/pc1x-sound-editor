@@ -17,6 +17,17 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_program_override_simulation_is_explicit_and_bounded(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        reader.source_table = list(range(-64, 64))
+        result = reader.simulate_program_overrides(0, 127)
+        self.assertEqual({"10": 63, "11": -64, "12": -64, "13": 63}, result["source_words"])
+        self.assertEqual("override_flag_active_with_explicit_values", result["assumption"])
+        self.assertEqual("unknown", result["runtime_value"])
+        for a,b in ((-1, 0), (0, 128), (True, 1), (1.0, 1)):
+            with self.assertRaises(ValueError):
+                reader.simulate_program_overrides(a,b)
+
     def test_program_initial_words_are_conditional_and_scoped(self):
         words = {"10": -10, "11": 10, "12": -20, "13": 20}
         for code in (10, 11, 12, 13):

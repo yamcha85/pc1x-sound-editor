@@ -1,0 +1,31 @@
+{
+  "task": "PC1X-219",
+  "task_start_commit": "2c18b34d42d1ec2bd099954129d0dbe17f95b5b7",
+  "claim_commit": "15569ff3f3ca04bf065d2e038b85ca33db16aebd",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "override_pairs": 16384,
+    "runtime": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-219-program-override.md",
+      "storage": "git",
+      "bytes": 674,
+      "sha256": "a7224f086fb7015574df721cc22f7b7aad3eb374b71cddabbf765e5c8f8df107"
+    },
+    {
+      "path": "coordination/results/PC1X-219/REPORT.md",
+      "storage": "git",
+      "bytes": 1845,
+      "sha256": "09951f0dfe4c1a405208807634bb4d3c586477e448009510f9741d538a31ee3a"
+    }
+  ]
+}
