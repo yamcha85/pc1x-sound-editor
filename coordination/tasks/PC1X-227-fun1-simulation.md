@@ -1,0 +1,3 @@
+# PC1X-227 — Simulazione della somma FUN 1
+
+PC1X Next P1. Base b602c1cf5f7cd80aaf5166965df495156a8cf83f. Dipendenze C-PC1X-191 e PC1X-226. Esporre nel lettore un’opzione locale per simulare la sola word alta iniziale FUN codice 1, con input esplicitamente ipotetici e regola overflow asimmetrica verificata. Rifiutare funzione diversa, dati assenti, numeri e domini invalidi; non attribuire effetti o valori al dispositivo. Test sintetici di estremi, errori e CLI, confronto locale con firmware. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

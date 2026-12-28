@@ -5144,6 +5144,24 @@
       "review_file": "coordination/reviews/PC1X-226.md",
       "review_note": "Accepted in self-review, non-independent. Four FUN source positions, 416 layers; full gate 12/12.",
       "evidence": "Sorgente 66 annotata in quattro posizioni, con assunzioni esplicite; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-227",
+      "title": "Simulazione della somma FUN 1",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-191",
+        "PC1X-226"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-227-fun1-simulation.md",
+      "result_dir": "coordination/results/PC1X-227",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T22:54:02Z",
+      "updated_at_utc": "2026-12-28T22:54:02Z",
+      "result_branch": "codex/pc1x-227-fun1-simulation",
+      "task_start_commit": "b602c1cf5f7cd80aaf5166965df495156a8cf83f"
     }
   ]
 }
