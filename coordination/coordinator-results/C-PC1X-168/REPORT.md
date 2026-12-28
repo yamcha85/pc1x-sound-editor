@@ -51,3 +51,5 @@ assert step('high',12288,1) == ('low',None)
 assert step('high',12289,1) == ('high',None)
 print('signed inputs',65536,'thresholds',2)
 ```
+
+Gate documentale 3/3 PASS su 0061e9bccc37c320b73859cd0a596f38200af562. Suite completa e Android NOT RUN.

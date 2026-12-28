@@ -3251,7 +3251,7 @@
       "id": "C-PC1X-168",
       "title": "Continuazioni della funzione 61",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-167"
       ],
@@ -3261,11 +3261,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:30:07Z",
       "claimed_at_utc": "2026-12-28T07:30:07Z",
-      "updated_at_utc": "2026-12-28T07:30:07Z",
+      "updated_at_utc": "2026-12-28T07:31:26Z",
       "result_branch": "coordinator/c-pc1x-168-fun61-continuations",
       "task_start_commit": "8a806b2761c08fa6c528f66f4fad96001963a02a",
       "claim_commit": "f4fc7189afde5b5a1c0070f43c7923d84a744156",
-      "evidence": "Due continuazioni e soglie signed, gate in attesa."
+      "evidence": "Self-review. Due continuazioni, soglie signed inclusive e copia long; puntatori e attivazione runtime aperti.",
+      "completed_at_utc": "2026-12-28T07:31:26Z",
+      "result_commit": "0061e9bccc37c320b73859cd0a596f38200af562"
     }
   ]
 }
