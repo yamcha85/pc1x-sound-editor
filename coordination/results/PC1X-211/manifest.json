@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-211",
+  "task_start_commit": "88d3adcc7afffbdabea66d2a6c60d2f1ea37dde3",
+  "claim_commit": "9784f284c98b55c26b810d5a0e1731d10f680382",
+  "tested_source_commit": "93fffbfd5a2e576747e6d83aae1a43043709df9e",
+  "result_commit": "93fffbfd5a2e576747e6d83aae1a43043709df9e",
+  "branch": "codex/pc1x-211-envelope-time-fallback",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "38 alternate words across 416 layers",
+    "equivalence": "All other output unchanged",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base 88d3adcc7afffbdabea66d2a6c60d2f1ea37dde3",
+    "python": "603 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-6i794nzx",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-211-envelope-time-fallback.md",
+      "storage": "git",
+      "bytes": 331,
+      "sha256": "065ab613d13ac03a76040f13236a272751d9795a7efa1246fd5339feddcf88f5"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 18812,
+      "sha256": "52e4f1a76deb7f8462fded9ef9f1b5aba2faca948e707f075819cbde8bdc5ec4"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 10165,
+      "sha256": "3f9724af04f75a76d5b9cd7ad85e8a09a842df02368f29bd8e8c22d3bebfb985"
+    },
+    {
+      "path": "coordination/results/PC1X-211/REPORT.md",
+      "storage": "git",
+      "bytes": 2765,
+      "sha256": "cf56a748c5b89e6d0aff6c4290fcfc25a91d74fb977f8cb32dd19d56f4639853"
+    },
+    {
+      "path": "coordination/reviews/PC1X-211.md",
+      "storage": "git",
+      "bytes": 140,
+      "sha256": "5723b853a18d16b166a3a4ba1ec4670f6b6561b55242f4dd442b04232e179a80"
+    }
+  ]
+}

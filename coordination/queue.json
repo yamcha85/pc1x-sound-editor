@@ -4713,7 +4713,7 @@
       "id": "PC1X-211",
       "title": "Tabella alternativa dei tempi inviluppo",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-210",
         "C-PC1X-133"
@@ -4723,9 +4723,15 @@
       "result_dir": "coordination/results/PC1X-211",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T01:42:59Z",
-      "updated_at_utc": "2026-12-28T01:42:59Z",
+      "updated_at_utc": "2026-12-28T01:46:06Z",
       "result_branch": "codex/pc1x-211-envelope-time-fallback",
-      "task_start_commit": "88d3adcc7afffbdabea66d2a6c60d2f1ea37dde3"
+      "task_start_commit": "88d3adcc7afffbdabea66d2a6c60d2f1ea37dde3",
+      "completed_at_utc": "2026-12-28T01:46:06Z",
+      "submitted_at_utc": "2026-12-28T01:46:06Z",
+      "claim_commit": "9784f284c98b55c26b810d5a0e1731d10f680382",
+      "result_commit": "93fffbfd5a2e576747e6d83aae1a43043709df9e",
+      "review_file": "coordination/reviews/PC1X-211.md",
+      "review_note": "Accepted in self-review, non-independent. 38 alternate envelope words, full gate 12/12 on 93fffbf."
     }
   ]
 }
