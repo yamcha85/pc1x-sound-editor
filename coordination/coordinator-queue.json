@@ -2959,7 +2959,9 @@
       "claimed_at_utc": "2026-12-28T02:22:43Z",
       "updated_at_utc": "2026-12-28T02:22:43Z",
       "result_branch": "coordinator/c-pc1x-155-note-event",
-      "task_start_commit": "6a454699c847663c66774de78dc1c3bdd93e08c3"
+      "task_start_commit": "6a454699c847663c66774de78dc1c3bdd93e08c3",
+      "claim_commit": "8de264400334c8d7e3aeffcb217422fe820f6f17",
+      "evidence": "Rami evento e chiamate confrontati, gate in attesa."
     }
   ]
 }

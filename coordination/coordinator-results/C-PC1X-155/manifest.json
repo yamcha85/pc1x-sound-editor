@@ -1,0 +1,30 @@
+{
+  "task": "C-PC1X-155",
+  "task_start_commit": "6a454699c847663c66774de78dc1c3bdd93e08c3",
+  "claim_commit": "8de264400334c8d7e3aeffcb217422fe820f6f17",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "event_branches": 7,
+    "physical_origin": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-155-note-event.md",
+      "storage": "git",
+      "bytes": 418,
+      "sha256": "28b308b1afd358e6d5b87e3f6b3baf851cf89eedfc48a7917692956881e5da71"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-155/REPORT.md",
+      "storage": "git",
+      "bytes": 2406,
+      "sha256": "4d3aab95f64e485028566b2fb6bf1f3ae835a180cbdb44f59fb2f673d38ad367"
+    }
+  ]
+}
