@@ -4994,6 +4994,24 @@
       "result_commit": "e5025e5ca510ccabfa56dbb06eea709178bdf70a",
       "review_file": "coordination/reviews/PC1X-220.md",
       "review_note": "Accepted in self-review, non-independent. Conditional comparison across 172 source positions and 416 layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-221",
+      "title": "Costanti di sorgente per fase",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-164",
+        "PC1X-220"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-221-phase-constants.md",
+      "result_dir": "coordination/results/PC1X-221",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T07:07:27Z",
+      "updated_at_utc": "2026-12-28T07:07:27Z",
+      "result_branch": "codex/pc1x-221-phase-constants",
+      "task_start_commit": "b9b16393d72afab5d30670915e3d2c27f6ceec0c"
     }
   ]
 }

@@ -1,0 +1,3 @@
+# PC1X-221 — Costanti di sorgente per fase
+
+PC1X Next P1. Base b9b16393d72afab5d30670915e3d2c27f6ceec0c. Dipendenze C-PC1X-164 e PC1X-220. Esporre nei dettagli sorgente le word costanti riconosciute soltanto nella tabella di aggiornamento, mantenendo esplicitamente ignoto il valore Note On e senza classificare la sorgente come costante universale. Estrarre dalle tabelle dell'immagine verificata; coprire note-on non letterale, costanti comuni e selettori estranei. Confrontare i 416 layer, le 88 posizioni e tutti i risultati precedenti. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica o scrittura.
