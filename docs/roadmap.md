@@ -58,6 +58,8 @@ La simulazione collega il confronto iniziale/ipotetico alle sorgenti del layer: 
 
 Quattro selettori restituiscono zero nel percorso di aggiornamento ma non sono stati risolti con una lettura letterale nel percorso Note On. Il lettore distingue le due fasi per 88 posizioni; il prossimo ostacolo è stabilire la provenienza e il valore delle celle lette a Note On, senza presumere che siano zero. [Verifica delle tabelle](../coordination/coordinator-results/C-PC1X-164/REPORT.md) · [Lettore](../coordination/results/PC1X-221/REPORT.md)
 
+Per questi selettori sono stati individuati gli indirizzi relativi usati a Note On; identità dell'oggetto e writer restano da ancorare. La funzione FUN 61 usa uno di essi come ingresso A in 76 blocchi. Il lettore ne simula la regola iniziale e le due continuazioni con ingressi esplicitamente ipotetici, distinguendo le soglie e conservando ignoti i valori reali e l'attivazione. [Celle Note On](../coordination/coordinator-results/C-PC1X-166/REPORT.md) · [Inizializzazione FUN](../coordination/results/PC1X-223/REPORT.md) · [Continuazioni FUN](../coordination/results/PC1X-224/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.
