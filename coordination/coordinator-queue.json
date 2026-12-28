@@ -3006,7 +3006,9 @@
       "claimed_at_utc": "2026-12-28T05:48:02Z",
       "updated_at_utc": "2026-12-28T05:48:02Z",
       "result_branch": "coordinator/c-pc1x-157-factory-velocity",
-      "task_start_commit": "226fcf24daad4bd2004520846337b843cb430331"
+      "task_start_commit": "226fcf24daad4bd2004520846337b843cb430331",
+      "claim_commit": "80e58bc369c155cc9a6232d348cc5dab5003c969",
+      "evidence": "Selettore factory e replay 128 valori confrontati, gate in attesa."
     }
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "task": "C-PC1X-157",
+  "task_start_commit": "226fcf24daad4bd2004520846337b843cb430331",
+  "claim_commit": "80e58bc369c155cc9a6232d348cc5dab5003c969",
+  "results": {
+    "independent_review": false,
+    "factory_curve_id": 1,
+    "verified_entries": 128,
+    "runtime_curve": "unknown",
+    "editing_authorized": false
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-157-factory-velocity.md",
+      "storage": "git",
+      "bytes": 1160,
+      "sha256": "781be72aa568bee89fac2809af61541960484a8afd3f708c40e0bca30a0fd8eb"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-157/REPORT.md",
+      "storage": "git",
+      "bytes": 3061,
+      "sha256": "f08bb74612271002fc4f2c4b1b56678ce41b3d2489e13886f1d81cc556b1af2b"
+    }
+  ]
+}
