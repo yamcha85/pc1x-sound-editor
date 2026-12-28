@@ -3722,7 +3722,8 @@
       "claimed_at_utc": "2026-12-28T22:24:05Z",
       "updated_at_utc": "2026-12-28T22:24:05Z",
       "result_branch": "coordinator/c-pc1x-188-voice-counter",
-      "task_start_commit": "99235c6f38da415ae89e36a2feddfc65e370d6a3"
+      "task_start_commit": "99235c6f38da415ae89e36a2feddfc65e370d6a3",
+      "claim_commit": "cded349e53caca8b7de81c334dfccefbc0ba44b8"
     }
   ]
 }

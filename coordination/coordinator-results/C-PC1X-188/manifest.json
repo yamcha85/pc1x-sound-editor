@@ -1,0 +1,41 @@
+{
+  "task": "C-PC1X-188",
+  "task_start_commit": "99235c6f38da415ae89e36a2feddfc65e370d6a3",
+  "claim_commit": "cded349e53caca8b7de81c334dfccefbc0ba44b8",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "synthetic_flags": [
+      0,
+      1,
+      2
+    ],
+    "synthetic_initial_counter": 0,
+    "counter_write_site": 522904,
+    "next_uninitialized_site": 522910,
+    "next_voice_offset": 44,
+    "candidate_writer": 203654,
+    "anchored_fun_consumer": "NOT OBSERVED",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-188-voice-counter.md",
+      "storage": "git",
+      "bytes": 680,
+      "sha256": "99d70ed9c6f45c50af87d9e59997e82fdb7a8eb16c262ef1f159808a7c58a2c8"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-188/REPORT.md",
+      "storage": "git",
+      "bytes": 1682,
+      "sha256": "7e7ee5fb3258b0e8c318f49e81f60f41f8f297db1952ff2945755d6237681021"
+    }
+  ]
+}
