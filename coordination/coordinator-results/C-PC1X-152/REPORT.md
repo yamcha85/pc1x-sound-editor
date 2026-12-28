@@ -55,3 +55,5 @@ print({i:counts[i] for i in [1,2,3,4,9,13,29]})
 assert counts[13]>0
 
 ```
+
+Gate documentale 3/3 PASS su 4fa3f46a6227c69692246a5fe156d3ee1a9c1f75. Suite completa e Android NOT RUN.
