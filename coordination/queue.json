@@ -4816,6 +4816,24 @@
       "result_commit": "911bb00c5b8aa750ac8ab67aed8769874883c075",
       "review_file": "coordination/reviews/PC1X-213.md",
       "review_note": "Accepted in self-review, non-independent. Eight classes and 416 layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-214",
+      "title": "Simulazione della curva di dinamica",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-213",
+        "C-PC1X-154"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-214-velocity-curve-simulation.md",
+      "result_dir": "coordination/results/PC1X-214",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T02:18:21Z",
+      "updated_at_utc": "2026-12-28T02:18:21Z",
+      "result_branch": "codex/pc1x-214-velocity-curve-simulation",
+      "task_start_commit": "8fc15ffa2820067f8f1314d871a47f57093e0be0"
     }
   ]
 }
