@@ -1,0 +1,35 @@
+{
+  "task": "C-PC1X-183",
+  "task_start_commit": "dbf920099a903086ded4313aab9985da3808f4c7",
+  "claim_commit": "d226a2351db84616a6f17b70a70aed840542f367",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "program_pointer_writer": 522098,
+    "program_pointer_reader": 549216,
+    "uninitialized_program_offset": 44,
+    "flag_read_site": 549220,
+    "flag_initialization": "unverified",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-183-program-flag-origin.md",
+      "storage": "git",
+      "bytes": 581,
+      "sha256": "beb1c121cd32071e7fc1c4895714794922b142059e4bcc911afa0fdadc1c0355"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-183/REPORT.md",
+      "storage": "git",
+      "bytes": 2251,
+      "sha256": "1ef94d4c6ffa1fa436b43a2e11755dc22879b30bda66b7a4da2160b2f34e727f"
+    }
+  ]
+}

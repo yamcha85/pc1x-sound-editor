@@ -3612,7 +3612,9 @@
       "claimed_at_utc": "2026-12-28T22:06:41Z",
       "updated_at_utc": "2026-12-28T22:06:41Z",
       "result_branch": "coordinator/c-pc1x-183-program-flag-origin",
-      "task_start_commit": "dbf920099a903086ded4313aab9985da3808f4c7"
+      "task_start_commit": "dbf920099a903086ded4313aab9985da3808f4c7",
+      "claim_commit": "d226a2351db84616a6f17b70a70aed840542f367",
+      "evidence": "Puntatore identificato come PROGRAM nel replay; inizializzazione del flag +0x2c non dimostrata."
     }
   ]
 }
