@@ -5024,7 +5024,7 @@
       "id": "PC1X-222",
       "title": "Celle Note On delle sorgenti per fase",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-166",
         "PC1X-221"
@@ -5034,11 +5034,16 @@
       "result_dir": "coordination/results/PC1X-222",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T07:18:57Z",
-      "updated_at_utc": "2026-12-28T07:18:57Z",
+      "updated_at_utc": "2026-12-28T07:23:04Z",
       "result_branch": "codex/pc1x-222-note-on-cells",
       "task_start_commit": "77f36a365268914f40eeedb17ba027852ecad9b1",
       "claim_commit": "fa41fb2b3c46e161dc97f9b25498e5c237d0e8aa",
-      "evidence": "Celle Note On in 88 posizioni e 416 layer; gate in attesa."
+      "evidence": "Celle Note On in 88 posizioni e 416 layer; gate in attesa.",
+      "completed_at_utc": "2026-12-28T07:23:04Z",
+      "submitted_at_utc": "2026-12-28T07:23:04Z",
+      "result_commit": "0550a3419c2c597f7a939ccc7fac895cbcf53505",
+      "review_file": "coordination/reviews/PC1X-222.md",
+      "review_note": "Accepted in self-review, non-independent. Four note-on cell offsets, 88 positions and 416 layers; full gate 12/12."
     }
   ]
 }

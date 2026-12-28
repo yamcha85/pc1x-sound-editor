@@ -49,3 +49,5 @@ for pi,program in enumerate(a.programs,1):
 assert n == 416 and dict(c) == {96:76,120:2,252:10}
 print(n,sum(c.values()),dict(c))
 ```
+
+Gate completo 12/12 PASS su 0550a3419c2c597f7a939ccc7fac895cbcf53505: 613 test Python, 2 skip, test JVM e build Android PASS.
