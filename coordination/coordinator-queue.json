@@ -2936,7 +2936,9 @@
       "claimed_at_utc": "2026-12-28T02:16:30Z",
       "updated_at_utc": "2026-12-28T02:16:30Z",
       "result_branch": "coordinator/c-pc1x-154-velocity-curves",
-      "task_start_commit": "b75222544bee2963ad3cda53be01e996c9c732e4"
+      "task_start_commit": "b75222544bee2963ad3cda53be01e996c9c732e4",
+      "claim_commit": "4cae6726933eece49953fea6a9ed15611c664ca1",
+      "evidence": "Dieci oggetti e replay, gate in attesa."
     }
   ]
 }

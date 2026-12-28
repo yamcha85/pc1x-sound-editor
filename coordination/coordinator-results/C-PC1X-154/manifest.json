@@ -1,0 +1,31 @@
+{
+  "task": "C-PC1X-154",
+  "task_start_commit": "b75222544bee2963ad3cda53be01e996c9c732e4",
+  "claim_commit": "4cae6726933eece49953fea6a9ed15611c664ca1",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "factory_curves": 10,
+    "values_per_curve": 128,
+    "active_curve": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-154-velocity-curves.md",
+      "storage": "git",
+      "bytes": 442,
+      "sha256": "6d6daf735af1591a539c4f79d67e592af8f44ddd1845783dc6fbff7f375c1e1b"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-154/REPORT.md",
+      "storage": "git",
+      "bytes": 3361,
+      "sha256": "b0d1072926dba2a7c0f7451204aaff67c463d9c3156ddf6ee539dda84bd482e3"
+    }
+  ]
+}
