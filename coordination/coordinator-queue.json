@@ -3319,6 +3319,25 @@
       "evidence": "Self-review. Writer firmware e controllo sintetico nel replay OS2.02; percorso OS1.01 e valore reale non dimostrati.",
       "completed_at_utc": "2026-12-28T07:41:10Z",
       "result_commit": "54125153171511315d7c998e48846caf356f5f69"
+    },
+    {
+      "id": "C-PC1X-171",
+      "title": "Fattibilità replay Note On OS 1.01",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-170",
+        "PC1X-153"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-171-os101-replay.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-171",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T07:42:33Z",
+      "claimed_at_utc": "2026-12-28T07:42:33Z",
+      "updated_at_utc": "2026-12-28T07:42:33Z",
+      "result_branch": "coordinator/c-pc1x-171-os101-replay",
+      "task_start_commit": "9a3bbadead8e4a552ed0d343acdcaf9b78075804"
     }
   ]
 }
