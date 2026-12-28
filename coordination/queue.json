@@ -4866,6 +4866,26 @@
       "result_commit": "8e0453765c19a4f1a74b05c968efdd7b1fee1cf0",
       "review_file": "coordination/reviews/PC1X-215.md",
       "review_note": "Accepted in self-review, non-independent. Factory curve, 416 layers and 2080 cases; full gate 12/12."
+    },
+    {
+      "id": "PC1X-216",
+      "title": "Sorgenti LFO e FUN",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-212",
+        "PC1X-215",
+        "C-PC1X-128",
+        "C-PC1X-129"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-216-modulation-sources.md",
+      "result_dir": "coordination/results/PC1X-216",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T05:54:04Z",
+      "updated_at_utc": "2026-12-28T05:54:04Z",
+      "result_branch": "codex/pc1x-216-modulation-sources",
+      "task_start_commit": "7fea41020ce8549391cb883b546fd1e99ff477c1"
     }
   ]
 }

@@ -1,0 +1,3 @@
+# PC1X-216 — Sorgenti LFO e FUN
+
+PC1X Next P1. Base 7fea41020ce8549391cb883b546fd1e99ff477c1. Dipendenze C-PC1X-128, C-PC1X-129, C-PC1X-144, C-PC1X-152 e PC1X-212. Esprimere singolarmente le associazioni già verificate dei selettori LFO e FUN alle celle controller e alle costanti, riusando la stessa base di tabella e lo stesso modello del lettore per pitch e DSP. Conservare codici e risultati esistenti, marcare ancora ignoti il segnale istantaneo e i rami condizionali. Verificare assenti, non risolti, valori costanti, i 416 layer e parità degli altri campi; un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica o scrittura.
