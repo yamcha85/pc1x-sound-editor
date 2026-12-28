@@ -3347,7 +3347,7 @@
       "id": "C-PC1X-172",
       "title": "Casi indipendenti Note On OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-171",
         "C-PC1X-167",
@@ -3359,11 +3359,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:52:53Z",
       "claimed_at_utc": "2026-12-28T07:52:53Z",
-      "updated_at_utc": "2026-12-28T07:52:53Z",
+      "updated_at_utc": "2026-12-28T07:54:50Z",
       "result_branch": "coordinator/c-pc1x-172-noteon-holdouts",
       "task_start_commit": "8e4bd1447af71b219bcf0695d7c9f1bfe0be5778",
       "claim_commit": "5d2e735bd3d3bb8c3e5cd3f81f2e752d37d95dd3",
-      "evidence": "Tre layer e tre controlli OS1.01, FUN2–4 raggiunti; gate in attesa."
+      "evidence": "Self-review. Tre holdout OS1.01 e relativi controlli: sorgente 96 inizializzata dal firmware nel modello; hardware non testato.",
+      "completed_at_utc": "2026-12-28T07:54:50Z",
+      "result_commit": "b5e13cb16f25ff9d7bedbe0f3d9cbf7ee2f22d9e"
     }
   ]
 }

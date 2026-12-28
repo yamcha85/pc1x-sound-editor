@@ -108,3 +108,5 @@ for program,fun in ((1,2),(3,3),(21,4)):
  except machine.ReplayStop as exc:
   print('case',program,fun,'STOP',str(exc),flush=True)
 ```
+
+Gate documentale 3/3 PASS su b5e13cb16f25ff9d7bedbe0f3d9cbf7ee2f22d9e. Suite completa e Android NOT RUN.
