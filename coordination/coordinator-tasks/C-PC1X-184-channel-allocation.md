@@ -1,0 +1,3 @@
+# C-PC1X-184 — Inizializzazione della struttura canale
+
+ChatGPT coordinator P1. Base da12dad6acf45cac5f90e20cdca4f172202817df. Dipendenza C-PC1X-183. Tracciare percorso firmware di allocazione della struttura canale e inizializzazione del byte +0x2c; risalire al callback allocatore e alle routine chiamate. Se esiste un inizializzatore del byte eseguibile e ancorato, provarlo offline sullo stesso oggetto; altrimenti registrare il limite. Budget: un percorso di allocazione, due routine di reset, un callback e un replay solo se giustificato, massimo due correzioni. Non inventare contenuti di memoria o dichiarare lo stato della tastiera. Report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

@@ -3617,6 +3617,24 @@
       "evidence": "Self-review. PROGRAM+0x2c non inizializzato; origine del valore ancora da provare.",
       "completed_at_utc": "2026-12-28T22:08:07Z",
       "result_commit": "f597dc1dbe14c2963475e48b648dc696b79805f2"
+    },
+    {
+      "id": "C-PC1X-184",
+      "title": "Inizializzazione della struttura canale",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-183"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-184-channel-allocation.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-184",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T22:09:26Z",
+      "claimed_at_utc": "2026-12-28T22:09:26Z",
+      "updated_at_utc": "2026-12-28T22:09:26Z",
+      "result_branch": "coordinator/c-pc1x-184-channel-allocation",
+      "task_start_commit": "da12dad6acf45cac5f90e20cdca4f172202817df"
     }
   ]
 }
