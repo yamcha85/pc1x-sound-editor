@@ -2788,6 +2788,25 @@
       "evidence": "Self-review. Tabella verificata su 19 layer, contrasto 3850 → 3900. Unità e dominio aperti.",
       "completed_at_utc": "2026-12-28T01:26:06Z",
       "result_commit": "8174837bff24094c21cc09b54249097b16d70fc0"
+    },
+    {
+      "id": "C-PC1X-150",
+      "title": "Coefficiente del modulo shape",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-208",
+        "C-PC1X-149"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-150-shape-coefficient.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-150",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T01:31:34Z",
+      "claimed_at_utc": "2026-12-28T01:31:34Z",
+      "updated_at_utc": "2026-12-28T01:31:34Z",
+      "result_branch": "coordinator/c-pc1x-150-shape-coefficient",
+      "task_start_commit": "135fc7ee0eafbacde0db46903b4ab0ce2e9d3566"
     }
   ]
 }
