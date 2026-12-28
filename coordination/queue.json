@@ -5061,7 +5061,9 @@
       "claimed_at_utc": "2026-12-28T07:25:51Z",
       "updated_at_utc": "2026-12-28T07:25:51Z",
       "result_branch": "codex/pc1x-223-fun61-initial",
-      "task_start_commit": "70651619cdc52b84d035f20cb685f353c7007fc9"
+      "task_start_commit": "70651619cdc52b84d035f20cb685f353c7007fc9",
+      "claim_commit": "bd4ff3cacb691a5bcfb58a9af105a5afa1b3dbaf",
+      "evidence": "Simulazione FUN 61 su 78 blocchi, gate in attesa."
     }
   ]
 }

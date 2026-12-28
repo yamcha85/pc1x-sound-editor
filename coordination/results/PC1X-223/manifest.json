@@ -1,0 +1,32 @@
+{
+  "task": "PC1X-223",
+  "task_start_commit": "70651619cdc52b84d035f20cb685f353c7007fc9",
+  "claim_commit": "bd4ff3cacb691a5bcfb58a9af105a5afa1b3dbaf",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "function_blocks": 78,
+    "simulations": 312,
+    "runtime": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-223-fun61-initial.md",
+      "storage": "git",
+      "bytes": 689,
+      "sha256": "a8f141b9e551ff65fbbf64887e2350d85fa4f1f7d3941455d2915355609c8b98"
+    },
+    {
+      "path": "coordination/results/PC1X-223/REPORT.md",
+      "storage": "git",
+      "bytes": 2271,
+      "sha256": "18f82e9862cab05713550b77329889c851d380525781d309894418ebe421b354"
+    }
+  ]
+}

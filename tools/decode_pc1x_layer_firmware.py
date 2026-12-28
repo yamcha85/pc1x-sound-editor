@@ -591,6 +591,24 @@ class PrimaryLayerDecoder(LfoDecoder):
             },
         }
 
+    def simulate_fun61_initial(self, layer, number, input_a, input_b):
+        # C-PC1X-167: only the high word of the initial write is resolved.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        item = layer.get(f"fun{number}", {})
+        if item.get("function_code") != 61:
+            raise ValueError("FUN simulation requires a present function 61")
+        return {
+            "fun": number, "function_code": 61,
+            "assumption": "selected_fun_initial_handler_runs",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "initial_high_word_signed": input_b if input_a >= 16384 else 0,
+            "initial_low_word": None, "branch_activation": "unknown",
+            "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
     def compare_program_overrides(self, layer, input_a, input_b):
         simulation = self.simulate_program_overrides(input_a, input_b)
         initial = layer["program_sources"]["words_without_external_override"]
@@ -639,6 +657,8 @@ def main():
                           help="simulate the factory configuration, not the current device state")
     parser.add_argument("--program-source-override", type=int, nargs=2, metavar=("A", "B"),
                         help="simulate explicitly supplied Program override inputs")
+    parser.add_argument("--fun-initial", type=int, nargs=3, metavar=("FUN", "A", "B"),
+                        help="simulate function 61 initial high word with hypothetical signed inputs")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
     parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
@@ -659,6 +679,8 @@ def main():
         if args.program_source_override is not None:
             result["program_source_override_simulation"] = reader.compare_program_overrides(
                 result, *args.program_source_override)
+        if args.fun_initial is not None:
+            result["fun_initial_simulation"] = reader.simulate_fun61_initial(result, *args.fun_initial)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))

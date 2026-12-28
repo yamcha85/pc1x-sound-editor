@@ -19,6 +19,21 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun61_initial_simulation_is_bounded_and_conditional(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        layer = {"fun1": {"function_code": 61}, "fun2": {"status": "absent"},
+                 "fun3": {"function_code": 1}}
+        for a,b,expected in ((16383, 100, 0), (16384, 100, 100),
+                             (-32768, -1, 0), (32767, -32768, -32768)):
+            result = reader.simulate_fun61_initial(layer, 1, a, b)
+            self.assertEqual(expected, result["initial_high_word_signed"])
+            self.assertIsNone(result["initial_low_word"])
+            self.assertEqual("unknown", result["branch_activation"])
+        for number,a,b in ((0, 0, 0), (5, 0, 0), (2, 0, 0), (3, 0, 0),
+                           (1, -32769, 0), (1, 0, 32768), (1, True, 0)):
+            with self.assertRaises(ValueError):
+                reader.simulate_fun61_initial(layer, number, a, b)
+
     def test_note_on_cells_require_verified_slot_shape(self):
         data = bytearray(177350)
         pos = 175302 + 8*96
