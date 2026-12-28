@@ -1,0 +1,40 @@
+{
+  "task": "C-PC1X-186",
+  "task_start_commit": "3783fc6d1f95603d79597adbf0b2b72e0b678dfd",
+  "claim_commit": "b95dbb10309d79c43708ca8202732080031dec66",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "synthetic_flags": [
+      0,
+      1,
+      2
+    ],
+    "callback_writer": 546336,
+    "callback_target": 546350,
+    "common_next_site": 546438,
+    "replay_stop": "unsupported index register",
+    "anchored_fun_consumer": "NOT OBSERVED",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-186-native-callback.md",
+      "storage": "git",
+      "bytes": 641,
+      "sha256": "47e0b6a4701a105e3ae76bd52a91aa9bc6d70522ed9265ec541e954a56e83eb7"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-186/REPORT.md",
+      "storage": "git",
+      "bytes": 20498,
+      "sha256": "19ee00b661cddb43968dea8b106ab185b7b50deda3afefb9e3858377e9d9dc71"
+    }
+  ]
+}

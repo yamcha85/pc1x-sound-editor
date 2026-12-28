@@ -3678,7 +3678,8 @@
       "claimed_at_utc": "2026-12-28T22:16:54Z",
       "updated_at_utc": "2026-12-28T22:16:54Z",
       "result_branch": "coordinator/c-pc1x-186-native-callback",
-      "task_start_commit": "3783fc6d1f95603d79597adbf0b2b72e0b678dfd"
+      "task_start_commit": "3783fc6d1f95603d79597adbf0b2b72e0b678dfd",
+      "claim_commit": "b95dbb10309d79c43708ca8202732080031dec66"
     }
   ]
 }
