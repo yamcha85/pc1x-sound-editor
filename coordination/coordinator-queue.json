@@ -2992,7 +2992,7 @@
       "id": "C-PC1X-157",
       "title": "Curva dinamica della configurazione factory",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-154",
         "C-PC1X-155",
@@ -3004,11 +3004,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T05:48:02Z",
       "claimed_at_utc": "2026-12-28T05:48:02Z",
-      "updated_at_utc": "2026-12-28T05:48:02Z",
+      "updated_at_utc": "2026-12-28T05:49:06Z",
       "result_branch": "coordinator/c-pc1x-157-factory-velocity",
       "task_start_commit": "226fcf24daad4bd2004520846337b843cb430331",
       "claim_commit": "80e58bc369c155cc9a6232d348cc5dab5003c969",
-      "evidence": "Selettore factory e replay 128 valori confrontati, gate in attesa."
+      "evidence": "Self-review. Configurazione factory seleziona curva 1; replay identico sui 128 valori; curva runtime ignota.",
+      "completed_at_utc": "2026-12-28T05:49:06Z",
+      "result_commit": "da88e51b2259b312c3ace0503493b98fa3238dd4"
     }
   ]
 }

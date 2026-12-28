@@ -44,3 +44,5 @@ v = PrimaryLayerDecoder(d,p).velocity_curves[1]
 assert v == list(range(128))
 print('factory curve',word(d,rec(rs,16)), 'identity entries',len(v))
 ```
+
+Gate documentale 3/3 PASS su da88e51b2259b312c3ace0503493b98fa3238dd4. Suite completa e Android NOT RUN.
