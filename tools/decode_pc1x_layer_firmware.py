@@ -138,6 +138,14 @@ def _source(code):
             "other_paths": "unresolved",
             "runtime_value": "unknown",
         }
+    # C-PC1X-174. Cross-event identity and retention were assumed in the replay.
+    if code == 67:
+        result["controller_note_on_path"] = {
+            "dispatcher_controller": 67, "cell_offset": 0xa8,
+            "same_channel": "required_not_verified",
+            "retention_between_events": "unverified",
+            "physical_origin": "unknown", "runtime_value": "unknown",
+        }
     return result
 
 

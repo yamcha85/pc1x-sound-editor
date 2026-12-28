@@ -5111,7 +5111,9 @@
       "claimed_at_utc": "2026-12-28T21:39:16Z",
       "updated_at_utc": "2026-12-28T21:39:16Z",
       "result_branch": "codex/pc1x-225-controller67-source",
-      "task_start_commit": "9b8ad9dbf51db9beac9ef2524af28fa128745bff"
+      "task_start_commit": "9b8ad9dbf51db9beac9ef2524af28fa128745bff",
+      "claim_commit": "831dbbb0a34106ad974b1009e69ce6e2feb1a517",
+      "evidence": "Sorgente 67 annotata in 78 posizioni; gate in attesa."
     }
   ]
 }

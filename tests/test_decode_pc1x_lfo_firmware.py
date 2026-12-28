@@ -19,6 +19,17 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_controller_67_note_on_path_keeps_cross_event_assumptions_explicit(self):
+        source = _source(67)
+        self.assertEqual("unknown", source["meaning"])
+        self.assertEqual({"dispatcher_controller": 67, "cell_offset": 168,
+                          "same_channel": "required_not_verified",
+                          "retention_between_events": "unverified",
+                          "physical_origin": "unknown", "runtime_value": "unknown"},
+                         source["controller_note_on_path"])
+        for code in (66, 68):
+            self.assertNotIn("controller_note_on_path", _source(code))
+
     def test_fun61_step_simulation_uses_hysteresis_and_keeps_unknown_low_word(self):
         reader = object.__new__(PrimaryLayerDecoder)
         layer = {"fun1": {"function_code": 61}, "fun2": {"status": "absent"}}

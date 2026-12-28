@@ -1,0 +1,32 @@
+{
+  "task": "PC1X-225",
+  "task_start_commit": "9b8ad9dbf51db9beac9ef2524af28fa128745bff",
+  "claim_commit": "831dbbb0a34106ad974b1009e69ce6e2feb1a517",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "source_positions": 78,
+    "retention": "unverified",
+    "runtime": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-225-controller67-source.md",
+      "storage": "git",
+      "bytes": 682,
+      "sha256": "b6fd1e58576ef6ec24df2f38f7b4daa6ee1d8999792d15e924ac485c9d6a188f"
+    },
+    {
+      "path": "coordination/results/PC1X-225/REPORT.md",
+      "storage": "git",
+      "bytes": 2737,
+      "sha256": "51aa06123e1253cac78b9a3e9b543c3100c325640b9e10e4e3f3d00a1e60b0b3"
+    }
+  ]
+}
