@@ -4685,6 +4685,23 @@
       "result_commit": "e9c270245ed02eb249dde0532fa1bd0d953515ae",
       "review_file": "coordination/reviews/PC1X-209.md",
       "review_note": "Accepted in self-review, non-independent. 4003 inputs and 416 layers, full gate 12/12 on e9c2702."
+    },
+    {
+      "id": "PC1X-210",
+      "title": "Modulazione shape nel lettore",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-209"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-210-shape-modulation.md",
+      "result_dir": "coordination/results/PC1X-210",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T01:38:06Z",
+      "updated_at_utc": "2026-12-28T01:38:06Z",
+      "result_branch": "codex/pc1x-210-shape-modulation",
+      "task_start_commit": "0904c82e15738f14134bc1851d2987b016b0d492"
     }
   ]
 }
