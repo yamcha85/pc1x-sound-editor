@@ -4737,7 +4737,7 @@
       "id": "PC1X-212",
       "title": "Corrispondenza delle sorgenti controller",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-211",
         "C-PC1X-152"
@@ -4747,9 +4747,15 @@
       "result_dir": "coordination/results/PC1X-212",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T02:03:51Z",
-      "updated_at_utc": "2026-12-28T02:03:51Z",
+      "updated_at_utc": "2026-12-28T02:06:53Z",
       "result_branch": "codex/pc1x-212-controller-source",
-      "task_start_commit": "91108b9f0a494b3c7006559cb421a926c6b0b19f"
+      "task_start_commit": "91108b9f0a494b3c7006559cb421a926c6b0b19f",
+      "completed_at_utc": "2026-12-28T02:06:53Z",
+      "submitted_at_utc": "2026-12-28T02:06:53Z",
+      "claim_commit": "7ce6e380f2157c48148c44922097827c8d643696",
+      "result_commit": "8ab6d5e6638ea15de18234ca45c434c9d11d665e",
+      "review_file": "coordination/reviews/PC1X-212.md",
+      "review_note": "Accepted in self-review, non-independent. 416 layers and controller cells, full gate 12/12 on 8ab6d5e."
     }
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-212",
+  "task_start_commit": "91108b9f0a494b3c7006559cb421a926c6b0b19f",
+  "claim_commit": "7ce6e380f2157c48148c44922097827c8d643696",
+  "tested_source_commit": "8ab6d5e6638ea15de18234ca45c434c9d11d665e",
+  "result_commit": "8ab6d5e6638ea15de18234ca45c434c9d11d665e",
+  "branch": "codex/pc1x-212-controller-source",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "416 layers and special branch exclusions",
+    "equivalence": "All other output unchanged",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py",
+    "python": "604 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-sdw1e8fx",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-212-controller-source.md",
+      "storage": "git",
+      "bytes": 360,
+      "sha256": "ce31db7f8e7a2b1167e72da5e300938107b81c8c81343ea4b5b639356b22d520"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 19151,
+      "sha256": "fe2f7015395f2701773449dce8941a6d50aac63eb5a86b3651e971cedf18a42b"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 10531,
+      "sha256": "9b61df6a02566cd645bb69d46353c887c3b38d731bfc7e4eb2d8ffacee358891"
+    },
+    {
+      "path": "coordination/results/PC1X-212/REPORT.md",
+      "storage": "git",
+      "bytes": 1948,
+      "sha256": "4c35f6ace6bde6f8b71c7ece8f26046183dcf8ea8516007826e19277b5bf29b8"
+    },
+    {
+      "path": "coordination/reviews/PC1X-212.md",
+      "storage": "git",
+      "bytes": 131,
+      "sha256": "d94093dce9e065f4384f23068e3801ea98e46c569c6840dc3771a90c5285916a"
+    }
+  ]
+}
