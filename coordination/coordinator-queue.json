@@ -3550,6 +3550,25 @@
       "evidence": "Self-review. Tabella factory 16×12 inizializzata in modello; due record con corpo uguale; stop al puntatore -0x4e0.",
       "completed_at_utc": "2026-12-28T21:54:47Z",
       "result_commit": "ebe28945303b7b3c39da2b8e1d2b25526e7a1844"
+    },
+    {
+      "id": "C-PC1X-181",
+      "title": "Inizializzazione nativa del puntatore",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-180",
+        "C-PC1X-135"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-181-native-init.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-181",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T21:55:37Z",
+      "claimed_at_utc": "2026-12-28T21:55:37Z",
+      "updated_at_utc": "2026-12-28T21:55:37Z",
+      "result_branch": "coordinator/c-pc1x-181-native-init",
+      "task_start_commit": "fd8d02cf1866d55eb48a37ce23f737b7b963fe00"
     }
   ]
 }
