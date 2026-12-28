@@ -27,7 +27,8 @@
   },
   "verification": {
     "hardware": "NOT RUN",
-    "gate": "pending"
+    "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-o186d46u"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -40,8 +41,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-173/REPORT.md",
       "storage": "git",
-      "bytes": 8225,
-      "sha256": "99cc124d4c1bdeffd393add7ebc1929ce16bcaeeeb2f897d008b4317ed2d07a9"
+      "bytes": 8331,
+      "sha256": "96e5d1bb866604d564846c865aadf11390605f465ede2a0f0bd434d009ba08e8"
     }
-  ]
+  ],
+  "result_commit": "97e0d5eb549d239ef2ed184a42fc198632cdfa73",
+  "tested_source_commit": "97e0d5eb549d239ef2ed184a42fc198632cdfa73"
 }

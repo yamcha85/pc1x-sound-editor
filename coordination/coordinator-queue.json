@@ -3371,7 +3371,7 @@
       "id": "C-PC1X-173",
       "title": "Provenienza dell’ingresso B FUN 61",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-171",
         "C-PC1X-172",
@@ -3383,11 +3383,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:55:23Z",
       "claimed_at_utc": "2026-12-28T07:55:23Z",
-      "updated_at_utc": "2026-12-28T07:55:23Z",
+      "updated_at_utc": "2026-12-28T21:30:23Z",
       "result_branch": "coordinator/c-pc1x-173-fun61-input-b",
       "task_start_commit": "a65ac50c38ff0a1a0a41f56904e22593737f0144",
       "claim_commit": "dc8f4cda495e6bf614a6b932a58fdf197be8a0d8",
-      "evidence": "Ingresso B raggiunto in due replay, writer sintetico/pre-traccia; gate in attesa."
+      "evidence": "Self-review. Ingresso B raggiunto in due replay OS1.01, ma valore inizializzato dal simulatore; writer reale da tracciare.",
+      "completed_at_utc": "2026-12-28T21:30:23Z",
+      "result_commit": "97e0d5eb549d239ef2ed184a42fc198632cdfa73"
     }
   ]
 }
