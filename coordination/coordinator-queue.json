@@ -3523,7 +3523,9 @@
       "claimed_at_utc": "2026-12-28T21:48:32Z",
       "updated_at_utc": "2026-12-28T21:48:32Z",
       "result_branch": "coordinator/c-pc1x-179-global-byte",
-      "task_start_commit": "c39bc51fa295c02e1e9999c81933143bdbe24103"
+      "task_start_commit": "c39bc51fa295c02e1e9999c81933143bdbe24103",
+      "claim_commit": "3d91ab2ccd62d74236509f824071459d98acf5cf",
+      "evidence": "Byte factory globale inizializzato; stop successivo alla tabella +0x51e, gate in attesa."
     }
   ]
 }
