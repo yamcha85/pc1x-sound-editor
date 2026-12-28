@@ -1,0 +1,42 @@
+{
+  "task": "C-PC1X-190",
+  "task_start_commit": "6799551494be0b5f7006a5122af512b57c913eb1",
+  "claim_commit": "3d33c2993e891f499a3a69c2230ce0eba840b681",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "program": 122,
+    "layer": 2,
+    "fun": 1,
+    "function": 1,
+    "input_code": 66,
+    "dispatcher_controller": 66,
+    "dispatcher_writer": 213022,
+    "source_read": 528568,
+    "program_cell_offset": 166,
+    "same_channel_and_retention": "assumed",
+    "negative_controller": 67,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "PENDING",
+    "local_replay": "positive and negative PASS"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-190-controller66.md",
+      "storage": "git",
+      "bytes": 633,
+      "sha256": "e1e4d3b0e2e0ea97b1313a45e28064b3af8b6ad62b88085b585a69b8a87489d6"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-190/REPORT.md",
+      "storage": "git",
+      "bytes": 9826,
+      "sha256": "5e4d625e345f0d3f920f9b087f6fa4c354bb8c76963753712ba9257859d061d5"
+    }
+  ]
+}

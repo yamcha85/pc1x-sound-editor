@@ -3766,7 +3766,8 @@
       "claimed_at_utc": "2026-12-28T22:46:25Z",
       "updated_at_utc": "2026-12-28T22:46:25Z",
       "result_branch": "coordinator/c-pc1x-190-controller66",
-      "task_start_commit": "6799551494be0b5f7006a5122af512b57c913eb1"
+      "task_start_commit": "6799551494be0b5f7006a5122af512b57c913eb1",
+      "claim_commit": "3d33c2993e891f499a3a69c2230ce0eba840b681"
     }
   ]
 }
