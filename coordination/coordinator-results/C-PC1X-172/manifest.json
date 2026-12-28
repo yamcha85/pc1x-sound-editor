@@ -1,0 +1,50 @@
+{
+  "task": "C-PC1X-172",
+  "task_start_commit": "8e4bd1447af71b219bcf0695d7c9f1bfe0be5778",
+  "claim_commit": "5d2e735bd3d3bb8c3e5cd3f81f2e752d37d95dd3",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "cases": [
+      {
+        "program": 1,
+        "layer": 1,
+        "fun": 2
+      },
+      {
+        "program": 3,
+        "layer": 1,
+        "fun": 3
+      },
+      {
+        "program": 21,
+        "layer": 1,
+        "fun": 4
+      }
+    ],
+    "base_replays": 3,
+    "control_replays": 3,
+    "modeled_word": 32767,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-172-noteon-holdouts.md",
+      "storage": "git",
+      "bytes": 790,
+      "sha256": "a2307e4d50e9702f64cc43dd558f38c421440beeba09eb60cb35f8b545d58d50"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-172/REPORT.md",
+      "storage": "git",
+      "bytes": 8738,
+      "sha256": "e712954b546b9e959c59f50edca940e2480ed32985e831cc4c23c38197e60c17"
+    }
+  ]
+}

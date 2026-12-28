@@ -3361,7 +3361,9 @@
       "claimed_at_utc": "2026-12-28T07:52:53Z",
       "updated_at_utc": "2026-12-28T07:52:53Z",
       "result_branch": "coordinator/c-pc1x-172-noteon-holdouts",
-      "task_start_commit": "8e4bd1447af71b219bcf0695d7c9f1bfe0be5778"
+      "task_start_commit": "8e4bd1447af71b219bcf0695d7c9f1bfe0be5778",
+      "claim_commit": "5d2e735bd3d3bb8c3e5cd3f81f2e752d37d95dd3",
+      "evidence": "Tre layer e tre controlli OS1.01, FUN2–4 raggiunti; gate in attesa."
     }
   ]
 }
