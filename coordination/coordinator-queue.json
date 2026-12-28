@@ -3111,7 +3111,7 @@
       "id": "C-PC1X-162",
       "title": "Stato override Program",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-161",
         "PC1X-219"
@@ -3122,11 +3122,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T06:57:23Z",
       "claimed_at_utc": "2026-12-28T06:57:23Z",
-      "updated_at_utc": "2026-12-28T06:57:23Z",
+      "updated_at_utc": "2026-12-28T06:58:04Z",
       "result_branch": "coordinator/c-pc1x-162-override-status",
       "task_start_commit": "95fd8b576174e7a902801b6e71bbea36bda1bc1c",
       "claim_commit": "5adf7eab4a18bbccb5b0db4e82721db39c141587",
-      "evidence": "Roadmap aggiornata, gate in attesa."
+      "evidence": "Self-review. Override e gap runtime registrati nella roadmap; macro-task ancora aperto.",
+      "completed_at_utc": "2026-12-28T06:58:04Z",
+      "result_commit": "e5ac9d8178555c2c36e0fa9458df2adfc60fc63f"
     }
   ]
 }
