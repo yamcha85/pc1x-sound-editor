@@ -3273,7 +3273,7 @@
       "id": "C-PC1X-169",
       "title": "Stato decodifica FUN 61",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-166",
         "C-PC1X-167",
@@ -3288,11 +3288,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:36:09Z",
       "claimed_at_utc": "2026-12-28T07:36:09Z",
-      "updated_at_utc": "2026-12-28T07:36:09Z",
+      "updated_at_utc": "2026-12-28T07:36:53Z",
       "result_branch": "coordinator/c-pc1x-169-fun-progress",
       "task_start_commit": "9cdb848d3074d17d502a5f994a546b123992916d",
       "claim_commit": "d0089989cabead575bb12891594e6d0c380d9e0e",
-      "evidence": "Roadmap aggiornata, gate in attesa."
+      "evidence": "Self-review. Stato FUN 61 e ostacoli Note On registrati; macro-task ancora aperto.",
+      "completed_at_utc": "2026-12-28T07:36:53Z",
+      "result_commit": "10ae84ff6c0e83164ae27f1392d5dbd85a7dea6b"
     }
   ]
 }
