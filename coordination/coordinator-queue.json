@@ -2987,6 +2987,26 @@
       "evidence": "Self-review. Roadmap aggiornata con simulazione, curva attiva ignota e macro-task ancora aperto.",
       "completed_at_utc": "2026-12-28T02:24:56Z",
       "result_commit": "7ccd59ae4bd5801ee1d133f0461f3d3e77a67820"
+    },
+    {
+      "id": "C-PC1X-157",
+      "title": "Curva dinamica della configurazione factory",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-154",
+        "C-PC1X-155",
+        "PC1X-214"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-157-factory-velocity.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-157",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T05:48:02Z",
+      "claimed_at_utc": "2026-12-28T05:48:02Z",
+      "updated_at_utc": "2026-12-28T05:48:02Z",
+      "result_branch": "coordinator/c-pc1x-157-factory-velocity",
+      "task_start_commit": "226fcf24daad4bd2004520846337b843cb430331"
     }
   ]
 }
