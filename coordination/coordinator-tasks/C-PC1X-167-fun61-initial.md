@@ -1,0 +1,3 @@
+# C-PC1X-167 — Inizializzazione della funzione 61
+
+ChatGPT coordinator P1. Base 8f9433960c8d6206c06ba152467dbb1ef15e4f64. Dipendenze C-PC1X-166, C-PC1X-122 e PC1X-221. Verificare staticamente la regola iniziale della risorsa FUN 61 e i casi dei 416 layer che usano la sorgente 96 come ingresso A. Confrontare geometria della risorsa e istruzioni in entrambe le immagini, estremi signed e soglia, controlli per input A/B scambiati e forma della scrittura. Distinguere metà alta e bassa della long e non presumere l'identità di un'istanza o un valore runtime. Budget: una sola risorsa, due immagini e replay aritmetico delimitato; stop prima di inferire provenienza o suono. Report, manifest, self-review e gate. Nessuna prova fisica.
