@@ -28,3 +28,5 @@ for j in range(8):
     inputs = [i for i,v in enumerate(values) if v >> 12 == j]
     print(j, min(inputs), max(inputs), len(inputs))
 ```
+
+Gate documentale 3/3 PASS su 21372b65e22bd0858d15aa7dc66483edfca83fd1. Suite completa e Android NOT RUN.
