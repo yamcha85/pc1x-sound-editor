@@ -1,0 +1,3 @@
+# C-PC1X-187 — Correzione indirizzamento PC indicizzato nel replay
+
+ChatGPT coordinator P1. Base 712c22726bc52ae4189cba82fe558e8a0d7a4179. Dipendenza C-PC1X-186. Correggere esclusivamente la forma PC-relative indicizzata con estensione completa diretta riconosciuta erroneamente da Capstone come modalità base displacement su registro PC; rifiutare forme ambigue o indirette. Fixture sintetiche per base PC, displacement, indice e segno, più regressioni rilevanti. Ripetere i tre scenari locali di C-PC1X-186 senza attribuire loro valore sul dispositivo. Budget: una correzione di codice, massimo due correzioni, tre replay delimitati, gate completo, report, manifest e self-review. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

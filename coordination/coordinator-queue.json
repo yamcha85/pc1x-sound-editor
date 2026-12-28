@@ -3683,6 +3683,24 @@
       "completed_at_utc": "2026-12-28T22:18:34Z",
       "result_commit": "fe82328927dff4e67213c9b6fae9bdbf0bfa7ef9",
       "evidence": "Self-review. Callback raggiunto nei tre scenari; interprete arrestato su indirizzamento PC indicizzato."
+    },
+    {
+      "id": "C-PC1X-187",
+      "title": "Correzione indirizzamento PC indicizzato nel replay",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-186"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-187-pc-indexed-replay.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-187",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T22:19:17Z",
+      "claimed_at_utc": "2026-12-28T22:19:17Z",
+      "updated_at_utc": "2026-12-28T22:19:17Z",
+      "result_branch": "coordinator/c-pc1x-187-pc-indexed-replay",
+      "task_start_commit": "712c22726bc52ae4189cba82fe558e8a0d7a4179"
     }
   ]
 }
