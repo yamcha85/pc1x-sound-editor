@@ -4708,6 +4708,24 @@
       "result_commit": "3e1364dec7d75c19b10b052f0de62d41465c15dd",
       "review_file": "coordination/reviews/PC1X-210.md",
       "review_note": "Accepted in self-review, non-independent. 416 layers and historic contrast, full gate 12/12 on 3e1364d."
+    },
+    {
+      "id": "PC1X-211",
+      "title": "Tabella alternativa dei tempi inviluppo",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-210",
+        "C-PC1X-133"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-211-envelope-time-fallback.md",
+      "result_dir": "coordination/results/PC1X-211",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T01:42:59Z",
+      "updated_at_utc": "2026-12-28T01:42:59Z",
+      "result_branch": "codex/pc1x-211-envelope-time-fallback",
+      "task_start_commit": "88d3adcc7afffbdabea66d2a6c60d2f1ea37dde3"
     }
   ]
 }
