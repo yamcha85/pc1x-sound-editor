@@ -1,0 +1,32 @@
+{
+  "task": "PC1X-222",
+  "task_start_commit": "77f36a365268914f40eeedb17ba027852ecad9b1",
+  "claim_commit": "fa41fb2b3c46e161dc97f9b25498e5c237d0e8aa",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "source_positions": 88,
+    "object_identity": "unknown",
+    "writer": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-222-note-on-cells.md",
+      "storage": "git",
+      "bytes": 733,
+      "sha256": "de9b754d466e02edf6da2f410e3468e3dd9f6ec33d709cf2a315288f5887169b"
+    },
+    {
+      "path": "coordination/results/PC1X-222/REPORT.md",
+      "storage": "git",
+      "bytes": 2505,
+      "sha256": "353c9780fc61583b939f94dd86d3786f29ff2d46bb44489ad81d156a1850ae9b"
+    }
+  ]
+}

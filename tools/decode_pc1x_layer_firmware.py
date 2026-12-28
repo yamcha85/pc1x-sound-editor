@@ -93,7 +93,18 @@ def _update_only_constants(data):
     return values
 
 
-def _attach_phase_constant(source, values):
+def _note_on_cell_offsets(data, codes):
+    # C-PC1X-166. Accept only LEA displacement(A4), RTS, NOP slots.
+    offsets = {}
+    for code in codes:
+        pos = 175302 + 8 * code
+        slot = data[pos:pos+8]
+        if slot[:2] == bytes.fromhex("41ec") and slot[4:] == bytes.fromhex("4e754e71"):
+            offsets[code] = int.from_bytes(slot[2:4], "big", signed=True)
+    return offsets
+
+
+def _attach_phase_constant(source, values, note_on_offsets=None):
     code = source["code"]
     if code in values:
         source["phase_constant"] = {
@@ -101,6 +112,11 @@ def _attach_phase_constant(source, values):
             "note_on_word": None,
             "note_on_status": "not_resolved_by_literal_check",
         }
+        if note_on_offsets is not None and code in note_on_offsets:
+            source["phase_constant"]["note_on_cell"] = {
+                "base": "a4_at_source_call", "offset": note_on_offsets[code],
+                "object_identity": "unknown", "writer": "unknown",
+            }
 
 
 def _source(code):
@@ -410,6 +426,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         self.timbre_table = self._words(data, 65536 + 215648)[:128]
         self.constant_sources = _constant_sources(data)
         self.update_only_constants = _update_only_constants(data)
+        self.note_on_cell_offsets = _note_on_cell_offsets(data, self.update_only_constants)
 
     @staticmethod
     def _words(data, address):
@@ -496,7 +513,7 @@ class PrimaryLayerDecoder(LfoDecoder):
                 code = source["code"]
                 used.add(code)
                 _attach_program_initial(source, initial_words)
-                _attach_phase_constant(source, self.update_only_constants)
+                _attach_phase_constant(source, self.update_only_constants, self.note_on_cell_offsets)
                 if code in self.constant_sources:
                     source["constant_word"] = self.constant_sources[code]
                     source["meaning"] = "constant" if self.constant_sources[code] else "constant_zero"
@@ -506,7 +523,7 @@ class PrimaryLayerDecoder(LfoDecoder):
                 used.add(code)
                 result[name]["source_detail"] = _modulation_source(code, self.constant_sources)
                 _attach_program_initial(result[name]["source_detail"], initial_words)
-                _attach_phase_constant(result[name]["source_detail"], self.update_only_constants)
+                _attach_phase_constant(result[name]["source_detail"], self.update_only_constants, self.note_on_cell_offsets)
         for name in ("fun1", "fun2", "fun3", "fun4"):
             item = result.get(name, {})
             codes = item.get("input_codes", [])
@@ -515,7 +532,7 @@ class PrimaryLayerDecoder(LfoDecoder):
                 item["input_details"] = [_modulation_source(code, self.constant_sources) for code in codes]
                 for source in item["input_details"]:
                     _attach_program_initial(source, initial_words)
-                    _attach_phase_constant(source, self.update_only_constants)
+                    _attach_phase_constant(source, self.update_only_constants, self.note_on_cell_offsets)
         result["constant_source_words"] = {
             str(code): self.constant_sources[code] for code in sorted(used)
             if code in self.constant_sources

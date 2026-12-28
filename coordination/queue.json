@@ -5036,7 +5036,9 @@
       "claimed_at_utc": "2026-12-28T07:18:57Z",
       "updated_at_utc": "2026-12-28T07:18:57Z",
       "result_branch": "codex/pc1x-222-note-on-cells",
-      "task_start_commit": "77f36a365268914f40eeedb17ba027852ecad9b1"
+      "task_start_commit": "77f36a365268914f40eeedb17ba027852ecad9b1",
+      "claim_commit": "fa41fb2b3c46e161dc97f9b25498e5c237d0e8aa",
+      "evidence": "Celle Note On in 88 posizioni e 416 layer; gate in attesa."
     }
   ]
 }

@@ -6,7 +6,7 @@ from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _f
 from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
-from tools.decode_pc1x_layer_firmware import _update_only_constants, _attach_phase_constant
+from tools.decode_pc1x_layer_firmware import _update_only_constants, _attach_phase_constant, _note_on_cell_offsets
 from tools.decode_pc1x_layer_firmware import _source
 from tools.decode_pc1x_layer_firmware import _modulation_source
 from tools.decode_pc1x_layer_firmware import _attach_program_initial
@@ -19,6 +19,21 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_note_on_cells_require_verified_slot_shape(self):
+        data = bytearray(177350)
+        pos = 175302 + 8*96
+        data[pos:pos+8] = bytes.fromhex("41ec00944e754e71")
+        offsets = _note_on_cell_offsets(data, (96, 97))
+        self.assertEqual({96: 148}, offsets)
+        source = _source(96)
+        _attach_phase_constant(source, {96: 0}, offsets)
+        self.assertEqual({"base": "a4_at_source_call", "offset": 148,
+                          "object_identity": "unknown", "writer": "unknown"},
+                         source["phase_constant"]["note_on_cell"])
+        self.assertIsNone(source["phase_constant"]["note_on_word"])
+        data[pos+7] = 0
+        self.assertEqual({}, _note_on_cell_offsets(data, (96,)))
+
     def test_update_only_constant_does_not_claim_note_on_value(self):
         data = bytearray(177350)
         literal = bytes.fromhex("41fa00044e750000")
