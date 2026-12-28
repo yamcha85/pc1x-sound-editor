@@ -26,6 +26,7 @@ assert x.size == y.size == 168
 assert d[x.address:x.address+x.size] == o[y.address:y.address+y.size]
 p = x.address+4+int.from_bytes(d[x.address+4:x.address+6],'big')
 assert p == 532984
+assert p+int.from_bytes(d[p:p+2],'big') == 532994
 assert d[p+10:p+62].hex() == '41fa005824c8226efff0305b4eb1800024c83210305b4eb1800024c830100c4140006c044280600a41fa00422548fff4484024c0'
 im = Image(d,65536)
 for pos,mnemonic,operand in [(533012,'move.w','(a0), d1'),(533022,'move.w','(a0), d0'),
