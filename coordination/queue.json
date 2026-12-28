@@ -4999,7 +4999,7 @@
       "id": "PC1X-221",
       "title": "Costanti di sorgente per fase",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-164",
         "PC1X-220"
@@ -5009,11 +5009,16 @@
       "result_dir": "coordination/results/PC1X-221",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T07:07:27Z",
-      "updated_at_utc": "2026-12-28T07:07:27Z",
+      "updated_at_utc": "2026-12-28T07:11:18Z",
       "result_branch": "codex/pc1x-221-phase-constants",
       "task_start_commit": "b9b16393d72afab5d30670915e3d2c27f6ceec0c",
       "claim_commit": "ce54ac75266c2f40c7f74d9747365166d35c0fa7",
-      "evidence": "Quattro selettori, 88 posizioni nei 416 layer; gate in attesa."
+      "evidence": "Quattro selettori, 88 posizioni nei 416 layer; gate in attesa.",
+      "completed_at_utc": "2026-12-28T07:11:18Z",
+      "submitted_at_utc": "2026-12-28T07:11:18Z",
+      "result_commit": "f298871c2007af3493921473d722a35a8895c965",
+      "review_file": "coordination/reviews/PC1X-221.md",
+      "review_note": "Accepted in self-review, non-independent. Four update-only codes, 88 positions and 416 layers; full gate 12/12."
     }
   ]
 }

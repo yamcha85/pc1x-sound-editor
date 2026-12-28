@@ -50,3 +50,5 @@ assert n == 416
 assert dict(c) == {('fun',96):76,('amplifier',252):9,('shape_modulation',252):1,('amplifier',120):2}
 print(n,sum(c.values()),dict(c))
 ```
+
+Gate completo 12/12 PASS su f298871c2007af3493921473d722a35a8895c965: 612 test Python, 2 skip, test JVM e build Android PASS.
