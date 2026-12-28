@@ -3268,6 +3268,29 @@
       "evidence": "Self-review. Due continuazioni, soglie signed inclusive e copia long; puntatori e attivazione runtime aperti.",
       "completed_at_utc": "2026-12-28T07:31:26Z",
       "result_commit": "0061e9bccc37c320b73859cd0a596f38200af562"
+    },
+    {
+      "id": "C-PC1X-169",
+      "title": "Stato decodifica FUN 61",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-166",
+        "C-PC1X-167",
+        "C-PC1X-168",
+        "PC1X-222",
+        "PC1X-223",
+        "PC1X-224"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-169-fun-progress.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-169",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T07:36:09Z",
+      "claimed_at_utc": "2026-12-28T07:36:09Z",
+      "updated_at_utc": "2026-12-28T07:36:09Z",
+      "result_branch": "coordinator/c-pc1x-169-fun-progress",
+      "task_start_commit": "9cdb848d3074d17d502a5f994a546b123992916d"
     }
   ]
 }
