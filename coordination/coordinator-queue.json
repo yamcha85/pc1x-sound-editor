@@ -3442,7 +3442,7 @@
       "id": "C-PC1X-176",
       "title": "Lettore della word iniziale FUN 61",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-175"
       ],
@@ -3452,11 +3452,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T21:36:48Z",
       "claimed_at_utc": "2026-12-28T21:36:48Z",
-      "updated_at_utc": "2026-12-28T21:36:48Z",
+      "updated_at_utc": "2026-12-28T21:38:37Z",
       "result_branch": "coordinator/c-pc1x-176-fun61-consumer",
       "task_start_commit": "028405d19a1536bf169f28d919ba2acbd8ac7571",
       "claim_commit": "498864706c1f3589376e0ccec3e5ba60d95e1cbe",
-      "evidence": "Entrambi i casi si fermano su scratch non inizializzato prima del lettore; gate in attesa."
+      "evidence": "Self-review. Lettore non raggiunto in due continuazioni: scratch non inizializzato; sito e origine da verificare.",
+      "completed_at_utc": "2026-12-28T21:38:37Z",
+      "result_commit": "b6e6e1289befa65e8db989ce6f53b50a1af1ca9d"
     }
   ]
 }

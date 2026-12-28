@@ -162,3 +162,5 @@ for controller,target in ((67,213050),(68,213080)):
   print('consumer',controller,outcome,'no_anchored_read',flush=True)
  print('controller',controller,'word',z.value,'writer_carried',controller==67,'PASS',flush=True)
 ```
+
+Gate documentale 3/3 PASS su b6e6e1289befa65e8db989ce6f53b50a1af1ca9d. Suite completa e Android NOT RUN.
