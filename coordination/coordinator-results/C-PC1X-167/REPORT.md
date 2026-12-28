@@ -57,3 +57,5 @@ for program,rows in enumerate(reader.programs,1):
 assert dict(c) == {(96,67):73,(96,6):3,(112,127):2}
 print('threshold words',65536,'FUN 61 blocks',sum(c.values()))
 ```
+
+Gate documentale 3/3 PASS su e705b8d2167a1e759218833319a7fc31fa98fb76. Suite completa e Android NOT RUN.

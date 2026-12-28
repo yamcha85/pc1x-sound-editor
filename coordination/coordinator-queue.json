@@ -3227,7 +3227,7 @@
       "id": "C-PC1X-167",
       "title": "Inizializzazione della funzione 61",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-166",
         "C-PC1X-122",
@@ -3239,11 +3239,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:23:45Z",
       "claimed_at_utc": "2026-12-28T07:23:45Z",
-      "updated_at_utc": "2026-12-28T07:23:45Z",
+      "updated_at_utc": "2026-12-28T07:25:27Z",
       "result_branch": "coordinator/c-pc1x-167-fun61-initial",
       "task_start_commit": "8f9433960c8d6206c06ba152467dbb1ef15e4f64",
       "claim_commit": "c97db43575b1b50bd632bcba4874a829924f55b3",
-      "evidence": "Regola iniziale FUN 61 e 65536 confronti signed, gate in attesa."
+      "evidence": "Self-review. Regola iniziale FUN 61 e soglia signed; 78 blocchi, runtime non dimostrato.",
+      "completed_at_utc": "2026-12-28T07:25:27Z",
+      "result_commit": "e705b8d2167a1e759218833319a7fc31fa98fb76"
     }
   ]
 }
