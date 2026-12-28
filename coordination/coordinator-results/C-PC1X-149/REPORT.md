@@ -37,3 +37,5 @@ assert [(x['before'],x['after']) for x in matches[0]['body_changes']]==[(236,237
 print(len(layers),len(set(table[b[2]] for b in layers)),table[236],table[237])
 
 ```
+
+Gate documentale 3/3 PASS su 8174837bff24094c21cc09b54249097b16d70fc0. Suite completa e Android NOT RUN.
