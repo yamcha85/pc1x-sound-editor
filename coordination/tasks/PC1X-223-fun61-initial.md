@@ -1,0 +1,3 @@
+# PC1X-223 — Simulazione iniziale FUN 61
+
+PC1X Next P1. Base 70651619cdc52b84d035f20cb685f353c7007fc9. Dipendenze C-PC1X-167 e PC1X-222. Offrire una simulazione offline esplicita della sola metà alta iniziale della funzione 61 per un blocco FUN selezionato e due word signed fornite. Applicare la soglia verificata, rifiutare funzioni diverse, blocchi assenti e input invalidi; mantenere ignoti metà bassa, attivazione, provenienza e comportamento successivo. Non modificare dati o output standard. Verificare soglia ed estremi, esclusioni e parità dei 416 layer. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica o scrittura.

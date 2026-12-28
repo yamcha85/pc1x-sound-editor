@@ -5044,6 +5044,24 @@
       "result_commit": "0550a3419c2c597f7a939ccc7fac895cbcf53505",
       "review_file": "coordination/reviews/PC1X-222.md",
       "review_note": "Accepted in self-review, non-independent. Four note-on cell offsets, 88 positions and 416 layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-223",
+      "title": "Simulazione iniziale FUN 61",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-167",
+        "PC1X-222"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-223-fun61-initial.md",
+      "result_dir": "coordination/results/PC1X-223",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T07:25:51Z",
+      "updated_at_utc": "2026-12-28T07:25:51Z",
+      "result_branch": "codex/pc1x-223-fun61-initial",
+      "task_start_commit": "70651619cdc52b84d035f20cb685f353c7007fc9"
     }
   ]
 }
