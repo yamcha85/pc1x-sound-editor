@@ -2919,6 +2919,24 @@
       "evidence": "Self-review. Classe dopo trasformazione verificata su 128 valori e due immagini; curva e provenienza evento non stabilite.",
       "completed_at_utc": "2026-12-28T02:11:21Z",
       "result_commit": "21372b65e22bd0858d15aa7dc66483edfca83fd1"
+    },
+    {
+      "id": "C-PC1X-154",
+      "title": "Curve di dinamica nel firmware",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-153"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-154-velocity-curves.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-154",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T02:16:30Z",
+      "claimed_at_utc": "2026-12-28T02:16:30Z",
+      "updated_at_utc": "2026-12-28T02:16:30Z",
+      "result_branch": "coordinator/c-pc1x-154-velocity-curves",
+      "task_start_commit": "b75222544bee2963ad3cda53be01e996c9c732e4"
     }
   ]
 }
