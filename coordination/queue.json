@@ -4732,6 +4732,24 @@
       "result_commit": "93fffbfd5a2e576747e6d83aae1a43043709df9e",
       "review_file": "coordination/reviews/PC1X-211.md",
       "review_note": "Accepted in self-review, non-independent. 38 alternate envelope words, full gate 12/12 on 93fffbf."
+    },
+    {
+      "id": "PC1X-212",
+      "title": "Corrispondenza delle sorgenti controller",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-211",
+        "C-PC1X-152"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-212-controller-source.md",
+      "result_dir": "coordination/results/PC1X-212",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T02:03:51Z",
+      "updated_at_utc": "2026-12-28T02:03:51Z",
+      "result_branch": "codex/pc1x-212-controller-source",
+      "task_start_commit": "91108b9f0a494b3c7006559cb421a926c6b0b19f"
     }
   ]
 }
