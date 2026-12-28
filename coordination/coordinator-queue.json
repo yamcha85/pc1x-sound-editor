@@ -3180,7 +3180,7 @@
       "id": "C-PC1X-165",
       "title": "Stato sorgenti per fase",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-164",
         "PC1X-221"
@@ -3191,11 +3191,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:11:35Z",
       "claimed_at_utc": "2026-12-28T07:11:35Z",
-      "updated_at_utc": "2026-12-28T07:11:35Z",
+      "updated_at_utc": "2026-12-28T07:12:22Z",
       "result_branch": "coordinator/c-pc1x-165-phase-status",
       "task_start_commit": "59d11d7ad9d6b2604914395d3d120f0ee8162bd1",
       "claim_commit": "782d1caf9dfadaeaa93ff98f8abedb8bdfae0bf2",
-      "evidence": "Roadmap aggiornata, gate in attesa."
+      "evidence": "Self-review. Sorgenti per fase e ostacolo Note On registrati; macro-task ancora aperto.",
+      "completed_at_utc": "2026-12-28T07:12:22Z",
+      "result_commit": "72756779e94877f1b013157292f9c7d02eabcd7c"
     }
   ]
 }
