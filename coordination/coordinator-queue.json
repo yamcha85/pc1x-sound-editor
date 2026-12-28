@@ -3409,7 +3409,9 @@
       "claimed_at_utc": "2026-12-28T21:31:45Z",
       "updated_at_utc": "2026-12-28T21:31:45Z",
       "result_branch": "coordinator/c-pc1x-174-controller67",
-      "task_start_commit": "68f5bc63984e51330b41a0658a7bb6fef0409c6a"
+      "task_start_commit": "68f5bc63984e51330b41a0658a7bb6fef0409c6a",
+      "claim_commit": "2734837df8dabc8f90b98a79a9615e1e158064c7",
+      "evidence": "Dispatcher 67 e controllo 68 nel modello scratch; conservazione del campo ipotizzata, gate in attesa."
     }
   ]
 }
