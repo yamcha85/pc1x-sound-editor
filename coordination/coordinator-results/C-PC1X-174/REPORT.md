@@ -79,6 +79,17 @@ assert d[213076:213080].hex()=='394700aa'
 assert d[211796:211822]==o[211894:211920]
 assert d[213046:213080]==o[213144:213178]
 assert d[173790:173798]==o[173790:173798] and d[175838:175846]==o[175838:175846]
+assert d[211822:212034]==o[211920:212132]
+thresholds=d[211978:212034]
+def branch(code):
+ for i,v in enumerate(thresholds):
+  if code+2<=v:
+   if code+2!=v:return 212118
+   pos=211866+2*(55-i)
+   return 211866+int.from_bytes(d[pos:pos+2],'big',signed=True)
+ return 212118
+assert branch(67)==213046 and branch(68)==213076
+assert 175842+2+int.from_bytes(d[175844:175846],'big',signed=True)==173792
 def note_with_preserved_b(prior):
  binding=e['runtime_object_binding'];callback=e['callback']
  state=prior.fork(registers={machine.A5:n.GLOBALS,machine.SP:n.STACK})
