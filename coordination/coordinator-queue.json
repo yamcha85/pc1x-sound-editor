@@ -3533,7 +3533,7 @@
       "id": "C-PC1X-180",
       "title": "Inizializzazione factory della tabella globale",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-179"
       ],
@@ -3543,11 +3543,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T21:51:43Z",
       "claimed_at_utc": "2026-12-28T21:51:43Z",
-      "updated_at_utc": "2026-12-28T21:51:43Z",
+      "updated_at_utc": "2026-12-28T21:54:47Z",
       "result_branch": "coordinator/c-pc1x-180-global-table",
       "task_start_commit": "99a02f4e92e0238bbe4ef94d8b7f10717bd55fda",
       "claim_commit": "e63dac37adfbc1bbc9e06c61a74c4e769873fe60",
-      "evidence": "Tabella factory 16×12 inizializzata; stop successivo al puntatore -0x4e0, gate in attesa."
+      "evidence": "Self-review. Tabella factory 16×12 inizializzata in modello; due record con corpo uguale; stop al puntatore -0x4e0.",
+      "completed_at_utc": "2026-12-28T21:54:47Z",
+      "result_commit": "ebe28945303b7b3c39da2b8e1d2b25526e7a1844"
     }
   ]
 }
