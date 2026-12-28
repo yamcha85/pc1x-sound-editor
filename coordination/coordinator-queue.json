@@ -2765,6 +2765,25 @@
       "evidence": "Self-review. 288 layer, 18 blocchi vuoti e otto variazioni. Due Program, nessuna scrittura.",
       "completed_at_utc": "2026-12-27T09:42:00Z",
       "result_commit": "173dda774fe6df9fc782290d17ee881de996cc99"
+    },
+    {
+      "id": "C-PC1X-149",
+      "title": "Conversione del candidato Resonance",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-207",
+        "PC1X-152"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-149-shape-lookup.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-149",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T01:24:59Z",
+      "claimed_at_utc": "2026-12-28T01:24:59Z",
+      "updated_at_utc": "2026-12-28T01:24:59Z",
+      "result_branch": "coordinator/c-pc1x-149-shape-lookup",
+      "task_start_commit": "02cea587c54bf70ef1d689e24f68c1c034792763"
     }
   ]
 }
