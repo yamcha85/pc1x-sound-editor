@@ -3217,7 +3217,9 @@
       "claimed_at_utc": "2026-12-28T07:17:19Z",
       "updated_at_utc": "2026-12-28T07:17:19Z",
       "result_branch": "coordinator/c-pc1x-166-note-on-cells",
-      "task_start_commit": "fbca56fb83bb6e66e5966c417df89c38be92988c"
+      "task_start_commit": "fbca56fb83bb6e66e5966c417df89c38be92988c",
+      "claim_commit": "72fac30058147cdefe35be95c29e0d8e6d09498e",
+      "evidence": "Quattro indirizzi Note On ancorati, identità writer aperta; gate in attesa."
     }
   ]
 }
