@@ -51,3 +51,5 @@ for program,rows in enumerate(reader.programs,1):
 assert {i:c[i] for i in u} == {96:76,104:0,120:2,252:10}
 print(u,{i:c[i] for i in u})
 ```
+
+Gate documentale 3/3 PASS su 0afd225d09909bef4a7520f8798504e72757be9e. Suite completa e Android NOT RUN.
