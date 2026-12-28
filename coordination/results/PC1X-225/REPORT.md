@@ -50,3 +50,5 @@ for pi,program in enumerate(a.programs,1):
 assert n == 416 and dict(c) == {'fun':78}
 print(n,dict(c))
 ```
+
+Gate completo 12/12 PASS su f5c3c92c618aa0f4823d3abdac50f8f2006acfee: 616 test Python, 2 skip, test JVM e build Android PASS.

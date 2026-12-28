@@ -5099,7 +5099,7 @@
       "id": "PC1X-225",
       "title": "Sorgente 67 e controller interno",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-174",
         "PC1X-216"
@@ -5109,11 +5109,16 @@
       "result_dir": "coordination/results/PC1X-225",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T21:39:16Z",
-      "updated_at_utc": "2026-12-28T21:39:16Z",
+      "updated_at_utc": "2026-12-28T21:42:58Z",
       "result_branch": "codex/pc1x-225-controller67-source",
       "task_start_commit": "9b8ad9dbf51db9beac9ef2524af28fa128745bff",
       "claim_commit": "831dbbb0a34106ad974b1009e69ce6e2feb1a517",
-      "evidence": "Sorgente 67 annotata in 78 posizioni; gate in attesa."
+      "evidence": "Sorgente 67 annotata in 78 posizioni; gate in attesa.",
+      "completed_at_utc": "2026-12-28T21:42:58Z",
+      "submitted_at_utc": "2026-12-28T21:42:58Z",
+      "result_commit": "f5c3c92c618aa0f4823d3abdac50f8f2006acfee",
+      "review_file": "coordination/reviews/PC1X-225.md",
+      "review_note": "Accepted in self-review, non-independent. Source 67 conditional path across 78 positions and 416 layers; full gate 12/12."
     }
   ]
 }
