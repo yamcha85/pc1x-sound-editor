@@ -31,6 +31,24 @@ def _ranges(header):
     }
 
 
+def _velocity_curve(points):
+    # C-PC1X-154: bounded interpolation for the verified factory objects.
+    if len(points) != 8 or sorted(set(points)) != list(points) or not all(0 < x < 128 for x in points):
+        raise ValueError("Unsupported velocity curve points")
+    knots = [(0, 0)] + [(x, 4095 + 4096 * i) for i, x in enumerate(points)] + [(128, 32767)]
+    values = [None] * 128
+    index = accumulator = 0
+    for end, ordinate in knots[1:]:
+        delta = (ordinate << 16) - accumulator
+        step = delta // (end - index) if delta >= 0 else -((-delta) // (end - index))
+        while index < end:
+            value = accumulator >> 24
+            values[index] = max(1, value) if index else value
+            index += 1
+            accumulator += step
+    return values
+
+
 def _signed(block, pos):
     return int.from_bytes(block[pos:pos+1], "big", signed=True)
 
@@ -284,6 +302,16 @@ class PrimaryLayerDecoder(LfoDecoder):
         image = Image(data, 0)
         self.dsp_modules = _dsp_modules(image)
         _, factory = scan_region(image, 589856, len(data)-589856, header_size=0)
+        self.velocity_curves = {}
+        for record in factory:
+            if record.family != 104:
+                continue
+            start = record.address + 4 + int.from_bytes(data[record.address+4:record.address+6], "big")
+            if start < record.address + 6 or start + 8 > record.address + record.size or record.ident in self.velocity_curves:
+                raise ValueError("Invalid velocity curve resource")
+            self.velocity_curves[record.ident] = _velocity_curve(data[start:start+8])
+        if set(self.velocity_curves) != set(range(1, 11)):
+            raise ValueError("Unexpected velocity curve directory")
         self.resources = {
             r.ident: data[r.address+6:r.address+r.size].split(b"\0", 1)[0].decode("ascii")
             for r in factory if r.family == 133
@@ -425,6 +453,20 @@ class PrimaryLayerDecoder(LfoDecoder):
             }
         return result
 
+    def simulate_velocity(self, limits, curve_id, input_value):
+        if curve_id not in self.velocity_curves or not 0 <= input_value <= 127:
+            raise ValueError("Unknown curve or velocity input outside 0..127")
+        mapped = self.velocity_curves[curve_id][input_value]
+        velocity_class = mapped >> 4 if mapped else None
+        low, high = limits["velocity_class"]
+        return {
+            "curve_id": curve_id, "curve_selection": "explicit_simulation_only",
+            "input_origin": "unknown", "input": input_value,
+            "mapped_value": mapped, "velocity_class": velocity_class,
+            "passes_velocity_class_check": low <= velocity_class <= high if velocity_class is not None else None,
+            "other_layer_guards_and_audibility": "unknown",
+        }
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -434,6 +476,8 @@ def main():
     parser.add_argument("--filter-inputs", type=int, nargs=5,
                         metavar=("KEY", "VELOCITY", "SOURCE1", "DEPTH", "SOURCE2"),
                         help="simulate signed internal words for the f2plp callback")
+    parser.add_argument("--velocity-curve", type=int, nargs=2, metavar=("CURVE_ID", "INPUT"),
+                        help="simulate a selected factory curve and input, without assuming MIDI origin")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
     parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
@@ -447,6 +491,8 @@ def main():
                                          filter_inputs=args.filter_inputs)
         else:
             result = reader.decode(args.program, args.layer, filter_inputs=args.filter_inputs)
+        if args.velocity_curve is not None:
+            result["velocity_simulation"] = reader.simulate_velocity(result["limits"], *args.velocity_curve)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))

@@ -4833,7 +4833,9 @@
       "claimed_at_utc": "2026-12-28T02:18:21Z",
       "updated_at_utc": "2026-12-28T02:18:21Z",
       "result_branch": "codex/pc1x-214-velocity-curve-simulation",
-      "task_start_commit": "8fc15ffa2820067f8f1314d871a47f57093e0be0"
+      "task_start_commit": "8fc15ffa2820067f8f1314d871a47f57093e0be0",
+      "claim_commit": "62cb89e109dfaf95e80f04759f561186049fbe68",
+      "evidence": "Dieci curve e 1280 ingressi, gate in attesa."
     }
   ]
 }

@@ -9,10 +9,27 @@ from tools.decode_pc1x_layer_firmware import _source
 from tools.decode_pc1x_layer_firmware import _shape_modulation
 from tools.decode_pc1x_layer_firmware import _timbre_controls
 from tools.decode_pc1x_layer_firmware import _expanded_blocks
+from tools.decode_pc1x_layer_firmware import _velocity_curve, PrimaryLayerDecoder
 from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag, _layers
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_velocity_curve_simulation_and_zero_branch(self):
+        curve = _velocity_curve([16, 32, 48, 64, 80, 96, 112, 127])
+        self.assertEqual([0, 1, 15, 31, 63, 111, 127],
+                         [curve[i] for i in (0, 1, 16, 32, 64, 112, 127)])
+        reader = object.__new__(PrimaryLayerDecoder)
+        reader.velocity_curves = {1: curve}
+        limits = {"velocity_class": [2, 5]}
+        self.assertIsNone(reader.simulate_velocity(limits, 1, 0)["passes_velocity_class_check"])
+        self.assertTrue(reader.simulate_velocity(limits, 1, 64)["passes_velocity_class_check"])
+        self.assertFalse(reader.simulate_velocity(limits, 1, 127)["passes_velocity_class_check"])
+        for curve_id, value in ((2, 64), (1, -1), (1, 128)):
+            with self.assertRaises(ValueError):
+                reader.simulate_velocity(limits, curve_id, value)
+        with self.assertRaises(ValueError):
+            _velocity_curve([16] * 8)
+
     def test_controller_cell_excludes_unresolved_special_branches(self):
         for code in (1, 2, 3, 4, 9, 12, 13, 29, 31):
             self.assertEqual(code, _source(code)["controller_cell"])

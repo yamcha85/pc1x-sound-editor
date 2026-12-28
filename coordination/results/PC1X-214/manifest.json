@@ -1,0 +1,31 @@
+{
+  "task": "PC1X-214",
+  "task_start_commit": "8fc15ffa2820067f8f1314d871a47f57093e0be0",
+  "claim_commit": "62cb89e109dfaf95e80f04759f561186049fbe68",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "curves": 10,
+    "inputs": 1280
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-214-velocity-curve-simulation.md",
+      "storage": "git",
+      "bytes": 526,
+      "sha256": "47791f68519faf35ad65ffe224da2a73048eb261d76323b363c84bd083c31de9"
+    },
+    {
+      "path": "coordination/results/PC1X-214/REPORT.md",
+      "storage": "git",
+      "bytes": 2132,
+      "sha256": "4d26150a88ff17d7d72a4ff59f91804feaa8cb6954cb73b9011842eb19ac3398"
+    }
+  ]
+}
