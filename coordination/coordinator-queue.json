@@ -2982,7 +2982,9 @@
       "claimed_at_utc": "2026-12-28T02:24:13Z",
       "updated_at_utc": "2026-12-28T02:24:13Z",
       "result_branch": "coordinator/c-pc1x-156-macro-progress",
-      "task_start_commit": "ec1f499a918a2546bfef7d77d99e34ac0e0ef19b"
+      "task_start_commit": "ec1f499a918a2546bfef7d77d99e34ac0e0ef19b",
+      "claim_commit": "15ce49fd43695d653906baad07d7e6379d895a69",
+      "evidence": "Roadmap aggiornata, gate in attesa."
     }
   ]
 }
