@@ -4871,7 +4871,7 @@
       "id": "PC1X-216",
       "title": "Sorgenti LFO e FUN",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-212",
         "PC1X-215",
@@ -4883,11 +4883,16 @@
       "result_dir": "coordination/results/PC1X-216",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T05:54:04Z",
-      "updated_at_utc": "2026-12-28T05:54:04Z",
+      "updated_at_utc": "2026-12-28T05:57:46Z",
       "result_branch": "codex/pc1x-216-modulation-sources",
       "task_start_commit": "7fea41020ce8549391cb883b546fd1e99ff477c1",
       "claim_commit": "6db0a6293e53ee212c44d364ff4c0b3d961059b1",
-      "evidence": "Sorgenti LFO/FUN e confronto 416 layer, gate in attesa."
+      "evidence": "Sorgenti LFO/FUN e confronto 416 layer, gate in attesa.",
+      "completed_at_utc": "2026-12-28T05:57:46Z",
+      "submitted_at_utc": "2026-12-28T05:57:46Z",
+      "result_commit": "fe0586ea25c45616960c0032bef168b4034455e7",
+      "review_file": "coordination/reviews/PC1X-216.md",
+      "review_note": "Accepted in self-review, non-independent. LFO and FUN source evidence across 416 layers; full gate 12/12."
     }
   ]
 }

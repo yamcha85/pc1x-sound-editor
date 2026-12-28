@@ -50,3 +50,5 @@ assert n == 416
 assert dict(c) == {'lfo':533,'controller':322,'constant':1447,'fun_inputs':2058}
 print(n,dict(c))
 ```
+
+Gate completo 12/12 PASS su fe0586ea25c45616960c0032bef168b4034455e7: 608 test Python, 2 skip, test JVM e build Android PASS.
