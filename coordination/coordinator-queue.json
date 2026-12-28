@@ -3366,6 +3366,26 @@
       "evidence": "Self-review. Tre holdout OS1.01 e relativi controlli: sorgente 96 inizializzata dal firmware nel modello; hardware non testato.",
       "completed_at_utc": "2026-12-28T07:54:50Z",
       "result_commit": "b5e13cb16f25ff9d7bedbe0f3d9cbf7ee2f22d9e"
+    },
+    {
+      "id": "C-PC1X-173",
+      "title": "Provenienza dell’ingresso B FUN 61",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-171",
+        "C-PC1X-172",
+        "C-PC1X-167"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-173-fun61-input-b.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-173",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T07:55:23Z",
+      "claimed_at_utc": "2026-12-28T07:55:23Z",
+      "updated_at_utc": "2026-12-28T07:55:23Z",
+      "result_branch": "coordinator/c-pc1x-173-fun61-input-b",
+      "task_start_commit": "a65ac50c38ff0a1a0a41f56904e22593737f0144"
     }
   ]
 }
