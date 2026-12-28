@@ -3464,7 +3464,7 @@
       "id": "C-PC1X-177",
       "title": "Provenienza del campo della voce",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-176",
         "C-PC1X-175"
@@ -3475,11 +3475,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T21:43:20Z",
       "claimed_at_utc": "2026-12-28T21:43:20Z",
-      "updated_at_utc": "2026-12-28T21:43:20Z",
+      "updated_at_utc": "2026-12-28T21:45:28Z",
       "result_branch": "coordinator/c-pc1x-177-voice-field",
       "task_start_commit": "b6e1c1773b1ab3b5dd8ea4c81fafc8583400dddd",
       "claim_commit": "45bd047956718c0a1315b7b8c36a4726ca0faa99",
-      "evidence": "Writer voice +0x50 osservato; stop a lettura globale +0x2f6, writer candidato da ancorare."
+      "evidence": "Self-review. VOICE+0x50 già inizializzato; stop a 549056, possibile writer globale 217614 da ancorare.",
+      "completed_at_utc": "2026-12-28T21:45:28Z",
+      "result_commit": "4023cbfcf330f555f46fb5507a38efaef46cd571"
     }
   ]
 }
