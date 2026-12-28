@@ -56,6 +56,8 @@ I due valori che possono sostituire i controlli comuni del Program provengono da
 
 La simulazione collega il confronto iniziale/ipotetico alle sorgenti del layer: nell'esempio del Program 81, layer 1, individua le sorgenti di amplificazione e shape. Il confronto copre 172 posizioni nei 416 layer factory e non cambia i dati originali. Attivazione, risultato sonoro e modifica reale restano da verificare. [Confronto delle sorgenti](../coordination/results/PC1X-220/REPORT.md)
 
+Quattro selettori restituiscono zero nel percorso di aggiornamento ma non sono stati risolti con una lettura letterale nel percorso Note On. Il lettore distingue le due fasi per 88 posizioni; il prossimo ostacolo è stabilire la provenienza e il valore delle celle lette a Note On, senza presumere che siano zero. [Verifica delle tabelle](../coordination/coordinator-results/C-PC1X-164/REPORT.md) · [Lettore](../coordination/results/PC1X-221/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.

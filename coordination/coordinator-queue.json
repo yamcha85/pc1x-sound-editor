@@ -3193,7 +3193,9 @@
       "claimed_at_utc": "2026-12-28T07:11:35Z",
       "updated_at_utc": "2026-12-28T07:11:35Z",
       "result_branch": "coordinator/c-pc1x-165-phase-status",
-      "task_start_commit": "59d11d7ad9d6b2604914395d3d120f0ee8162bd1"
+      "task_start_commit": "59d11d7ad9d6b2604914395d3d120f0ee8162bd1",
+      "claim_commit": "782d1caf9dfadaeaa93ff98f8abedb8bdfae0bf2",
+      "evidence": "Roadmap aggiornata, gate in attesa."
     }
   ]
 }

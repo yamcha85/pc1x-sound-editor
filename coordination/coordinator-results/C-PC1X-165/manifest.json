@@ -1,0 +1,35 @@
+{
+  "task": "C-PC1X-165",
+  "task_start_commit": "59d11d7ad9d6b2604914395d3d120f0ee8162bd1",
+  "claim_commit": "782d1caf9dfadaeaa93ff98f8abedb8bdfae0bf2",
+  "results": {
+    "independent_review": false,
+    "macro_task_1": "in_progress",
+    "editing_authorized": false
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-165-phase-status.md",
+      "storage": "git",
+      "bytes": 422,
+      "sha256": "b0544285f613c9e129bfce55ada4172ffbaa334989e5b0d721863808428972b2"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "storage": "git",
+      "bytes": 18264,
+      "sha256": "153f4f494051851ef8cb6273ce8bffe433737d025d3bf699b44ec969b567aff5"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-165/REPORT.md",
+      "storage": "git",
+      "bytes": 336,
+      "sha256": "85b87f0cd829aa3de4d982cb4852d51b3f6feecd032dfd42048cd199ebac5e76"
+    }
+  ]
+}
