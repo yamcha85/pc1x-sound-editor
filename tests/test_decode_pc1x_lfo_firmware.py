@@ -121,14 +121,15 @@ class LfoDecoderTest(unittest.TestCase):
         control = bytearray(16)
         times = [0] * 5 + [1200]
         levels = list(range(101))
-        segments = _envelope(control, raw, levels, times)["segments"]
+        alternate = [-4800, -3600, -2400, -1200, 0]
+        segments = _envelope(control, raw, levels, times, alternate)["segments"]
         self.assertEqual([10, 10, 10, 40, 100, 100, 0],
                          [s["compiled_level_code"] for s in segments])
         self.assertEqual("alternate_lookup", segments[0]["time_path"])
-        self.assertIsNone(segments[0]["time_word"])
+        self.assertEqual(0, segments[0]["time_word"])
         self.assertEqual(1200, segments[3]["time_word"])
         control[2] = 1
-        skipped = _envelope(control, raw, levels, times)["segments"]
+        skipped = _envelope(control, raw, levels, times, alternate)["segments"]
         self.assertTrue(all(s["level_word"] is None and s["time_word"] is None for s in skipped))
 
     def test_layer_limits_use_packed_byte_before_flags(self):

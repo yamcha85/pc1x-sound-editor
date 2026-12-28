@@ -87,7 +87,7 @@ def _keymap_selection(header, keymaps):
     }
 
 
-def _envelope(control, raw, levels, times):
+def _envelope(control, raw, levels, times, alternate_times):
     # C-PC1X-133. The compiler retains the time even when it replaces a level.
     if len(control) != 16 or len(raw) != 16 or control[2] not in (0, 1) or raw[1] != 0:
         raise ValueError("Unexpected Primary envelope format")
@@ -112,6 +112,9 @@ def _envelope(control, raw, levels, times):
             segment["time_path"] = "zero"
         elif times[time] <= 0:
             segment["time_path"] = "alternate_lookup"
+            if time >= len(alternate_times):
+                raise ValueError("Unresolved alternate envelope time")
+            segment["time_word"] = alternate_times[time]
         else:
             segment["time_path"] = "table"
             segment["time_word"] = times[time]
@@ -280,6 +283,10 @@ class PrimaryLayerDecoder(LfoDecoder):
         }
         self.levels = self._words(data, 0x284bc)
         self.times = self._words(data, 0x282bc)
+        self.alternate_times = tuple(
+            int.from_bytes(data[i:i+2], "big", signed=True)
+            for i in range(542292, 542302, 2)
+        )
         self.filter_tables = (self._words(data, 0x1e98e), self._words(data, 0x10588))
         self.filter_depth = self._words(data, 0x25cbc)
         self.shape_values = self._words(data, 0x29586)
@@ -330,7 +337,8 @@ class PrimaryLayerDecoder(LfoDecoder):
         result["program_sources"] = _program_sources(controls[0x41], self.source_table)
         result["timbre_controls"] = _timbre_controls(controls[8], self.timbre_table)
         result["amplifier"] = _amplifier(tags[82])
-        result["envelope"] = _envelope(tags[32], tags[33], self.levels, self.times)
+        result["envelope"] = _envelope(tags[32], tags[33], self.levels, self.times,
+                                       self.alternate_times)
         result["keymaps"] = {}
         for role, pos in (("primary", 12), ("secondary", 8)):
             code = int.from_bytes(block[pos:pos+2], "big")
