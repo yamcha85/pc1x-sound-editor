@@ -5086,7 +5086,9 @@
       "claimed_at_utc": "2026-12-28T07:31:54Z",
       "updated_at_utc": "2026-12-28T07:31:54Z",
       "result_branch": "codex/pc1x-224-fun61-step",
-      "task_start_commit": "ac33d4f2f843da31ac20f537be3d28ec13fcfe16"
+      "task_start_commit": "ac33d4f2f843da31ac20f537be3d28ec13fcfe16",
+      "claim_commit": "6298ee9fe641daec574824b666a8109e926cece0",
+      "evidence": "Simulazione delle due continuazioni su 78 blocchi, gate in attesa."
     }
   ]
 }

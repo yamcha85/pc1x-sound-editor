@@ -19,6 +19,23 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun61_step_simulation_uses_hysteresis_and_keeps_unknown_low_word(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        layer = {"fun1": {"function_code": 61}, "fun2": {"status": "absent"}}
+        cases = ((0, 20479, 10, 7, 0, False, 7), (0, 20480, 10, 7, 1, True, 10),
+                 (1, 12288, 10, 7, 0, False, 7), (1, 12289, 10, 7, 1, False, 7),
+                 (0, 20479, 20480, 7, 0, False, 7), (0, 20480, 20479, 7, 1, True, 20479))
+        for state,a,b,held,new,copied,word in cases:
+            result = reader.simulate_fun61_step(layer, 1, state, a, b, held)
+            self.assertEqual((new, copied, word),
+                             (result["new_state"], result["copied_second_input"], result["result_high_word_signed"]))
+            self.assertIsNone(result["result_low_word"])
+            self.assertEqual("unknown", result["runtime_value"])
+        for num,state,a,b,held in ((1, 2, 0, 0, 0), (1, True, 0, 0, 0),
+                                    (2, 0, 0, 0, 0), (1, 0, -32769, 0, 0), (1, 0, 0, 0, 32768)):
+            with self.assertRaises(ValueError):
+                reader.simulate_fun61_step(layer, num, state, a, b, held)
+
     def test_fun61_initial_simulation_is_bounded_and_conditional(self):
         reader = object.__new__(PrimaryLayerDecoder)
         layer = {"fun1": {"function_code": 61}, "fun2": {"status": "absent"},

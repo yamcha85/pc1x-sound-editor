@@ -609,6 +609,26 @@ class PrimaryLayerDecoder(LfoDecoder):
             "later_behavior": "unknown", "runtime_value": "unknown",
         }
 
+    def simulate_fun61_step(self, layer, number, state, input_a, input_b, held):
+        # C-PC1X-168: simulate one continuation with explicitly assumed pointers.
+        self.simulate_fun61_initial(layer, number, input_a, input_b)
+        if type(state) is not int or state not in (0, 1):
+            raise ValueError("FUN state must be 0 (low) or 1 (high)")
+        if type(held) is not int or not -32768 <= held <= 32767:
+            raise ValueError("FUN held word must be a signed 16-bit integer")
+        copied = state == 0 and input_a >= 20480
+        new_state = 1 if copied else 0 if state == 1 and input_a <= 12288 else state
+        return {
+            "fun": number, "function_code": 61,
+            "assumption": "selected_continuation_runs_and_pointers_match_inputs",
+            "input_origin": "hypothetical", "previous_state": state,
+            "input_words_signed": [input_a, input_b], "held_high_word_signed": held,
+            "new_state": new_state, "copied_second_input": copied,
+            "result_high_word_signed": input_b if copied else held,
+            "result_low_word": None, "branch_activation": "unknown",
+            "runtime_value": "unknown",
+        }
+
     def compare_program_overrides(self, layer, input_a, input_b):
         simulation = self.simulate_program_overrides(input_a, input_b)
         initial = layer["program_sources"]["words_without_external_override"]
@@ -659,6 +679,8 @@ def main():
                         help="simulate explicitly supplied Program override inputs")
     parser.add_argument("--fun-initial", type=int, nargs=3, metavar=("FUN", "A", "B"),
                         help="simulate function 61 initial high word with hypothetical signed inputs")
+    parser.add_argument("--fun-step", type=int, nargs=5, metavar=("FUN", "STATE", "A", "B", "HELD"),
+                        help="simulate one function 61 continuation; state 0=low, 1=high")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
     parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
@@ -681,6 +703,8 @@ def main():
                 result, *args.program_source_override)
         if args.fun_initial is not None:
             result["fun_initial_simulation"] = reader.simulate_fun61_initial(result, *args.fun_initial)
+        if args.fun_step is not None:
+            result["fun_step_simulation"] = reader.simulate_fun61_step(result, *args.fun_step)
     except (OSError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False))
