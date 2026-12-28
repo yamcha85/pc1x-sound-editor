@@ -141,7 +141,16 @@ class LfoDecoderTest(unittest.TestCase):
 
     def test_layer_limits_use_packed_byte_before_flags(self):
         header = bytes([9, 0, 0, 0, 12, 108, 18, 255])
-        self.assertEqual({"note": [12, 108], "velocity_class": [2, 5]}, _ranges(header))
+        self.assertEqual({"note": [12, 108], "velocity_class": [2, 5],
+                          "velocity_after_mapping_7bit": {
+                              "class_interval": [32, 95],
+                              "traced_note_on_interval": [32, 95],
+                              "input_mapping": "unknown"}}, _ranges(header))
+        for cls in range(8):
+            packed = (cls << 3) | ((~cls) & 7)
+            mapped = _ranges(header[:6] + bytes([packed, 0]))["velocity_after_mapping_7bit"]
+            self.assertEqual([cls * 16, cls * 16 + 15], mapped["class_interval"])
+            self.assertEqual([max(1, cls * 16), cls * 16 + 15], mapped["traced_note_on_interval"])
         with self.assertRaises(ValueError):
             _ranges(header[:6] + bytes([63, 0]))
 

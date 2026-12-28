@@ -3911,7 +3911,10 @@
       "title": "Percorso navigazione parametri con algoritmo e blocco UNKNOWN",
       "priority": 1,
       "status": "accepted",
-      "depends_on": ["PC1X-165", "PC1X-176"],
+      "depends_on": [
+        "PC1X-165",
+        "PC1X-176"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-177-explicit-unknown-navigation.md",
       "result_dir": "coordination/results/PC1X-177",
@@ -3931,7 +3934,12 @@
       "title": "Continuazione delimitata del consumer Release1 dopo PC1X-121",
       "priority": 0,
       "status": "accepted",
-      "depends_on": ["PC1X-068", "PC1X-118", "PC1X-120", "PC1X-121"],
+      "depends_on": [
+        "PC1X-068",
+        "PC1X-118",
+        "PC1X-120",
+        "PC1X-121"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-178-release1-consumer-continuation.md",
       "result_dir": "coordination/results/PC1X-178",
@@ -3951,7 +3959,10 @@
       "title": "Esportazione JSON esplicita di osservazioni raw read-only",
       "priority": 1,
       "status": "accepted",
-      "depends_on": ["PC1X-038", "PC1X-177"],
+      "depends_on": [
+        "PC1X-038",
+        "PC1X-177"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-179-explicit-readonly-observation-snapshot.md",
       "result_dir": "coordination/results/PC1X-179",
@@ -3972,7 +3983,11 @@
       "title": "Proiezione read-only di rapporti PC1X nel catalogo parametri Android",
       "priority": 1,
       "status": "accepted",
-      "depends_on": ["PC1X-164", "PC1X-165", "PC1X-177"],
+      "depends_on": [
+        "PC1X-164",
+        "PC1X-165",
+        "PC1X-177"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-180-os101-report-catalog-projection.md",
       "result_dir": "coordination/results/PC1X-180",
@@ -3993,7 +4008,11 @@
       "title": "Audit statico del compilatore LFO1 in PC1X OS 1.01",
       "priority": 1,
       "status": "accepted",
-      "depends_on": ["PC1X-128", "PC1X-153", "PC1X-169"],
+      "depends_on": [
+        "PC1X-128",
+        "PC1X-153",
+        "PC1X-169"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-181-os101-lfo-compiler-static.md",
       "result_dir": "coordination/results/PC1X-181",
@@ -4016,7 +4035,11 @@
       "title": "Collegamento statico della tabella LFO1 in PC1X OS 1.01",
       "priority": 1,
       "status": "accepted",
-      "depends_on": ["PC1X-128", "PC1X-153", "PC1X-181"],
+      "depends_on": [
+        "PC1X-128",
+        "PC1X-153",
+        "PC1X-181"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-182-os101-lfo-table-binding.md",
       "result_dir": "coordination/results/PC1X-182",
@@ -4061,7 +4084,11 @@
       "title": "Riferimento raw locale nella preview recipe research_only",
       "priority": 1,
       "status": "accepted",
-      "depends_on": ["PC1X-176", "PC1X-179", "PC1X-183"],
+      "depends_on": [
+        "PC1X-176",
+        "PC1X-179",
+        "PC1X-183"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-184-recipe-source-raw-preflight.md",
       "result_dir": "coordination/results/PC1X-184",
@@ -4083,7 +4110,11 @@
       "title": "Ricetta v0.2 legata al frame sorgente per il raw preflight",
       "priority": 1,
       "status": "accepted",
-      "depends_on": ["PC1X-179", "PC1X-183", "PC1X-184"],
+      "depends_on": [
+        "PC1X-179",
+        "PC1X-183",
+        "PC1X-184"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-185-recipe-frame-bound-raw-preflight.md",
       "result_dir": "coordination/results/PC1X-185",
@@ -4105,7 +4136,11 @@
       "title": "Esportazione JSON machine-readable dell’esito di preflight ricetta",
       "priority": 1,
       "status": "accepted",
-      "depends_on": ["PC1X-183", "PC1X-184", "PC1X-185"],
+      "depends_on": [
+        "PC1X-183",
+        "PC1X-184",
+        "PC1X-185"
+      ],
       "owner": "PC1X Next",
       "task_file": "coordination/tasks/PC1X-186-machine-readable-recipe-preflight.md",
       "result_dir": "coordination/results/PC1X-186",
@@ -4773,7 +4808,9 @@
       "claimed_at_utc": "2026-12-28T02:12:00Z",
       "updated_at_utc": "2026-12-28T02:12:00Z",
       "result_branch": "codex/pc1x-213-velocity-mapping",
-      "task_start_commit": "31d2c880ed112e30986646430c0b2704f61f774d"
+      "task_start_commit": "31d2c880ed112e30986646430c0b2704f61f774d",
+      "claim_commit": "2c45ac47ecc16c06830c86e7f6acf12128d608c2",
+      "evidence": "Intervalli e replay su 416 layer, gate in attesa."
     }
   ]
 }

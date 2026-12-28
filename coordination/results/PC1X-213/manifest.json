@@ -1,0 +1,30 @@
+{
+  "task": "PC1X-213",
+  "task_start_commit": "31d2c880ed112e30986646430c0b2704f61f774d",
+  "claim_commit": "2c45ac47ecc16c06830c86e7f6acf12128d608c2",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "classes_tested": 8
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-213-velocity-mapping.md",
+      "storage": "git",
+      "bytes": 478,
+      "sha256": "bc64062f73cb0448eb2d420d014af899ac380c2f79172f9201efa6906dbb4617"
+    },
+    {
+      "path": "coordination/results/PC1X-213/REPORT.md",
+      "storage": "git",
+      "bytes": 1627,
+      "sha256": "6f6ddd4ee07aba6f476bb48e822ebe18825a9556f0713040e7917584b0a3b2c5"
+    }
+  ]
+}

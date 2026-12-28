@@ -18,7 +18,17 @@ def _ranges(header):
     first, last = (packed >> 3) & 7, (~packed) & 7
     if low > high or first > last:
         raise ValueError("Inverted layer limits")
-    return {"note": [low, high], "velocity_class": [first, last]}
+    # C-PC1X-153: this interval is after an unknown input transformation.
+    # Zero takes a different branch in the traced note-on path.
+    return {
+        "note": [low, high],
+        "velocity_class": [first, last],
+        "velocity_after_mapping_7bit": {
+            "class_interval": [first * 16, last * 16 + 15],
+            "traced_note_on_interval": [max(1, first * 16), last * 16 + 15],
+            "input_mapping": "unknown",
+        },
+    }
 
 
 def _signed(block, pos):
