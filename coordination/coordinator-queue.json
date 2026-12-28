@@ -2793,7 +2793,7 @@
       "id": "C-PC1X-150",
       "title": "Coefficiente del modulo shape",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "PC1X-208",
         "C-PC1X-149"
@@ -2804,11 +2804,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T01:31:34Z",
       "claimed_at_utc": "2026-12-28T01:31:34Z",
-      "updated_at_utc": "2026-12-28T01:31:34Z",
+      "updated_at_utc": "2026-12-28T01:32:36Z",
       "result_branch": "coordinator/c-pc1x-150-shape-coefficient",
       "task_start_commit": "135fc7ee0eafbacde0db46903b4ab0ce2e9d3566",
       "claim_commit": "81b369ace99fcd9a119f94ca8e9ee994592800a2",
-      "evidence": "Self-review. 4001 ingressi, 14 coefficienti su 19 layer, contrasto 26547 → 26572. Unità fisica aperta."
+      "evidence": "Self-review. 4001 ingressi, 14 coefficienti su 19 layer, contrasto 26547 → 26572. Unità fisica aperta.",
+      "completed_at_utc": "2026-12-28T01:32:36Z",
+      "result_commit": "f1a39dc3b8e24d83633ae5ee8ec79aadb6d75788"
     }
   ]
 }

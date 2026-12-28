@@ -38,3 +38,5 @@ assert len(values19)==19
 print(len(set(values)),len(set(coefficient(data,x) for x in values19)))
 
 ```
+
+Gate documentale 3/3 PASS su f1a39dc3b8e24d83633ae5ee8ec79aadb6d75788. Suite completa e Android NOT RUN.
