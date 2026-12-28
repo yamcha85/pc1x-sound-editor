@@ -1,0 +1,74 @@
+{
+  "task": "PC1X-207",
+  "task_start_commit": "f3be55990a1bfd59346d1eff35b966adee2a05a2",
+  "claim_commit": "aa710ea7d8b5e4572e09ac7c7dd99d048790596e",
+  "tested_source_commit": "d999fc06885d74021ed8899a786db36074f0fd5d",
+  "result_commit": "d999fc06885d74021ed8899a786db36074f0fd5d",
+  "branch": "codex/pc1x-207-dump-layers",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "288 expanded layers, 18 empty blocks and 70 excluded frames",
+    "equivalence": "Two reference Programs matched, historical variants decoded from actual bytes",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py --base f3be55990a1bfd59346d1eff35b966adee2a05a2",
+    "python": "602 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-v1y6q872",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-207-dump-layers.md",
+      "storage": "git",
+      "bytes": 426,
+      "sha256": "d1b61b355727a017799e9e79179389d0082e3a6b0f671f46a528bb7bae115a49"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 9362,
+      "sha256": "b2a5128f3753bdc0c351853080202dd82cfd6a4f89cc93bfb57ae4babeb85ac4"
+    },
+    {
+      "path": "tools/decode_pc1x_fx_firmware.py",
+      "storage": "git",
+      "bytes": 9274,
+      "sha256": "459bd0bdb0dadd447434afc4d77a66648edb9d1ed70642356d915ce77addd2d1"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 16737,
+      "sha256": "9b71361e35170035ffa1882d38b9b32c0fb23e105ad40507dcdd834cfb1f90ec"
+    },
+    {
+      "path": "tools/decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 7012,
+      "sha256": "1fb13be3eba35be11bbbde627e1da775ee442df094e7d549057db6a1d12a70a7"
+    },
+    {
+      "path": "tools/verify_program_identity.py",
+      "storage": "git",
+      "bytes": 4735,
+      "sha256": "57c23e162b9d5bf08dd6432998aa27f0dabf3609c34f2f1bf2b5b5b32af2f2c6"
+    },
+    {
+      "path": "coordination/results/PC1X-207/REPORT.md",
+      "storage": "git",
+      "bytes": 758,
+      "sha256": "a25e141b7b339a748963ea6fc2600301ba23f8df425d95bba4010a8bad53139a"
+    },
+    {
+      "path": "coordination/reviews/PC1X-207.md",
+      "storage": "git",
+      "bytes": 179,
+      "sha256": "96928fa0324cb280f10cd7adc584967081fd528dbb3a237c662fdc4399fdb2cc"
+    }
+  ]
+}

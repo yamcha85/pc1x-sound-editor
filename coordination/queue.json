@@ -4618,7 +4618,7 @@
       "id": "PC1X-207",
       "title": "Lettura di layer dai dump osservati",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-206",
         "C-PC1X-148"
@@ -4628,9 +4628,15 @@
       "result_dir": "coordination/results/PC1X-207",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-27T09:42:27Z",
-      "updated_at_utc": "2026-12-27T09:42:27Z",
+      "updated_at_utc": "2026-12-28T01:24:26Z",
       "result_branch": "codex/pc1x-207-dump-layers",
-      "task_start_commit": "f3be55990a1bfd59346d1eff35b966adee2a05a2"
+      "task_start_commit": "f3be55990a1bfd59346d1eff35b966adee2a05a2",
+      "completed_at_utc": "2026-12-28T01:24:26Z",
+      "submitted_at_utc": "2026-12-28T01:24:26Z",
+      "claim_commit": "aa710ea7d8b5e4572e09ac7c7dd99d048790596e",
+      "result_commit": "d999fc06885d74021ed8899a786db36074f0fd5d",
+      "review_file": "coordination/reviews/PC1X-207.md",
+      "review_note": "Accepted in self-review, non-independent. 288 expanded layers, full gate 12/12 on d999fc0. No editing or hardware."
     }
   ]
 }
