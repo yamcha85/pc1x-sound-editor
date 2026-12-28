@@ -3644,7 +3644,7 @@
       "id": "C-PC1X-185",
       "title": "Scenari espliciti del flag canale",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-184"
       ],
@@ -3654,10 +3654,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T22:14:27Z",
       "claimed_at_utc": "2026-12-28T22:14:27Z",
-      "updated_at_utc": "2026-12-28T22:14:27Z",
+      "updated_at_utc": "2026-12-28T22:16:28Z",
       "result_branch": "coordinator/c-pc1x-185-flag-scenarios",
       "task_start_commit": "5b2a2592f5dfa271729dcd9d8753d3dd83543297",
-      "claim_commit": "076866d544bec945a2b886065c35c8e8570af803"
+      "claim_commit": "076866d544bec945a2b886065c35c8e8570af803",
+      "completed_at_utc": "2026-12-28T22:16:28Z",
+      "result_commit": "d02a7817ebf07c64f4ea917a9b5038e6f9c8a50e",
+      "evidence": "Self-review. Tre valori ipotetici del flag raggiungono lo stesso puntatore non inizializzato; trovato writer candidato."
     }
   ]
 }

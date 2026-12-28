@@ -29,4 +29,4 @@ La prima lettura del flag avviene a 549220 in tutti gli scenari; la lettura del 
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `d02a7817ebf07c64f4ea917a9b5038e6f9c8a50e`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-04xti4qq`. Tre scenari simulati, nessuna prova dispositivo.
