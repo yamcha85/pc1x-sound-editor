@@ -142,3 +142,5 @@ for controller,target in ((67,213050),(68,213080)):
  assert len(z.last_writers)==2 and all(w is target_writer for w in z.last_writers)
  print('controller',controller,'word',z.value,'writer_carried',controller==67,'PASS',flush=True)
 ```
+
+Gate documentale 3/3 PASS su 7ef252d481a778bc5ce2a1f61e90642b75e02d80. Suite completa e Android NOT RUN.
