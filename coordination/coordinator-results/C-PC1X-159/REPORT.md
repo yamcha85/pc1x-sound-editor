@@ -24,6 +24,17 @@ assert d[173302:173310].hex() == '204c41e8006e4e75'
 assert d[175350:175358].hex() == '206e00084efaf7fc'
 assert d[173302:173310] == o[173302:173310]
 assert d[175350:175358] == o[175350:175358]
+thresholds = d[211978:212034]
+def branch(code):
+    for i,threshold in enumerate(thresholds):
+        if code+2 <= threshold:
+            if code+2 != threshold:
+                return 212118
+            pos = 211866 + 2*(55-i)
+            return 211866 + int.from_bytes(d[pos:pos+2],'big',signed=True)
+    return 212118
+assert branch(6) == 212540 and branch(38) == 212482
+assert d[211822:212034] == o[211920:212132]
 im = Image(d,65536)
 expect = {212490:212500,212496:212500,212498:212524,212546:212556,
           212564:212574,212570:212602,212572:212640,212596:213804,
