@@ -1,0 +1,33 @@
+{
+  "task": "PC1X-216",
+  "task_start_commit": "7fea41020ce8549391cb883b546fd1e99ff477c1",
+  "claim_commit": "6db0a6293e53ee212c44d364ff4c0b3d961059b1",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "layers": 416,
+    "lfo_sources": 533,
+    "fun_inputs": 2058,
+    "controller_positions": 322,
+    "constant_positions": 1447
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-216-modulation-sources.md",
+      "storage": "git",
+      "bytes": 688,
+      "sha256": "acbf536b54916484d7221718ad7aa5f2e2fccb553103a462310d26222e87f8e3"
+    },
+    {
+      "path": "coordination/results/PC1X-216/REPORT.md",
+      "storage": "git",
+      "bytes": 2812,
+      "sha256": "24dfde8b72a1b6da65926aaab2f5ddeaac39b788a5f6f4260e3e8f1da85980ee"
+    }
+  ]
+}

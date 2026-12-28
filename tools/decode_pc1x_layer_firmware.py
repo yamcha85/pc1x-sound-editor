@@ -93,6 +93,14 @@ def _source(code):
     return result
 
 
+def _modulation_source(code, constants):
+    source = _source(code)
+    if code in constants:
+        source["constant_word"] = constants[code]
+        source["meaning"] = "constant" if constants[code] else "constant_zero"
+    return source
+
+
 def _pitch(block, depth):
     # C-PC1X-127. The compiler uses a signed byte index into a word table.
     first, last = depth[_signed(block, 25)], depth[_signed(block, 26)]
@@ -448,9 +456,15 @@ class PrimaryLayerDecoder(LfoDecoder):
                     source["meaning"] = "constant" if self.constant_sources[code] else "constant_zero"
         for name in ("lfo1", "lfo2"):
             if "source_code" in result[name]:
-                used.add(result[name]["source_code"])
+                code = result[name]["source_code"]
+                used.add(code)
+                result[name]["source_detail"] = _modulation_source(code, self.constant_sources)
         for name in ("fun1", "fun2", "fun3", "fun4"):
-            used.update(result.get(name, {}).get("input_codes", []))
+            item = result.get(name, {})
+            codes = item.get("input_codes", [])
+            used.update(codes)
+            if "input_codes" in item:
+                item["input_details"] = [_modulation_source(code, self.constant_sources) for code in codes]
         result["constant_source_words"] = {
             str(code): self.constant_sources[code] for code in sorted(used)
             if code in self.constant_sources

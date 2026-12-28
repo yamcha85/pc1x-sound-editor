@@ -6,6 +6,7 @@ from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
 from tools.decode_pc1x_layer_firmware import _source
+from tools.decode_pc1x_layer_firmware import _modulation_source
 from tools.decode_pc1x_layer_firmware import _shape_modulation
 from tools.decode_pc1x_layer_firmware import _timbre_controls
 from tools.decode_pc1x_layer_firmware import _expanded_blocks
@@ -15,6 +16,15 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_modulation_source_keeps_evidence_and_unknown_values_distinct(self):
+        self.assertEqual({"code": 13, "compiled_selector": 104, "meaning": "unknown",
+                          "controller_cell": 13}, _modulation_source(13, {}))
+        self.assertEqual({"code": 7, "compiled_selector": 56, "meaning": "unknown"},
+                         _modulation_source(7, {}))
+        self.assertEqual({"code": 112, "compiled_selector": 896, "meaning": "constant",
+                          "constant_word": 123}, _modulation_source(112, {112: 123}))
+        self.assertEqual("constant_zero", _modulation_source(0, {0: 0})["meaning"])
+
     def test_factory_velocity_selector_checks_context_and_bounds(self):
         data = bytearray(16)
         data[4:6] = (4).to_bytes(2, "big")

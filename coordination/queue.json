@@ -4885,7 +4885,9 @@
       "claimed_at_utc": "2026-12-28T05:54:04Z",
       "updated_at_utc": "2026-12-28T05:54:04Z",
       "result_branch": "codex/pc1x-216-modulation-sources",
-      "task_start_commit": "7fea41020ce8549391cb883b546fd1e99ff477c1"
+      "task_start_commit": "7fea41020ce8549391cb883b546fd1e99ff477c1",
+      "claim_commit": "6db0a6293e53ee212c44d364ff4c0b3d961059b1",
+      "evidence": "Sorgenti LFO/FUN e confronto 416 layer, gate in attesa."
     }
   ]
 }
