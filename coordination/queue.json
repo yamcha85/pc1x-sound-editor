@@ -5136,7 +5136,8 @@
       "claimed_at_utc": "2026-12-28T22:48:05Z",
       "updated_at_utc": "2026-12-28T22:48:05Z",
       "result_branch": "codex/pc1x-226-source66",
-      "task_start_commit": "73a3d12ed150723b810c394b6e055b1acea384c7"
+      "task_start_commit": "73a3d12ed150723b810c394b6e055b1acea384c7",
+      "claim_commit": "b25f4b3434863715252746990d09464737e21128"
     }
   ]
 }
