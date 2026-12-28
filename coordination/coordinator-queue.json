@@ -2854,7 +2854,9 @@
       "claimed_at_utc": "2026-12-28T02:02:09Z",
       "updated_at_utc": "2026-12-28T02:02:09Z",
       "result_branch": "coordinator/c-pc1x-152-controller-sources",
-      "task_start_commit": "1d409bae3c07f61618d2268cd51b084a889dc827"
+      "task_start_commit": "1d409bae3c07f61618d2268cd51b084a889dc827",
+      "claim_commit": "fe8a3ead6373ccbddcd3f1f376478afbe3adc70d",
+      "evidence": "Self-review. Destinazioni controller e selettori confrontati su due immagini, 416 layer. Rami speciali e runtime aperti."
     }
   ]
 }
