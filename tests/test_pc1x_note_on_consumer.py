@@ -14,6 +14,25 @@ REGIONS = ((RAM, RAM + 0x100),)
 
 
 class NoteOnConsumerTests(unittest.TestCase):
+    def test_full_extension_pc_relative_index_is_signed_and_uses_extension_pc(self):
+        # MOVE.W ([PC + long displacement + D1.W * 2]),$18(A3).
+        # All values and instructions here are synthetic.
+        image = fixture({0x40: "377b1330 ffffffe0 0018 4e75",
+                         0x20: "1357", 0x28: "2468"})
+        for index, expected in ((-1, 0x1357), (3, 0x2468)):
+            with self.subTest(index=index):
+                run = replay.Replay(image, REGIONS, {replay.A3: RAM, replay.D0 + 1: index & 0xffff})
+                run.run(BASE + 0x40, lambda _, site: site == BASE + 0x4a)
+                self.assertEqual(run.load(RAM + 0x18, 2), expected)
+        unknown = replay.Replay(image, REGIONS, {replay.A3: RAM})
+        with self.assertRaisesRegex(replay.ReplayStop, "unknown register"):
+            unknown.run(BASE + 0x40, lambda *_: False)
+        indirect = fixture({0: "377b1331 00000020 0018 4e75"})
+        run = replay.Replay(indirect, REGIONS, {replay.A3: RAM, replay.D0 + 1: 1})
+        with self.assertRaisesRegex(replay.ReplayStop, "unsupported effective address"):
+            run.run(BASE, lambda *_: False)
+        self.assertNotIn(RAM + 0x18, run.memory)
+
     def test_consumer_extends_word_and_anchors_the_exact_cell(self):
         image = fixture({0: "305b 41e8002a 4e75"})
         state = replay.Replay(image, REGIONS, {replay.A3: RAM})

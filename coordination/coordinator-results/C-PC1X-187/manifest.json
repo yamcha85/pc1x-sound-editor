@@ -1,0 +1,52 @@
+{
+  "task": "C-PC1X-187",
+  "task_start_commit": "712c22726bc52ae4189cba82fe558e8a0d7a4179",
+  "claim_commit": "6909277c9382d90721f37829f87a5406fe1c8303",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "synthetic_flags": [
+      0,
+      1,
+      2
+    ],
+    "corrected_instruction_site": 546438,
+    "next_uninitialized_site": 522904,
+    "next_program_offset": 284,
+    "anchored_fun_consumer": "NOT OBSERVED",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "focused_tests": "19 run, 1 skipped",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-187-pc-indexed-replay.md",
+      "storage": "git",
+      "bytes": 747,
+      "sha256": "626876b99df1866fda9805530e32f386333ddd8ebd3f84d01b0244fc634d3761"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-187/REPORT.md",
+      "storage": "git",
+      "bytes": 1418,
+      "sha256": "becbe2c5d85f6e8ee540cc96e6fdf7f19e9536df43fc7be1fcbf45a5cdb73340"
+    },
+    {
+      "path": "tools/pc1x_discovery/cpu32_layer_replay.py",
+      "storage": "git",
+      "bytes": 25750,
+      "sha256": "faae461567e3ca4de18a59e6fa1246fa9b1f82f719043b456948d8a3634dc07f"
+    },
+    {
+      "path": "tests/test_pc1x_note_on_consumer.py",
+      "storage": "git",
+      "bytes": 14773,
+      "sha256": "0b497f9a631e22a54757486c5b1d4c7164d97beeaf2e481bca74efbdea5933be"
+    }
+  ]
+}

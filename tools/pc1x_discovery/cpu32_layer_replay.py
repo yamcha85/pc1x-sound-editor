@@ -181,12 +181,22 @@ class Replay:
         if mode == mem.REG_DISP:
             return (self.read_register(info.base_reg) + info.disp) & mask(4)
         if mode in INDEXED and not info.out_disp:
-            bases = {m.M68K_REG_INVALID, m.M68K_REG_PC} if mode in PC_INDEXED else {m.M68K_REG_INVALID}
+            # Capstone reports the full-extension PC-indexed source as AREGI
+            # base displacement in some versions, while retaining PC as base.
+            # Accept only the direct, non-base-suppressed encoding witnessed
+            # here; leave other ambiguous or memory-indirect forms closed.
+            raw = bytes(insn.bytes)
+            pc_full = (mode == m.M68K_AM_AREGI_INDEX_BASE_DISP
+                       and info.base_reg == m.M68K_REG_PC and len(raw) >= 4
+                       and int.from_bytes(raw[:2], "big") & 0x3f == 0x3b
+                       and int.from_bytes(raw[2:4], "big") & 0x0187 == 0x0100)
+            pc_relative = mode in PC_INDEXED or pc_full
+            bases = {m.M68K_REG_INVALID, m.M68K_REG_PC} if pc_relative else {m.M68K_REG_INVALID}
             if ((info.base_reg not in bases and info.base_reg not in self.registers)
                     or (info.index_reg != m.M68K_REG_INVALID and info.index_reg not in self.registers)):
                 raise ReplayStop("unsupported index register", self.site)
-            base = insn.address + 2 if mode in PC_INDEXED else 0
-            if mode not in PC_INDEXED and info.base_reg != m.M68K_REG_INVALID:
+            base = insn.address + 2 if pc_relative else 0
+            if not pc_relative and info.base_reg != m.M68K_REG_INVALID:
                 base = self.read_register(info.base_reg)
             index = 0
             if info.index_reg != m.M68K_REG_INVALID:
