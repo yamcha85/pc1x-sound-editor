@@ -101,6 +101,16 @@ def _modulation_source(code, constants):
     return source
 
 
+def _attach_program_initial(source, words):
+    code = str(source["code"])
+    if code in words:
+        source["program_initial"] = {
+            "word": words[code],
+            "condition": "without_external_override",
+            "runtime_value": "unknown",
+        }
+
+
 def _pitch(block, depth):
     # C-PC1X-127. The compiler uses a signed byte index into a word table.
     first, last = depth[_signed(block, 25)], depth[_signed(block, 26)]
@@ -446,11 +456,13 @@ class PrimaryLayerDecoder(LfoDecoder):
         if shape_modulation is not None:
             sources.append(shape_modulation)
         used = set()
+        initial_words = result["program_sources"]["words_without_external_override"]
         for group in sources:
             for name in ("source1", "depth_source", "source2"):
                 source = group[name]
                 code = source["code"]
                 used.add(code)
+                _attach_program_initial(source, initial_words)
                 if code in self.constant_sources:
                     source["constant_word"] = self.constant_sources[code]
                     source["meaning"] = "constant" if self.constant_sources[code] else "constant_zero"
@@ -459,12 +471,15 @@ class PrimaryLayerDecoder(LfoDecoder):
                 code = result[name]["source_code"]
                 used.add(code)
                 result[name]["source_detail"] = _modulation_source(code, self.constant_sources)
+                _attach_program_initial(result[name]["source_detail"], initial_words)
         for name in ("fun1", "fun2", "fun3", "fun4"):
             item = result.get(name, {})
             codes = item.get("input_codes", [])
             used.update(codes)
             if "input_codes" in item:
                 item["input_details"] = [_modulation_source(code, self.constant_sources) for code in codes]
+                for source in item["input_details"]:
+                    _attach_program_initial(source, initial_words)
         result["constant_source_words"] = {
             str(code): self.constant_sources[code] for code in sorted(used)
             if code in self.constant_sources

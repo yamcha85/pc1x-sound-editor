@@ -4910,7 +4910,9 @@
       "claimed_at_utc": "2026-12-28T05:58:04Z",
       "updated_at_utc": "2026-12-28T05:58:04Z",
       "result_branch": "codex/pc1x-217-program-sources",
-      "task_start_commit": "c082193d5f3137097f906fded01f201c8683da31"
+      "task_start_commit": "c082193d5f3137097f906fded01f201c8683da31",
+      "claim_commit": "73d6ed6254067d70f64ed279815ee3c889fadb10",
+      "evidence": "172 sorgenti factory, 288 layer storici; gate in attesa."
     }
   ]
 }

@@ -7,6 +7,7 @@ from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
 from tools.decode_pc1x_layer_firmware import _source
 from tools.decode_pc1x_layer_firmware import _modulation_source
+from tools.decode_pc1x_layer_firmware import _attach_program_initial
 from tools.decode_pc1x_layer_firmware import _shape_modulation
 from tools.decode_pc1x_layer_firmware import _timbre_controls
 from tools.decode_pc1x_layer_firmware import _expanded_blocks
@@ -16,6 +17,17 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_program_initial_words_are_conditional_and_scoped(self):
+        words = {"10": -10, "11": 10, "12": -20, "13": 20}
+        for code in (10, 11, 12, 13):
+            source = _source(code)
+            _attach_program_initial(source, words)
+            self.assertEqual({"word": words[str(code)], "condition": "without_external_override",
+                              "runtime_value": "unknown"}, source["program_initial"])
+        source = _source(9)
+        _attach_program_initial(source, words)
+        self.assertNotIn("program_initial", source)
+
     def test_modulation_source_keeps_evidence_and_unknown_values_distinct(self):
         self.assertEqual({"code": 13, "compiled_selector": 104, "meaning": "unknown",
                           "controller_cell": 13}, _modulation_source(13, {}))
