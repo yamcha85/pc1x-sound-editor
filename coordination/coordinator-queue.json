@@ -3511,7 +3511,7 @@
       "id": "C-PC1X-179",
       "title": "Inizializzazione factory del byte globale",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-178"
       ],
@@ -3521,11 +3521,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T21:48:32Z",
       "claimed_at_utc": "2026-12-28T21:48:32Z",
-      "updated_at_utc": "2026-12-28T21:48:32Z",
+      "updated_at_utc": "2026-12-28T21:51:07Z",
       "result_branch": "coordinator/c-pc1x-179-global-byte",
       "task_start_commit": "c39bc51fa295c02e1e9999c81933143bdbe24103",
       "claim_commit": "3d91ab2ccd62d74236509f824071459d98acf5cf",
-      "evidence": "Byte factory globale inizializzato; stop successivo alla tabella +0x51e, gate in attesa."
+      "evidence": "Self-review. Byte factory globale inizializzato da firmware nel modello; stop successivo alla tabella +0x51e.",
+      "completed_at_utc": "2026-12-28T21:51:07Z",
+      "result_commit": "5b096f45698a95dc468d1a548a7d52ab46c8426f"
     }
   ]
 }
