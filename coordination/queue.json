@@ -4661,6 +4661,24 @@
       "result_commit": "c3267f8df054972477a87de3b4356af7d5751924",
       "review_file": "coordination/reviews/PC1X-208.md",
       "review_note": "Accepted in self-review, non-independent. 19 layers and historical contrast, full gate 12/12 on c3267f8."
+    },
+    {
+      "id": "PC1X-209",
+      "title": "Coefficiente shape nel lettore",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-208",
+        "C-PC1X-150"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-209-shape-coefficient.md",
+      "result_dir": "coordination/results/PC1X-209",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T01:32:58Z",
+      "updated_at_utc": "2026-12-28T01:32:58Z",
+      "result_branch": "codex/pc1x-209-shape-coefficient",
+      "task_start_commit": "f5767c30ac2d1bd17be74f9016803afd162a9982"
     }
   ]
 }
