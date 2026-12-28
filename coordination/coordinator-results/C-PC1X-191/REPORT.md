@@ -30,4 +30,4 @@ print('os202_same_slice',d[528578:528598]==o[529024:529044])
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `66cd9c4e85fc5174c9455fe7c2b45eeda91ec7b8`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-3xwnqqd3`. Otto coppie sintetiche PASS; dispositivo non provato.

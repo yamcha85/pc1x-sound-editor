@@ -3776,7 +3776,7 @@
       "id": "C-PC1X-191",
       "title": "Regola di somma FUN 1 nel firmware",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-190"
       ],
@@ -3786,10 +3786,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T22:52:32Z",
       "claimed_at_utc": "2026-12-28T22:52:32Z",
-      "updated_at_utc": "2026-12-28T22:52:32Z",
+      "updated_at_utc": "2026-12-28T22:53:29Z",
       "result_branch": "coordinator/c-pc1x-191-fun1-addition",
       "task_start_commit": "35493dd8d3f9b455f0ab4eef9a514bb7f4764c67",
-      "claim_commit": "a66d87b7b287010f82d8f8fd4ed5a7e4ca70fcfb"
+      "claim_commit": "a66d87b7b287010f82d8f8fd4ed5a7e4ca70fcfb",
+      "completed_at_utc": "2026-12-28T22:53:29Z",
+      "result_commit": "66cd9c4e85fc5174c9455fe7c2b45eeda91ec7b8",
+      "evidence": "Self-review. FUN 1: somma word con saturazione asimmetrica verificata su otto coppie sintetiche."
     }
   ]
 }
