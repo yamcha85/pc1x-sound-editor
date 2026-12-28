@@ -12,4 +12,4 @@ Usare gli input e lo script di C-PC1X-182; eseguire il prefisso fino alla costru
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `1063be4fb42d0e17d17a76226ddcf2bf88913521`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-dlioy7mr`. Replay del flag non eseguito: inizializzazione non ancorata.
