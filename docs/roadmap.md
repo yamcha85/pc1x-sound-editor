@@ -2,7 +2,7 @@
 
 L’obiettivo è aprire un suono della PC1X sul tablet, modificarlo a mano o con una ricetta JSON, ascoltare il risultato sulla tastiera e poter ripristinare l’originale. La [missione V3](SOUND-DESIGN-MISSION.md) definisce il perimetro del prodotto.
 
-## Stato al 27 dicembre 2026
+## Stato al 28 dicembre 2026
 
 | Macro-task | Risultato atteso | Stato | Prova che manca |
 |---|---|---|---|
@@ -43,6 +43,8 @@ Con gli input locali PC1X-153 e PC1X-064, il comando `python -m tools.decode_pc1
 Le sorgenti 10–13 leggono due campi comuni del Program in forma diretta e inversa, con possibilità di sostituzione esterna. Il primo layer del Program 81 usa la sorgente 13 per l’amplificazione. [Amplificazione](../coordination/results/PC1X-201/REPORT.md) · [Sorgenti](../coordination/coordinator-results/C-PC1X-140/REPORT.md)
 
 La simulazione `python -m tools.decode_pc1x_layer_firmware 81 1 --velocity-curve 2 58` usa una curva factory scelta esplicitamente per calcolare la classe dinamica e il confronto con il layer. Il byte proviene da un evento Note On nel consumer; l'origine fisica dell'evento e la curva effettivamente attiva non sono dimostrate. La simulazione non prova l'udibilità né abilita modifiche. [Curve](../coordination/coordinator-results/C-PC1X-154/REPORT.md) · [Evento nota](../coordination/coordinator-results/C-PC1X-155/REPORT.md) · [Simulazione](../coordination/results/PC1X-214/REPORT.md)
+
+La configurazione factory seleziona la curva 1, che nel replay lascia invariati i 128 valori; `--factory-velocity 64` simula questa configurazione. Il dispositivo può usare una configurazione diversa. Per LFO e FUN il lettore collega separatamente ciascuna sorgente alle celle controller e alle costanti già verificate. Per i selettori 10–13 riporta inoltre la word iniziale del Program quando non intervengono sostituzioni esterne: 172 posizioni nei 416 layer factory e verifica su 288 layer di frame storici. Valore runtime e attivazione restano ignoti. [Configurazione factory](../coordination/coordinator-results/C-PC1X-157/REPORT.md) · [Simulazione factory](../coordination/results/PC1X-215/REPORT.md) · [Sorgenti LFO e FUN](../coordination/results/PC1X-216/REPORT.md) · [Valori iniziali](../coordination/results/PC1X-217/REPORT.md)
 
 Le due tabelle di modulazione condividono 122 sorgenti costanti su 256 codici. Nel Program 81, layer 1, il secondo segnale del filtro vale 32767. Il comando `python -m tools.decode_pc1x_layer_firmware 81 1 --filter-inputs 0 0 0 16384 32767` simula un controllo di profondità a metà scala con tracking nullo. Il risultato è 2399 prima dei limiti e coefficienti −6537 e 17567. Resta da collegare il controller fisico al valore interno. [Simulazione](../coordination/results/PC1X-203/REPORT.md) · [Costanti](../coordination/coordinator-results/C-PC1X-144/REPORT.md) · [Controller](../coordination/coordinator-results/C-PC1X-142/REPORT.md)
 
