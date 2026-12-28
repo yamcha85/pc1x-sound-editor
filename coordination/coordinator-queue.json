@@ -3263,7 +3263,9 @@
       "claimed_at_utc": "2026-12-28T07:30:07Z",
       "updated_at_utc": "2026-12-28T07:30:07Z",
       "result_branch": "coordinator/c-pc1x-168-fun61-continuations",
-      "task_start_commit": "8a806b2761c08fa6c528f66f4fad96001963a02a"
+      "task_start_commit": "8a806b2761c08fa6c528f66f4fad96001963a02a",
+      "claim_commit": "f4fc7189afde5b5a1c0070f43c7923d84a744156",
+      "evidence": "Due continuazioni e soglie signed, gate in attesa."
     }
   ]
 }
