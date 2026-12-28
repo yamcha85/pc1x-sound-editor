@@ -1,0 +1,50 @@
+{
+  "task": "PC1X-209",
+  "task_start_commit": "f5767c30ac2d1bd17be74f9016803afd162a9982",
+  "claim_commit": "340755307910c4b0f9e5ef5662017b3b9e67e944",
+  "tested_source_commit": "e9c270245ed02eb249dde0532fa1bd0d953515ae",
+  "result_commit": "e9c270245ed02eb249dde0532fa1bd0d953515ae",
+  "branch": "codex/pc1x-209-shape-coefficient",
+  "results": {
+    "status": "accepted_self_review",
+    "independent_review": false,
+    "allowlist_promotions": 0
+  },
+  "verification": {
+    "focused": "4003 inputs and 416 layers",
+    "equivalence": "Two firmware images match",
+    "gate": "PASS 12/12 full scope; dirty=false",
+    "gate_command": "python tools/run_task_checks.py",
+    "python": "602 tests, 2 skipped",
+    "android": "PASS testDebugUnitTest, assembleDebug, assembleDebugAndroidTest",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-4ynf8ars",
+    "runtime_hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-209-shape-coefficient.md",
+      "storage": "git",
+      "bytes": 303,
+      "sha256": "f6c96645d7c69e70d3ff8237da9a979ac64f647cf6a3dab5013c820d12d63fc9"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 17485,
+      "sha256": "4c06b8a9d765f3edd6d626870283f5e455e202f087a66b6054f0908a3f39957a"
+    },
+    {
+      "path": "coordination/results/PC1X-209/REPORT.md",
+      "storage": "git",
+      "bytes": 2634,
+      "sha256": "88dd00d8014695f98f81bafcd4be7ee39ecdad5ba225723c3e4a82b3972efdd7"
+    },
+    {
+      "path": "coordination/reviews/PC1X-209.md",
+      "storage": "git",
+      "bytes": 146,
+      "sha256": "7ad62ed7eb334044e36dc8363d3d084d2dc40ab6a452d70fc56d1ad876d6c3df"
+    }
+  ]
+}
