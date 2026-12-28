@@ -52,6 +52,8 @@ Il blocco Timbre 0x08 corrisponde all’inizio del corpo del dump nei due Progra
 
 La sorgente 6 è collegata al ramo diretto dei controller 6 e 38 solo quando il byte di stato non vale 3 o 12. Questa verifica corregge una conclusione precedente; gli altri percorsi e la manopola effettiva restano aperti. Il lettore mostra la condizione per 145 posizioni nei 416 layer. [Rettifica](../coordination/coordinator-results/C-PC1X-159/REPORT.md) · [Lettore](../coordination/results/PC1X-218/REPORT.md)
 
+I due valori che possono sostituire i controlli comuni del Program provengono da una struttura selezionata dal firmware. `--program-source-override 0 127` simula esplicitamente le quattro word dei selettori 10–13 per quei valori, senza cambiare il Program. Per stabilire quali word siano effettivamente usate manca la prova della condizione che attiva la sostituzione, dell'origine dei valori e dello stato corrente. [Percorso statico](../coordination/coordinator-results/C-PC1X-161/REPORT.md) · [Simulazione](../coordination/results/PC1X-219/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.

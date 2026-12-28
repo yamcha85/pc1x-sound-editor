@@ -1,0 +1,3 @@
+# C-PC1X-162 — Stato override Program
+
+Self-review. La roadmap registra la provenienza strutturale dell’override, il comando di simulazione e i limiti relativi ad attivazione, origine e stato runtime. I valori simulati non dimostrano l’editing. Il macro-task 1 rimane in corso: restano aperte unità, domini e condizioni di altre famiglie. Nessuna prova fisica.
