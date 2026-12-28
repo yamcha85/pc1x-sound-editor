@@ -1,0 +1,3 @@
+# PC1X-217 — Valori iniziali delle sorgenti Program
+
+PC1X Next P1. Base c082193d5f3137097f906fded01f201c8683da31. Dipendenze C-PC1X-140 e PC1X-216. Collegare ai singoli selettori 10–13 di pitch, amplificatore, filtro, shape, LFO e FUN le word iniziali del Program già verificate, solo nel caso senza sostituzione esterna. Esplicitare che valori runtime e attivazione sono ignoti; lasciare invariati codici, altri selettori e blocchi assenti. Verificare tutte le occorrenze nei 416 layer, le sorgenti non comprese e i 72 frame disponibili se riproducibili. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica o scrittura.

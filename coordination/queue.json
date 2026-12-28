@@ -4893,6 +4893,24 @@
       "result_commit": "fe0586ea25c45616960c0032bef168b4034455e7",
       "review_file": "coordination/reviews/PC1X-216.md",
       "review_note": "Accepted in self-review, non-independent. LFO and FUN source evidence across 416 layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-217",
+      "title": "Valori iniziali delle sorgenti Program",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-216",
+        "C-PC1X-140"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-217-program-sources.md",
+      "result_dir": "coordination/results/PC1X-217",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T05:58:04Z",
+      "updated_at_utc": "2026-12-28T05:58:04Z",
+      "result_branch": "codex/pc1x-217-program-sources",
+      "task_start_commit": "c082193d5f3137097f906fded01f201c8683da31"
     }
   ]
 }
