@@ -3656,7 +3656,8 @@
       "claimed_at_utc": "2026-12-28T22:14:27Z",
       "updated_at_utc": "2026-12-28T22:14:27Z",
       "result_branch": "coordinator/c-pc1x-185-flag-scenarios",
-      "task_start_commit": "5b2a2592f5dfa271729dcd9d8753d3dd83543297"
+      "task_start_commit": "5b2a2592f5dfa271729dcd9d8753d3dd83543297",
+      "claim_commit": "076866d544bec945a2b886065c35c8e8570af803"
     }
   ]
 }

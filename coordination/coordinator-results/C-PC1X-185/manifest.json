@@ -1,0 +1,39 @@
+{
+  "task": "C-PC1X-185",
+  "task_start_commit": "5b2a2592f5dfa271729dcd9d8753d3dd83543297",
+  "claim_commit": "076866d544bec945a2b886065c35c8e8570af803",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "synthetic_flags": [
+      0,
+      1,
+      2
+    ],
+    "common_next_site": 549592,
+    "global_offset": -1412,
+    "candidate_writer": 546336,
+    "anchored_fun_consumer": "NOT OBSERVED",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-185-flag-scenarios.md",
+      "storage": "git",
+      "bytes": 700,
+      "sha256": "23311b4b60f682ca18992ac419cd42f48ea3901363a96384049c12e27ff7de4f"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-185/REPORT.md",
+      "storage": "git",
+      "bytes": 2739,
+      "sha256": "f727e694478961c8ad4abea344b91d47c11d042071409c1865d1b9cd87dd1005"
+    }
+  ]
+}
