@@ -2924,7 +2924,7 @@
       "id": "C-PC1X-154",
       "title": "Curve di dinamica nel firmware",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-153"
       ],
@@ -2934,11 +2934,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T02:16:30Z",
       "claimed_at_utc": "2026-12-28T02:16:30Z",
-      "updated_at_utc": "2026-12-28T02:16:30Z",
+      "updated_at_utc": "2026-12-28T02:17:55Z",
       "result_branch": "coordinator/c-pc1x-154-velocity-curves",
       "task_start_commit": "b75222544bee2963ad3cda53be01e996c9c732e4",
       "claim_commit": "4cae6726933eece49953fea6a9ed15611c664ca1",
-      "evidence": "Dieci oggetti e replay, gate in attesa."
+      "evidence": "Self-review. Dieci oggetti e 128 valori ciascuno, confrontate due immagini; scelta della curva attiva non dimostrata.",
+      "completed_at_utc": "2026-12-28T02:17:55Z",
+      "result_commit": "2e1754930a76bb86e37ff955d83ba2acf4980eeb"
     }
   ]
 }

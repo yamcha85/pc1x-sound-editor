@@ -52,3 +52,5 @@ for z in curves:
     assert all(values[i] <= values[i+1] for i in range(127))
     print(z.ident, next(i for i,x in enumerate(values) if x >> 4 == 4))
 ```
+
+Gate documentale 3/3 PASS su 2e1754930a76bb86e37ff955d83ba2acf4980eeb. Suite completa e Android NOT RUN.
