@@ -30,9 +30,16 @@ for program,rows in enumerate(a.programs,1):
         assert all(not z['changed'] for z in same['source_references'])
         assert len(same['source_references']) == len(alt['source_references'])
         assert all(z['branch_activation'] == 'unknown' for z in alt['source_references'])
+        for ref in alt['source_references']:
+            key = str(ref['source_code'])
+            assert ref['initial_word_without_override'] == x['program_sources']['words_without_external_override'][key]
+            assert ref['hypothetical_word'] == alt['source_words'][key]
+            assert ref['changed'] == (ref['initial_word_without_override'] != ref['hypothetical_word'])
         assert x == before
         n += 1
         count += len(alt['source_references'])
 assert n == 416 and count == 172
 print(n,count)
 ```
+
+Gate completo 12/12 PASS su e5025e5ca510ccabfa56dbb06eea709178bdf70a: 611 test Python, 2 skip, test JVM e build Android PASS.
