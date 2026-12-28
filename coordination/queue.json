@@ -4948,7 +4948,7 @@
       "id": "PC1X-219",
       "title": "Simulazione delle sostituzioni Program",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-161",
         "PC1X-217"
@@ -4958,11 +4958,16 @@
       "result_dir": "coordination/results/PC1X-219",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T06:53:24Z",
-      "updated_at_utc": "2026-12-28T06:53:24Z",
+      "updated_at_utc": "2026-12-28T06:56:59Z",
       "result_branch": "codex/pc1x-219-program-override",
       "task_start_commit": "2c18b34d42d1ec2bd099954129d0dbe17f95b5b7",
       "claim_commit": "15569ff3f3ca04bf065d2e038b85ca33db16aebd",
-      "evidence": "Simulazione e verifica 16384 coppie; gate in attesa."
+      "evidence": "Simulazione e verifica 16384 coppie; gate in attesa.",
+      "completed_at_utc": "2026-12-28T06:56:59Z",
+      "submitted_at_utc": "2026-12-28T06:56:59Z",
+      "result_commit": "6a9faffe62a3169c064af1cccbf226826c494c2a",
+      "review_file": "coordination/reviews/PC1X-219.md",
+      "review_note": "Accepted in self-review, non-independent. 16384 input pairs and 416 layers; full gate 12/12."
     }
   ]
 }
