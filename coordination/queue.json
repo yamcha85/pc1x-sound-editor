@@ -5069,6 +5069,24 @@
       "result_commit": "e899373618aa653633703bc5a0483825ec9f508c",
       "review_file": "coordination/reviews/PC1X-223.md",
       "review_note": "Accepted in self-review, non-independent. 78 FUN blocks, 312 simulations and 416 layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-224",
+      "title": "Simulazione delle continuazioni FUN 61",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-168",
+        "PC1X-223"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-224-fun61-step.md",
+      "result_dir": "coordination/results/PC1X-224",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T07:31:54Z",
+      "updated_at_utc": "2026-12-28T07:31:54Z",
+      "result_branch": "codex/pc1x-224-fun61-step",
+      "task_start_commit": "ac33d4f2f843da31ac20f537be3d28ec13fcfe16"
     }
   ]
 }

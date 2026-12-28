@@ -1,0 +1,3 @@
+# PC1X-224 — Simulazione delle continuazioni FUN 61
+
+PC1X Next P1. Base ac33d4f2f843da31ac20f537be3d28ec13fcfe16. Dipendenze C-PC1X-168 e PC1X-223. Simulare esplicitamente una continuazione della funzione 61 con stato precedente, ingressi e word alta precedente ipotetici. Applicare le soglie inclusive e la copia solo nel ramo verificato, mantenere ignota la metà bassa e dichiarare come ipotesi l'esecuzione e la corrispondenza dei puntatori. Rifiutare funzioni o input non validi, non modificare dati o output standard. Verificare soglie, stato invariato, scambio A/B, tutti i 78 blocchi e i 416 layer. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica o scrittura.
