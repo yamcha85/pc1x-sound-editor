@@ -1,0 +1,3 @@
+# C-PC1X-188 — Effetto del contatore voce nel percorso FUN
+
+ChatGPT coordinator P1. Base 99235c6f38da415ae89e36a2feddfc65e370d6a3. Dipendenza C-PC1X-187. Analizzare il contatore PROGRAM+0x11c e la coppia addizione/sottrazione osservata nel firmware. Se il valore resta ignoto, continuare in scratch con un valore esplicitamente ipotetico e i tre scenari flag precedenti, fermando al primo dato ignoto o lettore FUN. Non dedurre lo stato del dispositivo; non generalizzare oltre il caso. Budget: un controllo statico e tre continuazioni di 2000 istruzioni, massimo due correzioni. Report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

@@ -3705,6 +3705,24 @@
       "completed_at_utc": "2026-12-28T22:23:35Z",
       "result_commit": "8aba7414a40a95e358e503973b4e5222a8be8aab",
       "evidence": "Self-review. Correzione CPU32 con test sintetici e gate completo 12/12; replay si arresta a PROGRAM+0x11c."
+    },
+    {
+      "id": "C-PC1X-188",
+      "title": "Effetto del contatore voce nel percorso FUN",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-187"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-188-voice-counter.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-188",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T22:24:05Z",
+      "claimed_at_utc": "2026-12-28T22:24:05Z",
+      "updated_at_utc": "2026-12-28T22:24:05Z",
+      "result_branch": "coordinator/c-pc1x-188-voice-counter",
+      "task_start_commit": "99235c6f38da415ae89e36a2feddfc65e370d6a3"
     }
   ]
 }
