@@ -1,3 +1,5 @@
 # C-PC1X-159 — Scrittura condizionale della sorgente 6
 
 ChatGPT coordinator P1. Base 990c7f40346f7a12056d6ede6fc8ee094417447e. Dipendenze C-PC1X-141 e PC1X-216. Obiettivo: verificare se il ramo controller 38 possa scrivere la cella letta dalla sorgente 6, senza equiparare il controller 6 alla cella e senza presumere l'attivazione sonora. Confrontare le due immagini, le guardie di stato e il percorso di caduta, con controllo negativo sul ramo controller 6 e sui valori di stato 3 e 12. Contare le posizioni che usano il selettore nei 416 layer. Budget: una verifica statica e un confronto tabellare; massimo una correzione. Arresto se salti o indirizzi non sono determinabili; report, manifest, self-review e gate. Nessuna prova fisica.
+
+Rettifica durante l’ispezione: verificare separatamente il ramo controller 6 con stato diverso da 3 e 12, che appare raggiungere la scrittura diretta contrariamente al riepilogo C-PC1X-141. Non promuovere la corrispondenza senza esame dei salti e confronto fra immagini.

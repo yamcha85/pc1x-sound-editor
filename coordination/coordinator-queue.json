@@ -3054,7 +3054,9 @@
       "claimed_at_utc": "2026-12-28T06:04:47Z",
       "updated_at_utc": "2026-12-28T06:04:47Z",
       "result_branch": "coordinator/c-pc1x-159-controller6",
-      "task_start_commit": "990c7f40346f7a12056d6ede6fc8ee094417447e"
+      "task_start_commit": "990c7f40346f7a12056d6ede6fc8ee094417447e",
+      "claim_commit": "9f5d64a402bbc1a1e18976d5a96d75e97dc56840",
+      "evidence": "Scrittura diretta e salti verificati, correzione C-PC1X-141; gate in attesa."
     }
   ]
 }
