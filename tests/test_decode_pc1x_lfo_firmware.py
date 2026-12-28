@@ -5,6 +5,7 @@ from tools.decode_pc1x_layer_firmware import _amplifier, _filter_coefficient, _f
 from tools.decode_pc1x_layer_firmware import _program_sources
 from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
+from tools.decode_pc1x_layer_firmware import _source
 from tools.decode_pc1x_layer_firmware import _shape_modulation
 from tools.decode_pc1x_layer_firmware import _timbre_controls
 from tools.decode_pc1x_layer_firmware import _expanded_blocks
@@ -12,6 +13,12 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_controller_cell_excludes_unresolved_special_branches(self):
+        for code in (1, 2, 3, 4, 9, 12, 13, 29, 31):
+            self.assertEqual(code, _source(code)["controller_cell"])
+        for code in (0, 5, 6, 7, 8, 10, 11, 32, 127):
+            self.assertNotIn("controller_cell", _source(code))
+
     def test_shape_signed_depth_and_selector_order(self):
         table = list(range(-128, 128))
         block = bytearray([81, 19, 236, 0, 255, 254, 13, 253, 0, 128, 127, 112, 0, 0, 0, 255])

@@ -37,10 +37,14 @@ def _constant_sources(data):
 
 
 def _source(code):
-    return {
+    result = {
         "code": code, "compiled_selector": 8 * code,
         "meaning": "constant_zero" if code == 0 else "unknown",
     }
+    # C-PC1X-152. The dispatcher can write the same controller cell.
+    if code in (1, 2, 3, 4, 9) or 12 <= code <= 31:
+        result["controller_cell"] = code
+    return result
 
 
 def _pitch(block, depth):
@@ -393,6 +397,10 @@ class PrimaryLayerDecoder(LfoDecoder):
             str(code): self.constant_sources[code] for code in sorted(used)
             if code in self.constant_sources
         }
+        result["controller_source_cells"] = [
+            code for code in sorted(used)
+            if code in (1, 2, 3, 4, 9) or 12 <= code <= 31
+        ]
         if filter_inputs is not None:
             if modulation is None:
                 raise ValueError("Filter simulation requires algorithm 1 and selector 2")
