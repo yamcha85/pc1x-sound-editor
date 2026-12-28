@@ -49,3 +49,45 @@ print(dict(counts))
 ```
 
 La verifica dei frame riusa l'inventario locale e la classificazione di C-PC1X-148, includendo i soli frame `program_verified` e tutti e quattro i layer; ogni file è verificato rispetto allo SHA locale prima della lettura. I frame e l'inventario restano locali.
+
+## Replica locale, frame storici
+
+Nella stessa sessione Python della replica precedente:
+
+```python
+import hashlib,json
+from tools.audit_historical_captures import classify
+rows = json.loads((r/'PC1X-151/archive-inventory.json').read_bytes())
+folder = Path('../Kurz/research/captures')
+count = 0
+for row in rows:
+    frame = (folder/row['path']).read_bytes()
+    assert hashlib.sha256(frame).hexdigest() == row['sha256']
+    if classify(frame)[0] != 'program_verified':
+        continue
+    for layer in range(1,5):
+        x,y = a.decode_frame(frame,layer),b.decode_frame(frame,layer)
+        words = x['program_sources']['words_without_external_override']
+        sources = []
+        for name in ('pitch','amplifier'):
+            sources.extend(x[name][k] for k in ('source1','depth_source','source2'))
+        for name in ('filter_modulation','shape_modulation'):
+            group = x['dsp_candidates'][name]
+            if group:
+                sources.extend(group[k] for k in ('source1','depth_source','source2'))
+        for name in ('lfo1','lfo2'):
+            if 'source_detail' in x[name]:
+                sources.append(x[name]['source_detail'])
+        for name in ('fun1','fun2','fun3','fun4'):
+            sources.extend(x[name].get('input_details',[]))
+        for source in sources:
+            value = source.pop('program_initial',None)
+            code = str(source['code'])
+            assert (value is not None) == (code in words)
+            if value is not None:
+                assert value == {'word':words[code], 'condition':'without_external_override', 'runtime_value':'unknown'}
+        assert x == y
+        count += 1
+assert count == 288
+print(count)
+```
