@@ -2964,6 +2964,25 @@
       "evidence": "Self-review. Rami evento 0x90 e 0x80 e collegamento della dinamica confrontati su due immagini. Origine fisica ignota.",
       "completed_at_utc": "2026-12-28T02:23:57Z",
       "result_commit": "c9cdc98dc2f011405514e45b09aad04211d1af83"
+    },
+    {
+      "id": "C-PC1X-156",
+      "title": "Stato macro-task 1",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-155",
+        "PC1X-214"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-156-macro-progress.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-156",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T02:24:13Z",
+      "claimed_at_utc": "2026-12-28T02:24:13Z",
+      "updated_at_utc": "2026-12-28T02:24:13Z",
+      "result_branch": "coordinator/c-pc1x-156-macro-progress",
+      "task_start_commit": "ec1f499a918a2546bfef7d77d99e34ac0e0ef19b"
     }
   ]
 }
