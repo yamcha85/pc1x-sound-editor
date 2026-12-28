@@ -1,0 +1,37 @@
+{
+  "task": "C-PC1X-171",
+  "task_start_commit": "ad24b035f6d6abcc77506b5e73d8b0491d5db9e2",
+  "claim_commit": "5a6dd6413bafaea6c1d67dbd575e242cb52ba0df",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "factory_program": 2,
+    "layer": 1,
+    "source_code": 96,
+    "modeled_word": 32767,
+    "writer": "firmware in controlled replay",
+    "directory_ambiguous_cells": 18,
+    "ambiguous_cells_read": 0,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-171-os101-replay.md",
+      "storage": "git",
+      "bytes": 824,
+      "sha256": "93079ca30d6cdde389515783830abc172dc0fc619e993dfa1be2791684a4e317"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-171/REPORT.md",
+      "storage": "git",
+      "bytes": 7936,
+      "sha256": "095d27fc5e35558b85e1f0577d6e1bedc7f8fc3f34652c609babe23f793963f8"
+    }
+  ]
+}
