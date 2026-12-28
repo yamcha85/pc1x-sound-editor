@@ -22,4 +22,4 @@ Il replay eseguito ha riportato `program_pointer_read [(12, 0, [522098, 522098, 
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `f597dc1dbe14c2963475e48b648dc696b79805f2`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-5uijmcnm`. Replay locale eseguito; dispositivo non provato.

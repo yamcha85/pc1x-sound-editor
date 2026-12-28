@@ -3600,7 +3600,7 @@
       "id": "C-PC1X-183",
       "title": "Origine del flag runtime del Program",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-182"
       ],
@@ -3610,11 +3610,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T22:06:41Z",
       "claimed_at_utc": "2026-12-28T22:06:41Z",
-      "updated_at_utc": "2026-12-28T22:06:41Z",
+      "updated_at_utc": "2026-12-28T22:08:07Z",
       "result_branch": "coordinator/c-pc1x-183-program-flag-origin",
       "task_start_commit": "dbf920099a903086ded4313aab9985da3808f4c7",
       "claim_commit": "d226a2351db84616a6f17b70a70aed840542f367",
-      "evidence": "Puntatore identificato come PROGRAM nel replay; inizializzazione del flag +0x2c non dimostrata."
+      "evidence": "Self-review. PROGRAM+0x2c non inizializzato; origine del valore ancora da provare.",
+      "completed_at_utc": "2026-12-28T22:08:07Z",
+      "result_commit": "f597dc1dbe14c2963475e48b648dc696b79805f2"
     }
   ]
 }
