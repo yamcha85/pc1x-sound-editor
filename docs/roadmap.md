@@ -54,6 +54,8 @@ La sorgente 6 è collegata al ramo diretto dei controller 6 e 38 solo quando il 
 
 I due valori che possono sostituire i controlli comuni del Program provengono da una struttura selezionata dal firmware. `--program-source-override 0 127` simula esplicitamente le quattro word dei selettori 10–13 per quei valori, senza cambiare il Program. Per stabilire quali word siano effettivamente usate manca la prova della condizione che attiva la sostituzione, dell'origine dei valori e dello stato corrente. [Percorso statico](../coordination/coordinator-results/C-PC1X-161/REPORT.md) · [Simulazione](../coordination/results/PC1X-219/REPORT.md)
 
+La simulazione collega il confronto iniziale/ipotetico alle sorgenti del layer: nell'esempio del Program 81, layer 1, individua le sorgenti di amplificazione e shape. Il confronto copre 172 posizioni nei 416 layer factory e non cambia i dati originali. Attivazione, risultato sonoro e modifica reale restano da verificare. [Confronto delle sorgenti](../coordination/results/PC1X-220/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.

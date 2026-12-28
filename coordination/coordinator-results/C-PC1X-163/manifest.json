@@ -1,0 +1,35 @@
+{
+  "task": "C-PC1X-163",
+  "task_start_commit": "ba854b2fcd3ddf501ef619c72ffa52129785fbce",
+  "claim_commit": "0b7c15ad258a1ed6973678ac6509d2ce495dcf46",
+  "results": {
+    "independent_review": false,
+    "macro_task_1": "in_progress",
+    "editing_authorized": false
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-163-override-comparison.md",
+      "storage": "git",
+      "bytes": 394,
+      "sha256": "0a4ee20698c84004abec55ce6cdc223eff45cd1333b23d2d1a7b67b8aa97b0b8"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "storage": "git",
+      "bytes": 17809,
+      "sha256": "756b0d7dc1ed6980f9a5adbd6fa0c54b51202dc8a1e94a666ad95c6e191a540b"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-163/REPORT.md",
+      "storage": "git",
+      "bytes": 332,
+      "sha256": "1cb2425a73a9e80867746fbb4c5895979d1a87a0c55455a7fe83155bbc2950e1"
+    }
+  ]
+}

@@ -3146,7 +3146,9 @@
       "claimed_at_utc": "2026-12-28T07:03:14Z",
       "updated_at_utc": "2026-12-28T07:03:14Z",
       "result_branch": "coordinator/c-pc1x-163-override-comparison",
-      "task_start_commit": "ba854b2fcd3ddf501ef619c72ffa52129785fbce"
+      "task_start_commit": "ba854b2fcd3ddf501ef619c72ffa52129785fbce",
+      "claim_commit": "0b7c15ad258a1ed6973678ac6509d2ce495dcf46",
+      "evidence": "Roadmap aggiornata, gate in attesa."
     }
   ]
 }
