@@ -2831,7 +2831,9 @@
       "claimed_at_utc": "2026-12-28T01:46:32Z",
       "updated_at_utc": "2026-12-28T01:46:32Z",
       "result_branch": "coordinator/c-pc1x-151-coverage-update",
-      "task_start_commit": "0df944a9d11e67f2f3bcbdaa30397a8ef27a7e51"
+      "task_start_commit": "0df944a9d11e67f2f3bcbdaa30397a8ef27a7e51",
+      "claim_commit": "2ce5c5ba0ea8c0e428721d4cf30cd73ed17c992d",
+      "evidence": "Self-review. Roadmap aggiornata a routing FX e word alternative. Macro-task aperto."
     }
   ]
 }

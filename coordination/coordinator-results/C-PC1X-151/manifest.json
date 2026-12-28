@@ -1,0 +1,34 @@
+{
+  "task": "C-PC1X-151",
+  "task_start_commit": "0df944a9d11e67f2f3bcbdaa30397a8ef27a7e51",
+  "claim_commit": "2ce5c5ba0ea8c0e428721d4cf30cd73ed17c992d",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "links": 35
+  },
+  "verification": {
+    "hardware": "NOT RUN"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-151-coverage-update.md",
+      "storage": "git",
+      "bytes": 275,
+      "sha256": "2b58dd65f9eb41a50c911f868a8d07857a8e548848e060e0fcda179e1ccd4bcd"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-151/REPORT.md",
+      "storage": "git",
+      "bytes": 288,
+      "sha256": "83d1cd5eb07bca352810ff97a9cc72691483f0a2ad489b5f824abbbeed2db921"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "storage": "git",
+      "bytes": 14851,
+      "sha256": "68df29a89ac47990e10860b7721b9087c3354112f2cc67bff6c2d2fba0be28cf"
+    }
+  ]
+}
