@@ -1,0 +1,34 @@
+{
+  "task": "C-PC1X-170",
+  "task_start_commit": "ad24b035f6d6abcc77506b5e73d8b0491d5db9e2",
+  "claim_commit": "3d515852fc106a19bf6c9e39e8fbbe7333a798bd",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "2.02",
+    "layers": 1,
+    "replays": 2,
+    "writer": "firmware in controlled replay",
+    "os_1_01_runtime": "NOT RUN",
+    "hardware": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-170-noteon-provenance.md",
+      "storage": "git",
+      "bytes": 897,
+      "sha256": "61e186f306158de96d9c6f54685f061c1061fc7a04b56423606fc907d18c690c"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-170/REPORT.md",
+      "storage": "git",
+      "bytes": 4158,
+      "sha256": "058da04ceea814b0c6e5e534dfd90e7ccc848371e90c768aa2780ffa7626cb94"
+    }
+  ]
+}
