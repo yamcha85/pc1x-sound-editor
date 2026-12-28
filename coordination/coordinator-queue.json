@@ -2836,6 +2836,25 @@
       "evidence": "Self-review. Roadmap aggiornata a routing FX e word alternative. Macro-task aperto.",
       "completed_at_utc": "2026-12-28T01:47:10Z",
       "result_commit": "23f8bfc7f582d67e3fcc2dd19af17ccab76ee0a9"
+    },
+    {
+      "id": "C-PC1X-152",
+      "title": "Sorgenti e controller interni",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-211",
+        "C-PC1X-142"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-152-controller-sources.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-152",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T02:02:09Z",
+      "claimed_at_utc": "2026-12-28T02:02:09Z",
+      "updated_at_utc": "2026-12-28T02:02:09Z",
+      "result_branch": "coordinator/c-pc1x-152-controller-sources",
+      "task_start_commit": "1d409bae3c07f61618d2268cd51b084a889dc827"
     }
   ]
 }
