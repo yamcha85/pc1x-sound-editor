@@ -50,6 +50,8 @@ Le due tabelle di modulazione condividono 122 sorgenti costanti su 256 codici. N
 
 Il blocco Timbre 0x08 corrisponde all’inizio del corpo del dump nei due Program verificati. Le sorgenti comuni del blocco 0x41 corrispondono ai byte 46 e 50. Il byte 55 codifica il routing FX nei 72 frame verificati, con bit 0 per FX-A e bit 1 per FX-B. Il valore zero factory richiede una verifica del caricamento. [Controlli Timbre](../coordination/results/PC1X-205/REPORT.md) · [Confronto con i dump](../coordination/coordinator-results/C-PC1X-146/REPORT.md) · [Routing FX](../coordination/coordinator-results/C-PC1X-147/REPORT.md) · [Layer nei dump](../coordination/results/PC1X-207/REPORT.md) · [Tempi alternativi](../coordination/results/PC1X-211/REPORT.md)
 
+La sorgente 6 è collegata al ramo diretto dei controller 6 e 38 solo quando il byte di stato non vale 3 o 12. Questa verifica corregge una conclusione precedente; gli altri percorsi e la manopola effettiva restano aperti. Il lettore mostra la condizione per 145 posizioni nei 416 layer. [Rettifica](../coordination/coordinator-results/C-PC1X-159/REPORT.md) · [Lettore](../coordination/results/PC1X-218/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.

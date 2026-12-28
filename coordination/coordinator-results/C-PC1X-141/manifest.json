@@ -7,12 +7,16 @@
     "editing_authorized": false,
     "layers": 4,
     "source6": 2,
-    "controller6_direct_write": false
+    "controller6_direct_write": true,
+    "controller6_direct_write_condition": "a4+0x30 not 3 or 12; direct branch only",
+    "correction": "C-PC1X-159",
+    "historical_conclusion": "controller6_direct_write was false in the original result"
   },
   "verification": {
     "hardware": "NOT RUN",
     "gate": "metadata-only PASS 3/3, full suite and Android NOT RUN",
-    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-teutt76k"
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-teutt76k",
+    "artifact_revision": "C-PC1X-160; original gate applies to tested_source_commit, correction has its own gate"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -25,8 +29,8 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-141/REPORT.md",
       "storage": "git",
-      "bytes": 4104,
-      "sha256": "3394e4e3889941e90d6da9b7065bcf1239fcf1ab72da11420ad3a892f4febde0"
+      "bytes": 4359,
+      "sha256": "7454140a0070ac84ce6aab64de66b9de84ce379185b32d6b0ea82ed2c208a875"
     }
   ],
   "result_commit": "50cd0c2fc06f659b53a005d7ef54c963b650294a",

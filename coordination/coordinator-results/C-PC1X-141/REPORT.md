@@ -1,5 +1,7 @@
 # C-PC1X-141 — Manopola C e selettore 6 del filtro
 
+> **Rettifica:** il ramo controller 6 raggiunge la scrittura diretta quando il byte a4+0x30 è diverso da 3 e 12. Il paragrafo storico seguente è superato su questo punto. La prova corretta e i suoi limiti sono in [C-PC1X-159](../C-PC1X-159/REPORT.md).
+
 Self-review. Il manuale PC1X associa al Program 080 Solar Lead la manopola C, assegnata di default a MIDI 6, per la frequenza di taglio del filtro passa-basso. Nel lettore Primary il Program è numerato 81. [Manuale PC1X, capitolo 5](https://www.midimanuals.com/manuals/kurzweil/pc1x/owners_manual/pc1xownersmanual.pdf#page=50)
 
 Nel blocco 0x50 +8 i quattro layer riportano 6, 6, 100, 100. Il compilatore f2plp moltiplica il selettore per otto. Il callback usa il segnale così selezionato per modulare la profondità. La sorgente 6 punta alla cella +0x6e. Nel dispatcher a 211822 il controller 6 raggiunge 212540, salva il valore in una tabella per canale e distingue gli stati 3, 12 e gli altri. I primi due chiamano routine separate. Il terzo esce dopo aver azzerato la voce di tabella. Tutti e tre saltano la scrittura diretta a 212640 nella cella +0x6e. Il controller 38 raggiunge invece un ramo che può leggere e aggiornare quella cella. I controlli 1 e 7 scrivono direttamente a +0x64 e +0x70. Le due immagini concordano.

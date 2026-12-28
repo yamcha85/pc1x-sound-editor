@@ -2639,7 +2639,7 @@
       "result_branch": "coordinator/c-pc1x-141-knob-c",
       "task_start_commit": "ccdf66152140903050964fd7f0a87c2fe2e6d003",
       "claim_commit": "e3e566046cf28f8f1401e2af4620ee240af06864",
-      "evidence": "Self-review. Sorgente 6 in due layer, ramo speciale del controller 6. Collegamento diretto non dimostrato.",
+      "evidence": "Self-review. Rettifica C-PC1X-159: controller 6 scrive la cella per stato diverso da 3 e 12; altri percorsi e runtime restano aperti.",
       "completed_at_utc": "2026-12-27T09:14:12Z",
       "result_commit": "50cd0c2fc06f659b53a005d7ef54c963b650294a"
     },
@@ -3078,7 +3078,9 @@
       "claimed_at_utc": "2026-12-28T06:11:28Z",
       "updated_at_utc": "2026-12-28T06:11:28Z",
       "result_branch": "coordinator/c-pc1x-160-errata",
-      "task_start_commit": "5ec6f6a97e7d8919437e887cb72a748b8ab55616"
+      "task_start_commit": "5ec6f6a97e7d8919437e887cb72a748b8ab55616",
+      "claim_commit": "1a9eaa24eed19d175cea758522c74cdab5bc3c8e",
+      "evidence": "Rettifica nel rapporto, manifest, coda e roadmap; gate in attesa."
     }
   ]
 }
