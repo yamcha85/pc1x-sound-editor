@@ -18,4 +18,4 @@ La scrittura del contatore si osserva fra gli accessi a 522904; ogni continuazio
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `d530d3e440729a43e61bc98dc0e087aa414900f6`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-ygc9pzha`. Tre scenari simulati, nessuna prova dispositivo.

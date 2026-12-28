@@ -3710,7 +3710,7 @@
       "id": "C-PC1X-188",
       "title": "Effetto del contatore voce nel percorso FUN",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-187"
       ],
@@ -3720,10 +3720,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T22:24:05Z",
       "claimed_at_utc": "2026-12-28T22:24:05Z",
-      "updated_at_utc": "2026-12-28T22:24:05Z",
+      "updated_at_utc": "2026-12-28T22:25:12Z",
       "result_branch": "coordinator/c-pc1x-188-voice-counter",
       "task_start_commit": "99235c6f38da415ae89e36a2feddfc65e370d6a3",
-      "claim_commit": "cded349e53caca8b7de81c334dfccefbc0ba44b8"
+      "claim_commit": "cded349e53caca8b7de81c334dfccefbc0ba44b8",
+      "completed_at_utc": "2026-12-28T22:25:12Z",
+      "result_commit": "d530d3e440729a43e61bc98dc0e087aa414900f6",
+      "evidence": "Self-review. Contatore sintetico incrementato, prossimo stop VOICE+0x2c e writer candidato individuato."
     }
   ]
 }
