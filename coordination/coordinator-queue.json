@@ -3454,7 +3454,9 @@
       "claimed_at_utc": "2026-12-28T21:36:48Z",
       "updated_at_utc": "2026-12-28T21:36:48Z",
       "result_branch": "coordinator/c-pc1x-176-fun61-consumer",
-      "task_start_commit": "028405d19a1536bf169f28d919ba2acbd8ac7571"
+      "task_start_commit": "028405d19a1536bf169f28d919ba2acbd8ac7571",
+      "claim_commit": "498864706c1f3589376e0ccec3e5ba60d95e1cbe",
+      "evidence": "Entrambi i casi si fermano su scratch non inizializzato prima del lettore; gate in attesa."
     }
   ]
 }

@@ -1,0 +1,164 @@
+# C-PC1X-176 — Lettore della word iniziale FUN 61
+
+Self-review. Nei due casi del modello OS 1.01 di C-PC1X-175, dopo la scrittura iniziale a `VOICE+0x112` non compare una lettura della word alta con lo stesso writer entro il punto d'arresto precedente. La continuazione di entrambi i casi si ferma su una **lettura scratch non inizializzata** prima di individuare una lettura ancorata. Nessun valore è stato inventato o inizializzato per oltrepassare il limite. Non si può concludere che la word non venga mai letta, né attribuirla a un destinatario sonoro.
+
+Il sito di ripresa determinato dal precedente punto d'arresto è 548850, dove l'istruzione legge una word relativa ad A4+0x50; è un candidato da verificare, non l'indirizzo dell'eccezione attestato da questa esecuzione, che non è stato registrato. Il prossimo esperimento deve stabilire identità e inizializzazione dell'oggetto prima di proseguire, oppure seguire un percorso indipendente. La conservazione del campo Program tra dispatcher e Note On resta un'ipotesi del modello. Due dispatcher, due Note On e due continuazioni sono stati eseguiti; nessun MIDI outbound, prova fisica o scrittura dispositivo.
+
+## Replica locale
+
+Eseguire dalla radice del progetto con Python, Capstone e gli input locali indicati; se il file è salvato altrove, includere la radice del repository in `PYTHONPATH`. I file firmware rimangono locali. Il comando esegue i due casi in scratch e si arresta sul primo accesso non supportato o non inizializzato.
+
+```python
+import copy,hashlib,os
+from collections import defaultdict
+from pathlib import Path
+from tools.pc1x_discovery import pc1x_note_on_consumer as n, cpu32_layer_replay as machine, cpu32_trace as cpu, pc1x_rom_loader as rom, preset_alignment as alignment
+r=Path(os.environ['LOCALAPPDATA'])/'Pc1xResearch'
+d=(r/'PC1X-153/firmware.bin').read_bytes();o=(r/'PC1X-063/firmware.bin').read_bytes();prov=(r/'PC1X-064/object-provenance-final.json').read_bytes();mem=(r/'PC1X-065/memory-edges-v2.json').read_bytes();archive=r/'PC1X-061/PC1X_COMB202.zip'
+assert hashlib.sha256(d).hexdigest()=='be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630'
+assert hashlib.sha256(o).hexdigest()=='36bfd788a01d08dcb30f6f0b448b3a3ca914b9d315e8aade78c957b69ebde725'
+assert hashlib.sha256(prov).hexdigest()=='58ef70d72b20ea6083f83d00b9cad1803c49895e1e5251ec80c1639ab348a318'
+assert hashlib.sha256(mem).hexdigest()=='b103449e73fa1ff02a01e113c85d9fde40009eab3b574a0609119390b9b7aa7f'
+assert hashlib.sha256(archive.read_bytes()).hexdigest()=='648a2f1271b9d6d41974dd4454877e863d7f554d1b8f730bbaf15d1cc5a539bd'
+details=n.board.verify_provenance(prov)['details'];mm=n.probe.verify_memory_map(mem);_,e0=n.probe.investigate(archive,prov,mem);oldimg=n.load_image(archive,details)
+assert oldimg.data==o and oldimg.base==65536
+def mapped(addr):
+ p=addr-65536
+ if p<0 or p+24>len(o):raise ValueError('address outside image')
+ hits=[p-k for k in (0,98,406,446) if p-k>=0 and d[p-k:p-k+24]==o[p:p+24]]
+ if len(hits)!=1:raise ValueError('ambiguous address mapping')
+ return 65536+hits[0]
+oldcases=list(n.layer_cases(oldimg,details,e0));oldcase,=[c for c in oldcases if c['program']==2]
+newrecords=alignment.primary_records(d);oldrecords=alignment.primary_records(o);assert list(newrecords.items())==list(oldrecords.items())
+raw=list(newrecords.values())[1];pos=d.find(raw);assert pos>=0 and d.count(raw)==1
+case=copy.deepcopy(oldcase);case['rom']=65536+pos;case['length']=len(raw)
+positions=[d.find(v) for v in newrecords.values()];ends=[p+len(v) for p,v in zip(positions,newrecords.values())]
+assert all(p>=0 for p in positions);image=cpu.Image(d,65536,((65536+min(positions),65536+max(ends)),))
+slots={tag:mapped(addr) for tag,addr in n.installed_handlers(details).items()};pointers={off:mapped(addr) for off,addr in n.boot_pointers(oldimg,details).items()}
+e=copy.deepcopy(e0)
+for key in ('compiler','compile_wrapper','publish','runtime_reader','runtime_dispatch','layer_entry','runtime_root_load','runtime_stream_fetch'):
+ e['runtime_object_binding'][key]=mapped(e0['runtime_object_binding'][key])
+for key in ('handler','callback','word_store'):
+ e['conversion'][key]=mapped(e0['conversion'][key])
+e['conversion']['input_reads']=tuple(mapped(v) for v in e0['conversion']['input_reads'])
+e['callback']['word_read']=mapped(e0['callback']['word_read'])
+for tag,entry in e0['layer_calls'].items():
+ for key,v in entry.items():e['layer_calls'][tag][key]=mapped(v)
+regions=[]
+for base,size,header in ((514938,69130,32),(589856,len(d)-589856,0)):
+ _,rs=rom.scan_region(image,65536+base,size,header_size=header);regions.extend(rs)
+records=defaultdict(lambda:defaultdict(set))
+for record in regions:records[record.family][record.ident].add(record.address)
+scratch=machine.Replay(image,n.REGIONS);store=image.decode(mapped(details['directory_initializer']['store'])).operands[1];assert n.probe.runtime.relative(store,machine.A5)
+scratch.store(n.GLOBALS+store.mem.disp,4,n.DIRECTORY);lo,hi=min(records),max(records);scratch.store(n.DIRECTORY+8,2,lo);scratch.store(n.DIRECTORY+10,2,hi-lo);cursor=n.DIRECTORY+12+4*(hi-lo+1);unresolved=set()
+for family in range(lo,hi+1):
+ ids=records.get(family);scratch.store(n.DIRECTORY+12+4*(family-lo),4,cursor if ids else 0)
+ if family in n.RESOURCE_CACHE:scratch.store(n.GLOBALS+n.RESOURCE_CACHE[family],4,cursor if ids else 0)
+ if not ids:continue
+ start,end=min(ids),max(ids);scratch.store(cursor+8,2,start);scratch.store(cursor+10,2,end-start)
+ for ident in range(start,end+1):
+  choices=ids.get(ident,());cell=cursor+12+4*(ident-start)
+  if len(choices)<=1:scratch.store(cell,4,next(iter(choices),0))
+  else:unresolved.add(cell)
+ cursor+=12+4*(end-start+1)
+print('mapped_slots',len(slots),'boot_pointers',len(pointers),'directory_ambiguous',len(unresolved),flush=True)
+first=mm['slot_table'][0]-mm['startup']['a5']
+compiled,word=n.compile_prefix(image,slots,first,case,e,scratch.memory)
+tail,_,only=n.compile_dsp_tail(image,compiled,case,e);assert only
+key=(tail.load(n.PROGRAM+0x35,1)+tail.load(n.PROGRAM+0x36,1))//2
+skip=n.layer_skip_site(image,e)
+from tools.decode_pc1x_layer_firmware import PrimaryLayerDecoder
+reader=PrimaryLayerDecoder(d,prov);item=reader.decode(2,1)['fun1']
+assert item['function_code']==61 and item['input_codes']==[96,67]
+assert d[173790:173798].hex()=='204c41e800a84e75'
+assert d[175838:175846].hex()=='206e00084efaf7fc'
+assert d[213046:213050].hex()=='394700a8'
+assert d[213076:213080].hex()=='394700aa'
+assert d[211796:211822]==o[211894:211920]
+assert d[213046:213080]==o[213144:213178]
+assert d[173790:173798]==o[173790:173798] and d[175838:175846]==o[175838:175846]
+def note_with_preserved_b(prior):
+ binding=e['runtime_object_binding'];callback=e['callback']
+ state=prior.fork(registers={machine.A5:n.GLOBALS,machine.SP:n.STACK})
+ for off,target in pointers.items():state.store(n.GLOBALS+off,4,target)
+ for address,width,value in ((n.STACK,4,n.RETURN),(n.STACK+4,4,n.PROGRAM),
+   (n.STACK+8,2,key<<8),(n.STACK+10,2,0x4000),(n.STACK+12,4,0),
+   (n.PROGRAM+0x56,4,0),(n.GLOBALS+0x2fa,2,2)):
+  state.store(address,width,value)
+ for off in (0x20,0x21,0x2a,0x34,0x44):state.store(n.PROGRAM+off,1,0)
+ for off in range(0x74,0x11a+2,2):
+  if off!=0xa8:state.store(n.PROGRAM+off,2,0)
+ for off in (0x64,0x66,0x6a,0x6e,0x11e,0x120,0x12a,0x12e,0x156,0x176):state.store(n.PROGRAM+off,2,0)
+ for index in (0,1):
+  voice=n.VOICE+index*0x36a
+  for address,width,value in ((n.GLOBALS+0x39a+4*index,4,voice),
+    (n.GLOBALS+0x49a+2*index,2,0),(voice+0x14,1,0xff),(voice+0x1a,1,index<<4),
+    (voice+0x34,4,pointers[-0x580]),(voice+0x12,2,0),(voice+0x4c,1,0)):
+   state.store(address,width,value)
+  for off in (0xfc,0x112,0x122,0x13c,0x14c,0x162,0x172,0x1ec):state.store(voice+off,2,0)
+ state.accesses.clear()
+ use=callback['word_read']+image.decode(callback['word_read']).size
+ end=state.run(binding['runtime_reader'],lambda run,site: run.site==use or site in {n.RETURN,skip})
+ if end==skip:raise machine.ReplayStop('layer rejected',end)
+ reads=[a for a in state.accesses if a.kind=='read' and a.site==callback['word_read']]
+ return state,reads,end
+for controller,target in ((67,213050),(68,213080)):
+ regs={machine.A5:n.GLOBALS,machine.SP:n.STACK,machine.D0+5:0,machine.D0+6:0,machine.D0+7:0,machine.A3:0,machine.A4:0}
+ state=tail.fork(registers=regs)
+ state.store(n.GLOBALS+0x352,4,n.PROGRAM)
+ state.store(n.STACK,4,n.RETURN)
+ for off,val in ((4,0),(6,controller),(8,0x1234),(10,0x24)):state.store(n.STACK+off,2,val)
+ initial=state.store(n.PROGRAM+0xa8,2,0)
+ state.store(n.PROGRAM+0xaa,2,0)
+ state.accesses.clear()
+ stop=state.run(65536+211792,lambda run,site:site in (65536+target,n.RETURN))
+ assert stop==65536+target
+ wrote=state.last_writer[n.PROGRAM+(0xa8 if controller==67 else 0xaa)]
+ assert wrote.site==65536+(213046 if controller==67 else 213076) and wrote.value==0x1234
+ if controller==67:assert state.last_writer[n.PROGRAM+0xa8] is wrote
+ else:assert state.last_writer[n.PROGRAM+0xa8] is initial
+ voice,reads,end=note_with_preserved_b(state)
+ assert n.word_consumed(voice,reads,word,e)
+ events=[z for z in voice.accesses if z.kind=='read' and z.site==65536+533022]
+ assert len(events)==1
+ z=events[0]
+ assert z.address==n.PROGRAM+0xa8 and z.width==2 and z.known_bits==0xffff
+ expected=0x1234 if controller==67 else 0
+ assert z.value==expected
+ target_writer=wrote if controller==67 else initial
+ assert len(z.last_writers)==2 and all(w is target_writer for w in z.last_writers)
+ aevents=[q for q in voice.accesses if q.kind=='read' and q.site==65536+533012]
+ assert len(aevents)==1 and aevents[0].address==n.VOICE+0x94 and aevents[0].value==0x7fff
+ assert len(aevents[0].last_writers)==2 and all(w is not None and w.site==65536+522282 for w in aevents[0].last_writers)
+ writes=[q for q in voice.accesses if q.kind=='write' and q.site==65536+533044]
+ assert len(writes)==1
+ output=writes[0]
+ assert output.width==4 and (output.known_bits&0xffff0000)==0xffff0000
+ assert (output.value>>16)==expected
+ print('output_voice_offset',output.address-n.VOICE,'upper_word',output.value>>16,'controller',controller,flush=True)
+ def anchored_reads():
+  idx=next(i for i,event in enumerate(voice.accesses) if event is output)
+  found=[]
+  for read in voice.accesses[idx+1:]:
+   if read.kind!='read' or not (read.address<=output.address and output.address+2<=read.address+read.width):continue
+   offset=output.address-read.address
+   if len(read.last_writers)>=offset+2 and all(read.last_writers[offset+i] is output for i in (0,1)):
+    found.append(read)
+  return found
+ matches=anchored_reads()
+ outcome='read_before_stop' if matches else 'pending'
+ if not matches:
+  try:
+   stopped=voice.run(end,lambda run,site: site==n.RETURN or bool(anchored_reads()),limit=2000)
+   matches=anchored_reads()
+   outcome='read_after_continuation' if matches else 'returned'
+  except machine.ReplayStop as exc:
+   matches=anchored_reads()
+   outcome='read_after_continuation' if matches else 'STOP_'+exc.reason
+ if matches:
+  read=matches[0]
+  print('consumer',controller,outcome,'site',read.site-65536,'width',read.width,'value_from_writer',True,flush=True)
+ else:
+  print('consumer',controller,outcome,'no_anchored_read',flush=True)
+ print('controller',controller,'word',z.value,'writer_carried',controller==67,'PASS',flush=True)
+```
