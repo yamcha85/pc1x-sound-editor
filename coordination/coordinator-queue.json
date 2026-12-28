@@ -3754,7 +3754,7 @@
       "id": "C-PC1X-190",
       "title": "Sorgente 66 nel Program factory",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-174"
       ],
@@ -3764,10 +3764,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T22:46:25Z",
       "claimed_at_utc": "2026-12-28T22:46:25Z",
-      "updated_at_utc": "2026-12-28T22:46:25Z",
+      "updated_at_utc": "2026-12-28T22:47:40Z",
       "result_branch": "coordinator/c-pc1x-190-controller66",
       "task_start_commit": "6799551494be0b5f7006a5122af512b57c913eb1",
-      "claim_commit": "3d33c2993e891f499a3a69c2230ce0eba840b681"
+      "claim_commit": "3d33c2993e891f499a3a69c2230ce0eba840b681",
+      "completed_at_utc": "2026-12-28T22:47:40Z",
+      "result_commit": "60dd9354c964b664ba091708ee3b1706b221a3a7",
+      "evidence": "Self-review. Program 122 layer 2: controller interno 66 e sorgente FUN condividono la cella nel modello, controllo 67 negativo."
     }
   ]
 }
