@@ -55,3 +55,5 @@ for patches in ((),((note.VOICE+0x94,0x12345678),)):
         assert event.value == 0x7fff
 print('two bounded replays; synthetic seed overwritten by firmware writer')
 ```
+
+Gate documentale 3/3 PASS su 54125153171511315d7c998e48846caf356f5f69. Suite completa e Android NOT RUN.

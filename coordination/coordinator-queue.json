@@ -3300,7 +3300,7 @@
       "id": "C-PC1X-170",
       "title": "Provenienza della cella Note On 96",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-166",
         "C-PC1X-167",
@@ -3312,11 +3312,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:38:05Z",
       "claimed_at_utc": "2026-12-28T07:38:05Z",
-      "updated_at_utc": "2026-12-28T07:38:05Z",
+      "updated_at_utc": "2026-12-28T07:41:10Z",
       "result_branch": "coordinator/c-pc1x-170-noteon-provenance",
       "task_start_commit": "ad24b035f6d6abcc77506b5e73d8b0491d5db9e2",
       "claim_commit": "3d515852fc106a19bf6c9e39e8fbbe7333a798bd",
-      "evidence": "Writer firmware e controllo sintetico nel replay OS2.02; gate in attesa."
+      "evidence": "Self-review. Writer firmware e controllo sintetico nel replay OS2.02; percorso OS1.01 e valore reale non dimostrati.",
+      "completed_at_utc": "2026-12-28T07:41:10Z",
+      "result_commit": "54125153171511315d7c998e48846caf356f5f69"
     }
   ]
 }
