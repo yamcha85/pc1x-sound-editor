@@ -3506,6 +3506,24 @@
       "evidence": "Self-review. Word globale factory inizializzata da firmware nel modello; stop successivo a +0x51c, writer candidato da verificare.",
       "completed_at_utc": "2026-12-28T21:47:55Z",
       "result_commit": "8e903e111038894becdd5fffd05914cb661cee0c"
+    },
+    {
+      "id": "C-PC1X-179",
+      "title": "Inizializzazione factory del byte globale",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-178"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-179-global-byte.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-179",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T21:48:32Z",
+      "claimed_at_utc": "2026-12-28T21:48:32Z",
+      "updated_at_utc": "2026-12-28T21:48:32Z",
+      "result_branch": "coordinator/c-pc1x-179-global-byte",
+      "task_start_commit": "c39bc51fa295c02e1e9999c81933143bdbe24103"
     }
   ]
 }
