@@ -1,0 +1,3 @@
+# C-PC1X-185 — Scenari espliciti del flag canale
+
+ChatGPT coordinator P1. Base 5b2a2592f5dfa271729dcd9d8753d3dd83543297. Dipendenza C-PC1X-184. Il valore di PROGRAM+0x2c resta ignoto. Per evitare che questa lacuna fermi la ricerca, confrontare nei tre scenari sintetici 0, 1, 2 i rami che testano zero e bit 1, continuando la traccia FUN fino a un lettore ancorato o primo dato ignoto. Non affermare che gli scenari descrivono lo stato del dispositivo, né generalizzare oltre i rami verificati; nessuna modifica installabile. Budget: tre replay con massimo 2000 istruzioni ciascuno, due correzioni. Report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
