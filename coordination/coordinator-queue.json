@@ -3573,6 +3573,24 @@
       "evidence": "Self-review. Puntatore hob inizializzato dal firmware nel modello; stop successivo a VOICE+0x48.",
       "completed_at_utc": "2026-12-28T21:57:26Z",
       "result_commit": "35caa5cdfd5b05c51b726f4d4a2fa8b4a05f9e76"
+    },
+    {
+      "id": "C-PC1X-182",
+      "title": "Origine della risorsa voce nel modello",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-181"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-182-voice-resource.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-182",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T22:00:09Z",
+      "claimed_at_utc": "2026-12-28T22:00:09Z",
+      "updated_at_utc": "2026-12-28T22:00:09Z",
+      "result_branch": "coordinator/c-pc1x-182-voice-resource",
+      "task_start_commit": "de22c03ebfa67e308db7e5f7c7a830c4d1fd78b7"
     }
   ]
 }

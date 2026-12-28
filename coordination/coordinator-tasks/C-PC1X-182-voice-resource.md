@@ -1,0 +1,3 @@
+# C-PC1X-182 — Origine della risorsa voce nel modello
+
+ChatGPT coordinator P1. Base de22c03ebfa67e308db7e5f7c7a830c4d1fd78b7. Dipendenza C-PC1X-181. Tracciare staticamente A6 al writer firmware di VOICE+0x48; se ancorato a una risorsa identificata, eseguire un tratto limitato del firmware sulla prima voce nel modello e proseguire fino alla prima lettura ignota o al primo lettore ancorato della word FUN. Ipotesi isolate, non prova del dispositivo. Budget: un controllo statico e un replay delimitato, massimo due correzioni. Report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
