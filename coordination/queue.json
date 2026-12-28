@@ -4943,6 +4943,24 @@
       "result_commit": "41716433b44565e764c4b14e5f6bcd6bc27751b1",
       "review_file": "coordination/reviews/PC1X-218.md",
       "review_note": "Accepted in self-review, non-independent. Conditional source 6 update across 145 positions; full gate 12/12."
+    },
+    {
+      "id": "PC1X-219",
+      "title": "Simulazione delle sostituzioni Program",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-161",
+        "PC1X-217"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-219-program-override.md",
+      "result_dir": "coordination/results/PC1X-219",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T06:53:24Z",
+      "updated_at_utc": "2026-12-28T06:53:24Z",
+      "result_branch": "codex/pc1x-219-program-override",
+      "task_start_commit": "2c18b34d42d1ec2bd099954129d0dbe17f95b5b7"
     }
   ]
 }

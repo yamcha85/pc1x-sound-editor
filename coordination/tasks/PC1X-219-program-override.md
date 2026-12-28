@@ -1,0 +1,3 @@
+# PC1X-219 — Simulazione delle sostituzioni Program
+
+PC1X Next P1. Base 2c18b34d42d1ec2bd099954129d0dbe17f95b5b7. Dipendenze C-PC1X-140, C-PC1X-161 e PC1X-217. Permettere nel lettore una simulazione offline esplicita dei due valori sostitutivi 0…127 e delle quattro word associate ai selettori 10–13. Esplicitare flag attivo come ipotesi e origine e stato runtime ignoti; non modificare l'output standard, i dati Program o le autorizzazioni. Verificare tutte le 16.384 coppie e i quattro estremi, rifiuto di input invalidi e parità dei 416 layer. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica o scrittura.
