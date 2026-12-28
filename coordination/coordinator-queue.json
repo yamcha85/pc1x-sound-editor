@@ -2811,6 +2811,27 @@
       "evidence": "Self-review. 4001 ingressi, 14 coefficienti su 19 layer, contrasto 26547 → 26572. Unità fisica aperta.",
       "completed_at_utc": "2026-12-28T01:32:36Z",
       "result_commit": "f1a39dc3b8e24d83633ae5ee8ec79aadb6d75788"
+    },
+    {
+      "id": "C-PC1X-151",
+      "title": "Aggiornamento copertura decodifica",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-211",
+        "C-PC1X-147",
+        "C-PC1X-148",
+        "C-PC1X-150"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-151-coverage-update.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-151",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T01:46:32Z",
+      "claimed_at_utc": "2026-12-28T01:46:32Z",
+      "updated_at_utc": "2026-12-28T01:46:32Z",
+      "result_branch": "coordinator/c-pc1x-151-coverage-update",
+      "task_start_commit": "0df944a9d11e67f2f3bcbdaa30397a8ef27a7e51"
     }
   ]
 }
