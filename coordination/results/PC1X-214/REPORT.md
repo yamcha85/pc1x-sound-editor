@@ -33,3 +33,5 @@ for cid in range(1,11):
         assert t['passes_velocity_class_check'] == expected
 print(count, len(a.velocity_curves), 1280)
 ```
+
+Gate completo 12/12 PASS su 3640e80970e307f2a0906e04e7ca1cfdb9193ec2: 605 test Python, 2 skip, test JVM e build Android PASS.

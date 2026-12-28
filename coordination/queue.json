@@ -4821,7 +4821,7 @@
       "id": "PC1X-214",
       "title": "Simulazione della curva di dinamica",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-213",
         "C-PC1X-154"
@@ -4831,11 +4831,16 @@
       "result_dir": "coordination/results/PC1X-214",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T02:18:21Z",
-      "updated_at_utc": "2026-12-28T02:18:21Z",
+      "updated_at_utc": "2026-12-28T02:22:26Z",
       "result_branch": "codex/pc1x-214-velocity-curve-simulation",
       "task_start_commit": "8fc15ffa2820067f8f1314d871a47f57093e0be0",
       "claim_commit": "62cb89e109dfaf95e80f04759f561186049fbe68",
-      "evidence": "Dieci curve e 1280 ingressi, gate in attesa."
+      "evidence": "Dieci curve e 1280 ingressi, gate in attesa.",
+      "completed_at_utc": "2026-12-28T02:22:26Z",
+      "submitted_at_utc": "2026-12-28T02:22:26Z",
+      "result_commit": "3640e80970e307f2a0906e04e7ca1cfdb9193ec2",
+      "review_file": "coordination/reviews/PC1X-214.md",
+      "review_note": "Accepted in self-review, non-independent. Ten curves, 1280 inputs, 416 layers; full gate 12/12."
     }
   ]
 }
