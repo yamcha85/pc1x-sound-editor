@@ -10,4 +10,4 @@ Eseguire `python -m unittest tests.test_pc1x_note_on_consumer` e il replay ripor
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 su `8aba7414a40a95e358e503973b4e5222a8be8aab`: 617 test Python eseguiti con 2 skip, controlli di catalogo e coordinamento e test/build Android PASS. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-b1sg0l5w`. Nessuna installazione o prova fisica.
