@@ -3661,6 +3661,24 @@
       "completed_at_utc": "2026-12-28T22:16:28Z",
       "result_commit": "d02a7817ebf07c64f4ea917a9b5038e6f9c8a50e",
       "evidence": "Self-review. Tre valori ipotetici del flag raggiungono lo stesso puntatore non inizializzato; trovato writer candidato."
+    },
+    {
+      "id": "C-PC1X-186",
+      "title": "Callback nativo nei tre scenari",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-185"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-186-native-callback.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-186",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T22:16:54Z",
+      "claimed_at_utc": "2026-12-28T22:16:54Z",
+      "updated_at_utc": "2026-12-28T22:16:54Z",
+      "result_branch": "coordinator/c-pc1x-186-native-callback",
+      "task_start_commit": "3783fc6d1f95603d79597adbf0b2b72e0b678dfd"
     }
   ]
 }

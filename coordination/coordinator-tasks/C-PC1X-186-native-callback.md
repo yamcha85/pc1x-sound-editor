@@ -1,0 +1,3 @@
+# C-PC1X-186 — Callback nativo nei tre scenari
+
+ChatGPT coordinator P1. Base 3783fc6d1f95603d79597adbf0b2b72e0b678dfd. Dipendenza C-PC1X-185. Verificare codice e destinazione del writer candidato GLOBALS-0x584; se ancorato eseguirlo come inizializzazione isolata nel modello, poi ripetere i tre scenari sintetici del flag fino a lettore FUN o primo dato ignoto. L’inizializzazione e i flag restano ipotesi e non attestano stato dispositivo. Budget: un inizializzatore, tre continuazioni di massimo 2000 istruzioni, massimo due correzioni. Report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
