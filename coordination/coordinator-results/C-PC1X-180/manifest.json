@@ -1,0 +1,43 @@
+{
+  "task": "C-PC1X-180",
+  "task_start_commit": "99a02f4e92e0238bbe4ef94d8b7f10717bd55fda",
+  "claim_commit": "e63dac37adfbc1bbc9e06c61a74c4e769873fe60",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "program": 2,
+    "layer": 1,
+    "resource_family": 103,
+    "resource_id": 1,
+    "resource_candidates": 2,
+    "equal_body_bytes": 24,
+    "table_writes": 192,
+    "first_word": 0,
+    "writer": 222526,
+    "factory_configuration": "explicit_model_assumption",
+    "next_exception_site": 549136,
+    "next_global_offset": -1248,
+    "next_writer_candidate": 553206,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-180-global-table.md",
+      "storage": "git",
+      "bytes": 887,
+      "sha256": "4c3145b2ddfd7898badcb8a9a90a64e31361c1da44ce6d7091a7402e0e21e2c0"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-180/REPORT.md",
+      "storage": "git",
+      "bytes": 16740,
+      "sha256": "3d0d51e9170c8616c3587b6b50b018f99d90ec75d1d3fee417d1054445839cb1"
+    }
+  ]
+}

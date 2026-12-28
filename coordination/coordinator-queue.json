@@ -3545,7 +3545,9 @@
       "claimed_at_utc": "2026-12-28T21:51:43Z",
       "updated_at_utc": "2026-12-28T21:51:43Z",
       "result_branch": "coordinator/c-pc1x-180-global-table",
-      "task_start_commit": "99a02f4e92e0238bbe4ef94d8b7f10717bd55fda"
+      "task_start_commit": "99a02f4e92e0238bbe4ef94d8b7f10717bd55fda",
+      "claim_commit": "e63dac37adfbc1bbc9e06c61a74c4e769873fe60",
+      "evidence": "Tabella factory 16×12 inizializzata; stop successivo al puntatore -0x4e0, gate in attesa."
     }
   ]
 }
