@@ -3634,7 +3634,9 @@
       "claimed_at_utc": "2026-12-28T22:09:26Z",
       "updated_at_utc": "2026-12-28T22:09:26Z",
       "result_branch": "coordinator/c-pc1x-184-channel-allocation",
-      "task_start_commit": "da12dad6acf45cac5f90e20cdca4f172202817df"
+      "task_start_commit": "da12dad6acf45cac5f90e20cdca4f172202817df",
+      "claim_commit": "7777d0d7568e40955531db20a6324ebd4062ea40",
+      "evidence": "Allocazione e due reset tracciati; nessuna inizializzazione di PROGRAM+0x2c dimostrata."
     }
   ]
 }

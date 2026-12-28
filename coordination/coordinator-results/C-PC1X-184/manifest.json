@@ -1,0 +1,40 @@
+{
+  "task": "C-PC1X-184",
+  "task_start_commit": "da12dad6acf45cac5f90e20cdca4f172202817df",
+  "claim_commit": "7777d0d7568e40955531db20a6324ebd4062ea40",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "allocation_entry": 202608,
+    "allocator": 161350,
+    "channel_table_store": 202900,
+    "channel_stride": 386,
+    "reset_functions": [
+      207780,
+      207420
+    ],
+    "flag_initialization": "unverified",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "PENDING",
+    "focused_replay": "NOT RUN; no anchored flag initialization"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-184-channel-allocation.md",
+      "storage": "git",
+      "bytes": 742,
+      "sha256": "1621cb6cec7f6f81333c29f22dbcd3b4c2d38a1c5fe33712dd228b944eef9a94"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-184/REPORT.md",
+      "storage": "git",
+      "bytes": 2220,
+      "sha256": "10021b8378af74f3f64954b1976b7818fa12f8eea71009644608dd98aeca1c39"
+    }
+  ]
+}
