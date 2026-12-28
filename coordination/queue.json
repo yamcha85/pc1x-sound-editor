@@ -4968,6 +4968,25 @@
       "result_commit": "6a9faffe62a3169c064af1cccbf226826c494c2a",
       "review_file": "coordination/reviews/PC1X-219.md",
       "review_note": "Accepted in self-review, non-independent. 16384 input pairs and 416 layers; full gate 12/12."
+    },
+    {
+      "id": "PC1X-220",
+      "title": "Collegamento della simulazione alle sorgenti",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-217",
+        "PC1X-219",
+        "C-PC1X-161"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-220-override-diff.md",
+      "result_dir": "coordination/results/PC1X-220",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-28T06:59:00Z",
+      "updated_at_utc": "2026-12-28T06:59:00Z",
+      "result_branch": "codex/pc1x-220-override-diff",
+      "task_start_commit": "9ec3d0fe5608454d97a0e754b4676fe517cc5813"
     }
   ]
 }

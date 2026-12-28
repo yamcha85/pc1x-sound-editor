@@ -1,0 +1,3 @@
+# PC1X-220 — Collegamento della simulazione alle sorgenti
+
+PC1X Next P1. Base 9ec3d0fe5608454d97a0e754b4676fe517cc5813. Dipendenze PC1X-217, PC1X-219 e C-PC1X-161. Nell'output opzionale di simulazione associare le word ipotetiche dei selettori 10–13 alle singole sorgenti del layer (pitch, amp, DSP, LFO, FUN), mostrando valore iniziale condizionato e simulato per confronto. Ipotizzare il flag soltanto nella simulazione, mantenere ignoti attivazione e runtime, non modificare dati o output standard. Verificare tutte le occorrenze nei 416 layer, le sorgenti assenti e selettori esterni; non generare payload. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review.
