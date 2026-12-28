@@ -19,7 +19,11 @@
   },
   "verification": {
     "hardware": "NOT RUN",
-    "gate": "PENDING"
+    "gate": "metadata-only PASS 3/3; full suite and Android NOT RUN in focused gate",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-j823pu1y",
+    "prior_full_gate": "FAIL 11/12 Android SDK not configured; Python 616 PASS 2 skipped",
+    "android_separate": "PASS testDebugUnitTest assembleDebug assembleDebugAndroidTest with SDK configured",
+    "interrupted_full_gate_runs": 2
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -32,8 +36,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-182/REPORT.md",
       "storage": "git",
-      "bytes": 19165,
-      "sha256": "af69ea8da3d9fcc37d30d0ff85fa5ac3bcdb9cfa3a70230f27534241f78afb47"
+      "bytes": 19941,
+      "sha256": "0fbfe9b79ea56b71d8af90a6a3842ce2db68bcd5f36cbea2cbf19eb34437ccc5"
     }
-  ]
+  ],
+  "result_commit": "2dcad4484d04b3d88ed978c03e651c7c369464a6",
+  "tested_source_commit": "2dcad4484d04b3d88ed978c03e651c7c369464a6"
 }

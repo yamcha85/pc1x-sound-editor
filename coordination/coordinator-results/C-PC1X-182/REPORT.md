@@ -288,4 +288,4 @@ for controller,target in ((67,213050),):
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `2dcad4484d04b3d88ed978c03e651c7c369464a6`; full suite e Android non eseguiti nel gate mirato. Prima esecuzione per errore con SHA abbreviato: gate completo 11/12, Android FAIL per SDK non configurato; 616 test Python PASS, 2 skip. Dopo configurazione delle variabili SDK e Java, lo stesso comando Android è stato eseguito separatamente: test unitari, assembleDebug e assembleDebugAndroidTest PASS. Due avvii ulteriori del gate completo sono stati interrotti prima del risultato finale, perché il nome del manifest e un file temporaneo della build facevano scegliere il percorso completo. Nessun dispositivo o installazione. Log del gate mirato: `%LOCALAPPDATA%/Temp/pc1x-checks-j823pu1y`; del primo gate completo: `%LOCALAPPDATA%/Temp/pc1x-checks-gh3tjxeh`.
