@@ -3732,7 +3732,7 @@
       "id": "C-PC1X-189",
       "title": "Collegamento della prima voce alla tabella",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-188"
       ],
@@ -3742,10 +3742,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T22:25:39Z",
       "claimed_at_utc": "2026-12-28T22:25:39Z",
-      "updated_at_utc": "2026-12-28T22:25:39Z",
+      "updated_at_utc": "2026-12-28T22:26:58Z",
       "result_branch": "coordinator/c-pc1x-189-voice-slot",
       "task_start_commit": "259081fcc64af5bf2d40345ef052a9b0a0ba19aa",
-      "claim_commit": "10b6e87c700e12c995333f7c964bef3a20be1e8d"
+      "claim_commit": "10b6e87c700e12c995333f7c964bef3a20be1e8d",
+      "completed_at_utc": "2026-12-28T22:26:58Z",
+      "result_commit": "8bacdc480b39853ac2a2deeab67e498ffda3d4f7",
+      "evidence": "Self-review. Puntatore della prima voce ancorato al writer firmware; prossimo stop VOICE+0x58."
     }
   ]
 }

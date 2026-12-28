@@ -328,4 +328,4 @@ for controller,target in ((67,213050),):
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `8bacdc480b39853ac2a2deeab67e498ffda3d4f7`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-36is1zgk`. Tre scenari simulati, nessuna prova dispositivo.
