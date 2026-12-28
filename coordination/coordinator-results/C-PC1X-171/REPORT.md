@@ -86,3 +86,5 @@ for patches in ((),((n.VOICE+0x94,0x12345678),)):
  assert not any(access.kind=='read' and any(access.address < cell+4 and cell < access.address+access.width for cell in unresolved) for run in (compiled,tail,state) for access in run.accesses)
 print('OS101 baseline and control: source96 voice+0x94 word=32767, firmware writer; no ambiguous directory cell read',flush=True)
 ```
+
+Gate documentale 3/3 PASS su 203f85ce078ff4ee6c9ce4fbf506a68bde07178e; suite completa non richiesta dal diff documentale. Una prima esecuzione completa, avviata per errore con base errata, ha superato 11/12 controlli ma Android è fallito per SDK non configurato. Dopo aver impostato l’SDK, i test JVM e le build Android debug e strumentale sono stati ripetuti separatamente: PASS. Nessuna prova hardware.

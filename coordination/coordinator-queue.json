@@ -3324,7 +3324,7 @@
       "id": "C-PC1X-171",
       "title": "Fattibilità replay Note On OS 1.01",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-170",
         "PC1X-153"
@@ -3335,11 +3335,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:42:33Z",
       "claimed_at_utc": "2026-12-28T07:42:33Z",
-      "updated_at_utc": "2026-12-28T07:42:33Z",
+      "updated_at_utc": "2026-12-28T07:52:22Z",
       "result_branch": "coordinator/c-pc1x-171-os101-replay",
       "task_start_commit": "9a3bbadead8e4a552ed0d343acdcaf9b78075804",
       "claim_commit": "5a6dd6413bafaea6c1d67dbd575e242cb52ba0df",
-      "evidence": "Replay OS1.01 e controllo: sorgente 96, writer firmware; gate in attesa."
+      "evidence": "Self-review. Replay OS1.01 Program 2 layer 1: sorgente 96 inizializzata dal firmware nel modello; controllo negativo passato, hardware non testato.",
+      "completed_at_utc": "2026-12-28T07:52:22Z",
+      "result_commit": "203f85ce078ff4ee6c9ce4fbf506a68bde07178e"
     }
   ]
 }

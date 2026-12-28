@@ -17,7 +17,10 @@
   },
   "verification": {
     "hardware": "NOT RUN",
-    "gate": "pending"
+    "gate": "metadata-only PASS 3/3; full suite NOT RUN in focused gate",
+    "additional_full_gate": "11/12: Android failed because SDK path was unset",
+    "android_retry": "PASS: JVM tests, debug and debugAndroidTest builds after SDK configuration",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-kf586ldz; failed full gate %LOCALAPPDATA%/Temp/pc1x-checks-5oxm392r"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -30,8 +33,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-171/REPORT.md",
       "storage": "git",
-      "bytes": 7981,
-      "sha256": "a89c835a8300b23cf155fe0f770c40b3b2b825996c57cbf8ae359c2d3ddbb3ff"
+      "bytes": 8390,
+      "sha256": "f3df5988ff3ed1ed2056291b094083451eaf18b5abc267128c7cc8c0930e4317"
     }
-  ]
+  ],
+  "result_commit": "203f85ce078ff4ee6c9ce4fbf506a68bde07178e",
+  "tested_source_commit": "203f85ce078ff4ee6c9ce4fbf506a68bde07178e"
 }
