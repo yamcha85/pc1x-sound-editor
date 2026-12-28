@@ -3459,6 +3459,25 @@
       "evidence": "Self-review. Lettore non raggiunto in due continuazioni: scratch non inizializzato; sito e origine da verificare.",
       "completed_at_utc": "2026-12-28T21:38:37Z",
       "result_commit": "b6e6e1289befa65e8db989ce6f53b50a1af1ca9d"
+    },
+    {
+      "id": "C-PC1X-177",
+      "title": "Provenienza del campo della voce",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-176",
+        "C-PC1X-175"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-177-voice-field.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-177",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T21:43:20Z",
+      "claimed_at_utc": "2026-12-28T21:43:20Z",
+      "updated_at_utc": "2026-12-28T21:43:20Z",
+      "result_branch": "coordinator/c-pc1x-177-voice-field",
+      "task_start_commit": "b6e1c1773b1ab3b5dd8ea4c81fafc8583400dddd"
     }
   ]
 }
