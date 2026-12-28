@@ -10,7 +10,8 @@
   },
   "verification": {
     "hardware": "NOT RUN",
-    "gate": "pending"
+    "gate": "full PASS 12/12; Python 604, 2 skipped; Android PASS",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-hhdv5ggo"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -23,8 +24,10 @@
     {
       "path": "coordination/results/PC1X-213/REPORT.md",
       "storage": "git",
-      "bytes": 1627,
-      "sha256": "6f6ddd4ee07aba6f476bb48e822ebe18825a9556f0713040e7917584b0a3b2c5"
+      "bytes": 1754,
+      "sha256": "b1469578b3a15510142ca8ae06a1484abbf23e8d459efa09ea5f2e0d2f7ee436"
     }
-  ]
+  ],
+  "result_commit": "911bb00c5b8aa750ac8ab67aed8769874883c075",
+  "tested_source_commit": "911bb00c5b8aa750ac8ab67aed8769874883c075"
 }

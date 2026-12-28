@@ -4796,7 +4796,7 @@
       "id": "PC1X-213",
       "title": "Limiti di dinamica dopo la trasformazione",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-212",
         "C-PC1X-153"
@@ -4806,11 +4806,16 @@
       "result_dir": "coordination/results/PC1X-213",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T02:12:00Z",
-      "updated_at_utc": "2026-12-28T02:12:00Z",
+      "updated_at_utc": "2026-12-28T02:15:29Z",
       "result_branch": "codex/pc1x-213-velocity-mapping",
       "task_start_commit": "31d2c880ed112e30986646430c0b2704f61f774d",
       "claim_commit": "2c45ac47ecc16c06830c86e7f6acf12128d608c2",
-      "evidence": "Intervalli e replay su 416 layer, gate in attesa."
+      "evidence": "Intervalli e replay su 416 layer, gate in attesa.",
+      "completed_at_utc": "2026-12-28T02:15:29Z",
+      "submitted_at_utc": "2026-12-28T02:15:29Z",
+      "result_commit": "911bb00c5b8aa750ac8ab67aed8769874883c075",
+      "review_file": "coordination/reviews/PC1X-213.md",
+      "review_note": "Accepted in self-review, non-independent. Eight classes and 416 layers; full gate 12/12."
     }
   ]
 }

@@ -30,3 +30,5 @@ for pi,program in enumerate(a.programs,1):
 assert n == 416
 print(n)
 ```
+
+Gate completo 12/12 PASS su 911bb00c5b8aa750ac8ab67aed8769874883c075: 604 test Python, 2 skip, test JVM e build Android PASS.
