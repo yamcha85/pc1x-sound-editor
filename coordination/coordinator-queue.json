@@ -3203,7 +3203,7 @@
       "id": "C-PC1X-166",
       "title": "Celle Note On per sorgenti distinte per fase",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-129",
         "C-PC1X-164",
@@ -3215,11 +3215,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T07:17:19Z",
       "claimed_at_utc": "2026-12-28T07:17:19Z",
-      "updated_at_utc": "2026-12-28T07:17:19Z",
+      "updated_at_utc": "2026-12-28T07:18:35Z",
       "result_branch": "coordinator/c-pc1x-166-note-on-cells",
       "task_start_commit": "fbca56fb83bb6e66e5966c417df89c38be92988c",
       "claim_commit": "72fac30058147cdefe35be95c29e0d8e6d09498e",
-      "evidence": "Quattro indirizzi Note On ancorati, identità writer aperta; gate in attesa."
+      "evidence": "Self-review. Quattro indirizzi Note On verificati, writer e valori runtime non dimostrati.",
+      "completed_at_utc": "2026-12-28T07:18:35Z",
+      "result_commit": "bc4df5e6d553feb8404da87967aaaff67ca82aa8"
     }
   ]
 }
