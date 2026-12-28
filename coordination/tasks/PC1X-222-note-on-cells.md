@@ -1,0 +1,3 @@
+# PC1X-222 — Celle Note On delle sorgenti per fase
+
+PC1X Next P1. Base 77f36a365268914f40eeedb17ba027852ecad9b1. Dipendenze C-PC1X-166 e PC1X-221. Esporre negli 88 dettagli di sorgente l'indirizzo relativo restituito dallo slot Note On quando la forma dell'istruzione è verificata; indicare A4 al momento della chiamata, mantenere sconosciuti valore, identità dell'oggetto e writer. Estrarre gli indirizzi dalla sola immagine verificata, escludere slot non riconosciuti, evitare assunzioni fra strutture con offset uguali. Confrontare 416 layer, quattro selettori e codici vicini, parità degli altri valori. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review. Nessuna prova fisica o scrittura.
