@@ -3016,7 +3016,7 @@
       "id": "C-PC1X-158",
       "title": "Aggiornamento macro-task 1",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-157",
         "PC1X-215",
@@ -3029,11 +3029,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T06:02:40Z",
       "claimed_at_utc": "2026-12-28T06:02:40Z",
-      "updated_at_utc": "2026-12-28T06:02:40Z",
+      "updated_at_utc": "2026-12-28T06:03:31Z",
       "result_branch": "coordinator/c-pc1x-158-macro-status",
       "task_start_commit": "77bb0fcf19010858f8c60e93b348c5a6c8e2a4d7",
       "claim_commit": "f57943cc63cdbf75323019d64742d9fc85b85f0f",
-      "evidence": "Roadmap aggiornata, gate in attesa."
+      "evidence": "Self-review. Roadmap aggiornata con curva factory, sorgenti e condizioni; macro-task ancora aperto.",
+      "completed_at_utc": "2026-12-28T06:03:31Z",
+      "result_commit": "1495faeaa5bae61642b5125e27258a8461d7de35"
     }
   ]
 }
