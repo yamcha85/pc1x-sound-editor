@@ -139,3 +139,5 @@ for controller,target in ((67,213050),(68,213080)):
  print('output_voice_offset',output.address-n.VOICE,'upper_word',output.value>>16,'controller',controller,flush=True)
  print('controller',controller,'word',z.value,'writer_carried',controller==67,'PASS',flush=True)
 ```
+
+Gate documentale 3/3 PASS su 42932327c680acd958f77a0fa9855707ecbaa150. Suite completa e Android NOT RUN.
