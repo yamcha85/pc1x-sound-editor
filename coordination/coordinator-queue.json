@@ -3170,7 +3170,9 @@
       "claimed_at_utc": "2026-12-28T07:05:35Z",
       "updated_at_utc": "2026-12-28T07:05:35Z",
       "result_branch": "coordinator/c-pc1x-164-phase-constants",
-      "task_start_commit": "9d7204f2afed0df7ad8b7384525defa7d8ca7383"
+      "task_start_commit": "9d7204f2afed0df7ad8b7384525defa7d8ca7383",
+      "claim_commit": "63d2a8555c8ecb25c70131abc16db2292b031850",
+      "evidence": "Quattro selettori update-only; 88 posizioni, gate in attesa."
     }
   ]
 }
