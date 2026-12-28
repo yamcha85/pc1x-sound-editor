@@ -3101,7 +3101,9 @@
       "claimed_at_utc": "2026-12-28T06:51:40Z",
       "updated_at_utc": "2026-12-28T06:51:40Z",
       "result_branch": "coordinator/c-pc1x-161-override-source",
-      "task_start_commit": "45272a72fd9ec4e93939cb5593f10c2bf641c95d"
+      "task_start_commit": "45272a72fd9ec4e93939cb5593f10c2bf641c95d",
+      "claim_commit": "8ddbb16ac15f84d3fbc31cacc8afbce6905ed848",
+      "evidence": "Copia dei valori e flag confrontati; gate in attesa."
     }
   ]
 }

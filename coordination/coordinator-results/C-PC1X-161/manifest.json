@@ -1,0 +1,30 @@
+{
+  "task": "C-PC1X-161",
+  "task_start_commit": "45272a72fd9ec4e93939cb5593f10c2bf641c95d",
+  "claim_commit": "8ddbb16ac15f84d3fbc31cacc8afbce6905ed848",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "cases_per_pair": 32768,
+    "runtime": "unknown"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "gate": "pending"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-161-override-source.md",
+      "storage": "git",
+      "bytes": 870,
+      "sha256": "338d92e4cc051480693df4fda8d85d8960cee7a487fa4cccb456d06afff372ab"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-161/REPORT.md",
+      "storage": "git",
+      "bytes": 2922,
+      "sha256": "765cdcc08eb611badf5cf439eac171dd89d9b1197ec94d869a6dd7da19093615"
+    }
+  ]
+}
