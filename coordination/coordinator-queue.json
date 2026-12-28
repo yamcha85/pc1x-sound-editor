@@ -3528,6 +3528,24 @@
       "evidence": "Self-review. Byte factory globale inizializzato da firmware nel modello; stop successivo alla tabella +0x51e.",
       "completed_at_utc": "2026-12-28T21:51:07Z",
       "result_commit": "5b096f45698a95dc468d1a548a7d52ab46c8426f"
+    },
+    {
+      "id": "C-PC1X-180",
+      "title": "Inizializzazione factory della tabella globale",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-179"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-180-global-table.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-180",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T21:51:43Z",
+      "claimed_at_utc": "2026-12-28T21:51:43Z",
+      "updated_at_utc": "2026-12-28T21:51:43Z",
+      "result_branch": "coordinator/c-pc1x-180-global-table",
+      "task_start_commit": "99a02f4e92e0238bbe4ef94d8b7f10717bd55fda"
     }
   ]
 }
