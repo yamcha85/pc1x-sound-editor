@@ -5049,7 +5049,7 @@
       "id": "PC1X-223",
       "title": "Simulazione iniziale FUN 61",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-167",
         "PC1X-222"
@@ -5059,11 +5059,16 @@
       "result_dir": "coordination/results/PC1X-223",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T07:25:51Z",
-      "updated_at_utc": "2026-12-28T07:25:51Z",
+      "updated_at_utc": "2026-12-28T07:29:47Z",
       "result_branch": "codex/pc1x-223-fun61-initial",
       "task_start_commit": "70651619cdc52b84d035f20cb685f353c7007fc9",
       "claim_commit": "bd4ff3cacb691a5bcfb58a9af105a5afa1b3dbaf",
-      "evidence": "Simulazione FUN 61 su 78 blocchi, gate in attesa."
+      "evidence": "Simulazione FUN 61 su 78 blocchi, gate in attesa.",
+      "completed_at_utc": "2026-12-28T07:29:47Z",
+      "submitted_at_utc": "2026-12-28T07:29:47Z",
+      "result_commit": "e899373618aa653633703bc5a0483825ec9f508c",
+      "review_file": "coordination/reviews/PC1X-223.md",
+      "review_note": "Accepted in self-review, non-independent. 78 FUN blocks, 312 simulations and 416 layers; full gate 12/12."
     }
   ]
 }

@@ -40,3 +40,5 @@ for program,rows in enumerate(a.programs,1):
 assert n == 416 and count == 78
 print(n,count,4*count)
 ```
+
+Gate completo 12/12 PASS su e899373618aa653633703bc5a0483825ec9f508c: 614 test Python, 2 skip, test JVM e build Android PASS.
