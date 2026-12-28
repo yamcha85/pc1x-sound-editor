@@ -42,3 +42,5 @@ for program in range(128):
 assert n == 32768
 print(n)
 ```
+
+Gate documentale 3/3 PASS su 025394619fc5945990d5ccdf965cbebd1ea18695. Suite completa e Android NOT RUN.

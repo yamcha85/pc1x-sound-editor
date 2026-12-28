@@ -3088,7 +3088,7 @@
       "id": "C-PC1X-161",
       "title": "Origine dei valori di sostituzione Program",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-140",
         "PC1X-217"
@@ -3099,11 +3099,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-28T06:51:40Z",
       "claimed_at_utc": "2026-12-28T06:51:40Z",
-      "updated_at_utc": "2026-12-28T06:51:40Z",
+      "updated_at_utc": "2026-12-28T06:53:00Z",
       "result_branch": "coordinator/c-pc1x-161-override-source",
       "task_start_commit": "45272a72fd9ec4e93939cb5593f10c2bf641c95d",
       "claim_commit": "8ddbb16ac15f84d3fbc31cacc8afbce6905ed848",
-      "evidence": "Copia dei valori e flag confrontati; gate in attesa."
+      "evidence": "Self-review. Override copiati dalla struttura selezionata; flag e conversioni verificati, runtime ignoto.",
+      "completed_at_utc": "2026-12-28T06:53:00Z",
+      "result_commit": "025394619fc5945990d5ccdf965cbebd1ea18695"
     }
   ]
 }
