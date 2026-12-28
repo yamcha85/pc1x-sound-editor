@@ -3390,6 +3390,26 @@
       "evidence": "Self-review. Ingresso B raggiunto in due replay OS1.01, ma valore inizializzato dal simulatore; writer reale da tracciare.",
       "completed_at_utc": "2026-12-28T21:30:23Z",
       "result_commit": "97e0d5eb549d239ef2ed184a42fc198632cdfa73"
+    },
+    {
+      "id": "C-PC1X-174",
+      "title": "Controller 67 e ingresso B FUN 61",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-173",
+        "C-PC1X-171",
+        "C-PC1X-152"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-174-controller67.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-174",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-28T21:31:45Z",
+      "claimed_at_utc": "2026-12-28T21:31:45Z",
+      "updated_at_utc": "2026-12-28T21:31:45Z",
+      "result_branch": "coordinator/c-pc1x-174-controller67",
+      "task_start_commit": "68f5bc63984e51330b41a0658a7bb6fef0409c6a"
     }
   ]
 }
