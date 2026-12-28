@@ -3788,7 +3788,8 @@
       "claimed_at_utc": "2026-12-28T22:52:32Z",
       "updated_at_utc": "2026-12-28T22:52:32Z",
       "result_branch": "coordinator/c-pc1x-191-fun1-addition",
-      "task_start_commit": "35493dd8d3f9b455f0ab4eef9a514bb7f4764c67"
+      "task_start_commit": "35493dd8d3f9b455f0ab4eef9a514bb7f4764c67",
+      "claim_commit": "a66d87b7b287010f82d8f8fd4ed5a7e4ca70fcfb"
     }
   ]
 }

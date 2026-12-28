@@ -1,0 +1,38 @@
+{
+  "task": "C-PC1X-191",
+  "task_start_commit": "35493dd8d3f9b455f0ab4eef9a514bb7f4764c67",
+  "claim_commit": "a66d87b7b287010f82d8f8fd4ed5a7e4ca70fcfb",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_code": 1,
+    "slice_start": 528578,
+    "slice_end": 528598,
+    "synthetic_pairs": 8,
+    "negative_exact_boundary": -32768,
+    "negative_overflow_result": -32767,
+    "positive_overflow_result": 32767,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "8 cases PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-191-fun1-addition.md",
+      "storage": "git",
+      "bytes": 580,
+      "sha256": "9c0c6a39b96fea4f764f7ddb55a5f36d28fbc3f369e2a81d62c7e7c0f0b51210"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-191/REPORT.md",
+      "storage": "git",
+      "bytes": 2601,
+      "sha256": "53e6fd4bb4eab197dd89299119adc41edc8a3bc985163ea2631c9c53f98db700"
+    }
+  ]
+}
