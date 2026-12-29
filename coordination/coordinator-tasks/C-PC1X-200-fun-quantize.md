@@ -1,0 +1,3 @@
+# C-PC1X-200 — Tabella di quantizzazione FUN 20
+
+ChatGPT coordinator P1. Base 0436ef4aee059c97c2bbc29a685513cabe0e4b54. Dipendenze C-PC1X-122 e C-PC1X-199. Verificare su PC1X OS1.01 l’inizializzazione della tabella di callback usata da FUN 20 e tracciare il calcolo iniziale con input sintetici, distinguendo la selezione del callback dal suo effetto. Se il modello incontra dati o istruzioni ignoti, fermarsi senza inventare risultati. Budget: un inizializzatore, fino a otto coppie sintetiche, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
