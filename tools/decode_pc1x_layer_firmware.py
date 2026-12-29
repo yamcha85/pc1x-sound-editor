@@ -599,7 +599,7 @@ class PrimaryLayerDecoder(LfoDecoder):
             },
         }
 
-    def simulate_fun_initial(self, layer, number, input_a, input_b):
+    def simulate_fun_initial(self, layer, number, input_a, input_b, input_b_low=None):
         """Select a verified initial-handler simulation; no device state is inferred."""
         if type(number) is not int or not 1 <= number <= 4:
             raise ValueError("FUN number must be an integer in 1..4")
@@ -607,6 +607,8 @@ class PrimaryLayerDecoder(LfoDecoder):
         code = item.get("function_code") if isinstance(item, dict) else None
         if type(code) is not int:
             raise ValueError("FUN is absent or has an invalid function code")
+        if input_b_low is not None and code != 55:
+            raise ValueError("B low word is only supported for function 55")
         if code == 1:
             method = self.simulate_fun1_initial
         elif code in (2, 3, 4):
@@ -621,6 +623,10 @@ class PrimaryLayerDecoder(LfoDecoder):
             method = self.simulate_fun_comparison_initial
         elif code in (6, 39, 42, 63, 69):
             method = self.simulate_fun_remaining_initial
+        elif code in (31, 32, 68):
+            method = self.simulate_fun_nonlinear_initial
+        elif code == 55:
+            return self.simulate_fun55_initial(layer, number, input_a, input_b, input_b_low)
         else:
             raise ValueError("FUN initial simulation is not supported for this function")
         return method(layer, number, input_a, input_b)
@@ -767,6 +773,56 @@ class PrimaryLayerDecoder(LfoDecoder):
             "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
         }
 
+    def simulate_fun_nonlinear_initial(self, layer, number, input_a, input_b):
+        # C-PC1X-199: 31/32 wrap the input sum; 68 rectifies a biased difference.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        code = layer.get(f"fun{number}", {}).get("function_code")
+        if type(code) is not int or code not in (31, 32, 68):
+            raise ValueError("FUN simulation requires a present function 31, 32 or 68")
+        if code in (31, 32):
+            x = (input_a + input_b + (16384 if code == 32 else 0)) & 0xffff
+            if x >= 32768:
+                x -= 65536
+            factor = 32767 - x if x >= 0 else x + 32768
+            raw = (8 * x * factor) & 0xffffffff
+            high, low = raw >> 16, raw & 0xffff
+            if high >= 32768:
+                high -= 65536
+        else:
+            difference = input_a - input_b
+            high = max(0, min(32767, difference) - 8192)
+            low = 0 if difference < 8192 else None
+        return {
+            "fun": number, "function_code": code,
+            "assumption": "selected_fun_initial_handler_runs",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "initial_high_word_signed": high, "initial_low_word": low,
+            "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
+    def simulate_fun55_initial(self, layer, number, input_a, input_b, input_b_low):
+        # C-PC1X-199: the source is a longword; its lower half must be supplied.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        if type(input_b_low) is not int or not 0 <= input_b_low <= 65535:
+            raise ValueError("FUN 55 requires an explicit B low word in 0..65535")
+        code = layer.get(f"fun{number}", {}).get("function_code")
+        if type(code) is not int or code != 55:
+            raise ValueError("FUN simulation requires a present function 55")
+        return {
+            "fun": number, "function_code": 55,
+            "assumption": "selected_fun_initial_handler_runs",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "input_b_low_word": input_b_low,
+            "initial_high_word_signed": input_b, "initial_low_word": input_b_low,
+            "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
     def simulate_fun61_initial(self, layer, number, input_a, input_b):
         # C-PC1X-167: only the high word of the initial write is resolved.
         if type(number) is not int or not 1 <= number <= 4:
@@ -865,12 +921,16 @@ def main():
                         help="simulate function 22, 64 or 70 initial result with hypothetical signed inputs")
     parser.add_argument("--fun-simulate", type=int, nargs=3, metavar=("FUN", "A", "B"),
                         help="select a verified FUN initial simulation with hypothetical signed inputs")
+    parser.add_argument("--fun-b-low", type=int, metavar="WORD",
+                        help="explicit hypothetical low word of input B for function 55")
     parser.add_argument("--fun-step", type=int, nargs=5, metavar=("FUN", "STATE", "A", "B", "HELD"),
                         help="simulate one function 61 continuation; state 0=low, 1=high")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
     parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
     args = parser.parse_args()
+    if args.fun_b_low is not None and args.fun_simulate is None:
+        parser.error("--fun-b-low requires --fun-simulate for function 55")
     try:
         reader = PrimaryLayerDecoder(args.image.read_bytes(), args.provenance.read_bytes())
         if args.program_file is not None:
@@ -900,7 +960,7 @@ def main():
             result["fun_initial_extra_simulation"] = reader.simulate_fun_initial_extra(
                 result, *args.fun_initial_extra)
         if args.fun_simulate is not None:
-            result["fun_simulation"] = reader.simulate_fun_initial(result, *args.fun_simulate)
+            result["fun_simulation"] = reader.simulate_fun_initial(result, *args.fun_simulate, args.fun_b_low)
         if args.fun_step is not None:
             result["fun_step_simulation"] = reader.simulate_fun61_step(result, *args.fun_step)
     except (OSError, ValueError) as error:

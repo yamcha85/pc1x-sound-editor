@@ -19,6 +19,45 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_nonlinear_initial_and_explicit_longword_input(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        layer = {"fun1": {"function_code": 31}, "fun2": {"function_code": 32},
+                 "fun3": {"function_code": 68}, "fun4": {"function_code": 55}}
+        pairs = ((0, 0), (1, 0), (-1, 0), (32767, -32768), (-32768, 32767),
+                 (32767, 32767), (-32768, -32768), (16384, 8192))
+        expected = ((0, 0x3fff0, 0xfffc0008, 0xfffc0008, 0xfffc0008, 0xfff80020, 0, 0x5ffd0000),
+                    (0x7ffe0000, 0x7ffdfff0, 0x7ffe0000, 0x7ffe0000, 0x7ffe0000,
+                     0x7ffdfff0, 0x7ffe0000, 0xa0000000))
+        for number, values in enumerate(expected, 1):
+            for (a, b), want in zip(pairs, values):
+                with self.subTest(number=number, a=a, b=b):
+                    result = reader.simulate_fun_initial(layer, number, a, b)
+                    raw = ((result["initial_high_word_signed"] & 0xffff) << 16) | result["initial_low_word"]
+                    self.assertEqual(want, raw)
+        for a, b, high, low in ((0, 0, 0, 0), (8191, 0, 0, 0), (8192, 0, 0, None),
+                                (8193, 0, 1, None), (20000, 0, 11808, None),
+                                (32767, -32768, 24575, None), (-32768, 32767, 0, 0),
+                                (32767, 32767, 0, 0)):
+            with self.subTest(a=a, b=b):
+                result = reader.simulate_fun_initial(layer, 3, a, b)
+                self.assertEqual((high, low), (result["initial_high_word_signed"], result["initial_low_word"]))
+        for raw in (0, 1, 0xffff, 0xffff0000, 0x80000000, 0x7fffffff, 0xffffffff, 0x12345678):
+            b = raw >> 16
+            b = b - 65536 if b >= 32768 else b
+            result = reader.simulate_fun_initial(layer, 4, 0, b, raw & 0xffff)
+            self.assertEqual(raw, ((result["initial_high_word_signed"] & 0xffff) << 16)
+                             | result["initial_low_word"])
+            self.assertEqual("hypothetical", result["input_origin"])
+        for low in (None, -1, 65536, True):
+            with self.subTest(low=low), self.assertRaises(ValueError):
+                reader.simulate_fun_initial(layer, 4, 0, 0, low)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_initial(layer, 1, 0, 0, 0)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_initial(layer, 4, 0, 32768, 0)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_nonlinear_initial({"fun1": {"function_code": 1}}, 1, 0, 0)
+
     def test_fun_remaining_initial_preserves_division_wrap_and_thresholds(self):
         reader = object.__new__(PrimaryLayerDecoder)
         arithmetic = ((0, 0), (1, 0), (-1, 0), (1, 1), (-1, -1),
