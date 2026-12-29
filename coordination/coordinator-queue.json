@@ -3814,6 +3814,22 @@
       "claim_commit": "ca6b52969097e47cc8b366eb362fb6a9aeafe3a8",
       "result_commit": "62d2c3ea265dd5b80f45224c702c6af937e6c1fd",
       "evidence": "Self-review. Program 25 layer 2 compilato; Note On ipotetico escluso prima della FUN 9; gate metadata PASS 3/3."
+    },
+    {
+      "id": "C-PC1X-193",
+      "title": "Motivo esclusione layer nel replay FUN 9",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-193-layer-rejection.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-193",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-29T05:17:08Z",
+      "claimed_at_utc": "2026-12-29T05:17:08Z",
+      "updated_at_utc": "2026-12-29T05:17:08Z",
+      "result_branch": "coordinator/c-pc1x-193-layer-rejection",
+      "task_start_commit": "c58f9d5d432d6cae5258c607571fc9a4c5d57579"
     }
   ]
 }
