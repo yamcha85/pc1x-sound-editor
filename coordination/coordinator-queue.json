@@ -4012,7 +4012,8 @@
       "claimed_at_utc": "2026-12-29T06:07:40Z",
       "updated_at_utc": "2026-12-29T06:07:40Z",
       "result_branch": "coordinator/c-pc1x-201-fun20-domain",
-      "task_start_commit": "d4f9e9da50d34872add6c4493790761a79eb4817"
+      "task_start_commit": "d4f9e9da50d34872add6c4493790761a79eb4817",
+      "claim_commit": "9e3ec4d203cb5fdccc60baba61a89bfe88df14bc"
     }
   ]
 }
