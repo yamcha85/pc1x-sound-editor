@@ -5319,6 +5319,24 @@
       "review_file": "coordination/reviews/PC1X-233.md",
       "review_note": "Accepted in self-review, non-independent. Five functions, 40 cases, 416 layers; full gate 12/12.",
       "evidence": "Simulazioni FUN 6, 39, 42, 63 e 69; 1021 blocchi iniziali inclusi 389 NONE; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-234",
+      "title": "Simulazione FUN non lineari e sorgente lunga",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-199",
+        "PC1X-233"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-234-fun-last.md",
+      "result_dir": "coordination/results/PC1X-234",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-29T05:57:50Z",
+      "updated_at_utc": "2026-12-29T05:57:50Z",
+      "result_branch": "codex/pc1x-234-fun-last",
+      "task_start_commit": "0e55278d0681d110a83a1910a1fbaa38536a1bce"
     }
   ]
 }

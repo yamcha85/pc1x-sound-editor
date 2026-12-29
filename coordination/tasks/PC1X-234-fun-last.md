@@ -1,0 +1,3 @@
+# PC1X-234 — Simulazione FUN non lineari e sorgente lunga
+
+PC1X Next P1. Base 0e55278d0681d110a83a1910a1fbaa38536a1bce. Dipendenze C-PC1X-199 e PC1X-233. Integrare nel comando FUN unificato le funzioni iniziali 31, 32 e 68; per 55 richiedere esplicitamente la word bassa della sorgente B senza inventarla. Input ipotetici, word bassa nota o ignota secondo le prove; rifiutare funzioni diverse, input invalidi e word bassa impropria. Test sintetici per tutte le funzioni, estremi e CLI, confronto locale con firmware e corpus. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
