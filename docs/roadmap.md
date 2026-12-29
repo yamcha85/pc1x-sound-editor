@@ -70,7 +70,7 @@ Le funzioni 2, 3 e 4 sono simulabili con ingressi ipotetici; per la funzione 3 i
 
 Le funzioni 22 e 70 inizializzano il risultato a zero; la 64 conserva la sola differenza positiva. `python -m tools.decode_pc1x_layer_firmware 1 1 --fun-initial-extra 1 10000 -20000` simula 30000 con ingressi ipotetici. Non è dimostrato il comportamento successivo. [Regole firmware](../coordination/coordinator-results/C-PC1X-196/REPORT.md) · [Simulazione](../coordination/results/PC1X-230/REPORT.md)
 
-Il comando unificato `python -m tools.decode_pc1x_layer_firmware 122 2 --fun-simulate 1 4660 -1705` seleziona la simulazione iniziale disponibile. Nel corpus comprende 1021 blocchi su 1029, di cui 389 etichettati NONE; gli altri 8 sono respinti. Sono simulazioni con input ipotetici, non controlli modificabili. [Lettore](../coordination/results/PC1X-233/REPORT.md)
+Il comando unificato `python -m tools.decode_pc1x_layer_firmware 122 2 --fun-simulate 1 4660 -1705` seleziona la simulazione iniziale disponibile. Nel corpus comprende 1025 blocchi su 1029, di cui 389 etichettati NONE; uno richiede una word B aggiuntiva esplicita e gli altri 4 sono respinti. Sono simulazioni con input ipotetici, non controlli modificabili. [Lettore](../coordination/results/PC1X-234/REPORT.md)
 
 ### Criteri di chiusura
 

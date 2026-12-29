@@ -5324,7 +5324,7 @@
       "id": "PC1X-234",
       "title": "Simulazione FUN non lineari e sorgente lunga",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-199",
         "PC1X-233"
@@ -5334,10 +5334,16 @@
       "result_dir": "coordination/results/PC1X-234",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-29T05:57:50Z",
-      "updated_at_utc": "2026-12-29T05:57:50Z",
+      "updated_at_utc": "2026-12-29T06:02:43Z",
       "result_branch": "codex/pc1x-234-fun-last",
       "task_start_commit": "0e55278d0681d110a83a1910a1fbaa38536a1bce",
-      "claim_commit": "a3e4dfa3ba7b9438f805dbb9874dfe94f619d36e"
+      "claim_commit": "a3e4dfa3ba7b9438f805dbb9874dfe94f619d36e",
+      "completed_at_utc": "2026-12-29T06:02:43Z",
+      "submitted_at_utc": "2026-12-29T06:02:43Z",
+      "result_commit": "542af6babb02926a420677440bbb5c0685f6d054",
+      "review_file": "coordination/reviews/PC1X-234.md",
+      "review_note": "Accepted in self-review, non-independent. Four functions, 32 cases, explicit 55 low word, 416 layers; full gate 12/12.",
+      "evidence": "Simulazioni FUN 31, 32, 55 e 68; 1025 blocchi iniziali inclusi 389 NONE con word aggiuntiva per 55; gate completo 12/12."
     }
   ]
 }

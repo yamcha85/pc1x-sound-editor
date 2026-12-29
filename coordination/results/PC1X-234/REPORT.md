@@ -93,4 +93,4 @@ print('supported_distribution',dict(sorted(c.items())))
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 su `542af6babb02926a420677440bbb5c0685f6d054`: 625 test Python eseguiti con 2 skip, controlli di catalogo e coordinamento e test/build Android PASS. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-sgrf_nqq`. Nessuna installazione o prova fisica.
