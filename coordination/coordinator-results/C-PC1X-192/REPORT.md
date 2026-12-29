@@ -126,4 +126,4 @@ print('result_writes',[(z.site-65536,z.value,z.width,z.known_bits) for z in writ
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `62d2c3ea265dd5b80f45224c702c6af937e6c1fd`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-_n2udg71`. Caso bloccato; dispositivo non provato.

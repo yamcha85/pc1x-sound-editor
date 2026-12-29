@@ -19,7 +19,8 @@
     "local_replay": "layer rejected before consumer",
     "diagnostic_first": "ERROR diagnostic tuple access",
     "corrections_used": 2,
-    "gate": "PENDING"
+    "gate": "metadata-only PASS 3/3; full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-_n2udg71"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -32,8 +33,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-192/REPORT.md",
       "storage": "git",
-      "bytes": 8915,
-      "sha256": "bcedc4b344e5a743e6fd1b85d0dfeab33e7aafa4c4e30c9012d3f4775bbb03f7"
+      "bytes": 9120,
+      "sha256": "285bdb71528309b58671aae49cd97ccf3645d1adb88515466102fb34aec1b522"
     }
-  ]
+  ],
+  "result_commit": "62d2c3ea265dd5b80f45224c702c6af937e6c1fd",
+  "tested_source_commit": "62d2c3ea265dd5b80f45224c702c6af937e6c1fd"
 }
