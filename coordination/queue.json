@@ -5249,7 +5249,7 @@
       "id": "PC1X-231",
       "title": "Accesso unificato alle simulazioni FUN",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-230",
         "PC1X-224"
@@ -5259,10 +5259,16 @@
       "result_dir": "coordination/results/PC1X-231",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-29T05:37:13Z",
-      "updated_at_utc": "2026-12-29T05:37:13Z",
+      "updated_at_utc": "2026-12-29T05:41:05Z",
       "result_branch": "codex/pc1x-231-fun-simulation",
       "task_start_commit": "fe51e73099cb65a4eb3a41746684790ae61851fa",
-      "claim_commit": "d5765936734f19bf3d83da2728862563246b73eb"
+      "claim_commit": "d5765936734f19bf3d83da2728862563246b73eb",
+      "completed_at_utc": "2026-12-29T05:41:05Z",
+      "submitted_at_utc": "2026-12-29T05:41:05Z",
+      "result_commit": "bc438cb0d7984993513c3882e1279412f347855f",
+      "review_file": "coordination/reviews/PC1X-231.md",
+      "review_note": "Accepted in self-review, non-independent. 416 layers, 917 initial blocks including 389 NONE, 112 unsupported; full gate 12/12.",
+      "evidence": "Comando unificato FUN iniziale, confronto 416 layer; gate completo 12/12."
     }
   ]
 }
