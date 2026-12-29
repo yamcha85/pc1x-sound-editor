@@ -5149,7 +5149,7 @@
       "id": "PC1X-227",
       "title": "Simulazione della somma FUN 1",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-191",
         "PC1X-226"
@@ -5159,10 +5159,16 @@
       "result_dir": "coordination/results/PC1X-227",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-28T22:54:02Z",
-      "updated_at_utc": "2026-12-28T22:54:02Z",
+      "updated_at_utc": "2026-12-29T05:13:04Z",
       "result_branch": "codex/pc1x-227-fun1-simulation",
       "task_start_commit": "b602c1cf5f7cd80aaf5166965df495156a8cf83f",
-      "claim_commit": "f48ebe1157df8f064e507dc37b6baba4bdbdc2c8"
+      "claim_commit": "f48ebe1157df8f064e507dc37b6baba4bdbdc2c8",
+      "completed_at_utc": "2026-12-29T05:13:04Z",
+      "submitted_at_utc": "2026-12-29T05:13:04Z",
+      "result_commit": "9ef4f70a8369fd0f8ab6bfe4005a38e58729f106",
+      "review_file": "coordination/reviews/PC1X-227.md",
+      "review_note": "Accepted in self-review, non-independent. Eight synthetic cases, CLI and full gate 12/12.",
+      "evidence": "Simulazione FUN 1 con overflow verificato e input ipotetici; gate completo 12/12."
     }
   ]
 }

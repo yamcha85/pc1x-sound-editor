@@ -62,6 +62,8 @@ Per questi selettori sono stati individuati gli indirizzi relativi usati a Note 
 
 La sorgente FUN 66 è collegata nel modello al ramo interno controller 66 e alla cella `PROGRAM+0xa6`; il lettore mostra il collegamento in quattro posizioni factory. Il valore runtime, la provenienza fisica e la continuità fra eventi restano ignoti. [Prova offline](../coordination/coordinator-results/C-PC1X-190/REPORT.md) · [Lettore](../coordination/results/PC1X-226/REPORT.md)
 
+La FUN 1 somma due word con gestione verificata degli overflow. `python -m tools.decode_pc1x_layer_firmware 122 2 --fun-sum 1 4660 -1705` simula un risultato iniziale 2955 con ingressi ipotetici; non prova valori runtime o suono. [Regola firmware](../coordination/coordinator-results/C-PC1X-191/REPORT.md) · [Simulazione](../coordination/results/PC1X-227/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.

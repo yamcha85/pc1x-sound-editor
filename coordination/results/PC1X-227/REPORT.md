@@ -33,4 +33,4 @@ print('os202_same_slice',d[528578:528598]==o[529024:529044])
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 su `9ef4f70a8369fd0f8ab6bfe4005a38e58729f106`: 618 test Python eseguiti con 2 skip, controlli di catalogo e coordinamento e test/build Android PASS. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-mo4na040`. Nessuna installazione o prova fisica.
