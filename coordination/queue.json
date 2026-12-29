@@ -5186,7 +5186,8 @@
       "claimed_at_utc": "2026-12-29T05:20:39Z",
       "updated_at_utc": "2026-12-29T05:20:39Z",
       "result_branch": "codex/pc1x-228-fun9-simulation",
-      "task_start_commit": "2c454b6a04b626e587eb5546c3aff25d5e7979d4"
+      "task_start_commit": "2c454b6a04b626e587eb5546c3aff25d5e7979d4",
+      "claim_commit": "570bc282d43f85975a3f42672600a72c5159618f"
     }
   ]
 }

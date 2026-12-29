@@ -19,6 +19,26 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun9_simulation_wraps_signed_product_and_preserves_both_words(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        layer = {"fun1": {"function_code": 9}, "fun2": {"function_code": 1},
+                 "fun3": {"status": "absent"}, "fun4": {"function_code": True}}
+        for a, b, raw in ((0, 0, 0), (32767, 32767, 0x7ffe0002),
+                          (32767, -32768, 0x80010000), (-32768, -32768, 0x80000000),
+                          (-1, 1, 0xfffffffe), (-16384, 16384, 0xe0000000),
+                          (16384, 16384, 0x20000000), (12345, -23456, 0xdd7b32c0)):
+            with self.subTest(a=a, b=b):
+                result = reader.simulate_fun9_initial(layer, 1, a, b)
+                self.assertEqual(raw, ((result["initial_high_word_signed"] & 0xffff) << 16)
+                                 | result["initial_low_word"])
+                self.assertEqual("hypothetical", result["input_origin"])
+                self.assertEqual("unknown", result["runtime_value"])
+        for number, a, b in ((0, 0, 0), (5, 0, 0), (True, 0, 0), (1, True, 0),
+                             (1, 32768, 0), (1, -32769, 0), (1, 0, 32768),
+                             (2, 0, 0), (3, 0, 0), (4, 0, 0)):
+            with self.subTest(number=number, a=a, b=b), self.assertRaises(ValueError):
+                reader.simulate_fun9_initial(layer, number, a, b)
+
     def test_fun1_simulation_respects_asymmetric_overflow_and_unknowns(self):
         reader = object.__new__(PrimaryLayerDecoder)
         layer = {"fun1": {"function_code": 1}, "fun2": {"function_code": 61},

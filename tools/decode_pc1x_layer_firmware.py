@@ -621,6 +621,26 @@ class PrimaryLayerDecoder(LfoDecoder):
             "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
         }
 
+    def simulate_fun9_initial(self, layer, number, input_a, input_b):
+        # C-PC1X-194: signed 16-bit product doubled with 32-bit wraparound.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        code = layer.get(f"fun{number}", {}).get("function_code")
+        if type(code) is not int or code != 9:
+            raise ValueError("FUN simulation requires a present function 9")
+        result = (2 * input_a * input_b) & 0xffffffff
+        high = result >> 16
+        return {
+            "fun": number, "function_code": 9,
+            "assumption": "selected_fun_initial_handler_runs",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "initial_high_word_signed": high - 65536 if high >= 32768 else high,
+            "initial_low_word": result & 0xffff, "branch_activation": "unknown",
+            "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
     def simulate_fun61_initial(self, layer, number, input_a, input_b):
         # C-PC1X-167: only the high word of the initial write is resolved.
         if type(number) is not int or not 1 <= number <= 4:
@@ -711,6 +731,8 @@ def main():
                         help="simulate function 61 initial high word with hypothetical signed inputs")
     parser.add_argument("--fun-sum", type=int, nargs=3, metavar=("FUN", "A", "B"),
                         help="simulate function 1 initial high word with hypothetical signed inputs")
+    parser.add_argument("--fun-product", type=int, nargs=3, metavar=("FUN", "A", "B"),
+                        help="simulate function 9 initial 32-bit word with hypothetical signed inputs")
     parser.add_argument("--fun-step", type=int, nargs=5, metavar=("FUN", "STATE", "A", "B", "HELD"),
                         help="simulate one function 61 continuation; state 0=low, 1=high")
     root = Path.home() / "AppData/Local/Pc1xResearch"
@@ -737,6 +759,8 @@ def main():
             result["fun_initial_simulation"] = reader.simulate_fun61_initial(result, *args.fun_initial)
         if args.fun_sum is not None:
             result["fun_sum_simulation"] = reader.simulate_fun1_initial(result, *args.fun_sum)
+        if args.fun_product is not None:
+            result["fun_product_simulation"] = reader.simulate_fun9_initial(result, *args.fun_product)
         if args.fun_step is not None:
             result["fun_step_simulation"] = reader.simulate_fun61_step(result, *args.fun_step)
     except (OSError, ValueError) as error:
