@@ -5269,6 +5269,24 @@
       "review_file": "coordination/reviews/PC1X-231.md",
       "review_note": "Accepted in self-review, non-independent. 416 layers, 917 initial blocks including 389 NONE, 112 unsupported; full gate 12/12.",
       "evidence": "Comando unificato FUN iniziale, confronto 416 layer; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-232",
+      "title": "Simulazione FUN confronto e bitwise",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-197",
+        "PC1X-231"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-232-fun-comparisons.md",
+      "result_dir": "coordination/results/PC1X-232",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-29T05:43:11Z",
+      "updated_at_utc": "2026-12-29T05:43:11Z",
+      "result_branch": "codex/pc1x-232-fun-comparisons",
+      "task_start_commit": "4f4536c352a9db4b9b00a37b4a23f56c0b1598b8"
     }
   ]
 }

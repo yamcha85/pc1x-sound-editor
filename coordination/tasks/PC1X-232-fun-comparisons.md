@@ -1,0 +1,3 @@
+# PC1X-232 — Simulazione FUN confronto e bitwise
+
+PC1X Next P1. Base 4f4536c352a9db4b9b00a37b4a23f56c0b1598b8. Dipendenze C-PC1X-197 e PC1X-231. Integrare nel comando FUN unificato la simulazione iniziale delle funzioni 18, 37, 41 e 43 con input ipotetici, distinguendo word bassa nota e ignota. Rifiutare funzioni diverse, dati assenti e input invalidi; non attribuire effetti o valori al dispositivo. Test sintetici per tutte le funzioni, estremi e CLI, confronto locale con firmware e corpus. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
