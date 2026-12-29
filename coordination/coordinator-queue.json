@@ -3995,6 +3995,24 @@
       "completed_at_utc": "2026-12-29T06:05:27Z",
       "result_commit": "36fcb5ccfed4e7150570a4de4c25f94140eac0c1",
       "evidence": "Self-review. Tabella 32 callback inizializzata nel modello; 3 slot e 8 coppie verificate, dominio completo aperto."
+    },
+    {
+      "id": "C-PC1X-201",
+      "title": "Dominio iniziale della quantizzazione FUN 20",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-200"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-201-fun20-domain.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-201",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-29T06:07:40Z",
+      "claimed_at_utc": "2026-12-29T06:07:40Z",
+      "updated_at_utc": "2026-12-29T06:07:40Z",
+      "result_branch": "coordinator/c-pc1x-201-fun20-domain",
+      "task_start_commit": "d4f9e9da50d34872add6c4493790761a79eb4817"
     }
   ]
 }

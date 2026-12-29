@@ -1,0 +1,3 @@
+# C-PC1X-201 — Dominio iniziale della quantizzazione FUN 20
+
+ChatGPT coordinator P1. Base d4f9e9da50d34872add6c4493790761a79eb4817. Dipendenza C-PC1X-200. Verificare staticamente i 32 callback iniziali e ricostruire partizioni dei valori B da confronti signed e complementi; verificare soglie, vicini e interni mediante replay bounded. Verificare per tutti gli A signed16 la selezione dello slot. Fermarsi su salti non risolti, istruzioni impreviste o prova non completa; non attribuire ingressi al dispositivo. Budget: 32 callback, massimo 10000 replay sintetici, una scansione signed16 di A, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
