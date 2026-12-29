@@ -19,6 +19,42 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_remaining_initial_preserves_division_wrap_and_thresholds(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        arithmetic = ((0, 0), (1, 0), (-1, 0), (1, 1), (-1, -1),
+                      (32767, 32767), (-32768, -32768), (32767, -32768))
+        thresholds = ((0, 0), (16383, 16384), (16384, 16383), (16384, 16384),
+                      (-32768, 32767), (32767, -32768), (32767, 32767), (-1, -1))
+        expected = {
+            6: (0, 1, 0xffff, 0x10000, 0xffff0000, 0x7fff0000, 0x80000000, 0xd5550000),
+            39: (0, 0, 0, 0x10, 0x10, 0xfff00010, 0, 0x80000),
+            42: (0, 32767, 32767, 32767, 32767, 32767, 32767, 0),
+            63: (0, 0, 16383, 16384, 0, -32768, 32767, 0),
+            69: (0, 16384, 0, 0, 32767, 0, 0, -1),
+        }
+        for code, values in expected.items():
+            layer = {"fun1": {"function_code": code}}
+            for (a, b), want in zip(arithmetic if code in (6, 39) else thresholds, values):
+                with self.subTest(code=code, a=a, b=b):
+                    result = reader.simulate_fun_initial(layer, 1, a, b)
+                    high, low = result["initial_high_word_signed"], result["initial_low_word"]
+                    self.assertEqual(want, ((high & 0xffff) << 16 | low) if code in (6, 39) else high)
+                    if code == 42:
+                        self.assertEqual(0, low)
+                    elif code in (63, 69):
+                        pass_b = a >= 16384 if code == 63 else a < 16384
+                        self.assertEqual(None if pass_b else 0, low)
+                    self.assertEqual("hypothetical", result["input_origin"])
+                    self.assertEqual("unknown", result["later_behavior"])
+        for number, a, b in ((0, 0, 0), (5, 0, 0), (True, 0, 0), (1, True, 0),
+                             (1, 32768, 0), (1, -32769, 0), (1, 0, 32768)):
+            with self.subTest(number=number, a=a, b=b), self.assertRaises(ValueError):
+                reader.simulate_fun_initial({"fun1": {"function_code": 6}}, number, a, b)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_remaining_initial({"fun1": {"function_code": 1}}, 1, 0, 0)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_remaining_initial({"fun1": {"status": "absent"}}, 1, 0, 0)
+
     def test_fun_comparisons_use_signed_words_and_known_low_word_only_when_proven(self):
         reader = object.__new__(PrimaryLayerDecoder)
         layer = {f"fun{i}": {"function_code": code} for i, code in enumerate((18, 37, 41, 43), 1)}

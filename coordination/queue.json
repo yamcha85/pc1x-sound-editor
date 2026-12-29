@@ -5311,7 +5311,8 @@
       "claimed_at_utc": "2026-12-29T05:50:05Z",
       "updated_at_utc": "2026-12-29T05:50:05Z",
       "result_branch": "codex/pc1x-233-fun-remaining",
-      "task_start_commit": "2a2c54e4e0e1f5ee7c8c8537b4f5fd04297b3bd5"
+      "task_start_commit": "2a2c54e4e0e1f5ee7c8c8537b4f5fd04297b3bd5",
+      "claim_commit": "1267f133d62580163118077414e2acf8768c603a"
     }
   ]
 }
