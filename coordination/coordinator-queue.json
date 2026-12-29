@@ -3834,6 +3834,24 @@
       "completed_at_utc": "2026-12-29T05:18:45Z",
       "result_commit": "1a8b8f3356c1fa7b09effd2d17c504cf8cd9eae8",
       "evidence": "Self-review. Selettore sintetico 0 esclude il layer, 0x5000 lo ammette; FUN 9 raggiunta."
+    },
+    {
+      "id": "C-PC1X-194",
+      "title": "Regola iniziale della FUN 9",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-193"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-194-fun9-product.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-194",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-29T05:19:12Z",
+      "claimed_at_utc": "2026-12-29T05:19:12Z",
+      "updated_at_utc": "2026-12-29T05:19:12Z",
+      "result_branch": "coordinator/c-pc1x-194-fun9-product",
+      "task_start_commit": "3314a12c79a2bb9b5e77b406fddcb47df8506d32"
     }
   ]
 }
