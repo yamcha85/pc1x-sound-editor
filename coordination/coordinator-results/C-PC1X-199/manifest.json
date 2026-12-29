@@ -28,7 +28,8 @@
     "local_replay": "32 cases PASS after corrections",
     "initial_attempt": "incorrect predictions for 31 and 32",
     "corrections_used": 2,
-    "gate": "PENDING"
+    "gate": "metadata-only PASS 3/3; full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-wdtsejfb"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -41,8 +42,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-199/REPORT.md",
       "storage": "git",
-      "bytes": 5087,
-      "sha256": "e91fc4ce9e81fac6dcdd43e6e2d11a719ba853fe7ed36b6310e2f804aa439705"
+      "bytes": 5324,
+      "sha256": "28898af168962bad327d6c8488ac5b1ca9770fcde1a919e0277401c3208b0ca7"
     }
-  ]
+  ],
+  "result_commit": "0c95dc8c49715ec534565590c2b8c70bd6999143",
+  "tested_source_commit": "0c95dc8c49715ec534565590c2b8c70bd6999143"
 }
