@@ -5344,6 +5344,24 @@
       "review_file": "coordination/reviews/PC1X-234.md",
       "review_note": "Accepted in self-review, non-independent. Four functions, 32 cases, explicit 55 low word, 416 layers; full gate 12/12.",
       "evidence": "Simulazioni FUN 31, 32, 55 e 68; 1025 blocchi iniziali inclusi 389 NONE con word aggiuntiva per 55; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-235",
+      "title": "Simulazione iniziale quantizzazione FUN 20",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-201",
+        "PC1X-234"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-235-fun20-simulation.md",
+      "result_dir": "coordination/results/PC1X-235",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-29T06:11:46Z",
+      "updated_at_utc": "2026-12-29T06:11:46Z",
+      "result_branch": "codex/pc1x-235-fun20-simulation",
+      "task_start_commit": "f9797b03f583c2461505671e5f4b95d9d44f22f9"
     }
   ]
 }

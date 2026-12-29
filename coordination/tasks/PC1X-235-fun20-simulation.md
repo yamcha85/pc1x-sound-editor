@@ -1,0 +1,3 @@
+# PC1X-235 — Simulazione iniziale quantizzazione FUN 20
+
+PC1X Next P1. Base f9797b03f583c2461505671e5f4b95d9d44f22f9. Dipendenze C-PC1X-201 e PC1X-234. Integrare nel comando FUN unificato la simulazione iniziale funzione 20 usando esclusivamente immagine OS 1.01 locale fissata e inizializzatore callback eseguito in scratch, con provenienza verificata e rifiuto fail-closed. Conservare limiti, word bassa ignota e input ipotetici. Verificare tutti i 32 slot, soglie e intervalli secondo C-PC1X-201, CLI e corpus, distinguendo NONE e word aggiuntiva per 55. Budget: un incremento, massimo 16000 replay sintetici, due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
