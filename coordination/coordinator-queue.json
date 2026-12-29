@@ -3810,7 +3810,8 @@
       "claimed_at_utc": "2026-12-29T05:14:22Z",
       "updated_at_utc": "2026-12-29T05:14:22Z",
       "result_branch": "coordinator/c-pc1x-192-fun9-evidence",
-      "task_start_commit": "0afd15cfcb1be9d63aed435a919faa47bd842fd4"
+      "task_start_commit": "0afd15cfcb1be9d63aed435a919faa47bd842fd4",
+      "claim_commit": "ca6b52969097e47cc8b366eb362fb6a9aeafe3a8"
     }
   ]
 }

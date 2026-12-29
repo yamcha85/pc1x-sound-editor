@@ -1,0 +1,39 @@
+{
+  "task": "C-PC1X-192",
+  "task_start_commit": "0afd15cfcb1be9d63aed435a919faa47bd842fd4",
+  "claim_commit": "ca6b52969097e47cc8b366eb362fb6a9aeafe3a8",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "program": 25,
+    "layer": 2,
+    "function_code": 9,
+    "synthetic_note": 60,
+    "outcome": "BLOCKED_LAYER_REJECTED",
+    "fun_handler": "NOT OBSERVED",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "layer rejected before consumer",
+    "diagnostic_first": "ERROR diagnostic tuple access",
+    "corrections_used": 2,
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-192-fun9-evidence.md",
+      "storage": "git",
+      "bytes": 612,
+      "sha256": "55205ee15379177f7dfa8c2cb038b83532d26db0207b7e0615fd080f4dd00b3d"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-192/REPORT.md",
+      "storage": "git",
+      "bytes": 8915,
+      "sha256": "bcedc4b344e5a743e6fd1b85d0dfeab33e7aafa4c4e30c9012d3f4775bbb03f7"
+    }
+  ]
+}
