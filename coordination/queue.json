@@ -5274,7 +5274,7 @@
       "id": "PC1X-232",
       "title": "Simulazione FUN confronto e bitwise",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-197",
         "PC1X-231"
@@ -5284,10 +5284,16 @@
       "result_dir": "coordination/results/PC1X-232",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-29T05:43:11Z",
-      "updated_at_utc": "2026-12-29T05:43:11Z",
+      "updated_at_utc": "2026-12-29T05:47:23Z",
       "result_branch": "codex/pc1x-232-fun-comparisons",
       "task_start_commit": "4f4536c352a9db4b9b00a37b4a23f56c0b1598b8",
-      "claim_commit": "fd36e383fb8c1fd807b3ce89d7c5e3c2bf23d01a"
+      "claim_commit": "fd36e383fb8c1fd807b3ce89d7c5e3c2bf23d01a",
+      "completed_at_utc": "2026-12-29T05:47:23Z",
+      "submitted_at_utc": "2026-12-29T05:47:23Z",
+      "result_commit": "0d1bab7c7255c0fc07542754f5374453228c4507",
+      "review_file": "coordination/reviews/PC1X-232.md",
+      "review_note": "Accepted in self-review, non-independent. Four functions, 32 cases, 416 layers; full gate 12/12.",
+      "evidence": "Simulazioni FUN 18, 37, 41 e 43; 1000 blocchi iniziali inclusi 389 NONE; gate completo 12/12."
     }
   ]
 }
