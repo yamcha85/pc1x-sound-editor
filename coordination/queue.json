@@ -5219,6 +5219,24 @@
       "review_file": "coordination/reviews/PC1X-229.md",
       "review_note": "Accepted in self-review, non-independent. 24 synthetic cases, CLI and full gate 12/12.",
       "evidence": "Simulazione FUN 2, 3 e 4 con shift e overflow verificati; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-230",
+      "title": "Simulazione iniziale FUN 22, 64 e 70",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-196",
+        "PC1X-229"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-230-fun-initial.md",
+      "result_dir": "coordination/results/PC1X-230",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-29T05:32:49Z",
+      "updated_at_utc": "2026-12-29T05:32:49Z",
+      "result_branch": "codex/pc1x-230-fun-initial",
+      "task_start_commit": "5eff14776a1f6a8d0e13949958611f83c86230ab"
     }
   ]
 }

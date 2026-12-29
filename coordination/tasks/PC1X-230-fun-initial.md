@@ -1,0 +1,3 @@
+# PC1X-230 — Simulazione iniziale FUN 22, 64 e 70
+
+PC1X Next P1. Base 5eff14776a1f6a8d0e13949958611f83c86230ab. Dipendenze C-PC1X-196 e PC1X-229. Esporre nel lettore un’opzione locale per simulare l’inizializzazione delle funzioni 22, 64 e 70, precisando input ipotetici, word bassa e comportamento successivo ignoto ove necessario. Rifiutare funzioni diverse, dati assenti e input invalidi; non attribuire effetti o valori al dispositivo. Test sintetici per tutte le funzioni, estremi e CLI, confronto locale con firmware. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
