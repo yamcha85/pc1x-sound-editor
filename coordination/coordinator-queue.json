@@ -3931,7 +3931,7 @@
       "id": "C-PC1X-198",
       "title": "Regole iniziali FUN 6, 39, 42, 63 e 69",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-122",
         "C-PC1X-197"
@@ -3942,10 +3942,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-29T05:48:07Z",
       "claimed_at_utc": "2026-12-29T05:48:07Z",
-      "updated_at_utc": "2026-12-29T05:48:07Z",
+      "updated_at_utc": "2026-12-29T05:49:33Z",
       "result_branch": "coordinator/c-pc1x-198-fun-remaining",
       "task_start_commit": "4fd1abf8b06f4154eac0b4e536b7a9c7ff973625",
-      "claim_commit": "b8de98ea5564e7cd88ee6e9ca9f47d6154c925e1"
+      "claim_commit": "b8de98ea5564e7cd88ee6e9ca9f47d6154c925e1",
+      "completed_at_utc": "2026-12-29T05:49:33Z",
+      "result_commit": "a06d5d1b13b3f56fad2140eb30d50dece0ed8917",
+      "evidence": "Self-review. FUN 6, 39, 42, 63 e 69 verificate su 40 coppie sintetiche."
     }
   ]
 }
