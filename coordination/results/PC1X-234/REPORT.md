@@ -74,7 +74,7 @@ for pi,p in enumerate(a.programs,1):
    code=x[f'fun{number}'].get('function_code')
    if code is None:continue
    if code in expected:
-    
+
     if code==55:
      try:a.simulate_fun_initial(x,number,-1,1)
      except ValueError:pass
