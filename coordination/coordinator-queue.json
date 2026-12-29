@@ -3944,7 +3944,8 @@
       "claimed_at_utc": "2026-12-29T05:48:07Z",
       "updated_at_utc": "2026-12-29T05:48:07Z",
       "result_branch": "coordinator/c-pc1x-198-fun-remaining",
-      "task_start_commit": "4fd1abf8b06f4154eac0b4e536b7a9c7ff973625"
+      "task_start_commit": "4fd1abf8b06f4154eac0b4e536b7a9c7ff973625",
+      "claim_commit": "b8de98ea5564e7cd88ee6e9ca9f47d6154c925e1"
     }
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "task": "C-PC1X-198",
+  "task_start_commit": "4fd1abf8b06f4154eac0b4e536b7a9c7ff973625",
+  "claim_commit": "b8de98ea5564e7cd88ee6e9ca9f47d6154c925e1",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_codes": [
+      6,
+      39,
+      42,
+      63,
+      69
+    ],
+    "synthetic_pairs_per_code": 8,
+    "corpus_counts": {
+      "6": 5,
+      "39": 1,
+      "42": 4,
+      "63": 7,
+      "69": 4
+    },
+    "later_behavior": "unknown",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "40 cases PASS after correction",
+    "initial_attempt": "FUN 69 stopped beyond write on unknown register",
+    "corrections_used": 1,
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-198-fun-remaining.md",
+      "storage": "git",
+      "bytes": 670,
+      "sha256": "835df5dbd7f6bf0f97b2ed7afe9f5d8158cf744531a39530d40e7aa219ecc95e"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-198/REPORT.md",
+      "storage": "git",
+      "bytes": 4125,
+      "sha256": "f3e8f973db0bd61b46a7bb67fbecd32152400fccdd1e52a7300fb6b42603d1b0"
+    }
+  ]
+}
