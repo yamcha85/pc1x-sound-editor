@@ -3875,7 +3875,8 @@
       "claimed_at_utc": "2026-12-29T05:25:19Z",
       "updated_at_utc": "2026-12-29T05:25:19Z",
       "result_branch": "coordinator/c-pc1x-195-fun-arithmetic",
-      "task_start_commit": "4c35a47d8ec5ba9da79c7b4933f84216ddeddcfe"
+      "task_start_commit": "4c35a47d8ec5ba9da79c7b4933f84216ddeddcfe",
+      "claim_commit": "5861973003198df1a74457c573530c8c1c8b6df7"
     }
   ]
 }

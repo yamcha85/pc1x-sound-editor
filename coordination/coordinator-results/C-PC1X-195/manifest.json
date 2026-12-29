@@ -1,0 +1,43 @@
+{
+  "task": "C-PC1X-195",
+  "task_start_commit": "4c35a47d8ec5ba9da79c7b4933f84216ddeddcfe",
+  "claim_commit": "5861973003198df1a74457c573530c8c1c8b6df7",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_codes": [
+      2,
+      3,
+      4
+    ],
+    "synthetic_pairs_per_code": 8,
+    "corpus_counts": {
+      "2": 22,
+      "3": 14,
+      "4": 8
+    },
+    "initial_low_word": "unknown",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "24 cases PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-195-fun-arithmetic.md",
+      "storage": "git",
+      "bytes": 598,
+      "sha256": "90eff37472b71b05e8e3d8046b2d5e5ac22a1c13a536857a4af934ce43109bb8"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-195/REPORT.md",
+      "storage": "git",
+      "bytes": 3074,
+      "sha256": "eac339c6d0a4fe583bbd0ad3ef759d803c456ef5aa0a3d4fbc911763b3431c92"
+    }
+  ]
+}
