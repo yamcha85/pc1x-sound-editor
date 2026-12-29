@@ -38,4 +38,4 @@ for code in (22,70):
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `1308b14219df9fd54ebeeafd2db3bd9b88345fb7`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-verhsjfv`. Otto coppie sintetiche e due scritture zero PASS; dispositivo non provato.

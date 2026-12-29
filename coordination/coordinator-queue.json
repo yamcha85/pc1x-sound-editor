@@ -3885,7 +3885,7 @@
       "id": "C-PC1X-196",
       "title": "Inizializzazione FUN 22, 64 e 70",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-122",
         "C-PC1X-195"
@@ -3896,10 +3896,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-29T05:31:14Z",
       "claimed_at_utc": "2026-12-29T05:31:14Z",
-      "updated_at_utc": "2026-12-29T05:31:14Z",
+      "updated_at_utc": "2026-12-29T05:32:19Z",
       "result_branch": "coordinator/c-pc1x-196-fun-initial",
       "task_start_commit": "87562319f52f218ae53e40396f5dcadaa13ba3bb",
-      "claim_commit": "8df937d17aa96c1f53ca680159c5e3ab7e4cdbdd"
+      "claim_commit": "8df937d17aa96c1f53ca680159c5e3ab7e4cdbdd",
+      "completed_at_utc": "2026-12-29T05:32:19Z",
+      "result_commit": "1308b14219df9fd54ebeeafd2db3bd9b88345fb7",
+      "evidence": "Self-review. FUN 64 differenza positiva; FUN 22 e 70 inizialmente zero, stato successivo ignoto."
     }
   ]
 }
