@@ -3839,7 +3839,7 @@
       "id": "C-PC1X-194",
       "title": "Regola iniziale della FUN 9",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-193"
       ],
@@ -3849,10 +3849,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-29T05:19:12Z",
       "claimed_at_utc": "2026-12-29T05:19:12Z",
-      "updated_at_utc": "2026-12-29T05:19:12Z",
+      "updated_at_utc": "2026-12-29T05:20:10Z",
       "result_branch": "coordinator/c-pc1x-194-fun9-product",
       "task_start_commit": "3314a12c79a2bb9b5e77b406fddcb47df8506d32",
-      "claim_commit": "5216c7f2d5192d2c52761634d0442226e43d35bd"
+      "claim_commit": "5216c7f2d5192d2c52761634d0442226e43d35bd",
+      "completed_at_utc": "2026-12-29T05:20:10Z",
+      "result_commit": "6c5cee9e992cf387a0a9cb77dd0942e586d76cd7",
+      "evidence": "Self-review. FUN 9: prodotto signed raddoppiato modulo 2^32, otto coppie sintetiche."
     }
   ]
 }
