@@ -19,6 +19,31 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_initial_extra_distinguishes_zeroed_and_unknown_low_word(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        layer = {"fun1": {"function_code": 64}, "fun2": {"function_code": 22},
+                 "fun3": {"function_code": 70}, "fun4": {"function_code": True}}
+        for a, b, high, low in ((0, 0, 0, None), (0, -1, 1, None), (-1, 0, 0, 0),
+                                (32767, 0, 32767, None), (-32768, 0, 0, 0),
+                                (32767, -32768, 32767, None), (-32768, 32767, 0, 0),
+                                (10000, -20000, 30000, None)):
+            with self.subTest(a=a, b=b):
+                result = reader.simulate_fun_initial_extra(layer, 1, a, b)
+                self.assertEqual((high, low), (result["initial_high_word_signed"], result["initial_low_word"]))
+                self.assertEqual("hypothetical", result["input_origin"])
+                self.assertEqual("unknown", result["later_behavior"])
+        for number in (2, 3):
+            result = reader.simulate_fun_initial_extra(layer, number, 32767, -32768)
+            self.assertEqual((0, 0), (result["initial_high_word_signed"], result["initial_low_word"]))
+        for number, a, b in ((0, 0, 0), (5, 0, 0), (True, 0, 0), (1, True, 0),
+                             (1, 32768, 0), (1, -32769, 0), (1, 0, 32768), (4, 0, 0)):
+            with self.subTest(number=number, a=a, b=b), self.assertRaises(ValueError):
+                reader.simulate_fun_initial_extra(layer, number, a, b)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_initial_extra({"fun1": {"function_code": 1}}, 1, 0, 0)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_initial_extra({"fun1": {"status": "absent"}}, 1, 0, 0)
+
     def test_fun_arithmetic_simulation_keeps_signed_shift_and_overflow(self):
         reader = object.__new__(PrimaryLayerDecoder)
         layer = {"fun1": {"function_code": 2}, "fun2": {"function_code": 3},

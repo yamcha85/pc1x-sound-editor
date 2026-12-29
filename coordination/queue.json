@@ -5236,7 +5236,8 @@
       "claimed_at_utc": "2026-12-29T05:32:49Z",
       "updated_at_utc": "2026-12-29T05:32:49Z",
       "result_branch": "codex/pc1x-230-fun-initial",
-      "task_start_commit": "5eff14776a1f6a8d0e13949958611f83c86230ab"
+      "task_start_commit": "5eff14776a1f6a8d0e13949958611f83c86230ab",
+      "claim_commit": "50b496169de767b913e7ac3306c423b71d8680b4"
     }
   ]
 }
