@@ -5299,7 +5299,7 @@
       "id": "PC1X-233",
       "title": "Simulazione FUN divisione, prodotto e soglie",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-198",
         "PC1X-232"
@@ -5309,10 +5309,16 @@
       "result_dir": "coordination/results/PC1X-233",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-29T05:50:05Z",
-      "updated_at_utc": "2026-12-29T05:50:05Z",
+      "updated_at_utc": "2026-12-29T05:54:26Z",
       "result_branch": "codex/pc1x-233-fun-remaining",
       "task_start_commit": "2a2c54e4e0e1f5ee7c8c8537b4f5fd04297b3bd5",
-      "claim_commit": "1267f133d62580163118077414e2acf8768c603a"
+      "claim_commit": "1267f133d62580163118077414e2acf8768c603a",
+      "completed_at_utc": "2026-12-29T05:54:26Z",
+      "submitted_at_utc": "2026-12-29T05:54:26Z",
+      "result_commit": "1d96eb693af9ae7629a2329dc99702101a160594",
+      "review_file": "coordination/reviews/PC1X-233.md",
+      "review_note": "Accepted in self-review, non-independent. Five functions, 40 cases, 416 layers; full gate 12/12.",
+      "evidence": "Simulazioni FUN 6, 39, 42, 63 e 69; 1021 blocchi iniziali inclusi 389 NONE; gate completo 12/12."
     }
   ]
 }
