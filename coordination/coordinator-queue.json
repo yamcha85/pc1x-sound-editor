@@ -3793,6 +3793,24 @@
       "completed_at_utc": "2026-12-28T22:53:29Z",
       "result_commit": "66cd9c4e85fc5174c9455fe7c2b45eeda91ec7b8",
       "evidence": "Self-review. FUN 1: somma word con saturazione asimmetrica verificata su otto coppie sintetiche."
+    },
+    {
+      "id": "C-PC1X-192",
+      "title": "Percorso iniziale FUN 9",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-191"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-192-fun9-evidence.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-192",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-29T05:14:22Z",
+      "claimed_at_utc": "2026-12-29T05:14:22Z",
+      "updated_at_utc": "2026-12-29T05:14:22Z",
+      "result_branch": "coordinator/c-pc1x-192-fun9-evidence",
+      "task_start_commit": "0afd15cfcb1be9d63aed435a919faa47bd842fd4"
     }
   ]
 }

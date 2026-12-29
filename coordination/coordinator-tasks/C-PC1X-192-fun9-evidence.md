@@ -1,0 +1,3 @@
+# C-PC1X-192 — Percorso iniziale FUN 9
+
+ChatGPT coordinator P1. Base 0afd15cfcb1be9d63aed435a919faa47bd842fd4. Dipendenza C-PC1X-191. Identificare e verificare il percorso di inizializzazione della FUN codice 9, presente in 129 blocchi factory, ancorandolo a un Program e layer reali. Confrontare gli estremi numerici se la semantica è supportata dal replay; fermarsi su istruzione o dato ignoto senza assumere valori reali. Budget: un layer, un tratto firmware, massimo otto coppie sintetiche, due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
