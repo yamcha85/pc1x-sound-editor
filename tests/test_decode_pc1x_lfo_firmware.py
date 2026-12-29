@@ -19,6 +19,27 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_initial_selects_only_verified_handler_and_preserves_its_output(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        methods = {1: reader.simulate_fun1_initial,
+                   2: reader.simulate_fun_arithmetic_initial, 3: reader.simulate_fun_arithmetic_initial,
+                   4: reader.simulate_fun_arithmetic_initial, 9: reader.simulate_fun9_initial,
+                   61: reader.simulate_fun61_initial, 22: reader.simulate_fun_initial_extra,
+                   64: reader.simulate_fun_initial_extra, 70: reader.simulate_fun_initial_extra}
+        for code, method in methods.items():
+            with self.subTest(code=code):
+                layer = {"fun1": {"function_code": code}}
+                self.assertEqual(method(layer, 1, -1, 1), reader.simulate_fun_initial(layer, 1, -1, 1))
+                with self.assertRaises(ValueError):
+                    reader.simulate_fun_initial(layer, 1, 32768, 0)
+        for layer in ({}, {"fun1": None}, {"fun1": {"function_code": True}},
+                      {"fun1": {"function_code": 5}}):
+            with self.subTest(layer=layer), self.assertRaises(ValueError):
+                reader.simulate_fun_initial(layer, 1, 0, 0)
+        for number in (0, 5, True):
+            with self.subTest(number=number), self.assertRaises(ValueError):
+                reader.simulate_fun_initial({"fun1": {"function_code": 1}}, number, 0, 0)
+
     def test_fun_initial_extra_distinguishes_zeroed_and_unknown_low_word(self):
         reader = object.__new__(PrimaryLayerDecoder)
         layer = {"fun1": {"function_code": 64}, "fun2": {"function_code": 22},

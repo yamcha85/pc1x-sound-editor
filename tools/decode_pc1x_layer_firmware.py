@@ -599,6 +599,28 @@ class PrimaryLayerDecoder(LfoDecoder):
             },
         }
 
+    def simulate_fun_initial(self, layer, number, input_a, input_b):
+        """Select a verified initial-handler simulation; no device state is inferred."""
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        item = layer.get(f"fun{number}", {})
+        code = item.get("function_code") if isinstance(item, dict) else None
+        if type(code) is not int:
+            raise ValueError("FUN is absent or has an invalid function code")
+        if code == 1:
+            method = self.simulate_fun1_initial
+        elif code in (2, 3, 4):
+            method = self.simulate_fun_arithmetic_initial
+        elif code == 9:
+            method = self.simulate_fun9_initial
+        elif code == 61:
+            method = self.simulate_fun61_initial
+        elif code in (22, 64, 70):
+            method = self.simulate_fun_initial_extra
+        else:
+            raise ValueError("FUN initial simulation is not supported for this function")
+        return method(layer, number, input_a, input_b)
+
     def simulate_fun1_initial(self, layer, number, input_a, input_b):
         # C-PC1X-191: overflow handling is asymmetric at the negative edge.
         if type(number) is not int or not 1 <= number <= 4:
@@ -779,6 +801,8 @@ def main():
                         help="simulate function 2, 3 or 4 initial high word with hypothetical signed inputs")
     parser.add_argument("--fun-initial-extra", type=int, nargs=3, metavar=("FUN", "A", "B"),
                         help="simulate function 22, 64 or 70 initial result with hypothetical signed inputs")
+    parser.add_argument("--fun-simulate", type=int, nargs=3, metavar=("FUN", "A", "B"),
+                        help="select a verified FUN initial simulation with hypothetical signed inputs")
     parser.add_argument("--fun-step", type=int, nargs=5, metavar=("FUN", "STATE", "A", "B", "HELD"),
                         help="simulate one function 61 continuation; state 0=low, 1=high")
     root = Path.home() / "AppData/Local/Pc1xResearch"
@@ -813,6 +837,8 @@ def main():
         if args.fun_initial_extra is not None:
             result["fun_initial_extra_simulation"] = reader.simulate_fun_initial_extra(
                 result, *args.fun_initial_extra)
+        if args.fun_simulate is not None:
+            result["fun_simulation"] = reader.simulate_fun_initial(result, *args.fun_simulate)
         if args.fun_step is not None:
             result["fun_step_simulation"] = reader.simulate_fun61_step(result, *args.fun_step)
     except (OSError, ValueError) as error:
