@@ -3903,6 +3903,25 @@
       "completed_at_utc": "2026-12-29T05:32:19Z",
       "result_commit": "1308b14219df9fd54ebeeafd2db3bd9b88345fb7",
       "evidence": "Self-review. FUN 64 differenza positiva; FUN 22 e 70 inizialmente zero, stato successivo ignoto."
+    },
+    {
+      "id": "C-PC1X-197",
+      "title": "Regole iniziali FUN 18, 37, 41 e 43",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-122",
+        "C-PC1X-196"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-197-fun-comparisons.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-197",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-29T05:41:43Z",
+      "claimed_at_utc": "2026-12-29T05:41:43Z",
+      "updated_at_utc": "2026-12-29T05:41:43Z",
+      "result_branch": "coordinator/c-pc1x-197-fun-comparisons",
+      "task_start_commit": "40c20411cc09e4fe9b2be97508e9dafbd94c34f3"
     }
   ]
 }

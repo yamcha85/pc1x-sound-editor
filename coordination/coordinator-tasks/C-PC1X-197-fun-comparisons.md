@@ -1,0 +1,3 @@
+# C-PC1X-197 — Regole iniziali FUN 18, 37, 41 e 43
+
+ChatGPT coordinator P1. Base 40c20411cc09e4fe9b2be97508e9dafbd94c34f3. Dipendenze C-PC1X-122 e C-PC1X-196. Verificare su PC1X OS1.01 le operazioni iniziali delle funzioni 18, 37, 41 e 43 risolte dalla directory, inclusi confronto signed, soglie e operazione bitwise. Confrontare ciascun tratto con fino a otto coppie sintetiche precalcolate; non attribuire gli ingressi alla tastiera. Budget: quattro tratti firmware, otto coppie ciascuno, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
