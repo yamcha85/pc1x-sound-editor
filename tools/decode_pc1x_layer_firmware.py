@@ -617,6 +617,8 @@ class PrimaryLayerDecoder(LfoDecoder):
             method = self.simulate_fun61_initial
         elif code in (22, 64, 70):
             method = self.simulate_fun_initial_extra
+        elif code in (18, 37, 41, 43):
+            method = self.simulate_fun_comparison_initial
         else:
             raise ValueError("FUN initial simulation is not supported for this function")
         return method(layer, number, input_a, input_b)
@@ -702,6 +704,33 @@ class PrimaryLayerDecoder(LfoDecoder):
             "assumption": "selected_fun_initial_handler_runs",
             "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
             "initial_high_word_signed": result, "initial_low_word": low,
+            "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
+    def simulate_fun_comparison_initial(self, layer, number, input_a, input_b):
+        # C-PC1X-197: comparisons are signed; XOR uses the 16-bit patterns.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        code = layer.get(f"fun{number}", {}).get("function_code")
+        if type(code) is not int or code not in (18, 37, 41, 43):
+            raise ValueError("FUN simulation requires a present function 18, 37, 41 or 43")
+        low = None
+        if code == 18:
+            high = min(input_a, input_b)
+        elif code == 37:
+            high = (input_a & 0xffff) ^ (input_b & 0xffff)
+            if high >= 32768:
+                high -= 65536
+        else:
+            condition = input_a >= 16384 and input_b >= 16384 if code == 41 else input_b >= input_a
+            high, low = (32767 if condition else 0), 0
+        return {
+            "fun": number, "function_code": code,
+            "assumption": "selected_fun_initial_handler_runs",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "initial_high_word_signed": high, "initial_low_word": low,
             "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
         }
 

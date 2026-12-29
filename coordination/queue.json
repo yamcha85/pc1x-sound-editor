@@ -5286,7 +5286,8 @@
       "claimed_at_utc": "2026-12-29T05:43:11Z",
       "updated_at_utc": "2026-12-29T05:43:11Z",
       "result_branch": "codex/pc1x-232-fun-comparisons",
-      "task_start_commit": "4f4536c352a9db4b9b00a37b4a23f56c0b1598b8"
+      "task_start_commit": "4f4536c352a9db4b9b00a37b4a23f56c0b1598b8",
+      "claim_commit": "fd36e383fb8c1fd807b3ce89d7c5e3c2bf23d01a"
     }
   ]
 }

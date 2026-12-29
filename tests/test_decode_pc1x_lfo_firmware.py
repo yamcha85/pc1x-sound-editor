@@ -19,6 +19,32 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_comparisons_use_signed_words_and_known_low_word_only_when_proven(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        layer = {f"fun{i}": {"function_code": code} for i, code in enumerate((18, 37, 41, 43), 1)}
+        pairs = ((0, 0), (1, 1), (-1, 1), (16383, 16384), (16384, 16384),
+                 (-32768, 32767), (32767, -32768), (32767, 32767))
+        expected = ((0, 1, -1, 16383, 16384, -32768, -32768, 32767),
+                    (0, 0, -2, 32767, 0, -1, -1, 0),
+                    (0, 0, 0, 0, 32767, 0, 0, 32767),
+                    (32767, 32767, 32767, 32767, 32767, 32767, 0, 32767))
+        for number, values in enumerate(expected, 1):
+            for (a, b), want in zip(pairs, values):
+                with self.subTest(number=number, a=a, b=b):
+                    result = reader.simulate_fun_initial(layer, number, a, b)
+                    self.assertEqual(want, result["initial_high_word_signed"])
+                    self.assertEqual(None if number in (1, 2) else 0, result["initial_low_word"])
+                    self.assertEqual("hypothetical", result["input_origin"])
+                    self.assertEqual("unknown", result["runtime_value"])
+        for number, a, b in ((0, 0, 0), (5, 0, 0), (True, 0, 0), (1, True, 0),
+                             (1, 32768, 0), (1, -32769, 0), (1, 0, 32768)):
+            with self.subTest(number=number, a=a, b=b), self.assertRaises(ValueError):
+                reader.simulate_fun_initial(layer, number, a, b)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_comparison_initial({"fun1": {"function_code": 1}}, 1, 0, 0)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_comparison_initial({"fun1": {"status": "absent"}}, 1, 0, 0)
+
     def test_fun_initial_selects_only_verified_handler_and_preserves_its_output(self):
         reader = object.__new__(PrimaryLayerDecoder)
         methods = {1: reader.simulate_fun1_initial,
