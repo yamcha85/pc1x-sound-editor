@@ -1,0 +1,3 @@
+# PC1X-229 — Simulazione FUN aritmetiche 2, 3 e 4
+
+PC1X Next P1. Base 5ac3e632f843ae672557836072db03a7ce253650. Dipendenze C-PC1X-195 e PC1X-228. Esporre nel lettore un’opzione locale per simulare la word alta iniziale delle funzioni 2, 3 e 4 con input ipotetici, shift aritmetico e overflow verificati. Rifiutare funzioni diverse, dati assenti e input invalidi; non attribuire effetti o valori al dispositivo. Test sintetici per tutte le funzioni, estremi e CLI, confronto locale con firmware. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
