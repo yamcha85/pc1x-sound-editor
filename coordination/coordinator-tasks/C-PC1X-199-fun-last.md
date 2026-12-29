@@ -1,0 +1,3 @@
+# C-PC1X-199 — Regole iniziali FUN 31, 32, 55 e 68
+
+ChatGPT coordinator P1. Base 2e1424de0a7ce457e88a428fd3d21a9b45614edc. Dipendenze C-PC1X-122 e C-PC1X-198. Verificare su PC1X OS1.01 le operazioni iniziali delle funzioni 31, 32, 55 e 68 risolte dalla directory; per 55 distinguere il requisito del dato B a 32 bit. Testare segno, wraparound e soglie con fino a otto casi sintetici per funzione; non attribuire input, attivazione o suono alla tastiera. Budget: quattro tratti firmware, otto casi ciascuno, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
