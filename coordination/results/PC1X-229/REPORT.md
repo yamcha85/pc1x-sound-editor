@@ -40,4 +40,4 @@ for code in (2,3,4):
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 su `5b4ffddc7e445d64e9e06259390c0d5e379952fc`: 620 test Python eseguiti con 2 skip, controlli di catalogo e coordinamento e test/build Android PASS. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-3bz6r5om`. Nessuna installazione o prova fisica.

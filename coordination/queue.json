@@ -5199,7 +5199,7 @@
       "id": "PC1X-229",
       "title": "Simulazione FUN aritmetiche 2, 3 e 4",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-195",
         "PC1X-228"
@@ -5209,10 +5209,16 @@
       "result_dir": "coordination/results/PC1X-229",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-29T05:27:04Z",
-      "updated_at_utc": "2026-12-29T05:27:04Z",
+      "updated_at_utc": "2026-12-29T05:30:46Z",
       "result_branch": "codex/pc1x-229-fun-arithmetic",
       "task_start_commit": "5ac3e632f843ae672557836072db03a7ce253650",
-      "claim_commit": "2fdaf754cb49dba70cbc8987949c21fe9edf3bb5"
+      "claim_commit": "2fdaf754cb49dba70cbc8987949c21fe9edf3bb5",
+      "completed_at_utc": "2026-12-29T05:30:46Z",
+      "submitted_at_utc": "2026-12-29T05:30:46Z",
+      "result_commit": "5b4ffddc7e445d64e9e06259390c0d5e379952fc",
+      "review_file": "coordination/reviews/PC1X-229.md",
+      "review_note": "Accepted in self-review, non-independent. 24 synthetic cases, CLI and full gate 12/12.",
+      "evidence": "Simulazione FUN 2, 3 e 4 con shift e overflow verificati; gate completo 12/12."
     }
   ]
 }
