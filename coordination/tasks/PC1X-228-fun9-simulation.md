@@ -1,0 +1,3 @@
+# PC1X-228 — Simulazione del prodotto FUN 9
+
+PC1X Next P1. Base 2c454b6a04b626e587eb5546c3aff25d5e7979d4. Dipendenze C-PC1X-194 e PC1X-227. Esporre nel lettore un’opzione locale per simulare il risultato iniziale FUN codice 9 con input esplicitamente ipotetici, prodotto signed e raddoppio modulo 2^32. Rifiutare funzione diversa, dati assenti e input invalidi; non attribuire effetti o valori al dispositivo. Test sintetici estremi e CLI, confronto locale con firmware. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
