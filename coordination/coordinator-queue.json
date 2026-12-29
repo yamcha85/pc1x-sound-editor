@@ -4000,7 +4000,7 @@
       "id": "C-PC1X-201",
       "title": "Dominio iniziale della quantizzazione FUN 20",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-200"
       ],
@@ -4010,10 +4010,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-29T06:07:40Z",
       "claimed_at_utc": "2026-12-29T06:07:40Z",
-      "updated_at_utc": "2026-12-29T06:07:40Z",
+      "updated_at_utc": "2026-12-29T06:10:26Z",
       "result_branch": "coordinator/c-pc1x-201-fun20-domain",
       "task_start_commit": "d4f9e9da50d34872add6c4493790761a79eb4817",
-      "claim_commit": "9e3ec4d203cb5fdccc60baba61a89bfe88df14bc"
+      "claim_commit": "9e3ec4d203cb5fdccc60baba61a89bfe88df14bc",
+      "completed_at_utc": "2026-12-29T06:10:26Z",
+      "result_commit": "bf8db88b667b2ccb8abc012e267591087af427db",
+      "evidence": "Self-review. 32 callback, 80 intervalli B, 7936 replay e tutti i 65536 selettori A; solo inizializzazione simulata."
     }
   ]
 }

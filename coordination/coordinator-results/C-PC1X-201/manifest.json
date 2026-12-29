@@ -20,7 +20,8 @@
   "verification": {
     "hardware": "NOT RUN",
     "local_replay": "7936 bounded replays PASS plus static CFG and partitions",
-    "gate": "PENDING"
+    "gate": "metadata-only PASS 3/3; full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-al_yadtw"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -33,8 +34,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-201/REPORT.md",
       "storage": "git",
-      "bytes": 8383,
-      "sha256": "ee3eb004651f54ad5379e664a3708c65cd71b611fba33e805032e0c6c18c333e"
+      "bytes": 8602,
+      "sha256": "cce894ce784e2f5c8c175a1ce346a98070b0ebcbf9641e0f8faf11130d8ad309"
     }
-  ]
+  ],
+  "result_commit": "bf8db88b667b2ccb8abc012e267591087af427db",
+  "tested_source_commit": "bf8db88b667b2ccb8abc012e267591087af427db"
 }
