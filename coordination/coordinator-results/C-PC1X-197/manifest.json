@@ -1,0 +1,45 @@
+{
+  "task": "C-PC1X-197",
+  "task_start_commit": "40c20411cc09e4fe9b2be97508e9dafbd94c34f3",
+  "claim_commit": "523b2a1058b156264cf2894bdb5bd5616d452ea3",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_codes": [
+      18,
+      37,
+      41,
+      43
+    ],
+    "synthetic_pairs_per_code": 8,
+    "corpus_counts": {
+      "18": 34,
+      "37": 11,
+      "41": 22,
+      "43": 16
+    },
+    "later_behavior": "unknown",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "32 cases PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-197-fun-comparisons.md",
+      "storage": "git",
+      "bytes": 616,
+      "sha256": "3970a1b729e117d7536a6a1dea0d0f604379e256ac119533faf067c31f44a653"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-197/REPORT.md",
+      "storage": "git",
+      "bytes": 3193,
+      "sha256": "730a167b1dcfe281d437ca1c60272001184c47e2b2d46b31eb48c5011f4aa0e7"
+    }
+  ]
+}
