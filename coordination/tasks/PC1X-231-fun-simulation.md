@@ -1,0 +1,3 @@
+# PC1X-231 — Accesso unificato alle simulazioni FUN
+
+PC1X Next P1. Base fe51e73099cb65a4eb3a41746684790ae61851fa. Dipendenze PC1X-230 e PC1X-224. Esporre un solo comando locale che selezioni la simulazione iniziale corretta per le funzioni già verificate, conservando input ipotetici, limiti e opzioni esistenti. Rifiutare funzioni non supportate, assenti e input invalidi. Verificare tutte le diramazioni, la CLI e il corpus factory, distinguendo i blocchi NONE; non attribuire effetti o valori al dispositivo. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

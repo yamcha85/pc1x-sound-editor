@@ -5244,6 +5244,24 @@
       "review_file": "coordination/reviews/PC1X-230.md",
       "review_note": "Accepted in self-review, non-independent. Eight diode cases, two zero writes, CLI and full gate 12/12.",
       "evidence": "Simulazione FUN 22, 64 e 70 iniziale con limiti espliciti; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-231",
+      "title": "Accesso unificato alle simulazioni FUN",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-230",
+        "PC1X-224"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-231-fun-simulation.md",
+      "result_dir": "coordination/results/PC1X-231",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-29T05:37:13Z",
+      "updated_at_utc": "2026-12-29T05:37:13Z",
+      "result_branch": "codex/pc1x-231-fun-simulation",
+      "task_start_commit": "fe51e73099cb65a4eb3a41746684790ae61851fa"
     }
   ]
 }
