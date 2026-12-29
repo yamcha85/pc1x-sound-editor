@@ -252,4 +252,4 @@ print('initial_result',[(z.site-65536,z.value,z.width,z.known_bits) for z in voi
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `1a8b8f3356c1fa7b09effd2d17c504cf8cd9eae8`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-o7t02768`. Replay di esclusione e controllo PASS; dispositivo non provato.
