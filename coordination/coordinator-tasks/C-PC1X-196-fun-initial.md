@@ -1,0 +1,3 @@
+# C-PC1X-196 — Inizializzazione FUN 22, 64 e 70
+
+ChatGPT coordinator P1. Base 87562319f52f218ae53e40396f5dcadaa13ba3bb. Dipendenze C-PC1X-122 e C-PC1X-195. Verificare su PC1X OS1.01 le scritture iniziali FUN 22, 64 e 70 risolte dalla directory. Per FUN 64 confrontare fino a otto coppie sintetiche, inclusi segni ed estremi; per 22 e 70 verificare la scrittura zero senza dedurre il comportamento successivo. Non attribuire input, attivazione o suono al dispositivo. Budget: tre tratti firmware, otto coppie per 64, due controlli zero, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
