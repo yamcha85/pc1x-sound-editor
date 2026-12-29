@@ -5294,6 +5294,24 @@
       "review_file": "coordination/reviews/PC1X-232.md",
       "review_note": "Accepted in self-review, non-independent. Four functions, 32 cases, 416 layers; full gate 12/12.",
       "evidence": "Simulazioni FUN 18, 37, 41 e 43; 1000 blocchi iniziali inclusi 389 NONE; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-233",
+      "title": "Simulazione FUN divisione, prodotto e soglie",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-198",
+        "PC1X-232"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-233-fun-remaining.md",
+      "result_dir": "coordination/results/PC1X-233",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-29T05:50:05Z",
+      "updated_at_utc": "2026-12-29T05:50:05Z",
+      "result_branch": "codex/pc1x-233-fun-remaining",
+      "task_start_commit": "2a2c54e4e0e1f5ee7c8c8537b4f5fd04297b3bd5"
     }
   ]
 }

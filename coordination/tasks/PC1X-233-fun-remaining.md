@@ -1,0 +1,3 @@
+# PC1X-233 — Simulazione FUN divisione, prodotto e soglie
+
+PC1X Next P1. Base 2a2c54e4e0e1f5ee7c8c8537b4f5fd04297b3bd5. Dipendenze C-PC1X-198 e PC1X-232. Integrare nel comando FUN unificato la simulazione iniziale delle funzioni 6, 39, 42, 63 e 69 con input ipotetici, distinguendo word bassa nota e ignota, divisione signed e wraparound. Rifiutare funzioni diverse, dati assenti e input invalidi; non attribuire effetti o valori al dispositivo. Test sintetici per tutte le funzioni, estremi e CLI, confronto locale con firmware e corpus. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
