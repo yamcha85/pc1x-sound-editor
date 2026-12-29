@@ -3851,7 +3851,8 @@
       "claimed_at_utc": "2026-12-29T05:19:12Z",
       "updated_at_utc": "2026-12-29T05:19:12Z",
       "result_branch": "coordinator/c-pc1x-194-fun9-product",
-      "task_start_commit": "3314a12c79a2bb9b5e77b406fddcb47df8506d32"
+      "task_start_commit": "3314a12c79a2bb9b5e77b406fddcb47df8506d32",
+      "claim_commit": "5216c7f2d5192d2c52761634d0442226e43d35bd"
     }
   ]
 }
