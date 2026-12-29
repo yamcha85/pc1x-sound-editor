@@ -43,4 +43,4 @@ for a,b,want,slot in inputs:
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `36fcb5ccfed4e7150570a4de4c25f94140eac0c1`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-ztq1e_fu`. Otto coppie sintetiche PASS; dispositivo non provato.
