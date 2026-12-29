@@ -3990,7 +3990,8 @@
       "claimed_at_utc": "2026-12-29T06:03:28Z",
       "updated_at_utc": "2026-12-29T06:03:28Z",
       "result_branch": "coordinator/c-pc1x-200-fun-quantize",
-      "task_start_commit": "0436ef4aee059c97c2bbc29a685513cabe0e4b54"
+      "task_start_commit": "0436ef4aee059c97c2bbc29a685513cabe0e4b54",
+      "claim_commit": "ed6774ec6370b462f8cc1bd27e3a7988c3a62725"
     }
   ]
 }

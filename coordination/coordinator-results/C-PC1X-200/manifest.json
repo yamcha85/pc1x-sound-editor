@@ -1,0 +1,42 @@
+{
+  "task": "C-PC1X-200",
+  "task_start_commit": "0436ef4aee059c97c2bbc29a685513cabe0e4b54",
+  "claim_commit": "ed6774ec6370b462f8cc1bd27e3a7988c3a62725",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_code": 20,
+    "initializer": 533822,
+    "table_writes": 32,
+    "tested_slots": [
+      15,
+      16,
+      17
+    ],
+    "synthetic_pairs": 8,
+    "full_domain": "unverified",
+    "later_behavior": "unknown",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "32 initialized pointers and 8 pairs PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-200-fun-quantize.md",
+      "storage": "git",
+      "bytes": 622,
+      "sha256": "b1ae4bae307c1fca6c5a3b20160c7339c6ea04f1d5cc80b0bc3b6077e18691a2"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-200/REPORT.md",
+      "storage": "git",
+      "bytes": 3730,
+      "sha256": "af66f6a9fa3b5ef01fab6211b9d5877e58ab5fb372b92094061ff605e2c6ac16"
+    }
+  ]
+}
