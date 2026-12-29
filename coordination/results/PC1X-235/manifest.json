@@ -1,0 +1,61 @@
+{
+  "task": "PC1X-235",
+  "task_start_commit": "f9797b03f583c2461505671e5f4b95d9d44f22f9",
+  "claim_commit": "66cbc061d9b4c2e45bdcd87a73027b25411af434",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "decoder_os": "1.01",
+    "added_function_code": 20,
+    "callback_slots": 32,
+    "signed_b_intervals": 80,
+    "factory_layers": 416,
+    "supported_initial_blocks": 1029,
+    "none_blocks": 389,
+    "other_supported_blocks": 640,
+    "function55_requires": "explicit_b_low_word",
+    "unsupported_blocks": 0,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "focused_tests": "40 PASS",
+    "firmware_comparison": "15616 bounded replays PASS",
+    "corpus": "416 layers PASS",
+    "cli": "3 positive and 1 invalid PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-235-fun20-simulation.md",
+      "storage": "git",
+      "bytes": 755,
+      "sha256": "c0b6a9ccb78c87104327223b62e08a247be19c9a9db551426669e98d571ea9d2"
+    },
+    {
+      "path": "coordination/results/PC1X-235/REPORT.md",
+      "storage": "git",
+      "bytes": 9575,
+      "sha256": "f0901887c8d81045ed40f6e4616b7e78b33c95a369e883a8f51c4133ef5d9eaa"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 49799,
+      "sha256": "9a910df1cf61a02294168dc115dacd431541ef8becfc60b9471f325d6e5c4219"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_fun20_simulator.py",
+      "storage": "git",
+      "bytes": 3306,
+      "sha256": "2418051b89b3f92e89f5c540e5d0de6640b5987da4bd2e7899e5297186ac64a1"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 37673,
+      "sha256": "c0c6bc3a5de8f76f41f40422aeb82f2a4787153c66cdf168d6f906b007f604c7"
+    }
+  ]
+}

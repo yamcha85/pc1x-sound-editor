@@ -391,6 +391,8 @@ class PrimaryLayerDecoder(LfoDecoder):
 
     def __init__(self, data, provenance):
         super().__init__(data, provenance)
+        self._firmware_data = data
+        self._fun20_simulator = None
         image = Image(data, 0)
         self.dsp_modules = _dsp_modules(image)
         _, factory = scan_region(image, 589856, len(data)-589856, header_size=0)
@@ -625,6 +627,8 @@ class PrimaryLayerDecoder(LfoDecoder):
             method = self.simulate_fun_remaining_initial
         elif code in (31, 32, 68):
             method = self.simulate_fun_nonlinear_initial
+        elif code == 20:
+            method = self.simulate_fun20_initial
         elif code == 55:
             return self.simulate_fun55_initial(layer, number, input_a, input_b, input_b_low)
         else:
@@ -820,6 +824,27 @@ class PrimaryLayerDecoder(LfoDecoder):
             "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
             "input_b_low_word": input_b_low,
             "initial_high_word_signed": input_b, "initial_low_word": input_b_low,
+            "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
+    def simulate_fun20_initial(self, layer, number, input_a, input_b):
+        # C-PC1X-201: callback table is initialized and executed in scratch.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        code = layer.get(f"fun{number}", {}).get("function_code")
+        if type(code) is not int or code != 20:
+            raise ValueError("FUN simulation requires a present function 20")
+        if self._fun20_simulator is None:
+            from tools.pc1x_discovery.pc1x_fun20_simulator import Fun20Simulator
+            self._fun20_simulator = Fun20Simulator(self._firmware_data)
+        high = self._fun20_simulator.initial_high_word(input_a, input_b)
+        return {
+            "fun": number, "function_code": 20,
+            "assumption": "isolated_callback_initializer_and_selected_handler_run",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "initial_high_word_signed": high, "initial_low_word": None,
             "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
         }
 

@@ -19,6 +19,34 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun20_dispatch_keeps_inputs_hypothetical_and_requires_pinned_image(self):
+        from tools.pc1x_discovery.pc1x_fun20_simulator import Fun20Simulator
+
+        with self.assertRaisesRegex(ValueError, "pinned"):
+            Fun20Simulator(b"synthetic wrong image")
+
+        class FakeQuantizer:
+            def initial_high_word(self, a, b):
+                self.args = (a, b)
+                return -32768
+
+        reader = object.__new__(PrimaryLayerDecoder)
+        reader._fun20_simulator = FakeQuantizer()
+        layer = {"fun1": {"function_code": 20}}
+        result = reader.simulate_fun_initial(layer, 1, -2048, 32767)
+        self.assertEqual((-2048, 32767), reader._fun20_simulator.args)
+        self.assertEqual(-32768, result["initial_high_word_signed"])
+        self.assertIsNone(result["initial_low_word"])
+        self.assertEqual("hypothetical", result["input_origin"])
+        self.assertEqual("unknown", result["runtime_value"])
+        for a, b in ((True, 0), (32768, 0), (-32769, 0), (0, 32768)):
+            with self.subTest(a=a, b=b), self.assertRaises(ValueError):
+                reader.simulate_fun_initial(layer, 1, a, b)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun20_initial({"fun1": {"function_code": 1}}, 1, 0, 0)
+        with self.assertRaises(ValueError):
+            reader.simulate_fun_initial(layer, 1, 0, 0, 0)
+
     def test_fun_nonlinear_initial_and_explicit_longword_input(self):
         reader = object.__new__(PrimaryLayerDecoder)
         layer = {"fun1": {"function_code": 31}, "fun2": {"function_code": 32},

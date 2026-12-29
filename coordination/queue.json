@@ -5361,7 +5361,8 @@
       "claimed_at_utc": "2026-12-29T06:11:46Z",
       "updated_at_utc": "2026-12-29T06:11:46Z",
       "result_branch": "codex/pc1x-235-fun20-simulation",
-      "task_start_commit": "f9797b03f583c2461505671e5f4b95d9d44f22f9"
+      "task_start_commit": "f9797b03f583c2461505671e5f4b95d9d44f22f9",
+      "claim_commit": "66cbc061d9b4c2e45bdcd87a73027b25411af434"
     }
   ]
 }
