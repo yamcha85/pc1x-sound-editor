@@ -5174,7 +5174,7 @@
       "id": "PC1X-228",
       "title": "Simulazione del prodotto FUN 9",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-194",
         "PC1X-227"
@@ -5184,10 +5184,16 @@
       "result_dir": "coordination/results/PC1X-228",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-29T05:20:39Z",
-      "updated_at_utc": "2026-12-29T05:20:39Z",
+      "updated_at_utc": "2026-12-29T05:24:24Z",
       "result_branch": "codex/pc1x-228-fun9-simulation",
       "task_start_commit": "2c454b6a04b626e587eb5546c3aff25d5e7979d4",
-      "claim_commit": "570bc282d43f85975a3f42672600a72c5159618f"
+      "claim_commit": "570bc282d43f85975a3f42672600a72c5159618f",
+      "completed_at_utc": "2026-12-29T05:24:24Z",
+      "submitted_at_utc": "2026-12-29T05:24:24Z",
+      "result_commit": "c9d46e5959b830a9610339416744f5213d45ba91",
+      "review_file": "coordination/reviews/PC1X-228.md",
+      "review_note": "Accepted in self-review, non-independent. Eight synthetic cases, CLI and full gate 12/12.",
+      "evidence": "Simulazione FUN 9 con wraparound verificato e input ipotetici; gate completo 12/12."
     }
   ]
 }

@@ -64,6 +64,8 @@ La sorgente FUN 66 è collegata nel modello al ramo interno controller 66 e alla
 
 La FUN 1 somma due word con gestione verificata degli overflow. `python -m tools.decode_pc1x_layer_firmware 122 2 --fun-sum 1 4660 -1705` simula un risultato iniziale 2955 con ingressi ipotetici; non prova valori runtime o suono. [Regola firmware](../coordination/coordinator-results/C-PC1X-191/REPORT.md) · [Simulazione](../coordination/results/PC1X-227/REPORT.md)
 
+La FUN 9 usa un prodotto signed raddoppiato con wraparound a 32 bit; la funzione compare in 129 blocchi factory. `python -m tools.decode_pc1x_layer_firmware 25 2 --fun-product 1 -32768 -32768` simula il caso limite con ingressi ipotetici. [Regola firmware](../coordination/coordinator-results/C-PC1X-194/REPORT.md) · [Simulazione](../coordination/results/PC1X-228/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.
