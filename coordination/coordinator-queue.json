@@ -3829,7 +3829,8 @@
       "claimed_at_utc": "2026-12-29T05:17:08Z",
       "updated_at_utc": "2026-12-29T05:17:08Z",
       "result_branch": "coordinator/c-pc1x-193-layer-rejection",
-      "task_start_commit": "c58f9d5d432d6cae5258c607571fc9a4c5d57579"
+      "task_start_commit": "c58f9d5d432d6cae5258c607571fc9a4c5d57579",
+      "claim_commit": "6717e5079078a3712e710fe0eb3e8f30db77012e"
     }
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "task": "C-PC1X-193",
+  "task_start_commit": "c58f9d5d432d6cae5258c607571fc9a4c5d57579",
+  "claim_commit": "6717e5079078a3712e710fe0eb3e8f30db77012e",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "program": 25,
+    "layer": 2,
+    "function_code": 9,
+    "synthetic_reject_value": 0,
+    "synthetic_accept_value": 20480,
+    "compiled_thresholds": [
+      11776,
+      29184
+    ],
+    "input_origin": "hypothetical",
+    "initial_writer": 529386,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "rejection and control PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-193-layer-rejection.md",
+      "storage": "git",
+      "bytes": 578,
+      "sha256": "15d13312eeebd7a2c1bd247a6b580f9863f04b585aa23195f1eaaf80dbade6ef"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-193/REPORT.md",
+      "storage": "git",
+      "bytes": 16733,
+      "sha256": "79f1abc8bbd6ca376f5b87931cdbd80398c26f15d1a02d428a4ffc04150b698a"
+    }
+  ]
+}
