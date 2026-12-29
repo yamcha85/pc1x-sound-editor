@@ -19,6 +19,26 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun1_simulation_respects_asymmetric_overflow_and_unknowns(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        layer = {"fun1": {"function_code": 1}, "fun2": {"function_code": 61},
+                 "fun3": {"status": "absent"}, "fun4": {"function_code": True}}
+        for a, b, expected in ((4660, 0, 4660), (4660, -1705, 2955),
+                               (32767, 1, 32767), (-32768, -1, -32767),
+                               (-32768, 0, -32768), (-32767, 0, -32767),
+                               (32767, 0, 32767), (10000, -20000, -10000)):
+            with self.subTest(a=a, b=b):
+                result = reader.simulate_fun1_initial(layer, 1, a, b)
+                self.assertEqual(expected, result["initial_high_word_signed"])
+                self.assertEqual("hypothetical", result["input_origin"])
+                self.assertEqual("unknown", result["runtime_value"])
+                self.assertIsNone(result["initial_low_word"])
+        for number, a, b in ((0, 0, 0), (5, 0, 0), (True, 0, 0), (1, True, 0),
+                             (1, 32768, 0), (1, -32769, 0), (1, 0, 32768),
+                             (2, 0, 0), (3, 0, 0), (4, 0, 0)):
+            with self.subTest(number=number, a=a, b=b), self.assertRaises(ValueError):
+                reader.simulate_fun1_initial(layer, number, a, b)
+
     def test_controller_note_on_path_keeps_cross_event_assumptions_explicit(self):
         for code, offset in ((66, 166), (67, 168)):
             source = _source(code)
