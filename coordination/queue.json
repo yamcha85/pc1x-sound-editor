@@ -5394,6 +5394,24 @@
       "review_file": "coordination/reviews/PC1X-236.md",
       "review_note": "Accepted in self-review, non-independent. Eight firmware cases, accumulator boundaries, CLI and full gate 12/12.",
       "evidence": "Simulazione un aggiornamento FUN 22 con stato ipotetico; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-237",
+      "title": "Evidenza aggiornamento FUN NONE nel lettore",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-203",
+        "PC1X-235"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-237-fun-none.md",
+      "result_dir": "coordination/results/PC1X-237",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-30T12:56:56Z",
+      "updated_at_utc": "2026-12-30T12:56:56Z",
+      "result_branch": "codex/pc1x-237-fun-none",
+      "task_start_commit": "08ca11be60f033dca87b6d94319fb7d8d74dd399"
     }
   ]
 }

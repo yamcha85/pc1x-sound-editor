@@ -1,0 +1,3 @@
+# PC1X-237 — Evidenza aggiornamento FUN NONE nel lettore
+
+PC1X Next P1. Base 08ca11be60f033dca87b6d94319fb7d8d74dd399. Dipendenze C-PC1X-203 e PC1X-235. Esporre nel lettore per FUN 70 la scrittura zero del callback se eseguito, specificando che non dereferenzia i valori sorgente e che attivazione, routing e stato del dispositivo restano ignoti. Non attribuire modificabilità. Verificare tutte le 389 occorrenze nei 416 layer e la parità degli altri valori; testare assenze e codici diversi. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
