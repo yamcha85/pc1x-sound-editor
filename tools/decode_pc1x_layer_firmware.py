@@ -848,6 +848,36 @@ class PrimaryLayerDecoder(LfoDecoder):
             "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
         }
 
+    def simulate_fun22_step(self, layer, number, input_a, input_b, previous):
+        # C-PC1X-202: one callback update with explicit source words and accumulator.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        if type(previous) is not int or not 0 <= previous <= 0xffffffff:
+            raise ValueError("FUN accumulator must be an unsigned 32-bit integer")
+        code = layer.get(f"fun{number}", {}).get("function_code")
+        if type(code) is not int or code != 22:
+            raise ValueError("FUN simulation requires a present function 22")
+        high = previous >> 16
+        high = high - 65536 if high >= 32768 else high
+        difference = input_b - high
+        if difference > 32767:
+            difference = 32767
+        elif difference < -32768:
+            difference = -32767
+        result = (previous + 2 * input_a * difference) & 0xffffffff
+        result_high = result >> 16
+        return {
+            "fun": number, "function_code": 22,
+            "assumption": "selected_callback_runs_with_supplied_pointers_and_state",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "previous_accumulator": previous, "result_accumulator": result,
+            "result_high_word_signed": result_high - 65536 if result_high >= 32768 else result_high,
+            "result_low_word": result & 0xffff, "branch_activation": "unknown",
+            "frequency_hz": None, "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
     def simulate_fun61_initial(self, layer, number, input_a, input_b):
         # C-PC1X-167: only the high word of the initial write is resolved.
         if type(number) is not int or not 1 <= number <= 4:
@@ -948,6 +978,8 @@ def main():
                         help="select a verified FUN initial simulation with hypothetical signed inputs")
     parser.add_argument("--fun-b-low", type=int, metavar="WORD",
                         help="explicit hypothetical low word of input B for function 55")
+    parser.add_argument("--fun-lowpass-step", type=int, nargs=4, metavar=("FUN", "A", "B", "STATE"),
+                        help="simulate one function 22 update with hypothetical signed inputs and unsigned state")
     parser.add_argument("--fun-step", type=int, nargs=5, metavar=("FUN", "STATE", "A", "B", "HELD"),
                         help="simulate one function 61 continuation; state 0=low, 1=high")
     root = Path.home() / "AppData/Local/Pc1xResearch"
@@ -986,6 +1018,8 @@ def main():
                 result, *args.fun_initial_extra)
         if args.fun_simulate is not None:
             result["fun_simulation"] = reader.simulate_fun_initial(result, *args.fun_simulate, args.fun_b_low)
+        if args.fun_lowpass_step is not None:
+            result["fun_lowpass_step_simulation"] = reader.simulate_fun22_step(result, *args.fun_lowpass_step)
         if args.fun_step is not None:
             result["fun_step_simulation"] = reader.simulate_fun61_step(result, *args.fun_step)
     except (OSError, ValueError) as error:

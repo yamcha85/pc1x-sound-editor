@@ -19,6 +19,33 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun22_step_preserves_accumulator_and_asymmetric_overflow(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        layer = {"fun1": {"function_code": 22}, "fun2": {"function_code": 1},
+                 "fun3": {"status": "absent"}, "fun4": {"function_code": True}}
+        cases = ((0, 0, 0, 0), (16384, 16384, 0, 0x20000000),
+                 (32767, 32767, 0, 0x7ffe0002), (32767, -32768, 0x7fff0000, 0xfffe),
+                 (32767, 32767, 0x80000000, 0xfffe0002), (-32768, 32767, 0, 0x80010000),
+                 (-32768, -32768, 0xffff1234, 0x7ffe1234), (12345, -23456, 0x12345678, 0xe8d3ee10),
+                 (1, -32768, 0, 0xffff0000), (1, -32768, 0x00010000, 2),
+                 (1, 32767, 0, 0xfffe), (1, 32767, 0xffff0000, 0xfffffffe))
+        for a, b, previous, expected in cases:
+            with self.subTest(a=a, b=b, previous=previous):
+                result = reader.simulate_fun22_step(layer, 1, a, b, previous)
+                self.assertEqual(expected, result["result_accumulator"])
+                self.assertEqual(expected, ((result["result_high_word_signed"] & 0xffff) << 16)
+                                 | result["result_low_word"])
+                self.assertEqual("hypothetical", result["input_origin"])
+                self.assertEqual("unknown", result["runtime_value"])
+                self.assertIsNone(result["frequency_hz"])
+        for number, a, b, previous in ((0, 0, 0, 0), (5, 0, 0, 0), (True, 0, 0, 0),
+                                       (1, True, 0, 0), (1, 32768, 0, 0),
+                                       (1, 0, -32769, 0), (1, 0, 0, -1),
+                                       (1, 0, 0, 0x100000000), (1, 0, 0, True),
+                                       (2, 0, 0, 0), (3, 0, 0, 0), (4, 0, 0, 0)):
+            with self.subTest(number=number, a=a, b=b, previous=previous), self.assertRaises(ValueError):
+                reader.simulate_fun22_step(layer, number, a, b, previous)
+
     def test_fun20_dispatch_keeps_inputs_hypothetical_and_requires_pinned_image(self):
         from tools.pc1x_discovery.pc1x_fun20_simulator import Fun20Simulator
 

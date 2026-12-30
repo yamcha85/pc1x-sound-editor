@@ -5386,7 +5386,8 @@
       "claimed_at_utc": "2026-12-30T12:50:19Z",
       "updated_at_utc": "2026-12-30T12:50:19Z",
       "result_branch": "codex/pc1x-236-fun22-step",
-      "task_start_commit": "76fc0da89cb7c2f5d3ecc92c9007f0bfca0c2a1c"
+      "task_start_commit": "76fc0da89cb7c2f5d3ecc92c9007f0bfca0c2a1c",
+      "claim_commit": "236004d93863eebc7803a4db0253a5f6e715d933"
     }
   ]
 }
