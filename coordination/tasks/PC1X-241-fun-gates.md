@@ -1,0 +1,3 @@
+# PC1X-241 — Simulazione FUN con stato e soglie
+
+PC1X Next P1. Base cd91ff0433bcf7cce538186b827e70c2996d18c3. Dipendenze C-PC1X-207 e PC1X-240. Esporre un comando per un passo delle FUN 61, 63 e 69 con stato precedente, A, B completo a 32 bit e uscita precedente esplicitamente ipotetici. Preservare soglie, transizioni e copie verificate; rifiutare funzioni e input invalidi, senza inferire valori o attivazione sul dispositivo. Test sintetici, confronto con firmware, CLI e corpus, distinguendo NONE. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
