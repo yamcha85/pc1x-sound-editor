@@ -5475,7 +5475,7 @@
       "id": "PC1X-240",
       "title": "Aggiornamenti FUN 31, 32 e 55",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-206",
         "PC1X-239"
@@ -5485,10 +5485,16 @@
       "result_dir": "coordination/results/PC1X-240",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-30T13:18:54Z",
-      "updated_at_utc": "2026-12-30T13:18:54Z",
+      "updated_at_utc": "2026-12-30T13:23:06Z",
       "result_branch": "codex/pc1x-240-fun-updates",
       "task_start_commit": "1657b2c564729dd530e28b2d1368f30d3a06118d",
-      "claim_commit": "fa9e36eba08add23b84646462de75e7a3ff7b43c"
+      "claim_commit": "fa9e36eba08add23b84646462de75e7a3ff7b43c",
+      "completed_at_utc": "2026-12-30T13:23:06Z",
+      "submitted_at_utc": "2026-12-30T13:23:06Z",
+      "result_commit": "c9395b76d2abdb6259422f1cb7a24c4dbcb8e897",
+      "review_file": "coordination/reviews/PC1X-240.md",
+      "review_note": "Accepted in self-review, non-independent. Three callbacks, 24 cases, 416 layers; full gate 12/12.",
+      "evidence": "Aggiornamenti FUN 31, 32 e 55; 940 blocchi inclusi 389 NONE; gate completo 12/12."
     }
   ]
 }
