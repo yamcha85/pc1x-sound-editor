@@ -5470,6 +5470,24 @@
       "review_file": "coordination/reviews/PC1X-239.md",
       "review_note": "Accepted in self-review, non-independent. Quantizer and lowpass updates, 416 layers; full gate 12/12.",
       "evidence": "Aggiornamenti FUN 20 e 22 unificati; 937 blocchi inclusi 389 NONE; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-240",
+      "title": "Aggiornamenti FUN 31, 32 e 55",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-206",
+        "PC1X-239"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-240-fun-updates.md",
+      "result_dir": "coordination/results/PC1X-240",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-30T13:18:54Z",
+      "updated_at_utc": "2026-12-30T13:18:54Z",
+      "result_branch": "codex/pc1x-240-fun-updates",
+      "task_start_commit": "1657b2c564729dd530e28b2d1368f30d3a06118d"
     }
   ]
 }

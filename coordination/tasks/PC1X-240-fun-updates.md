@@ -1,0 +1,3 @@
+# PC1X-240 — Aggiornamenti FUN 31, 32 e 55
+
+PC1X Next P1. Base 1657b2c564729dd530e28b2d1368f30d3a06118d. Dipendenze C-PC1X-206 e PC1X-239. Integrare nel comando di aggiornamento le funzioni 31, 32 e 55 con replay bounded e provenienza di eventuali letture dello stato, preservando bit ignoti e input ipotetici. Rifiutare funzioni e input non supportati; non attribuire effetti o valori al dispositivo. Test sintetici, confronto locale con firmware, CLI e corpus, distinguendo NONE. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
