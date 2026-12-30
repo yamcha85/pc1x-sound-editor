@@ -5444,6 +5444,25 @@
       "review_file": "coordination/reviews/PC1X-238.md",
       "review_note": "Accepted in self-review, non-independent. 15 callbacks, 120 cases, 416 layers; full gate 12/12.",
       "evidence": "Aggiornamenti FUN con stato ipotetico e bit ignoti preservati; 845 blocchi inclusi 389 NONE; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-239",
+      "title": "Aggiornamenti FUN 20 e 22 nel comando unificato",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-205",
+        "PC1X-236",
+        "PC1X-238"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-239-fun-updates.md",
+      "result_dir": "coordination/results/PC1X-239",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-30T13:11:52Z",
+      "updated_at_utc": "2026-12-30T13:11:52Z",
+      "result_branch": "codex/pc1x-239-fun-updates",
+      "task_start_commit": "966ca6eb42d7dae6594a6537b8242f973b5bec06"
     }
   ]
 }

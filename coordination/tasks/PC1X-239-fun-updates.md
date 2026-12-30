@@ -1,0 +1,3 @@
+# PC1X-239 — Aggiornamenti FUN 20 e 22 nel comando unificato
+
+PC1X Next P1. Base 966ca6eb42d7dae6594a6537b8242f973b5bec06. Dipendenze C-PC1X-205, PC1X-236 e PC1X-238. Integrare nel comando di aggiornamento le funzioni 20 e 22 riusando le verifiche esistenti: per 20 esplicitare equivalenza nel modello con l’inizializzazione e word bassa ignota; per 22 preservare lo stato a 32 bit. Input e attivazione restano ipotetici. Verificare errori, CLI, confronti firmware e corpus, distinguendo NONE. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
