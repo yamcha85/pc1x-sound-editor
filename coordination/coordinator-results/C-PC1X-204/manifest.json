@@ -1,0 +1,53 @@
+{
+  "task": "C-PC1X-204",
+  "task_start_commit": "21ffd2025285868206e20f7d8b4dcb8e7a9ab7af",
+  "claim_commit": "f18cb36388cd0d4ee35d3659e73f92c400435bb5",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_codes": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      9,
+      18,
+      37,
+      39,
+      41,
+      42,
+      43,
+      64,
+      68,
+      70
+    ],
+    "synthetic_pairs_per_code": 8,
+    "prior_state_read": "not observed in tested paths",
+    "activation": "unknown",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "120 cases PASS after correction",
+    "initial_attempt": "assumed B read on short-circuit branches",
+    "corrections_used": 1,
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-204-fun-update-parity.md",
+      "storage": "git",
+      "bytes": 701,
+      "sha256": "840cae7518bbef3ff629ac8d9fad4e6b43e4ed5e69c670bae90d1f1d0f8ca8fc"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-204/REPORT.md",
+      "storage": "git",
+      "bytes": 4114,
+      "sha256": "d81b0e4c4c92d2b25a06a0fb5f21de496c24800c48d319a39ecf1b5ee0625291"
+    }
+  ]
+}

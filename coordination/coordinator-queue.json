@@ -4084,7 +4084,8 @@
       "claimed_at_utc": "2026-12-30T13:01:02Z",
       "updated_at_utc": "2026-12-30T13:01:02Z",
       "result_branch": "coordinator/c-pc1x-204-fun-update-parity",
-      "task_start_commit": "21ffd2025285868206e20f7d8b4dcb8e7a9ab7af"
+      "task_start_commit": "21ffd2025285868206e20f7d8b4dcb8e7a9ab7af",
+      "claim_commit": "f18cb36388cd0d4ee35d3659e73f92c400435bb5"
     }
   ]
 }
