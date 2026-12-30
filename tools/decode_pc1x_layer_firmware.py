@@ -167,6 +167,18 @@ def _attach_program_initial(source, words):
         }
 
 
+def _attach_fun_update(item):
+    # C-PC1X-203: this describes the callback only if it is actually called.
+    if item.get("function_code") == 70:
+        item["update_if_called"] = {
+            "result_longword": 0,
+            "source_values_read": False,
+            "activation": "unknown",
+            "routing": "unknown",
+            "device_runtime": "unknown",
+        }
+
+
 def _pitch(block, depth):
     # C-PC1X-127. The compiler uses a signed byte index into a word table.
     first, last = depth[_signed(block, 25)], depth[_signed(block, 26)]
@@ -536,6 +548,7 @@ class PrimaryLayerDecoder(LfoDecoder):
                 _attach_phase_constant(result[name]["source_detail"], self.update_only_constants, self.note_on_cell_offsets)
         for name in ("fun1", "fun2", "fun3", "fun4"):
             item = result.get(name, {})
+            _attach_fun_update(item)
             codes = item.get("input_codes", [])
             used.update(codes)
             if "input_codes" in item:

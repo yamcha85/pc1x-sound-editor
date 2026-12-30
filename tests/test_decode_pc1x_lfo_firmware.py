@@ -8,6 +8,7 @@ from tools.decode_pc1x_layer_firmware import _modulated_filter
 from tools.decode_pc1x_layer_firmware import _constant_sources
 from tools.decode_pc1x_layer_firmware import _update_only_constants, _attach_phase_constant, _note_on_cell_offsets
 from tools.decode_pc1x_layer_firmware import _source
+from tools.decode_pc1x_layer_firmware import _attach_fun_update
 from tools.decode_pc1x_layer_firmware import _modulation_source
 from tools.decode_pc1x_layer_firmware import _attach_program_initial
 from tools.decode_pc1x_layer_firmware import _shape_modulation
@@ -19,6 +20,16 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_none_update_is_conditional_and_does_not_infer_device_state(self):
+        item = {"function_code": 70}
+        _attach_fun_update(item)
+        self.assertEqual({"result_longword": 0, "source_values_read": False,
+                          "activation": "unknown", "routing": "unknown", "device_runtime": "unknown"},
+                         item["update_if_called"])
+        for item in ({}, {"status": "absent"}, {"function_code": 22}, {"function_code": True}):
+            _attach_fun_update(item)
+            self.assertNotIn("update_if_called", item)
+
     def test_fun22_step_preserves_accumulator_and_asymmetric_overflow(self):
         reader = object.__new__(PrimaryLayerDecoder)
         layer = {"fun1": {"function_code": 22}, "fun2": {"function_code": 1},
