@@ -20,6 +20,45 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_update_replay_preserves_unknown_and_known_low_word(self):
+        from tests.test_pc1x_cpu32_audit import BASE, fixture
+        from tools.pc1x_discovery.pc1x_fun_update_simulator import FunUpdateSimulator
+
+        with self.assertRaisesRegex(ValueError, "pinned"):
+            FunUpdateSimulator(b"synthetic wrong image")
+        simulator = object.__new__(FunUpdateSimulator)
+        simulator._image = fixture({0: "205b3010 205bd050 680c6b06303c80016004303c7fff 484026c0",
+                                    0x40: "205b3010 205bc1d0 d08026c0"})
+        simulator._callbacks = {1: BASE, 9: BASE + 0x40}
+        self.assertEqual((2, None, 0xffff0000), simulator.update(1, 1, 1, 0x12345678))
+        self.assertEqual((0, 2, 0xffffffff), simulator.update(9, 1, 1, 0x12345678))
+        for code, a, b, previous in ((5, 0, 0, 0), (1, True, 0, 0),
+                                     (1, 32768, 0, 0), (1, 0, -32769, 0),
+                                     (1, 0, 0, -1), (1, 0, 0, 0x100000000), (1, 0, 0, True)):
+            with self.subTest(code=code, a=a, b=b, previous=previous), self.assertRaises(ValueError):
+                simulator.update(code, a, b, previous)
+
+    def test_fun_update_reader_uses_explicit_hypothetical_state(self):
+        class FakeUpdater:
+            def update(self, code, a, b, previous):
+                self.args = (code, a, b, previous)
+                return -1, None, 0xffff0000
+
+        reader = object.__new__(PrimaryLayerDecoder)
+        reader._fun_update_simulator = FakeUpdater()
+        layer = {"fun1": {"function_code": 1}, "fun2": {"function_code": 22}}
+        result = reader.simulate_fun_update(layer, 1, -1, 1, 0x12345678)
+        self.assertEqual((1, -1, 1, 0x12345678), reader._fun_update_simulator.args)
+        self.assertEqual((-1, None, 0xffff0000),
+                         (result["result_high_word_signed"], result["result_low_word"], result["result_known_bits"]))
+        self.assertEqual("hypothetical", result["input_origin"])
+        self.assertEqual("unknown", result["runtime_value"])
+        for number, a, b, previous in ((0, 0, 0, 0), (True, 0, 0, 0), (1, True, 0, 0),
+                                       (1, 0, 32768, 0), (1, 0, 0, -1), (1, 0, 0, True),
+                                       (2, 0, 0, 0)):
+            with self.subTest(number=number, a=a, b=b, previous=previous), self.assertRaises(ValueError):
+                reader.simulate_fun_update(layer, number, a, b, previous)
+
     def test_fun_none_update_is_conditional_and_does_not_infer_device_state(self):
         item = {"function_code": 70}
         _attach_fun_update(item)

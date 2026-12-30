@@ -1,0 +1,74 @@
+{
+  "task": "PC1X-238",
+  "task_start_commit": "599d604ff9b8cdf286db5292de277af4119c6472",
+  "claim_commit": "1d63fb2b3d21d32ff505f188ba3898c2f8a6c6d4",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "decoder_os": "1.01",
+    "supported_function_codes": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      9,
+      18,
+      37,
+      39,
+      41,
+      42,
+      43,
+      64,
+      68,
+      70
+    ],
+    "factory_layers": 416,
+    "supported_update_blocks": 845,
+    "none_blocks": 389,
+    "other_supported_blocks": 456,
+    "unsupported_by_this_command": 184,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "focused_tests": "44 PASS",
+    "firmware_comparison": "120 synthetic pairs PASS",
+    "corpus": "416 layers PASS",
+    "cli": "3 positive and 2 invalid PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-238-fun-update.md",
+      "storage": "git",
+      "bytes": 735,
+      "sha256": "ba9517c299bbb6e0c57241d37fbabf0394e743e3bb11d4e01a8fae33a236e65d"
+    },
+    {
+      "path": "coordination/results/PC1X-238/REPORT.md",
+      "storage": "git",
+      "bytes": 6141,
+      "sha256": "eec4e43a37f8029e029f0e2c03bd4e180fc9685eb35fdc3ab657a60d30109a06"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 54459,
+      "sha256": "4c09a0bce6aa5635ce6b445d7086ef3e3e205bd947107ca554255c226df1b1eb"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_fun_update_simulator.py",
+      "storage": "git",
+      "bytes": 3963,
+      "sha256": "12ea861db6d63f814bab55b6e1b27baf2ccdfc036d46c7ab3a7e60a977e10265"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 42752,
+      "sha256": "ba80b91511e7c75bbc34911b5c320165855958799cd6caecd18d07f28d6efbce"
+    }
+  ]
+}

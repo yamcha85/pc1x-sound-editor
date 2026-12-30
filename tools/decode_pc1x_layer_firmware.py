@@ -405,6 +405,7 @@ class PrimaryLayerDecoder(LfoDecoder):
         super().__init__(data, provenance)
         self._firmware_data = data
         self._fun20_simulator = None
+        self._fun_update_simulator = None
         image = Image(data, 0)
         self.dsp_modules = _dsp_modules(image)
         _, factory = scan_region(image, 589856, len(data)-589856, header_size=0)
@@ -891,6 +892,31 @@ class PrimaryLayerDecoder(LfoDecoder):
             "frequency_hz": None, "later_behavior": "unknown", "runtime_value": "unknown",
         }
 
+    def simulate_fun_update(self, layer, number, input_a, input_b, previous):
+        # C-PC1X-204: callback execution is isolated, not proof of device activation.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        if type(previous) is not int or not 0 <= previous <= 0xffffffff:
+            raise ValueError("FUN accumulator must be an unsigned 32-bit integer")
+        item = layer.get(f"fun{number}", {})
+        code = item.get("function_code") if isinstance(item, dict) else None
+        from tools.pc1x_discovery.pc1x_fun_update_simulator import SUPPORTED, FunUpdateSimulator
+        if type(code) is not int or code not in SUPPORTED:
+            raise ValueError("FUN update is not supported for this function")
+        if self._fun_update_simulator is None:
+            self._fun_update_simulator = FunUpdateSimulator(self._firmware_data)
+        high, low, known_bits = self._fun_update_simulator.update(code, input_a, input_b, previous)
+        return {
+            "fun": number, "function_code": code,
+            "assumption": "selected_callback_runs_with_supplied_pointers_and_state",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "previous_accumulator": previous, "result_high_word_signed": high,
+            "result_low_word": low, "result_known_bits": known_bits,
+            "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
     def simulate_fun61_initial(self, layer, number, input_a, input_b):
         # C-PC1X-167: only the high word of the initial write is resolved.
         if type(number) is not int or not 1 <= number <= 4:
@@ -993,6 +1019,8 @@ def main():
                         help="explicit hypothetical low word of input B for function 55")
     parser.add_argument("--fun-lowpass-step", type=int, nargs=4, metavar=("FUN", "A", "B", "STATE"),
                         help="simulate one function 22 update with hypothetical signed inputs and unsigned state")
+    parser.add_argument("--fun-update", type=int, nargs=4, metavar=("FUN", "A", "B", "STATE"),
+                        help="replay one verified FUN update with hypothetical signed inputs and unsigned state")
     parser.add_argument("--fun-step", type=int, nargs=5, metavar=("FUN", "STATE", "A", "B", "HELD"),
                         help="simulate one function 61 continuation; state 0=low, 1=high")
     root = Path.home() / "AppData/Local/Pc1xResearch"
@@ -1033,6 +1061,8 @@ def main():
             result["fun_simulation"] = reader.simulate_fun_initial(result, *args.fun_simulate, args.fun_b_low)
         if args.fun_lowpass_step is not None:
             result["fun_lowpass_step_simulation"] = reader.simulate_fun22_step(result, *args.fun_lowpass_step)
+        if args.fun_update is not None:
+            result["fun_update_simulation"] = reader.simulate_fun_update(result, *args.fun_update)
         if args.fun_step is not None:
             result["fun_step_simulation"] = reader.simulate_fun61_step(result, *args.fun_step)
     except (OSError, ValueError) as error:
