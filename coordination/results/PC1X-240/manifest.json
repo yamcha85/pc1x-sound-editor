@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-240",
+  "task_start_commit": "1657b2c564729dd530e28b2d1368f30d3a06118d",
+  "claim_commit": "fa9e36eba08add23b84646462de75e7a3ff7b43c",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "decoder_os": "1.01",
+    "added_function_codes": [
+      31,
+      32,
+      55
+    ],
+    "factory_layers": 416,
+    "supported_update_blocks": 940,
+    "none_blocks": 389,
+    "other_supported_blocks": 551,
+    "unsupported_by_this_command": 89,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "focused_tests": "45 PASS",
+    "firmware_comparison": "24 synthetic cases PASS",
+    "corpus": "416 layers PASS",
+    "cli": "3 positive and 1 invalid PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-240-fun-updates.md",
+      "storage": "git",
+      "bytes": 647,
+      "sha256": "f7a74da6ee94240601c8242c43f141f2d31887bdbd40334935965eab5a4949dc"
+    },
+    {
+      "path": "coordination/results/PC1X-240/REPORT.md",
+      "storage": "git",
+      "bytes": 7882,
+      "sha256": "66a7f1a6f91b4a2550bfa4e69604ed2cd9b07bcc0b294e7df692ca9eb5819768"
+    },
+    {
+      "path": "tools/pc1x_discovery/pc1x_fun_update_simulator.py",
+      "storage": "git",
+      "bytes": 4322,
+      "sha256": "7f689a1f3147c35c9aeb0542fd397e79785dbf96e35873e54e3f7323c0d4f787"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 44444,
+      "sha256": "94c3e03acfdbb26ddedce195049925c221cb0c375241ba2d21c2daf753bd3d54"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ SCRATCH = 0x01000000
 PROGRAM = SCRATCH + 0x6000
 STREAM = SCRATCH + 0x8000
 REGIONS = ((SCRATCH, SCRATCH + 0x10000),)
-SUPPORTED = frozenset((1, 2, 3, 4, 6, 9, 18, 37, 39, 41, 42, 43, 64, 68, 70))
+SUPPORTED = frozenset((1, 2, 3, 4, 6, 9, 18, 31, 32, 37, 39, 41, 42, 43, 55, 64, 68, 70))
 
 
 class FunUpdateSimulator:
@@ -56,7 +56,7 @@ class FunUpdateSimulator:
         source_b = state.store(PROGRAM + 0x204, 2, input_b & 0xffff)
         state.store(STREAM, 4, PROGRAM + 0x200)
         state.store(STREAM + 4, 4, PROGRAM + 0x204)
-        state.store(STREAM + 8, 4, previous)
+        previous_writer = state.store(STREAM + 8, 4, previous)
         state.accesses.clear()
 
         def result_writes():
@@ -71,6 +71,10 @@ class FunUpdateSimulator:
             if any(len(event.last_writers) != 2 or any(w is not writer for w in event.last_writers)
                    for event in reads):
                 raise ValueError("FUN update source provenance is unresolved")
+        prior_reads = [event for event in state.accesses if event.kind == "read" and event.address == STREAM + 8]
+        if any(not event.last_writers or any(w is not previous_writer for w in event.last_writers)
+               for event in prior_reads):
+            raise ValueError("FUN update state provenance is unresolved")
         result = writes[0]
         high = (result.value >> 16) & 0xffff
         low = result.value & 0xffff if result.known_bits & 0xffff == 0xffff else None

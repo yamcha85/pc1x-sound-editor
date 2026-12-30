@@ -53,10 +53,12 @@ class LfoDecoderTest(unittest.TestCase):
             FunUpdateSimulator(b"synthetic wrong image")
         simulator = object.__new__(FunUpdateSimulator)
         simulator._image = fixture({0: "205b3010 205bd050 680c6b06303c80016004303c7fff 484026c0",
-                                    0x40: "205b3010 205bc1d0 d08026c0"})
-        simulator._callbacks = {1: BASE, 9: BASE + 0x40}
+                                    0x40: "205b3010 205bc1d0 d08026c0",
+                                    0x80: "205b3010225b3211c1d3d0804840d041484026c0"})
+        simulator._callbacks = {1: BASE, 9: BASE + 0x40, 55: BASE + 0x80}
         self.assertEqual((2, None, 0xffff0000), simulator.update(1, 1, 1, 0x12345678))
         self.assertEqual((0, 2, 0xffffffff), simulator.update(9, 1, 1, 0x12345678))
+        self.assertEqual((1, 2, 0xffffffff), simulator.update(55, 1, 1, 0x00010000))
         for code, a, b, previous in ((5, 0, 0, 0), (1, True, 0, 0),
                                      (1, 32768, 0, 0), (1, 0, -32769, 0),
                                      (1, 0, 0, -1), (1, 0, 0, 0x100000000), (1, 0, 0, True)):
