@@ -76,7 +76,7 @@ Per la FUN 22 è simulabile anche un singolo aggiornamento dell’accumulatore: 
 
 Per i 389 blocchi FUN 70, il lettore indica che il callback, se chiamato, scrive zero senza leggere i valori delle sorgenti. Attivazione e routing reali restano ignoti. [Prova firmware](../coordination/coordinator-results/C-PC1X-203/REPORT.md) · [Lettore](../coordination/results/PC1X-237/REPORT.md)
 
-Il comando `--fun-update FUN A B STATE` riproduce un aggiornamento isolato per 15 codici FUN su 845 blocchi factory, di cui 389 NONE; la word bassa rimane ignota quando il replay non la determina. Le FUN 22 e 61 usano comandi separati. Ingressi, stato e chiamata sono ipotetici. [Lettore](../coordination/results/PC1X-238/REPORT.md)
+Il comando `--fun-update FUN A B STATE` riproduce un aggiornamento isolato per 17 codici FUN su 937 blocchi factory, di cui 389 NONE; la word bassa rimane ignota quando il replay non la determina. La FUN 61 usa un comando separato. Ingressi, stato e chiamata sono ipotetici. [Lettore](../coordination/results/PC1X-239/REPORT.md)
 
 ### Criteri di chiusura
 

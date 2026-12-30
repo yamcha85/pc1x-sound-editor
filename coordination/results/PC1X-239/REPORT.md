@@ -212,4 +212,4 @@ print('supported_distribution',dict(sorted(c.items())))
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 su `9de056cf58ff06a7add0846bd8b46fb1231058ab`: 631 test Python eseguiti con 2 skip, controlli di catalogo e coordinamento e test/build Android PASS. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-01ptrkl3`. Nessuna installazione o prova fisica.

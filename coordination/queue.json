@@ -5449,7 +5449,7 @@
       "id": "PC1X-239",
       "title": "Aggiornamenti FUN 20 e 22 nel comando unificato",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-205",
         "PC1X-236",
@@ -5460,10 +5460,16 @@
       "result_dir": "coordination/results/PC1X-239",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-30T13:11:52Z",
-      "updated_at_utc": "2026-12-30T13:11:52Z",
+      "updated_at_utc": "2026-12-30T13:16:31Z",
       "result_branch": "codex/pc1x-239-fun-updates",
       "task_start_commit": "966ca6eb42d7dae6594a6537b8242f973b5bec06",
-      "claim_commit": "37eded04e55d556f66ee31b291cd78f6e7351ad6"
+      "claim_commit": "37eded04e55d556f66ee31b291cd78f6e7351ad6",
+      "completed_at_utc": "2026-12-30T13:16:31Z",
+      "submitted_at_utc": "2026-12-30T13:16:31Z",
+      "result_commit": "9de056cf58ff06a7add0846bd8b46fb1231058ab",
+      "review_file": "coordination/reviews/PC1X-239.md",
+      "review_note": "Accepted in self-review, non-independent. Quantizer and lowpass updates, 416 layers; full gate 12/12.",
+      "evidence": "Aggiornamenti FUN 20 e 22 unificati; 937 blocchi inclusi 389 NONE; gate completo 12/12."
     }
   ]
 }
