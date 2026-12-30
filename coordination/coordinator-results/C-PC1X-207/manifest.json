@@ -1,0 +1,41 @@
+{
+  "task": "C-PC1X-207",
+  "task_start_commit": "3c9e2351e48b5321427c846e79c4d40943b69388",
+  "claim_commit": "205a533eb095fdea0ed50c3e18cbb1d469c8c1cd",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_codes": [
+      61,
+      63,
+      69
+    ],
+    "synthetic_cases_per_code": 8,
+    "rising_threshold": 20480,
+    "falling_threshold": 12288,
+    "b_copy_width": 4,
+    "activation": "unknown",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "24 cases PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-207-fun-gates.md",
+      "storage": "git",
+      "bytes": 588,
+      "sha256": "e3bb1c95b264fa296bd32a80f45bddd8c06e539f32fe306abbf937f1cba9b3fe"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-207/REPORT.md",
+      "storage": "git",
+      "bytes": 4748,
+      "sha256": "4af33403cf4b173e3cd69a0fe41f1a9c430c8253acc5665fc3c54e71592bf969"
+    }
+  ]
+}
