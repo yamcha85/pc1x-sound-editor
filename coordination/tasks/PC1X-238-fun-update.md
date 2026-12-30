@@ -1,0 +1,3 @@
+# PC1X-238 — Simulazione aggiornamento FUN senza stato
+
+PC1X Next P1. Base 599d604ff9b8cdf286db5292de277af4119c6472. Dipendenze C-PC1X-204 e PC1X-235. Aggiungere al lettore un comando per un aggiornamento dei 15 callback verificati con A, B e stato precedente esplicitamente ipotetici, usando l’immagine OS 1.01 locale fissata e replay scratch bounded. Preservare i bit ignoti, rifiutare funzioni e input non supportati, senza attribuire effetti o valori al dispositivo. Test sintetici per i bit ignoti, confronto locale con firmware, CLI e corpus, distinguendo NONE. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

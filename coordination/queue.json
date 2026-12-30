@@ -5419,6 +5419,24 @@
       "review_file": "coordination/reviews/PC1X-237.md",
       "review_note": "Accepted in self-review, non-independent. 389 NONE blocks, 416 layers; full gate 12/12.",
       "evidence": "Aggiornamento condizionale FUN 70 visibile nei 389 blocchi NONE; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-238",
+      "title": "Simulazione aggiornamento FUN senza stato",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-204",
+        "PC1X-235"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-238-fun-update.md",
+      "result_dir": "coordination/results/PC1X-238",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-30T13:03:35Z",
+      "updated_at_utc": "2026-12-30T13:03:35Z",
+      "result_branch": "codex/pc1x-238-fun-update",
+      "task_start_commit": "599d604ff9b8cdf286db5292de277af4119c6472"
     }
   ]
 }
