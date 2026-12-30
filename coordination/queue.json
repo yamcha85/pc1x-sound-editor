@@ -5424,7 +5424,7 @@
       "id": "PC1X-238",
       "title": "Simulazione aggiornamento FUN senza stato",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-204",
         "PC1X-235"
@@ -5434,10 +5434,16 @@
       "result_dir": "coordination/results/PC1X-238",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-30T13:03:35Z",
-      "updated_at_utc": "2026-12-30T13:03:35Z",
+      "updated_at_utc": "2026-12-30T13:09:17Z",
       "result_branch": "codex/pc1x-238-fun-update",
       "task_start_commit": "599d604ff9b8cdf286db5292de277af4119c6472",
-      "claim_commit": "1d63fb2b3d21d32ff505f188ba3898c2f8a6c6d4"
+      "claim_commit": "1d63fb2b3d21d32ff505f188ba3898c2f8a6c6d4",
+      "completed_at_utc": "2026-12-30T13:09:17Z",
+      "submitted_at_utc": "2026-12-30T13:09:17Z",
+      "result_commit": "26193f48198b5bed5497c7fe3ec725c87f2e0557",
+      "review_file": "coordination/reviews/PC1X-238.md",
+      "review_note": "Accepted in self-review, non-independent. 15 callbacks, 120 cases, 416 layers; full gate 12/12.",
+      "evidence": "Aggiornamenti FUN con stato ipotetico e bit ignoti preservati; 845 blocchi inclusi 389 NONE; gate completo 12/12."
     }
   ]
 }

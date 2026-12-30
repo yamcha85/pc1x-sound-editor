@@ -36,7 +36,8 @@
     "firmware_comparison": "120 synthetic pairs PASS",
     "corpus": "416 layers PASS",
     "cli": "3 positive and 2 invalid PASS",
-    "gate": "PENDING"
+    "gate": "full PASS 12/12; Python 630 run 2 skipped; Android PASS",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-fn5j8ibk"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -49,8 +50,8 @@
     {
       "path": "coordination/results/PC1X-238/REPORT.md",
       "storage": "git",
-      "bytes": 6141,
-      "sha256": "eec4e43a37f8029e029f0e2c03bd4e180fc9685eb35fdc3ab657a60d30109a06"
+      "bytes": 6392,
+      "sha256": "161e8f4971393753fbb7bc587bc9e3fa050cb44b91ee2d6969f6fdc867c28d25"
     },
     {
       "path": "tools/decode_pc1x_layer_firmware.py",
@@ -70,5 +71,7 @@
       "bytes": 42752,
       "sha256": "ba80b91511e7c75bbc34911b5c320165855958799cd6caecd18d07f28d6efbce"
     }
-  ]
+  ],
+  "result_commit": "26193f48198b5bed5497c7fe3ec725c87f2e0557",
+  "tested_source_commit": "26193f48198b5bed5497c7fe3ec725c87f2e0557"
 }
