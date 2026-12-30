@@ -1,0 +1,37 @@
+{
+  "task": "C-PC1X-203",
+  "task_start_commit": "742679790656c1f29ceebbd60f24dda2f7ff4fac",
+  "claim_commit": "057b52783833e257ab073b873ca129c86be9014b",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_code": 70,
+    "callback": 532946,
+    "state_writer": 532950,
+    "synthetic_states": 8,
+    "sources_dereferenced": false,
+    "activation": "unknown",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "8 cases PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-203-fun70-update.md",
+      "storage": "git",
+      "bytes": 588,
+      "sha256": "b9a0419ab317911fc25df1e143b5f8589365ba4ba3b7df64c7df8016231d9a61"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-203/REPORT.md",
+      "storage": "git",
+      "bytes": 2909,
+      "sha256": "2d1f487f57ba34e551d669c00adb07714a1ec601ef7aa3648556f50b1dd61a28"
+    }
+  ]
+}
