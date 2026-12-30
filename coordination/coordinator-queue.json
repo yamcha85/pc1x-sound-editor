@@ -4117,7 +4117,7 @@
       "id": "C-PC1X-206",
       "title": "Aggiornamenti FUN 31, 32 e 55",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-199",
         "C-PC1X-204"
@@ -4128,10 +4128,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-30T13:17:06Z",
       "claimed_at_utc": "2026-12-30T13:17:06Z",
-      "updated_at_utc": "2026-12-30T13:17:06Z",
+      "updated_at_utc": "2026-12-30T13:18:15Z",
       "result_branch": "coordinator/c-pc1x-206-fun-updates",
       "task_start_commit": "f451825e53eb4d6121aff1332a2113a2964be969",
-      "claim_commit": "8b2f8396698099a897f029fbb8f654751e8dd906"
+      "claim_commit": "8b2f8396698099a897f029fbb8f654751e8dd906",
+      "completed_at_utc": "2026-12-30T13:18:15Z",
+      "result_commit": "23efdbbe37e617d5466de62209093a35c5874365",
+      "evidence": "Self-review. Aggiornamenti FUN 31, 32 e 55 verificati su 24 casi sintetici."
     }
   ]
 }

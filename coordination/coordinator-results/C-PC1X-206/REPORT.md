@@ -65,4 +65,4 @@ print('os202_same',d[531554:531574]==o[532000:532020])
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `23efdbbe37e617d5466de62209093a35c5874365`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-sdn8i6sz`. Ventiquattro casi sintetici PASS; dispositivo non provato.
