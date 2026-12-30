@@ -23,7 +23,9 @@
     "firmware_comparison": "15616 bounded replays PASS",
     "corpus": "416 layers PASS",
     "cli": "3 positive and 1 invalid PASS",
-    "gate": "PENDING"
+    "gate": "full PASS 12/12; Python 626 run 2 skipped; Android PASS; started with untracked transient compiler session file",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-q83s2lz6",
+    "prior_gate": "interrupted by session termination; Android result NOT AVAILABLE"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -36,8 +38,8 @@
     {
       "path": "coordination/results/PC1X-235/REPORT.md",
       "storage": "git",
-      "bytes": 9575,
-      "sha256": "f0901887c8d81045ed40f6e4616b7e78b33c95a369e883a8f51c4133ef5d9eaa"
+      "bytes": 10049,
+      "sha256": "d5cfe171bed58d9aba3072ae961fb62725ea8dbae23f850ceb212670db80d2eb"
     },
     {
       "path": "tools/decode_pc1x_layer_firmware.py",
@@ -57,5 +59,7 @@
       "bytes": 37673,
       "sha256": "c0c6bc3a5de8f76f41f40422aeb82f2a4787153c66cdf168d6f906b007f604c7"
     }
-  ]
+  ],
+  "result_commit": "a3a6fb3eaa46340c4fbf1d7b2f6bfc03ea787d3c",
+  "tested_source_commit": "a3a6fb3eaa46340c4fbf1d7b2f6bfc03ea787d3c"
 }

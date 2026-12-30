@@ -137,7 +137,7 @@ for pi,p in enumerate(a.programs,1):
    code=x[f'fun{number}'].get('function_code')
    if code is None:continue
    if code in expected:
-    
+
     if code==55:
      try:a.simulate_fun_initial(x,number,-1,1)
      except ValueError:pass
@@ -156,4 +156,4 @@ print('supported_distribution',dict(sorted(c.items())))
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 su `a3a6fb3eaa46340c4fbf1d7b2f6bfc03ea787d3c`: 626 test Python eseguiti con 2 skip, controlli di catalogo e coordinamento e test/build Android PASS. Il primo gate è stato interrotto dalla chiusura della sessione senza esito Android; il secondo è partito con un file non tracciato temporaneo del compilatore, rimosso dalla build stessa. Nessun file tracciato era modificato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-q83s2lz6`. Nessuna installazione o prova fisica.
