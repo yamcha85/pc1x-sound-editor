@@ -1,0 +1,3 @@
+# C-PC1X-204 — Confronto aggiornamenti FUN senza stato
+
+ChatGPT coordinator P1. Base 21ffd2025285868206e20f7d8b4dcb8e7a9ab7af. Dipendenze C-PC1X-197/198/199/203 e PC1X-235. Verificare su PC1X OS1.01 se i callback di aggiornamento di 15 funzioni selezionate riscrivono l’uscita secondo le regole iniziali già verificate, ancorando input e writer in scratch; confrontare fino a otto coppie sintetiche per codice. Riportare discrepanze o istruzioni ignote senza forzarle; nessuna inferenza su attivazione, scala fisica o dispositivo. Budget: 15 callback, otto coppie ciascuno, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

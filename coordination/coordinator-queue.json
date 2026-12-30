@@ -4063,6 +4063,28 @@
       "completed_at_utc": "2026-12-30T12:56:19Z",
       "result_commit": "fda091565c316d758c6c8ce07f3e644719c984bb",
       "evidence": "Self-review. FUN 70 scrive zero se callback eseguito; attivazione e routing reali ignoti."
+    },
+    {
+      "id": "C-PC1X-204",
+      "title": "Confronto aggiornamenti FUN senza stato",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-197",
+        "C-PC1X-198",
+        "C-PC1X-199",
+        "C-PC1X-203",
+        "PC1X-235"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-204-fun-update-parity.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-204",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-30T13:01:02Z",
+      "claimed_at_utc": "2026-12-30T13:01:02Z",
+      "updated_at_utc": "2026-12-30T13:01:02Z",
+      "result_branch": "coordinator/c-pc1x-204-fun-update-parity",
+      "task_start_commit": "21ffd2025285868206e20f7d8b4dcb8e7a9ab7af"
     }
   ]
 }
