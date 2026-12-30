@@ -1,0 +1,3 @@
+# C-PC1X-205 — Aggiornamento quantizzazione FUN 20
+
+ChatGPT coordinator P1. Base a8327266ee0028fbd2447ec01cbaee328324e80f. Dipendenze C-PC1X-201 e PC1X-238. Verificare su PC1X OS1.01 se il callback di aggiornamento FUN 20 seleziona gli stessi 32 rami dell’inizializzazione e produce la stessa word alta per le partizioni B già studiate, mantenendo provenienza della tabella e input ipotetici. Non attribuire attivazione, scala fisica o suono al dispositivo. Budget: 32 callback, fino a 16000 replay sintetici, una scansione signed16 di A, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
