@@ -1,0 +1,3 @@
+# C-PC1X-202 — Aggiornamento FUN 22 lowpass
+
+ChatGPT coordinator P1. Base 605c7544b6bf3e4264512845c5f7df28d3501723. Dipendenze C-PC1X-196 e PC1X-235. Verificare su PC1X OS1.01 il callback di aggiornamento della FUN 22, inclusi puntatori A/B, word alta dello stato, overflow e accumulo 32-bit. Confrontare fino a otto casi sintetici precalcolati con la traccia firmware e l’identità dello stato; non attribuire ingressi, frequenza, attivazione o suono al dispositivo. Budget: un callback, otto casi sintetici, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.

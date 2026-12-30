@@ -4017,6 +4017,25 @@
       "completed_at_utc": "2026-12-29T06:10:26Z",
       "result_commit": "bf8db88b667b2ccb8abc012e267591087af427db",
       "evidence": "Self-review. 32 callback, 80 intervalli B, 7936 replay e tutti i 65536 selettori A; solo inizializzazione simulata."
+    },
+    {
+      "id": "C-PC1X-202",
+      "title": "Aggiornamento FUN 22 lowpass",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-196",
+        "PC1X-235"
+      ],
+      "owner": "ChatGPT coordinator",
+      "task_file": "coordination/coordinator-tasks/C-PC1X-202-fun22-update.md",
+      "result_dir": "coordination/coordinator-results/C-PC1X-202",
+      "blocking_reason": null,
+      "created_at_utc": "2026-12-30T12:48:34Z",
+      "claimed_at_utc": "2026-12-30T12:48:34Z",
+      "updated_at_utc": "2026-12-30T12:48:34Z",
+      "result_branch": "coordinator/c-pc1x-202-fun22-update",
+      "task_start_commit": "605c7544b6bf3e4264512845c5f7df28d3501723"
     }
   ]
 }
