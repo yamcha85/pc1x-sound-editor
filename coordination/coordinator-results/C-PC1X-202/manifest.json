@@ -1,0 +1,37 @@
+{
+  "task": "C-PC1X-202",
+  "task_start_commit": "605c7544b6bf3e4264512845c5f7df28d3501723",
+  "claim_commit": "71bf075884e2ffe0283da271972711ce69ca54c2",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "replay_os": "1.01",
+    "function_code": 22,
+    "callback": 532060,
+    "state_writer": 532086,
+    "synthetic_cases": 8,
+    "previous_state_read": "anchored_to_synthetic_writer",
+    "later_behavior": "one_step_only",
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "local_replay": "8 cases PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/coordinator-tasks/C-PC1X-202-fun22-update.md",
+      "storage": "git",
+      "bytes": 636,
+      "sha256": "2d6b1bb819e078760dc364da7a61c6e2940583d53211d892a000758dcbaabae8"
+    },
+    {
+      "path": "coordination/coordinator-results/C-PC1X-202/REPORT.md",
+      "storage": "git",
+      "bytes": 3295,
+      "sha256": "87114abc6930670a8c787f687b0b98fd712a057bbeffc5a9920d6c081cbab3f8"
+    }
+  ]
+}
