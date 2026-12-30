@@ -49,4 +49,4 @@ print('PASS callbacks',len(codes),'pairs',len(codes)*len(pairs))
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `569100d1a6c679ece1ed67f5dab2c1291a0fa8a6`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-zshryry2`. Centoventi casi sintetici PASS; dispositivo non provato.

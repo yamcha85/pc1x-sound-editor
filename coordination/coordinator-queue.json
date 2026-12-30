@@ -4068,7 +4068,7 @@
       "id": "C-PC1X-204",
       "title": "Confronto aggiornamenti FUN senza stato",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-197",
         "C-PC1X-198",
@@ -4082,10 +4082,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-30T13:01:02Z",
       "claimed_at_utc": "2026-12-30T13:01:02Z",
-      "updated_at_utc": "2026-12-30T13:01:02Z",
+      "updated_at_utc": "2026-12-30T13:02:26Z",
       "result_branch": "coordinator/c-pc1x-204-fun-update-parity",
       "task_start_commit": "21ffd2025285868206e20f7d8b4dcb8e7a9ab7af",
-      "claim_commit": "f18cb36388cd0d4ee35d3659e73f92c400435bb5"
+      "claim_commit": "f18cb36388cd0d4ee35d3659e73f92c400435bb5",
+      "completed_at_utc": "2026-12-30T13:02:26Z",
+      "result_commit": "569100d1a6c679ece1ed67f5dab2c1291a0fa8a6",
+      "evidence": "Self-review. 15 callback confrontati con regole iniziali su 120 coppie; cortocircuito per 41 e 42."
     }
   ]
 }

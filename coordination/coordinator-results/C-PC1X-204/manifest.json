@@ -33,7 +33,8 @@
     "local_replay": "120 cases PASS after correction",
     "initial_attempt": "assumed B read on short-circuit branches",
     "corrections_used": 1,
-    "gate": "PENDING"
+    "gate": "metadata-only PASS 3/3; full suite and Android NOT RUN",
+    "logs_local_only": "%LOCALAPPDATA%/Temp/pc1x-checks-zshryry2"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -46,8 +47,10 @@
     {
       "path": "coordination/coordinator-results/C-PC1X-204/REPORT.md",
       "storage": "git",
-      "bytes": 4114,
-      "sha256": "d81b0e4c4c92d2b25a06a0fb5f21de496c24800c48d319a39ecf1b5ee0625291"
+      "bytes": 4336,
+      "sha256": "5419362e5ad5dd34a4d58d769488093d5885c0380a648a2726c1fde595e7e885"
     }
-  ]
+  ],
+  "result_commit": "569100d1a6c679ece1ed67f5dab2c1291a0fa8a6",
+  "tested_source_commit": "569100d1a6c679ece1ed67f5dab2c1291a0fa8a6"
 }
