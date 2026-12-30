@@ -4045,7 +4045,7 @@
       "id": "C-PC1X-203",
       "title": "Aggiornamento FUN 70 NONE",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-196",
         "PC1X-235"
@@ -4056,10 +4056,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-30T12:55:15Z",
       "claimed_at_utc": "2026-12-30T12:55:15Z",
-      "updated_at_utc": "2026-12-30T12:55:15Z",
+      "updated_at_utc": "2026-12-30T12:56:19Z",
       "result_branch": "coordinator/c-pc1x-203-fun70-update",
       "task_start_commit": "742679790656c1f29ceebbd60f24dda2f7ff4fac",
-      "claim_commit": "057b52783833e257ab073b873ca129c86be9014b"
+      "claim_commit": "057b52783833e257ab073b873ca129c86be9014b",
+      "completed_at_utc": "2026-12-30T12:56:19Z",
+      "result_commit": "fda091565c316d758c6c8ce07f3e644719c984bb",
+      "evidence": "Self-review. FUN 70 scrive zero se callback eseguito; attivazione e routing reali ignoti."
     }
   ]
 }
