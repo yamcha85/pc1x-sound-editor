@@ -31,4 +31,4 @@ Il test sintetico `python -m unittest tests.test_decode_pc1x_lfo_firmware` ha es
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 su `0dc08822f42a1807d387cfba0955549543bd50e0`: 628 test Python eseguiti con 2 skip, controlli di catalogo e coordinamento e test/build Android PASS. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-8g4iyjvj`. Nessuna installazione o prova fisica.

@@ -74,6 +74,8 @@ Il comando unificato `python -m tools.decode_pc1x_layer_firmware 122 2 --fun-sim
 
 Per la FUN 22 è simulabile anche un singolo aggiornamento dell’accumulatore: `python -m tools.decode_pc1x_layer_firmware 30 2 --fun-lowpass-step 1 16384 16384 0`. Stato e ingressi sono ipotetici; frequenza e attivazione reali restano ignote. [Regola firmware](../coordination/coordinator-results/C-PC1X-202/REPORT.md) · [Simulazione](../coordination/results/PC1X-236/REPORT.md)
 
+Per i 389 blocchi FUN 70, il lettore indica che il callback, se chiamato, scrive zero senza leggere i valori delle sorgenti. Attivazione e routing reali restano ignoti. [Prova firmware](../coordination/coordinator-results/C-PC1X-203/REPORT.md) · [Lettore](../coordination/results/PC1X-237/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.

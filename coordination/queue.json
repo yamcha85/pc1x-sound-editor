@@ -5399,7 +5399,7 @@
       "id": "PC1X-237",
       "title": "Evidenza aggiornamento FUN NONE nel lettore",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-203",
         "PC1X-235"
@@ -5409,10 +5409,16 @@
       "result_dir": "coordination/results/PC1X-237",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-30T12:56:56Z",
-      "updated_at_utc": "2026-12-30T12:56:56Z",
+      "updated_at_utc": "2026-12-30T13:00:32Z",
       "result_branch": "codex/pc1x-237-fun-none",
       "task_start_commit": "08ca11be60f033dca87b6d94319fb7d8d74dd399",
-      "claim_commit": "4626309d1b34fea1e0333d95e1ddef9e0f76c3a7"
+      "claim_commit": "4626309d1b34fea1e0333d95e1ddef9e0f76c3a7",
+      "completed_at_utc": "2026-12-30T13:00:32Z",
+      "submitted_at_utc": "2026-12-30T13:00:32Z",
+      "result_commit": "0dc08822f42a1807d387cfba0955549543bd50e0",
+      "review_file": "coordination/reviews/PC1X-237.md",
+      "review_note": "Accepted in self-review, non-independent. 389 NONE blocks, 416 layers; full gate 12/12.",
+      "evidence": "Aggiornamento condizionale FUN 70 visibile nei 389 blocchi NONE; gate completo 12/12."
     }
   ]
 }
