@@ -4130,7 +4130,8 @@
       "claimed_at_utc": "2026-12-30T13:17:06Z",
       "updated_at_utc": "2026-12-30T13:17:06Z",
       "result_branch": "coordinator/c-pc1x-206-fun-updates",
-      "task_start_commit": "f451825e53eb4d6121aff1332a2113a2964be969"
+      "task_start_commit": "f451825e53eb4d6121aff1332a2113a2964be969",
+      "claim_commit": "8b2f8396698099a897f029fbb8f654751e8dd906"
     }
   ]
 }
