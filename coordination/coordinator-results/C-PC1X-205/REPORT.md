@@ -146,4 +146,4 @@ print('PASS callbacks',32,'callback_replays',32*len(samples),'update_replays',32
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `a34c79f246689692d2a6415ef73b620a54439a16`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-j98frkv7`. 15.616 replay sintetici PASS; dispositivo non provato.
