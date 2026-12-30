@@ -20,6 +20,31 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_update_selects_lowpass_and_quantizer_with_explicit_assumptions(self):
+        class FakeQuantizer:
+            def initial_high_word(self, a, b):
+                self.args = (a, b)
+                return -32768
+
+        reader = object.__new__(PrimaryLayerDecoder)
+        reader._fun20_simulator = FakeQuantizer()
+        layer = {"fun1": {"function_code": 20}, "fun2": {"function_code": 22}}
+        quantized = reader.simulate_fun_update(layer, 1, -1, 1, 0x12345678)
+        self.assertEqual((-1, 1), reader._fun20_simulator.args)
+        self.assertEqual((-32768, None, 0xffff0000),
+                         (quantized["result_high_word_signed"], quantized["result_low_word"],
+                          quantized["result_known_bits"]))
+        self.assertEqual("update_equivalent_to_isolated_initial_handler", quantized["assumption"])
+        lowpass = reader.simulate_fun_update(layer, 2, 16384, 16384, 0)
+        self.assertEqual((8192, 0, 0xffffffff),
+                         (lowpass["result_high_word_signed"], lowpass["result_low_word"],
+                          lowpass["result_known_bits"]))
+        self.assertEqual("unknown", lowpass["runtime_value"])
+        for number, a, b, state in ((1, 32768, 0, 0), (1, 0, 0, -1),
+                                    (2, True, 0, 0), (2, 0, 0, 0x100000000)):
+            with self.subTest(number=number, a=a, b=b, state=state), self.assertRaises(ValueError):
+                reader.simulate_fun_update(layer, number, a, b, state)
+
     def test_fun_update_replay_preserves_unknown_and_known_low_word(self):
         from tests.test_pc1x_cpu32_audit import BASE, fixture
         from tools.pc1x_discovery.pc1x_fun_update_simulator import FunUpdateSimulator
@@ -46,7 +71,7 @@ class LfoDecoderTest(unittest.TestCase):
 
         reader = object.__new__(PrimaryLayerDecoder)
         reader._fun_update_simulator = FakeUpdater()
-        layer = {"fun1": {"function_code": 1}, "fun2": {"function_code": 22}}
+        layer = {"fun1": {"function_code": 1}, "fun2": {"function_code": 61}}
         result = reader.simulate_fun_update(layer, 1, -1, 1, 0x12345678)
         self.assertEqual((1, -1, 1, 0x12345678), reader._fun_update_simulator.args)
         self.assertEqual((-1, None, 0xffff0000),

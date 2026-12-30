@@ -5462,7 +5462,8 @@
       "claimed_at_utc": "2026-12-30T13:11:52Z",
       "updated_at_utc": "2026-12-30T13:11:52Z",
       "result_branch": "codex/pc1x-239-fun-updates",
-      "task_start_commit": "966ca6eb42d7dae6594a6537b8242f973b5bec06"
+      "task_start_commit": "966ca6eb42d7dae6594a6537b8242f973b5bec06",
+      "claim_commit": "37eded04e55d556f66ee31b291cd78f6e7351ad6"
     }
   ]
 }

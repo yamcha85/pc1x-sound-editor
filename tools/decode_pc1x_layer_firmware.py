@@ -902,6 +902,27 @@ class PrimaryLayerDecoder(LfoDecoder):
             raise ValueError("FUN accumulator must be an unsigned 32-bit integer")
         item = layer.get(f"fun{number}", {})
         code = item.get("function_code") if isinstance(item, dict) else None
+        if type(code) is int and code == 22:
+            step = self.simulate_fun22_step(layer, number, input_a, input_b, previous)
+            return {
+                "fun": number, "function_code": 22,
+                "assumption": step["assumption"], "input_origin": "hypothetical",
+                "input_words_signed": [input_a, input_b], "previous_accumulator": previous,
+                "result_high_word_signed": step["result_high_word_signed"],
+                "result_low_word": step["result_low_word"], "result_known_bits": 0xffffffff,
+                "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
+            }
+        if type(code) is int and code == 20:
+            initial = self.simulate_fun20_initial(layer, number, input_a, input_b)
+            return {
+                "fun": number, "function_code": 20,
+                "assumption": "update_equivalent_to_isolated_initial_handler",
+                "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+                "previous_accumulator": previous,
+                "result_high_word_signed": initial["initial_high_word_signed"],
+                "result_low_word": None, "result_known_bits": 0xffff0000,
+                "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
+            }
         from tools.pc1x_discovery.pc1x_fun_update_simulator import SUPPORTED, FunUpdateSimulator
         if type(code) is not int or code not in SUPPORTED:
             raise ValueError("FUN update is not supported for this function")
