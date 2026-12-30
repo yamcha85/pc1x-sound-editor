@@ -50,4 +50,4 @@ print('PASS cases',len(entries)*len(cases))
 
 ## Verifica
 
-Gate in attesa.
+Gate metadata-only PASS 3/3 su `78537496e79542dcca90324c71418cc8892ae201`; full suite e Android non eseguiti nel gate mirato. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-eiqk36oe`. Ventiquattro casi sintetici PASS; dispositivo non provato.
