@@ -1,0 +1,3 @@
+# C-PC1X-206 — Aggiornamenti FUN 31, 32 e 55
+
+ChatGPT coordinator P1. Base f451825e53eb4d6121aff1332a2113a2964be969. Dipendenze C-PC1X-199 e C-PC1X-204. Verificare su PC1X OS1.01 i callback di aggiornamento FUN 31 e 32 confrontandoli con le regole iniziali e il callback FUN 55 rispetto a stato precedente, ingressi e wrap. Ancorare letture e writer scratch, non attribuire attivazione, scala fisica o suono al dispositivo. Budget: tre callback, fino a otto casi sintetici ciascuno, massimo due correzioni, report, manifest, self-review e gate. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
