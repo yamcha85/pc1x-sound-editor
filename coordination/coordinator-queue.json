@@ -4022,7 +4022,7 @@
       "id": "C-PC1X-202",
       "title": "Aggiornamento FUN 22 lowpass",
       "priority": 1,
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [
         "C-PC1X-196",
         "PC1X-235"
@@ -4033,10 +4033,13 @@
       "blocking_reason": null,
       "created_at_utc": "2026-12-30T12:48:34Z",
       "claimed_at_utc": "2026-12-30T12:48:34Z",
-      "updated_at_utc": "2026-12-30T12:48:34Z",
+      "updated_at_utc": "2026-12-30T12:49:51Z",
       "result_branch": "coordinator/c-pc1x-202-fun22-update",
       "task_start_commit": "605c7544b6bf3e4264512845c5f7df28d3501723",
-      "claim_commit": "71bf075884e2ffe0283da271972711ce69ca54c2"
+      "claim_commit": "71bf075884e2ffe0283da271972711ce69ca54c2",
+      "completed_at_utc": "2026-12-30T12:49:51Z",
+      "result_commit": "076b9ad2d95139c3c8ecc52bf491daec68ce4f56",
+      "evidence": "Self-review. FUN 22 aggiornamento stato ancorato, 8 casi sintetici; attivazione e scala fisica ignote."
     }
   ]
 }
