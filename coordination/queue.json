@@ -5369,6 +5369,24 @@
       "review_file": "coordination/reviews/PC1X-235.md",
       "review_note": "Accepted in self-review, non-independent. 32 callbacks, 15616 bounded replays, 416 layers; full gate 12/12.",
       "evidence": "Simulazione FUN 20 iniziale; 1029 blocchi factory inclusi 389 NONE e una word aggiuntiva per 55; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-236",
+      "title": "Simulazione aggiornamento FUN 22",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "C-PC1X-202",
+        "PC1X-235"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-236-fun22-step.md",
+      "result_dir": "coordination/results/PC1X-236",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-30T12:50:19Z",
+      "updated_at_utc": "2026-12-30T12:50:19Z",
+      "result_branch": "codex/pc1x-236-fun22-step",
+      "task_start_commit": "76fc0da89cb7c2f5d3ecc92c9007f0bfca0c2a1c"
     }
   ]
 }

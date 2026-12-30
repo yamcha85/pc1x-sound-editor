@@ -1,0 +1,3 @@
+# PC1X-236 — Simulazione aggiornamento FUN 22
+
+PC1X Next P1. Base 76fc0da89cb7c2f5d3ecc92c9007f0bfca0c2a1c. Dipendenze C-PC1X-202 e PC1X-235. Aggiungere al lettore la simulazione esplicita di un aggiornamento della FUN 22 con ingressi signed ipotetici e accumulatore 32-bit ipotetico, preservando saturazione asimmetrica e wrap. Rifiutare funzioni diverse, dati assenti e input invalidi; non attribuire frequenza, valori o attivazione al dispositivo. Test sintetici per estremi e CLI, confronto locale con firmware. Un incremento, massimo due correzioni, gate completo, report, manifest e self-review non indipendente. Nessun MIDI outbound, prova fisica o scrittura dispositivo.
