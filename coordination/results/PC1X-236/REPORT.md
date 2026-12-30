@@ -36,4 +36,4 @@ print('os202_same',d[532060:532088]==o[532506:532534])
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 su `d2b64ed46e7d5f1979a5142dee807da1b759e76c`: 627 test Python eseguiti con 2 skip, controlli di catalogo e coordinamento e test/build Android PASS. Log locali `%LOCALAPPDATA%/Temp/pc1x-checks-whcdp38n`. Nessuna installazione o prova fisica.

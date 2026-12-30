@@ -72,6 +72,8 @@ Le funzioni 22 e 70 inizializzano il risultato a zero; la 64 conserva la sola di
 
 Il comando unificato `python -m tools.decode_pc1x_layer_firmware 122 2 --fun-simulate 1 4660 -1705` seleziona la simulazione iniziale disponibile. Nel corpus comprende tutti i 1029 blocchi per la sola inizializzazione, di cui 389 etichettati NONE; uno richiede una word B aggiuntiva esplicita. Sono simulazioni con input ipotetici, non controlli modificabili. [Lettore](../coordination/results/PC1X-235/REPORT.md)
 
+Per la FUN 22 è simulabile anche un singolo aggiornamento dell’accumulatore: `python -m tools.decode_pc1x_layer_firmware 30 2 --fun-lowpass-step 1 16384 16384 0`. Stato e ingressi sono ipotetici; frequenza e attivazione reali restano ignote. [Regola firmware](../coordination/coordinator-results/C-PC1X-202/REPORT.md) · [Simulazione](../coordination/results/PC1X-236/REPORT.md)
+
 ### Criteri di chiusura
 
 - [ ] Confrontare inventario, manuale, firmware e dump per ogni famiglia. Dare a ogni voce un ID stabile, una provenienza e un contesto. Registrare anche i controlli disponibili solo sul pannello.
