@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-241",
+  "task_start_commit": "cd91ff0433bcf7cce538186b827e70c2996d18c3",
+  "claim_commit": "294c15a70ca232504d0a386e332aaa1f35bd2bdd",
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "decoder_os": "1.01",
+    "added_function_codes": [
+      61,
+      63,
+      69
+    ],
+    "factory_layers": 416,
+    "combined_update_blocks": 1029,
+    "none_blocks": 389,
+    "other_supported_blocks": 640,
+    "gate_blocks": 89,
+    "device_runtime": "NOT RUN"
+  },
+  "verification": {
+    "hardware": "NOT RUN",
+    "focused_tests": "46 PASS",
+    "firmware_comparison": "24 synthetic cases PASS",
+    "corpus": "416 layers PASS",
+    "cli": "3 positive and 2 invalid PASS",
+    "gate": "PENDING"
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-241-fun-gates.md",
+      "storage": "git",
+      "bytes": 668,
+      "sha256": "636d919743cefdf5c3a37909ff8f776b6ef5ff5058c70748f9dc4a4690208942"
+    },
+    {
+      "path": "coordination/results/PC1X-241/REPORT.md",
+      "storage": "git",
+      "bytes": 6457,
+      "sha256": "4560edad4d67a294b20f669c6a9cc8022a27e85d1b1e217968ff2981b1bd7907"
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "bytes": 58442,
+      "sha256": "b9ba7f241bac70017333752bcc3d8fee2d2a9d46a53468ffbd5b60e0f69b422d"
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "bytes": 46840,
+      "sha256": "532b4ca97bc46d466bceced8fc3ce54c250fab2db20b8d62971f3fb89c28ad0c"
+    }
+  ]
+}

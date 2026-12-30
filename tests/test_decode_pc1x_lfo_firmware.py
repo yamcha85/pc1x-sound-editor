@@ -20,6 +20,36 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_fun_gate_step_preserves_hysteresis_and_full_word_copy(self):
+        reader = object.__new__(PrimaryLayerDecoder)
+        cases = ((0, 20479, 0x12345678, 0x87654321, 0), (0, 20480, 0x87654321, 0x12345678, 1),
+                 (0, -32768, 0x80000001, 0x7fff1234, 0), (0, 32767, 0x7fff5678, 0x8000abcd, 1),
+                 (1, 12288, 0xffff1234, 0x0000abcd, 0), (1, 12289, 0x11112222, 0x33334444, 1),
+                 (1, -32768, 0xaaaa5555, 0x5555aaaa, 0), (1, 32767, 0xdeadbeef, 0x12345678, 1))
+        copies = {61: (False, True, False, True, False, False, False, False),
+                  63: (False, True, False, True, True, True, True, True),
+                  69: (True, True, True, True, True, False, True, False)}
+        for code, flags in copies.items():
+            layer = {"fun1": {"function_code": code}}
+            for (state, a, raw_b, held, new_state), copied in zip(cases, flags):
+                high_b = raw_b >> 16
+                high_b = high_b - 65536 if high_b >= 32768 else high_b
+                with self.subTest(code=code, state=state, a=a):
+                    result = reader.simulate_fun_gate_step(layer, 1, state, a, high_b, raw_b & 0xffff, held)
+                    self.assertEqual((new_state, copied, raw_b if copied else held),
+                                     (result["new_state"], result["copied_second_input"], result["result_accumulator"]))
+                    self.assertEqual("hypothetical", result["input_origin"])
+                    self.assertEqual("unknown", result["runtime_value"])
+        layer = {"fun1": {"function_code": 61}, "fun2": {"function_code": 1}}
+        for number, state, a, b, low, held in ((0, 0, 0, 0, 0, 0), (1, True, 0, 0, 0, 0),
+                                                (1, 2, 0, 0, 0, 0), (1, 0, True, 0, 0, 0),
+                                                (1, 0, 32768, 0, 0, 0), (1, 0, 0, -32769, 0, 0),
+                                                (1, 0, 0, 0, -1, 0), (1, 0, 0, 0, 65536, 0),
+                                                (1, 0, 0, 0, True, 0), (1, 0, 0, 0, 0, -1),
+                                                (1, 0, 0, 0, 0, 0x100000000), (2, 0, 0, 0, 0, 0)):
+            with self.subTest(number=number, state=state, a=a, b=b, low=low, held=held), self.assertRaises(ValueError):
+                reader.simulate_fun_gate_step(layer, number, state, a, b, low, held)
+
     def test_fun_update_selects_lowpass_and_quantizer_with_explicit_assumptions(self):
         class FakeQuantizer:
             def initial_high_word(self, a, b):

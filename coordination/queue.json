@@ -5512,7 +5512,8 @@
       "claimed_at_utc": "2026-12-30T13:25:33Z",
       "updated_at_utc": "2026-12-30T13:25:33Z",
       "result_branch": "codex/pc1x-241-fun-gates",
-      "task_start_commit": "cd91ff0433bcf7cce538186b827e70c2996d18c3"
+      "task_start_commit": "cd91ff0433bcf7cce538186b827e70c2996d18c3",
+      "claim_commit": "294c15a70ca232504d0a386e332aaa1f35bd2bdd"
     }
   ]
 }

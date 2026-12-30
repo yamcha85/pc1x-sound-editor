@@ -938,6 +938,41 @@ class PrimaryLayerDecoder(LfoDecoder):
             "branch_activation": "unknown", "later_behavior": "unknown", "runtime_value": "unknown",
         }
 
+    def simulate_fun_gate_step(self, layer, number, state, input_a, input_b, input_b_low, held):
+        # C-PC1X-207: the two continuations use hysteresis and may copy all of B.
+        if type(number) is not int or not 1 <= number <= 4:
+            raise ValueError("FUN number must be an integer in 1..4")
+        if type(state) is not int or state not in (0, 1):
+            raise ValueError("FUN state must be 0 (low) or 1 (high)")
+        if any(type(value) is not int or not -32768 <= value <= 32767 for value in (input_a, input_b)):
+            raise ValueError("FUN inputs must be signed 16-bit integers")
+        if type(input_b_low) is not int or not 0 <= input_b_low <= 65535:
+            raise ValueError("FUN B low word must be an unsigned 16-bit integer")
+        if type(held) is not int or not 0 <= held <= 0xffffffff:
+            raise ValueError("FUN held value must be an unsigned 32-bit integer")
+        code = layer.get(f"fun{number}", {}).get("function_code")
+        if type(code) is not int or code not in (61, 63, 69):
+            raise ValueError("FUN simulation requires a present function 61, 63 or 69")
+        new_state = 1 if state == 0 and input_a >= 20480 else 0 if state == 1 and input_a <= 12288 else state
+        if code == 61:
+            copied = state == 0 and input_a >= 20480
+        elif code == 63:
+            copied = state == 1 or input_a >= 20480
+        else:
+            copied = state == 0 or input_a <= 12288
+        result = ((input_b & 0xffff) << 16 | input_b_low) if copied else held
+        high = result >> 16
+        return {
+            "fun": number, "function_code": code,
+            "assumption": "selected_continuation_runs_with_supplied_pointers_and_state",
+            "input_origin": "hypothetical", "input_words_signed": [input_a, input_b],
+            "input_b_low_word": input_b_low, "previous_state": state, "new_state": new_state,
+            "previous_accumulator": held, "copied_second_input": copied,
+            "result_accumulator": result, "result_high_word_signed": high - 65536 if high >= 32768 else high,
+            "result_low_word": result & 0xffff, "branch_activation": "unknown",
+            "later_behavior": "unknown", "runtime_value": "unknown",
+        }
+
     def simulate_fun61_initial(self, layer, number, input_a, input_b):
         # C-PC1X-167: only the high word of the initial write is resolved.
         if type(number) is not int or not 1 <= number <= 4:
@@ -1042,6 +1077,8 @@ def main():
                         help="simulate one function 22 update with hypothetical signed inputs and unsigned state")
     parser.add_argument("--fun-update", type=int, nargs=4, metavar=("FUN", "A", "B", "STATE"),
                         help="replay one verified FUN update with hypothetical signed inputs and unsigned state")
+    parser.add_argument("--fun-gate-step", type=int, nargs=6, metavar=("FUN", "MODE", "A", "B", "BLOW", "HELD"),
+                        help="simulate one function 61, 63 or 69 transition with explicit hypothetical state")
     parser.add_argument("--fun-step", type=int, nargs=5, metavar=("FUN", "STATE", "A", "B", "HELD"),
                         help="simulate one function 61 continuation; state 0=low, 1=high")
     root = Path.home() / "AppData/Local/Pc1xResearch"
@@ -1084,6 +1121,8 @@ def main():
             result["fun_lowpass_step_simulation"] = reader.simulate_fun22_step(result, *args.fun_lowpass_step)
         if args.fun_update is not None:
             result["fun_update_simulation"] = reader.simulate_fun_update(result, *args.fun_update)
+        if args.fun_gate_step is not None:
+            result["fun_gate_step_simulation"] = reader.simulate_fun_gate_step(result, *args.fun_gate_step)
         if args.fun_step is not None:
             result["fun_step_simulation"] = reader.simulate_fun61_step(result, *args.fun_step)
     except (OSError, ValueError) as error:
