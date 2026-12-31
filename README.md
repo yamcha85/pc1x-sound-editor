@@ -49,6 +49,8 @@ Preserve original data and backups. Do not send MIDI/SysEx, write Programs, inst
 
 ## Repository guide
 
+Find research by task ID or topic with `python tools/search_evidence.py FUN 61`. See the [search examples](docs/CONTRIBUTING-EN.md#find-research-evidence) for report searches and parameter lookups.
+
 - [`android/`](android/) — Android app and its development documentation.
 - [`tools/`](tools/) and [`tests/`](tests/) — offline research, validation and tests.
 - [`schemas/`](schemas/) and [`evidence/`](evidence/) — parameter models and evidence records.

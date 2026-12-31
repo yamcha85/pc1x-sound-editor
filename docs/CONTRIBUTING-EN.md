@@ -95,6 +95,18 @@ Replace both paths with local files. This route expects the specific OS 1.01 ima
 
 **Known reproduction gap:** the original provenance audit used the OS 2.02 update archive and two locally held, authorized Program captures, in addition to the tools in this repository. Those captures and the resulting detailed provenance JSON are not included. [PC1X-064](../coordination/results/PC1X-064/REPORT.md) documents the command and prerequisites. A contributor without equivalent lawful local inputs can run the synthetic tests and review the published aggregate evidence, but cannot fully reproduce that audit or the provenance-based example simply by cloning the repository. Do not substitute synthetic or PC2 data and present the result as equivalent PC1X evidence.
 
+## Find research evidence
+
+Run these commands from the repository root. The first two search task titles and evidence summaries in both queues. The third also searches tracked reports through Git. Terms are literal and case insensitive. Each result includes the task status and available report and manifest paths. The default limit is five.
+
+```sh
+python tools/search_evidence.py PC1X-242
+python tools/search_evidence.py FUN 61
+python tools/search_evidence.py routing FX --reports --limit 3
+```
+
+Open the report for the finding and its limits. Use the manifest to identify the tested revision and inputs. For a field by offset, OS or observed value, use `python tools/pc1x_evidence_index.py --help`. A completed task may document an unresolved question.
+
 ## Proposing a change
 
 Discuss substantial work in an issue before starting, and check existing pull requests and the [workboard](../coordination/WORKBOARD.md). Submit focused pull requests with the problem, approach, checks run, skips and remaining limitations. For research, state the instrument model, OS version, provenance, assumptions, control cases and whether evidence is synthetic, simulated or observed on hardware. English contributions are welcome even though much historical documentation is in Italian.
