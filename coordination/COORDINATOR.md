@@ -1,6 +1,6 @@
 # PC1X — Guida operativa del coordinatore
 
-Questa guida trasferisce il ruolo di responsabile tecnico, architetto, ricercatore e revisore del progetto. Il ruolo può essere svolto da qualunque agente incaricato dal proprietario, compreso Codex. Il repository privato [yamcha85/kurzweil-pc1x-research](https://github.com/yamcha85/kurzweil-pc1x-research) è la memoria condivisa del progetto.
+Questa guida descrive il ruolo del coordinatore tecnico. Il repository pubblico [PC1X Sound Editor](https://github.com/yamcha85/pc1x-sound-editor) raccoglie codice, documentazione e prove pubblicabili.
 
 ## Obiettivi e responsabilità
 

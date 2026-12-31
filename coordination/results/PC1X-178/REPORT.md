@@ -12,7 +12,7 @@
 
 ## Gate e artefatti
 
-- `python tools/run_task_checks.py --base f935bab850d2d69e459b7bdbd4b19458e2962d33`: **PASS 3/3**, metadata-only, checkout pulito su `c06528b980a00f717322595b7c8d5c7e68d73005`; JSON e entrambe le code passano. Full suite e Android **NOT RUN** per diff solo metadata. Log: `C:\Users\Giuseppe\AppData\Local\Temp\pc1x-checks-2kfsgh2x`.
+- `python tools/run_task_checks.py --base f935bab850d2d69e459b7bdbd4b19458e2962d33`: **PASS 3/3**, metadata-only, checkout pulito su `c06528b980a00f717322595b7c8d5c7e68d73005`; JSON e entrambe le code passano. Full suite e Android **NOT RUN** per diff solo metadata. Log: `%USERPROFILE%\AppData\Local\Temp\pc1x-checks-2kfsgh2x`.
 - Il replay dedicato e la verifica dei trace sono probe specifici offline, separati dal gate. Script, trace grezzi e log sono in `%LOCALAPPDATA%/Pc1xResearch/PC1X-178/`, esclusi da Git.
 - La raccomandazione di percorso critico è aggiornata in `coordination/PRODUCT-FOCUS-RECOMMENDATIONS.md`: non estendere questa radice senza un nuovo ancoraggio indipendente.
 

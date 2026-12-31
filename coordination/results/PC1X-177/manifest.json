@@ -33,7 +33,7 @@
     "gate_python": "550 tests, 2 skipped.",
     "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug and :app:assembleDebugAndroidTest.",
     "compose_runtime": "NOT RUN: adb devices -l returned no devices; AndroidTest APK compiled.",
-    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-17uy2d_i",
+    "gate_logs_local_only": "%USERPROFILE%\\AppData\\Local\\Temp\\pc1x-checks-17uy2d_i",
     "ci": "NOT RUN",
     "private_capture_access": "NOT RUN",
     "installation_midi_sysex_audio_or_physical_tests": "NOT RUN"
@@ -54,8 +54,8 @@
     {
       "path": "coordination/results/PC1X-177/REPORT.md",
       "storage": "git",
-      "bytes": 2029,
-      "sha256": "b6943a2d5e5eb22da9154932ffad686480a5837e56ccc0a5634f5c22841d6a9c"
+      "bytes": 2025,
+      "sha256": "178d7a1c39524dcc9aa58caa46a9130ccdca54bdb3b3bafc506542a8555fe014"
     },
     {
       "path": "coordination/reviews/PC1X-177.md",

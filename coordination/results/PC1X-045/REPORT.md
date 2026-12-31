@@ -8,7 +8,7 @@
 - Asset: `pc1x-next-v0.1.0-debug.apk` (9,750,537 byte)
 - SHA-256: `b3074405a7b00bcffaa560f20ce80ede5a9abe94d9ebfb2620c61d0b1bfc5f8c`
 - Package/version: `it.giuseppe.pc1xcontrol`, `0.1.0` / version code 1; min API 23, target API 35; firma debug.
-- Copia locale: `C:\Users\Giuseppe\Downloads\PC1X-Next\pc1x-next-v0.1.0-debug.apk`.
+- Copia locale: `%USERPROFILE%\Downloads\PC1X-Next\pc1x-next-v0.1.0-debug.apk`.
 
 La release è stata creata nel repository privato e l'asset è stato caricato via GitHub Releases. Il file non è stato aggiunto al repository sorgente. Il link richiede l'accesso GitHub al repository.
 
@@ -23,7 +23,7 @@ Ambiente: Windows, Android SDK sotto `%LOCALAPPDATA%\Android\Sdk`, Gradle wrappe
 
 ## Smoke test sul tablet
 
-Dispositivo Lenovo TB370FU, Android 15/API 35, collegato esclusivamente via ADB Wi-Fi (`192.168.1.79:45705`). APK e test APK installati con `adb install -r`; il test strumentale diretto è stato eseguito; l'app è stata poi avviata con `adb shell monkey -p it.giuseppe.pc1xcontrol 1`.
+Dispositivo Lenovo TB370FU, Android 15/API 35, collegato esclusivamente via ADB Wi-Fi (`TABLET_IP:DEBUG_PORT`). APK e test APK installati con `adb install -r`; il test strumentale diretto è stato eseguito; l'app è stata poi avviata con `adb shell monkey -p it.giuseppe.pc1xcontrol 1`.
 
 Verificato nella UI reale: avvio in `OFFLINE`, `No MIDI interface`, default `Stereo Grand`, navigazione al catalogo Advanced → Params, testo `READ ONLY · 56 CANDIDATE FIELDS · 0 EDITABLE`, identità Program e valori non osservati marcati UNKNOWN. Screenshot catturati sul tablet:
 

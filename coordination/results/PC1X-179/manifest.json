@@ -38,7 +38,7 @@
     "android": "PASS: :app:testDebugUnitTest, :app:assembleDebug and :app:assembleDebugAndroidTest.",
     "compose_runtime": "NOT RUN; no emulator or device test was requested or performed.",
     "ci": "NOT RUN.",
-    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\opencode\\pc1x-checks-0q4pvafe",
+    "gate_logs_local_only": "%USERPROFILE%\\AppData\\Local\\Temp\\opencode\\pc1x-checks-0q4pvafe",
     "independent_review": "NOT AVAILABLE; self-review only."
   },
   "limits": [
@@ -59,8 +59,8 @@
     {
       "path": "coordination/results/PC1X-179/REPORT.md",
       "storage": "git",
-      "bytes": 2539,
-      "sha256": "ea86958451b853f08c93a78d22d1b6d6674187d17c98054dfc4bc4fe97528430"
+      "bytes": 2535,
+      "sha256": "ffb33a0da375e21748d778cf305cfc1651f09cb5c0fb8141ec9fdcabe093edc9"
     },
     {
       "path": "coordination/reviews/PC1X-179.md",

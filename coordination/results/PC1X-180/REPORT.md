@@ -16,7 +16,7 @@
 - Dopo l’aggiornamento della consegna e della coda: gate metadata-only **PASS 3/3** (JSON e test delle due code); full suite e Android non rieseguiti perché il diff contiene solo metadati.
 - AndroidTest è stato compilato ma non eseguito; UI Compose runtime, CI, installazione, dispositivo e prove fisiche non sono stati usati. Nessun MIDI/SysEx outbound o scrittura.
 - Nessun revisore indipendente; accettazione limitata alla proiezione read-only. Il branch non è pubblicato e lo stato PR non è verificato.
-- Log gate locale: `C:\Users\Giuseppe\AppData\Local\Temp\pc1x-checks-ly4jiyx9`.
+- Log gate locale: `%USERPROFILE%\AppData\Local\Temp\pc1x-checks-ly4jiyx9`.
 
 La provenienza OS 1.01 è contesto firmware-derived del report, non prova dell’OS installato né dello stato corrente del Program. Significato sonoro, unità, dominio legale, compatibilità, scrivibilità e capacità di modifica rimangono UNKNOWN.
 

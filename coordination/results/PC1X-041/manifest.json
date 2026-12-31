@@ -170,7 +170,7 @@
       "merge_commit": "c6a3b3a4dcb5a6e9bc5de0b3a30dd575e317ade9",
       "host": "Windows 11",
       "gradle": "8.9",
-      "android_sdk": "C:\\Users\\Giuseppe\\AppData\\Local\\Android\\Sdk",
+      "android_sdk": "%USERPROFILE%\\AppData\\Local\\Android\\Sdk",
       "command": ":app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon",
       "result": "pass",
       "gradle_jvm": {
@@ -310,8 +310,8 @@
     {
       "path": "coordination/results/PC1X-041/REPORT.md",
       "storage": "git",
-      "size_bytes": 20632,
-      "sha256": "eb981cde1592411d8a246f317af3466c84472eda93842e1e7f83b848b425fea4"
+      "size_bytes": 20447,
+      "sha256": "81f3cb7fd251b77b79f3aee11398b48dcb4e2f9d21f513f470e073bfbcac45a3"
     },
     {
       "path": "android/app/build/outputs/apk/debug/app-debug.apk",
@@ -501,7 +501,7 @@
       "model": "Lenovo TB370FU",
       "android": "15",
       "api": 35,
-      "connection": "ADB Wi-Fi (192.168.1.79:45705)",
+      "connection": "ADB Wi-Fi (TABLET_IP:DEBUG_PORT)",
       "debug_apk_installed": true,
       "android_test_apk_installed": true,
       "instrumentation": {

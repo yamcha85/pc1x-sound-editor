@@ -22,8 +22,8 @@
     },
     {
       "path": "logs/final-gradle-and-tablet.log",
-      "bytes": 6179,
-      "sha256": "36b36962858f4d1104b3d85ea9139da2a47c488823aeb32a26b4860fb6f0034e"
+      "bytes": 6175,
+      "sha256": "8c19b6633a896c11a7a5103da59f827789bf175a556f2a8d5818f7483c6a8623"
     },
     {
       "path": "logs/gradle-build.log",
@@ -37,18 +37,18 @@
     },
     {
       "path": "logs/tablet-instrumentation-final.log",
-      "bytes": 8920,
-      "sha256": "6126f3c8b7c7ad519e6e502810f00e45a8b4a335addb23199f823632b198b39e"
+      "bytes": 8916,
+      "sha256": "023c65557bdb19d867b4ec53e222a029d6b52486ad2d1a95d3f465e3af8971a5"
     },
     {
       "path": "logs/tablet-instrumentation.log",
-      "bytes": 6872,
-      "sha256": "0f0ccadc93b4781b5283d8e23f0b0c351cf337266c7bd5e35476a257fb5c47f6"
+      "bytes": 6868,
+      "sha256": "fb289b9dac88b173c930bb0f792e3af8f9d1c725906db561dba41d1a957b0318"
     },
     {
       "path": "REPORT.md",
-      "bytes": 3589,
-      "sha256": "39898b3acb6ccdff43d6e59568c4edb35af9e35f29d40a564b57566ebdc3e529"
+      "bytes": 3587,
+      "sha256": "daefba4bbde67768bc8f8ed3c9020bca06c03a47835af02549e917f4b928b102"
     },
     {
       "path": "screenshots/tablet-browser-landscape.png",
@@ -72,8 +72,8 @@
     },
     {
       "path": "USER-INSTALL.md",
-      "bytes": 1419,
-      "sha256": "bfe2bc944e9c92994dcedb460f8f6e81ea698185033a513cf4bd061e1b5eb14f"
+      "bytes": 1425,
+      "sha256": "698fad2be92b8a06d89cb0eb89e65037f7773206c85af515e4262c826ccf3dfd"
     }
   ],
   "release": {
@@ -82,7 +82,7 @@
     "bytes": 9750537,
     "sha256": "b3074405a7b00bcffaa560f20ce80ede5a9abe94d9ebfb2620c61d0b1bfc5f8c",
     "download_sha256_verified": true,
-    "local_copy": "C:\\Users\\Giuseppe\\Downloads\\PC1X-Next\\pc1x-next-v0.1.0-debug.apk"
+    "local_copy": "%USERPROFILE%\\Downloads\\PC1X-Next\\pc1x-next-v0.1.0-debug.apk"
   },
   "safety": {
     "midi_tx": false,

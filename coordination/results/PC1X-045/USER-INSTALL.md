@@ -20,9 +20,9 @@ Per installare e avviare usando ADB Wi-Fi già associato:
 
 ```powershell
 adb devices -l
-adb -s 192.168.1.79:45705 install -r .\pc1x-next-v0.1.0-debug.apk
-adb -s 192.168.1.79:45705 shell monkey -p it.giuseppe.pc1xcontrol 1
-adb -s 192.168.1.79:45705 logcat -s PC1X-MIDI
+adb -s TABLET_IP:DEBUG_PORT install -r .\pc1x-next-v0.1.0-debug.apk
+adb -s TABLET_IP:DEBUG_PORT shell monkey -p it.giuseppe.pc1xcontrol 1
+adb -s TABLET_IP:DEBUG_PORT logcat -s PC1X-MIDI
 ```
 
 Al primo avvio offline aspettarsi `OFFLINE` e `No MIDI interface`; l'app non dovrebbe chiedere accesso USB/MIDI a freddo. Per questo collaudo non collegare l'interfaccia MIDI: il browser Program è una selezione locale e non cambia i suoni della tastiera. Le schermate parametri sono read-only. Questa build non abilita una scrittura di Program PC1X.

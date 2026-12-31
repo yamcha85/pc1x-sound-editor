@@ -54,13 +54,13 @@
       "sha256": "29c1c9a641fa4ca4f30147efb01001eb15f2792587764494ed8fbef95d0737c3"
     },
     {
-      "path": "C:/Users/Giuseppe/Downloads/PC1X-Next/pc1x-next-v0.1.0-debug-r3-20261121.apk",
+      "path": "%USERPROFILE%/Downloads/PC1X-Next/pc1x-next-v0.1.0-debug-r3-20261121.apk",
       "storage": "local_only",
       "bytes": 9761199,
       "sha256": "29c1c9a641fa4ca4f30147efb01001eb15f2792587764494ed8fbef95d0737c3"
     },
     {
-      "path": "C:/Users/Giuseppe/AppData/Local/Temp/pc1x-next-v0.1.0-debug-r3-20261121-verify.apk",
+      "path": "%USERPROFILE%/AppData/Local/Temp/pc1x-next-v0.1.0-debug-r3-20261121-verify.apk",
       "storage": "local_only",
       "bytes": 9761199,
       "sha256": "29c1c9a641fa4ca4f30147efb01001eb15f2792587764494ed8fbef95d0737c3"

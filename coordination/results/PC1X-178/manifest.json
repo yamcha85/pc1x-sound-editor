@@ -42,7 +42,7 @@
     "gate_checks": "metadata-json PASS; coordination-queue PASS 3 tests; coordinator-queue PASS 4 tests.",
     "full_suite": "NOT RUN (metadata-only diff).",
     "android": "NOT RUN (metadata-only diff).",
-    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-2kfsgh2x",
+    "gate_logs_local_only": "%USERPROFILE%\\AppData\\Local\\Temp\\pc1x-checks-2kfsgh2x",
     "private_inputs": "NOT PUBLISHED; reused only from local-only artifacts listed below.",
     "hardware_midi_sysex_audio_or_installation": "NOT RUN"
   },
@@ -204,8 +204,8 @@
     {
       "path": "coordination/results/PC1X-178/REPORT.md",
       "storage": "git",
-      "bytes": 2604,
-      "sha256": "5dc6d2d80020abcd9ecb5d9e021520683a2a7b6f2cf49abb30c44268128bb007"
+      "bytes": 2600,
+      "sha256": "7ef14042db614d00c03618471c70256c20bccb7342b190db2f3ef37293787eab"
     },
     {
       "path": "coordination/reviews/PC1X-178.md",

@@ -149,7 +149,7 @@
     "skipped": 0,
     "full_suite": "NOT RUN (metadata-only diff)",
     "android": "NOT RUN (metadata-only diff)",
-    "logs": "local_only; C:/Users/Giuseppe/AppData/Local/Temp/pc1x-checks-2qv9iycv",
+    "logs": "local_only; %USERPROFILE%/AppData/Local/Temp/pc1x-checks-2qv9iycv",
     "post_recording_gate": "Rerun after committing this recorded result; final summary reported at handoff"
   }
 }

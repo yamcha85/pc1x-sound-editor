@@ -43,7 +43,7 @@
     "compose_runtime": "NOT RUN; AndroidTest compilation is not execution.",
     "ci": "NOT RUN.",
     "hardware_midi_audio": "NOT USED.",
-    "gate_logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-ly4jiyx9",
+    "gate_logs_local_only": "%USERPROFILE%\\AppData\\Local\\Temp\\pc1x-checks-ly4jiyx9",
     "independent_review": "NOT AVAILABLE; self-review only."
   },
   "limits": [
@@ -65,8 +65,8 @@
     {
       "path": "coordination/results/PC1X-180/REPORT.md",
       "storage": "git",
-      "bytes": 2968,
-      "sha256": "a88bf11ac887dfaa4d13510ddf8d765510df5a2457f994d72fa00460d3121848"
+      "bytes": 2964,
+      "sha256": "085b9a0918f0ea8240268ecdca27e0b04a0ce8639fb5bc0b74baedd5578e1250"
     },
     {
       "path": "coordination/reviews/PC1X-180.md",

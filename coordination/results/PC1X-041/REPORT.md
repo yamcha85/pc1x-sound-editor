@@ -127,7 +127,7 @@ La sola modifica di codice aggiunta in questo riesame è il test della coda coor
 | `python tools/generate_android_parameter_catalog.py --check` | PASS |
 | `python -m compileall -q viewer tools` | PASS |
 | `git diff --check` | PASS |
-| `:app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon` — Android SDK da `C:\Users\Giuseppe\AppData\Local\Android\Sdk`, Gradle 8.9 | BUILD SUCCESSFUL; 117 test JVM, 0 fallimenti/errori, 32 skip; 73 task up-to-date alla seconda build |
+| `:app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon` — Android SDK da `%USERPROFILE%\AppData\Local\Android\Sdk`, Gradle 8.9 | BUILD SUCCESSFUL; 117 test JVM, 0 fallimenti/errori, 32 skip; 73 task up-to-date alla seconda build |
 | Android instrumentation via ADB Wi-Fi | Lenovo TB370FU, Android 15/API 35: 25/25 test passati |
 
 I test sul tablet hanno coperto browser, orientamento portrait/landscape, navigazione, ricerca e dettaglio layer nel catalogo, stato read-only, proposta JSON non valida e sessione sintetica offline. Il roundtrip SAF è stato ripetuto sul build aggiornato: `CreateDocument` ha salvato `pc1x-041-registry-verification.json` in Download; `OpenDocument` ha ricaricato lo stesso file e l'app ha mostrato `File loaded locally`. L'esportazione contiene 56 record, 7.194 byte, SHA-256 `7263262bfe5d2031615244cb61248c98d395b825c565a785de29c6903bda8734`. La copia locale è conservata in `saf-roundtrip-export.json`; il file temporaneo sul tablet è stato rimosso.

@@ -45,13 +45,13 @@
       "result": "PASS 3/3; metadata-only; full-suite NOT RUN; Android NOT RUN.",
       "head": "138d33931dafd0d0153ebf93ee09c5727609db9e",
       "working_tree": "dirty=false",
-      "logs": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-thk9xxl9"
+      "logs": "%USERPROFILE%\\AppData\\Local\\Temp\\pc1x-checks-thk9xxl9"
     },
     "full_suite": "NOT RUN: focused metadata/documentation path.",
     "android": "NOT RUN: no application changes.",
     "runtime_firmware_emulation_device": "NOT USED.",
     "hardware_midi_audio": "NOT USED.",
-    "private_gate_logs": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-c9r6mptr"
+    "private_gate_logs": "%USERPROFILE%\\AppData\\Local\\Temp\\pc1x-checks-c9r6mptr"
   },
   "limits": [
     "The association of the Shape 20 selector with the corresponding record is archived runtime evidence for OS 2.02; OS 1.01 was checked statically only.",

@@ -15,7 +15,7 @@
 Da `android/`:
 
 ```powershell
-$env:ANDROID_HOME='C:\Users\Giuseppe\AppData\Local\Android\Sdk'
+$env:ANDROID_HOME='%USERPROFILE%\AppData\Local\Android\Sdk'
 .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
 $env:ANDROID_SERIAL='adb-HA1Z9LLX-wGg4OB._adb-tls-connect._tcp'
 .\gradlew.bat :app:connectedDebugAndroidTest

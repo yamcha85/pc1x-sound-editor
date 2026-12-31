@@ -38,8 +38,8 @@
     {
       "path": "coordination/results/PC1X-241/REPORT.md",
       "storage": "git",
-      "bytes": 6658,
-      "sha256": "9c844535956ef5aa41cfe4a4f527c7206b534944162d658475cf6d1d3d68ca93"
+      "bytes": 6654,
+      "sha256": "690a47c79973ad8c88d040ac7941d401003e82b35847ec36fdd07acfa50ad1db"
     },
     {
       "path": "tools/decode_pc1x_layer_firmware.py",

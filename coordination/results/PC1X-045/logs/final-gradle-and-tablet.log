@@ -109,7 +109,7 @@ FAILURE: Build failed with an exception.
 
 * What went wrong:
 Execution failed for task ':app:connectedDebugAndroidTest'.
-> There were failing tests. See the report at: file:///C:/Users/Giuseppe/Documents/ChatGPT/Kurz/kurzweil-pc1x-research-agent/android/app/build/reports/androidTests/connected/debug/index.html
+> There were failing tests. See the report at: file:///%USERPROFILE%/Documents/ChatGPT/Kurz/kurzweil-pc1x-research-agent/android/app/build/reports/androidTests/connected/debug/index.html
 
 * Try:
 > Run with --stacktrace option to get the stack trace.

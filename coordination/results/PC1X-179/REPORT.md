@@ -15,7 +15,7 @@
 - Schema Draft 2020-12: PASS, inclusi casi negativi per valori semantici, contesto OS e capability di scrittura.
 - `python tools/run_task_checks.py --base a0a762b17a1fb308da79916c144e5d571c6bc37a`: **PASS 12/12**, full scope, `dirty=false`, su `18bd797c3baaa34a39a8573ec55cac144194b89f`; Python **554 test, 2 skip**. Android **PASS** (`testDebugUnitTest`, `assembleDebug`, `assembleDebugAndroidTest`).
 - UI Compose runtime, CI, Program/dump reale, installazione e prove su hardware non eseguiti. Nessuna review indipendente; branch non pubblicato, stato PR non verificato.
-- Log gate locale: `C:\Users\Giuseppe\AppData\Local\Temp\opencode\pc1x-checks-0q4pvafe`.
+- Log gate locale: `%USERPROFILE%\AppData\Local\Temp\opencode\pc1x-checks-0q4pvafe`.
 
 Questo export rende machine-readable byte già osservabili, ma non aggiunge semantica, dominio, compatibilità, scrivibilità o editing. I 56 candidati restano read-only; nessun input proprietario è stato usato.
 

@@ -35,7 +35,7 @@
     "gate_working_tree": "dirty=false",
     "python_tests": "PASS; tests=554; skipped=2.",
     "android": "PASS :app:testDebugUnitTest, :app:assembleDebug, :app:assembleDebugAndroidTest. No emulator or device run.",
-    "logs_local_only": "C:\\Users\\Giuseppe\\AppData\\Local\\Temp\\pc1x-checks-t8w9na7g",
+    "logs_local_only": "%USERPROFILE%\\AppData\\Local\\Temp\\pc1x-checks-t8w9na7g",
     "android_sdk_environment": "ANDROID_HOME set for the gate process only; no local.properties committed."
   },
   "limits": [

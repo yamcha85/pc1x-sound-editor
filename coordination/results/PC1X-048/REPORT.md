@@ -26,7 +26,7 @@ Resta non eseguita la verifica interattiva richiesta dalla review: `adb devices 
 - APK r3 installato: `pc1x-next-v0.1.0-debug-r3-20261121.apk`, SHA-256 `29C1C9A641FA4CA4F30147EFB01001EB15F2792587764494ED8FBEF95D0737C3`; schermata About riporta source commit `49ad34fd930b`.
 
 ### Build e regressioni
-- Da `android/`: `$env:ANDROID_HOME='C:\Users\Giuseppe\AppData\Local\Android\Sdk'; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` — **BUILD SUCCESSFUL**. JUnit XML: 128 test, 0 failure, 0 error, 32 skipped. Output: `tablet-qa-gradle.log`.
+- Da `android/`: `$env:ANDROID_HOME='%USERPROFILE%\AppData\Local\Android\Sdk'; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` — **BUILD SUCCESSFUL**. JUnit XML: 128 test, 0 failure, 0 error, 32 skipped. Output: `tablet-qa-gradle.log`.
 - Da root: `python -m unittest tests.test_external_patch_schema_prompt_parity` — **1 test passato**.
 - `:app:connectedDebugAndroidTest`: il primo tentativo con due seriali ADB riferiti allo stesso tablet ha completato i 30 testcase ma Gradle non ha ricevuto il risultato UTP. Ripetendo con il solo seriale mDNS, Gradle è terminato **BUILD SUCCESSFUL**: 30 test, 0 failure, 0 skipped (`tablet-connected-android-test-retry.log`). L APK r3 è stato reinstallato e riavviato dopo la suite.
 

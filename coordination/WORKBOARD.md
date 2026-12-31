@@ -4,4 +4,6 @@ Le sole fonti degli stati sono [queue.json](queue.json) e [coordinator-queue.jso
 
 Priorità della [missione V3](../docs/SOUND-DESIGN-MISSION.md): catalogo, editor tablet, editing verificato, JSON, hardware autorizzato.
 
-[Storico delle revisioni e riferimenti CI](https://github.com/yamcha85/kurzweil-pc1x-research/blob/c088bee132afd1d95c084e91cb2ba7a7535767d9/coordination/WORKBOARD.md). I report e le review individuali restano nei percorsi originali. Accepted non equivale a verifica hardware.
+Per trovare report e manifest per argomento, esegui `python tools/search_evidence.py FUN 61` dalla radice. Per lo stato delle attività aperte usa `python tools/coordination_snapshot.py`.
+
+[Storico delle revisioni e riferimenti CI](https://github.com/yamcha85/pc1x-sound-editor/blob/c088bee132afd1d95c084e91cb2ba7a7535767d9/coordination/WORKBOARD.md). Le verifiche hardware sono indicate nei singoli report.

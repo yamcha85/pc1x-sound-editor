@@ -4,7 +4,7 @@
 
 Pubblicata la nuova release privata [pc1x-next-v0.1.0-debug-r3-20261121](https://github.com/yamcha85/kurzweil-pc1x-research/releases/tag/pc1x-next-v0.1.0-debug-r3-20261121), con asset `pc1x-next-v0.1.0-debug-r3-20261121.apk`. La release r2 resta invariata e il testo della r3 chiarisce che la schermata A/B è preparatoria, non trasferisce Program e non invia MIDI/SysEx.
 
-L'asset è stato riscaricato tramite l'API GitHub Release e verificato contro l'APK di build: **9.761.199 byte** e SHA-256 `29C1C9A641FA4CA4F30147EFB01001EB15F2792587764494ED8FBEF95D0737C3` corrispondono esattamente. Copia di distribuzione locale: `C:\Users\Giuseppe\Downloads\PC1X-Next\pc1x-next-v0.1.0-debug-r3-20261121.apk`.
+L'asset è stato riscaricato tramite l'API GitHub Release e verificato contro l'APK di build: **9.761.199 byte** e SHA-256 `29C1C9A641FA4CA4F30147EFB01001EB15F2792587764494ED8FBEF95D0737C3` corrispondono esattamente. Copia di distribuzione locale: `%USERPROFILE%\Downloads\PC1X-Next\pc1x-next-v0.1.0-debug-r3-20261121.apk`.
 
 ## Provenienza e verifiche
 
