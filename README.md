@@ -41,6 +41,8 @@ Configure the Android SDK in Android Studio or through your environment. The deb
 
 The repository also contains Python research and validation tools in [`tools/`](tools/) and tests in [`tests/`](tests/). Project maintainers use `python tools/run_task_checks.py` as the local delivery gate; full checks require Python dependencies `capstone` and `jsonschema`, as well as the Android toolchain. Missing private inputs and skipped checks should be reported explicitly.
 
+For a step-by-step development and research handoff, including synthetic tests, local firmware inputs, and known reproduction gaps, see the [English contributor guide](docs/CONTRIBUTING-EN.md).
+
 ## Hardware and research safety
 
 Preserve original data and backups. Do not send MIDI/SysEx, write Programs, install an APK, flash firmware or perform physical tests as part of this project without the owner's specific consent for the operation. Do not submit proprietary firmware, ROMs, raw SysEx dumps, private captures, commercial audio, credentials or other secrets to GitHub. Share permitted documentation, synthetic fixtures, hashes and appropriately scoped findings instead.

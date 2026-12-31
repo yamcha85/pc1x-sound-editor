@@ -1,0 +1,49 @@
+# Contributor quick start
+
+Thank you for helping with PC1X Sound Editor. The [README](../README.md) describes the goal, current limitations and ways to contribute. This guide helps a new contributor build the project and understand which research can be reproduced without private material.
+
+## Work that needs no instrument or firmware
+
+Clone the repository, install Python 3.12, Git, JDK 17 or newer, and Android SDK 35. From the repository root, create a Python virtual environment and install the research dependencies:
+
+```sh
+python -m venv .venv
+# macOS / Linux
+. .venv/bin/activate
+python -m pip install capstone jsonschema
+```
+
+On Windows PowerShell, activate it with `.\.venv\Scripts\Activate.ps1` instead. For example, Python 3.12, Capstone 5.0.9 and jsonschema 4.25.1 were used for the focused synthetic tests below; other versions are not guaranteed to produce identical results.
+
+Run these tests from the repository root:
+
+```sh
+python -m unittest tests.test_pc1x_object_provenance tests.test_pc1x_cpu32_audit -q
+python -m tools.decode_pc1x_layer_firmware --help
+```
+
+The focused tests use synthetic inputs; the help command does not load a firmware image. The full Python suite is `python -m unittest discover -s tests -q`. Some tests depend on local private fixtures and may be skipped. Record skipped tests and their reasons instead of treating them as passed evidence.
+
+Build the Android app from `android/` using `./gradlew testDebugUnitTest assembleDebug` on macOS/Linux or `.\gradlew.bat testDebugUnitTest assembleDebug` in PowerShell. The [Android README](../android/README.md) contains further details. The maintainer gate, `python tools/run_task_checks.py` from the root, runs the full checks, including Android with Gradle's `--offline` option; Gradle dependencies must already be cached. A successful build is not a hardware test.
+
+## Firmware research: inputs and limits
+
+Do not commit firmware, ROM images, raw SysEx, private captures, proprietary audio, credentials or other people's data. Keep inputs and generated research evidence outside the checkout. The project already contains decoders, synthetic fixtures, schemas, aggregate findings and reports that contributors can use without sharing proprietary material.
+
+The existing OS 1.01 research used an official PC1X update package and a locally decoded image. Its provenance, image SHA-256, interpretation and limitations are documented in [PC1X-153](../coordination/results/PC1X-153/REPORT.md); the report links the manufacturer's historical download. Availability and rights to use a package must be checked by the contributor. **Do not install or transmit the update.** A firmware image from another model or OS version is not interchangeable evidence.
+
+The layer decoder accepts explicit paths instead of relying on the original researcher's machine:
+
+```sh
+python -m tools.decode_pc1x_layer_firmware 81 1 --image /path/to/local/firmware.bin --provenance /path/to/local/object-provenance.json
+```
+
+Replace both paths with local files. The decoder expects the specific OS 1.01 image and a compatible provenance JSON; an update archive is not the decoded image. See `--help` and the [layer decoder source](../tools/decode_pc1x_layer_firmware.py). Its output is an offline interpretation, not a verified instrument state or permission to write a Program.
+
+**Known reproduction gap:** the original provenance audit used the OS 2.02 update archive and two locally held, authorized Program captures, in addition to the tools in this repository. Those captures and the resulting detailed provenance JSON are not included. [PC1X-064](../coordination/results/PC1X-064/REPORT.md) documents the command and prerequisites. A contributor without equivalent lawful local inputs can run the synthetic tests and review the published aggregate evidence, but cannot fully reproduce that audit or the decoder example simply by cloning the repository. Do not substitute synthetic or PC2 data and present the result as equivalent PC1X evidence.
+
+## Proposing a change
+
+Discuss substantial work in an issue before starting, and check existing pull requests and the [workboard](../coordination/WORKBOARD.md). Submit focused pull requests with the problem, approach, checks run, skips and remaining limitations. For research, state the instrument model, OS version, provenance, assumptions, control cases and whether evidence is synthetic, simulated or observed on hardware. English contributions are welcome even though much historical documentation is in Italian.
+
+Unverified fields remain read-only. Physical tests, MIDI/SysEx transmission, installing builds and writing to the instrument require the project owner's specific consent for each operation. Follow [AGENTS.md](../AGENTS.md) when working as an automated agent and the [mission](SOUND-DESIGN-MISSION.md) for product priorities.
