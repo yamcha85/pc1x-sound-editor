@@ -6,7 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
-from tools.decode_pc1x_lfo_firmware import LfoDecoder
+from tools.decode_pc1x_lfo_firmware import LfoDecoder, add_layout_options
 from tools.pc1x_discovery.cpu32_trace import Image
 from tools.pc1x_discovery.pc1x_rom_loader import scan_region
 from tools.verify_program_identity import verified_program
@@ -1083,12 +1083,15 @@ def main():
                         help="simulate one function 61 continuation; state 0=low, 1=high")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
-    parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
+    add_layout_options(parser, root)
     args = parser.parse_args()
+    if args.factory_only and args.program_file is not None:
+        parser.error("--program-file requires provenance")
     if args.fun_b_low is not None and args.fun_simulate is None:
         parser.error("--fun-b-low requires --fun-simulate for function 55")
     try:
-        reader = PrimaryLayerDecoder(args.image.read_bytes(), args.provenance.read_bytes())
+        provenance = None if args.factory_only else args.provenance.read_bytes()
+        reader = PrimaryLayerDecoder(args.image.read_bytes(), provenance)
         if args.program_file is not None:
             if args.program is not None:
                 parser.error("Use a Program number or --program-file")

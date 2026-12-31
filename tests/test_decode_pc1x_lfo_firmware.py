@@ -20,6 +20,22 @@ from tools.decode_pc1x_lfo_firmware import LfoDecoder, _decode_fun, _decode_tag,
 
 
 class LfoDecoderTest(unittest.TestCase):
+    def test_factory_only_rejects_unverified_image(self):
+        with self.assertRaisesRegex(ValueError, "PC1X-153"):
+            PrimaryLayerDecoder(b"wrong image", None)
+
+    def test_factory_only_rejects_external_program(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        from unittest.mock import patch
+        from tools.decode_pc1x_layer_firmware import main
+
+        args = ["decoder", "1", "--factory-only", "--program-file", "external.syx"]
+        errors = StringIO()
+        with patch("sys.argv", args), redirect_stderr(errors), self.assertRaises(SystemExit):
+            main()
+        self.assertIn("--program-file requires provenance", errors.getvalue())
+
     def test_fun_gate_step_preserves_hysteresis_and_full_word_copy(self):
         reader = object.__new__(PrimaryLayerDecoder)
         cases = ((0, 20479, 0x12345678, 0x87654321, 0), (0, 20480, 0x87654321, 0x12345678, 1),

@@ -88,14 +88,33 @@ def _decode_fun(raw, functions):
     }
 
 
+# PC1X-064 widths restricted to tags present in the pinned Primary bank.
+PRIMARY_WIDTHS = {
+    16: (8, 9, 32, 33, 34, 35, 39, 80, 81, 82),
+    8: (16, 17, 20, 21, 104, 105, 106),
+    4: (24, 25, 26, 27),
+    32: (64, 65),
+}
+
+
+def add_layout_options(parser, root):
+    layout = parser.add_mutually_exclusive_group()
+    layout.add_argument("--factory-only", action="store_true",
+                        help="Use the published Primary layout for the pinned OS 1.01 image")
+    layout.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
+
+
 class LfoDecoder:
     """C-PC1X-117 through 121. LFO2 values describe the shared branch only."""
 
     def __init__(self, data, provenance):
         if hashlib.sha256(data).hexdigest() != FACTORY_101_SHA256:
             raise ValueError("Expected PC1X-153 OS 1.01 image")
-        loader = verify_provenance(provenance)["details"]["native_loader"]
-        sizes = {int(tag): width for tag, width in loader["initialized_tag_sizes"].items()}
+        if provenance is None:
+            sizes = {tag: width for width, tags in PRIMARY_WIDTHS.items() for tag in tags}
+        else:
+            loader = verify_provenance(provenance)["details"]["native_loader"]
+            sizes = {int(tag): width for tag, width in loader["initialized_tag_sizes"].items()}
         records = primary_records(data)
         self.program_names = tuple(name.decode("ascii") for name in records)
         self.program_controls = [{} for _ in records]
@@ -152,10 +171,11 @@ def main():
     parser.add_argument("--fun", action="store_true", help="Include FUN1 through FUN4")
     root = Path.home() / "AppData/Local/Pc1xResearch"
     parser.add_argument("--image", type=Path, default=root / "PC1X-153/firmware.bin")
-    parser.add_argument("--provenance", type=Path, default=root / "PC1X-064/object-provenance-final.json")
+    add_layout_options(parser, root)
     args = parser.parse_args()
     try:
-        decoder = LfoDecoder(args.image.read_bytes(), args.provenance.read_bytes())
+        provenance = None if args.factory_only else args.provenance.read_bytes()
+        decoder = LfoDecoder(args.image.read_bytes(), provenance)
         result = decoder.decode(args.program, args.layer, include_fun=args.fun)
     except (OSError, ValueError) as error:
         parser.error(str(error))

@@ -72,31 +72,16 @@ print("Verified local research image written; keep it private.")
 
 The snippet rejects a different archive or image and refuses to overwrite an existing output. It does not create the separate provenance JSON needed by the layer decoder. The reported hash identifies this research input; it does not prove which OS is installed on a particular instrument.
 
-### Check the Primary bank without personal captures
+### Inspect factory Programs without personal captures
 
-Run this example in a Python shell started from the repository root. Replace the path with your local image. The example uses the block widths observed in the Primary bank, based on the PC1X-064 layout. It checks the structure of the pinned OS 1.01 image only.
+From the repository root, use the local image reconstructed above. Both commands check the OS 1.01 image hash and use the published Primary block widths. Program 81, layer 1 is an example.
 
-```python
-from pathlib import Path
-from hashlib import sha256
-from tools.decode_pc1x_lfo_firmware import FACTORY_101_SHA256, _layers
-from tools.pc1x_discovery.preset_alignment import primary_records
-
-image = Path(r"/path/to/new-firmware.bin").read_bytes()
-if sha256(image).hexdigest() != FACTORY_101_SHA256:
-    raise ValueError("Expected the PC1X-153 image")
-widths = {
-    16: (8, 9, 32, 33, 34, 35, 39, 80, 81, 82),
-    8: (16, 17, 20, 21, 104, 105, 106),
-    4: (24, 25, 26, 27),
-    32: (64, 65),
-}
-sizes = {tag: width for width, tags in widths.items() for tag in tags}
-programs = primary_records(image)
-print(len(programs), sum(len(_layers(record, sizes)) for record in programs.values()))
+```sh
+python -m tools.decode_pc1x_layer_firmware 81 1 --image /path/to/new-firmware.bin --factory-only
+python -m tools.decode_pc1x_lfo_firmware 81 1 --image /path/to/new-firmware.bin --factory-only --fun
 ```
 
-Expected output is `128 416` (Programs and layers). For a first contribution, try adding a synthetic test for a truncated block in [the layer tests](../tests/test_decode_pc1x_lfo_firmware.py). Check existing cases first.
+The layer reader returned identical results for all 416 layers across 128 Primary Programs when compared with the PC1X-064 provenance route. Use the provenance route below for external Program files and the original audit.
 
 ### Run the full layer decoder with provenance
 
@@ -106,9 +91,9 @@ The layer decoder accepts explicit paths instead of relying on the original rese
 python -m tools.decode_pc1x_layer_firmware 81 1 --image /path/to/local/firmware.bin --provenance /path/to/local/object-provenance.json
 ```
 
-Replace both paths with local files. The decoder expects the specific OS 1.01 image and a compatible provenance JSON; an update archive is not the decoded image. See `--help` and the [layer decoder source](../tools/decode_pc1x_layer_firmware.py). Its output is an offline interpretation, not a verified instrument state or permission to write a Program.
+Replace both paths with local files. This route expects the specific OS 1.01 image and a compatible provenance JSON; an update archive is not the decoded image. See `--help` and the [layer decoder source](../tools/decode_pc1x_layer_firmware.py). Its output is an offline interpretation, not a verified instrument state or permission to write a Program.
 
-**Known reproduction gap:** the original provenance audit used the OS 2.02 update archive and two locally held, authorized Program captures, in addition to the tools in this repository. Those captures and the resulting detailed provenance JSON are not included. [PC1X-064](../coordination/results/PC1X-064/REPORT.md) documents the command and prerequisites. A contributor without equivalent lawful local inputs can run the synthetic tests and review the published aggregate evidence, but cannot fully reproduce that audit or the decoder example simply by cloning the repository. Do not substitute synthetic or PC2 data and present the result as equivalent PC1X evidence.
+**Known reproduction gap:** the original provenance audit used the OS 2.02 update archive and two locally held, authorized Program captures, in addition to the tools in this repository. Those captures and the resulting detailed provenance JSON are not included. [PC1X-064](../coordination/results/PC1X-064/REPORT.md) documents the command and prerequisites. A contributor without equivalent lawful local inputs can run the synthetic tests and review the published aggregate evidence, but cannot fully reproduce that audit or the provenance-based example simply by cloning the repository. Do not substitute synthetic or PC2 data and present the result as equivalent PC1X evidence.
 
 ## Proposing a change
 
