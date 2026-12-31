@@ -80,4 +80,4 @@ print('distribution',dict(sorted(c.items())))
 
 ## Verifica
 
-Gate in attesa.
+Gate completo PASS 12/12 sul commit `02ec8139ade0560ce06cf20e6065b2e447ebd792`: 632 test Python, 2 saltati, Android PASS. Log locali: `C:\Users\Giuseppe\AppData\Local\Temp\pc1x-checks-lhdcce8e`. Nessuna prova fisica.

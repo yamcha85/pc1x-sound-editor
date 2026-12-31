@@ -24,7 +24,8 @@
     "firmware_comparison": "24 synthetic cases PASS",
     "corpus": "416 layers PASS",
     "cli": "3 positive and 2 invalid PASS",
-    "gate": "PENDING"
+    "gate": "PASS 12/12; 632 Python tests, 2 skipped; Android PASS",
+    "tested_source": "02ec8139ade0560ce06cf20e6065b2e447ebd792"
   },
   "artifact_hashing": "SHA-256 of LF-normalized content",
   "artifacts": [
@@ -37,8 +38,8 @@
     {
       "path": "coordination/results/PC1X-241/REPORT.md",
       "storage": "git",
-      "bytes": 6457,
-      "sha256": "4560edad4d67a294b20f669c6a9cc8022a27e85d1b1e217968ff2981b1bd7907"
+      "bytes": 6658,
+      "sha256": "9c844535956ef5aa41cfe4a4f527c7206b534944162d658475cf6d1d3d68ca93"
     },
     {
       "path": "tools/decode_pc1x_layer_firmware.py",

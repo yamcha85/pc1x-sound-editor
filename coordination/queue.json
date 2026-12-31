@@ -5500,7 +5500,7 @@
       "id": "PC1X-241",
       "title": "Simulazione FUN con stato e soglie",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "C-PC1X-207",
         "PC1X-240"
@@ -5510,10 +5510,16 @@
       "result_dir": "coordination/results/PC1X-241",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-30T13:25:33Z",
-      "updated_at_utc": "2026-12-30T13:25:33Z",
+      "updated_at_utc": "2026-12-31T00:35:39Z",
       "result_branch": "codex/pc1x-241-fun-gates",
       "task_start_commit": "cd91ff0433bcf7cce538186b827e70c2996d18c3",
-      "claim_commit": "294c15a70ca232504d0a386e332aaa1f35bd2bdd"
+      "claim_commit": "294c15a70ca232504d0a386e332aaa1f35bd2bdd",
+      "completed_at_utc": "2026-12-31T00:35:39Z",
+      "submitted_at_utc": "2026-12-31T00:35:39Z",
+      "result_commit": "02ec8139ade0560ce06cf20e6065b2e447ebd792",
+      "review_file": "coordination/reviews/PC1X-241.md",
+      "review_note": "Accepted in self-review, non-independent. Full gate 12/12.",
+      "evidence": "Simulazione ipotetica FUN 61, 63, 69; 1029 blocchi inclusi 389 NONE; gate completo 12/12."
     }
   ]
 }
