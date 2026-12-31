@@ -32,6 +32,46 @@ Do not commit firmware, ROM images, raw SysEx, private captures, proprietary aud
 
 The existing OS 1.01 research used an official PC1X update package and a locally decoded image. Its provenance, image SHA-256, interpretation and limitations are documented in [PC1X-153](../coordination/results/PC1X-153/REPORT.md); the report links the manufacturer's historical download. Availability and rights to use a package must be checked by the contributor. **Do not install or transmit the update.** A firmware image from another model or OS version is not interchangeable evidence.
 
+### Reconstruct the OS 1.01 research image locally
+
+If you have the exact package identified by PC1X-153, the following uses existing repository functions to reconstruct the image without sending anything to an instrument. Save this snippet as `extract_pc1x101.py` **outside the repository**, then run it from the repository root with the local archive and a new output path, also outside the repository:
+
+```sh
+python -c "exec(open('/path/to/extract_pc1x101.py', encoding='utf-8').read())" /path/to/PC1X_COMB101.zip /path/to/new-firmware.bin
+```
+
+```python
+import hashlib
+import sys
+import zipfile
+from pathlib import Path
+
+from tools.pc1x_discovery.preset_alignment import aligned_block, reconstruct_sysex
+
+archive, output = map(Path, sys.argv[1:])
+archive_hash = "e89d48300790400af88ff2936fa0dbd373e9330268f411f7be689eed866422d1"
+image_hash = "be39b32e7e38e360c996b271c68ee78a2d690a83a1f698212ef7bb44dc8b7630"
+if hashlib.sha256(archive.read_bytes()).hexdigest() != archive_hash:
+    raise ValueError("Unexpected archive SHA-256")
+with zipfile.ZipFile(archive) as source:
+    if source.testzip() is not None:
+        raise ValueError("Archive integrity check failed")
+    frames = [event["data"] for event in reconstruct_sysex(source.read("pc1xcomb101.mid"))]
+if len(frames) != 29:
+    raise ValueError("Unexpected number of messages")
+image = b"".join(
+    aligned_block(frame, index * 65536)[4:-4]
+    for index, frame in enumerate(frames[1:-1], 1)
+)
+if len(image) != 1769472 or hashlib.sha256(image).hexdigest() != image_hash:
+    raise ValueError("Decoded image does not match the research input")
+with output.open("xb") as destination:
+    destination.write(image)
+print("Verified local research image written; keep it private.")
+```
+
+The snippet rejects a different archive or image and refuses to overwrite an existing output. It does not create the separate provenance JSON needed by the layer decoder. The reported hash identifies this research input; it does not prove which OS is installed on a particular instrument.
+
 The layer decoder accepts explicit paths instead of relying on the original researcher's machine:
 
 ```sh
