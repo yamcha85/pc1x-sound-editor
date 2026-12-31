@@ -5568,6 +5568,23 @@
       "review_file": "coordination/reviews/PC1X-243.md",
       "review_note": "Self-review non indipendente. Gate 12/12.",
       "evidence": "Ricerca per ID o tema nelle due code e nei report con output limitato."
+    },
+    {
+      "id": "PC1X-244",
+      "title": "Pulizia dei riferimenti locali nei documenti pubblici",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-243"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-244-cleanup.md",
+      "result_dir": "coordination/results/PC1X-244",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-31T21:47:25Z",
+      "updated_at_utc": "2026-12-31T21:47:25Z",
+      "result_branch": "codex/pc1x-244-cleanup",
+      "task_start_commit": "6034c6353d954810306367bc3c2570352acf978e"
     }
   ]
 }
