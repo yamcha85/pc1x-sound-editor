@@ -10,7 +10,7 @@ Clone the repository, install Python 3.12, Git, JDK 17 or newer, and Android SDK
 python -m venv .venv
 # macOS / Linux
 . .venv/bin/activate
-python -m pip install capstone jsonschema
+python -m pip install capstone==5.0.9 jsonschema==4.25.1
 ```
 
 On Windows PowerShell, activate it with `.\.venv\Scripts\Activate.ps1` instead. For example, Python 3.12, Capstone 5.0.9 and jsonschema 4.25.1 were used for the focused synthetic tests below; other versions are not guaranteed to produce identical results.
@@ -71,6 +71,34 @@ print("Verified local research image written; keep it private.")
 ```
 
 The snippet rejects a different archive or image and refuses to overwrite an existing output. It does not create the separate provenance JSON needed by the layer decoder. The reported hash identifies this research input; it does not prove which OS is installed on a particular instrument.
+
+### Check the Primary bank without personal captures
+
+Run this example in a Python shell started from the repository root. Replace the path with your local image. The example uses the block widths observed in the Primary bank, based on the PC1X-064 layout. It checks the structure of the pinned OS 1.01 image only.
+
+```python
+from pathlib import Path
+from hashlib import sha256
+from tools.decode_pc1x_lfo_firmware import FACTORY_101_SHA256, _layers
+from tools.pc1x_discovery.preset_alignment import primary_records
+
+image = Path(r"/path/to/new-firmware.bin").read_bytes()
+if sha256(image).hexdigest() != FACTORY_101_SHA256:
+    raise ValueError("Expected the PC1X-153 image")
+widths = {
+    16: (8, 9, 32, 33, 34, 35, 39, 80, 81, 82),
+    8: (16, 17, 20, 21, 104, 105, 106),
+    4: (24, 25, 26, 27),
+    32: (64, 65),
+}
+sizes = {tag: width for width, tags in widths.items() for tag in tags}
+programs = primary_records(image)
+print(len(programs), sum(len(_layers(record, sizes)) for record in programs.values()))
+```
+
+Expected output is `128 416` (Programs and layers). For a first contribution, try adding a synthetic test for a truncated block in [the layer tests](../tests/test_decode_pc1x_lfo_firmware.py). Check existing cases first.
+
+### Run the full layer decoder with provenance
 
 The layer decoder accepts explicit paths instead of relying on the original researcher's machine:
 
