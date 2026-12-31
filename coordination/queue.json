@@ -5544,6 +5544,23 @@
       "review_file": "coordination/reviews/PC1X-242.md",
       "review_note": "Self-review non indipendente. Gate 12/12.",
       "evidence": "416 layer identici, due CLI verificati con la sola immagine OS 1.01."
+    },
+    {
+      "id": "PC1X-243",
+      "title": "Ricerca sintetica delle evidenze nelle due code",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-242"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-243-search.md",
+      "result_dir": "coordination/results/PC1X-243",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-31T21:41:16Z",
+      "updated_at_utc": "2026-12-31T21:41:16Z",
+      "result_branch": "codex/pc1x-243-search",
+      "task_start_commit": "98243f93ab22aea3f52df09df113415671611180"
     }
   ]
 }
