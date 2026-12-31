@@ -1,0 +1,56 @@
+{
+  "task": "PC1X-242",
+  "task_start_commit": "f4e2789b8419c4f8315b93eb570bba32708c4b30",
+  "claim_commit": "c240d8cfe4cbec5cabd7e4af2a6db8e37e96813e",
+  "verification": {
+    "tested_source": "2c2d745c55f06b173279f753646cb3513ec93ea0",
+    "gate": "12/12 PASS",
+    "python": "634, 2 skipped",
+    "android": "PASS",
+    "hardware": "NOT RUN"
+  },
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "matched_layers": 416
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-242-factory.md",
+      "storage": "git",
+      "sha256": "9254ba2af620c0f593cdd5fb776407512cc2370c1012a5f56a07cfc63171923b",
+      "bytes": 399
+    },
+    {
+      "path": "coordination/results/PC1X-242/REPORT.md",
+      "storage": "git",
+      "sha256": "811740c4703cee5a3ae2bbfcbee8fed228b1ac62b482042e4c02bcfd3c078c22",
+      "bytes": 717
+    },
+    {
+      "path": "docs/CONTRIBUTING-EN.md",
+      "storage": "git",
+      "sha256": "6199c8779bd8c9abfccd2ec7d649e2058fae3223cb4a81716f542e2408cf4a01",
+      "bytes": 7638
+    },
+    {
+      "path": "tools/decode_pc1x_layer_firmware.py",
+      "storage": "git",
+      "sha256": "7ff256cf5aacf7a04f8d2ed684c2602269de023083c82d973e5c6e5099fd3283",
+      "bytes": 58574
+    },
+    {
+      "path": "tools/decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "sha256": "9d6a1e6fb1c0589a6f093df636a5c65a68c431a65473c346fbe487e25659350c",
+      "bytes": 7731
+    },
+    {
+      "path": "tests/test_decode_pc1x_lfo_firmware.py",
+      "storage": "git",
+      "sha256": "8292c31978b335499586782b3a30bf30079d5f7e6649bd4bcea902f850640863",
+      "bytes": 47555
+    }
+  ]
+}

@@ -5525,7 +5525,7 @@
       "id": "PC1X-242",
       "title": "Lettura factory OS 1.01 senza acquisizioni private",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-241"
       ],
@@ -5534,9 +5534,16 @@
       "result_dir": "coordination/results/PC1X-242",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-31T21:26:25Z",
-      "updated_at_utc": "2026-12-31T21:26:25Z",
+      "updated_at_utc": "2026-12-31T21:28:59Z",
       "result_branch": "codex/pc1x-242-factory",
-      "task_start_commit": "f4e2789b8419c4f8315b93eb570bba32708c4b30"
+      "task_start_commit": "f4e2789b8419c4f8315b93eb570bba32708c4b30",
+      "completed_at_utc": "2026-12-31T21:28:59Z",
+      "submitted_at_utc": "2026-12-31T21:28:59Z",
+      "claim_commit": "c240d8cfe4cbec5cabd7e4af2a6db8e37e96813e",
+      "result_commit": "2c2d745c55f06b173279f753646cb3513ec93ea0",
+      "review_file": "coordination/reviews/PC1X-242.md",
+      "review_note": "Self-review non indipendente. Gate 12/12.",
+      "evidence": "416 layer identici, due CLI verificati con la sola immagine OS 1.01."
     }
   ]
 }
