@@ -71,11 +71,6 @@
       "sha256": "a73e2aabe691c22dbcf3a6f0cdc8b0caa1d3bf593238e551c8289ad74ae26c79"
     },
     {
-      "path": "tablet-startup.png",
-      "bytes": 242202,
-      "sha256": "a73e2aabe691c22dbcf3a6f0cdc8b0caa1d3bf593238e551c8289ad74ae26c79"
-    },
-    {
       "path": "USER-INSTALL.md",
       "bytes": 1419,
       "sha256": "bfe2bc944e9c92994dcedb460f8f6e81ea698185033a513cf4bd061e1b5eb14f"
@@ -94,5 +89,6 @@
     "sysex_tx": false,
     "pc1x_program_write": false,
     "firmware_modified": false
-  }
+  },
+  "deduplication_note": "tablet-startup.png was byte-identical to screenshots/tablet-startup-latest.png, which remains in artifacts."
 }
