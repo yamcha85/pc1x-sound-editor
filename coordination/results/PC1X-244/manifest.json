@@ -1,0 +1,45 @@
+{
+  "task": "PC1X-244",
+  "task_start_commit": "6034c6353d954810306367bc3c2570352acf978e",
+  "claim_commit": "a66b4ed6f3ca91618ce0db4927f656441bc4107f",
+  "verification": {
+    "tested_source": "2bbf8839579ecf7deb3d09f836612d20c63f58c2",
+    "gate": "12/12 PASS",
+    "python": "634, 2 skipped",
+    "android": "PASS",
+    "hardware": "NOT RUN"
+  },
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "redacted_files": 26,
+    "verified_artifacts": 12
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-244-cleanup.md",
+      "storage": "git",
+      "sha256": "de6c7928af19646fbdd239261969db5945e4adcbb2cdf17fc9871eb202a05fcb",
+      "bytes": 345
+    },
+    {
+      "path": "coordination/results/PC1X-244/REPORT.md",
+      "storage": "git",
+      "sha256": "853d07976818d433c9ac828333fc8b716dcd8b94b5c00b13f4010207e22c9a98",
+      "bytes": 592
+    },
+    {
+      "path": "coordination/WORKBOARD.md",
+      "storage": "git",
+      "sha256": "226be5a5d1acb889835363a5a2c4dec12a59b07a8d035d0f41e18666275897d9",
+      "bytes": 793
+    },
+    {
+      "path": "coordination/COORDINATOR.md",
+      "storage": "git",
+      "sha256": "71d69186e98b68f525cdc2286cdfbfacaf554896f65a48010af2c489e1f7fca3",
+      "bytes": 12643
+    }
+  ]
+}
