@@ -5520,6 +5520,23 @@
       "review_file": "coordination/reviews/PC1X-241.md",
       "review_note": "Accepted in self-review, non-independent. Full gate 12/12.",
       "evidence": "Simulazione ipotetica FUN 61, 63, 69; 1029 blocchi inclusi 389 NONE; gate completo 12/12."
+    },
+    {
+      "id": "PC1X-242",
+      "title": "Lettura factory OS 1.01 senza acquisizioni private",
+      "priority": 1,
+      "status": "in_progress",
+      "depends_on": [
+        "PC1X-241"
+      ],
+      "owner": "PC1X Next",
+      "task_file": "coordination/tasks/PC1X-242-factory.md",
+      "result_dir": "coordination/results/PC1X-242",
+      "blocking_reason": null,
+      "claimed_at_utc": "2026-12-31T21:26:25Z",
+      "updated_at_utc": "2026-12-31T21:26:25Z",
+      "result_branch": "codex/pc1x-242-factory",
+      "task_start_commit": "f4e2789b8419c4f8315b93eb570bba32708c4b30"
     }
   ]
 }
