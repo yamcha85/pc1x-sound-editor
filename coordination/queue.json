@@ -5549,7 +5549,7 @@
       "id": "PC1X-243",
       "title": "Ricerca sintetica delle evidenze nelle due code",
       "priority": 1,
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "PC1X-242"
       ],
@@ -5558,9 +5558,16 @@
       "result_dir": "coordination/results/PC1X-243",
       "blocking_reason": null,
       "claimed_at_utc": "2026-12-31T21:41:16Z",
-      "updated_at_utc": "2026-12-31T21:41:16Z",
+      "updated_at_utc": "2026-12-31T21:43:42Z",
       "result_branch": "codex/pc1x-243-search",
-      "task_start_commit": "98243f93ab22aea3f52df09df113415671611180"
+      "task_start_commit": "98243f93ab22aea3f52df09df113415671611180",
+      "completed_at_utc": "2026-12-31T21:43:42Z",
+      "submitted_at_utc": "2026-12-31T21:43:42Z",
+      "claim_commit": "5a158d0ccfa3160d02491bb0bcc3e1e9e5e52bf8",
+      "result_commit": "963b86bd2de31fb4c246a6790eccb74928c63916",
+      "review_file": "coordination/reviews/PC1X-243.md",
+      "review_note": "Self-review non indipendente. Gate 12/12.",
+      "evidence": "Ricerca per ID o tema nelle due code e nei report con output limitato."
     }
   ]
 }

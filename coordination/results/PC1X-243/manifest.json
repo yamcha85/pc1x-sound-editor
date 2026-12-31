@@ -1,0 +1,50 @@
+{
+  "task": "PC1X-243",
+  "task_start_commit": "98243f93ab22aea3f52df09df113415671611180",
+  "claim_commit": "5a158d0ccfa3160d02491bb0bcc3e1e9e5e52bf8",
+  "verification": {
+    "tested_source": "963b86bd2de31fb4c246a6790eccb74928c63916",
+    "gate": "12/12 PASS",
+    "python": "634, 2 skipped",
+    "android": "PASS",
+    "hardware": "NOT RUN"
+  },
+  "results": {
+    "independent_review": false,
+    "editing_authorized": false,
+    "queries": 3
+  },
+  "artifact_hashing": "SHA-256 of LF-normalized content",
+  "artifacts": [
+    {
+      "path": "coordination/tasks/PC1X-243-search.md",
+      "storage": "git",
+      "sha256": "c82d81255e551c8217d517b5bf1e07e4a20d9a9eb97c1dfc1a63f0276bbd5042",
+      "bytes": 362
+    },
+    {
+      "path": "coordination/results/PC1X-243/REPORT.md",
+      "storage": "git",
+      "sha256": "2067db7d0ecb97b59152fde73e90df6acef02e7e7adde9062caca175d74b29f0",
+      "bytes": 818
+    },
+    {
+      "path": "docs/CONTRIBUTING-EN.md",
+      "storage": "git",
+      "sha256": "026acf05717dfbd440c408a46b93ba80a47ca2ca6c4b556cf45d3fad41866ce2",
+      "bytes": 8394
+    },
+    {
+      "path": "README.md",
+      "storage": "git",
+      "sha256": "f9ab9a4dfb11eccb9dc17d342188edeecbc40d75f6c1a7916dea19e763b44fc5",
+      "bytes": 5783
+    },
+    {
+      "path": "tools/search_evidence.py",
+      "storage": "git",
+      "sha256": "b81389d4ab6813735740e27b2cbda0785941b73087782b65109b8749fea83bf7",
+      "bytes": 3066
+    }
+  ]
+}
