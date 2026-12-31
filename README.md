@@ -1,16 +1,61 @@
-# Kurzweil PC1X Research
+# PC1X Sound Editor
 
-Editor parametrico completo per tablet Android: la PC1X genera il suono, l'utente o un'AI esterna sceglie i valori. Nessuna AI integrata, audio matching o MCP richiesti in questa fase.
+An open-source project to build a parameter editor for the **Kurzweil PC1X** on Android tablets. The PC1X remains the sound engine: the app aims to help musicians understand, inspect and eventually edit its sound parameters safely.
 
-- [Missione V3 vincolante](docs/SOUND-DESIGN-MISSION.md)
-- [App Android canonica](android/README.md)
-- [Roadmap operativa](docs/roadmap.md)
-- [Bacheca](coordination/WORKBOARD.md)
-- [Istruzioni agenti](AGENTS.md)
-- [Guida e passaggio di consegne del coordinatore](coordination/COORDINATOR.md)
+Contributions are welcome from Android developers, musicians, PC1X owners, and people experienced in MIDI, synthesizer architectures, documentation or reverse engineering. You do not need to own a PC1X to help with the app, tests or documentation.
 
-## Limiti attuali
-56 campi candidati nell'[atlante v0.14](schemas/pc1x-layer-field-atlas-v0.14.json), 0 autorizzati alla scrittura generica. I controlli documentali supplementari non provano indirizzi binari o editabilità. PC2 non prova PC1X; OS1.01 non prova OS2.02. Nessuna prova fisica o MIDI outbound senza consenso specifico.
+## Project status
 
-## Ricerca storica
-[README precedente con rapporti, risultati e riferimenti](https://github.com/yamcha85/kurzweil-pc1x-research/blob/dac459d837d8cd17af22fffe2747ea59b094bd46/README.md). Le sue priorità e indicazioni operative sono storiche, non istruzioni correnti. Il viewer Windows resta un laboratorio.
+This is an **in-progress research and development project**, not a complete sound editor. The Android app and research tools are in the repository, but many sound parameters still need their meaning, valid ranges and editing behavior verified for the PC1X and the relevant OS version.
+
+The current layer atlas lists 56 candidate fields; none is enabled for generic layer writing in the [edit allowlist](evidence/pc1x-edit-allowlist-matrix-v0.14.json). Some effect-related experiments have a separate, limited scope. A simulated result or a finding on a PC2 does not by itself prove behavior on a PC1X. Unsupported or unverified fields must remain read-only.
+
+The goal is an editor that can navigate Program layers, keymaps, DSP, filters, envelopes, modulation, effects and controllers, as far as the instrument actually permits. A structured JSON format should let external tools describe and validate sounds; an AI service is not required inside the app. See the [project mission](docs/SOUND-DESIGN-MISSION.md) and [roadmap](docs/roadmap.md) for details (currently in Italian).
+
+## How to help
+
+- **Android:** improve parameter navigation, read-only inspection, accessibility and tests in the Kotlin/Jetpack Compose app.
+- **Sound engine research:** help establish parameter semantics, ranges, dependencies and PC1X OS compatibility using reproducible, well-scoped evidence.
+- **Offline editing:** improve validation, safe change planning, diffs and rollback for fields whose editing has been demonstrated.
+- **Documentation and review:** translate or clarify documentation, review evidence, reproduce tests and report confusing behavior.
+
+Open a GitHub issue to discuss an idea or a finding, or submit a pull request with a focused change. Before substantial work, check existing issues, pull requests, the [workboard](coordination/WORKBOARD.md) and the [two task queues](coordination/DUAL-QUEUE-RULES.md) to avoid duplication. In a pull request, explain the problem, your change, how you tested it and any limitations. For research, identify the model and OS, inputs, assumptions, controls and reproducible evidence; distinguish hypotheses, simulations and actual hardware observations.
+
+The project's existing coordination documents and much of its research are in Italian. English issues and pull requests are welcome. If a document is difficult to follow, please ask in an issue.
+
+## Getting started
+
+The canonical Android project is in [`android/`](android/). Install JDK 17 or newer and Android SDK 35, then run from that directory:
+
+```sh
+# macOS / Linux
+./gradlew testDebugUnitTest assembleDebug
+```
+
+```powershell
+# Windows PowerShell
+.\gradlew.bat testDebugUnitTest assembleDebug
+```
+
+Configure the Android SDK in Android Studio or through your environment. The debug APK is written to `android/app/build/outputs/apk/debug/`. Building it does not verify behavior on a tablet or authorize installation. Some tests requiring private PC1X captures are skipped if those local fixtures are unavailable; synthetic tests can still run. See the [Android README](android/README.md) for details.
+
+The repository also contains Python research and validation tools in [`tools/`](tools/) and tests in [`tests/`](tests/). Project maintainers use `python tools/run_task_checks.py` as the local delivery gate; full checks require Python dependencies `capstone` and `jsonschema`, as well as the Android toolchain. Missing private inputs and skipped checks should be reported explicitly.
+
+## Hardware and research safety
+
+Preserve original data and backups. Do not send MIDI/SysEx, write Programs, install an APK, flash firmware or perform physical tests as part of this project without the owner's specific consent for the operation. Do not submit proprietary firmware, ROMs, raw SysEx dumps, private captures, commercial audio, credentials or other secrets to GitHub. Share permitted documentation, synthetic fixtures, hashes and appropriately scoped findings instead.
+
+## Repository guide
+
+- [`android/`](android/) — Android app and its development documentation.
+- [`tools/`](tools/) and [`tests/`](tests/) — offline research, validation and tests.
+- [`schemas/`](schemas/) and [`evidence/`](evidence/) — parameter models and evidence records.
+- [`docs/roadmap.md`](docs/roadmap.md) — current milestones and limitations.
+- [`coordination/`](coordination/) — task queues, results and reviews.
+- [`AGENTS.md`](AGENTS.md) — project instructions for automated agents.
+
+The [historical README](https://github.com/yamcha85/pc1x-sound-editor/blob/dac459d837d8cd17af22fffe2747ea59b094bd46/README.md) contains earlier research and references; its priorities may no longer be current.
+
+## License
+
+Project code and documentation are available under the [MIT License](LICENSE). Third-party firmware, instrument data and recordings are not included under that license.
